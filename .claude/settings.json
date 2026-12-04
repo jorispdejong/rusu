@@ -9,7 +9,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "echo 'Before writing or editing any code: no comments and no docstrings. Documentation belongs only in the plan folders. Ignore this if the message is not about code.'"
+                        "command": "echo 'Before writing or editing any code: no comments and no docstrings. Documentation belongs only in the plan folders. Read the best practices manual for the area you are touching under _plans/_docs/ first. Ignore this if the message is not about code.'"
                     }
                 ]
             }
