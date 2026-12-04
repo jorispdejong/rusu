@@ -1,1 +1,0 @@
-When making improvements or bugfixes to fundamental parts of the application, you must be very careful that there are no undesired consequences. It must be an improvement to overall system. It cannot accidentally break something somewhere else.
