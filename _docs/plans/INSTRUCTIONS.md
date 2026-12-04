@@ -243,7 +243,7 @@ The approach and the steps evolve together as the plan is worked. A plan folder 
 - **Design to production-ready, not minimum-viable.**
 - **Design is expensive, effort is cheap.** Agents execute well-defined tasks at little cost. So a decision rests on scope and complexity, never on effort or the quickest win. Ask whether the thing is worth building, and if so, how to build it to be stable, robust and maintainable.
 - **Each proposition is sanity-tested before it is built.** Gather context, research, and write throwaway scripts, to catch anything that would steer the design.
-- **Each implementation is tested and verified.** When to test is the worker's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The project's test commands are in [PROJECT.md](PROJECT.md).
+- **Each implementation is tested and verified.** When to test is the worker's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The project's test commands are in [PROJECT.md](../PROJECT.md).
 - **A bug fix follows one arc:** reproduce, diagnose, fix, confirm the reproduction is gone.
 
 ### 4. Finalized
@@ -301,7 +301,7 @@ Several agents share one working tree. These rules keep one agent's work safe fr
 - **Never restore the working tree.** `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` all revert uncommitted edits, whoever made them. An agent running one destroys work it cannot see. Read a committed version with `git show HEAD:<path>`.
 - **Push every commit on a task branch right after making it,** when the project has a remote.
 - **Never merge, squash, rebase, force-push or open a pull request.** The pushed commit is where you stop. The user reviews and merges. Squash and rebase rewrite the commits that coverage stamped.
-- **Never push or commit to a protected branch.** [PROJECT.md](PROJECT.md) names them.
+- **Never push or commit to a protected branch.** [PROJECT.md](../PROJECT.md) names them.
 - **Stay in a plan subtree no other in-flight task touches.** Two tasks stamping into one `coverage.json` collide. Report the overlap.
 
 The reasoning, the staged-path trap and the setup of a clone are in [GIT_WORKFLOW.md](GIT_WORKFLOW.md). Read it before your first commit in a repository that is new to you.
@@ -312,4 +312,4 @@ The reasoning, the staged-path trap and the setup of a clone are in [GIT_WORKFLO
 - A drift report too large to work file by file is handled with [LARGE_DRIFT.md](LARGE_DRIFT.md).
 - A parent whose markers or cursor disagree with its child is repaired with [MARKER_DRIFT.md](MARKER_DRIFT.md).
 - A fresh clone gets its git hooks through [GIT_WORKFLOW.md](GIT_WORKFLOW.md), under Setting up a clone.
-- The commands of the project, such as its checks and tests, are in [PROJECT.md](PROJECT.md).
+- The commands of the project, such as its checks and tests, are in [PROJECT.md](../PROJECT.md).

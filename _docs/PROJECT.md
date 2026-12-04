@@ -25,8 +25,8 @@ Name the command that checks each area of the project and the folder it runs fro
 
 ## Rules at commit time
 
-The pre-commit hook runs the `[[staged]]` rules in [`_scripts/project.toml`](../_scripts/project.toml) over the files of each commit. A formatter or a check is added there, as [SYNC.md](SYNC.md) describes.
+The pre-commit hook runs the `[[staged]]` rules in [`_scripts/project.toml`](../_scripts/project.toml) over the files of each commit. A formatter or a check is added there, as [SYNC.md](plans/SYNC.md) describes.
 
 ## Boundary
 
-The code the plans own is set in `_plans/boundary.json` through `set_boundary`, as [SYNC.md](SYNC.md) describes. Name here any folder the project deliberately keeps outside it, such as generated or vendored code.
+The code the plans own is set in `_plans/boundary.json` through `set_boundary`, as [SYNC.md](plans/SYNC.md) describes. Name here any folder the project deliberately keeps outside it, such as generated or vendored code.

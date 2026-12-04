@@ -65,4 +65,4 @@ The code states none of these, because code holds no comments. A change to the t
 
 ## What sits outside the core
 
-The system's folders carry an underscore at the repository root, and everything else there belongs to the project. Inside a plan folder the same prefix marks a folder that is not a plan. The values of one project live in [PROJECT.md](PROJECT.md) and in `_scripts/project.toml`, so every other file is the same in every project.
+The system's folders carry an underscore at the repository root, and everything else there belongs to the project. Inside a plan folder the same prefix marks a folder that is not a plan. The values of one project live in [PROJECT.md](../PROJECT.md) and in `_scripts/project.toml`, so every other file is the same in every project.

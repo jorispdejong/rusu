@@ -1,6 +1,6 @@
 # Git workflow
 
-[INSTRUCTIONS.md](INSTRUCTIONS.md) states the git rules. This manual holds the reasoning behind them, the staged-path trap and the setup of a clone. The branch names and the remote of the project are in [PROJECT.md](PROJECT.md).
+[INSTRUCTIONS.md](INSTRUCTIONS.md) states the git rules. This manual holds the reasoning behind them, the staged-path trap and the setup of a clone. The branch names and the remote of the project are in [PROJECT.md](../PROJECT.md).
 
 ## The shape
 
@@ -11,7 +11,7 @@ An agent works a plan on a task branch off the base branch. It commits its work 
 
 So a branch holds a change that is already complete: code, plan and coverage reconciled in pushed commits.
 
-An agent continues on the branch it stands on. `git branch --show-current` names it. [PROJECT.md](PROJECT.md) says who opens a new branch.
+An agent continues on the branch it stands on. `git branch --show-current` names it. [PROJECT.md](../PROJECT.md) says who opens a new branch.
 
 A project with no remote skips the push. Everything else holds.
 
