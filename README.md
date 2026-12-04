@@ -15,11 +15,7 @@ Everything else at the root belongs to the project.
 ## Starting a project
 
 1. Copy this repository and start the project inside the copy.
-2. Install the git hooks. Run `uv run install_hook` from `_scripts/`.
-3. Describe the project at the top of [`AGENTS.md`](AGENTS.md).
-4. Fill in [`_docs/PROJECT.md`](_docs/PROJECT.md) with the project's branches, tools and check commands.
-5. Write the project's problem into the What & why of [`_plans/README.md`](_plans/README.md).
-6. Add the project's formatters and checks to [`_scripts/project.toml`](_scripts/project.toml), so they run on every commit.
+2. Start an agent in it. The agent finds that the project is not set up and follows [`_docs/PROJECT_SETUP.md`](_docs/PROJECT_SETUP.md) with you.
 
 From there, hand an agent a request. It places the request in the plan tree and works it.
 

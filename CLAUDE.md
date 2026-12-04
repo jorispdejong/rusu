@@ -1,14 +1,21 @@
-# Project
+# Project 
 
-Describe the project here in a few sentences: what it is and who it is for.
+Read [\_docs/PROJECT.md](_docs/PROJECT.md).
 
-# Route before you act
+# How to work in this project
 
-1. Read [\_docs/plans/INSTRUCTIONS.md](_docs/plans/INSTRUCTIONS.md).
-2. Read [\_plans/README.md](_plans/README.md).
+Read [\_docs/plans/INSTRUCTIONS.md](_docs/plans/INSTRUCTIONS.md).
 
-Before your first tool call that is not a read, name the plan you landed on and one rule from the manual that constrains this task. If you cannot, you have not finished routing.
+Always read the above two files, unless clearly irrelevant.
 
 # Never write comments or docstrings in the code
 
 If you break this rule, I will stop the session immediately.
+
+- **Never** write a comment that says what the code does. If the code is unclear, fix the naming or split the function.
+- **Never** write a section or banner comment. A file that needs signposting is a file that needs splitting.
+- **Never** write a docstring, unless a framework or interface requires one to function.
+- **Never** leave commented-out code, TODOs or notes to a future reader. Delete dead code and put open questions in the plan.
+- **Never** describe your own edit. The diff already says it.
+
+Code files hold only code. Everything about the code is written in the plan folders.
