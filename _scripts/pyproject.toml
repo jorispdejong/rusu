@@ -11,13 +11,15 @@ remove_from_coverage = "plans.remove_from_coverage:main"
 set_boundary = "plans.set_boundary:main"
 run_coverage = "plans.run_coverage:main"
 find_plans = "plans.find_plans:main"
+install_hook = "hooks.install_hook:main"
+format_staged = "hooks.format_staged:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["plans"]
+packages = ["plans", "hooks"]
 
 [dependency-groups]
 dev = [

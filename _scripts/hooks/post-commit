@@ -1,0 +1,20 @@
+#!/bin/sh
+hook_marker="recursive-planning-post-commit-hook"
+
+unset GIT_DIR GIT_WORK_TREE
+
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+scripts_dir="$repo_root/_scripts"
+[ -d "$scripts_dir" ] || exit 0
+
+uv_cache=$(uv cache dir 2>/dev/null)
+if [ -n "$uv_cache" ] && probe=$(mktemp "$uv_cache/.post-commit-probe.XXXXXX" 2>/dev/null); then
+	rm -f "$probe"
+else
+	export UV_CACHE_DIR="${TMPDIR:-/tmp}/uv-cache"
+fi
+
+( cd "$scripts_dir" && uv run run_coverage ) </dev/null >/dev/null 2>&1 &
+disown 2>/dev/null || true
+
+exit 0

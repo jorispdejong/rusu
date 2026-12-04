@@ -1,0 +1,11 @@
+[[staged]]
+name = "ruff import order (_scripts)"
+under = "_scripts"
+files = '\.py$'
+run = ["uv", "run", "--project", "_scripts", "ruff", "check", "--select", "I", "--fix", "--"]
+
+[[staged]]
+name = "ruff format (_scripts)"
+under = "_scripts"
+files = '\.py$'
+run = ["uv", "run", "--project", "_scripts", "ruff", "format", "--"]
