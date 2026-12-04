@@ -54,6 +54,10 @@ uv run run_coverage --verbose
 
 This rewrites `_plans/DRIFT.md` from the current state. When drift remains, the file holds what is left and the command exits non-zero. When none remains, the file is deleted and the command exits zero. Naming a folder of the plan tree narrows the printed result to the plans under it.
 
-Repeat until the plans you reconciled are clean: reconcile, commit, stamp, run the detector. Then commit the stamps and the report as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
+Repeat until the plans you reconciled are clean: reconcile, commit, stamp, run the detector. Then commit the stamps as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
+
+## Drift that stays
+
+Drift is always resolved. When some of it cannot be resolved in the session, such as drift waiting on an answer in `QUESTIONS.md`, commit `_plans/DRIFT.md` by its path. Another clone then sees it and can resolve it. Whoever resolves it commits the removal of the file.
 
 `DRIFT.md`, `coverage.json` and `boundary.json` are generated. A hand edit is overwritten.

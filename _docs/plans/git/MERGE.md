@@ -66,9 +66,9 @@ In one clone:
 
 1. Check out the parent and pull it fresh.
 2. Run the checks for the touched areas, as [PROJECT.md](../../PROJECT.md) names them.
-3. Refresh the drift report with `uv run run_coverage --verbose` from `_scripts/`.
+3. Run `uv run run_coverage --verbose` from `_scripts/` and resolve the drift the merge caused.
 4. Stamp after any edit to a plan. An edit made while resolving lands after the stamp and reads as drift. Commit the resolution, then stamp the touched plans as the final commit, as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
-5. Commit the drift report when it changed, and push the parent.
+5. Push the parent.
 
 Drift in files the merge never touched is unrelated. Report it to the user and leave it.
 
@@ -96,7 +96,7 @@ Two children stamping the same plan `.md` file is different. It means two tasks 
 
 ### `DRIFT.md`: regenerate
 
-The report is generated. Take either side to finish the merge, then run `run_coverage` so the script rewrites it from the merged state.
+The file is in a merge only when a branch committed drift it could not resolve. It is generated. Take either side to finish the merge, then run `run_coverage` so the script rewrites it from the merged state.
 
 ### The cursor: write it fresh
 
@@ -124,4 +124,4 @@ A crossroad in the plans goes into the `QUESTIONS.md` beside the plan it blocks.
 
 ## When you are done
 
-Every child is reachable from the parent through a merge commit. Every child still being worked has the parent merged into it. Every branch is pushed. The parent holds the union of its children's records, its cursor is written fresh, its checks pass, and its drift report is current.
+Every child is reachable from the parent through a merge commit. Every child still being worked has the parent merged into it. Every branch is pushed. The parent holds the union of its children's records, its cursor is written fresh, its checks pass, and the merge left no drift.

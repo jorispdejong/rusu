@@ -22,7 +22,7 @@ An agent starts every session with no context. What it reads in its first minute
 
 **One tree, one boundary, one report.** A single root gives every agent the same starting file, and no command takes a root. Areas that could be separate roots are child folders.
 
-**The drift report is tracked by git.** Everyone working in the repository sees what is out of sync, on any clone.
+**The drift report is not ignored by git.** Drift is meant to be resolved where it appears. When it cannot be, the report is committed, so another clone can resolve it.
 
 **Two kinds of plan in one tree.** A plan that describes code and a plan that is the work itself share every rule except how they are verified. Keeping them in one tree lets a concern move from research to code without changing place.
 

@@ -255,7 +255,9 @@ The approach and the steps evolve together as the plan is worked. A plan folder 
 
 ## The `DRIFT.md`
 
-`_plans/DRIFT.md` exists when code and plans are out of sync. When it lists a plan you are about to work, reconcile that drift before anything else, following [drift/CODE.md](drift/CODE.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
+`_plans/DRIFT.md` exists when code and plans are out of sync. Drift is always resolved. When the file lists a plan you are about to work, reconcile that drift before anything else, following [drift/CODE.md](drift/CODE.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
+
+Drift that cannot be resolved in the session is committed with the file, so another clone can resolve it.
 
 ## Navigation
 
@@ -289,7 +291,6 @@ The next worker arrives cold and reads only what you leave behind. So the tree i
 2. **Fold in what you learned.** Resolved open threads leave the list, and what they settled goes into the Approach. Only a fact that clears the memory bar reaches `MEMORY.md`.
 3. **Commit the code and the prose by named path,** with `git commit -- <path...>`. Naming the paths commits those paths and nothing else.
 4. **Stamp coverage as the final commit** when the plan describes code.
-5. **Commit `_plans/DRIFT.md`** when the last commit changed it.
 
 The commands and their failure cases are in [CLOSE_OUT.md](CLOSE_OUT.md). Read it before your first commit of a session.
 

@@ -35,23 +35,6 @@ Each refusal names the offending paths and states the fix.
 
 On success the script prints the repository root and the commit command for the `coverage.json` it wrote. Run that command from that root. It names its path, so it commits the stamp and nothing else.
 
-## Commit the drift report
-
-`_plans/DRIFT.md` is tracked by git, so everyone sees what is out of sync. The post-commit hook refreshes it in the background after every commit. To refresh it at once and see the result, run this from `_scripts/`.
-
-```
-uv run run_coverage
-```
-
-When `git status` then shows `_plans/DRIFT.md` as new, changed or deleted, commit it.
-
-```
-git add _plans/DRIFT.md
-git commit -m 'Refresh the drift report' -- _plans/DRIFT.md
-```
-
-After your stamp, the report holds no finding for the files you worked. A finding that remains for them means the stamp missed a file.
-
 ## Push
 
 Push each commit as [git/WORKFLOW.md](git/WORKFLOW.md) describes.
