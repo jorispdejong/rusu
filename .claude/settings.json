@@ -1,5 +1,8 @@
 {
     "outputStyle": "Action points",
+    "env": {
+        "CLAUDE_CODE_SUBAGENT_MODEL": "opus[1m]"
+    },
     "hooks": {
         "UserPromptSubmit": [
             {
