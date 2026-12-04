@@ -1,6 +1,6 @@
 # Writing a memory entry
 
-[INSTRUCTIONS.md](INSTRUCTIONS.md) states the bar an entry must clear. This manual holds the format and what stays out.
+[INSTRUCTIONS.md](../INSTRUCTIONS.md) states the bar an entry must clear. This manual holds the format and what stays out.
 
 ## The format
 

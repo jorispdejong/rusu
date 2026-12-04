@@ -1,6 +1,6 @@
 # Raising and resuming a question
 
-[INSTRUCTIONS.md](INSTRUCTIONS.md) states the rules of the question channel. This manual holds the file format and the procedure.
+[INSTRUCTIONS.md](../INSTRUCTIONS.md) states the rules of the question channel. This manual holds the file format and the procedure.
 
 ## The file
 

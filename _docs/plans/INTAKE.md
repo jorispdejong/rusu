@@ -47,7 +47,7 @@ When neither clearly applies, it is a new child plan.
 The request becomes a new child in the Framed stage.
 
 1. **Add the child to the parent's Plans list** with a `[ ]` marker.
-2. **Create the child.** It is a plan `.md` file, or a plan folder with its `README.md` and `MEMORY.md`. The empty files are in [TEMPLATES.md](TEMPLATES.md). State What & why from the request: what is asked and why it matters. Leave the Approach as `TBD`.
+2. **Create the child.** It is a plan `.md` file, or a plan folder with its `README.md` and `MEMORY.md`. The empty files are in [files/TEMPLATES.md](files/TEMPLATES.md). State What & why from the request: what is asked and why it matters. Leave the Approach as `TBD`.
 3. **Set the first step.** It is usually `[ ] Research solution directions`.
 4. **For a large concern, raise its design forks now.** Write the decisions that must be settled before anyone carves the folder deeper into its `QUESTIONS.md`. Set the research step to `[!]` pointing there and propagate the marker. A large concern earns its questions from its scale, even when its place was never in doubt. A small concern skips this.
 5. **Point the parent's cursor** at the new child when work goes there next.
@@ -62,7 +62,7 @@ The request becomes a new child in the Framed stage.
 - **An ambiguous place among known candidates.** The exact plan, the altitude or the split is a real decision. Write the question in the `QUESTIONS.md` of the most likely candidate and frame nothing until it is answered.
 - **No place at all.** Deciding where it goes is itself the question, or the request is too vague to attach anywhere. No plan exists to hold the question, so ask the user directly. Pose the one question that would pin the concern down. A plan is never carved from a guess.
 
-[QUESTIONS_FILE.md](QUESTIONS_FILE.md) holds the question format.
+[files/QUESTIONS.md](files/QUESTIONS.md) holds the question format.
 
 ## When you are done
 

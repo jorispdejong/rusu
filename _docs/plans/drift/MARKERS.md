@@ -1,6 +1,6 @@
 # Repairing markers and cursors
 
-A parent's view of a child can disagree with the child. This manual repairs that. Plans disagreeing with code is a different matter, handled in [CODE_DRIFT.md](CODE_DRIFT.md).
+A parent's view of a child can disagree with the child. This manual repairs that. Plans disagreeing with code is a different matter, handled in [CODE.md](CODE.md).
 
 ## What the disagreement is
 
@@ -28,4 +28,4 @@ When one known contradiction brought you here, skip the sweep. Start at that chi
 
 Every marker and cursor agrees with the child it names, up to the root. A cold read from the root descends into the children that are really in progress.
 
-A plainly forgotten marker is yours to fix. A disagreement where it is unclear which side is right, or where settling it is a real decision, is raised in the plan's `QUESTIONS.md`, as [QUESTIONS_FILE.md](QUESTIONS_FILE.md) describes.
+A plainly forgotten marker is yours to fix. A disagreement where it is unclear which side is right, or where settling it is a real decision, is raised in the plan's `QUESTIONS.md`, as [files/QUESTIONS.md](../files/QUESTIONS.md) describes.

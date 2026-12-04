@@ -54,7 +54,7 @@ After your stamp, the report holds no finding for the files you worked. A findin
 
 ## Push
 
-Push each commit as [GIT_WORKFLOW.md](GIT_WORKFLOW.md) describes.
+Push each commit as [git/WORKFLOW.md](git/WORKFLOW.md) describes.
 
 ## A sandboxed shell
 

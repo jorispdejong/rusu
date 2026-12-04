@@ -1,6 +1,6 @@
 # Large drift
 
-[CODE_DRIFT.md](CODE_DRIFT.md) assumes a report small enough to work file by file. That breaks down when the report is large and part of its drift traces back to one architectural change. Such a change touches far more of the tree than any single folder shows. This manual is for that case.
+[CODE.md](CODE.md) assumes a report small enough to work file by file. That breaks down when the report is large and part of its drift traces back to one architectural change. Such a change touches far more of the tree than any single folder shows. This manual is for that case.
 
 ## Sweep the whole report before reconciling any of it
 
@@ -19,7 +19,7 @@ The sweep produces a map and touches neither plans nor coverage. A file classifi
 
 Carve the groups from what the sweep found. They need not match the folder tree. A cross-cutting change can be its own group across several subtrees. Each group runs these steps.
 
-1. **Document.** For the files with real drift, write the plan fresh from the code as it stands, to the finished bar in [CODE_BINDING.md](CODE_BINDING.md). Before overwriting a plan, read its old Intent and Approach. The code is the truth about behavior, and that does not license dropping the reason the old plan gave. When the old plan names a concern the code no longer addresses, resolve which side is right.
+1. **Document.** For the files with real drift, write the plan fresh from the code as it stands, to the finished bar in [CODE_BINDING.md](../CODE_BINDING.md). Before overwriting a plan, read its old Intent and Approach. The code is the truth about behavior, and that does not license dropping the reason the old plan gave. When the old plan names a concern the code no longer addresses, resolve which side is right.
 2. **Reconcile.** A plan that merely lags is realigned directly. A structural question is raised in `QUESTIONS.md`, and that line of work stops there. Such questions are whether a concern needs splitting and whether a new pattern needs its own plan.
 3. **Close out.** Stamp the coverage of every plan touched, and confirm with `run_coverage <folder> --verbose` that the report no longer flags the group.
 

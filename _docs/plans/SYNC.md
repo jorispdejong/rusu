@@ -1,6 +1,6 @@
 # Keeping plans and code in sync
 
-This is the reference for the boundary, coverage, the detector and the hooks. An agent working a plan needs [CLOSE_OUT.md](CLOSE_OUT.md), and an agent reconciling drift needs [CODE_DRIFT.md](CODE_DRIFT.md). This manual is where both look up a command or a refusal.
+This is the reference for the boundary, coverage, the detector and the hooks. An agent working a plan needs [CLOSE_OUT.md](CLOSE_OUT.md), and an agent reconciling drift needs [drift/CODE.md](drift/CODE.md). This manual is where both look up a command or a refusal.
 
 ## The contract
 
@@ -99,7 +99,7 @@ It searches coverage for plans whose covered file paths contain a term, and rank
 
 ### `install_hook`
 
-It installs the two git hooks into the clone. [GIT_WORKFLOW.md](GIT_WORKFLOW.md) says when to run it.
+It installs the two git hooks into the clone. [git/WORKFLOW.md](git/WORKFLOW.md) says when to run it.
 
 ## The detector
 

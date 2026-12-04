@@ -2,7 +2,7 @@
 
 `_plans/DRIFT.md` exists when code and plans are out of sync. Drift on a plan is reconciled before any other work on that plan, because nothing is built on top of unreconciled drift.
 
-When the report is large, read [LARGE_DRIFT.md](LARGE_DRIFT.md) first. Large means dozens of plans across many unrelated concerns. Reconciling such a report file by file can miss a change that cuts across all of it.
+When the report is large, read [LARGE.md](LARGE.md) first. Large means dozens of plans across many unrelated concerns. Reconciling such a report file by file can miss a change that cuts across all of it.
 
 ## Reading the report
 
@@ -19,7 +19,7 @@ A renamed file shows as removed at its old path and uncovered at its new one. Bo
 Read the plan and the code. Two cases remain.
 
 - **The plan and the code agree.** The coverage is stale. Stamp the changed file again with `add_to_coverage`. Drop a deleted file with `remove_from_coverage`. For a renamed file, drop the old path and add the new one, and first read the old path's history for edits made before the rename.
-- **The plan and the code disagree.** Decide which side is wrong. Usually the code moved ahead and the plan lags. Sometimes the code regressed. Fix it, then bring the coverage in line. When it is unclear which side is right, raise it in the plan's `QUESTIONS.md`, as [QUESTIONS_FILE.md](QUESTIONS_FILE.md) describes.
+- **The plan and the code disagree.** Decide which side is wrong. Usually the code moved ahead and the plan lags. Sometimes the code regressed. Fix it, then bring the coverage in line. When it is unclear which side is right, raise it in the plan's `QUESTIONS.md`, as [files/QUESTIONS.md](../files/QUESTIONS.md) describes.
 
 ## A file no plan covers
 
@@ -30,7 +30,7 @@ An uncovered file cannot be left alone, because it returns in every report. It e
 
 The same holds for a covered file whose purpose has outgrown its plan. Creating a plan, dropping a plan and moving a file between plans are raised first. Afterwards the coverage follows: a dropped plan's coverage is removed, and a moved file is removed from the old plan and added to the new.
 
-A file that flags many plans on a change to one concern holds several concerns. Splitting it is code work and needs no question, as [CODE_BINDING.md](CODE_BINDING.md) explains.
+A file that flags many plans on a change to one concern holds several concerns. Splitting it is code work and needs no question, as [CODE_BINDING.md](../CODE_BINDING.md) explains.
 
 ## The commands
 
@@ -42,7 +42,7 @@ uv run remove_from_coverage <plan.md> <path...>   drop these files from this pla
 uv run remove_from_coverage <plan.md>             drop the whole coverage of a plan .md file that is deleted
 ```
 
-A stamp records `HEAD`. So commit what you created or changed while reconciling before you stamp it. Each refusal names the paths and states the fix, and [CLOSE_OUT.md](CLOSE_OUT.md) lists the common ones.
+A stamp records `HEAD`. So commit what you created or changed while reconciling before you stamp it. Each refusal names the paths and states the fix, and [CLOSE_OUT.md](../CLOSE_OUT.md) lists the common ones.
 
 `add_to_coverage` adds and updates the paths it is given and removes nothing. After a plan is rewritten, check its earlier coverage for files that are gone, and drop each of them.
 
@@ -54,6 +54,6 @@ uv run run_coverage --verbose
 
 This rewrites `_plans/DRIFT.md` from the current state. When drift remains, the file holds what is left and the command exits non-zero. When none remains, the file is deleted and the command exits zero. Naming a folder of the plan tree narrows the printed result to the plans under it.
 
-Repeat until the plans you reconciled are clean: reconcile, commit, stamp, run the detector. Then commit the stamps and the report as [CLOSE_OUT.md](CLOSE_OUT.md) describes.
+Repeat until the plans you reconciled are clean: reconcile, commit, stamp, run the detector. Then commit the stamps and the report as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
 
 `DRIFT.md`, `coverage.json` and `boundary.json` are generated. A hand edit is overwritten.

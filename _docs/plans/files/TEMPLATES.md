@@ -1,6 +1,6 @@
 # Templates
 
-The empty files of a new plan. [INSTRUCTIONS.md](INSTRUCTIONS.md) explains each section.
+The empty files of a new plan. [INSTRUCTIONS.md](../INSTRUCTIONS.md) explains each section.
 
 ## An empty `README.md`
 

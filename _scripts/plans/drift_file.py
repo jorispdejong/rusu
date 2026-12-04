@@ -1,7 +1,7 @@
 from plans.detector import ChangedFinding, RemovedFinding, Report
 from plans.history_reads import Commit
 
-DRIFT_MANUAL = "_docs/plans/CODE_DRIFT.md"
+DRIFT_MANUAL = "_docs/plans/drift/CODE.md"
 
 
 def render(report: Report) -> str:

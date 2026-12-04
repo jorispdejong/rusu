@@ -79,7 +79,7 @@ Write the way Feynman explains: clearly, plainly and to the point.
 
 The README is orientation. It tells the reader what the plan folder solves and why. It may also give the steps involved and what is next or undecided. A reader travels through the plan folders by reading only the README files.
 
-A README has these sections, and keeps them as the plan evolves: Intent, Plans, Cursor, Open threads and Supporting docs. The empty file is in [TEMPLATES.md](TEMPLATES.md).
+A README has these sections, and keeps them as the plan evolves: Intent, Plans, Cursor, Open threads and Supporting docs. The empty file is in [files/TEMPLATES.md](files/TEMPLATES.md).
 
 ### Intent
 
@@ -163,7 +163,7 @@ An entry earns its place when an agent who does not know it would do one of thes
 
 Every entry names a specific wrong action and stops it. Every entry states the current design, for a reader who sees only today's code: "it is like this because X", never "it used to be Y".
 
-The entry format, what never belongs in the file, and a worked example are in [MEMORY_FILE.md](MEMORY_FILE.md). Read it before writing an entry.
+The entry format, what never belongs in the file, and a worked example are in [files/MEMORY.md](files/MEMORY.md). Read it before writing an entry.
 
 ## The `QUESTIONS.md`
 
@@ -179,7 +179,7 @@ Some crossroads are not the agent's to settle. These are reshaping a tree whose 
 - **A resolved question is removed.** What it settled moves into the Approach. The file is deleted once it is empty.
 - **A request that has no place in the tree yet is asked directly**, because no plan exists to hold the question.
 
-The file format, an example, how to write the problem statement and how to resume from an answer are in [QUESTIONS_FILE.md](QUESTIONS_FILE.md). Read it before raising or resuming a question.
+The file format, an example, how to write the problem statement and how to resume from an answer are in [files/QUESTIONS.md](files/QUESTIONS.md). Read it before raising or resuming a question.
 
 ## Open threads, memory and questions
 
@@ -255,7 +255,7 @@ The approach and the steps evolve together as the plan is worked. A plan folder 
 
 ## The `DRIFT.md`
 
-`_plans/DRIFT.md` exists when code and plans are out of sync. When it lists a plan you are about to work, reconcile that drift before anything else, following [CODE_DRIFT.md](CODE_DRIFT.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
+`_plans/DRIFT.md` exists when code and plans are out of sync. When it lists a plan you are about to work, reconcile that drift before anything else, following [drift/CODE.md](drift/CODE.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
 
 ## Navigation
 
@@ -300,16 +300,16 @@ Several agents share one working tree. These rules keep one agent's work safe fr
 - **Commit only the paths you name.** A plain `git commit` after `git add` carries every staged path, including another agent's.
 - **Never restore the working tree.** `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` all revert uncommitted edits, whoever made them. An agent running one destroys work it cannot see. Read a committed version with `git show HEAD:<path>`.
 - **Push every commit on a task branch right after making it,** when the project has a remote.
-- **Never merge, squash, rebase, force-push or open a pull request.** The pushed commit is where you stop. The user reviews and merges. Squash and rebase rewrite the commits that coverage stamped.
+- **Never merge, squash, rebase, force-push or open a pull request.** The pushed commit is where you stop. The user reviews and merges. Squash and rebase rewrite the commits that coverage stamped. The one exception is a merge pass the user asks for, which follows [git/MERGE.md](git/MERGE.md).
 - **Never push or commit to a protected branch.** [PROJECT.md](../PROJECT.md) names them.
 - **Stay in a plan subtree no other in-flight task touches.** Two tasks stamping into one `coverage.json` collide. Report the overlap.
 
-The reasoning, the staged-path trap and the setup of a clone are in [GIT_WORKFLOW.md](GIT_WORKFLOW.md). Read it before your first commit in a repository that is new to you.
+The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLOW.md](git/WORKFLOW.md). Read it before your first commit in a repository that is new to you.
 
 ## Situations with their own manual
 
 - A request that names no plan is placed with [INTAKE.md](INTAKE.md).
-- A drift report too large to work file by file is handled with [LARGE_DRIFT.md](LARGE_DRIFT.md).
-- A parent whose markers or cursor disagree with its child is repaired with [MARKER_DRIFT.md](MARKER_DRIFT.md).
-- A fresh clone gets its git hooks through [GIT_WORKFLOW.md](GIT_WORKFLOW.md), under Setting up a clone.
+- A drift report too large to work file by file is handled with [drift/LARGE.md](drift/LARGE.md).
+- A parent whose markers or cursor disagree with its child is repaired with [drift/MARKERS.md](drift/MARKERS.md).
+- A fresh clone gets its git hooks through [git/WORKFLOW.md](git/WORKFLOW.md), under Setting up a clone.
 - The commands of the project, such as its checks and tests, are in [PROJECT.md](../PROJECT.md).

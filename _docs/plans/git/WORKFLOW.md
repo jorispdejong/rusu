@@ -1,6 +1,6 @@
 # Git workflow
 
-[INSTRUCTIONS.md](INSTRUCTIONS.md) states the git rules. This manual holds the reasoning behind them, the staged-path trap and the setup of a clone. The branch names and the remote of the project are in [PROJECT.md](../PROJECT.md).
+[INSTRUCTIONS.md](../INSTRUCTIONS.md) states the git rules. This manual holds the reasoning behind them, the staged-path trap and the setup of a clone. The branch names and the remote of the project are in [PROJECT.md](../../PROJECT.md).
 
 ## The shape
 
@@ -11,9 +11,15 @@ An agent works a plan on a task branch off the base branch. It commits its work 
 
 So a branch holds a change that is already complete: code, plan and coverage reconciled in pushed commits.
 
-An agent continues on the branch it stands on. `git branch --show-current` names it. [PROJECT.md](../PROJECT.md) says who opens a new branch.
+An agent continues on the branch it stands on. `git branch --show-current` names it. [PROJECT.md](../../PROJECT.md) says who opens a new branch.
 
 A project with no remote skips the push. Everything else holds.
+
+## A family of branches
+
+A large concern can be split over several agents. Each works a part on a child branch cut from one parent branch, in a clone of its own. The parts cover separate plan subtrees and separate code.
+
+When the parts are finished, the user asks a merge agent to bring them together. It merges each child into the parent and the parent back into each child, following [MERGE.md](MERGE.md). This is the one place where an agent merges.
 
 ## Merge commits only
 
@@ -31,7 +37,7 @@ A file edited after its stamp reads as changed once merged. That is correct, bec
 
 Two branches that stamp plans in the same folder both edit one `coverage.json`, and the second one conflicts. So each task running at the same time owns a plan subtree no other task touches.
 
-A conflict on a `coverage.json` means two tasks were given overlapping territory. The file is generated, so it is never edited to resolve the conflict. Report the overlap so the tasks are divided again.
+A conflict on a `coverage.json` means two tasks were given overlapping territory. The file is generated, so it is never edited by hand to resolve the conflict. Report the overlap so the tasks are divided again. Inside a merge pass, [MERGE.md](MERGE.md) says how the scripts rewrite it.
 
 ## One working tree, several agents
 
