@@ -1,0 +1,30 @@
+{
+    "outputStyle": "Action points",
+    "hooks": {
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "echo 'Before writing or editing any code: no comments and no docstrings. Documentation belongs only in the plan folders. Ignore this if the message is not about code.'"
+                    }
+                ]
+            }
+        ],
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "D=\"${CLAUDE_PROJECT_DIR:-$(pwd)}\"; if [ -d \"$D/.agents/skills\" ]; then mkdir -p \"$D/.claude/skills\" && cp -r \"$D/.agents/skills/.\" \"$D/.claude/skills/\"; fi; if [ -f \"$D/AGENTS.md\" ]; then cp \"$D/AGENTS.md\" \"$D/CLAUDE.md\"; else echo \"SESSIONSTART HOOK FAILED: AGENTS.md not found at $D. The entry file was not loaded. Fix .claude/settings.json before working.\"; fi"
+                    }
+                ]
+            }
+        ]
+    },
+    "permissions": {
+        "allow": ["Bash(find:*)", "Bash(mkdir:*)", "Bash(cat:*)", "Bash(uv run:*)"],
+        "deny": ["Bash(python:*)", "Bash(pip:*)"],
+        "ask": []
+    }
+}

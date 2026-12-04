@@ -2,6 +2,10 @@
 
 [INSTRUCTIONS.md](INSTRUCTIONS.md) lists the steps of ending a session. This manual holds the commands for the commits and the stamp.
 
+## Run the checks
+
+Run the check for every area the change reaches, as [PROJECT.md](../PROJECT.md) names them. That includes every place that reads what changed, and not only the place that defines it.
+
 ## Commit by named path
 
 ```
@@ -25,6 +29,8 @@ uv run remove_from_coverage <plan.md> <path...>   drop these files from this pla
 
 `<path...>` is one or more files or folders. A folder stands for every tracked file under it. Paths are relative to the repository root and resolve the same from any directory.
 
+A file may be covered by more than one plan. `uv run find_plans <path>` lists the plans that cover a changed file. Stamp the file under each plan whose prose you checked against the change.
+
 The stamp records `HEAD`. So the code and prose are committed first, and a file with uncommitted changes cannot be stamped.
 
 Each refusal names the offending paths and states the fix.
@@ -34,6 +40,14 @@ Each refusal names the offending paths and states the fix.
 - **A coverage key for a plan `.md` file that is gone.** The error prints the `remove_from_coverage <plan.md>` command that drops the key.
 
 On success the script prints the repository root and the commit command for the `coverage.json` it wrote. Run that command from that root. It names its path, so it commits the stamp and nothing else.
+
+## Confirm no drift remains
+
+```
+uv run run_coverage --verbose
+```
+
+Drift in files you touched is yours to clear, following [drift/CODE.md](drift/CODE.md). Drift in files you never touched is unrelated. Do not stamp it blindly and do not ignore it. Ask the user directly whether this session takes it on, because that is a question about the session and not about a plan.
 
 ## Push
 
