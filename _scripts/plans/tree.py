@@ -70,6 +70,6 @@ def in_scope_files(boundary: dict, repo_root: Path) -> set[str]:
     return {tracked for tracked in git_tracked_files(repo_root, boundary["include"]) if not covered_by(tracked, boundary["exclude"])}
 
 
-def print_commit_hint(coverage_path: Path, repo_root: Path) -> None:
-    rel = posix_relative(coverage_path, repo_root)
-    print(f"next, from {repo_root}:\n  git commit -m 'Stamp coverage' -- {rel}")
+def print_commit_hint(written: Path, repo_root: Path, message: str = "Stamp coverage") -> None:
+    rel = posix_relative(written, repo_root)
+    print(f"next, from {repo_root}:\n  git add {rel}\n  git commit -m '{message}' -- {rel}")

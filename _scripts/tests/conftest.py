@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from plans import add_to_coverage, find_plans, remove_from_coverage, run_coverage, set_boundary
+from plans import add_to_coverage, doc_lint, find_plans, mark_cleaned, remove_from_coverage, run_coverage, set_boundary
+from plans import cleanup_status as cleanup_status_command
 from plans.detector import Report, build_report
 from plans.git import git_repo_root
 
@@ -102,6 +103,34 @@ def run_cov() -> Callable[..., int]:
 def find(capsys: pytest.CaptureFixture[str]) -> Callable[..., tuple[int, str]]:
     def _run(*args: str) -> tuple[int, str]:
         code = find_plans.main(list(args))
+        return code, capsys.readouterr().out
+
+    return _run
+
+
+@pytest.fixture
+def cleanup_status(capsys: pytest.CaptureFixture[str]) -> Callable[..., tuple[int, str]]:
+    def _run(*args: str) -> tuple[int, str]:
+        code = cleanup_status_command.main(list(args))
+        return code, capsys.readouterr().out
+
+    return _run
+
+
+@pytest.fixture
+def mark(capsys: pytest.CaptureFixture[str]) -> Callable[..., tuple[int, str]]:
+    def _run(*args: str) -> tuple[int, str]:
+        code = mark_cleaned.main(list(args))
+        captured = capsys.readouterr()
+        return code, captured.out + captured.err
+
+    return _run
+
+
+@pytest.fixture
+def lint(capsys: pytest.CaptureFixture[str]) -> Callable[..., tuple[int, str]]:
+    def _run(*args: str) -> tuple[int, str]:
+        code = doc_lint.main(list(args))
         return code, capsys.readouterr().out
 
     return _run

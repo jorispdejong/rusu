@@ -312,5 +312,6 @@ The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLO
 - A request that names no plan is placed with [INTAKE.md](INTAKE.md).
 - A drift report too large to work file by file is handled with [drift/LARGE.md](drift/LARGE.md).
 - A parent whose markers or cursor disagree with its child is repaired with [drift/MARKERS.md](drift/MARKERS.md).
+- A cleanup pass has three forms. A recurring run over the tree follows [cleanup/RUN.md](cleanup/RUN.md). A one-off sweep of code and structure follows [cleanup/CODE.md](cleanup/CODE.md). Cleaning the docs of one plan folder follows [cleanup/plan/](cleanup/plan/README.md). `_plans/cleanup.json` is the ledger of the runs. It is generated and never hand-edited.
 - A fresh clone gets its git hooks through [git/WORKFLOW.md](git/WORKFLOW.md), under Setting up a clone.
 - The commands of the project, such as its checks and tests, are in [PROJECT.md](../PROJECT.md).
