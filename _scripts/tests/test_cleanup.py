@@ -28,7 +28,7 @@ def test_never_cleaned_slices_are_dirty(repo, boundary, add_cov, cleanup_status)
     assert "2 never" in out
     assert f"[never] {ROOT}/files" in out
     assert "1 plan(s), 2 covered file(s)" in out
-    assert f"[never] {ROOT}  — docs-only" in out
+    assert f"[never] {ROOT}  - docs-only" in out
 
 
 def test_mark_writes_root_ledger_then_stale_on_code_change(repo, boundary, add_cov, cleanup_status, mark):
@@ -159,7 +159,7 @@ def test_moving_a_doc_out_makes_the_old_slice_stale(repo, boundary, add_cov, cle
     repo.rename(f"{ROOT}/files/ingest.md", f"{ROOT}/files/sub/ingest.md")
     repo.commit("split ingest into a child")
     code, out = cleanup_status("--verbose")
-    assert "[stale" in out and f"{ROOT}/files  —" in out
+    assert "[stale" in out and f"{ROOT}/files  -" in out
     assert f"[never] {ROOT}/files/sub" in out
 
 
@@ -283,13 +283,13 @@ def test_pick_excludes_root_slice_until_areas_are_clean(repo, boundary, add_cov,
     code, out = cleanup_status("--pick")
     assert code == 0
     assert "area: files  (1 dirty slice(s)" in out
-    assert f"[never] {ROOT}  —" not in out
+    assert f"[never] {ROOT}  -" not in out
 
     assert mark(f"{ROOT}/files")[0] == 0
     repo.commit("mark files")
     code, out = cleanup_status("--pick")
     assert "area: (root)" in out
-    assert f"[never] {ROOT}  — docs-only" in out
+    assert f"[never] {ROOT}  - docs-only" in out
 
 
 def test_pick_orders_children_before_parents(repo, boundary, add_cov, cleanup_status):
@@ -386,4 +386,4 @@ def test_docs_only_slice_goes_stale_on_readme_edit(repo, boundary, add_cov, clea
     repo.write(f"{ROOT}/README.md", "# Intent, revised")
     repo.commit("edit root readme")
     code, out = cleanup_status("--verbose")
-    assert f"[stale (1 changed)] {ROOT}  — docs-only" in out
+    assert f"[stale (1 changed)] {ROOT}  - docs-only" in out

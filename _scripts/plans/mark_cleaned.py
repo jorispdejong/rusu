@@ -88,7 +88,7 @@ def reopen(ledger: dict, key: str, folder_rel: str, repo_root: Path) -> int:
     if entry.get("verdict") == DEFERRED_VERDICT:
         raise CoverageError(f"{folder_rel} is deferred; a deferral is lifted with --undefer, not reopened")
     del ledger[key]
-    return close(ledger, repo_root, f"reopened {folder_rel} — it reads never-cleaned again and its old note is discarded")
+    return close(ledger, repo_root, f"reopened {folder_rel} - it reads never-cleaned again and its old note is discarded")
 
 
 def undefer(ledger: dict, key: str, folder_rel: str, repo_root: Path) -> int:
@@ -133,10 +133,10 @@ def close(ledger: dict, repo_root: Path, message: str) -> int:
     pruned = write_ledger(repo_root, ledger)
     for key in pruned:
         if verdicts.get(key) == DEFERRED_VERDICT:
-            print(f"pruned {key!r} — WARNING: this was a DEFERRAL and its folder is gone; the do-not-clean decision is gone with it. If the concern lives on under a new name, defer it again there.")
+            print(f"pruned {key!r} - WARNING: this was a DEFERRAL and its folder is gone; the do-not-clean decision is gone with it. If the concern lives on under a new name, defer it again there.")
         else:
-            print(f"pruned {key!r} — its folder no longer exists, so the entry describes nothing")
-    print(f"{message} — the ledger is the slice's final commit")
+            print(f"pruned {key!r} - its folder no longer exists, so the entry describes nothing")
+    print(f"{message} - the ledger is the slice's final commit")
     print_commit_hint(ledger_path(repo_root), repo_root, "Update cleanup ledger")
     return 0
 

@@ -58,7 +58,7 @@ def run(folder_arg: str) -> int:
     ghosts = [line for md in own_mds for line in ghost_names(md, repo_root, all_tracked, pathspecs)]
     code = [line for py in covered_py for line in comment_lines(py, repo_root)]
 
-    section("broken links (fix them — mark_cleaned refuses these)", links)
+    section("broken links (fix them - mark_cleaned refuses these)", links)
     section("names with no match in the code (drift to true up)", ghosts)
     section("comments/docstrings in covered files (strip; content worth keeping moves to the plan)", code)
     if not (links or ghosts or code):

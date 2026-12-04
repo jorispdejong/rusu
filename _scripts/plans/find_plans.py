@@ -103,7 +103,7 @@ def print_matches(matches: list[PlanMatch], terms: list[str], total: int) -> Non
         for covered_file in match.files[:FILES_SHOWN_PER_PLAN]:
             print(f"  {covered_file}")
         if len(match.files) > FILES_SHOWN_PER_PLAN:
-            print(f"  … {len(match.files) - FILES_SHOWN_PER_PLAN} more")
+            print(f"  ... {len(match.files) - FILES_SHOWN_PER_PLAN} more")
         print()
 
 

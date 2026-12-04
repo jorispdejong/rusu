@@ -67,7 +67,7 @@ def resolve_scan_root(under: str | None, repo_root: Path) -> Path:
 
 
 def print_report(by_area: dict[str, list[Slice]], slices: list[Slice], root_rel: str, verbose: bool) -> None:
-    print(f"{root_rel}: {len(slices)} slice(s) — {counts_line(slices)}")
+    print(f"{root_rel}: {len(slices)} slice(s) - {counts_line(slices)}")
     print()
     for area in sorted(by_area, key=lambda a: (-dirty_count(by_area[a]), a)):
         group = by_area[area]
@@ -112,7 +112,7 @@ def print_work_list(dirty: list[Slice]) -> None:
         for f in s.changed[:CHANGED_SHOWN]:
             print(f"    changed {f}")
         if len(s.changed) > CHANGED_SHOWN:
-            print(f"    … {len(s.changed) - CHANGED_SHOWN} more changed")
+            print(f"    ... {len(s.changed) - CHANGED_SHOWN} more changed")
         for f in s.missing:
             print(f"    missing {f} (covered but gone at HEAD)")
 
@@ -126,7 +126,7 @@ def print_orphans(repo_root: Path) -> None:
 
 def slice_line(s: Slice) -> str:
     kind = "docs-only" if s.doc_only else f"{s.plan_md_count} plan(s), {len(s.covered)} covered file(s)"
-    line = f"[{status_tag(s)}] {s.folder_rel}  — {kind}"
+    line = f"[{status_tag(s)}] {s.folder_rel}  - {kind}"
     note = (s.mark or {}).get("note", "")
     if note and s.deferred_via in (None, s.key):
         line += f"\n    note: {note}"
@@ -135,7 +135,7 @@ def slice_line(s: Slice) -> str:
 
 def status_tag(s: Slice) -> str:
     if s.status == "stale" and s.unresolvable:
-        return "stale (mark unresolvable — its commit is gone from this history)"
+        return "stale (mark unresolvable - its commit is gone from this history)"
     if s.status == "stale":
         missing = f", {len(s.missing)} missing" if s.missing else ""
         return f"stale ({len(s.changed)} changed{missing})"

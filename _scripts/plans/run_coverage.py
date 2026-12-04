@@ -64,12 +64,12 @@ def narrow_report(report: Report, scope_rel: str) -> Report:
 
 def print_result(report: Report, drift_rel: str, verbose: bool) -> None:
     if not report.has_drift:
-        print(f"{report.scope_rel}/: no drift — every covered file is reconciled.")
+        print(f"{report.scope_rel}/: no drift - every covered file is reconciled.")
         return
     plans = len(report.by_md)
     noun = "plan" if plans == 1 else "plans"
     uncovered = f", {len(report.uncovered)} uncovered file(s)" if report.uncovered else ""
-    print(f"{report.scope_rel}/: drift in {plans} {noun}{uncovered} — see {drift_rel}")
+    print(f"{report.scope_rel}/: drift in {plans} {noun}{uncovered} - see {drift_rel}")
     if verbose:
         print(render(report))
 

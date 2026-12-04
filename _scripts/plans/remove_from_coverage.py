@@ -37,7 +37,7 @@ def run(md_arg: str, path_args: list[str]) -> int:
 
     if not md_path.exists():
         if path_args:
-            raise CoverageError(f"{md_path.name} no longer exists on disk; its coverage key can only be dropped whole — re-run with no path arguments to drop it")
+            raise CoverageError(f"{md_path.name} no longer exists on disk; its coverage key can only be dropped whole - re-run with no path arguments to drop it")
         del manifest[md_path.name]
         write_json(coverage_path, {key: manifest[key] for key in sorted(manifest)})
         print(f"dropped the orphaned coverage key for the deleted {md_path.name} -> {coverage_rel}")

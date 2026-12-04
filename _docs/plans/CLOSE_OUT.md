@@ -39,7 +39,7 @@ Each refusal names the offending paths and states the fix.
 - **A file outside the boundary.** The error prints the exact `set_boundary --include` command that widens the boundary. Run it and retry. This is the only time an agent touches the boundary.
 - **A coverage key for a plan `.md` file that is gone.** The error prints the `remove_from_coverage <plan.md>` command that drops the key.
 
-On success the script prints the repository root and the commit command for the `coverage.json` it wrote. Run that command from that root. It names its path, so it commits the stamp and nothing else.
+On success the script prints the repository root and the commands that commit the `coverage.json` it wrote. Run them from that root. They name the path, so they commit the stamp and nothing else.
 
 ## Confirm no drift remains
 

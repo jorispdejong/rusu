@@ -159,13 +159,13 @@ def test_first_add_succeeds_after_seeding_boundary(repo, add_cov, boundary):
     assert "src/a.py" in repo.coverage("_plans/plan-a")["p.md"]
 
 
-def test_success_prints_the_absolute_commit_command(planned, add_cov, capsys):
+def test_success_prints_the_commands_that_commit_the_stamp(planned, add_cov, capsys):
     assert add_cov("_plans/plan-a/p.md", "src/a.py") == 0
 
     out = capsys.readouterr().out
     assert f"next, from {planned.root}" in out
     assert "git commit -m 'Stamp coverage' -- _plans/plan-a/coverage.json" in out
-    assert "git add" not in out
+    assert "git add _plans/plan-a/coverage.json" in out
 
 
 def test_every_named_path_is_stamped_in_one_call(planned, add_cov, capsys):
