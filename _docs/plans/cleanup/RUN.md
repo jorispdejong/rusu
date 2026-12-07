@@ -99,7 +99,7 @@ A reshape that spans several slices is raised once, in the `QUESTIONS.md` of the
 ## Rules that hold throughout
 
 - **Every edit preserves behavior.** A bug is raised with a reproduction.
-- **A reshape is confirmed first, unless it is plainly correct.** Splitting, merging, moving or retiring a plan, and homing uncovered code, go through `QUESTIONS.md`. When in doubt, ask there.
+- **A reshape is confirmed first, unless it is plainly correct.** Splitting, merging, moving or retiring a plan, and homing uncovered code, go through `QUESTIONS.md` when they are a real decision. When in doubt, ask there.
 - **Every commit is pushed, and the pull request belongs to the user,** as [INSTRUCTIONS.md](../INSTRUCTIONS.md) states under Working with git.
 - **Generated files are written by scripts only.** These are `coverage.json`, `boundary.json`, `DRIFT.md` and `cleanup.json`.
 
