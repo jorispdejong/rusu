@@ -4,16 +4,6 @@ This manual covers projects whose database, auth, and row-level security run on 
 
 It is the working guide for schema, RLS, migrations, generated types, and the boundaries through which app and API code reach the database. The project's actual commands live in [PROJECT.md](../../../_docs/PROJECT.md).
 
-## Scope
-
-The Supabase plan owns the shared access surfaces, the schema workflow, and the generated-type workflow. Domain behavior does not move here because it is implemented with Supabase. Each domain contract stays in the plan that owns it.
-
-- Schema, RLS, migrations, generated types, the app and API base helpers, and generic database functions belong to the Supabase plan and this manual.
-- App-side query wrapper contracts are documented in the app-side Supabase plan.
-- API-side shared base contracts are documented in the API-side Supabase plan.
-- API-side table and RPC query modules are documented by the behavior plans that own them.
-- The generated `Database` type is shared across the whole repository. Narrow aliases over it live in one file per concern.
-
 ## Access Layers
 
 App code imports its Supabase helpers from one app-side Supabase folder. The browser and server bases share one `QueryResult<T>` contract. A successful result has `data` and `error: null`. A failed result has `data: null` and a normalized error.
@@ -105,6 +95,6 @@ Both forms are what the formatter produces, so neither is a style choice. Run th
 ## Change Checklist
 
 - For a schema change: update the migration, apply it through the human-run workflow, regenerate the database types, update the per-concern aliases when needed, then update the app and API wrappers and the owning behavior plan.
-- For an app wrapper change: keep the wrapper in the app-side Supabase folder, return `QueryResult<T>`, normalize errors through the shared mapper, and document the wrapper contract in the app-side Supabase plan or the owning plan.
+- For an app wrapper change: keep the wrapper in the app-side Supabase folder, return `QueryResult<T>`, normalize errors through the shared mapper, and document the wrapper contract in the plan that owns it.
 - For an API query change: use the shared base helpers, map database errors into the API's typed error vocabulary when the caller needs domain errors, and document the table or RPC behavior in the plan that owns the operation.
 - When renaming a table, column, view, RPC, enum, or generated alias: search every code root that reaches the database, and the shared type exports, immediately.
