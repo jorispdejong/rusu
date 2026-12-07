@@ -12,7 +12,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     parser = argparse.ArgumentParser(
         prog="set_boundary",
-        description=f"Set the boundary of covered code (the only writer of {PLAN_TREE_DIR}/{BOUNDARY_FILENAME}). Add or drop include/exclude paths. A human/setup step, not part of working a plan.",
+        description=f"Set the boundary of covered code (the only writer of {PLAN_TREE_DIR}/{BOUNDARY_FILENAME}). Add or drop include/exclude paths. Run it when add_to_coverage refuses a file outside the boundary and prints the command, or when setting a project up.",
     )
     parser.add_argument("--include", action="append", default=[], metavar="PATH", help="add a file/dir to the boundary (repeatable)")
     parser.add_argument("--exclude", action="append", default=[], metavar="PATH", help="carve a subtree back out (repeatable)")
