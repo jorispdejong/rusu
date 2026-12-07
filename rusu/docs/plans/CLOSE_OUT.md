@@ -47,7 +47,7 @@ On success the script prints the repository root and the commands that commit th
 uv run run_coverage --verbose
 ```
 
-Drift in files you touched is yours to clear, following [drift/CODE.md](drift/CODE.md). Drift in files you never touched is unrelated. Do not stamp it blindly and do not ignore it. Ask the user directly whether this session takes it on, because that is a question about the session and not about a plan.
+Any drift the report holds is yours to clear, following [drift/CODE.md](drift/CODE.md). That includes drift in files you never touched, because every agent cleans up after the others. Read the plan against the code before stamping, and never stamp blindly.
 
 ## Push
 

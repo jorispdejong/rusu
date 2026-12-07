@@ -59,7 +59,7 @@ TBD.
 
 ## Steps
 
-- [ ] Research solution directions
+No steps yet.
 
 ## Open threads
 

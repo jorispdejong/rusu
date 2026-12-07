@@ -24,6 +24,7 @@ No open threads yet.
 
 The manuals under [\_docs/](_docs/) are the conventions the project starts from. The project owns them. It edits them to fit, and removes the manual of a language or framework it does not use.
 
+- When designing, building or verifying a solution, follow [WORKING.md](_docs/WORKING.md).
 - When writing Python, follow [python/BEST_PRACTICES.md](_docs/python/BEST_PRACTICES.md).
 - When writing or running Python unit tests, follow [python/UNIT_TESTS.md](_docs/python/UNIT_TESTS.md).
 - When checking Python code against real dependencies, follow [python/TEST_SCRIPTS.md](_docs/python/TEST_SCRIPTS.md).

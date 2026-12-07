@@ -224,32 +224,17 @@ When the concern becomes something to build, its place in the tree stays the sam
 
 ## The lifecycle of a plan
 
-A plan is not the same document at the start and the end of its life. It moves along one arc.
+A plan is not the same document at the start and the end of its life. It moves through these states. How a plan is worked from one state to the next is the worker's call.
 
 ### 1. Framed
 
-The plan holds the problem statement, and the approach is `TBD`. The next move is deciding how to approach it: gathering context, research, brainstorming or design.
+The plan holds the problem statement, and the approach is `TBD`.
 
-### 2. Solutioning
-
-A plan folder is designed on the premise that the solution is unknown and is revealed through iterative design, implementation and verification. Solutioning gives the plan a spine to hold on to. The spine is the set of overarching steps that hold true whatever the solution turns out to be. A spine exists when common sense dictates clear steps in the problem. Otherwise there is none, and the approach and steps build up as information emerges.
-
-The scope of solutioning depends on the altitude.
-
-- A high-level or large concern designs the scope split and a robust shape, not the code.
-- A low-level or small concern designs the actual implementation.
-
-### 3. In flight
+### 2. In flight
 
 The approach and the steps evolve together as the plan is worked. A plan folder can be left and picked up by any worker, even in flight, so what is written must be trustworthy. The text holds only facts. Hunches, guesses and opinions stay out, because they steer the next worker before it has started.
 
-- **Design to production-ready, not minimum-viable.**
-- **Design is expensive, effort is cheap.** Agents execute well-defined tasks at little cost. So a decision rests on scope and complexity, never on effort or the quickest win. Ask whether the thing is worth building, and if so, how to build it to be stable, robust and maintainable.
-- **Each proposition is sanity-tested before it is built.** Gather context, research, and write throwaway scripts, to catch anything that would steer the design.
-- **Each implementation is tested and verified.** When to test is the worker's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The project's test commands are in [PROJECT.md](../PROJECT.md).
-- **A bug fix follows one arc:** reproduce, diagnose, fix, confirm the reproduction is gone.
-
-### 4. Finalized
+### 3. Finalized
 
 **A finished plan is its own documentation.**
 
@@ -258,7 +243,7 @@ The approach and the steps evolve together as the plan is worked. A plan folder 
 
 ## The `DRIFT.md`
 
-`rusu/plans/DRIFT.md` exists when code and plans are out of sync. Drift is always resolved. When the file lists a plan you are about to work, reconcile that drift before anything else, following [drift/CODE.md](drift/CODE.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
+`rusu/plans/DRIFT.md` exists when code and plans are out of sync. Drift is always resolved. A session that finds the file reconciles the drift before anything else, following [drift/CODE.md](drift/CODE.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
 
 Drift that cannot be resolved in the session is committed with the file, so another clone can resolve it.
 
@@ -270,12 +255,6 @@ The tree is travelled along its `README.md` files. A README states the concern o
 
 Beyond those, read whatever the work needs: the parent's README, a sibling plan, a supporting doc. There is no fixed reading list and no fixed depth.
 
-**Finding the relevant plans is the first move on any request.**
-
-- **When the code files are known,** run `uv run find_plans <term...>` from `rusu/scripts/`. It maps paths and terms to the plans whose coverage holds them. It is read-only and always safe to run first.
-- **When that turns up nothing,** fall back to plain context gathering.
-- **When it is still unclear,** ask the user where the relevant context lives. This is not a plan question, so it is asked directly.
-
 ## Restructuring
 
 A plan's approach and steps evolve as the work reveals itself. So does its shape. A plan `.md` file grows children and becomes a folder, two siblings turn out to be one concern, a folder's split stops matching the split the code settled on. Every shape in the tree was carved with less information than the agent in front of it has now. A shape that no longer fits its concern is the normal outcome of progress.
@@ -286,14 +265,27 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 - **Leave no trace of the old shape.** Afterwards the tree reads as though it was always this way. No "moved from", no note explaining the split, no memory entry about the reorganization. Coverage travels with the plan `.md` files it belongs to.
 - **A clear, mechanical reshape is yours to make. A reshape that is a real decision is raised in `QUESTIONS.md`.**
 
+## Starting a session
+
+A session starts cold. These moves come first, in this order.
+
+1. **Reconcile drift.** When `rusu/plans/DRIFT.md` exists, all of its drift is reconciled before the request is taken up, whoever caused it. Every agent cleans up after the others.
+2. **Find the plans of the request.**
+    - Run `uv run find_plans <term...>` from `rusu/scripts/`. It maps paths and terms to the plans whose coverage holds them. It is read-only and always safe to run first.
+    - Search the prose of the plan `.md` files for the same terms, because a plan that is the work itself has no coverage.
+    - When no plan holds the request, place it with [INTAKE.md](INTAKE.md).
+3. **Read up and down from the plan.** The `README.md` and `MEMORY.md` of its folder are always read, and beyond those whatever the work needs.
+
 ## Ending a session
 
 The next worker arrives cold and reads only what you leave behind. So the tree is true at the moment you stop.
 
-1. **Set the markers and the cursor** on everything you worked. When a marker changes, update the parent's marker and cursor too. Keep walking up while the change is still visible, and stop at the first parent whose own status is unaffected.
-2. **Fold in what you learned.** Resolved open threads leave the list, and what they settled goes into the Approach. Only a fact that clears the memory bar reaches `MEMORY.md`.
+1. **Update the plan folders.** Set the markers and the cursor on everything you worked. When a marker changes, update the parent's marker and cursor too. Keep walking up while the change is still visible, and stop at the first parent whose own status is unaffected. Resolved open threads leave the list, and what they settled goes into the Approach. Only a fact that clears the memory bar reaches `MEMORY.md`.
+2. **Run the checks** of every area the change reaches, as [PROJECT.md](../PROJECT.md) names them.
 3. **Commit the code and the prose by named path,** with `git commit -- <path...>`. Naming the paths commits those paths and nothing else.
 4. **Stamp coverage as the final commit** when the plan describes code.
+5. **Confirm no drift remains.**
+6. **Push,** when the project has a remote.
 
 The commands and their failure cases are in [CLOSE_OUT.md](CLOSE_OUT.md). Read it before your first commit of a session.
 
@@ -312,7 +304,6 @@ The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLO
 
 ## Situations with their own manual
 
-- A request that names no plan is placed with [INTAKE.md](INTAKE.md).
 - A drift report too large to work file by file is handled with [drift/LARGE.md](drift/LARGE.md).
 - A parent whose markers or cursor disagree with its child is repaired with [drift/MARKERS.md](drift/MARKERS.md).
 - A cleanup pass has three forms. A recurring run over the tree follows [cleanup/RUN.md](cleanup/RUN.md). A one-off sweep of code and structure follows [cleanup/CODE.md](cleanup/CODE.md). Cleaning the docs of one plan folder follows [cleanup/plan/](cleanup/plan/README.md). `rusu/plans/cleanup.json` is the ledger of the runs. It is generated and never hand-edited.

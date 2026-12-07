@@ -66,11 +66,9 @@ In one clone:
 
 1. Check out the parent and pull it fresh.
 2. Run the checks for the touched areas, as [PROJECT.md](../../PROJECT.md) names them.
-3. Run `uv run run_coverage --verbose` from `rusu/scripts/` and resolve the drift the merge caused.
+3. Run `uv run run_coverage --verbose` from `rusu/scripts/` and resolve the drift it reports, as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
 4. Stamp after any edit to a plan. An edit made while resolving lands after the stamp and reads as drift. Commit the resolution, then stamp the touched plans as the final commit, as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
 5. Push the parent.
-
-Drift in files the merge never touched is unrelated. Do not stamp it blindly and do not ignore it. Ask the user directly whether this pass takes it on, as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
 
 Then merge the parent down into each child that is still being worked. In that child's clone, run `git fetch`, `git checkout <child>`, `git merge origin/<parent>` and `git push origin <child>`.
 
