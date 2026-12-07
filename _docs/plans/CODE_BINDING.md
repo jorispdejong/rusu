@@ -37,7 +37,7 @@ Coverage is per file, so a file is the smallest thing that can be flagged. What 
 - A file used by one concern flags only that concern's plan. The agent reading the flag knows the change is theirs to judge.
 - A file holding several unrelated concerns flags every plan covering any of them, on every edit. Most of those flags are false alarms. An agent that keeps meeting false alarms stops reading them carefully.
 
-A poorly modularized codebase trains agents to skim the one signal that protects the plans. When drift reveals such a file, raise it before anything else. Splitting the file so each concern owns its own is ordinary code work. It needs no question, only the coverage pointed at the new files.
+A poorly modularized codebase trains agents to skim the one signal that protects the plans. When drift reveals such a file, split it before anything else. Splitting the file so each concern owns its own is ordinary code work. It needs no question, only the coverage pointed at the new files.
 
 ## Stamping
 

@@ -38,7 +38,7 @@ Steps 2 and 3 run once per place.
 **Choose the form.** The default is a new child plan. Two exceptions apply only on a clear signal.
 
 - **Fold into an existing plan `.md` file,** when the part plainly continues work that file already scopes. It becomes a new step or a note inside that file.
-- **Promote, then add,** when the place is a plan `.md` file that must become a folder to host the part. This is a reshape, and it is confirmed like any other.
+- **Promote, then add,** when the place is a plan `.md` file that must become a folder to host the part. This is a mechanical reshape, and it is yours to make.
 
 When neither clearly applies, it is a new child plan.
 

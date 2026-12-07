@@ -26,9 +26,10 @@ Read the plan and the code. Two cases remain.
 An uncovered file cannot be left alone, because it returns in every report. It either earns a place in a plan or leaves the boundary.
 
 - When an existing plan plainly describes it, cover it under that plan.
-- When it needs a new plan, belongs under a different plan, or should leave the boundary, that reshapes the tree or what the system tracks. Raise it in the `QUESTIONS.md` of the plan folder nearest its concern, and wait for the answer before applying it.
+- When it needs a new plan or belongs under a different plan, and the place is obvious, make that change and cover the file. Place a new plan as [INTAKE.md](../INTAKE.md) describes.
+- When the place is a real decision, or the file should leave the boundary, raise it in the `QUESTIONS.md` of the plan folder nearest its concern, and wait for the answer before applying it.
 
-The same holds for a covered file whose purpose has outgrown its plan. Creating a plan, dropping a plan and moving a file between plans are raised first. Afterwards the coverage follows: a dropped plan's coverage is removed, and a moved file is removed from the old plan and added to the new.
+The same holds for a covered file whose purpose has outgrown its plan. Creating a plan, dropping a plan or moving a file between plans is yours to do when it is plainly correct, and is raised first when it is a real decision. Afterwards the coverage follows: a dropped plan's coverage is removed, and a moved file is removed from the old plan and added to the new.
 
 A file that flags many plans on a change to one concern holds several concerns. Splitting it is code work and needs no question, as [CODE_BINDING.md](../CODE_BINDING.md) explains.
 
