@@ -54,7 +54,7 @@ uv run doc_lint <plan-folder>                          the mechanical floor of a
 A run works on a `cleanup/*` branch off the base branch that [PROJECT.md](../../PROJECT.md) names. Until the user merges it, that branch holds the ledger writes of earlier runs.
 
 - **On an unmerged `cleanup/*` branch:** continue on it.
-- **On the base branch:** check `git branch --list 'cleanup/*'` first. An unmerged cleanup branch holds the last run's ledger, so switch to it and continue. Two branches would clean the same slices and conflict on the ledger. With no cleanup branch, bring the base branch up to date and branch `cleanup/<area>-<date>`.
+- **On the base branch:** check `git branch --list 'cleanup/*'` first. An unmerged cleanup branch holds the last run's ledger, so switch to it and continue. Two branches would clean the same slices and conflict on the ledger. With no cleanup branch, [PROJECT.md](../../PROJECT.md) says who opens one. When an agent may, bring the base branch up to date and branch `cleanup/<area>-<date>`. When only the user may, stop and ask the user directly to open a `cleanup/*` branch.
 - **On any other branch:** someone's task is in flight in this clone. Stop and report.
 
 When `_plans/DRIFT.md` exists, the reconcile step clears its entries for the files of the current slice. The rest waits for its own slices.
