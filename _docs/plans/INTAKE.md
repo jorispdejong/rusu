@@ -48,8 +48,8 @@ The request becomes a new child in the Framed stage.
 
 1. **Add the child to the parent's Plans list** with a `[ ]` marker.
 2. **Create the child.** It is a plan `.md` file, or a plan folder with its `README.md` and `MEMORY.md`. The empty files are in [files/TEMPLATES.md](files/TEMPLATES.md). State What & why from the request: what is asked and why it matters. Leave the Approach as `TBD`.
-3. **Set the first step.** It is usually `[ ] Research solution directions`.
-4. **For a large concern, raise its design forks now.** Write the decisions that must be settled before anyone carves the folder deeper into its `QUESTIONS.md`. Set the research step to `[!]` pointing there and propagate the marker. A large concern earns its questions from its scale, even when its place was never in doubt. A small concern skips this.
+3. **Set the first step of a plan `.md` file.** It is usually `[ ] Research solution directions`. A plan folder gets no step. Its `TBD` Approach says it is not designed yet, and what to research goes under its Open threads.
+4. **For a large concern, raise its design forks now.** Write the decisions that must be settled before anyone carves the folder deeper into its `QUESTIONS.md`. Set the folder's line in the parent's Plans list to `[!]`, with the note that points there, and propagate the marker. A large concern earns its questions from its scale, even when its place was never in doubt. A small concern skips this.
 5. **Point the parent's cursor** at the new child when work goes there next.
 
 **For a split request, link the framed plans to each other.** Each one's What & why names the others as parts of the same request.
@@ -66,4 +66,4 @@ The request becomes a new child in the Framed stage.
 
 ## When you are done
 
-The request lives as a framed plan at each place it belongs. The parent lists it, the cursor points at it when it is next, and it states What & why with a `TBD` Approach and a research step. A small concern's step is `[ ]`. A large concern's step is `[!]`, waiting on the forks raised in its `QUESTIONS.md`.
+The request lives as a framed plan at each place it belongs. The parent lists it, the cursor points at it when it is next, and it states What & why with a `TBD` Approach. A plan `.md` file carries a research step marked `[ ]`. A plan folder carries no step, and its line in the parent is `[!]` while it waits on the forks raised in its `QUESTIONS.md`.
