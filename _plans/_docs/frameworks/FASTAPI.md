@@ -7,13 +7,8 @@ The rules assume an async-first service, FastAPI endpoints, and production deplo
 ## Architecture
 
 - Backend code is async-first. All I/O is non-blocking, as the async rules in the Python manual require.
-- The folder structure reflects domain ownership:
-    - `core/` holds domain behavior.
-    - `interface/` holds the operations the service exposes through one uniform result boundary.
-    - `agent/` holds the agent wrapper, prompts, tools, messages, and streaming.
-    - `api/` holds FastAPI routes and endpoint functions.
-    - `database/` holds the database clients, shared database helpers, and table and RPC query modules.
-    - `utils/` holds utilities shared across domains.
+- Each kind of work has one home. Domain behavior, the operations the service exposes, agent code, route handlers and database access are separate modules.
+- The folders follow the plan tree, as everywhere else. This manual prescribes no folder names.
 
 **Avoid:**
 
@@ -46,20 +41,7 @@ feature_name/
 **Avoid:**
 
 - Broad barrel exports in `__init__.py`.
-- Logic in a subfile that is reusable elsewhere. Move it to `utils/`.
 - A folder that only contains a trivial function. Flatten it.
-
-### Shared utility folders
-
-- A `utils/` folder groups truly shared logic.
-- Its `__init__.py` is empty.
-- Each file has a clear, narrow responsibility.
-
-**Avoid:**
-
-- Barrel exports in `__init__.py`.
-- Files used by only one module.
-- Mixed concerns inside a single file.
 
 ## Import Rules
 
@@ -69,7 +51,7 @@ feature_name/
     ```
 - Imports across packages are absolute:
     ```python
-    from app.core.files.download import download_file
+    from app.files.download import download_file
     ```
 - Parent-relative imports are forbidden:
     ```python
@@ -79,7 +61,7 @@ feature_name/
 ## Endpoint Patterns
 
 - An endpoint validates its input through request models.
-- An endpoint delegates its logic to the core, interface, or database query modules.
+- An endpoint delegates its logic to the modules that own the domain behavior, the exposed operations, or the database queries.
 - An endpoint handles errors consistently, with the pattern below.
 - An endpoint never contains business logic.
 
