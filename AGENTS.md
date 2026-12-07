@@ -1,10 +1,10 @@
 # Project 
 
-Read [\_docs/PROJECT.md](_docs/PROJECT.md).
+Read [rusu/docs/PROJECT.md](rusu/docs/PROJECT.md).
 
 # How to work in this project
 
-Read [\_docs/plans/INSTRUCTIONS.md](_docs/plans/INSTRUCTIONS.md).
+Read [rusu/docs/plans/INSTRUCTIONS.md](rusu/docs/plans/INSTRUCTIONS.md).
 
 Always read the above two files, unless clearly irrelevant.
 
