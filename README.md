@@ -1,6 +1,6 @@
-# Recursive planning
+# Rusu
 
-A repository layout for projects built mostly by AI agents. An agent starts every session with no context. This system stores what an agent needs as a tree of plans, binds each plan to the code it describes, and flags a plan the moment that code changes.
+Rusu is a repository layout for projects built mostly by AI agents. The name is Japanese (留守) for being away from home: the repository is looked after while the developer is away. An agent starts every session with no context. This system stores what an agent needs as a tree of plans, binds each plan to the code it describes, and flags a plan the moment that code changes.
 
 ## What is here
 

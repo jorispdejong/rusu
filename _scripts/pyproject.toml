@@ -1,7 +1,7 @@
 [project]
-name = "recursive-planning-scripts"
+name = "rusu-scripts"
 version = "0.1.0"
-description = "Tooling for the recursive planning system: plan coverage and drift detection"
+description = "Tooling for Rusu: plan coverage and drift detection"
 requires-python = ">=3.12"
 dependencies = []
 

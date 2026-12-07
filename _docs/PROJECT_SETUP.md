@@ -1,6 +1,6 @@
 # Setting up the project
 
-This repository is a fresh copy of the recursive planning system, and no project lives in it yet. This manual sets one up. It is followed once, and its result is a written [PROJECT.md](PROJECT.md).
+This repository is a fresh copy of Rusu, and no project lives in it yet. This manual sets one up. It is followed once, and its result is a written [PROJECT.md](PROJECT.md).
 
 Everything here is asked of the user directly, because no plan exists yet to hold a question.
 
