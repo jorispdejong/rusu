@@ -1,47 +1,22 @@
-# Git workflow
+# Git
 
-[INSTRUCTIONS.md](../INSTRUCTIONS.md) states the git rules. This manual holds the reasoning behind them, the staged-path trap and the setup of a clone. The branch names and the remote of the project are in [PROJECT.md](../../PROJECT.md).
-
-## The shape
-
-An agent works a plan on a task branch off the base branch. It commits its work and pushes every commit. When the branch is ready, the user opens the pull request, reviews it and merges it.
-
-- **The agent** writes the code, updates the plan to match, and stamps its own coverage. It has just done the work, so it knows whether the plan describes the code. It pushes each commit and stops there.
-- **The user** owns the pull request. They merge it, or they request changes and the agent keeps working the branch. Coverage and drift are never the user's job.
-
-So a branch holds a change that is already complete: code, plan and coverage reconciled in pushed commits.
-
-An agent continues on the branch it stands on. `git branch --show-current` names it. [PROJECT.md](../../PROJECT.md) says who opens a new branch.
-
-A project with no remote skips the push. Everything else holds.
-
-## A family of branches
-
-A large concern can be split over several agents. Each works a part on a child branch cut from one parent branch, in a clone of its own. The parts cover separate plan subtrees and separate code.
-
-When the parts are finished, the user asks a merge agent to bring them together. It merges each child into the parent and the parent back into each child, following [MERGE.md](MERGE.md). This is the one place where an agent merges.
-
-## Merge commits only
-
-A stamp is a commit. It stays valid after a merge only when that commit still exists on the base branch.
-
-A merge commit keeps every commit of the branch. Squash and rebase replace them with new commits, so every stamp on the branch points at a commit that is gone, and the whole change reads as drift. So a branch is merged with a merge commit, and an agent never squashes, rebases or force-pushes.
-
-A merge commit adds no drift of its own, because the detector attributes no files to a merge.
+[INSTRUCTIONS.md](../INSTRUCTIONS.md) states the git rules. This manual holds the reasoning behind them, the staged-path trap, the setup of a clone and what a project chooses for itself.
 
 ## Stamp last
 
-A file edited after its stamp reads as changed once merged. That is correct, because the plan was reconciled against an older version of the file. Stamping as the final commit makes the stamp the newest commit that touches each covered file. The branch then lands in sync.
+A stamp records the commit at which a plan and a file agreed. A file edited after its stamp reads as changed, and that is correct, because the plan was checked against an older version of the file. Stamping as the final commit makes the stamp the newest commit that touches each covered file.
 
-## One task per plan subtree
+## Merge commits only
 
-Two branches that stamp plans in the same folder both edit one `coverage.json`, and the second one conflicts. So each task running at the same time owns a plan subtree no other task touches.
+A stamp is a commit. It stays valid only while that commit exists in the history of the branch it lands on.
 
-A conflict on a `coverage.json` means two tasks were given overlapping territory. The file is generated, so it is never edited by hand to resolve the conflict. Report the overlap so the tasks are divided again. Inside a merge pass, [MERGE.md](MERGE.md) says how the scripts rewrite it.
+A merge commit keeps every commit of the branch. Squash and rebase replace them with new commits, so every stamp on the branch points at a commit that is gone, and the whole change reads as drift. So a branch is merged with a merge commit, and nothing is squashed, rebased or force-pushed.
+
+A merge commit adds no drift of its own, because the detector attributes no files to a merge.
 
 ## One working tree, several agents
 
-An agent changes the tree through git only by committing. An uncommitted edit is known only to the agent that made it. A restore of the working tree reverts every uncommitted edit under its path, whoever made it.
+An agent changes the tree through git only by committing, and a commit names its paths. An uncommitted edit is known only to the agent that made it. A restore of the working tree reverts every uncommitted edit under its path, whoever made it.
 
 These are all restores: `git checkout -- <path>`, `git checkout .`, `git restore`, `git reset --hard`, `git clean` and `git stash`. So is any tool that rewrites the tree the same way, such as `git archive` extracted into the working tree.
 
@@ -56,6 +31,33 @@ It shows as a file that is always staged and different, while the working tree m
 It is harmless while every commit names its paths. A plain `git commit` would commit it.
 
 Clear it with `git add <path>` once the working tree holds what should be staged.
+
+## Two changes to one concern conflict in its plan
+
+One agent adds a retry to the file upload. Another adds a size limit to it. They edit different functions of the same code file, so git merges the code without a conflict. Both also rewrote the Approach of `upload.md`, so git reports a conflict there.
+
+Without the plan, nobody would have checked whether the retry and the size limit work together. The conflict in the plan makes someone check. So a conflict in a plan file is normal, and it is never avoided by keeping agents out of each other's plan folders. Whoever merges resolves it, following [MERGE.md](MERGE.md).
+
+Two agents that stamp plans in one folder both write its `coverage.json`, and git reports a conflict on that file too. The file is generated. The scripts write it again after the merge, and nobody edits it by hand.
+
+## What the project chooses
+
+[PROJECT.md](../../PROJECT.md) holds these choices.
+
+- The base branch.
+- The protected branches, which an agent never commits or pushes to.
+- Whether an agent works on a task branch, and who opens one.
+- Who merges a branch: the user, or an agent.
+- The remote, and when an agent pushes.
+
+Every choice works with recursive planning, as long as the stamp is last and merges are merge commits. These are examples.
+
+- An agent commits its work and its stamp on the base branch. Nothing is merged.
+- An agent works on a task branch off the base branch and pushes every commit. The user reviews the branch and merges it.
+- An agent works on a task branch and merges it into the base branch itself when the work is done.
+- Several agents each work a part of one large concern on a child branch, in a clone of their own. A merge brings the parts into their parent branch, following [FAMILY.md](FAMILY.md).
+
+When `PROJECT.md` does not say otherwise, an agent stays on the branch it stands on. `git branch --show-current` names it.
 
 ## Setting up a clone
 

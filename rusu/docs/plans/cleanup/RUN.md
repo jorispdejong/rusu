@@ -51,11 +51,10 @@ uv run doc_lint <plan-folder>                          the mechanical floor of a
 
 ### Setup
 
-A run works on a `cleanup/*` branch off the base branch that [PROJECT.md](../../PROJECT.md) names. Until the user merges it, that branch holds the ledger writes of earlier runs.
+A run commits where [PROJECT.md](../../PROJECT.md) says work is committed.
 
-- **On an unmerged `cleanup/*` branch:** continue on it.
-- **On the base branch:** check `git branch --list 'cleanup/*'` first. An unmerged cleanup branch holds the last run's ledger, so switch to it and continue. Two branches would clean the same slices and conflict on the ledger. With no cleanup branch, [PROJECT.md](../../PROJECT.md) says who opens one. When an agent may, bring the base branch up to date and branch `cleanup/<area>-<date>`. When only the user may, stop and ask the user directly to open a `cleanup/*` branch.
-- **On any other branch:** someone's task is in flight in this clone. Stop and report.
+- **When the project works on the base branch,** the run commits there.
+- **When the project works on task branches,** the run has a branch of its own. An unmerged branch of an earlier run holds that run's ledger writes, so continue on it. A second cleanup branch would clean the same slices again and conflict on the ledger. With no such branch, [PROJECT.md](../../PROJECT.md) says who opens one. When only the user may, stop and ask the user directly to open it.
 
 When `rusu/plans/DRIFT.md` exists, the reconcile step clears its entries for the files of the current slice. The rest waits for its own slices.
 
@@ -63,9 +62,9 @@ A run keeps no campaign folder and no campaign ledger. Where [CODE.md](CODE.md) 
 
 ### Pick
 
-`uv run cleanup_status --pick` prints the run's work list. When the request names a folder, pass it: `uv run cleanup_status --under rusu/plans/agent/skills --pick`. That folder is then the whole area, with its own slice last. The branch is named after it, with slashes as dashes.
+`uv run cleanup_status --pick` prints the run's work list. When the request names a folder, pass it: `uv run cleanup_status --under rusu/plans/agent/skills --pick`. That folder is then the whole area, with its own slice last.
 
-Work the list from top to bottom and stay inside the picked area. One area per run keeps a cleanup branch from colliding with other work in flight.
+Work the list from top to bottom and stay inside the picked area. One area per run keeps the run from colliding with other work in flight.
 
 ### Per slice
 
@@ -100,7 +99,7 @@ A reshape that spans several slices is raised once, in the `QUESTIONS.md` of the
 
 - **Every edit preserves behavior.** A bug is raised with a reproduction.
 - **A reshape is confirmed first, unless it is plainly correct.** Splitting, merging, moving or retiring a plan, and homing uncovered code, go through `QUESTIONS.md` when they are a real decision. When in doubt, ask there.
-- **Every commit is pushed, and the pull request belongs to the user,** as [INSTRUCTIONS.md](../INSTRUCTIONS.md) states under Working with git.
+- **The run pushes and merges only as [PROJECT.md](../../PROJECT.md) says,** as [INSTRUCTIONS.md](../INSTRUCTIONS.md) states under Working with git.
 - **Generated files are written by scripts only.** These are `coverage.json`, `boundary.json`, `DRIFT.md` and `cleanup.json`.
 
 ## When to stop

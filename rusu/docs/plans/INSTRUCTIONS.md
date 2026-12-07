@@ -267,14 +267,14 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 
 ## Starting a session
 
-A session starts cold. These moves come first, in this order.
+A session begins with these steps, in order.
 
 1. **Reconcile drift.** When `rusu/plans/DRIFT.md` exists, all of its drift is reconciled before the request is taken up, whoever caused it. Every agent cleans up after the others.
 2. **Find the plans of the request.**
     - Run `uv run find_plans <term...>` from `rusu/scripts/`. It maps paths and terms to the plans whose coverage holds them. It is read-only and always safe to run first.
     - Search the prose of the plan `.md` files for the same terms, because a plan that is the work itself has no coverage.
     - When no plan holds the request, place it with [INTAKE.md](INTAKE.md).
-3. **Read up and down from the plan.** The `README.md` and `MEMORY.md` of its folder are always read, and beyond those whatever the work needs.
+3. **Read around the plan.** Always read the `README.md` and `MEMORY.md` of its folder. Read the parent's README and the child plans when the work needs them.
 
 ## Ending a session
 
@@ -285,20 +285,20 @@ The next worker arrives cold and reads only what you leave behind. So the tree i
 3. **Commit the code and the prose by named path,** with `git commit -- <path...>`. Naming the paths commits those paths and nothing else.
 4. **Stamp coverage as the final commit** when the plan describes code.
 5. **Confirm no drift remains.**
-6. **Push,** when the project has a remote.
+6. **Push,** when [PROJECT.md](../PROJECT.md) says the project pushes.
 
 The commands and their failure cases are in [CLOSE_OUT.md](CLOSE_OUT.md). Read it before your first commit of a session.
 
 ## Working with git
 
-Several agents share one working tree. These rules keep one agent's work safe from another's.
+Several agents share one working tree. These rules keep one agent's work safe from another's, and keep every stamp valid.
 
 - **Commit only the paths you name.** A plain `git commit` after `git add` carries every staged path, including another agent's.
 - **Never restore the working tree.** `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` all revert uncommitted edits, whoever made them. An agent running one destroys work it cannot see. Read a committed version with `git show HEAD:<path>`.
-- **Push every commit on a task branch right after making it,** when the project has a remote.
-- **Never merge, squash, rebase, force-push or open a pull request.** The pushed commit is where you stop. The user reviews and merges. Squash and rebase rewrite the commits that coverage stamped. The one exception is a merge pass the user asks for, which follows [git/MERGE.md](git/MERGE.md).
-- **Never push or commit to a protected branch.** [PROJECT.md](../PROJECT.md) names them.
-- **Stay in a plan subtree no other in-flight task touches.** Two tasks stamping into one `coverage.json` collide. Report the overlap.
+- **Never squash, rebase or force-push.** Each replaces commits with new ones, and a stamp that points at a replaced commit reads as drift. A branch is merged with a merge commit.
+- **Never commit or push to a protected branch.** [PROJECT.md](../PROJECT.md) names them.
+- **Branch, merge and push only as [PROJECT.md](../PROJECT.md) says.** It states which branch the work happens on, who merges it and when it is pushed. When it gives agents the merge, or the user asks for one, follow [git/MERGE.md](git/MERGE.md).
+- **A merge conflict in a plan file is resolved by rewriting the plan.** Two changes touched one concern, and the plan states what is true with both in place.
 
 The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLOW.md](git/WORKFLOW.md). Read it before your first commit in a repository that is new to you.
 

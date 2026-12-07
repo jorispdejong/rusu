@@ -51,7 +51,7 @@ Any drift the report holds is yours to clear, following [drift/CODE.md](drift/CO
 
 ## Push
 
-Push each commit as [git/WORKFLOW.md](git/WORKFLOW.md) describes.
+Push when [PROJECT.md](../PROJECT.md) says the project pushes, to the remote it names. A project with no remote does not push.
 
 ## A sandboxed shell
 
