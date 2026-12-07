@@ -70,7 +70,7 @@ In one clone:
 4. Stamp after any edit to a plan. An edit made while resolving lands after the stamp and reads as drift. Commit the resolution, then stamp the touched plans as the final commit, as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
 5. Push the parent.
 
-Drift in files the merge never touched is unrelated. Report it to the user and leave it.
+Drift in files the merge never touched is unrelated. Do not stamp it blindly and do not ignore it. Ask the user directly whether this pass takes it on, as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
 
 Then merge the parent down into each child that is still being worked. In that child's clone, run `git fetch`, `git checkout <child>`, `git merge origin/<parent>` and `git push origin <child>`.
 

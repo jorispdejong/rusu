@@ -33,7 +33,7 @@ The allowed structures are:
 
 **A concern's code is grouped by job, following the plan tree.** Folders are named after jobs, never after kinds of file such as `hooks/` or `store/`. A concern splits recursively into child concerns: a folder when it splits further, a file when it is one piece. When in doubt, split. A concern's code path mirrors its plan path in [the plan tree](../../README.md). The one access layer to the database is the exception: it holds every query function, whichever concern's plan covers it. Code stays in the one concern that uses it until another concern depends on it.
 
-**Code is reshaped into job folders as it is touched.** A move is its own commit. It changes files only in their import paths, and each test moves with its source. Type check, tests and coverage are clean after it.
+**Code is reshaped into job folders as it is touched.** A move is its own commit. It changes files only in their import paths, and each test moves with its source. Type check, tests and test coverage are clean after it.
 
 **Avoid:**
 

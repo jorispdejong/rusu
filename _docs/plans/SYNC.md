@@ -142,12 +142,12 @@ Hooks are local to a clone and are not committed. `install_hook` copies them int
 ```toml
 [[staged]]
 name = "format python"
-under = "services/api"
+under = "backend"
 files = '\.py$'
-run = ["uv", "run", "ruff", "format", "--"]
+run = ["uv", "run", "--project", "backend", "ruff", "format", "--"]
 ```
 
-`files` is an expression matched against each staged path. `under` limits the rule to one folder and is optional. `run` is the command, and it receives the matching staged paths as arguments. The rules run in the order written. A rule that fails aborts the commit. The hook re-stages the files a rule rewrote.
+`files` is an expression matched against each staged path. `under` limits the rule to one folder and is optional. `run` is the command, and it receives the matching staged paths as arguments. Every rule runs from the repository root, whatever `under` says, so the command names the project it runs in. The rules run in the order written. A rule that fails aborts the commit. The hook re-stages the files a rule rewrote.
 
 Formatting at commit time keeps formatting out of drift. The committed content is always formatted, so a later format run changes no covered file.
 

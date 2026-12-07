@@ -12,7 +12,7 @@ The project manual names the test commands: [PROJECT.md](../../../_docs/PROJECT.
 
 - **While implementing:** run only the suites related to the files you changed.
 - **A folder or a single file:** run that path only.
-- **Before closing out:** run every suite once, and the coverage report.
+- **Before closing out:** run every suite once, and the test coverage report.
 
 Tests mirror the source path. A source file `src/feature/engine/engine.ts` has its test at `tests/feature/engine/engine.test.ts`. Use `.test.ts` for non-render logic and `.test.tsx` for anything that renders. A workspace package with its own test setup follows the same patterns in that package's `tests/`.
 

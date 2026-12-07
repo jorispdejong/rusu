@@ -79,7 +79,7 @@ Write the way Feynman explains: clearly, plainly and to the point.
 
 The README is orientation. It tells the reader what the plan folder solves and why. It may also give the steps involved and what is next or undecided. A reader travels through the plan folders by reading only the README files.
 
-A README has these sections, and keeps them as the plan evolves: Intent, Plans, Cursor, Open threads and Supporting docs. The empty file is in [files/TEMPLATES.md](files/TEMPLATES.md).
+A README has these sections, and keeps them as the plan evolves: Intent, Plans, Cursor and Open threads. Supporting docs is an optional further section. The empty file is in [files/TEMPLATES.md](files/TEMPLATES.md).
 
 ### Intent
 

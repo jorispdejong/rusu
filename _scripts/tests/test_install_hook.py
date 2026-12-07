@@ -80,3 +80,11 @@ def test_post_commit_never_rewrites_a_commit():
     text = (HOOKS_DIR / "post-commit").read_text(encoding="utf-8")
     assert "commit --amend" not in text
     assert "git add" not in text
+
+
+def test_help_installs_nothing(repo, sources, capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        install_hook.main(["--help"])
+    assert exit_info.value.code == 0
+    assert "usage: install_hook" in capsys.readouterr().out
+    assert not (repo.root / ".git" / "hooks" / "pre-commit").exists()

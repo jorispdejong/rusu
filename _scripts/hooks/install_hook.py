@@ -1,3 +1,4 @@
+import argparse
 import shutil
 import stat
 import subprocess
@@ -15,6 +16,11 @@ SOURCE_DIR = Path(__file__).resolve().parent
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    argparse.ArgumentParser(
+        prog="install_hook",
+        description="Copy the pre-commit and post-commit hooks into this clone's hooks folder. It replaces a hook that carries this system's marker and refuses to replace one that does not.",
+    ).parse_args(argv)
     try:
         hooks_dir = git_hooks_dir(git_repo_root())
         hooks_dir.mkdir(parents=True, exist_ok=True)
