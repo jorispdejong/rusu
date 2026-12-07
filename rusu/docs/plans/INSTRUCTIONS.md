@@ -42,7 +42,7 @@ rusu/plans/
 
 `rusu/plans/` is itself the root plan. Its `README.md` is the entry point of the whole tree.
 
-A plan `.md` file is one of two kinds. It either describes code, or it is the work itself, such as research, a design or something done in the world. Both kinds live side by side in the tree. A plan with a `coverage.json` entry describes code and follows [CODE_BINDING.md](CODE_BINDING.md). A plan that is the work itself follows [CLAIMS.md](CLAIMS.md).
+A plan `.md` file is one of two kinds. It either describes code, or it is the work itself, such as research, a design or something done in the world. Both kinds live side by side in the tree. A plan with a `coverage.json` entry describes code and follows [CODE_BINDING.md](CODE_BINDING.md). A plan that is the work itself has no entry, and [its own section](#a-plan-that-is-the-work-itself) holds what differs for it.
 
 A well-structured plan folder forces a concern to be split into its parts, which makes it modular. That forces the code to be modular too. So the plan tree and the code tree mirror each other, and deviating from this is the exception. The opposite is also true. An ill-structured plan folder leads to ill-structured code. Structuring a concern well is very important.
 
@@ -213,11 +213,14 @@ At the very bottom are the code files. They are the raw implementation and the f
 
 Some plans describe no code. The plan `.md` file is then the artifact: the research, the design or the argued position. Nothing verifies it but its sources.
 
+It has no entry in a `coverage.json`, so it is never stamped and never appears in `DRIFT.md`. `find_plans` reads coverage and does not find it, so search the plan prose instead.
+
 - **Facts are sourced, inference is marked, and assumptions stay visible.** A reader never has to guess which one a sentence is.
-- **The plan's `_docs/` folder holds the sources it reasons from, and never its conclusions.**
+- **The plan's `_docs/` folder holds the sources it reasons from, and never its conclusions.** A plan that kept its conclusions there would cite itself as evidence.
+- **A named part is checked by hand.** Nothing flags a renamed part or a dropped numbered item. Whoever changes a name checks every use of it against its current definition.
 - **The plan is finished when the artifact stands on its own.**
 
-The detail is in [CLAIMS.md](CLAIMS.md). Read it before working a plan of this kind.
+When the concern becomes something to build, its place in the tree stays the same. Its plan `.md` files gain coverage as the code lands, and [CODE_BINDING.md](CODE_BINDING.md) applies to them from then on.
 
 ## The lifecycle of a plan
 
@@ -251,7 +254,7 @@ The approach and the steps evolve together as the plan is worked. A plan folder 
 **A finished plan is its own documentation.**
 
 - A plan that describes code reads as a specification. If the code vanished and every marker flipped to `[ ]`, the code could be rewritten from the plan without losing any behavior. It states the contract the code satisfies and does not catalog files. The bar is in [CODE_BINDING.md](CODE_BINDING.md).
-- A plan that is the work itself stands on its own. The bar is in [CLAIMS.md](CLAIMS.md).
+- A plan that is the work itself stands on its own. A cold reader gets the frame, the method, the conclusions and the open uncertainty from the file.
 
 ## The `DRIFT.md`
 
