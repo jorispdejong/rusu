@@ -8,7 +8,7 @@ The project's exact test commands are in the [project manual](../../../_docs/PRO
 
 - **While implementing, run the folder that mirrors the code being changed.** The test folder mirrors the source folder path for path, so a change in one source folder is checked by running its mirrored test folder.
 - **Before closing out, run everything once.** It is the only run that sees a break in a domain other than the one being changed.
-- **Before a branch is merged, run for real any tests that skip inside the agent sandbox and cover what the branch changes.** Run them outside the sandbox. That run fails instead of skipping when a dependency cannot start, and every test must pass. An agent that cannot leave the sandbox says in its report that this run is still owed.
+- **Before closing out, run for real any tests that skip inside the agent sandbox and cover what the session changed.** Run them outside the sandbox. That run fails instead of skipping when a dependency cannot start, and every test must pass. An agent that cannot leave the sandbox says in its report that this run is still owed.
 - **Read failures from one run.** Leave out `-x` and do not pipe the output through `tail`. The report already lists every failing test, and cutting it off costs a second run.
 - **Rerun a failure by naming its file.** After a plain pytest run, `pytest --lf` reruns only what failed.
 - **Run in a single process when a flag needs it.** `--pdb` and `-s` need one process, so with `pytest-xdist` pass `-n 0`.
