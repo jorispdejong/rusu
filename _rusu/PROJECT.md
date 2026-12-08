@@ -14,7 +14,7 @@ A change to how this repository itself writes Python goes into `_rusu/convention
 
 ### Code files hold only code
 
-A plan is bound to the code it describes and is flagged when that code changes. A comment is bound to nothing, so it stays as it was when the code around it moves on. Everything about the code is therefore written in the plan folders, and a code file holds no comment and no docstring.
+Code files are for code, and the plan folders are for documentation. A plan is bound to the code it describes and is flagged when that code changes. A comment is bound to nothing, so it is one more place where information goes stale. A code file therefore holds no comment and no docstring.
 
 These all break the rule, and each looks normal.
 
@@ -35,7 +35,7 @@ A manual, a script, a prompt snippet or a root file of the engine is edited unde
 
 The manuals, the hooks and the commands all name `_rusu/engine/`, because that is where the engine sits in a project. That makes the installed copy look like the place to edit. "Fix the typo in `_rusu/engine/docs/plans/INSTRUCTIONS.md`" is the wrong action. The same fix in `engine/docs/plans/INSTRUCTIONS.md` is the right one, also for a change of one word.
 
-An install copies `engine/docs/`, `engine/scripts/` and `engine/prompts/` to `_rusu/engine/`, and the files under `engine/root/` to the repository root. An install that changed a git hook is followed by `uv run install_hook` from `_rusu/engine/scripts/`. When the source is installed is the user's call. Ask the user before installing.
+An install copies `engine/docs/`, `engine/scripts/` and `engine/prompts/` to `_rusu/engine/`, and the files under `engine/root/` to the repository root. An install that changed a git hook is followed by `uv run install_hook` from `_rusu/engine/scripts/`. The source is installed only when the user asks for it. Installing after an engine change because the installed copy is now behind is the wrong action.
 
 ## Git
 

@@ -2,7 +2,7 @@
 
 Every session holds this rule, so a project states it in full in its project manual and not behind a line that links to a file.
 
-Code files hold only code. Everything about the code is written in the plan folders.
+Code files hold only code. Everything about the code is written in the plan folders. A comment is one more place where information goes stale.
 
 - **Never** write a comment that says what the code does. If the code is unclear, fix the naming or split the function.
 - **Never** write a section or banner comment. A file that needs signposting is a file that needs splitting.

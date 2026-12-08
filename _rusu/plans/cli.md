@@ -8,7 +8,7 @@ The way a project receives the engine and keeps it current. This covers the firs
 
 ## What exists
 
-The installed copy of the engine in this repository is made by hand, by copying `engine/` to `_rusu/engine/` and the root files to the root. An engine edit reaches the installed copy only when someone copies it again.
+The installed copy of the engine in this repository is made by hand, by copying `engine/` to `_rusu/engine/` and the root files to the root. An engine edit reaches the installed copy only when someone copies it again, and that happens only when the user asks for it.
 
 ## What is missing
 
@@ -26,4 +26,4 @@ No steps yet.
 
 - Whether a project starts with a command line tool or a one-line download.
 - The entry file and the hook files at the root hold a project's own lines beside the engine's. An install has to keep them.
-- When this repository installs its own engine again: by hand, on each change, or on a release.
+- Whether this repository installs its own engine on each change or on a release, once a command does the copy.
