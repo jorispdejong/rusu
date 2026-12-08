@@ -14,7 +14,7 @@ The session states the system an agent works in, and leaves the work to the agen
 
 **Leaving.** The tree is true at the moment the agent stops. The plan folders are updated, and the checks of the project pass. The code and the prose are committed by named path. Coverage is stamped as the final commit, and the agent confirms that no drift remains.
 
-**Git.** Recursive planning needs a few rules from git, and the session holds them. A stamp comes after the commit it records. A branch is merged with a merge commit, because a replaced commit invalidates its stamps. A commit names its paths, because the index is shared. The working tree is never restored. A conflict in a plan file is resolved by rewriting the plan. Everything else is the project's choice, and its project manual states it: the base branch, the protected branches, task branches, who merges, and when work is pushed.
+**Git.** Recursive planning needs a few rules from git, and the session holds them. Every other choice about git is the project's, and its project manual states it.
 
 **Hooks.** A session-start hook copies `AGENTS.md` and the skills to where each agent tool reads them. A prompt hook points the agent at the conventions before it writes code.
 
@@ -31,7 +31,7 @@ No cursor yet.
 
 # Open threads
 
-- A project adds its own lines to the entry file and its own settings to the hook files. How an install keeps them is open.
+No open threads yet.
 
 # Supporting docs
 

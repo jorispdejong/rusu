@@ -17,17 +17,13 @@ The project values live in two places, and a value lives in one of them only.
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
 
-A new project receives two files beside each other at the top of its `_rusu/` folder. One is a blank project manual, which says the project is not set up and points at the other. The other is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project and how to write the answers down. Neither file is part of the engine, because they exist only until a project is set up.
-
 ## What is missing
 
-The setup manual itself, and a blank project manual with a place for every choice a project makes about git. [git.md](session/git.md) names the choices. Neither has a source in this repository.
-
-A blank project manual with a place for every choice a project makes about git. [git.md](session/git.md) names the missing ones.
+The setup manual. A blank project manual with a place for every choice a project makes about git, which [git.md](session/git.md) names.
 
 ## Approach
 
-TBD.
+A new project receives two files beside each other at the top of its `_rusu/` folder. One is a blank project manual, `PROJECT.md`, which says the project is not set up and points at the other. The other is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project. It also says how to write the answers down. Neither file is part of the engine, because they exist only until a project is set up.
 
 ## Steps
 

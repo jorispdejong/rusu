@@ -6,9 +6,9 @@ Part of [the engine](README.md).
 
 The manual that tells an agent how to write any text another agent reads cold to know how to act, such as a manual, a convention, a skill or a prompt.
 
-## What exists
+The instructions of a project are written and rewritten by agents. An agent that writes one holds the whole context of its task, and the agent that reads it holds none. A list of steps ends at the first case its writer did not foresee. An agent with no limits cannot be trusted. A wrong instruction reads exactly like a right one.
 
-The instructions of a project are written and rewritten by agents. An agent that writes one holds the whole context of its task, and the agent that reads it holds none. A list of steps ends at the first case its writer did not foresee. An agent with no limits cannot be trusted. And a wrong instruction reads exactly like a right one.
+## What exists
 
 The manual is `HOW_TO_WRITE_INSTRUCTIONS.md` in the manuals of the engine. It treats writing an instruction as designing a box. The rules are the walls, and inside them the agent moves freely. The wording is the small part.
 
@@ -24,7 +24,7 @@ The manual has one section per part of that design, and each section ends with a
 
 ## What is missing
 
-A moment at which an agent is sent to the manual. A way to test whether the manual works.
+A moment at which an agent is sent to the manual. A tie from the manual to the other parts of `_rusu/` that write instructions, such as the setup of a new project and the writing of a convention. A way to test whether the manual works.
 
 ## Approach
 

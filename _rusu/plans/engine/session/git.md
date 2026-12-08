@@ -33,7 +33,3 @@ These are choices of one project, and its project manual holds them: the base br
 - `git/FAMILY.md` merges several child branches into their parent. It runs only when the user asks. Its confirmations are asked of the user directly, and each merge in it follows the merge manual.
 
 The manuals explain a rule with a worked example, such as a retry and a size limit added to one upload.
-
-## Open threads
-
-- The blank project manual has a place for the base branch, the protected branches, the remote and who opens a task branch. It has none for whether work uses task branches, who merges, when work is pushed, or a family of branches.

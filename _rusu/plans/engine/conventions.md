@@ -8,16 +8,16 @@ The place a project keeps its own instructions on how it is built, and the way a
 
 ## What exists
 
-A plan says what a part of the repository is and why. A convention says how it is built, such as how Python is written, how a screen is designed or how work is tracked. Some conventions reach outside the repository, to a design tool, an issue tracker or the remote.
+A convention says how a part of the repository is built, such as how Python is written, how a screen is designed or how work is tracked. Some conventions reach outside the repository, to a design tool, an issue tracker or the remote.
 
-The project manual is `_rusu/PROJECT.md`, at the top of the folder. `AGENTS.md` sends every session to it and to the agent manual. A convention reaches an agent in one of these ways.
+A convention reaches an agent through [the project manual](project-manual.md), in one of these ways.
 
 - **Stated in full in the project manual.** Every session reads that file, so the rule is in front of the agent with no link to follow. This is for a rule every session holds, such as the rule against comments in code.
 - **Behind a line in the project manual.** The convention is one file in the flat folder `_rusu/conventions/`. Its line names the moment to read it and links to the file. This is for a rule that matters only in some work, such as how one framework is used.
 
 The test is whether an agent that never opens the file does harm. When it does, the rule is stated in full. A rule behind a link is broken by every reader who skips the link.
 
-The lines are prose, and no tooling fires them. The prompt hook tells the agent, before it writes code, to hold the rules the project manual states and to read each convention it lists for that code.
+The lines are prose, and no tooling fires them. The prompt hook of [entry-files.md](session/entry-files.md) sends the agent to them before it writes code.
 
 The conventions are a living set. A part of the stack that arrives brings its conventions, and a part that leaves takes them out.
 
@@ -25,7 +25,7 @@ A `_docs/` folder inside a plan folder holds material for that one plan and no c
 
 ## What is missing
 
-A manual in the engine that states how a convention is written into a project.
+A manual in the engine that states how a convention is written into a project. A moment at which an agent is sent to that manual, such as the setup of a new project, the arrival of a part of the stack, or a rule the developer tells the agent to remember.
 
 ## Approach
 
@@ -35,7 +35,7 @@ Writing has these outcomes. A file and its line are added. An existing file is r
 
 When a new rule contradicts an existing convention, the agent judges which one holds and carries out the rewrite itself. When it is unclear which rule wins, the agent asks the user.
 
-The engine does not sort conventions into kinds. The project manual is the one fixed piece, because the engine points at it by name.
+To the engine every convention is of one kind. The project manual is the one fixed piece, because the engine points at it by name.
 
 ## Steps
 

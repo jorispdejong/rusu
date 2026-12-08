@@ -11,9 +11,11 @@ When each project invents these for itself, they differ per project and decay wi
 The engine is the fixed part of Rusu. It is the same in every project, and a project does not edit it. It has these parts.
 
 - **Recursive planning** stores what a project knows as a tree of plans, binds each plan to the code it describes, and flags a plan when that code changes.
-- **The session** states how an agent enters the project and how it leaves. It says nothing about the work in between.
+- **The session** states how an agent enters the project and how it leaves.
 - **The manual on how to write instructions** lets any agent write or rewrite an instruction of a project well.
 - **The conventions mechanism** gives a project one place for its own instructions and one way to find them.
+- **The project manual** is the one place for the values that differ per project.
+- **The prompt snippets** are requests a user pastes into a session to steer it.
 
 The source of the engine is the `engine/` folder at the repository root. It holds the manuals, the scripts with their tests, the prompt snippets, and a folder that mirrors the root of a project. That last folder is the source of the entry file, the skills and the hooks, because the agent tools look for them at the root.
 
@@ -32,14 +34,12 @@ A link or a path inside the engine is written for the installed position, `_rusu
 
 # Cursor
 
-[project-manual.md](project-manual.md) waits on the setup manual a new project receives. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) each wait on a design with the user. [prompts.md](prompts.md) waits on the user's pruning.
+[project-manual.md](project-manual.md) is next, with the setup manual and the blank project manual a new project receives. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) are next with it. The open work of each is to integrate it into `_rusu/` and to send an agent to it at the right moment. That work ties in with the setup of a new project. [prompts.md](prompts.md) waits on the user's pruning.
 
 # Open threads
 
 - The manuals folder of the engine and the plan tree both carry the word plans. One holds the manuals of the plan system and the other holds the plans.
-
 - The folders inside `engine/` are split by kind of file, and this plan tree is split by part. Which shape the source takes is open.
-- The engine carries no version, so an installed copy cannot be compared with the source.
 - From the source folder, a link to the project manual or the plan tree points at nothing.
 
 # Supporting docs

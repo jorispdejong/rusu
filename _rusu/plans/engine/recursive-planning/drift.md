@@ -22,9 +22,9 @@ A file under an exclude is skipped and its stamp is kept, so removing the exclud
 
 `run_coverage` judges the whole tree and refreshes `_rusu/plans/DRIFT.md`. The file is written when there is drift and deleted when there is none. It groups the findings per plan, lists the uncovered files last, and opens with a pointer to the manual that reconciles it.
 
-With a folder inside the tree as its argument, the command still refreshes the one report for the whole tree. It narrows its printed result and its exit code to the plans under that folder. The command prints one line, and exits non-zero when it finds drift in its scope.
+With a folder inside the tree as its argument, the command still refreshes the one report for the whole tree. It narrows its printed result and its exit code to the plans under that folder. The command prints one line, and exits non-zero when it finds drift in its scope. `--verbose` also prints the findings in its scope, when there are any.
 
-The report is written to a sibling temporary file and moved into place. It is not ignored by git. Drift is resolved where it appears, and the file is committed only when drift waits on an answer, so another clone can resolve it.
+The report is written to a sibling temporary file and moved into place. It is not ignored by git, because drift that waits on an answer is committed with it, as [reconciling.md](reconciling.md) states.
 
 ### Reading history
 

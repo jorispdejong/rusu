@@ -6,7 +6,7 @@ A project that is not this repository has no way to receive the engine. Nothing 
 
 The files a new project starts with have no source. They are the blank project manual, the setup manual and the blank root plan. [engine/project-manual.md](../engine/project-manual.md) says what the first two are.
 
-In this repository the installed copy of the engine is made by hand, by copying `engine/` to `_rusu/engine/` and the root files to the root. An engine edit reaches the installed copy only when someone copies it again, and that happens only when the user asks for it.
+In this repository an install of the engine is a copy made by hand.
 
 ## Approach
 

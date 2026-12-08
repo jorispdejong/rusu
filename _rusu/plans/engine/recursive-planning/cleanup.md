@@ -39,9 +39,11 @@ A slice with no entry reads as never cleaned. The ledger describes the current t
 
 ### Reading the state
 
-`cleanup_status` prints the state of every slice, grouped by area. An area is a top-level folder of the plan tree, and the root folder's own slice belongs to no area. `--under <folder>` limits the scan to one folder of the tree.
+A slice is in one of these states: never cleaned, stale, clean or deferred.
 
-`--pick` prints the work list of one area, deepest folders first, so a child comes before its parent and the order is the same on every run. Over the whole tree it chooses the area. With `--under`, the named folder is the area.
+`cleanup_status` prints how many slices are in each state, over the whole scan and per area. An area is a top-level folder of the plan tree, and the root folder's own slice belongs to no area. The areas with the most slices that are never cleaned or stale come first. `--verbose` also lists every slice under its area. `--under <folder>` limits the scan to one folder of the tree.
+
+`--pick` prints the work list of one area. The list holds the slices that are never cleaned or stale, in reverse order of their paths, so a child comes before its parent and the order is the same on every run. Over the whole tree it chooses the area with the most such slices, and the root folder's slice only when no area has one. With `--under`, the named folder is the area.
 
 ### Marking
 

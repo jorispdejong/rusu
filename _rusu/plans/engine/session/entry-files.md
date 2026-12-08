@@ -19,4 +19,3 @@ Both hooks are stated once per agent tool, in `.claude/settings.json` and in `.c
 ## Open threads
 
 - Whether the second agent tool reads the skills folder itself or needs a copy of its own.
-- The settings file at the root of this repository also selects an output style and holds permission lists. Those are this repository's own and have no source in the engine.

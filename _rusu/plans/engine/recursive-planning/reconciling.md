@@ -8,7 +8,7 @@ The manuals an agent follows when plans and code, or a parent and its child, no 
 
 ## Approach
 
-Drift is always resolved, and it is resolved where it appears. A session that finds a drift report reconciles all of it before any other work, whoever caused it.
+Drift is always resolved, and it is resolved where it appears. When a session reconciles, that step is part of [the session](../session/README.md).
 
 - `drift/CODE.md` is the reconcile loop. It covers reading the report, bringing a plan and its code back into agreement, giving a file no plan covers a home, the commands, and confirming that the drift is gone. Drift that waits on an answer in `QUESTIONS.md` stays, and the report is committed with it so another clone can resolve it. The report is committed in no other case.
 - `drift/LARGE.md` is for a report of dozens of plans across unrelated concerns. Reconciling such a report file by file can miss a change that cuts across all of it. So the whole report is swept first, and it is reconciled in groups carved from that sweep.

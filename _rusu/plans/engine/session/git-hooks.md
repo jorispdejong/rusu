@@ -26,7 +26,7 @@ Only regular files that exist on disk are handed to a rule. A symlink and a dele
 
 Several agents commit in one working tree. Git holds no lock on the index while a pre-commit hook runs, so another process can stage or unstage a path mid-commit, and git would capture it.
 
-The hook records the whole index on entry. After the rules ran, it stages again only the files a rule rewrote. Staging the whole set again would bring back a path another process had unstaged. On exit the hook builds the index it was entitled to produce, which is the entry index with only the rewritten files' content swapped in. When the real index differs by one entry, the commit is aborted and the index is left as it stands. So no staging is lost, and the message names the paths another process wrote.
+The hook records the whole index on entry. After the rules ran, it stages again only the files a rule rewrote. Staging the whole set again would bring back a path another process had unstaged. On exit the hook builds the index it was entitled to produce, which is the entry index with only the rewritten files' content swapped in. When the real index differs from it in even one entry, the commit is aborted and the index is left as it stands. So no staging is lost, and the message names the paths another process wrote.
 
 The hook's work is batched, because starting a process is slow on Windows. One temporary folder, one `git hash-object` call and one `awk` pass serve every staged file.
 
