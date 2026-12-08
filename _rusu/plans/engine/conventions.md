@@ -4,7 +4,7 @@ Part of [the engine](README.md).
 
 ## Scope
 
-The place a project keeps its own instructions on how it is built, and the way an agent finds and changes them. The templates a convention can start from belong to [library.md](../library.md).
+The place a project keeps its own instructions on how it is built, and the way an agent finds and changes them. The templates a convention can start from belong to [the library](../library/README.md).
 
 ## What exists
 

@@ -21,14 +21,13 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 # Plans
 
 - [~] [engine/](engine/README.md) -> the part of Rusu that is the same in every project
-- [~] [library.md](library.md) -> the templates a project starts a convention from
-- [ ] [cli.md](cli.md) -> the way a project receives the engine and keeps it current
-- [ ] [design-step.md](design-step.md) -> the rule that a screen is researched and drawn before it is built
+- [~] [library/](library/README.md) -> the templates a project starts a convention from
+- [ ] [cli/](cli/README.md) -> the way a project receives the engine and keeps it current
 - [ ] [website/](website/README.md) -> a public face for Rusu
 
 # Cursor
 
-[cli.md](cli.md), [design-step.md](design-step.md) and [website/](website/README.md) are framed and not designed. Inside [engine/](engine/README.md), the setup of a new project and the prompt snippets are the open work.
+[cli/](cli/README.md) and [website/](website/README.md) are framed and not designed. Inside [engine/](engine/README.md), the setup of a new project and the prompt snippets are the open work.
 
 # Open threads
 
