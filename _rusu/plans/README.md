@@ -32,7 +32,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Open threads
 
-- The project manual of this repository is the blank one. [cli.md](cli.md) holds where a blank one comes from.
+- The project manual of this repository names no protected branch and says nothing on who merges or when work is pushed.
 
 # Supporting docs
 

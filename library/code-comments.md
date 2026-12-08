@@ -1,5 +1,7 @@
 # Comments and docstrings in code
 
+Every session holds this rule, so a project states it in full in its project manual and not behind a line that links to a file.
+
 Code files hold only code. Everything about the code is written in the plan folders.
 
 - **Never** write a comment that says what the code does. If the code is unclear, fix the naming or split the function.

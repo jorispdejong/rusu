@@ -12,7 +12,7 @@ The engine is the same in every project, so it names no branch, no command and n
 
 The project values live in two places, and a value lives in one of them only.
 
-- **`PROJECT.md`** in the conventions folder holds what an agent reads: what the project is, its branches and remote, its tools per language, the check to run per area, a pointer to the rules at commit time, and what the project keeps outside the boundary.
+- **`PROJECT.md`** in the conventions folder holds what an agent reads: what the project is, the rules every session holds, its branches and remote, its tools per language, the check to run per area, a pointer to the rules at commit time, and what the project keeps outside the boundary.
 - **`_rusu/project.toml`** holds what a script reads, which is the staged-file rules. [git-hooks.md](session/git-hooks.md) owns its format. The project manual points at it.
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.

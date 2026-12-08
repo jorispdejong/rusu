@@ -310,4 +310,4 @@ The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLO
 - A cleanup pass takes one of these forms. A recurring run over the tree follows [cleanup/RUN.md](cleanup/RUN.md). A one-off sweep of code and structure follows [cleanup/CODE.md](cleanup/CODE.md). Cleaning the docs of one plan folder follows [cleanup/plan/](cleanup/plan/README.md). `_rusu/plans/cleanup.json` is the ledger of the runs. It is generated and never hand-edited.
 - A fresh clone gets its git hooks through [git/WORKFLOW.md](git/WORKFLOW.md), under Setting up a clone.
 - The commands of the project, such as its checks and tests, are in [PROJECT.md](../../../conventions/PROJECT.md).
-- The conventions of the project, such as how its code is written, are listed in [PROJECT.md](../../../conventions/PROJECT.md). Each line there names the moment to read one.
+- The conventions of the project, such as how its code is written, are in [PROJECT.md](../../../conventions/PROJECT.md). A rule every session holds is stated there in full. Every other convention has a line there that names the moment to read it.
