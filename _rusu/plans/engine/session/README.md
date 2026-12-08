@@ -20,14 +20,20 @@ The session states the system an agent works in, and leaves the work to the agen
 
 # Plans
 
+- [x] [entry-files.md](entry-files.md) -> the entry file and the hooks that put an agent into the system
+- [x] [entering-and-leaving.md](entering-and-leaving.md) -> the manuals for placing a request and for closing out
+- [x] [git.md](git.md) -> what recursive planning needs from git, what a project chooses, and the merge manuals
 - [x] [git-hooks.md](git-hooks.md) -> the hook installer, the staged-file rules and the index guard of the pre-commit hook
 
 # Cursor
 
-The entry file, the session hooks and the session manuals have no plan that covers them.
+No cursor yet.
 
 # Open threads
 
-- The blank project manual has no place for task branches, who merges, and when work is pushed.
-- Whether the second agent tool reads the skills folder itself or needs a copy of its own.
 - A project adds its own lines to the entry file and its own settings to the hook files. How an install keeps them is open.
+
+# Supporting docs
+
+- To see a session from entering to leaving, open [session.html](_docs/session.html) in a browser.
+- To see what recursive planning needs from git and what a project chooses, open [git.html](_docs/git.html) in a browser.

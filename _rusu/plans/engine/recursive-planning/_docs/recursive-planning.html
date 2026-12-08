@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recursive planning</title>
+<style>
+    :root {
+        --bg: #f6f5f1;
+        --ink: #23262b;
+        --muted: #6d7178;
+        --frame: #c9c6bd;
+        --panel: #ffffff;
+        --core: #dbe8f7;
+        --core-line: #3f78b8;
+        --defaults: #dcefdc;
+        --defaults-line: #3d8a4a;
+        --project: #fbe6c8;
+        --project-line: #c07a17;
+        --root: #e9e7e0;
+        --mold: #b0407a;
+        --agent: #6d4fc4;
+        --bad: #c8453b;
+        --person: #24878a;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #17191c;
+            --ink: #e7e8ea;
+            --muted: #9aa0a8;
+            --frame: #3b3f45;
+            --panel: #1f2226;
+            --core: #1e3550;
+            --core-line: #6ea8e6;
+            --defaults: #1f3d25;
+            --defaults-line: #6cc47b;
+            --project: #4a3413;
+            --project-line: #e2a548;
+            --root: #2a2d32;
+            --mold: #e77bb0;
+            --agent: #a78bfa;
+            --bad: #f0685e;
+            --person: #5cc9c4;
+        }
+    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+    svg { display: block; width: 100%; max-width: 1240px; height: auto; margin: 12px auto 56px; }
+    h1, h2 { max-width: 1240px; margin: 32px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; color: var(--muted); font-weight: 600; }
+    .edge { stroke: var(--frame); stroke-width: 2; fill: none; }
+    .edge-on { stroke: var(--mold); stroke-width: 3; fill: none; }
+    .node { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .node-on { fill: var(--panel); stroke: var(--mold); stroke-width: 2.5; }
+    .dot { fill: var(--frame); }
+    .flow { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .c { text-anchor: middle; }
+    .ghost { opacity: 0.4; }
+    .trail { max-width: 1240px; margin: 28px auto 0; padding: 0 20px; box-sizing: border-box; }
+    .st { position: relative; margin-left: 20px; padding: 0 0 34px 44px; border-left: 3px solid var(--frame); }
+    .st:last-child { border-left-color: transparent; }
+    .st .n { position: absolute; left: -19px; top: -4px; width: 34px; height: 34px; border-radius: 50%; background: var(--muted); color: var(--bg); font: 700 16px system-ui, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; }
+    .st h3 { margin: 0; padding: 0; max-width: none; }
+    .st svg { margin: 10px 0 6px; max-width: 1160px; }
+    .st h3 { font-size: 18px; }
+    .st .without { margin: 0; font: 600 14px system-ui, "Segoe UI", sans-serif; color: var(--bad); }
+    .st .without b { font-weight: 700; }
+    .lbl-c { fill: var(--core-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .big { fill: var(--bad); font-size: 30px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    .x { fill: var(--ink); font-size: 12px; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    h3 { max-width: 1240px; margin: 40px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; font-size: 20px; }
+    h3 span { color: var(--muted); font-weight: 400; }
+    .wall { stroke: var(--mold); stroke-width: 2.5; stroke-dasharray: 3 7; fill: none; }
+    .gone { fill: none; stroke: var(--frame); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .frame { fill: none; stroke: var(--frame); stroke-width: 2; stroke-dasharray: 6 5; }
+    .panel { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .g-core { fill: none; stroke: var(--core-line); stroke-width: 1.5; }
+    .g-defaults { fill: none; stroke: var(--defaults-line); stroke-width: 1.5; }
+    .g-project { fill: none; stroke: var(--project-line); stroke-width: 1.5; }
+    .core { fill: var(--core); stroke: var(--core-line); stroke-width: 1.2; }
+    .defaults { fill: var(--defaults); stroke: var(--defaults-line); stroke-width: 1.2; }
+    .project { fill: var(--project); stroke: var(--project-line); stroke-width: 1.2; }
+    .root { fill: var(--root); stroke: var(--frame); stroke-width: 1.5; }
+    .dev { fill: var(--panel); stroke: var(--agent); stroke-width: 2; }
+    .person { fill: var(--panel); stroke: var(--person); stroke-width: 2; }
+    .avoid { fill: var(--panel); stroke: var(--bad); stroke-width: 2; }
+    .walk { fill: none; stroke: var(--agent); stroke-width: 2.5; marker-end: url(#a-walk); }
+    .ask { fill: none; stroke: var(--person); stroke-width: 2.5; marker-end: url(#a-person); }
+    .dead { fill: none; stroke: var(--bad); stroke-width: 2.5; }
+    .thin { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; }
+    .lbl-a { fill: var(--agent); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-t { fill: var(--person); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .split { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+    .t { fill: var(--ink); font-size: 14px; }
+    .h { fill: var(--ink); font-size: 17px; font-weight: 700; }
+    .s { fill: var(--muted); font-size: 13px; font-family: system-ui, "Segoe UI", sans-serif; }
+    .band { fill: var(--ink); font-size: 15px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .copy { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .covers { fill: none; stroke: var(--project-line); stroke-width: 2.5; stroke-dasharray: 7 5; marker-end: url(#a-project); }
+    .mold { fill: none; stroke: var(--mold); stroke-width: 2.5; marker-end: url(#a-mold); }
+    .lbl { fill: var(--muted); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-p { fill: var(--project-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-m { fill: var(--mold); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    nav.set { max-width: 1240px; margin: 20px auto 0; padding: 0 20px 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px system-ui, "Segoe UI", sans-serif; border-bottom: 1px solid var(--frame); }
+    nav.set a { color: var(--muted); text-decoration: none; }
+    nav.set a[aria-current] { color: var(--ink); font-weight: 600; }
+    svg a text { text-decoration: underline; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="a-walk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--agent)"/>
+        </marker>
+        <marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--person)"/>
+        </marker>
+        <marker id="a-project" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--project-line)"/>
+        </marker>
+        <marker id="a-mold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--mold)"/>
+        </marker>
+    </defs>
+</svg>
+
+<nav class="set"><a href="../../../_docs/index.html">Rusu</a><a href="recursive-planning.html" aria-current="page">Recursive planning</a><a href="../../session/_docs/session.html">Session</a><a href="../../session/_docs/git.html">Git</a><a href="../../_docs/how-to-write-instructions.html">How to write instructions</a><a href="../../_docs/conventions.html">Conventions</a></nav>
+
+<h3 id="state">One state</h3>
+<svg viewBox="0 0 1240 500" role="img" aria-label="One state in the centre with six agents around it. Each agent reads from the state and writes to it. Inside the state is a tree of nodes, each marked with a check, and the words Structure and Trust.">
+    <path class="walk" style="marker-start:url(#a-walk)" d="M144 250 L240 250"/>
+    <path class="walk" style="marker-start:url(#a-walk)" d="M1096 250 L1000 250"/>
+    <path class="walk" style="marker-start:url(#a-walk)" d="M430 78 L430 120"/>
+    <path class="walk" style="marker-start:url(#a-walk)" d="M810 78 L810 120"/>
+    <path class="walk" style="marker-start:url(#a-walk)" d="M430 422 L430 380"/>
+    <path class="walk" style="marker-start:url(#a-walk)" d="M810 422 L810 380"/>
+    <circle class="dev" cx="110" cy="250" r="32"/><text class="t c" x="110" y="255">agent</text>
+    <circle class="dev" cx="1130" cy="250" r="32"/><text class="t c" x="1130" y="255">agent</text>
+    <circle class="dev" cx="430" cy="44" r="32"/><text class="t c" x="430" y="49">agent</text>
+    <circle class="dev" cx="810" cy="44" r="32"/><text class="t c" x="810" y="49">agent</text>
+    <circle class="dev" cx="430" cy="456" r="32"/><text class="t c" x="430" y="461">agent</text>
+    <circle class="dev" cx="810" cy="456" r="32"/><text class="t c" x="810" y="461">agent</text>
+    <rect class="project" x="250" y="130" width="740" height="240" rx="14"/>
+    <text class="h" x="272" y="162">the state</text>
+    <path d="M620 208 L500 232 M620 208 L620 232 M620 208 L740 232 M620 262 L560 286 M620 262 L680 286" style="fill:none;stroke:var(--project-line);stroke-width:2"/>
+    <rect class="panel" x="584" y="178" width="72" height="30" rx="6"/><path d="M612 193 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="panel" x="464" y="232" width="72" height="30" rx="6"/><path d="M492 247 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="panel" x="584" y="232" width="72" height="30" rx="6"/><path d="M612 247 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="panel" x="704" y="232" width="72" height="30" rx="6"/><path d="M732 247 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="panel" x="524" y="286" width="72" height="30" rx="6"/><path d="M552 301 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="panel" x="644" y="286" width="72" height="30" rx="6"/><path d="M672 301 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <text class="h c" x="620" y="350">Structure &amp; Trust</text>
+</svg>
+
+<h3 id="structure">Structure</h3>
+<svg viewBox="0 0 1240 400" role="img" aria-label="Three columns. Recursive: an agent greps, lands on a node in the middle of a tree, and reads up and down. Same shape: a node with four files, README.md, MEMORY.md, QUESTIONS.md and a plan file per step, and two child nodes with the same four files. Modular: a tree in which the root holds a whole circle. Its three children hold the top, the middle and the bottom of that circle. The middle is cut in half again for its two children.">
+    <rect class="node" x="120" y="10" width="200" height="40" rx="20"/><text class="band c" x="220" y="35">recursive</text>
+    <rect class="node" x="520" y="10" width="200" height="40" rx="20"/><text class="band c" x="620" y="35">same shape</text>
+    <rect class="node" x="920" y="10" width="200" height="40" rx="20"/><text class="band c" x="1020" y="35">modular</text>
+    <path class="edge" d="M220 124 L110 160 M220 124 L330 160 M220 194 L275 230"/>
+    <path class="walk" d="M165 230 L212 199"/>
+    <path class="walk" d="M220 160 L220 130"/>
+    <path class="walk" d="M155 264 L124 296"/>
+    <path class="walk" d="M175 264 L206 296"/>
+    <rect class="project" x="185" y="90" width="70" height="34" rx="6"/>
+    <rect class="project" x="75" y="160" width="70" height="34" rx="6"/>
+    <rect class="project" x="185" y="160" width="70" height="34" rx="6"/>
+    <rect class="project" x="295" y="160" width="70" height="34" rx="6"/>
+    <rect class="project" x="130" y="230" width="70" height="34" rx="6" style="stroke:var(--agent);stroke-width:2.5"/>
+    <rect class="project" x="240" y="230" width="70" height="34" rx="6"/>
+    <rect class="project" x="85" y="300" width="70" height="34" rx="6"/>
+    <rect class="project" x="175" y="300" width="70" height="34" rx="6"/>
+    <circle class="dev" cx="58" cy="247" r="26"/><text class="s c" x="58" y="251">agent</text>
+    <path class="walk" d="M84 247 L124 247"/>
+    <text class="lbl-a c" x="106" y="226">grep</text>
+
+    <path class="edge" d="M620 230 L620 256 L530 256 L530 280 M620 256 L710 256 L710 280"/>
+    <rect class="project" x="530" y="80" width="180" height="150" rx="8"/>
+    <path class="split" d="M530 117 h180 M530 155 h180 M530 192 h180"/>
+    <text class="s c" x="620" y="103">README.md</text>
+    <text class="s c" x="620" y="141">MEMORY.md</text>
+    <text class="s c" x="620" y="178">QUESTIONS.md</text>
+    <text class="s c" x="620" y="216">&lt;step-N&gt;.md</text>
+    <rect class="project" x="465" y="280" width="130" height="100" rx="8"/>
+    <path class="split" d="M465 305 h130 M465 330 h130 M465 355 h130"/>
+    <rect class="project" x="645" y="280" width="130" height="100" rx="8"/>
+    <path class="split" d="M645 305 h130 M645 330 h130 M645 355 h130"/>
+
+    <path class="edge" d="M1020 138 L910 180 M1020 138 L1020 180 M1020 138 L1130 180 M1020 228 L965 270 M1020 228 L1075 270"/>
+    <rect class="project" x="982" y="90" width="76" height="48" rx="6"/>
+    <rect class="project" x="872" y="180" width="76" height="48" rx="6"/>
+    <rect class="project" x="982" y="180" width="76" height="48" rx="6"/>
+    <rect class="project" x="1092" y="180" width="76" height="48" rx="6"/>
+    <rect class="project" x="927" y="270" width="76" height="48" rx="6"/>
+    <rect class="project" x="1037" y="270" width="76" height="48" rx="6"/>
+    <g>
+        <circle cx="1020" cy="114" r="16" style="fill:var(--ink)"/>
+        <path d="M1005.2 108 L1034.8 108 M1005.2 120 L1034.8 120" style="stroke:var(--project);stroke-width:2;fill:none"/>
+        <circle cx="910" cy="204" r="16" style="fill:none;stroke:var(--muted);stroke-width:1;opacity:.6"/>
+        <path d="M895.2 198 A16 16 0 0 1 924.8 198 z" style="fill:var(--ink);stroke:none"/>
+        <circle cx="1020" cy="204" r="16" style="fill:none;stroke:var(--muted);stroke-width:1;opacity:.6"/>
+        <path d="M1005.2 198 L1034.8 198 A16 16 0 0 1 1034.8 210 L1005.2 210 A16 16 0 0 1 1005.2 198 z" style="fill:var(--ink);stroke:none"/>
+        <path d="M1020 198 L1020 210" style="stroke:var(--project);stroke-width:2;fill:none"/>
+        <circle cx="1130" cy="204" r="16" style="fill:none;stroke:var(--muted);stroke-width:1;opacity:.6"/>
+        <path d="M1115.2 210 A16 16 0 0 0 1144.8 210 z" style="fill:var(--ink);stroke:none"/>
+        <circle cx="965" cy="294" r="16" style="fill:none;stroke:var(--muted);stroke-width:1;opacity:.6"/>
+        <path d="M950.2 288 L965 288 L965 300 L950.2 300 A16 16 0 0 1 950.2 288 z" style="fill:var(--ink);stroke:none"/>
+        <circle cx="1075" cy="294" r="16" style="fill:none;stroke:var(--muted);stroke-width:1;opacity:.6"/>
+        <path d="M1075 288 L1089.8 288 A16 16 0 0 1 1089.8 300 L1075 300 z" style="fill:var(--ink);stroke:none"/>
+    </g>
+</svg>
+
+<h3 id="trust">Trust</h3>
+<svg viewBox="0 0 1240 1410" role="img" aria-label="One drawing in two halves. Complete, the upper half: one plan folder drawn whole. Its README.md holds What and why for the problem, Approach for the solution, the Plans list with a status marker per child, the Cursor that points at the child in progress, and the Open threads. Beside it sit MEMORY.md with the landmines and QUESTIONS.md with the decisions of the custodian. Below are the children: a child plan folder with the same shape, and two plan files that hold the work. Correct, the lower half: the plan file a.md from that folder holds the intent and the code files hold the implementation. Between them coverage.json records, per code file, the commit at which the two last agreed. The history of one file shows that stamp and two commits after it, so the file is changed. The detector writes DRIFT.md. An agent judges: agree and stamp again, disagree and fix then stamp, or unclear and ask in QUESTIONS.md. The new stamp returns to coverage.json.">
+    <rect class="g-project" x="260" y="30" width="720" height="540" rx="14"/>
+    <text class="lbl-p" x="276" y="22">plan folder</text>
+
+    <rect class="panel" x="284" y="46" width="356" height="508" rx="10"/>
+    <text class="band" x="300" y="70">README.md</text>
+    <text class="s" x="300" y="94">Intent</text>
+    <rect class="project" x="300" y="102" width="324" height="44" rx="8"/><text class="band c" x="462" y="129">What &amp; why</text>
+    <rect class="project" x="300" y="154" width="324" height="44" rx="8"/><text class="band c" x="462" y="181">Approach</text>
+    <text class="s" x="300" y="222">Plans</text>
+    <rect class="node" x="330" y="230" width="294" height="24" rx="4"/><text class="t" x="340" y="247">[!]</text><path class="split" d="M384 242 h150"/>
+    <rect class="node" x="330" y="260" width="294" height="24" rx="4"/><text class="t" x="340" y="277">[x]</text><path class="split" d="M384 272 h200"/>
+    <rect class="node" x="330" y="290" width="294" height="24" rx="4"/><text class="t" x="340" y="307">[~]</text><path class="split" d="M384 302 h120"/>
+    <rect class="node" x="330" y="320" width="294" height="24" rx="4"/><text class="t" x="340" y="337">[ ]</text><path class="split" d="M384 332 h170"/>
+    <text class="s" x="328" y="372">Cursor</text>
+    <rect class="node" x="300" y="380" width="324" height="34" rx="4"/><path class="split" d="M340 397 h190"/>
+    <path class="walk" d="M314 380 L314 302 L326 302"/>
+    <text class="s" x="300" y="438">Open threads</text>
+    <rect class="node" x="300" y="446" width="324" height="24" rx="4"/><text class="t" x="310" y="463">?</text><path class="split" d="M330 458 h210"/>
+    <rect class="node" x="300" y="476" width="324" height="24" rx="4"/><text class="t" x="310" y="493">?</text><path class="split" d="M330 488 h150"/>
+
+    <rect class="panel" x="668" y="46" width="288" height="134" rx="10"/>
+    <text class="band" x="684" y="70">MEMORY.md</text>
+    <g style="fill:none;stroke:var(--bad);stroke-width:2"><circle cx="692" cy="104" r="7"/><path d="M687 109 L697 99"/><circle cx="692" cy="144" r="7"/><path d="M687 149 L697 139"/></g>
+    <path class="split" d="M712 104 h200 M712 144 h150"/>
+
+    <rect class="panel" x="668" y="196" width="288" height="120" rx="10"/>
+    <text class="band" x="684" y="220">QUESTIONS.md</text>
+    <text class="lbl-t" x="684" y="252">Q1</text><text class="lbl-t" x="684" y="288">Q2</text>
+    <path class="split" d="M712 248 h200 M712 284 h160"/>
+
+    <path class="edge" d="M624 242 L668 242" style="stroke:var(--person)"/>
+    <path class="edge" d="M624 272 L660 272 L660 330 L912 330 L912 356"/>
+    <path class="edge" d="M624 302 L653 302 L653 342 L812 342 L812 356"/>
+    <path class="edge" d="M624 332 L646 332 L646 440 L668 440"/>
+
+    <rect class="g-project" x="668" y="356" width="88" height="188" rx="8"/>
+    <rect class="panel" x="676" y="366" width="42" height="168" rx="4"/>
+    <path class="split" d="M682 380 h30 M682 392 h30 M682 416 h30 M682 428 h30 M682 440 h30 M682 464 h30 M682 488 h30"/>
+    <rect class="panel" x="724" y="366" width="24" height="36" rx="3"/>
+    <rect class="panel" x="724" y="408" width="24" height="36" rx="3"/>
+    <rect class="panel" x="724" y="470" width="10" height="64" rx="2"/><rect class="panel" x="738" y="470" width="10" height="64" rx="2"/>
+    <rect class="panel" x="768" y="356" width="88" height="188" rx="8"/><text class="s" x="780" y="378">a.md</text>
+    <rect x="780" y="394" width="10" height="10" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.2"/><path class="split" d="M798 399 h44"/>
+    <rect x="780" y="420" width="10" height="10" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.2"/><path class="split" d="M798 425 h44"/>
+    <rect x="780" y="446" width="10" height="10" style="fill:none;stroke:var(--muted);stroke-width:1.2"/><path class="split" d="M798 451 h44"/>
+    <rect x="780" y="472" width="10" height="10" style="fill:none;stroke:var(--muted);stroke-width:1.2"/><path class="split" d="M798 477 h44"/>
+    <rect class="panel" x="868" y="356" width="88" height="188" rx="8"/><text class="s" x="880" y="378">b.md</text>
+    <rect x="880" y="394" width="10" height="10" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.2"/><path class="split" d="M898 399 h44"/>
+    <rect x="880" y="420" width="10" height="10" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.2"/><path class="split" d="M898 425 h44"/>
+    <rect x="880" y="446" width="10" height="10" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.2"/><path class="split" d="M898 451 h44"/>
+    <rect class="node" x="40" y="106" width="150" height="36" rx="18"/><text class="band c" x="115" y="129">problem</text>
+    <path class="edge" d="M190 124 L296 124"/>
+    <rect class="node" x="40" y="158" width="150" height="36" rx="18"/><text class="band c" x="115" y="181">solution</text>
+    <path class="edge" d="M190 176 L296 176"/>
+    <rect class="node" x="40" y="304" width="150" height="36" rx="18"/><text class="band c" x="115" y="327">state</text>
+    <path class="edge" d="M190 322 L268 322 M276 230 L268 230 L268 414 L276 414"/>
+    <rect class="node" x="40" y="455" width="150" height="36" rx="18"/><text class="band c" x="115" y="478">unknowns</text>
+    <path class="edge" d="M190 473 L296 473"/>
+    <rect class="node" x="1050" y="95" width="150" height="36" rx="18"/><text class="band c" x="1125" y="118">landmines</text><path class="edge" d="M1050 113 L962 113"/>
+    <rect class="node" x="1030" y="238" width="196" height="36" rx="18"/><text class="band c" x="1128" y="261">decisions for custodian</text><path class="edge" d="M1030 256 L962 256"/>
+    <rect class="node" x="1050" y="432" width="150" height="36" rx="18"/><text class="band c" x="1125" y="455">work</text><path class="edge" d="M1050 450 L962 450"/>
+    <rect class="node" x="637" y="592" width="150" height="36" rx="18"/><text class="band c" x="712" y="615">same shape</text>
+    <path class="edge" d="M712 592 L712 548"/>
+
+    <path d="M812 544 L812 652 L320 652 L320 716" style="fill:none;stroke:var(--project-line);stroke-width:2.5"/>
+    <g transform="translate(0,670)">
+    <rect class="project" x="200" y="50" width="240" height="212" rx="10"/>
+    <text class="band" x="216" y="76">a.md</text>
+    <path class="split" d="M216 100 h180 M216 120 h150 M216 140 h196 M216 160 h120 M216 190 h170 M216 210 h190 M216 230 h140"/>
+    <rect class="node" x="30" y="147" width="130" height="36" rx="18"/><text class="band c" x="95" y="170">intent</text>
+    <path class="edge" d="M160 165 L196 165"/>
+
+    <rect class="panel" x="500" y="40" width="240" height="222" rx="10"/>
+    <text class="band" x="516" y="64">coverage.json</text>
+    <path class="edge" d="M440 165 L500 103" style="stroke:var(--project-line)"/><text class="lbl-p" x="516" y="108">a0ac911</text><path class="covers" d="M590 103 L794 103"/>
+    <path class="edge" d="M440 165 L500 165" style="stroke:var(--project-line)"/><text class="s" x="516" y="170">cc93b1f</text><path class="covers" d="M590 165 L794 165"/>
+    <path class="edge" d="M440 165 L500 227" style="stroke:var(--project-line)"/><text class="s" x="516" y="232">7d2e4c0</text><path class="covers" d="M590 227 L794 227"/>
+    <rect class="core" x="800" y="80" width="240" height="46" rx="8"/><text class="band c" x="920" y="108">reader.py</text>
+    <rect class="core" x="800" y="142" width="240" height="46" rx="8"/><text class="band c" x="920" y="170">router.py</text>
+    <rect class="core" x="800" y="204" width="240" height="46" rx="8"/><text class="band c" x="920" y="232">parser.py</text>
+    <rect class="node" x="1070" y="147" width="150" height="36" rx="18"/><text class="band c" x="1145" y="170">implementation</text>
+    <path class="edge" d="M1070 165 L1044 165"/>
+    <rect class="node" x="590" y="278" width="120" height="36" rx="18"/><text class="band c" x="650" y="301">binding</text>
+    <path class="edge" d="M650 278 L650 264"/>
+
+    <path class="edge" d="M548 262 L548 392" style="stroke:var(--project-line);stroke-dasharray:3 5"/>
+    <text class="s" x="230" y="380">reader.py</text>
+    <path class="copy" d="M230 400 L1120 400"/>
+    <circle class="dot" cx="320" cy="400" r="6"/><circle class="dot" cx="430" cy="400" r="6"/>
+    <circle cx="548" cy="400" r="8" style="fill:var(--project-line)"/>
+    <text class="lbl-p c" x="548" y="430">a0ac911</text>
+    <circle cx="760" cy="400" r="8" style="fill:var(--mold)"/><circle cx="900" cy="400" r="8" style="fill:var(--mold)"/>
+    <text class="lbl-m c" x="830" y="380">changed</text>
+    <text class="s" x="1120" y="426" style="text-anchor:end">HEAD</text>
+
+    <path class="mold" d="M830 414 L830 584"/>
+    <rect class="node" x="750" y="590" width="160" height="40" rx="20"/><text class="band c" x="830" y="615">detector</text>
+    <path class="mold" d="M750 610 L686 610"/>
+    <rect class="panel" x="520" y="560" width="160" height="100" rx="8" style="stroke:var(--mold);stroke-width:2.5"/>
+    <text class="band" x="536" y="584">DRIFT.md</text>
+    <text class="lbl-m" x="536" y="610">changed</text><path class="split" d="M600 606 h64 M536 628 h120 M536 644 h90"/>
+    <path class="walk" d="M520 610 L456 610"/>
+    <circle class="dev" cx="420" cy="610" r="30"/><text class="t c" x="420" y="615">agent</text>
+    <rect class="node" x="220" y="530" width="120" height="36" rx="18"/><text class="band c" x="280" y="553">agree</text><path class="walk" d="M390 610 L346 548"/><path class="walk" d="M220 548 L196 548"/>
+    <rect class="node" x="220" y="592" width="120" height="36" rx="18"/><text class="band c" x="280" y="615">disagree</text><path class="walk" d="M390 610 L346 610"/><path class="walk" d="M220 610 L196 610"/>
+    <rect class="node" x="220" y="654" width="120" height="36" rx="18"/><text class="band c" x="280" y="677">unclear</text><path class="walk" d="M390 610 L346 672"/><path class="walk" d="M220 672 L196 672"/>
+    <rect class="project" x="60" y="530" width="130" height="36" rx="8"/><text class="band c" x="125" y="553">stamp</text>
+    <rect class="node" x="60" y="592" width="130" height="36" rx="8"/><text class="band c" x="125" y="615">fix</text>
+    <path class="walk" d="M125 592 L125 572"/>
+    <rect class="person" x="60" y="654" width="130" height="36" rx="8"/><text class="band c" x="125" y="677">QUESTIONS.md</text>
+    <path class="covers" d="M125 530 L125 500 L180 500 L180 292 L524 292 L524 268"/>
+
+    <path class="edge" d="M520 694 L520 702 L910 702 L910 694"/>
+    <text class="lbl c" x="715" y="724">detected</text>
+    <path class="edge" d="M60 702 L60 710 L450 710 L450 702"/>
+    <text class="lbl c" x="255" y="732">judged</text>
+    </g>
+</svg>
+
+<svg viewBox="0 0 1240 450" role="img" aria-label="Boundary and coverage. The repository holds code files. boundary.json draws the part the plans own, with one excluded corner. Files outside it are not seen. coverage.json ties each plan file to the code files it describes, with one stamp per file: a.md to three files and b.md to two. Inside the boundary three things can be flagged: a covered file that changed after its stamp, a covered file that was removed, and a file that no plan covers.">
+    <rect class="node" x="60" y="10" width="240" height="40" rx="20"/><text class="band c" x="180" y="35">boundary and coverage</text>
+
+    <rect class="project" x="60" y="125" width="140" height="50" rx="8"/><text class="band c" x="130" y="155">a.md</text>
+    <rect class="project" x="60" y="215" width="140" height="50" rx="8"/><text class="band c" x="130" y="245">b.md</text>
+    <path class="edge" d="M200 150 L260 150 M200 240 L260 240" style="stroke:var(--project-line)"/>
+    <rect class="panel" x="260" y="80" width="200" height="210" rx="10"/>
+    <text class="band" x="276" y="104">coverage.json</text>
+    <text class="s" x="276" y="155">a.md</text>
+    <g style="fill:var(--project-line)"><circle cx="350" cy="150" r="6"/><circle cx="376" cy="150" r="6"/><circle cx="402" cy="150" r="6"/><circle cx="350" cy="240" r="6"/><circle cx="376" cy="240" r="6"/></g>
+    <text class="s" x="276" y="245">b.md</text>
+    <path class="covers" d="M460 150 L584 150"/>
+    <path class="covers" d="M460 240 L584 240"/>
+
+    <rect class="frame" x="520" y="50" width="680" height="380" rx="14"/>
+    <text class="lbl" x="1190" y="42" style="text-anchor:end">repository</text>
+    <rect x="570" y="84" width="320" height="326" rx="12" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+    <text class="band" x="570" y="74">boundary.json</text>
+    <rect class="g-project" x="590" y="120" width="260" height="60" rx="8"/>
+    <rect class="g-project" x="590" y="210" width="170" height="60" rx="8"/>
+    <rect class="core" x="600" y="130" width="60" height="40" rx="5"/>
+    <rect class="core" x="690" y="130" width="60" height="40" rx="5" style="stroke:var(--mold);stroke-width:2.5"/>
+    <rect class="core" x="780" y="130" width="60" height="40" rx="5"/>
+    <rect class="core" x="600" y="220" width="60" height="40" rx="5"/>
+    <rect class="gone" x="690" y="220" width="60" height="40" rx="5" style="stroke:var(--mold);stroke-width:2"/>
+    <rect class="core" x="780" y="220" width="60" height="40" rx="5" style="stroke:var(--mold);stroke-width:2.5"/>
+    <text class="lbl-m c" x="720" y="200">changed</text>
+    <text class="lbl-m c" x="720" y="292">removed</text>
+    <text class="lbl-m c" x="812" y="292">uncovered</text>
+    <rect class="gone" x="600" y="316" width="160" height="74" rx="8"/>
+    <text class="s" x="612" y="336">exclude</text>
+    <g class="ghost">
+    <rect class="core" x="612" y="344" width="60" height="40" rx="5"/>
+    <rect class="core" x="686" y="344" width="60" height="40" rx="5"/>
+    <rect class="core" x="930" y="130" width="60" height="40" rx="5"/>
+    <rect class="core" x="1020" y="130" width="60" height="40" rx="5"/>
+    <rect class="core" x="1110" y="130" width="60" height="40" rx="5"/>
+    <rect class="core" x="930" y="220" width="60" height="40" rx="5"/>
+    <rect class="core" x="1020" y="220" width="60" height="40" rx="5"/>
+    </g>
+    <text class="s c" x="1050" y="300">not seen</text>
+</svg>
+
+<svg viewBox="0 0 1240 500" role="img" aria-label="Timeless present. Four moments on a time line: add X, add Y, rename X to Z, delete Y. Above the line, git keeps what happened, so its list grows by one entry at every moment. Below the line, the plan at each moment holds only what is true then: column X; then column X and column Y; then column Z and column Y; then column Z alone. A third row is the memory file. It is empty until the last moment, when deleting Y leaves one landmine in it, stated as its reason: Y duplicates Z.">
+    <rect class="node" x="520" y="10" width="200" height="40" rx="20"/><text class="band c" x="620" y="35">timeless present</text>
+    <text class="lbl" x="50" y="170">git</text>
+    <text class="lbl" x="50" y="335">plan</text>
+    <text class="lbl" x="50" y="436">memory</text>
+    <rect class="gone" x="140" y="410" width="180" height="44" rx="8"/>
+    <rect class="gone" x="400" y="410" width="180" height="44" rx="8"/>
+    <rect class="gone" x="660" y="410" width="180" height="44" rx="8"/>
+    <rect class="panel" x="920" y="410" width="180" height="44" rx="8"/>
+    <g style="fill:none;stroke:var(--bad);stroke-width:2"><circle cx="946" cy="432" r="8"/><path d="M940 438 L952 426"/></g>
+    <text class="band" x="966" y="437">Y duplicates Z</text>
+    <path class="copy" d="M110 240 L1190 240"/>
+    <circle class="dot" cx="230" cy="240" r="6"/>
+    <rect class="node" x="140" y="196" width="180" height="26" rx="5"/><text class="t c" x="230" y="214">add X</text>
+    <rect class="project" x="140" y="270" width="180" height="110" rx="8"/>
+    <rect class="panel" x="156" y="284" width="148" height="30" rx="6"/><text class="band c" x="230" y="304">column X</text>
+    <circle class="dot" cx="490" cy="240" r="6"/>
+    <g class="ghost"><rect class="node" x="400" y="196" width="180" height="26" rx="5"/><text class="t c" x="490" y="214">add X</text></g>
+    <rect class="node" x="400" y="166" width="180" height="26" rx="5"/><text class="t c" x="490" y="184">add Y</text>
+    <rect class="project" x="400" y="270" width="180" height="110" rx="8"/>
+    <rect class="panel" x="416" y="284" width="148" height="30" rx="6"/><text class="band c" x="490" y="304">column X</text>
+    <rect class="panel" x="416" y="322" width="148" height="30" rx="6"/><text class="band c" x="490" y="342">column Y</text>
+    <circle class="dot" cx="750" cy="240" r="6"/>
+    <g class="ghost"><rect class="node" x="660" y="196" width="180" height="26" rx="5"/><text class="t c" x="750" y="214">add X</text></g>
+    <g class="ghost"><rect class="node" x="660" y="166" width="180" height="26" rx="5"/><text class="t c" x="750" y="184">add Y</text></g>
+    <rect class="node" x="660" y="136" width="180" height="26" rx="5"/><text class="t c" x="750" y="154">rename X to Z</text>
+    <rect class="project" x="660" y="270" width="180" height="110" rx="8"/>
+    <rect class="panel" x="676" y="284" width="148" height="30" rx="6"/><text class="band c" x="750" y="304">column Z</text>
+    <rect class="panel" x="676" y="322" width="148" height="30" rx="6"/><text class="band c" x="750" y="342">column Y</text>
+    <circle class="dot" cx="1010" cy="240" r="6"/>
+    <g class="ghost"><rect class="node" x="920" y="196" width="180" height="26" rx="5"/><text class="t c" x="1010" y="214">add X</text></g>
+    <g class="ghost"><rect class="node" x="920" y="166" width="180" height="26" rx="5"/><text class="t c" x="1010" y="184">add Y</text></g>
+    <g class="ghost"><rect class="node" x="920" y="136" width="180" height="26" rx="5"/><text class="t c" x="1010" y="154">rename X to Z</text></g>
+    <rect class="node" x="920" y="106" width="180" height="26" rx="5"/><text class="t c" x="1010" y="124">delete Y</text>
+    <rect class="project" x="920" y="270" width="180" height="110" rx="8"/>
+    <rect class="panel" x="936" y="284" width="148" height="30" rx="6"/><text class="band c" x="1010" y="304">column Z</text>
+    <text class="lbl-p c" x="1010" y="482">now</text>
+</svg>
+
+<svg viewBox="0 0 1240 350" role="img" aria-label="One place per fact: a fact sits in one plan, and two other plans hold a link to it where a copy would be.">
+    <rect class="node" x="520" y="10" width="200" height="40" rx="20"/><text class="band c" x="620" y="35">one place per fact</text>
+    <rect class="project" x="540" y="90" width="160" height="80" rx="8"/>
+    <circle cx="620" cy="130" r="11" style="fill:var(--ink)"/>
+    <rect class="project" x="360" y="250" width="160" height="80" rx="8"/>
+    <circle cx="440" cy="290" r="11" style="fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:4 3"/>
+    <rect class="project" x="720" y="250" width="160" height="80" rx="8"/>
+    <circle cx="800" cy="290" r="11" style="fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:4 3"/>
+    <path class="covers" d="M450 281 L609 140"/>
+    <path class="covers" d="M790 281 L631 140"/>
+    <text class="lbl-p c" x="620" y="232">link</text>
+</svg>
+
+<h3 id="cleanup">Cleanup passes</h3>
+<svg viewBox="0 0 1240 810" role="img" aria-label="Top: the plan tree. Three plan folders on the left carry a check and are recorded in the ledger cleanup.json. One on the right is stale, because a commit touched it after its mark. One plan folder in the middle, with its two children, is outlined as the slice being cleaned. Below, that slice is enlarged into eight passes, each drawn as what it finds and what it leaves. Five passes work the docs. Shape: one oversized plan becomes two. Intent: a line about the solution leaves the problem section and joins the solution section. Placement: a fact held in a parent and a child stays only in the child. Slots: a missing section is filled and a stale line is corrected. Prose: dense text becomes short sentences. Three passes work the code. Code only: comments leave the file. Reconcile: a plan and code that disagree are made to agree. Structure: a file holding two concerns becomes two files. The slice is then marked in the ledger.">
+    <path class="edge" d="M380 76 L180 120 M380 76 L380 120 M380 76 L580 120 M180 156 L100 200 M180 156 L225 200 M380 156 L330 200 M380 156 L430 200 M580 156 L530 200 M580 156 L630 200"/>
+    <rect class="project" x="340" y="40" width="80" height="36" rx="6"/>
+    <rect class="project" x="140" y="120" width="80" height="36" rx="6"/><path d="M172 138 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="project" x="340" y="120" width="80" height="36" rx="6"/>
+    <rect class="project" x="540" y="120" width="80" height="36" rx="6"/>
+    <rect class="project" x="60" y="200" width="80" height="36" rx="6"/><path d="M92 218 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="project" x="185" y="200" width="80" height="36" rx="6"/><path d="M217 218 l5 6 l11 -12" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="project" x="290" y="200" width="80" height="36" rx="6"/>
+    <rect class="project" x="390" y="200" width="80" height="36" rx="6"/>
+    <rect class="project" x="490" y="200" width="80" height="36" rx="6"/>
+    <rect class="project" x="590" y="200" width="80" height="36" rx="6" style="stroke:var(--mold);stroke-width:2.5"/>
+    <rect x="276" y="110" width="208" height="136" rx="12" style="fill:none;stroke:var(--agent);stroke-width:2.5;stroke-dasharray:7 5"/>
+    <circle cx="724" cy="218" r="7" style="fill:var(--mold)"/>
+    <path class="mold" d="M716 218 L678 218"/>
+    <text class="lbl-m c" x="724" y="244">commit</text>
+
+    <rect class="panel" x="860" y="56" width="320" height="146" rx="10"/>
+    <text class="band" x="876" y="80">cleanup.json</text>
+    <g style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M878 100 l4 5 l9 -10"/><path d="M878 126 l4 5 l9 -10"/><path d="M878 152 l4 5 l9 -10"/></g>
+    <circle cx="884" cy="180" r="6" style="fill:none;stroke:var(--mold);stroke-width:2.5"/>
+    <path class="split" d="M904 102 h200 M904 128 h160 M904 154 h220 M904 180 h180"/>
+
+    <path d="M276 246 L40 340 M484 246 L1200 340" style="fill:none;stroke:var(--agent);stroke-width:1.5;stroke-dasharray:4 6"/>
+    <rect x="40" y="340" width="1160" height="450" rx="14" style="fill:none;stroke:var(--agent);stroke-width:2.5;stroke-dasharray:7 5"/>
+    <text class="lbl-a" x="60" y="366">slice</text>
+    <rect class="project" x="78" y="384" width="180" height="30" rx="15"/><text class="band c" x="168" y="404">shape</text><path class="copy" d="M152 484 L182 484"/>
+    <rect class="project" x="78" y="430" width="60" height="108" rx="5"/>
+    <path class="split" d=" M86 444 h44 M86 456 h30 M86 468 h40 M86 480 h26 M86 492 h44 M86 504 h34 M86 516 h38 M86 528 h28"/>
+    <rect class="project" x="188" y="454" width="37" height="60" rx="5"/>
+    <path class="split" d=" M195 468 h23 M195 480 h16 M195 492 h20"/>
+    <rect class="project" x="231" y="454" width="37" height="60" rx="5"/>
+    <path class="split" d=" M238 468 h20 M238 480 h23 M238 492 h14"/>
+    <rect class="project" x="306" y="384" width="180" height="30" rx="15"/><text class="band c" x="396" y="404">intent</text><path class="copy" d="M380 484 L410 484"/>
+    <rect class="project" x="301" y="430" width="70" height="108" rx="5"/>
+    <rect class="panel" x="307" y="448" width="58" height="36" rx="5"/>
+    <rect class="panel" x="307" y="496" width="58" height="36" rx="5"/>
+    <text class="s" x="307" y="444" style="font-size:10px">why</text><text class="s" x="307" y="492" style="font-size:10px">how</text>
+    <rect class="project" x="421" y="430" width="70" height="108" rx="5"/>
+    <rect class="panel" x="427" y="448" width="58" height="36" rx="5"/>
+    <rect class="panel" x="427" y="496" width="58" height="36" rx="5"/>
+    <text class="s" x="427" y="444" style="font-size:10px">why</text><text class="s" x="427" y="492" style="font-size:10px">how</text>
+    <path class="split" d=" M313 458 h44 M313 470 h34"/>
+    <path d="M313 478 h40" style="fill:none;stroke:var(--mold);stroke-width:2"/>
+    <path class="split" d=" M313 508 h38"/>
+    <path class="split" d=" M433 458 h44 M433 470 h34"/>
+    <path class="split" d=" M433 508 h38"/>
+    <path d="M433 522 h40" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+    <rect class="project" x="534" y="384" width="180" height="30" rx="15"/><text class="band c" x="624" y="404">placement</text><path class="copy" d="M608 484 L638 484"/>
+    <rect class="project" x="538" y="430" width="52" height="40" rx="5"/>
+    <rect class="project" x="538" y="498" width="52" height="40" rx="5"/>
+    <path class="edge" d="M564 470 L564 498"/>
+    <circle cx="564" cy="518" r="7" style="fill:var(--ink)"/>
+    <rect class="project" x="658" y="430" width="52" height="40" rx="5"/>
+    <rect class="project" x="658" y="498" width="52" height="40" rx="5"/>
+    <path class="edge" d="M684 470 L684 498"/>
+    <circle cx="684" cy="518" r="7" style="fill:var(--ink)"/>
+    <circle cx="564" cy="450" r="7" style="fill:var(--ink)"/>
+    <circle cx="684" cy="450" r="7" style="fill:none;stroke:var(--project-line);stroke-width:2;stroke-dasharray:3 3"/>
+    <rect class="project" x="762" y="384" width="180" height="30" rx="15"/><text class="band c" x="852" y="404">slots</text><path class="copy" d="M836 484 L866 484"/>
+    <rect class="project" x="757" y="430" width="70" height="108" rx="5"/>
+    <rect class="panel" x="763" y="438" width="58" height="26" rx="5"/>
+    <rect class="panel" x="763" y="504" width="58" height="26" rx="5"/>
+    <path class="split" d=" M769 451 h40"/>
+    <rect class="project" x="877" y="430" width="70" height="108" rx="5"/>
+    <rect class="panel" x="883" y="438" width="58" height="26" rx="5"/>
+    <rect class="panel" x="883" y="504" width="58" height="26" rx="5"/>
+    <path class="split" d=" M889 451 h40"/>
+    <rect class="gone" x="763" y="471" width="58" height="26" rx="5"/>
+    <path d="M769 517 h42" style="fill:none;stroke:var(--mold);stroke-width:2"/>
+    <rect class="panel" x="883" y="471" width="58" height="26" rx="5"/>
+    <path class="split" d=" M889 484 h34"/>
+    <path class="split" d=" M889 517 h42"/>
+    <rect class="project" x="990" y="384" width="180" height="30" rx="15"/><text class="band c" x="1080" y="404">prose</text><path class="copy" d="M1064 484 L1094 484"/>
+    <rect class="project" x="985" y="430" width="70" height="108" rx="5"/>
+    <path class="split" d=" M991 442 h58 M991 452 h58 M991 462 h58 M991 472 h44 M991 482 h58 M991 492 h58 M991 502 h58 M991 512 h58 M991 522 h30"/>
+    <rect class="project" x="1105" y="430" width="70" height="108" rx="5"/>
+    <path class="split" d=" M1111 448 h40 M1111 466 h30 M1111 484 h44 M1111 502 h34 M1111 520 h38"/>
+    <rect class="core" x="306" y="594" width="180" height="30" rx="15"/><text class="band c" x="396" y="614">code only</text><path class="copy" d="M380 694 L410 694"/>
+    <rect class="core" x="301" y="640" width="70" height="108" rx="5"/>
+    <path class="split" d=" M307 656 h44"/>
+    <path class="split" d=" M307 684 h50 M307 696 h36"/>
+    <path class="split" d=" M307 726 h42"/>
+    <text class="s" x="307" y="674" style="fill:var(--mold)">// ...</text><text class="s" x="307" y="716" style="fill:var(--mold)">// ...</text>
+    <rect class="core" x="421" y="640" width="70" height="108" rx="5"/>
+    <path class="split" d=" M427 656 h44 M427 670 h50 M427 684 h36 M427 698 h42"/>
+    <rect class="core" x="534" y="594" width="180" height="30" rx="15"/><text class="band c" x="624" y="614">reconcile</text><path class="copy" d="M608 694 L638 694"/>
+    <rect class="project" x="538" y="640" width="52" height="40" rx="5"/>
+    <path class="split" d=" M546 654 h36 M546 666 h26"/>
+    <rect class="core" x="538" y="708" width="52" height="40" rx="5"/>
+    <path class="split" d=" M546 722 h30 M546 734 h36"/>
+    <rect class="project" x="658" y="640" width="52" height="40" rx="5"/>
+    <path class="split" d=" M666 654 h36 M666 666 h26"/>
+    <rect class="core" x="658" y="708" width="52" height="40" rx="5"/>
+    <path class="split" d=" M666 722 h30 M666 734 h36"/>
+    <path d="M564 680 L564 708" style="fill:none;stroke:var(--mold);stroke-width:2.5;stroke-dasharray:4 4"/><text class="lbl-m" x="574" y="699">≠</text>
+    <path d="M684 680 L684 708" style="fill:none;stroke:var(--project-line);stroke-width:2.5"/><path d="M694 694 l4 5 l9 -10" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <rect class="core" x="762" y="594" width="180" height="30" rx="15"/><text class="band c" x="852" y="614">structure</text><path class="copy" d="M836 694 L866 694"/>
+    <rect class="core" x="762" y="640" width="60" height="108" rx="5"/>
+    <g style="fill:none;stroke:var(--ink);stroke-width:2"><circle cx="792" cy="670" r="11"/><rect x="781" y="706" width="22" height="22"/></g>
+    <rect class="core" x="872" y="664" width="37" height="60" rx="5"/>
+    <rect class="core" x="915" y="664" width="37" height="60" rx="5"/>
+    <g style="fill:none;stroke:var(--ink);stroke-width:2"><circle cx="890" cy="694" r="10"/><rect x="924" y="684" width="20" height="20"/></g>
+
+    <path d="M1020 340 L1020 210" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-copy)"/>
+    <text class="lbl" x="1032" y="270">mark</text>
+</svg>
+</body>
+</html>

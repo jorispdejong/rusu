@@ -29,15 +29,18 @@ A cleanup run goes over the tree and its code slice by slice and marks what it s
 - [x] [coverage.md](coverage.md) -> the record that ties a plan to its code files, the boundary, and the commands that write both
 - [x] [drift.md](drift.md) -> the detector, the drift report and the hook that runs it after every commit
 - [x] [plan-search.md](plan-search.md) -> the command that maps a request's terms to the plans that cover matching files
-- [~] [cleanup.md](cleanup.md) -> the cleanup ledger, its commands and the lint
+- [x] [manuals.md](manuals.md) -> the agent manual, its linked manuals and the design document
+- [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
+- [~] [cleanup.md](cleanup.md) -> the cleanup passes, their ledger and commands, and the lint
 
 # Cursor
 
-[cleanup.md](cleanup.md) keeps one open step, the comment check for languages other than Python. The manuals of the system have no plan that covers them.
+[cleanup.md](cleanup.md) keeps one open step, the comment check for languages other than Python.
 
 # Open threads
 
-- Which of the manuals a plan covers as code, so that a change to a manual flags the plan that describes it.
-- Whether the scan skips the plan tree when the boundary includes the repository root.
-- Whether a stamp that names no commit is reported as drift.
-- The comment check of the lint reads Python only.
+No open threads yet.
+
+# Supporting docs
+
+- To see a plan tree, a plan folder and the binding between a plan and its code, open [recursive-planning.html](_docs/recursive-planning.html) in a browser.

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Session</title>
+<style>
+    :root {
+        --bg: #f6f5f1;
+        --ink: #23262b;
+        --muted: #6d7178;
+        --frame: #c9c6bd;
+        --panel: #ffffff;
+        --core: #dbe8f7;
+        --core-line: #3f78b8;
+        --defaults: #dcefdc;
+        --defaults-line: #3d8a4a;
+        --project: #fbe6c8;
+        --project-line: #c07a17;
+        --root: #e9e7e0;
+        --mold: #b0407a;
+        --agent: #6d4fc4;
+        --bad: #c8453b;
+        --person: #24878a;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #17191c;
+            --ink: #e7e8ea;
+            --muted: #9aa0a8;
+            --frame: #3b3f45;
+            --panel: #1f2226;
+            --core: #1e3550;
+            --core-line: #6ea8e6;
+            --defaults: #1f3d25;
+            --defaults-line: #6cc47b;
+            --project: #4a3413;
+            --project-line: #e2a548;
+            --root: #2a2d32;
+            --mold: #e77bb0;
+            --agent: #a78bfa;
+            --bad: #f0685e;
+            --person: #5cc9c4;
+        }
+    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+    svg { display: block; width: 100%; max-width: 1240px; height: auto; margin: 12px auto 56px; }
+    h1, h2 { max-width: 1240px; margin: 32px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; color: var(--muted); font-weight: 600; }
+    .edge { stroke: var(--frame); stroke-width: 2; fill: none; }
+    .edge-on { stroke: var(--mold); stroke-width: 3; fill: none; }
+    .node { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .node-on { fill: var(--panel); stroke: var(--mold); stroke-width: 2.5; }
+    .dot { fill: var(--frame); }
+    .flow { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .c { text-anchor: middle; }
+    .ghost { opacity: 0.4; }
+    .trail { max-width: 1240px; margin: 28px auto 0; padding: 0 20px; box-sizing: border-box; }
+    .st { position: relative; margin-left: 20px; padding: 0 0 34px 44px; border-left: 3px solid var(--frame); }
+    .st:last-child { border-left-color: transparent; }
+    .st .n { position: absolute; left: -19px; top: -4px; width: 34px; height: 34px; border-radius: 50%; background: var(--muted); color: var(--bg); font: 700 16px system-ui, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; }
+    .st h3 { margin: 0; padding: 0; max-width: none; }
+    .st svg { margin: 10px 0 6px; max-width: 1160px; }
+    .st h3 { font-size: 18px; }
+    .st .without { margin: 0; font: 600 14px system-ui, "Segoe UI", sans-serif; color: var(--bad); }
+    .st .without b { font-weight: 700; }
+    .lbl-c { fill: var(--core-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .big { fill: var(--bad); font-size: 30px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    .x { fill: var(--ink); font-size: 12px; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    h3 { max-width: 1240px; margin: 40px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; font-size: 20px; }
+    h3 span { color: var(--muted); font-weight: 400; }
+    .wall { stroke: var(--mold); stroke-width: 2.5; stroke-dasharray: 3 7; fill: none; }
+    .gone { fill: none; stroke: var(--frame); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .frame { fill: none; stroke: var(--frame); stroke-width: 2; stroke-dasharray: 6 5; }
+    .panel { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .g-core { fill: none; stroke: var(--core-line); stroke-width: 1.5; }
+    .g-defaults { fill: none; stroke: var(--defaults-line); stroke-width: 1.5; }
+    .g-project { fill: none; stroke: var(--project-line); stroke-width: 1.5; }
+    .core { fill: var(--core); stroke: var(--core-line); stroke-width: 1.2; }
+    .defaults { fill: var(--defaults); stroke: var(--defaults-line); stroke-width: 1.2; }
+    .project { fill: var(--project); stroke: var(--project-line); stroke-width: 1.2; }
+    .root { fill: var(--root); stroke: var(--frame); stroke-width: 1.5; }
+    .dev { fill: var(--panel); stroke: var(--agent); stroke-width: 2; }
+    .person { fill: var(--panel); stroke: var(--person); stroke-width: 2; }
+    .avoid { fill: var(--panel); stroke: var(--bad); stroke-width: 2; }
+    .walk { fill: none; stroke: var(--agent); stroke-width: 2.5; marker-end: url(#a-walk); }
+    .ask { fill: none; stroke: var(--person); stroke-width: 2.5; marker-end: url(#a-person); }
+    .dead { fill: none; stroke: var(--bad); stroke-width: 2.5; }
+    .thin { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; }
+    .lbl-a { fill: var(--agent); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-t { fill: var(--person); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .split { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+    .t { fill: var(--ink); font-size: 14px; }
+    .h { fill: var(--ink); font-size: 17px; font-weight: 700; }
+    .s { fill: var(--muted); font-size: 13px; font-family: system-ui, "Segoe UI", sans-serif; }
+    .band { fill: var(--ink); font-size: 15px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .copy { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .covers { fill: none; stroke: var(--project-line); stroke-width: 2.5; stroke-dasharray: 7 5; marker-end: url(#a-project); }
+    .mold { fill: none; stroke: var(--mold); stroke-width: 2.5; marker-end: url(#a-mold); }
+    .lbl { fill: var(--muted); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-p { fill: var(--project-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-m { fill: var(--mold); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    nav.set { max-width: 1240px; margin: 20px auto 0; padding: 0 20px 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px system-ui, "Segoe UI", sans-serif; border-bottom: 1px solid var(--frame); }
+    nav.set a { color: var(--muted); text-decoration: none; }
+    nav.set a[aria-current] { color: var(--ink); font-weight: 600; }
+    svg a text { text-decoration: underline; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="a-walk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--agent)"/>
+        </marker>
+        <marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--person)"/>
+        </marker>
+        <marker id="a-project" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--project-line)"/>
+        </marker>
+        <marker id="a-mold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--mold)"/>
+        </marker>
+    </defs>
+</svg>
+<nav class="set"><a href="../../../_docs/index.html">Rusu</a><a href="../../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="session.html" aria-current="page">Session</a><a href="git.html">Git</a><a href="../../_docs/how-to-write-instructions.html">How to write instructions</a><a href="../../_docs/conventions.html">Conventions</a></nav>
+
+<h3>A session</h3>
+<svg viewBox="0 0 1240 1700" role="img" aria-label="A session read from top to bottom in three stages. Enter: reconcile drift before anything else; find the plans by searching the coverage and the prose; when no plan holds the request, intake places it at the lowest plan that contains it and frames a new child, asking through QUESTIONS.md when the place is ambiguous and asking the user when there is no place; read up and down from the plan. Work: left empty, because how the agent works is not prescribed. Leave: update the plan folders, run the checks the project names, commit by named path, stamp, confirm no drift, and push when the project has a remote. The checks and the push are filled in by the project.">
+    <rect class="core" x="100" y="8" width="16" height="16" rx="4"/><text class="s" x="124" y="21">recursive planning</text>
+    <rect x="270" y="8" width="16" height="16" rx="4" style="fill:var(--project);stroke:var(--project-line);stroke-width:1.5;stroke-dasharray:3 2"/><text class="s" x="294" y="21">filled in by the project</text>
+    <path class="copy" d="M60 44 L60 1690"/>
+    <rect class="panel" x="100" y="44" width="1110" height="732" rx="12"/><text class="h" x="120" y="76">enter</text>
+    <rect class="panel" x="100" y="790" width="1110" height="220" rx="12"/><text class="h" x="120" y="822">work</text>
+    <rect class="panel" x="100" y="1040" width="1110" height="630" rx="12"/><text class="h" x="120" y="1072">leave</text>
+    <g transform="translate(0,150)">
+    <circle cx="60" cy="140" r="8" style="fill:var(--ink)"/><path class="edge" d="M68 140 L120 140"/>
+    <rect class="core" x="120" y="123" width="220" height="34" rx="17"/><text class="band c" x="230" y="145">find the plans</text>
+    <rect class="person" x="380" y="123" width="110" height="34" rx="17"/><text class="band c" x="435" y="145">request</text>
+    <path class="ask" d="M490 140 L520 140"/><circle class="dev" cx="556" cy="140" r="30"/><text class="t c" x="556" y="145">agent</text><path class="edge" d="M586 140 L620 140"/>
+    <rect class="node" x="620" y="101" width="170" height="34" rx="17"/><text class="band c" x="705" y="123">search coverage</text>
+    <rect class="node" x="620" y="145" width="170" height="34" rx="17"/><text class="band c" x="705" y="167">search the prose</text>
+    <path class="walk" d="M790 140 L920 140"/>
+    <path class="edge" d="M1040 108 L960 126 M1040 108 L1040 126 M1040 108 L1120 126 M1040 154 L1000 172 M1040 154 L1080 172"/>
+    <rect class="project" x="1010" y="80" width="60" height="28" rx="6"/>
+    <rect class="project" x="930" y="126" width="60" height="28" rx="6"/>
+    <rect class="project" x="1010" y="126" width="60" height="28" rx="6"/>
+    <rect class="project" x="1090" y="126" width="60" height="28" rx="6"/>
+    <rect class="project" x="970" y="172" width="60" height="28" rx="6"/>
+    <rect class="project" x="1050" y="172" width="60" height="28" rx="6" style="stroke:var(--agent);stroke-width:2.5"/>
+    <path d="M60 140 C 60 200, 60 200, 60 262" style="fill:none"/><circle cx="60" cy="270" r="8" style="fill:var(--bg,#0d1117);stroke:var(--agent);stroke-width:2"/><path class="edge" d="M68 270 L120 270"/>
+    <rect class="node" x="120" y="253" width="220" height="34" rx="17" style="stroke:var(--agent);stroke-width:2"/><text class="band c" x="230" y="275">no plan: intake</text>
+    <path class="edge" d="M470 284 L390 316 M470 284 L550 316 M470 344 L430 376"/>
+    <path class="walk" d="M470 286 L470 310"/><path class="walk" d="M476 346 L502 370"/>
+    <path d="M510 404 L510 436" style="fill:none;stroke:var(--project-line);stroke-width:2;stroke-dasharray:6 4"/><text class="t" x="522" y="426">[ ]</text>
+    <rect class="project" x="440" y="256" width="60" height="28" rx="6"/>
+    <rect class="project" x="360" y="316" width="60" height="28" rx="6"/>
+    <rect class="project" x="440" y="316" width="60" height="28" rx="6" style="stroke:var(--agent);stroke-width:2.5"/>
+    <rect class="project" x="520" y="316" width="60" height="28" rx="6"/>
+    <rect class="project" x="400" y="376" width="60" height="28" rx="6"/>
+    <rect class="project" x="480" y="376" width="60" height="28" rx="6" style="stroke:var(--agent);stroke-width:2.5"/>
+    <rect x="480" y="436" width="60" height="28" rx="6" style="fill:var(--project);stroke:var(--project-line);stroke-width:2;stroke-dasharray:6 4"/>
+    <path class="edge" d="M540 450 L600 450"/>
+    <rect class="panel" x="600" y="330" width="210" height="126" rx="10"/>
+    <text class="band" x="614" y="354">framed</text>
+    <rect class="project" x="614" y="364" width="182" height="34" rx="8"/><text class="band c" x="705" y="386">What &amp; why</text>
+    <rect x="614" y="406" width="182" height="34" rx="8" style="fill:none;stroke:var(--project-line);stroke-width:1.5;stroke-dasharray:6 4"/><text class="band c" x="705" y="428">Approach: TBD</text>
+    <rect class="node" x="836" y="300" width="140" height="34" rx="8"/><text class="band c" x="906" y="322">obvious place</text><path class="copy" d="M976 317 L994 317"/>
+    <rect class="node" x="998" y="300" width="190" height="34" rx="17"/><text class="band c" x="1093" y="322">frame, then tell</text>
+    <rect class="node" x="836" y="350" width="140" height="34" rx="8"/><text class="band c" x="906" y="372">ambiguous place</text><path class="copy" d="M976 367 L994 367"/>
+    <rect class="person" x="998" y="350" width="190" height="34" rx="17"/><text class="band c" x="1093" y="372">QUESTIONS.md</text>
+    <rect class="node" x="836" y="400" width="140" height="34" rx="8"/><text class="band c" x="906" y="422">no place</text><path class="copy" d="M976 417 L994 417"/>
+    <rect class="person" x="998" y="400" width="190" height="34" rx="17"/><text class="band c" x="1093" y="422">ask the user</text>
+    <circle cx="60" cy="540" r="8" style="fill:var(--ink)"/><path class="edge" d="M68 540 L120 540"/>
+    <rect class="core" x="120" y="523" width="220" height="34" rx="17"/><text class="band c" x="230" y="545">read up and down</text>
+    <path class="edge" d="M430 540 L600 540"/><path class="walk" d="M400 526 L400 502"/><path class="walk" d="M400 554 L400 578"/>
+    <rect class="project" x="370" y="468" width="60" height="28" rx="6"/>
+    <rect class="project" x="370" y="526" width="60" height="28" rx="6" style="stroke:var(--agent);stroke-width:2.5"/>
+    <rect class="project" x="370" y="584" width="60" height="28" rx="6"/>
+    <rect class="project" x="600" y="525" width="150" height="30" rx="5"/><text class="band c" x="675" y="545">README.md</text>
+    <rect class="project" x="770" y="525" width="150" height="30" rx="5"/><text class="band c" x="845" y="545">MEMORY.md</text>
+    </g>
+    <g transform="translate(0,-550)">
+    <circle cx="60" cy="690" r="8" style="fill:var(--ink)"/><path class="edge" d="M68 690 L120 690"/>
+    <rect class="core" x="120" y="673" width="220" height="34" rx="17"/><text class="band c" x="230" y="695">reconcile drift</text>
+    <rect class="mold" x="380" y="675" width="130" height="30" rx="5"/><text class="band c" x="445" y="695">DRIFT.md</text>
+    <path class="copy" d="M510 690 L572 690"/>
+    <circle cx="600" cy="690" r="8" style="fill:var(--project-line)"/>
+    <text class="lbl-p c" x="600" y="720">stamp</text><path class="copy" d="M620 690 L682 690"/>
+    <path d="M700 690 l6 8 l14 -16" style="fill:none;stroke:var(--defaults-line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+    <text class="s" x="734" y="695">no DRIFT.md</text>
+    </g>
+    <circle class="dev" cx="655" cy="905" r="34"/><text class="t c" x="655" y="910">agent</text>
+    <circle cx="60" cy="1160" r="8" style="fill:var(--ink)"/><path class="edge" d="M68 1160 L120 1160"/>
+    <rect class="core" x="120" y="1143" width="220" height="34" rx="17"/><text class="band c" x="230" y="1165">update plan folders</text>
+    <rect class="node" x="400" y="1110" width="80" height="30" rx="5"/><text class="t c" x="440" y="1130">[~]</text>
+    <rect class="node" x="400" y="1190" width="80" height="30" rx="5"/><text class="t c" x="440" y="1210">[x]</text>
+    <path class="walk" d="M440 1190 L440 1146"/>
+    <rect class="project" x="565" y="1110" width="110" height="30" rx="5"/><text class="band c" x="620" y="1130">Cursor</text>
+    <rect class="node" x="580" y="1190" width="80" height="30" rx="5"/><text class="t c" x="620" y="1210">[ ]</text>
+    <path class="walk" d="M620 1140 L620 1184"/>
+    <rect class="project" x="745" y="1110" width="110" height="30" rx="5"/><text class="band c" x="800" y="1130">Approach</text>
+    <rect class="node" x="760" y="1190" width="80" height="30" rx="5"/><text class="t c" x="800" y="1210">?</text>
+    <path class="walk" d="M800 1190 L800 1146"/>
+    <rect class="project" x="915" y="1110" width="130" height="30" rx="5"/><text class="band c" x="980" y="1130">MEMORY.md</text>
+    <rect class="node" x="940" y="1190" width="80" height="30" rx="5"/><text class="t c" x="980" y="1210">!</text>
+    <path class="walk" d="M980 1190 L980 1146"/>
+    <circle cx="60" cy="1290" r="8" style="fill:var(--project);stroke:var(--project-line);stroke-width:2;stroke-dasharray:3 2"/><path class="edge" d="M68 1290 L120 1290"/>
+    <rect class="x" x="120" y="1273" width="220" height="34" rx="17" style="fill:var(--project);stroke:var(--project-line);stroke-width:1.5;stroke-dasharray:6 4"/><text class="band c" x="230" y="1295">checks</text>
+    <rect class="x" x="380" y="1275" width="130" height="30" rx="5" style="fill:var(--project);stroke:var(--project-line);stroke-width:1.5;stroke-dasharray:6 4"/><text class="band c" x="445" y="1295">PROJECT.md</text>
+    <path class="copy" d="M510 1290 L572 1290"/>
+    <path d="M590 1290 l6 8 l14 -16" style="fill:none;stroke:var(--defaults-line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+    <circle cx="60" cy="1370" r="8" style="fill:var(--ink)"/><path class="edge" d="M68 1370 L120 1370"/>
+    <rect class="core" x="120" y="1353" width="220" height="34" rx="17"/><text class="band c" x="230" y="1375">commit by path</text>
+    <path class="edge" d="M380 1370 L700 1370"/>
+    <circle cx="430" cy="1370" r="8" style="fill:var(--ink)"/>
+    <circle cx="456" cy="1370" r="8" style="fill:var(--ink)"/>
+    <text class="s c" x="443" y="1400">code, plan</text>
+    <circle cx="60" cy="1450" r="8" style="fill:var(--ink)"/><path class="edge" d="M68 1450 L120 1450"/>
+    <rect class="core" x="120" y="1433" width="220" height="34" rx="17"/><text class="band c" x="230" y="1455">stamp</text>
+    <path class="edge" d="M380 1450 L700 1450"/>
+    <circle cx="430" cy="1450" r="8" style="fill:var(--ink)"/>
+    <circle cx="456" cy="1450" r="8" style="fill:var(--ink)"/>
+    <circle cx="520" cy="1450" r="8" style="fill:var(--project-line)"/>
+    <text class="lbl-p c" x="520" y="1480">stamp</text><path class="edge" d="M700 1450 L740 1450"/>
+    <rect class="project" x="740" y="1435" width="150" height="30" rx="5"/><text class="band c" x="815" y="1455">coverage.json</text>
+    <circle cx="60" cy="1530" r="8" style="fill:var(--ink)"/><path class="edge" d="M68 1530 L120 1530"/>
+    <rect class="core" x="120" y="1513" width="220" height="34" rx="17"/><text class="band c" x="230" y="1535">no drift</text>
+    <path d="M400 1530 l6 8 l14 -16" style="fill:none;stroke:var(--defaults-line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+    <text class="s" x="434" y="1535">no DRIFT.md</text>
+    <circle cx="60" cy="1610" r="8" style="fill:var(--project);stroke:var(--project-line);stroke-width:2;stroke-dasharray:3 2"/><path class="edge" d="M68 1610 L120 1610"/>
+    <rect class="x" x="120" y="1593" width="220" height="34" rx="17" style="fill:var(--project);stroke:var(--project-line);stroke-width:1.5;stroke-dasharray:6 4"/><text class="band c" x="230" y="1615">push</text>
+    <path class="edge" d="M380 1610 L560 1610"/>
+    <circle cx="430" cy="1610" r="8" style="fill:var(--ink)"/>
+    <circle cx="456" cy="1610" r="8" style="fill:var(--ink)"/>
+    <circle cx="520" cy="1610" r="8" style="fill:var(--project-line)"/>
+    <path class="copy" d="M560 1610 L636 1610"/>
+    <rect class="x" x="644" y="1595" width="120" height="30" rx="5" style="fill:var(--project);stroke:var(--project-line);stroke-width:1.5;stroke-dasharray:6 4"/><text class="band c" x="704" y="1615">remote</text>
+</svg>
+</body>
+</html>

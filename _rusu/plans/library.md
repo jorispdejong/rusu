@@ -16,6 +16,14 @@ A template is written into a project by an agent, as [engine/conventions.md](eng
 
 The list is flat. It is grouped only when a clear grouping shows itself.
 
+A template holds only what is true of any project that uses its language, framework or tool.
+
+- A language has a template for its best practices, one for its unit tests and one for its test scripts. A framework template adds to its language template and does not repeat it. It says at its top what it covers.
+- A template names no command of a project. Where it needs one, it links to the project manual.
+- A framework template prescribes no folder layout, because the code tree follows the plan tree. It states its separation rules without folder names.
+- Every code template holds the rule against comments and docstrings. The one exception a template names is the docstring of a tool that a model reads in order to call it.
+- A review is a reading of the best practices template, so the library holds no separate review template.
+
 ## What is missing
 
 A way for a project in use to reach the library. Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker.

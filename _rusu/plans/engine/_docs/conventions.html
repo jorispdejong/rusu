@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Conventions</title>
+<style>
+    :root {
+        --bg: #f6f5f1;
+        --ink: #23262b;
+        --muted: #6d7178;
+        --frame: #c9c6bd;
+        --panel: #ffffff;
+        --core: #dbe8f7;
+        --core-line: #3f78b8;
+        --defaults: #dcefdc;
+        --defaults-line: #3d8a4a;
+        --project: #fbe6c8;
+        --project-line: #c07a17;
+        --root: #e9e7e0;
+        --mold: #b0407a;
+        --agent: #6d4fc4;
+        --bad: #c8453b;
+        --person: #24878a;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #17191c;
+            --ink: #e7e8ea;
+            --muted: #9aa0a8;
+            --frame: #3b3f45;
+            --panel: #1f2226;
+            --core: #1e3550;
+            --core-line: #6ea8e6;
+            --defaults: #1f3d25;
+            --defaults-line: #6cc47b;
+            --project: #4a3413;
+            --project-line: #e2a548;
+            --root: #2a2d32;
+            --mold: #e77bb0;
+            --agent: #a78bfa;
+            --bad: #f0685e;
+            --person: #5cc9c4;
+        }
+    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+    svg { display: block; width: 100%; max-width: 1240px; height: auto; margin: 12px auto 56px; }
+    h1, h2 { max-width: 1240px; margin: 32px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; color: var(--muted); font-weight: 600; }
+    .edge { stroke: var(--frame); stroke-width: 2; fill: none; }
+    .edge-on { stroke: var(--mold); stroke-width: 3; fill: none; }
+    .node { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .node-on { fill: var(--panel); stroke: var(--mold); stroke-width: 2.5; }
+    .dot { fill: var(--frame); }
+    .flow { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .c { text-anchor: middle; }
+    .ghost { opacity: 0.4; }
+    .trail { max-width: 1240px; margin: 28px auto 0; padding: 0 20px; box-sizing: border-box; }
+    .st { position: relative; margin-left: 20px; padding: 0 0 34px 44px; border-left: 3px solid var(--frame); }
+    .st:last-child { border-left-color: transparent; }
+    .st .n { position: absolute; left: -19px; top: -4px; width: 34px; height: 34px; border-radius: 50%; background: var(--muted); color: var(--bg); font: 700 16px system-ui, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; }
+    .st h3 { margin: 0; padding: 0; max-width: none; }
+    .st svg { margin: 10px 0 6px; max-width: 1160px; }
+    .st h3 { font-size: 18px; }
+    .st .without { margin: 0; font: 600 14px system-ui, "Segoe UI", sans-serif; color: var(--bad); }
+    .st .without b { font-weight: 700; }
+    .lbl-c { fill: var(--core-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .big { fill: var(--bad); font-size: 30px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    .x { fill: var(--ink); font-size: 12px; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    h3 { max-width: 1240px; margin: 40px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; font-size: 20px; }
+    h3 span { color: var(--muted); font-weight: 400; }
+    .wall { stroke: var(--mold); stroke-width: 2.5; stroke-dasharray: 3 7; fill: none; }
+    .gone { fill: none; stroke: var(--frame); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .frame { fill: none; stroke: var(--frame); stroke-width: 2; stroke-dasharray: 6 5; }
+    .panel { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .g-core { fill: none; stroke: var(--core-line); stroke-width: 1.5; }
+    .g-defaults { fill: none; stroke: var(--defaults-line); stroke-width: 1.5; }
+    .g-project { fill: none; stroke: var(--project-line); stroke-width: 1.5; }
+    .core { fill: var(--core); stroke: var(--core-line); stroke-width: 1.2; }
+    .defaults { fill: var(--defaults); stroke: var(--defaults-line); stroke-width: 1.2; }
+    .project { fill: var(--project); stroke: var(--project-line); stroke-width: 1.2; }
+    .root { fill: var(--root); stroke: var(--frame); stroke-width: 1.5; }
+    .dev { fill: var(--panel); stroke: var(--agent); stroke-width: 2; }
+    .person { fill: var(--panel); stroke: var(--person); stroke-width: 2; }
+    .avoid { fill: var(--panel); stroke: var(--bad); stroke-width: 2; }
+    .walk { fill: none; stroke: var(--agent); stroke-width: 2.5; marker-end: url(#a-walk); }
+    .ask { fill: none; stroke: var(--person); stroke-width: 2.5; marker-end: url(#a-person); }
+    .dead { fill: none; stroke: var(--bad); stroke-width: 2.5; }
+    .thin { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; }
+    .lbl-a { fill: var(--agent); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-t { fill: var(--person); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .split { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+    .t { fill: var(--ink); font-size: 14px; }
+    .h { fill: var(--ink); font-size: 17px; font-weight: 700; }
+    .s { fill: var(--muted); font-size: 13px; font-family: system-ui, "Segoe UI", sans-serif; }
+    .band { fill: var(--ink); font-size: 15px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .copy { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .covers { fill: none; stroke: var(--project-line); stroke-width: 2.5; stroke-dasharray: 7 5; marker-end: url(#a-project); }
+    .mold { fill: none; stroke: var(--mold); stroke-width: 2.5; marker-end: url(#a-mold); }
+    .lbl { fill: var(--muted); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-p { fill: var(--project-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-m { fill: var(--mold); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    nav.set { max-width: 1240px; margin: 20px auto 0; padding: 0 20px 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px system-ui, "Segoe UI", sans-serif; border-bottom: 1px solid var(--frame); }
+    nav.set a { color: var(--muted); text-decoration: none; }
+    nav.set a[aria-current] { color: var(--ink); font-weight: 600; }
+    svg a text { text-decoration: underline; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="a-walk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--agent)"/>
+        </marker>
+        <marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--person)"/>
+        </marker>
+        <marker id="a-project" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--project-line)"/>
+        </marker>
+        <marker id="a-mold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--mold)"/>
+        </marker>
+    </defs>
+</svg>
+<nav class="set"><a href="../../_docs/index.html">Rusu</a><a href="../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../session/_docs/session.html">Session</a><a href="../session/_docs/git.html">Git</a><a href="how-to-write-instructions.html">How to write instructions</a><a href="conventions.html" aria-current="page">Conventions</a></nav>
+
+<h3>The repository</h3>
+<svg viewBox="-310 0 1550 604" role="img" aria-label="One repository, drawn from the bottom up, with the world outside it on the left. At the bottom is the engine of Rusu, which is fixed: recursive planning, session and the manual on how to write instructions. On top of the engine stand the conventions and the plans, side by side. Above them is everything else in the repository: designs, code, documents and research. A plan describes what one of those things is and why it exists. The conventions are a living set. A convention for one kind of thing says how that kind is made, as python does for the api and typescript for the web. The project manual states the project itself and fills in what the engine leaves open. A convention that goes outside connects the repository to something beyond it: the agent goes out to Paper and comes back with a design, issues live in Linear, and the git flow moves commits between the repository and its remote.">
+    <defs><marker id="a-conv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--defaults-line)"/></marker></defs>
+    <rect class="frame" x="-290" y="40" width="260" height="548" rx="14"/><text class="h" x="-274" y="30">outside</text>
+    <rect class="frame" x="20" y="40" width="1200" height="548" rx="14"/><text class="h" x="36" y="30">repository</text>
+    <rect class="panel" x="40" y="196" width="1160" height="372" rx="12"/><text class="h" x="60" y="228">_rusu</text>
+    <rect class="g-defaults" x="60" y="244" width="460" height="220" rx="10"/><text class="band" x="76" y="270">conventions</text><text class="s" x="176" y="270">living</text>
+    <rect class="g-project" x="540" y="244" width="640" height="220" rx="10"/><text class="band" x="556" y="270">plans</text>
+    <rect class="g-core" x="60" y="480" width="1120" height="70" rx="10"/><text class="band" x="76" y="520">engine</text><text class="s" x="140" y="520">fixed</text>
+    <path class="edge" d="M850 326 L700 350 M850 326 L850 350 M850 326 L1000 350 M850 376 L800 400 M850 376 L900 400"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M248 300 C 248 220, 366 200, 366 126"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M360 300 C 360 230, 580 230, 580 126"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M260 374 L260 474"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M76 315 C -60 315, -160 260, -160 122"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M-60 101 L54 101"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv);marker-start:url(#a-conv)" d="M70 359 L-54 359"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M76 403 L-54 403"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv);marker-start:url(#a-conv)" d="M-160 424 C -160 530, -60 540, 14 540"/>
+    <path class="covers" d="M700 350 C 700 230, 396 220, 396 126"/>
+    <path class="covers" d="M800 400 C 800 240, 624 230, 624 126"/>
+    <path class="covers" d="M850 300 C 850 220, 856 200, 856 126"/>
+    <path class="covers" d="M1000 350 C 1000 240, 1086 220, 1086 126"/>
+    <text class="lbl-p" x="196" y="166" style="fill:var(--defaults-line)">how it is built</text>
+    <text class="lbl-p" x="910" y="166">what it is, and why</text>
+    <rect class="node" x="-260" y="86" width="200" height="30" rx="5"/><text class="t" x="-248" y="106">Paper</text>
+    <rect class="node" x="-260" y="344" width="200" height="30" rx="5"/><text class="t" x="-248" y="364">Linear</text>
+    <rect class="node" x="-260" y="388" width="200" height="30" rx="5"/><text class="t" x="-248" y="408">remote</text>
+    <rect class="node" x="60" y="86" width="180" height="30" rx="5"/><text class="t" x="72" y="106">design/</text>
+    <rect class="node" x="290" y="86" width="180" height="30" rx="5"/><text class="t" x="302" y="106">api/</text>
+    <rect class="node" x="520" y="86" width="180" height="30" rx="5"/><text class="t" x="532" y="106">web/</text>
+    <rect class="node" x="750" y="86" width="180" height="30" rx="5"/><text class="t" x="762" y="106">docs/</text>
+    <rect class="node" x="980" y="86" width="180" height="30" rx="5"/><text class="t" x="992" y="106">research/</text>
+    <rect class="defaults" x="76" y="300" width="100" height="30" rx="5"/><text class="t" x="88" y="320">paper</text>
+    <rect class="defaults" x="76" y="344" width="100" height="30" rx="5"/><text class="t" x="88" y="364">linear</text>
+    <rect class="defaults" x="76" y="388" width="100" height="30" rx="5"/><text class="t" x="88" y="408">git flow</text>
+    <rect class="defaults" x="200" y="300" width="96" height="30" rx="5"/><text class="t" x="212" y="320">python</text>
+    <rect class="defaults" x="306" y="300" width="108" height="30" rx="5"/><text class="t" x="318" y="320">typescript</text>
+    <rect class="defaults" x="200" y="344" width="120" height="30" rx="5"/><text class="t" x="212" y="364">PROJECT.md</text>
+    <rect class="project" x="820" y="300" width="60" height="26" rx="6"/>
+    <rect class="project" x="670" y="350" width="60" height="26" rx="6"/>
+    <rect class="project" x="820" y="350" width="60" height="26" rx="6"/>
+    <rect class="project" x="970" y="350" width="60" height="26" rx="6"/>
+    <rect class="project" x="770" y="400" width="60" height="26" rx="6"/>
+    <rect class="project" x="870" y="400" width="60" height="26" rx="6"/>
+    <rect class="core" x="230" y="500" width="290" height="30" rx="5"/><text class="t" x="242" y="520">recursive planning</text>
+    <rect class="core" x="540" y="500" width="290" height="30" rx="5"/><text class="t" x="552" y="520">session</text>
+    <rect class="core" x="850" y="500" width="310" height="30" rx="5"/><text class="t" x="862" y="520">how to write instructions</text>
+</svg>
+
+<h3>Finding a convention</h3>
+<svg viewBox="0 0 1240 420" role="img" aria-label="How an agent finds a convention. The agent entry file sends every session to the project manual. Besides the facts of the project, the manual holds one line per convention: a trigger and a link, such as when writing Python, read python-best-practices.md. When a trigger fires, the agent opens that file. Every convention is one file in one flat folder, and the project manual points straight at it.">
+    <defs><marker id="a-conv2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--defaults-line)"/></marker></defs>
+    <rect class="root" x="30" y="193" width="116" height="34" rx="6"/><text class="t c" x="88" y="215">AGENTS.md</text>
+    <path class="copy" d="M146 210 L174 210"/>
+    <rect class="g-defaults" x="180" y="40" width="460" height="330" rx="12"/><text class="h" x="200" y="72">PROJECT.md</text>
+    <rect class="frame" x="740" y="130" width="300" height="240" rx="14"/><text class="h" x="756" y="120">conventions/</text>
+    <rect class="node" x="200" y="88" width="96" height="30" rx="5"/><text class="t" x="212" y="108">checks</text>
+    <rect class="node" x="306" y="88" width="110" height="30" rx="5"/><text class="t" x="318" y="108">branches</text>
+    <rect class="node" x="426" y="88" width="114" height="30" rx="5"/><text class="t" x="438" y="108">commands</text>
+    <rect class="node" x="200" y="150" width="420" height="34" rx="6"/><text class="s" x="212" y="172">when writing Python</text><path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv2)" d="M620 167 L754 167"/>
+    <rect class="defaults" x="760" y="152" width="260" height="30" rx="5"/><text class="t" x="772" y="172">python-best-practices.md</text>
+    <rect class="node" x="200" y="192" width="420" height="34" rx="6"/><text class="s" x="212" y="214">when testing Python</text><path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv2)" d="M620 209 L754 209"/>
+    <rect class="defaults" x="760" y="194" width="260" height="30" rx="5"/><text class="t" x="772" y="214">python-tests.md</text>
+    <rect class="node" x="200" y="234" width="420" height="34" rx="6"/><text class="s" x="212" y="256">when writing a FastAPI route</text><path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv2)" d="M620 251 L754 251"/>
+    <rect class="defaults" x="760" y="236" width="260" height="30" rx="5"/><text class="t" x="772" y="256">python-fastapi.md</text>
+    <rect class="node" x="200" y="276" width="420" height="34" rx="6"/><text class="s" x="212" y="298">when designing a screen</text><path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv2)" d="M620 293 L754 293"/>
+    <rect class="defaults" x="760" y="278" width="260" height="30" rx="5"/><text class="t" x="772" y="298">paper.md</text>
+    <rect class="node" x="200" y="318" width="420" height="34" rx="6"/><text class="s" x="212" y="340">when tracking work</text><path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv2)" d="M620 335 L754 335"/>
+    <rect class="defaults" x="760" y="320" width="260" height="30" rx="5"/><text class="t" x="772" y="340">linear.md</text>
+    <text class="s c" x="410" y="398">read in every session</text>
+    <text class="s c" x="890" y="398">read when its trigger fires</text>
+</svg>
+
+<h3>Where a convention comes from</h3>
+<svg viewBox="0 0 1240 500" role="img" aria-label="Where a convention comes from. There are three sources: a template from the library, the developer's own documents, and something the developer says to remember. None of them is copied in. An agent writes each one into the project, following the manual on how to write instructions. Writing has three outcomes. A new convention is added as a file in the conventions folder together with its trigger line in the project manual. An existing convention is rewritten when the new rule belongs in a file that is already there. A convention that is no longer true is removed together with its trigger line. When a new rule contradicts an existing convention, the agent judges which one holds and rewrites the convention itself. When it is unclear which rule wins, the agent asks the user.">
+    <text class="s" x="40" y="52">library</text>
+    <rect class="defaults" x="40" y="60" width="260" height="40" rx="6"/><text class="t" x="54" y="85">python-best-practices.md</text>
+    <text class="s" x="40" y="182">own docs</text>
+    <rect class="node" x="56" y="206" width="220" height="40" rx="3" style="stroke:var(--person)"/>
+    <rect class="node" x="48" y="198" width="220" height="40" rx="3" style="stroke:var(--person)"/>
+    <rect class="node" x="40" y="190" width="220" height="40" rx="3" style="stroke:var(--person)"/><text class="t" x="54" y="215">style guide, wiki, notes</text>
+    <text class="s" x="40" y="322">said</text>
+    <rect class="person" x="40" y="330" width="260" height="40" rx="20"/><text class="band c" x="170" y="355">“remember this”</text>
+    <path class="copy" d="M300 80 C 380 80, 390 200, 428 222"/>
+    <path class="ask" d="M276 222 L424 238"/>
+    <path class="ask" d="M300 350 C 380 350, 390 280, 428 258"/>
+    <rect class="core" x="340" y="40" width="270" height="34" rx="6"/><text class="t c" x="475" y="62">HOW_TO_WRITE_INSTRUCTIONS.md</text>
+    <path class="edge" d="M475 74 L475 196"/>
+    <circle class="dev" cx="475" cy="240" r="44"/><text class="t c" x="475" y="245">agent</text>
+    <text class="s c" x="475" y="434" style="fill:var(--person)">unclear which rule wins: ask</text>
+    <rect x="360" y="410" width="230" height="40" rx="20" style="fill:none;stroke:var(--person);stroke-width:2"/><path class="ask" d="M475 410 L475 290"/>
+    <path class="walk" d="M519 232 C 600 220, 620 125, 694 125"/><text class="lbl-a" x="560" y="170">add</text>
+    <path class="walk" d="M519 240 L694 225"/><text class="lbl-a" x="600" y="222">rewrite</text>
+    <path class="walk" d="M519 250 C 600 262, 620 335, 694 335"/><text class="lbl-a" x="560" y="318">remove</text>
+    <rect class="panel" x="700" y="30" width="510" height="440" rx="12"/><text class="h" x="720" y="62">project</text>
+    <rect class="g-defaults" x="720" y="80" width="200" height="370" rx="10"/><text class="band" x="734" y="104">PROJECT.md</text>
+    <rect class="frame" x="940" y="80" width="254" height="370" rx="10"/><text class="band" x="954" y="104">conventions/</text>
+    <path class="edge" d="M910 125 L948 125 M910 175 L948 175 M910 225 L948 225 M910 275 L948 275"/>
+    <rect class="node" x="730" y="110" width="180" height="30" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="740" y="130">when writing Python</text>
+    <rect class="defaults" x="948" y="110" width="238" height="30" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="t" x="958" y="130">python-best-practices.md</text>
+    <rect class="node" x="730" y="160" width="180" height="30" rx="5"/><text class="s" x="740" y="180">when designing a screen</text>
+    <rect class="defaults" x="948" y="160" width="238" height="30" rx="5"/><text class="t" x="958" y="180">paper.md</text>
+    <rect class="node" x="730" y="210" width="180" height="30" rx="5"/><text class="s" x="740" y="230">when naming a file</text>
+    <rect class="defaults" x="948" y="210" width="238" height="30" rx="5" style="stroke:var(--agent);stroke-width:2.5"/><text class="t" x="958" y="230">style.md</text>
+    <rect class="node" x="730" y="260" width="180" height="30" rx="5"/><text class="s" x="740" y="280">when tracking work</text>
+    <rect class="defaults" x="948" y="260" width="238" height="30" rx="5"/><text class="t" x="958" y="280">linear.md</text>
+    <rect x="730" y="320" width="180" height="30" rx="5" style="fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4"/><text class="s" x="740" y="340" style="opacity:.6">when writing Ruby</text><path d="M736 335 L904 335" style="stroke:var(--bad);stroke-width:2"/>
+    <rect x="948" y="320" width="238" height="30" rx="5" style="fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4"/><text class="t" x="958" y="340" style="opacity:.6">ruby-best-practices.md</text><path d="M954 335 L1180 335" style="stroke:var(--bad);stroke-width:2"/>
+    <text class="s" x="730" y="386">one line</text><text class="s" x="948" y="386">one file</text>
+</svg>
+
+<h3>A living set</h3>
+<svg viewBox="0 0 1240 330" role="img" aria-label="The conventions of one project over time. The project starts with none. When the backend turns out to be Python, the python template is loaded. When the developer asks the agent to remember a directory layout, the agent writes it in. When the developer brings their own style guide, the agent merges it in. When the backend is rewritten in Rust, the rust template is loaded and the python conventions are removed.">
+    <path class="copy" d="M40 70 L1200 70"/>
+    <circle cx="170" cy="70" r="8" style="fill:var(--defaults-line)"/><text class="band c" x="170" y="42">Python backend</text><path class="edge" d="M170 78 L170 100"/><rect class="panel" x="60" y="100" width="220" height="200" rx="10"/>
+    <rect class="defaults" x="72" y="114" width="196" height="30" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="t" x="84" y="134">python</text>
+    <circle cx="470" cy="70" r="8" style="fill:var(--person)"/><text class="band c" x="470" y="42">“remember the layout”</text><path class="edge" d="M470 78 L470 100"/><rect class="panel" x="360" y="100" width="220" height="200" rx="10"/>
+    <rect class="defaults" x="372" y="114" width="196" height="30" rx="5"/><text class="t" x="384" y="134">python</text>
+    <rect class="defaults" x="372" y="152" width="196" height="30" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="t" x="384" y="172">layout</text>
+    <circle cx="770" cy="70" r="8" style="fill:var(--person)"/><text class="band c" x="770" y="42">own style guide</text><path class="edge" d="M770 78 L770 100"/><rect class="panel" x="660" y="100" width="220" height="200" rx="10"/>
+    <rect class="defaults" x="672" y="114" width="196" height="30" rx="5"/><text class="t" x="684" y="134">python</text>
+    <rect class="defaults" x="672" y="152" width="196" height="30" rx="5"/><text class="t" x="684" y="172">layout</text>
+    <rect class="defaults" x="672" y="190" width="196" height="30" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="t" x="684" y="210">style</text>
+    <circle cx="1070" cy="70" r="8" style="fill:var(--defaults-line)"/><text class="band c" x="1070" y="42">backend becomes Rust</text><path class="edge" d="M1070 78 L1070 100"/><rect class="panel" x="960" y="100" width="220" height="200" rx="10"/>
+    <rect x="972" y="114" width="196" height="30" rx="5" style="fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4"/><text class="t" x="984" y="134" style="opacity:.6">python</text><path d="M980 129 L1160 129" style="stroke:var(--bad);stroke-width:2"/>
+    <rect class="defaults" x="972" y="152" width="196" height="30" rx="5"/><text class="t" x="984" y="172">layout</text>
+    <rect class="defaults" x="972" y="190" width="196" height="30" rx="5"/><text class="t" x="984" y="210">style</text>
+    <rect class="defaults" x="972" y="228" width="196" height="30" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="t" x="984" y="248">rust</text>
+</svg>
+
+<h3>The library</h3>
+<svg viewBox="0 0 1240 300" role="img" aria-label="The library lives in the Rusu repository. It is a flat list of templates, one file each, such as python-best-practices.md and python-fastapi.md. A template is a quick way to start a convention. Once a template is written into a project, the project owns it and the library plays no further part. A developer keeps a set of the templates they always take, such as linear and paper; that set is not designed yet.">
+    <rect class="frame" x="40" y="40" width="892" height="240" rx="14"/><text class="h" x="56" y="30">library</text><text class="s" x="140" y="30">templates, in the rusu repository</text>
+    <rect class="defaults" x="60" y="62" width="276" height="30" rx="5"/><text class="t" x="72" y="82">python-best-practices.md</text>
+    <rect class="defaults" x="350" y="62" width="276" height="30" rx="5"/><text class="t" x="362" y="82">python-tests.md</text>
+    <rect class="defaults" x="640" y="62" width="276" height="30" rx="5"/><text class="t" x="652" y="82">python-fastapi.md</text>
+    <rect class="defaults" x="60" y="104" width="276" height="30" rx="5"/><text class="t" x="72" y="124">typescript-best-practices.md</text>
+    <rect class="defaults" x="350" y="104" width="276" height="30" rx="5"/><text class="t" x="362" y="124">typescript-tests.md</text>
+    <rect class="defaults" x="640" y="104" width="276" height="30" rx="5"/><text class="t" x="652" y="124">react.md</text>
+    <rect class="defaults" x="60" y="146" width="276" height="30" rx="5"/><text class="t" x="72" y="166">supabase.md</text>
+    <rect class="defaults" x="350" y="146" width="276" height="30" rx="5"/><text class="t" x="362" y="166">playwright.md</text>
+    <rect class="defaults" x="640" y="146" width="276" height="30" rx="5"/><text class="t" x="652" y="166">paper.md</text>
+    <rect class="defaults" x="60" y="188" width="276" height="30" rx="5"/><text class="t" x="72" y="208">linear.md</text>
+    <rect class="defaults" x="350" y="188" width="276" height="30" rx="5"/><text class="t" x="362" y="208">git-task-branch.md</text>
+    <rect class="defaults" x="640" y="188" width="276" height="30" rx="5"/><text class="t" x="652" y="208">rust-best-practices.md</text>
+    <rect class="person" x="972" y="80" width="228" height="36" rx="18"/><text class="band c" x="1086" y="103">developer</text>
+    <path class="ask" d="M1086 116 L1086 144"/>
+    <rect x="972" y="150" width="228" height="114" rx="10" style="fill:none;stroke:var(--mold);stroke-width:2;stroke-dasharray:6 4"/><text class="band" x="988" y="176">always taken</text>
+    <rect class="defaults" x="988" y="188" width="200" height="30" rx="5"/><text class="t" x="1000" y="208">linear.md</text>
+    <rect class="defaults" x="988" y="224" width="200" height="30" rx="5"/><text class="t" x="1000" y="244">paper.md</text>
+    <path class="ask" d="M972 230 L938 230"/>
+</svg>
+</body>
+</html>

@@ -23,12 +23,17 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [~] [engine/](engine/README.md) -> the part of Rusu that is the same in every project
 - [~] [library.md](library.md) -> the templates a project starts a convention from
 - [ ] [cli.md](cli.md) -> the way a project receives the engine and keeps it current
+- [!] [optional-parts.md](optional-parts.md) -> three ways of working a project could take from Rusu. Blocked, awaiting answer in QUESTIONS.md
 
 # Cursor
 
-[engine/](engine/README.md) is next. The scripts of the engine are described and covered, and its manuals are not.
+[QUESTIONS.md](QUESTIONS.md) holds one open question, and [optional-parts.md](optional-parts.md) waits on it. [cli.md](cli.md) is framed and not designed. Inside [engine/](engine/README.md), the setup manual and the prompt snippets are the open work.
 
 # Open threads
 
-- The boundary holds the scripts of the engine only. A change to a manual, a prompt, a root file or a template flags nothing.
 - The project manual of this repository is the blank one. [cli.md](cli.md) holds where a blank one comes from.
+- Whether the website of Rusu is a part of the product with a plan of its own.
+
+# Supporting docs
+
+- To see how the repository is laid out and how a project receives Rusu, open [index.html](_docs/index.html) in a browser.

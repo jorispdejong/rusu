@@ -27,13 +27,22 @@ A link or a path inside the engine is written for the installed position, `_rusu
 - [~] [session/](session/README.md) -> how an agent enters a project and how it leaves
 - [~] [how-to-write-instructions.md](how-to-write-instructions.md) -> the manual an agent follows when it writes an instruction
 - [~] [conventions.md](conventions.md) -> the one place for a project's own instructions and the way an agent finds them
+- [~] [project-manual.md](project-manual.md) -> the one place for the values of a project, and the manual that sets a project up
+- [ ] [prompts.md](prompts.md) -> the snippets a user pastes to steer a session
 
 # Cursor
 
-The scripts are described and covered under [recursive-planning/](recursive-planning/README.md) and [session/](session/README.md). The manuals, the prompt snippets and the root files have no plan that covers them.
+[project-manual.md](project-manual.md) is next, because its setup manual describes a layout the repository no longer has. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) each wait on a design with the user. [prompts.md](prompts.md) waits on the user's pruning.
 
 # Open threads
+
+- The manuals folder of the engine and the plan tree both carry the word plans. One holds the manuals of the plan system and the other holds the plans.
 
 - The folders inside `engine/` are split by kind of file, and this plan tree is split by part. Which shape the source takes is open.
 - The engine carries no version, so an installed copy cannot be compared with the source.
 - From the source folder, a link to the project manual or the plan tree points at nothing.
+
+# Supporting docs
+
+- To see where the conventions sit beside the plans and the engine, how an agent finds one and where one comes from, open [conventions.html](_docs/conventions.html) in a browser.
+- To see a manual drawn as a box with walls, open [how-to-write-instructions.html](_docs/how-to-write-instructions.html) in a browser.
