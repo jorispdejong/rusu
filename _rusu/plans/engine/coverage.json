@@ -2,9 +2,6 @@
   "how-to-write-instructions.md": {
     "engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
   },
-  "project-manual.md": {
-    "engine/docs/PROJECT_SETUP.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424"
-  },
   "prompts.md": {
     "engine/prompts/base.brainstorm.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
     "engine/prompts/base.handoff.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
