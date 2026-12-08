@@ -12,7 +12,7 @@ The installed copy of the engine in this repository is made by hand, by copying 
 
 ## What is missing
 
-A way to put the engine into a project that is not this repository. A source for the blank files a new project starts with, which are the project manual and the root plan. A way to tell whether an installed copy is behind the source. A way to take a template from the library into a project.
+A way to put the engine into a project that is not this repository. A source for the files a new project starts with, which are the blank project manual, the setup manual and the blank root plan. [engine/project-manual.md](engine/project-manual.md) says what the first two are. A way to tell whether an installed copy is behind the source. A way to take a template from the library into a project.
 
 ## Approach
 

@@ -28,7 +28,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-[cli.md](cli.md), [design-step.md](design-step.md) and [website/](website/README.md) are framed and not designed. Inside [engine/](engine/README.md), the setup manual and the prompt snippets are the open work.
+[cli.md](cli.md), [design-step.md](design-step.md) and [website/](website/README.md) are framed and not designed. Inside [engine/](engine/README.md), the setup of a new project and the prompt snippets are the open work.
 
 # Open threads
 

@@ -4,7 +4,7 @@ Part of [the engine](README.md).
 
 ## Scope
 
-The one place for the values that differ per project, and the manual that sets a new project up. The lines that list a project's conventions belong to [conventions.md](conventions.md).
+The one place for the values that differ per project, and the two files a new project receives to fill that place. The lines that list a project's conventions belong to [conventions.md](conventions.md).
 
 ## What exists
 
@@ -17,11 +17,11 @@ The project values live in two places, and a value lives in one of them only.
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
 
-A project that is not set up carries one line in its project manual, which says so and points at the setup manual. `PROJECT_SETUP.md` is followed once. An agent learns the project from the user, writes the project manual, installs the git hooks, adds the rules at commit time, writes the problem of the project into the root plan, and commits. Everything in it is asked of the user directly, because no plan exists yet to hold a question.
+A new project receives two files beside each other at the top of its `_rusu/` folder. One is a blank project manual, which says the project is not set up and points at the other. The other is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project and how to write the answers down. Neither file is part of the engine, because they exist only until a project is set up.
 
 ## What is missing
 
-A setup manual that knows the current layout. It tells the agent to replace the whole project manual, which removes the lines that list the conventions.
+The setup manual itself, and a blank project manual with a place for every choice a project makes about git. [git.md](session/git.md) names the choices. Neither has a source in this repository.
 
 A blank project manual with a place for every choice a project makes about git. [git.md](session/git.md) names the missing ones.
 
@@ -32,7 +32,7 @@ TBD.
 ## Steps
 
 - [x] The project manual and the staged-file rules as the two homes of a project value
-- [ ] The setup manual for the current layout
+- [ ] The setup manual and the blank project manual a new project receives
 
 ## Open threads
 

@@ -46,4 +46,3 @@ The engine does not sort conventions into kinds. The project manual is the one f
 
 - How a convention that holds for one area of a project states its scope.
 - What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.
-- The setup manual tells a project to replace the whole project manual, which removes the lines.

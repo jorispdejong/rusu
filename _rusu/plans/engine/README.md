@@ -27,12 +27,12 @@ A link or a path inside the engine is written for the installed position, `_rusu
 - [~] [session/](session/README.md) -> how an agent enters a project and how it leaves
 - [~] [how-to-write-instructions.md](how-to-write-instructions.md) -> the manual an agent follows when it writes an instruction
 - [~] [conventions.md](conventions.md) -> the one place for a project's own instructions and the way an agent finds them
-- [~] [project-manual.md](project-manual.md) -> the one place for the values of a project, and the manual that sets a project up
+- [~] [project-manual.md](project-manual.md) -> the one place for the values of a project, and the files a new project receives to fill it
 - [ ] [prompts.md](prompts.md) -> the snippets a user pastes to steer a session
 
 # Cursor
 
-[project-manual.md](project-manual.md) is next, because its setup manual describes a layout the repository no longer has. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) each wait on a design with the user. [prompts.md](prompts.md) waits on the user's pruning.
+[project-manual.md](project-manual.md) waits on the setup manual a new project receives. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) each wait on a design with the user. [prompts.md](prompts.md) waits on the user's pruning.
 
 # Open threads
 
