@@ -1,0 +1,23 @@
+{
+  "ledger.md": {
+    "engine/scripts/plans/cleanup.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/scripts/plans/cleanup_status.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/scripts/plans/mark_cleaned.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/scripts/tests/plans/test_cleanup.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce"
+  },
+  "lint.md": {
+    "engine/scripts/plans/doc_lint.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/scripts/tests/plans/test_doc_lint.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce"
+  },
+  "passes.md": {
+    "engine/docs/plans/cleanup/CODE.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/docs/plans/cleanup/RUN.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/docs/plans/cleanup/plan/1_shape.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/docs/plans/cleanup/plan/2_intent.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/docs/plans/cleanup/plan/3_placement.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/docs/plans/cleanup/plan/4_slots.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/docs/plans/cleanup/plan/5_prose.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/docs/plans/cleanup/plan/README.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/root/.agents/skills/cleanup/SKILL.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce"
+  }
+}
