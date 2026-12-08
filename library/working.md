@@ -1,0 +1,22 @@
+# Working a plan
+
+These are the working practices the project starts from. They cover how a solution is designed, built and verified.
+
+## Designing the solution
+
+A plan folder is designed on the premise that the solution is unknown and is revealed through iterative design, implementation and verification. A spine gives the plan something to hold on to. The spine is the set of overarching steps that hold true whatever the solution turns out to be. A spine exists when common sense dictates clear steps in the problem. Otherwise there is none, and the approach and steps build up as information emerges.
+
+The scope of the design depends on the altitude.
+
+- A high-level or large concern designs the scope split and a robust shape, not the code.
+- A low-level or small concern designs the actual implementation.
+
+A plan with a `TBD` Approach starts with context gathering, research, brainstorming or design.
+
+## Building and verifying
+
+- **Design to production-ready, not minimum-viable.**
+- **Design is expensive, effort is cheap.** Agents execute well-defined tasks at little cost. So a decision rests on scope and complexity, never on effort or the quickest win. Ask whether the thing is worth building, and if so, how to build it to be stable, robust and maintainable.
+- **Each proposition is sanity-tested before it is built.** Gather context, research, and write throwaway scripts, to catch anything that would steer the design.
+- **Each implementation is tested and verified.** When to test is the agent's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The project's test commands are in [PROJECT.md](PROJECT.md).
+- **A bug fix follows one arc:** reproduce, diagnose, fix, confirm the reproduction is gone.

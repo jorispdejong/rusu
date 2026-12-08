@@ -9,7 +9,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "echo 'Before writing or editing any code: no comments and no docstrings. Documentation belongs only in the plan folders. Read the conventions that rusu/docs/PROJECT.md lists for the code you are touching first. Ignore this if the message is not about code.'"
+                        "command": "echo 'Before writing or editing any code, read the conventions that _rusu/conventions/PROJECT.md lists for the code you are touching. Ignore this if the message is not about code.'"
                     }
                 ]
             }
