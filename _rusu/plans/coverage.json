@@ -1,0 +1,18 @@
+{
+  "library.md": {
+    "library/code-comments.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/langsmith.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/playwright.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/python-best-practices.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/python-fastapi.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/python-langgraph.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/python-test-scripts.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/python-unit-tests.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/supabase.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/typescript-best-practices.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/typescript-react.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/typescript-test-scripts.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/typescript-unit-tests.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "library/working.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
+  }
+}

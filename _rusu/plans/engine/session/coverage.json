@@ -1,4 +1,13 @@
 {
+  "entering-and-leaving.md": {
+    "engine/docs/plans/CLOSE_OUT.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/INTAKE.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
+  },
+  "entry-files.md": {
+    "engine/root/.claude/settings.json": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/root/.codex/hooks.json": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/root/AGENTS.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
+  },
   "git-hooks.md": {
     "engine/scripts/hooks/__init__.py": "755b826d153496a6d28de2a8b3907946e301108b",
     "engine/scripts/hooks/format_staged.py": "755b826d153496a6d28de2a8b3907946e301108b",
@@ -8,5 +17,10 @@
     "engine/scripts/tests/test_format_staged.py": "755b826d153496a6d28de2a8b3907946e301108b",
     "engine/scripts/tests/test_install_hook.py": "755b826d153496a6d28de2a8b3907946e301108b",
     "engine/scripts/tests/test_pre_commit_hook.py": "755b826d153496a6d28de2a8b3907946e301108b"
+  },
+  "git.md": {
+    "engine/docs/plans/git/FAMILY.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/git/MERGE.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/git/WORKFLOW.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
   }
 }

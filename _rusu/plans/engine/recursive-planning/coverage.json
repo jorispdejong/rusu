@@ -1,5 +1,14 @@
 {
   "cleanup.md": {
+    "engine/docs/plans/cleanup/CODE.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/cleanup/RUN.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/cleanup/plan/1_shape.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/cleanup/plan/2_intent.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/cleanup/plan/3_placement.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/cleanup/plan/4_slots.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/cleanup/plan/5_prose.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/cleanup/plan/README.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/root/.agents/skills/cleanup/SKILL.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
     "engine/scripts/plans/cleanup.py": "755b826d153496a6d28de2a8b3907946e301108b",
     "engine/scripts/plans/cleanup_status.py": "755b826d153496a6d28de2a8b3907946e301108b",
     "engine/scripts/plans/doc_lint.py": "755b826d153496a6d28de2a8b3907946e301108b",
@@ -38,8 +47,22 @@
     "engine/scripts/tests/test_post_commit_hook.py": "755b826d153496a6d28de2a8b3907946e301108b",
     "engine/scripts/tests/test_run_coverage.py": "755b826d153496a6d28de2a8b3907946e301108b"
   },
+  "manuals.md": {
+    "engine/docs/plans/CODE_BINDING.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/DESIGN.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/INSTRUCTIONS.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/files/MEMORY.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/files/QUESTIONS.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/files/TEMPLATES.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
+  },
   "plan-search.md": {
     "engine/scripts/plans/find_plans.py": "755b826d153496a6d28de2a8b3907946e301108b",
     "engine/scripts/tests/test_find_plans.py": "755b826d153496a6d28de2a8b3907946e301108b"
+  },
+  "reconciling.md": {
+    "engine/docs/plans/SYNC.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/drift/CODE.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/drift/LARGE.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/drift/MARKERS.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
   }
 }

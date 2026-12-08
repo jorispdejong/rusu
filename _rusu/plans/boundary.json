@@ -1,6 +1,7 @@
 {
   "include": [
-    "engine/scripts"
+    "engine",
+    "library"
   ],
   "exclude": []
 }
