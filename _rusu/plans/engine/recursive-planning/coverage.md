@@ -22,7 +22,7 @@ The plan tree is `_rusu/plans/` and it is the one root. No command takes a root.
 
 ### Adding
 
-`add_to_coverage <plan.md> <path...>` covers the named paths under the plan and stamps them at `HEAD`. A folder expands to the tracked files under it. The named files are merged into the plan's entry, and its other files are left alone. Running it again on a reviewed file moves that file's stamp, which is how a plan is reconciled.
+`add_to_coverage <plan> <path...>` covers the named paths under the plan and stamps them at `HEAD`. A folder expands to the tracked files under it. The named files are merged into the plan's entry, and its other files are left alone. Running it again on a reviewed file moves that file's stamp, which is how a plan is reconciled.
 
 An add is all or nothing. Every refusal happens before anything is written. An add is refused when one of these holds.
 
@@ -35,7 +35,7 @@ An add is all or nothing. Every refusal happens before anything is written. An a
 
 ### Removing
 
-`remove_from_coverage <plan.md> <path...>` is the only way a file leaves a plan's coverage. A folder drops every covered file under it. An entry left empty is removed. A path that covers nothing under the plan is refused.
+`remove_from_coverage <plan> <path...>` is the only way a file leaves a plan's coverage. A folder drops every covered file under it. An entry left empty is removed. A path that covers nothing under the plan is refused.
 
 A deleted plan's key is dropped whole, with no path arguments. It is the one command whose target does not exist on disk.
 

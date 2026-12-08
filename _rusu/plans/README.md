@@ -26,9 +26,9 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-[engine/](engine/README.md) is next. Its children hold the design that is settled, and the plans that describe its scripts are still to be written.
+[engine/](engine/README.md) is next. The scripts of the engine are described and covered, and its manuals are not.
 
 # Open threads
 
-- The plans of the tree carry no coverage, so a change to the engine source flags nothing.
+- The boundary holds the scripts of the engine only. A change to a manual, a prompt, a root file or a template flags nothing.
 - The project manual of this repository is the blank one. [cli.md](cli.md) holds where a blank one comes from.

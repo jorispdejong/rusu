@@ -30,7 +30,7 @@ A link or a path inside the engine is written for the installed position, `_rusu
 
 # Cursor
 
-[recursive-planning/](recursive-planning/README.md) and [session/](session/README.md) state their settled design and have no children yet. The plans that describe the scripts come next, under [recursive-planning/](recursive-planning/README.md).
+The scripts are described and covered under [recursive-planning/](recursive-planning/README.md) and [session/](session/README.md). The manuals, the prompt snippets and the root files have no plan that covers them.
 
 # Open threads
 
