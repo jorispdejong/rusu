@@ -261,25 +261,30 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 
 ## Starting a session
 
-A session begins with these steps, in order.
+Drift comes before the request, as [The `DRIFT.md`](#the-driftmd) states.
 
-1. **Reconcile drift,** as [The `DRIFT.md`](#the-driftmd) states.
-2. **Find the plans of the request.**
-    - Run `uv run find_plans <term...>` from `rusu/scripts/`. It maps paths and terms to the plans whose coverage holds them. It is read-only and always safe to run first.
-    - Search the prose of the plan `.md` files for the same terms, because a plan that is the work itself has no coverage.
-    - When no plan holds the request, place it with [INTAKE.md](INTAKE.md).
-3. **Read around the plan,** as [Navigation](#navigation) states.
+The plans of the request are found before any work on it starts.
+
+- Run `uv run find_plans <term...>` from `rusu/scripts/`. It maps paths and terms to the plans whose coverage holds them. It is read-only and always safe to run first.
+- Search the prose of the plan `.md` files for the same terms, because a plan that is the work itself has no coverage.
+- When no plan holds the request, place it with [INTAKE.md](INTAKE.md).
+
+A plan is read together with its folder, as [Navigation](#navigation) states.
 
 ## Ending a session
 
 The next agent arrives cold and reads only what you leave behind. So the tree is true at the moment you stop.
 
+The checks of every area the change reaches pass, as [PROJECT.md](../PROJECT.md) names them.
+
+The steps below have a fixed order. A commit holds the plan folders as they were updated. A stamp records that commit. The drift check reads the stamps.
+
 1. **Update the plan folders.** Set the markers and the cursor on everything you worked. When a marker changes, update the parent's marker and cursor too. Keep walking up while the change is still visible, and stop at the first parent whose own status is unaffected. Resolved open threads leave the list, and what they settled goes into the Approach. Only a fact that clears the memory bar reaches `MEMORY.md`.
-2. **Run the checks** of every area the change reaches, as [PROJECT.md](../PROJECT.md) names them.
-3. **Commit the code and the prose by named path,** with `git commit -- <path...>`.
-4. **Stamp coverage as the final commit** when the plan describes code.
-5. **Confirm no drift remains.**
-6. **Push,** when [PROJECT.md](../PROJECT.md) says the project pushes.
+2. **Commit the code and the prose by named path,** with `git commit -- <path...>`.
+3. **Stamp coverage as the final commit** when the plan describes code.
+4. **Confirm no drift remains.**
+
+The stamp is pushed with the commits it covers, when [PROJECT.md](../PROJECT.md) says the project pushes.
 
 The commands and their failure cases are in [CLOSE_OUT.md](CLOSE_OUT.md). Read it before your first commit of a session.
 
