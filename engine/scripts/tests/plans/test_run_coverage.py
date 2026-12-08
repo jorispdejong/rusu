@@ -1,8 +1,10 @@
 import pytest
 
+from tests.support import Command, Repo
+
 
 @pytest.fixture
-def base(repo, boundary, add_cov):
+def base(repo: Repo, boundary: Command, add_cov: Command) -> Repo:
     repo.write("src/a.py", "a")
     repo.write("src/b.py", "b")
     repo.write("_rusu/plans/plan-a/p.md", "# p")
@@ -11,7 +13,7 @@ def base(repo, boundary, add_cov):
     return repo
 
 
-def test_writes_drift_and_exits_nonzero(base, add_cov, run_cov):
+def test_writes_drift_and_exits_nonzero(base: Repo, add_cov: Command, run_cov: Command) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     base.write("src/a.py", "a2")
     base.commit("edit a")
@@ -23,14 +25,14 @@ def test_writes_drift_and_exits_nonzero(base, add_cov, run_cov):
     assert "- changed src/a.py" in drift
 
 
-def test_clean_root_no_drift_file_and_exit_zero(base, add_cov, run_cov):
+def test_clean_root_no_drift_file_and_exit_zero(base: Repo, add_cov: Command, run_cov: Command) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     rc = run_cov()
     assert rc == 0
     assert base.drift() is None
 
 
-def test_deletes_stale_drift_when_clean(base, add_cov, run_cov):
+def test_deletes_stale_drift_when_clean(base: Repo, add_cov: Command, run_cov: Command) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     (base.root / "_rusu/plans/DRIFT.md").write_text("stale", encoding="utf-8")
     rc = run_cov()
@@ -38,7 +40,7 @@ def test_deletes_stale_drift_when_clean(base, add_cov, run_cov):
     assert base.drift() is None
 
 
-def test_uncovered_block_rendered(base, add_cov, run_cov):
+def test_uncovered_block_rendered(base: Repo, add_cov: Command, run_cov: Command) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     rc = run_cov()
     assert rc == 1
@@ -48,7 +50,7 @@ def test_uncovered_block_rendered(base, add_cov, run_cov):
     assert "(born)" in drift
 
 
-def test_removed_with_rename_rendered(base, add_cov, run_cov):
+def test_removed_with_rename_rendered(base: Repo, add_cov: Command, run_cov: Command) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     base.rename("src/a.py", "src/a_new.py")
     base.commit("rename a")
@@ -59,7 +61,7 @@ def test_removed_with_rename_rendered(base, add_cov, run_cov):
     assert "rename -> src/a_new.py" in drift
 
 
-def test_file_count_pluralization(base, add_cov, run_cov):
+def test_file_count_pluralization(base: Repo, add_cov: Command, run_cov: Command) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     base.commit("cover")
     base.write("src/a.py", "a2")
@@ -70,27 +72,27 @@ def test_file_count_pluralization(base, add_cov, run_cov):
     assert "(1 file)" in drift and "(1 files)" not in drift
 
 
-def test_unknown_folder_refused(base, run_cov, capsys):
+def test_unknown_folder_refused(base: Repo, run_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
     rc = run_cov("_rusu/plans/ghost")
     assert rc == 1
     assert "not a folder" in capsys.readouterr().err
 
 
-def test_folder_outside_the_plan_tree_refused(base, run_cov, capsys):
+def test_folder_outside_the_plan_tree_refused(base: Repo, run_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
     (base.root / "src").mkdir(exist_ok=True)
     rc = run_cov("src")
     assert rc == 1
     assert "not inside the plan tree" in capsys.readouterr().err
 
 
-def test_clean_root_prints_no_drift(base, add_cov, run_cov, capsys):
+def test_clean_root_prints_no_drift(base: Repo, add_cov: Command, run_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     rc = run_cov()
     assert rc == 0
     assert "no drift" in capsys.readouterr().out
 
 
-def test_drifted_root_prints_drift_path(base, add_cov, run_cov, capsys):
+def test_drifted_root_prints_drift_path(base: Repo, add_cov: Command, run_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     base.write("src/a.py", "a2")
     base.commit("edit a")
@@ -101,7 +103,7 @@ def test_drifted_root_prints_drift_path(base, add_cov, run_cov, capsys):
     assert "_rusu/plans/DRIFT.md" in out
 
 
-def test_subfolder_scope_reports_only_that_subtree(repo, boundary, add_cov, run_cov, capsys):
+def test_subfolder_scope_reports_only_that_subtree(repo: Repo, boundary: Command, add_cov: Command, run_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
     repo.write("src/a.py", "a")
     repo.write("src/b.py", "b")
     repo.write("_rusu/plans/shell/p.md", "# p")
@@ -118,7 +120,7 @@ def test_subfolder_scope_reports_only_that_subtree(repo, boundary, add_cov, run_
     assert repo.drift() is not None
 
 
-def test_subfolder_scope_surfaces_its_own_drift(repo, boundary, add_cov, run_cov, capsys):
+def test_subfolder_scope_surfaces_its_own_drift(repo: Repo, boundary: Command, add_cov: Command, run_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
     repo.write("src/a.py", "a")
     repo.write("_rusu/plans/shell/p.md", "# p")
     repo.commit("init")

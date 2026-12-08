@@ -22,23 +22,23 @@ def main(argv: list[str] | None = None) -> int:
         description="Copy the pre-commit and post-commit hooks into this clone's hooks folder. It replaces a hook that carries this system's marker and refuses to replace one that does not.",
     ).parse_args(argv)
     try:
-        hooks_dir = git_hooks_dir(git_repo_root())
+        hooks_dir = _git_hooks_dir(git_repo_root())
         hooks_dir.mkdir(parents=True, exist_ok=True)
         for hook_name, marker in HOOK_MARKERS.items():
-            install_one(SOURCE_DIR / hook_name, hooks_dir / hook_name, marker)
+            _install_one(SOURCE_DIR / hook_name, hooks_dir / hook_name, marker)
     except CoverageError as exc:
         return fail(str(exc))
     return 0
 
 
-def git_hooks_dir(repo_root: Path) -> Path:
+def _git_hooks_dir(repo_root: Path) -> Path:
     result = subprocess.run(["git", "rev-parse", "--git-path", "hooks"], cwd=repo_root, capture_output=True, text=True, env=git_discovery_env())
     if result.returncode != 0:
         raise CoverageError("could not locate the git hooks folder")
     return (repo_root / result.stdout.strip()).resolve()
 
 
-def install_one(source: Path, destination: Path, marker: str) -> None:
+def _install_one(source: Path, destination: Path, marker: str) -> None:
     if not source.exists():
         raise CoverageError(f"hook source missing: {source}")
     if marker not in source.read_text(encoding="utf-8", errors="ignore"):

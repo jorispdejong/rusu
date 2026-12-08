@@ -1,9 +1,11 @@
 import json
 
+from tests.support import CapturedCommand, Command, Repo
+
 ROOT = "_rusu/plans"
 
 
-def stand_up_tree(repo, boundary, add_cov):
+def stand_up_tree(repo: Repo, boundary: Command, add_cov: Command) -> None:
     repo.write(f"{ROOT}/README.md", "# Intent")
     repo.write(f"{ROOT}/MEMORY.md", "# Memory")
     repo.write(f"{ROOT}/files/README.md", "# Intent")
@@ -17,11 +19,11 @@ def stand_up_tree(repo, boundary, add_cov):
     repo.commit("cover")
 
 
-def ledger(repo) -> dict:
+def ledger(repo: Repo) -> dict:
     return json.loads((repo.root / ROOT / "cleanup.json").read_text())
 
 
-def test_never_cleaned_slices_are_dirty(repo, boundary, add_cov, cleanup_status):
+def test_never_cleaned_slices_are_dirty(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     code, out = cleanup_status("--verbose")
     assert code == 0
@@ -31,7 +33,7 @@ def test_never_cleaned_slices_are_dirty(repo, boundary, add_cov, cleanup_status)
     assert f"[never] {ROOT}  - docs-only" in out
 
 
-def test_mark_writes_root_ledger_then_stale_on_code_change(repo, boundary, add_cov, cleanup_status, mark):
+def test_mark_writes_root_ledger_then_stale_on_code_change(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     code, out = mark(f"{ROOT}/files")
     assert code == 0
@@ -49,7 +51,7 @@ def test_mark_writes_root_ledger_then_stale_on_code_change(repo, boundary, add_c
     assert f"[stale (1 changed)] {ROOT}/files" in out
 
 
-def test_stale_on_prose_change_and_on_coverage_restamp(repo, boundary, add_cov, cleanup_status, mark):
+def test_stale_on_prose_change_and_on_coverage_restamp(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files")[0] == 0
     repo.commit("mark")
@@ -69,7 +71,7 @@ def test_stale_on_prose_change_and_on_coverage_restamp(repo, boundary, add_cov, 
     assert f"[stale (2 changed)] {ROOT}/files" in out
 
 
-def test_mark_commit_itself_does_not_make_slice_stale(repo, boundary, add_cov, cleanup_status, mark):
+def test_mark_commit_itself_does_not_make_slice_stale(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files")[0] == 0
     repo.commit("mark")
@@ -78,7 +80,7 @@ def test_mark_commit_itself_does_not_make_slice_stale(repo, boundary, add_cov, c
     assert "[stale" not in out
 
 
-def test_mark_refuses_uncommitted_and_unstamped(repo, boundary, add_cov, mark):
+def test_mark_refuses_uncommitted_and_unstamped(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/files/ingest.md", "# dirty edit")
     code, _out = mark(f"{ROOT}/files")
@@ -95,7 +97,7 @@ def test_mark_refuses_uncommitted_and_unstamped(repo, boundary, add_cov, mark):
     assert mark(f"{ROOT}/files")[0] == 0
 
 
-def test_mark_refuses_coverage_of_deleted_file(repo, boundary, add_cov, remove_cov, mark):
+def test_mark_refuses_coverage_of_deleted_file(repo: Repo, boundary: Command, add_cov: Command, remove_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.remove("services/y.py")
     repo.commit("delete y")
@@ -109,7 +111,7 @@ def test_mark_refuses_coverage_of_deleted_file(repo, boundary, add_cov, remove_c
     assert mark(f"{ROOT}/files")[0] == 0
 
 
-def test_no_cleanup_verdict_needs_no_note_and_is_reported(repo, boundary, add_cov, cleanup_status, mark):
+def test_no_cleanup_verdict_needs_no_note_and_is_reported(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     code, _out = mark(f"{ROOT}/files", "--no-cleanup")
     assert code == 0
@@ -122,7 +124,7 @@ def test_no_cleanup_verdict_needs_no_note_and_is_reported(repo, boundary, add_co
     assert "note:" not in out
 
 
-def test_no_cleanup_verdict_carries_a_given_note(repo, boundary, add_cov, cleanup_status, mark):
+def test_no_cleanup_verdict_carries_a_given_note(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     code, _out = mark(f"{ROOT}/files", "--no-cleanup", "--note", "flat layout kept on purpose, agreed with the user")
     assert code == 0
@@ -132,13 +134,13 @@ def test_no_cleanup_verdict_carries_a_given_note(repo, boundary, add_cov, cleanu
     assert "note: flat layout kept on purpose" in out
 
 
-def test_defer_requires_a_note(repo, boundary, add_cov, mark):
+def test_defer_requires_a_note(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     code, _out = mark(f"{ROOT}/files", "--defer")
     assert code == 1
 
 
-def test_deleting_a_watched_doc_makes_the_slice_stale(repo, boundary, add_cov, cleanup_status, mark):
+def test_deleting_a_watched_doc_makes_the_slice_stale(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/files/QUESTIONS.md", "# Questions\n\n## Q?\n\n**Answer:**\n")
     repo.commit("question")
@@ -151,7 +153,7 @@ def test_deleting_a_watched_doc_makes_the_slice_stale(repo, boundary, add_cov, c
     assert f"[stale (1 changed)] {ROOT}/files" in out
 
 
-def test_moving_a_doc_out_makes_the_old_slice_stale(repo, boundary, add_cov, cleanup_status, mark):
+def test_moving_a_doc_out_makes_the_old_slice_stale(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files")[0] == 0
     repo.commit("mark")
@@ -163,7 +165,7 @@ def test_moving_a_doc_out_makes_the_old_slice_stale(repo, boundary, add_cov, cle
     assert f"[never] {ROOT}/files/sub" in out
 
 
-def test_unresolvable_mark_commit_reads_stale_not_clean(repo, boundary, add_cov, cleanup_status, mark):
+def test_unresolvable_mark_commit_reads_stale_not_clean(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files")[0] == 0
     stored = ledger(repo)
@@ -175,7 +177,7 @@ def test_unresolvable_mark_commit_reads_stale_not_clean(repo, boundary, add_cov,
     assert "[clean" not in out
 
 
-def test_stale_slice_still_shows_its_note(repo, boundary, add_cov, cleanup_status, mark):
+def test_stale_slice_still_shows_its_note(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files", "--note", "SUSPICION: third summary builder")[0] == 0
     repo.commit("mark")
@@ -186,20 +188,20 @@ def test_stale_slice_still_shows_its_note(repo, boundary, add_cov, cleanup_statu
     assert "note: SUSPICION: third summary builder" in out
 
 
-def test_pruning_a_deferral_warns_loudly(repo, boundary, add_cov, mark):
+def test_pruning_a_deferral_warns_loudly(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/frozen/README.md", "# Intent")
     repo.commit("frozen folder")
     assert mark(f"{ROOT}/frozen", "--defer", "--note", "scheduled for deletion")[0] == 0
     repo.commit("defer")
-    repo._git("rm", "-r", "-q", f"{ROOT}/frozen")
+    repo.git("rm", "-r", "-q", f"{ROOT}/frozen")
     repo.commit("delete frozen")
     code, out = mark(f"{ROOT}/files")
     assert code == 0
     assert "WARNING: this was a DEFERRAL" in out
 
 
-def test_defer_is_sticky_and_subtree_scoped(repo, boundary, add_cov, cleanup_status, mark):
+def test_defer_is_sticky_and_subtree_scoped(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/files/editable/README.md", "# Intent")
     repo.commit("child folder")
@@ -222,7 +224,7 @@ def test_defer_is_sticky_and_subtree_scoped(repo, boundary, add_cov, cleanup_sta
     assert f"{ROOT}/files" not in out
 
 
-def test_marking_a_deferred_slice_refuses_until_undeferred(repo, boundary, add_cov, mark):
+def test_marking_a_deferred_slice_refuses_until_undeferred(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files", "--defer", "--note", "hold")[0] == 0
     repo.commit("defer")
@@ -235,7 +237,7 @@ def test_marking_a_deferred_slice_refuses_until_undeferred(repo, boundary, add_c
     assert mark(f"{ROOT}/files")[0] == 0
 
 
-def test_undefer_only_at_the_deferring_folder(repo, boundary, add_cov, mark):
+def test_undefer_only_at_the_deferring_folder(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/files/editable/README.md", "# Intent")
     repo.commit("child folder")
@@ -244,13 +246,13 @@ def test_undefer_only_at_the_deferring_folder(repo, boundary, add_cov, mark):
     assert code == 1
 
 
-def test_vanished_folder_entry_is_pruned_on_next_write(repo, boundary, add_cov, mark, cleanup_status):
+def test_vanished_folder_entry_is_pruned_on_next_write(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand, cleanup_status: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/legacy/README.md", "# Intent")
     repo.commit("legacy folder")
     assert mark(f"{ROOT}/legacy", "--no-cleanup", "--note", "fine")[0] == 0
     repo.commit("mark legacy")
-    repo._git("rm", "-r", "-q", f"{ROOT}/legacy")
+    repo.git("rm", "-r", "-q", f"{ROOT}/legacy")
     repo.commit("merge legacy away")
 
     code, out = cleanup_status()
@@ -262,7 +264,7 @@ def test_vanished_folder_entry_is_pruned_on_next_write(repo, boundary, add_cov, 
     assert "legacy" not in ledger(repo)
 
 
-def test_subtree_scan_uses_the_root_ledger(repo, boundary, add_cov, cleanup_status, mark):
+def test_subtree_scan_uses_the_root_ledger(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files")[0] == 0
     repo.commit("mark")
@@ -272,13 +274,13 @@ def test_subtree_scan_uses_the_root_ledger(repo, boundary, add_cov, cleanup_stat
     assert not (repo.root / ROOT / "files" / "cleanup.json").exists()
 
 
-def test_root_slice_marks_under_dot_key(repo, boundary, add_cov, mark):
+def test_root_slice_marks_under_dot_key(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(ROOT, "--no-cleanup", "--note", "root readme fine")[0] == 0
     assert ledger(repo)["."]["verdict"] == "no-cleanup-needed"
 
 
-def test_pick_excludes_root_slice_until_areas_are_clean(repo, boundary, add_cov, cleanup_status, mark):
+def test_pick_excludes_root_slice_until_areas_are_clean(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     code, out = cleanup_status("--pick")
     assert code == 0
@@ -292,7 +294,7 @@ def test_pick_excludes_root_slice_until_areas_are_clean(repo, boundary, add_cov,
     assert f"[never] {ROOT}  - docs-only" in out
 
 
-def test_pick_orders_children_before_parents(repo, boundary, add_cov, cleanup_status):
+def test_pick_orders_children_before_parents(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/files/editable/README.md", "# Intent")
     repo.write(f"{ROOT}/files/editable/copy.md", "# copy plan")
@@ -308,7 +310,7 @@ def test_pick_orders_children_before_parents(repo, boundary, add_cov, cleanup_st
     assert f"{ROOT}/files" in lines[1]
 
 
-def test_mark_refuses_broken_doc_links(repo, boundary, add_cov, mark):
+def test_mark_refuses_broken_doc_links(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/files/ingest.md", "# ingest plan\n\nSee [gone](nope.md).")
     repo.commit("dead link")
@@ -320,7 +322,7 @@ def test_mark_refuses_broken_doc_links(repo, boundary, add_cov, mark):
     assert mark(f"{ROOT}/files")[0] == 0
 
 
-def test_reopen_withdraws_a_verdict(repo, boundary, add_cov, cleanup_status, mark):
+def test_reopen_withdraws_a_verdict(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files")[0] == 0
     repo.commit("mark")
@@ -333,7 +335,7 @@ def test_reopen_withdraws_a_verdict(repo, boundary, add_cov, cleanup_status, mar
     assert f"[never] {ROOT}/files" in out
 
 
-def test_reopen_refuses_absence_and_deferral(repo, boundary, add_cov, mark):
+def test_reopen_refuses_absence_and_deferral(repo: Repo, boundary: Command, add_cov: Command, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     code, out = mark(f"{ROOT}/files", "--reopen")
     assert code == 1
@@ -344,7 +346,7 @@ def test_reopen_refuses_absence_and_deferral(repo, boundary, add_cov, mark):
     assert "--undefer" in out
 
 
-def test_directed_pick_treats_the_subtree_as_one_area(repo, boundary, add_cov, cleanup_status):
+def test_directed_pick_treats_the_subtree_as_one_area(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     repo.write(f"{ROOT}/files/editable/README.md", "# Intent")
     repo.write(f"{ROOT}/files/editable/copy.md", "# copy plan")
@@ -360,7 +362,7 @@ def test_directed_pick_treats_the_subtree_as_one_area(repo, boundary, add_cov, c
     assert f"{ROOT}/files  " in lines[1]
 
 
-def test_directed_pick_skips_settled_slices(repo, boundary, add_cov, cleanup_status, mark):
+def test_directed_pick_skips_settled_slices(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files")[0] == 0
     repo.commit("mark files")
@@ -369,7 +371,7 @@ def test_directed_pick_skips_settled_slices(repo, boundary, add_cov, cleanup_sta
     assert f"nothing to clean under {ROOT}/files" in out
 
 
-def test_pick_reports_nothing_when_all_clean(repo, boundary, add_cov, cleanup_status, mark):
+def test_pick_reports_nothing_when_all_clean(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(f"{ROOT}/files")[0] == 0
     assert mark(ROOT, "--no-cleanup", "--note", "root readme fine")[0] == 0
@@ -379,7 +381,7 @@ def test_pick_reports_nothing_when_all_clean(repo, boundary, add_cov, cleanup_st
     assert "nothing to clean" in out
 
 
-def test_docs_only_slice_goes_stale_on_readme_edit(repo, boundary, add_cov, cleanup_status, mark):
+def test_docs_only_slice_goes_stale_on_readme_edit(repo: Repo, boundary: Command, add_cov: Command, cleanup_status: CapturedCommand, mark: CapturedCommand) -> None:
     stand_up_tree(repo, boundary, add_cov)
     assert mark(ROOT, "--no-cleanup", "--note", "fine")[0] == 0
     repo.commit("mark root")

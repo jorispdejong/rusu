@@ -44,7 +44,7 @@ class Report:
 
 def build_report(repo_root: Path) -> Report:
     boundary = read_boundary(repo_root)
-    stamps = collect_stamps(repo_root)
+    stamps = _collect_stamps(repo_root)
     report = Report(PLAN_TREE_DIR)
 
     live = git_live_paths(repo_root)
@@ -73,7 +73,7 @@ def build_report(repo_root: Path) -> Report:
     return report
 
 
-def collect_stamps(repo_root: Path) -> dict[str, dict[str, str]]:
+def _collect_stamps(repo_root: Path) -> dict[str, dict[str, str]]:
     tree = plan_tree(repo_root)
     if not tree.is_dir():
         return {}

@@ -5,8 +5,10 @@ from pathlib import Path
 
 from plans.errors import CoverageError
 
-PATHSPEC_CHUNK = 150
-HOOK_PINNED_VARIABLES = ("GIT_DIR", "GIT_WORK_TREE")
+SHORT_SHA_LENGTH = 8
+
+_PATHSPEC_CHUNK = 150
+_HOOK_PINNED_VARIABLES = ("GIT_DIR", "GIT_WORK_TREE")
 
 
 def git_repo_root() -> Path:
@@ -20,7 +22,7 @@ def git_repo_root() -> Path:
 
 
 def git_discovery_env() -> dict[str, str]:
-    return {key: value for key, value in os.environ.items() if key not in HOOK_PINNED_VARIABLES}
+    return {key: value for key, value in os.environ.items() if key not in _HOOK_PINNED_VARIABLES}
 
 
 def git_head(repo_root: Path) -> str:
@@ -53,7 +55,7 @@ def git_known_commits(repo_root: Path, shas: list[str]) -> set[str]:
     known: set[str] = set()
     for chunk in chunked(shas):
         stdin = "".join(f"{sha}^{{commit}}\n" for sha in chunk)
-        out = run_git_input(["cat-file", "--batch-check"], stdin, cwd=repo_root)
+        out = _run_git_input(["cat-file", "--batch-check"], stdin, cwd=repo_root)
         if out is None:
             continue
         for sha, line in zip(chunk, out.splitlines()):
@@ -63,8 +65,8 @@ def git_known_commits(repo_root: Path, shas: list[str]) -> set[str]:
 
 
 def chunked(items: list[str]) -> Iterator[list[str]]:
-    for start in range(0, len(items), PATHSPEC_CHUNK):
-        yield items[start : start + PATHSPEC_CHUNK]
+    for start in range(0, len(items), _PATHSPEC_CHUNK):
+        yield items[start : start + _PATHSPEC_CHUNK]
 
 
 def run_git(args: list[str], cwd: Path) -> str | None:
@@ -77,7 +79,7 @@ def run_git(args: list[str], cwd: Path) -> str | None:
     return result.stdout.strip()
 
 
-def run_git_input(args: list[str], stdin: str, cwd: Path) -> str | None:
+def _run_git_input(args: list[str], stdin: str, cwd: Path) -> str | None:
     try:
         result = subprocess.run(["git", *args], cwd=cwd, input=stdin, capture_output=True, text=True)
     except FileNotFoundError:

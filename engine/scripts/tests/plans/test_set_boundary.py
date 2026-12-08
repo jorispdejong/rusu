@@ -1,16 +1,21 @@
-def setup_plan(repo):
+import pytest
+
+from tests.support import Command, Repo
+
+
+def setup_plan(repo: Repo) -> None:
     repo.write("src/a.py", "a")
     repo.write("_rusu/plans/plan-a/p.md", "# p")
     repo.commit("init tree")
 
 
-def test_include_creates_boundary(repo, boundary):
+def test_include_creates_boundary(repo: Repo, boundary: Command) -> None:
     setup_plan(repo)
     assert boundary("--include", "src") == 0
     assert repo.boundary() == {"include": ["src"], "exclude": []}
 
 
-def test_include_and_exclude(repo, boundary):
+def test_include_and_exclude(repo: Repo, boundary: Command) -> None:
     setup_plan(repo)
     repo.write("src/legacy/old.py", "o")
     repo.commit("add legacy")
@@ -18,7 +23,7 @@ def test_include_and_exclude(repo, boundary):
     assert repo.boundary() == {"include": ["src"], "exclude": ["src/legacy"]}
 
 
-def test_exclude_under_no_include_refused(repo, boundary, capsys):
+def test_exclude_under_no_include_refused(repo: Repo, boundary: Command, capsys: pytest.CaptureFixture[str]) -> None:
     setup_plan(repo)
     repo.write("other/x.py", "x")
     repo.commit("add other")
@@ -29,7 +34,7 @@ def test_exclude_under_no_include_refused(repo, boundary, capsys):
     assert repo.boundary() is None
 
 
-def test_remove_include(repo, boundary):
+def test_remove_include(repo: Repo, boundary: Command) -> None:
     setup_plan(repo)
     repo.write("pkg/y.py", "y")
     repo.commit("add pkg")
@@ -38,7 +43,7 @@ def test_remove_include(repo, boundary):
     assert repo.boundary()["include"] == ["src"]
 
 
-def test_remove_include_not_stored_refused(repo, boundary, capsys):
+def test_remove_include_not_stored_refused(repo: Repo, boundary: Command, capsys: pytest.CaptureFixture[str]) -> None:
     setup_plan(repo)
     boundary("--include", "src")
     rc = boundary("--remove-include", "src/nope")
@@ -47,7 +52,7 @@ def test_remove_include_not_stored_refused(repo, boundary, capsys):
     assert repo.boundary()["include"] == ["src"]
 
 
-def test_remove_exclude_not_stored_refused(repo, boundary, capsys):
+def test_remove_exclude_not_stored_refused(repo: Repo, boundary: Command, capsys: pytest.CaptureFixture[str]) -> None:
     setup_plan(repo)
     boundary("--include", "src")
     rc = boundary("--remove-exclude", "src/whatever")
@@ -55,21 +60,21 @@ def test_remove_exclude_not_stored_refused(repo, boundary, capsys):
     assert "not currently stored" in capsys.readouterr().err
 
 
-def test_plan_tree_path_refused(repo, boundary, capsys):
+def test_plan_tree_path_refused(repo: Repo, boundary: Command, capsys: pytest.CaptureFixture[str]) -> None:
     setup_plan(repo)
     rc = boundary("--include", "_rusu/plans/plan-a")
     assert rc == 1
     assert "plan tree" in capsys.readouterr().err
 
 
-def test_nonexistent_path_refused(repo, boundary, capsys):
+def test_nonexistent_path_refused(repo: Repo, boundary: Command, capsys: pytest.CaptureFixture[str]) -> None:
     setup_plan(repo)
     rc = boundary("--include", "ghost")
     assert rc == 1
     assert "path not found" in capsys.readouterr().err
 
 
-def test_nothing_to_do_refused(repo, boundary, capsys):
+def test_nothing_to_do_refused(repo: Repo, boundary: Command, capsys: pytest.CaptureFixture[str]) -> None:
     setup_plan(repo)
     rc = boundary()
     assert rc == 1

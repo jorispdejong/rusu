@@ -8,12 +8,12 @@ from plans.git import git_repo_root
 from plans.paths import posix_relative, resolve_path_arg
 from plans.tree import COVERAGE_FILENAME, PLAN_TREE_DIR, plan_tree, read_json, require_inside_plan_tree
 
-DEFAULT_LIMIT = 10
-FILES_SHOWN_PER_PLAN = 8
+_DEFAULT_LIMIT = 10
+_FILES_SHOWN_PER_PLAN = 8
 
 
 @dataclass
-class PlanMatch:
+class _PlanMatch:
     plan_rel: str
     files: list[str] = field(default_factory=list)
     terms: set[str] = field(default_factory=set)
@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("terms", nargs="+", help="one or more search terms; a file path matches if it contains any term (case-insensitive)")
     parser.add_argument("--under", metavar="FOLDER", help=f"limit the search to one folder of the plan tree (default: all of {PLAN_TREE_DIR}/)")
-    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help=f"max plans to report (default: {DEFAULT_LIMIT})")
+    parser.add_argument("--limit", type=int, default=_DEFAULT_LIMIT, help=f"max plans to report (default: {_DEFAULT_LIMIT})")
     args = parser.parse_args(argv)
 
     try:
@@ -42,13 +42,13 @@ def main(argv: list[str] | None = None) -> int:
 def run(raw_terms: list[str], under: str | None, limit: int) -> int:
     repo_root = git_repo_root()
     terms = [term.lower() for term in raw_terms]
-    matches = search(resolve_search_dir(under, repo_root), repo_root, terms)
+    matches = _search(_resolve_search_dir(under, repo_root), repo_root, terms)
     matches.sort(key=lambda match: (-len(match.terms), -len(match.files), match.plan_rel))
-    print_matches(matches[:limit], terms, len(matches))
+    _print_matches(matches[:limit], terms, len(matches))
     return 0
 
 
-def resolve_search_dir(under: str | None, repo_root: Path) -> Path:
+def _resolve_search_dir(under: str | None, repo_root: Path) -> Path:
     if under is None:
         return plan_tree(repo_root)
     folder = resolve_path_arg(under, repo_root)
@@ -58,21 +58,21 @@ def resolve_search_dir(under: str | None, repo_root: Path) -> Path:
     return folder
 
 
-def search(search_dir: Path, repo_root: Path, terms: list[str]) -> list[PlanMatch]:
-    matches: list[PlanMatch] = []
+def _search(search_dir: Path, repo_root: Path, terms: list[str]) -> list[_PlanMatch]:
+    matches: list[_PlanMatch] = []
     for coverage_path in sorted(search_dir.rglob(COVERAGE_FILENAME)):
         coverage = read_json(coverage_path, what="coverage")
         for md_name, files in coverage.items():
             if not isinstance(files, dict):
                 continue
-            match = match_plan(posix_relative(coverage_path.parent / md_name, repo_root), list(files), terms)
+            match = _match_plan(posix_relative(coverage_path.parent / md_name, repo_root), list(files), terms)
             if match is not None:
                 matches.append(match)
     return matches
 
 
-def match_plan(plan_rel: str, files: list[str], terms: list[str]) -> PlanMatch | None:
-    match = PlanMatch(plan_rel)
+def _match_plan(plan_rel: str, files: list[str], terms: list[str]) -> _PlanMatch | None:
+    match = _PlanMatch(plan_rel)
     scored: list[tuple[int, str]] = []
     for covered_file in files:
         lowered = covered_file.lower()
@@ -87,7 +87,7 @@ def match_plan(plan_rel: str, files: list[str], terms: list[str]) -> PlanMatch |
     return match
 
 
-def print_matches(matches: list[PlanMatch], terms: list[str], total: int) -> None:
+def _print_matches(matches: list[_PlanMatch], terms: list[str], total: int) -> None:
     if not matches:
         print(f"no plans cover files matching: {' '.join(terms)}")
         return
@@ -100,10 +100,10 @@ def print_matches(matches: list[PlanMatch], terms: list[str], total: int) -> Non
         missing = [term for term in terms if term not in match.terms]
         tag = f"{len(match.terms)}/{len(terms)} terms" + (f", missing {' '.join(missing)}" if missing else "")
         print(f"{match.plan_rel}  ({tag}, {len(match.files)} file(s))")
-        for covered_file in match.files[:FILES_SHOWN_PER_PLAN]:
+        for covered_file in match.files[:_FILES_SHOWN_PER_PLAN]:
             print(f"  {covered_file}")
-        if len(match.files) > FILES_SHOWN_PER_PLAN:
-            print(f"  ... {len(match.files) - FILES_SHOWN_PER_PLAN} more")
+        if len(match.files) > _FILES_SHOWN_PER_PLAN:
+            print(f"  ... {len(match.files) - _FILES_SHOWN_PER_PLAN} more")
         print()
 
 

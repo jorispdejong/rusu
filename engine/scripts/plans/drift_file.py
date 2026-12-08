@@ -1,14 +1,16 @@
+from typing import assert_never
+
 from plans.detector import ChangedFinding, RemovedFinding, Report
 from plans.history_reads import Commit
 
-DRIFT_MANUAL = "_rusu/engine/docs/plans/drift/CODE.md"
+_DRIFT_MANUAL = "_rusu/engine/docs/plans/drift/CODE.md"
 
 
 def render(report: Report) -> str:
     lines = [
         "# Drift",
         "",
-        f"> Reconcile this by following `{DRIFT_MANUAL}`. Never edit `coverage.json` or this file by hand.",
+        f"> Reconcile this by following `{_DRIFT_MANUAL}`. Never edit `coverage.json` or this file by hand.",
         "> The scripts write both, and a stored value is the commit at which a plan and a file last agreed.",
         "",
     ]
@@ -32,9 +34,11 @@ def render(report: Report) -> str:
 def _finding_lines(finding: ChangedFinding | RemovedFinding) -> list[str]:
     if isinstance(finding, ChangedFinding):
         return [f"- changed {finding.rel}", *_commit_lines(finding.commits)]
-    lines = [f"- removed {finding.rel}", *_commit_lines(finding.commits)]
-    lines.extend(f"  {step.sha} rename -> {step.dst}" for step in finding.renames)
-    return lines
+    if isinstance(finding, RemovedFinding):
+        lines = [f"- removed {finding.rel}", *_commit_lines(finding.commits)]
+        lines.extend(f"  {step.sha} rename -> {step.dst}" for step in finding.renames)
+        return lines
+    assert_never(finding)
 
 
 def _commit_lines(commits: list[Commit]) -> list[str]:

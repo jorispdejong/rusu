@@ -1,10 +1,11 @@
 import pytest
 
-from plans.detector import ChangedFinding, RemovedFinding
+from plans.detector import ChangedFinding, RemovedFinding, Report
+from tests.support import Command, Detect, Repo
 
 
 @pytest.fixture
-def base(repo, boundary, add_cov):
+def base(repo: Repo, boundary: Command, add_cov: Command) -> Repo:
     repo.write("src/a.py", "a")
     repo.write("src/b.py", "b")
     repo.write("_rusu/plans/plan-a/p.md", "# p")
@@ -14,17 +15,17 @@ def base(repo, boundary, add_cov):
     return repo
 
 
-def findings_for(report, md_id):
+def findings_for(report: Report, md_id: str) -> list[ChangedFinding | RemovedFinding]:
     return report.by_md.get(md_id, [])
 
 
-def test_clean_no_drift(base, add_cov, detect):
+def test_clean_no_drift(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     report = detect()
     assert not report.has_drift
 
 
-def test_changed_carries_commits_and_counts(base, add_cov, detect):
+def test_changed_carries_commits_and_counts(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     base.commit("cover")
     base.write("src/a.py", "a2")
@@ -37,7 +38,7 @@ def test_changed_carries_commits_and_counts(base, add_cov, detect):
     assert changed[0].commits[0].file_count == 2
 
 
-def test_surgical_vs_sweep_counts(base, add_cov, detect):
+def test_surgical_vs_sweep_counts(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     base.commit("cover")
     base.write("src/a.py", "a2")
@@ -53,7 +54,7 @@ def test_surgical_vs_sweep_counts(base, add_cov, detect):
     assert counts["sweep"] == 3
 
 
-def test_removed_when_deleted(base, add_cov, detect):
+def test_removed_when_deleted(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     base.remove("src/a.py")
     base.commit("delete a")
@@ -63,7 +64,7 @@ def test_removed_when_deleted(base, add_cov, detect):
     assert removed[0].renames == []
 
 
-def test_removed_with_rename_trail_and_uncovered_endpoint(base, add_cov, detect):
+def test_removed_with_rename_trail_and_uncovered_endpoint(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     base.rename("src/a.py", "src/a_new.py")
     rename_sha = base.commit("rename a")
@@ -80,7 +81,7 @@ def test_removed_with_rename_trail_and_uncovered_endpoint(base, add_cov, detect)
     assert trail[0].sha == short
 
 
-def test_multi_hop_rename_trail(base, add_cov, detect):
+def test_multi_hop_rename_trail(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     base.rename("src/a.py", "src/a2.py")
     base.commit("rename 1")
@@ -92,7 +93,7 @@ def test_multi_hop_rename_trail(base, add_cov, detect):
     assert dsts == ["src/a2.py", "src/a3.py"]
 
 
-def test_content_edit_before_rename_is_visible(base, add_cov, detect):
+def test_content_edit_before_rename_is_visible(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     base.write("src/a.py", "edited")
     base.commit("edit before move")
@@ -104,7 +105,7 @@ def test_content_edit_before_rename_is_visible(base, add_cov, detect):
     assert "edit before move" in subjects
 
 
-def test_rename_before_stamp_not_in_trail(base, add_cov, detect):
+def test_rename_before_stamp_not_in_trail(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/b.py")
     base.rename("src/a.py", "src/a_old.py")
     base.commit("rename old a away")
@@ -121,7 +122,7 @@ def test_rename_before_stamp_not_in_trail(base, add_cov, detect):
     assert "delete reborn a" in subjects and "rename old a away" not in subjects
 
 
-def test_uncovered_in_boundary_file(base, add_cov, detect):
+def test_uncovered_in_boundary_file(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     report = detect()
     uncov = {u.rel for u in report.uncovered}
@@ -130,7 +131,7 @@ def test_uncovered_in_boundary_file(base, add_cov, detect):
     assert birth["src/b.py"].subject == "init"
 
 
-def test_born_and_died_no_finding(base, add_cov, detect):
+def test_born_and_died_no_finding(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     base.write("src/temp.py", "t")
     base.commit("add temp")
@@ -140,7 +141,7 @@ def test_born_and_died_no_finding(base, add_cov, detect):
     assert not report.has_drift
 
 
-def test_overlap_changed_appears_under_both_mds(base, add_cov, detect):
+def test_overlap_changed_appears_under_both_mds(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     add_cov("_rusu/plans/plan-a/q.md", "src/a.py")
     base.write("src/a.py", "a2")
@@ -151,7 +152,7 @@ def test_overlap_changed_appears_under_both_mds(base, add_cov, detect):
     assert len(p) == 1 and len(q) == 1
 
 
-def test_overlap_reconciled_independently_per_md(base, add_cov, detect):
+def test_overlap_reconciled_independently_per_md(base: Repo, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py")
     add_cov("_rusu/plans/plan-a/q.md", "src/a.py")
     base.write("src/a.py", "a2")
@@ -164,7 +165,7 @@ def test_overlap_reconciled_independently_per_md(base, add_cov, detect):
     assert len(q) == 1 and q[0].rel == "src/a.py"
 
 
-def test_excluded_file_out_of_scope_no_finding(base, boundary, add_cov, detect):
+def test_excluded_file_out_of_scope_no_finding(base: Repo, boundary: Command, add_cov: Command, detect: Detect) -> None:
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
     base.write("src/a.py", "a2")
     base.commit("edit a")
@@ -175,7 +176,7 @@ def test_excluded_file_out_of_scope_no_finding(base, boundary, add_cov, detect):
     assert "src/a.py" in base.coverage("_rusu/plans/plan-a")["p.md"]
 
 
-def test_docs_folder_never_uncovered(base, add_cov, detect):
+def test_docs_folder_never_uncovered(base: Repo, add_cov: Command, detect: Detect) -> None:
     base.write("_rusu/plans/plan-a/_docs/ui.md", "# ui rules")
     base.commit("add supporting docs")
     add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
@@ -184,7 +185,7 @@ def test_docs_folder_never_uncovered(base, add_cov, detect):
     assert all("_docs/" not in u.rel for u in report.uncovered)
 
 
-def test_md_id_is_root_relative_with_nesting(repo, boundary, add_cov, detect):
+def test_md_id_is_root_relative_with_nesting(repo: Repo, boundary: Command, add_cov: Command, detect: Detect) -> None:
     repo.write("src/a.py", "a")
     repo.write("_rusu/plans/plan-a/deep/p.md", "# p")
     repo.commit("init")

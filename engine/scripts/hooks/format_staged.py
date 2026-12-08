@@ -27,12 +27,12 @@ def run(paths_file: Path) -> int:
     repo_root = git_repo_root()
     paths = [line for line in paths_file.read_text(encoding="utf-8").splitlines() if line]
     for rule in read_staged_rules(repo_root):
-        if not apply_rule(rule, paths, repo_root):
+        if not _apply_rule(rule, paths, repo_root):
             return fail(f"staged-file rule failed: {rule.name}")
     return 0
 
 
-def apply_rule(rule: StagedRule, paths: list[str], repo_root: Path) -> bool:
+def _apply_rule(rule: StagedRule, paths: list[str], repo_root: Path) -> bool:
     for chunk in chunked(rule.select(paths)):
         try:
             result = subprocess.run([*rule.run, *chunk], cwd=repo_root)

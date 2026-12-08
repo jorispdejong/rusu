@@ -1,9 +1,13 @@
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
 from hooks import format_staged
+from tests.support import Repo
+
+StagedRun = Callable[[str, list[str]], int]
 
 RECORDER = """import pathlib
 import sys
@@ -35,7 +39,7 @@ def record_command(record: Path) -> list[str]:
 
 
 @pytest.fixture
-def staged(repo, tmp_path: Path):
+def staged(repo: Repo, tmp_path: Path) -> StagedRun:
     paths_file = tmp_path / "paths"
 
     def _run(rules: str, paths: list[str]) -> int:
@@ -46,7 +50,7 @@ def staged(repo, tmp_path: Path):
     return _run
 
 
-def test_a_rule_receives_only_the_paths_it_selects(staged, tmp_path):
+def test_a_rule_receives_only_the_paths_it_selects(staged: StagedRun, tmp_path: Path) -> None:
     record = tmp_path / "record"
     rules = rule("python", r"\.py$", record_command(record))
 
@@ -54,7 +58,7 @@ def test_a_rule_receives_only_the_paths_it_selects(staged, tmp_path):
     assert record.read_text(encoding="utf-8").split() == ["src/a.py", "src/c.py"]
 
 
-def test_under_limits_a_rule_to_one_folder(staged, tmp_path):
+def test_under_limits_a_rule_to_one_folder(staged: StagedRun, tmp_path: Path) -> None:
     record = tmp_path / "record"
     rules = rule("python", r"\.py$", record_command(record), under="api")
 
@@ -62,7 +66,7 @@ def test_under_limits_a_rule_to_one_folder(staged, tmp_path):
     assert record.read_text(encoding="utf-8").split() == ["api/a.py"]
 
 
-def test_a_rule_that_selects_nothing_does_not_run(staged, tmp_path):
+def test_a_rule_that_selects_nothing_does_not_run(staged: StagedRun, tmp_path: Path) -> None:
     record = tmp_path / "record"
     rules = rule("python", r"\.py$", record_command(record))
 
@@ -70,7 +74,7 @@ def test_a_rule_that_selects_nothing_does_not_run(staged, tmp_path):
     assert not record.exists()
 
 
-def test_rules_run_in_the_order_they_are_written(staged, tmp_path):
+def test_rules_run_in_the_order_they_are_written(staged: StagedRun, tmp_path: Path) -> None:
     record = tmp_path / "record"
     rules = rule("first", r"\.py$", [*record_command(record), "first"]) + rule("second", r"\.py$", [*record_command(record), "second"])
 
@@ -78,7 +82,7 @@ def test_rules_run_in_the_order_they_are_written(staged, tmp_path):
     assert record.read_text(encoding="utf-8").splitlines() == ["first a.py", "second a.py"]
 
 
-def test_a_failing_rule_fails_the_run_and_stops_later_rules(staged, tmp_path, capsys):
+def test_a_failing_rule_fails_the_run_and_stops_later_rules(staged: StagedRun, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     record = tmp_path / "record"
     rules = rule("breaks", r"\.py$", [Path(sys.executable).as_posix(), script(tmp_path, "failer.py", FAILER)]) + rule("later", r"\.py$", record_command(record))
 
@@ -87,19 +91,19 @@ def test_a_failing_rule_fails_the_run_and_stops_later_rules(staged, tmp_path, ca
     assert not record.exists()
 
 
-def test_no_rules_file_is_a_clean_run(repo, tmp_path):
+def test_no_rules_file_is_a_clean_run(repo: Repo, tmp_path: Path) -> None:
     paths_file = tmp_path / "paths"
     paths_file.write_text("a.py\n", encoding="utf-8")
 
     assert format_staged.main([str(paths_file)]) == 0
 
 
-def test_a_rule_without_a_command_is_refused(staged, capsys):
+def test_a_rule_without_a_command_is_refused(staged: StagedRun, capsys: pytest.CaptureFixture[str]) -> None:
     assert staged('[[staged]]\nname = "broken"\nfiles = "x"\n', ["a.py"]) == 1
     assert "needs run" in capsys.readouterr().err
 
 
-def test_a_missing_command_is_reported(staged, capsys):
+def test_a_missing_command_is_reported(staged: StagedRun, capsys: pytest.CaptureFixture[str]) -> None:
     rules = rule("ghost", r"\.py$", ["no-such-command-here"])
 
     assert staged(rules, ["a.py"]) == 1

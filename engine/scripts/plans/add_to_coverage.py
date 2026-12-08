@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 from plans.errors import CoverageError, fail
-from plans.git import git_dirty_files, git_head, git_repo_root, git_tracked_files, git_untracked_files
+from plans.git import SHORT_SHA_LENGTH, git_dirty_files, git_head, git_repo_root, git_tracked_files, git_untracked_files
 from plans.paths import covered_by, posix_relative, resolve_path_arg
 from plans.plan_md import resolve_plan_md
 from plans.tree import COVERAGE_FILENAME, ensure_boundary, print_commit_hint, read_boundary, read_json, reject_plan_tree, write_json
@@ -33,10 +33,10 @@ def run(md_arg: str, path_args: list[str]) -> int:
 
     coverage_path = md_path.parent / COVERAGE_FILENAME
     manifest = read_json(coverage_path, what="coverage")
-    reject_orphaned_keys(manifest, coverage_path, repo_root)
+    _reject_orphaned_keys(manifest, coverage_path, repo_root)
 
-    rels = resolve_inputs(path_args, repo_root)
-    files, untracked, barren = expand_to_files(rels, repo_root)
+    rels = _resolve_inputs(path_args, repo_root)
+    files, untracked, barren = _expand_to_files(rels, repo_root)
 
     if untracked:
         raise CoverageError("these files are not git-tracked; commit them first, then cover them:\n  " + "\n  ".join(untracked))
@@ -70,12 +70,12 @@ def run(md_arg: str, path_args: list[str]) -> int:
     manifest[md_path.name] = {key: md_map[key] for key in sorted(md_map)}
     write_json(coverage_path, {key: manifest[key] for key in sorted(manifest)})
 
-    print(f"covered {len(files)} file(s) under {md_path.name} -> {posix_relative(coverage_path, repo_root)} @ {head[:8]}")
+    print(f"covered {len(files)} file(s) under {md_path.name} -> {posix_relative(coverage_path, repo_root)} @ {head[:SHORT_SHA_LENGTH]}")
     print_commit_hint(coverage_path, repo_root)
     return 0
 
 
-def resolve_inputs(paths: list[str], repo_root: Path) -> list[str]:
+def _resolve_inputs(paths: list[str], repo_root: Path) -> list[str]:
     rels: list[str] = []
     for raw in paths:
         path = resolve_path_arg(raw, repo_root)
@@ -87,7 +87,7 @@ def resolve_inputs(paths: list[str], repo_root: Path) -> list[str]:
     return rels
 
 
-def expand_to_files(rels: list[str], repo_root: Path) -> tuple[list[str], list[str], list[str]]:
+def _expand_to_files(rels: list[str], repo_root: Path) -> tuple[list[str], list[str], list[str]]:
     tracked = set(git_tracked_files(repo_root, rels))
     untracked = set(git_untracked_files(repo_root, rels))
     for rel in rels:
@@ -98,7 +98,7 @@ def expand_to_files(rels: list[str], repo_root: Path) -> tuple[list[str], list[s
     return files, sorted(untracked), barren
 
 
-def reject_orphaned_keys(manifest: dict, coverage_path: Path, repo_root: Path) -> None:
+def _reject_orphaned_keys(manifest: dict, coverage_path: Path, repo_root: Path) -> None:
     orphans = [posix_relative(coverage_path.parent / name, repo_root) for name in sorted(manifest) if not (coverage_path.parent / name).exists()]
     if not orphans:
         return

@@ -12,7 +12,10 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     parser = argparse.ArgumentParser(
         prog="set_boundary",
-        description=f"Set the boundary of covered code (the only writer of {PLAN_TREE_DIR}/{BOUNDARY_FILENAME}). Add or drop include/exclude paths. Run it when add_to_coverage refuses a file outside the boundary and prints the command, or when setting a project up.",
+        description=(
+            f"Set the boundary of covered code (the only writer of {PLAN_TREE_DIR}/{BOUNDARY_FILENAME}). Add or drop include/exclude paths. "
+            "Run it when add_to_coverage refuses a file outside the boundary and prints the command, or when setting a project up."
+        ),
     )
     parser.add_argument("--include", action="append", default=[], metavar="PATH", help="add a file/dir to the boundary (repeatable)")
     parser.add_argument("--exclude", action="append", default=[], metavar="PATH", help="carve a subtree back out (repeatable)")
@@ -34,11 +37,11 @@ def run(add_include: list[str], add_exclude: list[str], remove_include: list[str
         raise CoverageError("nothing to do; pass --include/--exclude or a remove flag")
 
     boundary = read_boundary(repo_root)
-    include = set(boundary["include"]) | {normalize(path, repo_root) for path in add_include}
-    exclude = set(boundary["exclude"]) | {normalize(path, repo_root) for path in add_exclude}
+    include = set(boundary["include"]) | {_normalize(path, repo_root) for path in add_include}
+    exclude = set(boundary["exclude"]) | {_normalize(path, repo_root) for path in add_exclude}
 
-    include = remove_entries(include, remove_include, repo_root, "include")
-    exclude = remove_entries(exclude, remove_exclude, repo_root, "exclude")
+    include = _remove_entries(include, remove_include, repo_root, "include")
+    exclude = _remove_entries(exclude, remove_exclude, repo_root, "exclude")
 
     stray = [entry for entry in sorted(exclude) if not covered_by(entry, sorted(include))]
     if stray:
@@ -49,7 +52,7 @@ def run(add_include: list[str], add_exclude: list[str], remove_include: list[str
     return 0
 
 
-def normalize(raw: str, repo_root: Path) -> str:
+def _normalize(raw: str, repo_root: Path) -> str:
     path = resolve_path_arg(raw, repo_root)
     if not path.exists():
         raise CoverageError(f"path not found: {raw}")
@@ -60,7 +63,7 @@ def normalize(raw: str, repo_root: Path) -> str:
     return rel
 
 
-def remove_entries(current: set[str], targets: list[str], repo_root: Path, kind: str) -> set[str]:
+def _remove_entries(current: set[str], targets: list[str], repo_root: Path, kind: str) -> set[str]:
     result = set(current)
     for raw in targets:
         candidates = {Path(raw).as_posix().strip("/")}

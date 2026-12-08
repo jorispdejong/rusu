@@ -20,7 +20,7 @@ class RenameStep:
 
 
 class RangeRead:
-    def __init__(self, repo_root: Path, span: str):
+    def __init__(self, repo_root: Path, span: str) -> None:
         self._repo_root = repo_root
         self._span = span
         self._commits: RangeCommits = read_range_commits(repo_root, span)
@@ -36,7 +36,7 @@ class RangeRead:
 
 
 class Window:
-    def __init__(self, read: RangeRead, excluded: frozenset[str]):
+    def __init__(self, read: RangeRead, excluded: frozenset[str]) -> None:
         self._read = read
         self._excluded = excluded
 

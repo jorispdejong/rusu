@@ -1,11 +1,16 @@
 import os
 import subprocess
 import time
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 
-HOOK_SOURCE = Path(__file__).resolve().parent.parent / "hooks" / "post-commit"
+from tests.support import Repo
+
+HookEnv = tuple[Repo, dict[str, str], Path, Path, Path]
+
+HOOK_SOURCE = Path(__file__).resolve().parents[2] / "hooks" / "post-commit"
 
 UV_STUB = """#!/bin/sh
 if [ "$1 $2" = "cache dir" ]; then
@@ -18,7 +23,7 @@ mv "$STUB_RECORD.tmp" "$STUB_RECORD"
 
 
 @pytest.fixture
-def hook_env(repo, tmp_path):
+def hook_env(repo: Repo, tmp_path: Path) -> Iterator[HookEnv]:
     repo.write("_rusu/engine/scripts/.keep")
     repo.commit("base")
     bin_dir = tmp_path / "bin"
@@ -42,7 +47,7 @@ def hook_env(repo, tmp_path):
     cache.chmod(0o755)
 
 
-def run_hook(repo, env, record: Path, timeout: float = 20.0) -> str:
+def run_hook(repo: Repo, env: dict[str, str], record: Path, timeout: float = 20.0) -> str:
     subprocess.run(["sh", str(HOOK_SOURCE)], cwd=repo.root, env=env, check=True)
     deadline = time.time() + timeout
     while time.time() < deadline:
@@ -53,7 +58,7 @@ def run_hook(repo, env, record: Path, timeout: float = 20.0) -> str:
     raise AssertionError("the hook never ran the detector")
 
 
-def test_writable_default_cache_is_used_as_is(hook_env):
+def test_writable_default_cache_is_used_as_is(hook_env: HookEnv) -> None:
     repo, env, cache, _, record = hook_env
 
     assert run_hook(repo, env, record) == "unset"
@@ -61,14 +66,14 @@ def test_writable_default_cache_is_used_as_is(hook_env):
 
 
 @pytest.mark.skipif(os.name == "nt", reason="a folder cannot be made unwritable through chmod on Windows")
-def test_unwritable_default_cache_falls_back_to_tmpdir(hook_env):
+def test_unwritable_default_cache_falls_back_to_tmpdir(hook_env: HookEnv) -> None:
     repo, env, cache, hook_tmp, record = hook_env
     cache.chmod(0o555)
 
     assert run_hook(repo, env, record).replace("\\", "/").endswith(f"{hook_tmp.name}/uv-cache")
 
 
-def test_unresolvable_cache_dir_falls_back_to_tmpdir(hook_env):
+def test_unresolvable_cache_dir_falls_back_to_tmpdir(hook_env: HookEnv) -> None:
     repo, env, _, hook_tmp, record = hook_env
     env["STUB_UV_CACHE"] = ""
 

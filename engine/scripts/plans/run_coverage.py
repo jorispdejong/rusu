@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
 
 def run(folder_arg: str | None, verbose: bool) -> int:
     repo_root = git_repo_root()
-    scope = resolve_scope(folder_arg, repo_root)
+    scope = _resolve_scope(folder_arg, repo_root)
 
     report = build_report(repo_root)
     drift_path = plan_tree(repo_root) / DRIFT_FILENAME
@@ -40,12 +40,14 @@ def run(folder_arg: str | None, verbose: bool) -> int:
     elif drift_path.exists():
         drift_path.unlink()
 
-    scoped = narrow_report(report, posix_relative(scope, repo_root))
-    print_result(scoped, posix_relative(drift_path, repo_root), verbose)
+    scoped = _narrow_report(report, posix_relative(scope, repo_root))
+    _print_result(scoped, posix_relative(drift_path, repo_root))
+    if verbose and scoped.has_drift:
+        print(render(scoped))
     return 1 if scoped.has_drift else 0
 
 
-def resolve_scope(folder_arg: str | None, repo_root: Path) -> Path:
+def _resolve_scope(folder_arg: str | None, repo_root: Path) -> Path:
     if folder_arg is None:
         return plan_tree(repo_root)
     scope = resolve_path_arg(folder_arg, repo_root)
@@ -55,14 +57,14 @@ def resolve_scope(folder_arg: str | None, repo_root: Path) -> Path:
     return scope
 
 
-def narrow_report(report: Report, scope_rel: str) -> Report:
+def _narrow_report(report: Report, scope_rel: str) -> Report:
     if scope_rel == report.scope_rel:
         return report
     prefix = scope_rel[len(report.scope_rel) + 1 :] + "/"
     return Report(scope_rel, {md_id: findings for md_id, findings in report.by_md.items() if md_id.startswith(prefix)})
 
 
-def print_result(report: Report, drift_rel: str, verbose: bool) -> None:
+def _print_result(report: Report, drift_rel: str) -> None:
     if not report.has_drift:
         print(f"{report.scope_rel}/: no drift - every covered file is reconciled.")
         return
@@ -70,8 +72,6 @@ def print_result(report: Report, drift_rel: str, verbose: bool) -> None:
     noun = "plan" if plans == 1 else "plans"
     uncovered = f", {len(report.uncovered)} uncovered file(s)" if report.uncovered else ""
     print(f"{report.scope_rel}/: drift in {plans} {noun}{uncovered} - see {drift_rel}")
-    if verbose:
-        print(render(report))
 
 
 if __name__ == "__main__":

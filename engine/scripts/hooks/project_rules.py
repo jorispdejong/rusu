@@ -7,7 +7,7 @@ from plans.errors import CoverageError
 from plans.paths import covered_by
 
 PROJECT_RULES_FILE = "_rusu/project.toml"
-STAGED_TABLE = "staged"
+_STAGED_TABLE = "staged"
 
 
 @dataclass
@@ -29,11 +29,11 @@ def read_staged_rules(repo_root: Path) -> list[StagedRule]:
         data = tomllib.loads(rules_path.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as exc:
         raise CoverageError(f"{PROJECT_RULES_FILE} is not valid TOML ({exc})")
-    return [_parse_rule(entry, position) for position, entry in enumerate(data.get(STAGED_TABLE, []), start=1)]
+    return [_parse_rule(entry, position) for position, entry in enumerate(data.get(_STAGED_TABLE, []), start=1)]
 
 
 def _parse_rule(entry: dict, position: int) -> StagedRule:
-    where = f"{PROJECT_RULES_FILE}: [[{STAGED_TABLE}]] entry {position}"
+    where = f"{PROJECT_RULES_FILE}: [[{_STAGED_TABLE}]] entry {position}"
     name = entry.get("name")
     files = entry.get("files")
     run = entry.get("run")
