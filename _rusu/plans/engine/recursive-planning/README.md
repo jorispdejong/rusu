@@ -26,16 +26,17 @@ A cleanup run goes over the tree and its code slice by slice and marks what it s
 
 # Plans
 
+- [x] [scripts.md](scripts.md) -> the Python project of the commands and the code every command shares
 - [x] [coverage.md](coverage.md) -> the record that ties a plan to its code files, the boundary, and the commands that write both
 - [x] [drift.md](drift.md) -> the detector, the drift report and the hook that runs it after every commit
 - [x] [plan-search.md](plan-search.md) -> the command that maps a request's terms to the plans that cover matching files
 - [x] [manuals.md](manuals.md) -> the agent manual, its linked manuals and the design document
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
-- [~] [cleanup.md](cleanup.md) -> the cleanup passes, their ledger and commands, and the lint
+- [~] [cleanup/](cleanup/README.md) -> the cleanup passes, their ledger and the lint
 
 # Cursor
 
-[cleanup.md](cleanup.md) keeps one open step, the comment check for languages other than Python.
+Inside [cleanup/](cleanup/README.md), the lint keeps one open step, the comment check for languages other than Python.
 
 # Open threads
 

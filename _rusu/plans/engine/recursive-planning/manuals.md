@@ -4,7 +4,7 @@ Part of [recursive planning](README.md).
 
 ## Scope
 
-The manuals that state the plan system to an agent: the agent manual, the manual for a plan that describes code, the formats of the files in a plan folder, and the design document for whoever maintains the system. The manuals of drift belong to [reconciling.md](reconciling.md), those of a cleanup to [cleanup.md](cleanup.md), and those of a session to [the session](../session/README.md).
+The manuals that state the plan system to an agent: the agent manual, the manual for a plan that describes code, the formats of the files in a plan folder, and the design document for whoever maintains the system. The manuals of drift belong to [reconciling.md](reconciling.md), those of a cleanup to [cleanup/](cleanup/README.md), and those of a session to [the session](../session/README.md).
 
 ## Approach
 

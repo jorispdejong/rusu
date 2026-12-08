@@ -4,7 +4,7 @@ Part of [recursive planning](README.md).
 
 ## Scope
 
-The record that ties a plan `.md` file to the code files it describes, the boundary of covered code, and the commands that write both. Reading the record to find drift belongs to [drift.md](drift.md).
+The record that ties a plan `.md` file to the code files it describes, the boundary of covered code, and the commands that write both. Reading the record to find drift belongs to [drift.md](drift.md). How a command resolves its arguments and writes its files belongs to [scripts.md](scripts.md).
 
 ## Approach
 
@@ -38,24 +38,6 @@ An add is all or nothing. Every refusal happens before anything is written. An a
 `remove_from_coverage <plan> <path...>` is the only way a file leaves a plan's coverage. A folder drops every covered file under it. An entry left empty is removed. A path that covers nothing under the plan is refused.
 
 A deleted plan's key is dropped whole, with no path arguments. It is the one command whose target does not exist on disk.
-
-### The plan argument
-
-A plan argument is a `.md` file inside the plan tree. A `README.md` covers no code and is refused as a key.
-
-A path argument is tried against the current directory and against the repository root. When both exist as different files the command refuses and asks for an absolute path. A path that exists nowhere is read against the root, unless only the other reading lands inside the repository. That last case is how a deleted plan named from the scripts folder still resolves.
-
-### Writes
-
-`coverage.json` and `boundary.json` are written to a sibling temporary file and moved into place, so a crash leaves the old file whole. They are written with line feeds on every platform, with sorted keys.
-
-A command that writes a file prints the `git add` and `git commit` lines for it, because a file git has never seen cannot be committed by path alone.
-
-### Git
-
-Git discovery drops `GIT_DIR` and `GIT_WORK_TREE` from the environment. A hook exports them, and with them set git answers with the current directory as the repository root.
-
-Paths are handed to git in chunks that stay inside the command length limit.
 
 ## Open threads
 
