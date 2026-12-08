@@ -20,7 +20,7 @@ _IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
 _EXTERNAL = ("http://", "https://", "mailto:", "#")
 _PRAGMAS = ("#!", "# -*-", "# noqa", "# type:", "# ruff:", "# pyright:")
 _PATH_FORBIDDEN = set("<>*{}$|()'\" ")
-_SYSTEM_FOLDERS = (PLAN_TREE_DIR, "_rusu/engine/docs")
+_SYSTEM_FOLDERS = (PLAN_TREE_DIR, "_rusu/docs")
 _SHORT_NAME = 4
 _COMMENT_PREVIEW_LENGTH = 70
 

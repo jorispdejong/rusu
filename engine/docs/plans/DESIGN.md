@@ -28,7 +28,7 @@ An agent starts every session with no context. What it reads in its first minute
 
 ## The tooling
 
-The tooling is a Python project in `_rusu/engine/scripts/` with no runtime dependency. [SYNC.md](SYNC.md) is the reference for its commands and its hooks.
+The tooling is a Python project in `_rusu/_scripts/` with no runtime dependency. [SYNC.md](SYNC.md) is the reference for its commands and its hooks.
 
 Each module holds one concern: git access, path resolution, the plan tree's files, the history reads, the window of commits per stamp, the detector, the layout of the drift file, and each command.
 
@@ -59,10 +59,10 @@ The code states none of these, because code holds no comments. A change to the t
 - **Each plan is judged against its own stamp.** Two plans covering one file reconcile at different times.
 - **An excluded file is skipped and keeps its stamp.**
 - **The commit shown for an uncovered file is the oldest one that touched its path.**
-- **A path argument is tried against the current directory and against the repository root.** When both exist as different files, the command refuses. A path that exists nowhere is read against the root, unless only the other reading lands inside the repository. That case is how a deleted plan named from `_rusu/engine/scripts/` resolves.
+- **A path argument is tried against the current directory and against the repository root.** When both exist as different files, the command refuses. A path that exists nowhere is read against the root, unless only the other reading lands inside the repository. That case is how a deleted plan named from `_rusu/_scripts/` resolves.
 - **An add is all or nothing.** Every refusal happens before anything is written.
 - **An installed hook is recognized by a marker line.** The installer replaces a hook that carries it and refuses one that does not.
 
 ## What sits outside the core
 
-The system lives in the `_rusu/` folder at the repository root, and everything else there belongs to the project. Inside a plan folder an underscore prefix marks a folder that is not a plan. The values of one project live in [PROJECT.md](../../../PROJECT.md) and in `_rusu/project.toml`, so every other file is the same in every project.
+The system lives in the `_rusu/` folder at the repository root, and everything else there belongs to the project. Inside a plan folder an underscore prefix marks a folder that is not a plan. The values of one project live in [PROJECT.md](../../PROJECT.md) and in `_rusu/project.toml`, so every other file is the same in every project.

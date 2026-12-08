@@ -45,7 +45,7 @@ grep -xF -f "$tmpdir/regular" "$staged_lines" |
 
 project_rules="_rusu/project.toml"
 if [ -f "$project_rules" ] && [ -s "$present_lines" ]; then
-	uv run --project _rusu/engine/scripts format_staged "$present_lines" || fail "  a project rule in $project_rules failed"
+	uv run --project _rusu/_scripts format_staged "$present_lines" || fail "  a project rule in $project_rules failed"
 fi
 
 if [ -s "$present_lines" ]; then

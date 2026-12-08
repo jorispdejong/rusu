@@ -3,7 +3,7 @@ from typing import assert_never
 from plans.detector import ChangedFinding, RemovedFinding, Report
 from plans.history_reads import Commit
 
-_DRIFT_MANUAL = "_rusu/engine/docs/plans/drift/CODE.md"
+_DRIFT_MANUAL = "_rusu/docs/plans/drift/CODE.md"
 
 
 def render(report: Report) -> str:

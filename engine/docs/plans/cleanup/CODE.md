@@ -14,7 +14,7 @@ That is why the later steps are worth more than the first. One clean folder amon
 
 ## The scripts a sweep uses
 
-Run these from `_rusu/engine/scripts/`. [SYNC.md](../SYNC.md) is the full reference.
+Run these from `_rusu/_scripts/`. [SYNC.md](../SYNC.md) is the full reference.
 
 ```
 uv run find_plans <term...>                       which plans cover code matching these terms
@@ -68,7 +68,7 @@ Code files hold only code, and intent lives in the plans. The only comments that
 
 A comment that restates the code goes. A comment that explains why holds real information in the wrong place. Its content moves to the owning plan before the comment goes, and `uv run find_plans <path>` finds that plan. Behavior goes into the plan's Approach. A reason goes into its `MEMORY.md` when it clears the memory bar. Content that is neither goes with the comment. Rationale leaves the code only after someone has read it.
 
-Then apply the project's conventions. [PROJECT.md](../../../../PROJECT.md) lists them, each with the moment to read it.
+Then apply the project's conventions. [PROJECT.md](../../../PROJECT.md) lists them, each with the moment to read it.
 
 Every cleanup edit preserves behavior. Moving a comment, tightening a type, splitting an oversized file and renaming a helper all qualify. An edit that changes what the system does is a bug fix or drift, and Where findings go routes it.
 

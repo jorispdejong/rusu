@@ -1,0 +1,98 @@
+#!/bin/sh
+hook_marker="recursive-planning-pre-commit-hook"
+
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$repo_root" || exit 0
+
+tmpdir=$(mktemp -d "${TMPDIR:-/tmp}/pre-commit.XXXXXX") || exit 1
+trap 'rm -rf "$tmpdir"' EXIT
+
+staged_file="$tmpdir/staged"
+entry_index="$tmpdir/entry"
+exit_index="$tmpdir/exit"
+staged_lines="$tmpdir/lines"
+intended_index="$tmpdir/intended"
+formatted_blobs="$tmpdir/formatted"
+present_lines="$tmpdir/present"
+now_blobs="$tmpdir/now"
+
+: > "$formatted_blobs"
+
+author_set() {
+	git diff --cached --name-only --diff-filter=ACMRD -z
+}
+
+index_snapshot() {
+	git ls-files --stage -z | tr '\0' '\n'
+}
+
+fail() {
+	echo "pre-commit: commit aborted." >&2
+	echo "$1" >&2
+	exit 1
+}
+
+author_set > "$staged_file"
+[ -s "$staged_file" ] || exit 0
+tr '\0' '\n' < "$staged_file" > "$staged_lines"
+index_snapshot > "$entry_index"
+
+awk -F '\t' '$1 ~ /^100(644|755) / { print substr($0, index($0, "\t") + 1) }' "$entry_index" > "$tmpdir/regular"
+grep -xF -f "$tmpdir/regular" "$staged_lines" |
+	while IFS= read -r p; do
+		[ -f "$p" ] && [ ! -L "$p" ] && printf '%s\n' "$p"
+	done > "$present_lines"
+
+project_rules="_rusu/project.toml"
+if [ -f "$project_rules" ] && [ -s "$present_lines" ]; then
+	uv run --project _rusu/_scripts format_staged "$present_lines" || fail "  a project rule in $project_rules failed"
+fi
+
+if [ -s "$present_lines" ]; then
+	tr '\n' '\0' < "$present_lines" | xargs -0 git hash-object -- > "$now_blobs" || fail "  git hash-object"
+	awk -F'\t' -v nowfile="$now_blobs" -v pathfile="$present_lines" '
+		FILENAME == nowfile { now[++n] = $0; next }
+		FILENAME == pathfile { path[++m] = $0; next }
+		{ split($1, f, " "); was[$2] = f[2] }
+		END {
+			for (i = 1; i <= m; i++)
+				if (was[path[i]] != now[i]) print now[i] "\t" path[i]
+		}
+	' "$now_blobs" "$present_lines" "$entry_index" > "$formatted_blobs"
+fi
+
+if [ -s "$formatted_blobs" ]; then
+	cut -f2- "$formatted_blobs" | tr '\n' '\0' | xargs -0 git add --
+fi
+
+awk -F'\t' -v blobfile="$formatted_blobs" '
+	FILENAME == blobfile { blob[$2] = $1; next }
+	{
+		split($1, f, " ")
+		if ($2 in blob) print f[1] " " blob[$2] " " f[3] "\t" $2
+		else print
+	}
+' "$formatted_blobs" "$entry_index" > "$intended_index"
+
+index_snapshot > "$exit_index"
+
+if ! cmp -s "$intended_index" "$exit_index"; then
+	echo "pre-commit: the index changed while this commit was being prepared; commit aborted." >&2
+	echo "  Another process staged or unstaged files in this worktree mid-commit." >&2
+	echo "  Nothing was lost. The index is untouched and still holds every staged change." >&2
+	echo "" >&2
+	echo "  Paths written by another process:" >&2
+	diff "$intended_index" "$exit_index" |
+		sed -n 's/^[<>] //p' |
+		sed 's/^[0-7]* [0-9a-f]* [0-9]*	//' |
+		sort -u |
+		sed 's/^/    /' >&2
+	echo "" >&2
+	echo "  You staged:" >&2
+	sed 's/^/    /' "$staged_lines" >&2
+	echo "" >&2
+	echo "  Re-stage exactly the paths you intend and commit again." >&2
+	exit 1
+fi
+
+exit 0

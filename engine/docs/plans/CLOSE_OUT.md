@@ -4,7 +4,7 @@
 
 ## Run the checks
 
-Run the check for every area the change reaches, as [PROJECT.md](../../../PROJECT.md) names them. That includes every place that reads what changed, and not only the place that defines it.
+Run the check for every area the change reaches, as [PROJECT.md](../../PROJECT.md) names them. That includes every place that reads what changed, and not only the place that defines it.
 
 ## Commit by named path
 
@@ -20,7 +20,7 @@ The hook also aborts when another process changed the index while it ran. Nothin
 
 ## Stamp coverage last
 
-This step applies when the plan describes code. Run the scripts from `_rusu/engine/scripts/`.
+This step applies when the plan describes code. Run the scripts from `_rusu/_scripts/`.
 
 ```
 uv run add_to_coverage <plan.md> <path...>        cover these files under this plan, or stamp them again after a review
@@ -51,7 +51,7 @@ Any drift the report holds is yours to clear, following [drift/CODE.md](drift/CO
 
 ## Push
 
-Push when [PROJECT.md](../../../PROJECT.md) says the project pushes, to the remote it names. A project with no remote does not push.
+Push when [PROJECT.md](../../PROJECT.md) says the project pushes, to the remote it names. A project with no remote does not push.
 
 ## A sandboxed shell
 

@@ -8,7 +8,7 @@ A request maps to a set of places, and the set usually has one member. A cross-c
 
 ## 1. Place
 
-**Search coverage for candidate plans.** Run this from `_rusu/engine/scripts/`.
+**Search coverage for candidate plans.** Run this from `_rusu/_scripts/`.
 
 ```
 uv run find_plans <term...> [--under <folder>] [--limit N]

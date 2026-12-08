@@ -42,7 +42,7 @@ Two agents that stamp plans in one folder both write its `coverage.json`, and gi
 
 ## What the project chooses
 
-[PROJECT.md](../../../../PROJECT.md) holds these choices.
+[PROJECT.md](../../../PROJECT.md) holds these choices.
 
 - The base branch.
 - The protected branches, which an agent never commits or pushes to.
@@ -63,6 +63,6 @@ When `PROJECT.md` does not say otherwise, an agent stays on the branch it stands
 
 These are local to a clone and are done once in each.
 
-- **Install the hooks.** Run `uv run install_hook` from `_rusu/engine/scripts/`. Until it runs, the clone has no staged-file rules and no drift detection. Run it again whenever the hook sources change, because nothing else updates an installed hook.
+- **Install the hooks.** Run `uv run install_hook` from `_rusu/_scripts/`. Until it runs, the clone has no staged-file rules and no drift detection. Run it again whenever the hook sources change, because nothing else updates an installed hook.
 - **Create the Python environments in this clone.** A `.venv` records the folder it was created in. One that arrived by copying a clone runs the source clone's interpreter. Delete every copied `.venv`, and `uv run` creates a fresh one on first use.
 - **Give the clone push access** to the remote, when the project has one.

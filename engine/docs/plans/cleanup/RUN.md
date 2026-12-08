@@ -27,7 +27,7 @@ Answered questions reach the next run through the ledger. The user's answer is a
 
 ## The scripts
 
-Run these from `_rusu/engine/scripts/`.
+Run these from `_rusu/_scripts/`.
 
 ```
 uv run cleanup_status [--under <folder>] [--verbose]   the cleanup state of every slice (read-only)
@@ -51,10 +51,10 @@ uv run doc_lint <plan-folder>                          the mechanical floor of a
 
 ### Setup
 
-A run commits where [PROJECT.md](../../../../PROJECT.md) says work is committed.
+A run commits where [PROJECT.md](../../../PROJECT.md) says work is committed.
 
 - **When the project works on the base branch,** the run commits there.
-- **When the project works on task branches,** the run has a branch of its own. An unmerged branch of an earlier run holds that run's ledger writes, so continue on it. A second cleanup branch would clean the same slices again and conflict on the ledger. With no such branch, [PROJECT.md](../../../../PROJECT.md) says who opens one. When only the user may, stop and ask the user directly to open it.
+- **When the project works on task branches,** the run has a branch of its own. An unmerged branch of an earlier run holds that run's ledger writes, so continue on it. A second cleanup branch would clean the same slices again and conflict on the ledger. With no such branch, [PROJECT.md](../../../PROJECT.md) says who opens one. When only the user may, stop and ask the user directly to open it. Without a branch the run can commit nothing, so this question cannot wait in a `QUESTIONS.md`.
 
 When `_rusu/plans/DRIFT.md` exists, the reconcile step clears its entries for the files of the current slice. The rest waits for its own slices.
 
@@ -68,12 +68,12 @@ Work the list from top to bottom and stay inside the picked area. One area per r
 
 ### Per slice
 
-1. **Read** the slice's docs and covered code, the ancestors' READMEs, the slice's supporting docs, and each convention in [PROJECT.md](../../../../PROJECT.md) whose moment applies. Read the slice's `MEMORY.md` before touching anything.
+1. **Read** the slice's docs and covered code, the ancestors' READMEs, the slice's supporting docs, and each convention in [PROJECT.md](../../../PROJECT.md) whose moment applies. Read the slice's `MEMORY.md` before touching anything.
 2. **Code pass.** [CODE.md](CODE.md) step 1.
 3. **Reconcile.** [CODE.md](CODE.md) step 2, claim by claim. Run `uv run doc_lint <folder>` and clear each finding. A broken link is fixed. A name the code no longer contains is drift to true up. A comment or docstring in a covered file goes, and its content moves to the plan. A docstring a framework requires to function stays, such as the description a model reads to call a tool. `doc_lint` reports it all the same, and that finding is left. Each claim is still read against the code. A covered file that is gone loses its coverage here. A plan whose code is gone entirely is retired.
 4. **Doc pass.** [plan/](plan/README.md), every phase, over the slice's own docs. The slice also owns two edits to its direct parent: moving a shared rule up into the parent's README, and fixing the parent's marker and cursor for this child. These are the only edits that reach above the picked area. Anything else above it is raised.
 5. **Structure.** [CODE.md](CODE.md) step 3. It compares the plan tree with the code tree. Coverage tracks files, so a plan folder whose code folder was reshaped away still reads healthy, and only this step sees it. "Structure fine" is a real verdict and needs no note. A structure that looks wrong and stays by agreement with the user goes on the mark's note.
-6. **Verify** with the check for the touched area, as [PROJECT.md](../../../../PROJECT.md) names it. Run it once before the first edit to that area, as a baseline. The bar is that your diff adds no failures. A failure that was already there stays, and the report names it, because fixing it would change behavior. When the check cannot run in this environment, record that as the baseline and say so in the report. A run installs no toolchains.
+6. **Verify** with the check for the touched area, as [PROJECT.md](../../../PROJECT.md) names it. Run it once before the first edit to that area, as a baseline. The bar is that your diff adds no failures. A failure that was already there stays, and the report names it, because fixing it would change behavior. When the check cannot run in this environment, record that as the baseline and say so in the report. A run installs no toolchains.
 7. **Close,** in the order `mark_cleaned` enforces.
     1. Commit the code and prose.
     2. Stamp coverage again for every covered file whose stamp is stale, and commit the `coverage.json`. A file covered by several plans is stamped under each, after checking that plan's claims about the file.
@@ -85,7 +85,7 @@ A slice with nothing to fix closes with `mark_cleaned --no-cleanup`. Inspecting 
 
 ### Questions
 
-A question blocks its step, and not the slice or the run. A crossroad the run cannot settle goes into the slice's own `QUESTIONS.md`, with the step set to `[!]`. Finish what the question does not block, close the slice, and move on. The run asks nothing directly and guesses nothing.
+A question blocks its step, and not the slice or the run. A crossroad the run cannot settle goes into the slice's own `QUESTIONS.md`, with the step set to `[!]`. Finish what the question does not block, close the slice, and move on. A question about a slice is never asked directly, and the run guesses nothing.
 
 Cleaning around an open question and marking the slice is correct here. The answer makes the slice stale, and the next run acts on it.
 
@@ -99,7 +99,7 @@ A reshape that spans several slices is raised once, in the `QUESTIONS.md` of the
 
 - **Every edit preserves behavior.** A bug is raised with a reproduction.
 - **A reshape is confirmed first, unless it is plainly correct.** Splitting, merging, moving or retiring a plan, and homing uncovered code, go through `QUESTIONS.md` when they are a real decision. When in doubt, ask there.
-- **The run pushes and merges only as [PROJECT.md](../../../../PROJECT.md) says,** as [INSTRUCTIONS.md](../INSTRUCTIONS.md) states under Working with git.
+- **The run pushes and merges only as [PROJECT.md](../../../PROJECT.md) says,** as [INSTRUCTIONS.md](../INSTRUCTIONS.md) states under Working with git.
 - **Generated files are written by scripts only.** These are `coverage.json`, `boundary.json`, `DRIFT.md` and `cleanup.json`.
 
 ## When to stop

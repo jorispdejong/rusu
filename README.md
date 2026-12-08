@@ -17,7 +17,7 @@ The product is these folders.
 
 The project is these folders.
 
-- [`_rusu/engine/`](_rusu/engine/) is the installed copy of the engine. The agents that work in this repository follow this copy.
+- [`_rusu/docs/`](_rusu/docs/), [`_rusu/prompts/`](_rusu/prompts/) and [`_rusu/_scripts/`](_rusu/_scripts/) are the installed copy of the engine. The agents that work in this repository follow this copy.
 - [`_rusu/PROJECT.md`](_rusu/PROJECT.md) is the project manual. It holds what is true of this repository, and it lists the conventions.
 - [`_rusu/conventions/`](_rusu/conventions/) holds the conventions of this repository.
 - [`_rusu/plans/`](_rusu/plans/) holds the plan tree. Its `README.md` is the root plan and the entry point of every session.
@@ -25,7 +25,7 @@ The project is these folders.
 
 ## Changing the engine
 
-Edit the source in `engine/`. The installed copy in `_rusu/engine/` and the entry files at the root change only when the source is installed again.
+Edit the source in `engine/`. The installed copy in `_rusu/` and the entry files at the root change only when the source is installed again.
 
 ## Checking the tooling
 

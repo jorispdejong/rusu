@@ -35,7 +35,7 @@ A file that flags many plans on a change to one concern holds several concerns. 
 
 ## The commands
 
-Run these from `_rusu/engine/scripts/`.
+Run these from `_rusu/_scripts/`.
 
 ```
 uv run add_to_coverage <plan.md> <path...>        cover these files under this plan, or stamp them again after a review

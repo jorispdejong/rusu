@@ -24,7 +24,7 @@ mv "$STUB_RECORD.tmp" "$STUB_RECORD"
 
 @pytest.fixture
 def hook_env(repo: Repo, tmp_path: Path) -> Iterator[HookEnv]:
-    repo.write("_rusu/engine/scripts/.keep")
+    repo.write("_rusu/_scripts/.keep")
     repo.commit("base")
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()

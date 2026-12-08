@@ -6,7 +6,7 @@ Rusu is a repository layout for projects built mostly by AI agents. This reposit
 
 - **`engine/`** is the source of the engine, the part of Rusu that is the same in every project. It holds the manuals, the scripts, the prompt snippets and, under `engine/root/`, the files a project receives at its root.
 - **`library/`** holds templates that other projects start their conventions from. It is not the place for a rule this repository follows.
-- **`_rusu/`** runs this repository. `_rusu/engine/` and the entry files at the repository root are an installed copy of the engine. `_rusu/conventions/` holds the conventions this repository follows. `_rusu/plans/` holds its plans.
+- **`_rusu/`** runs this repository. `_rusu/docs/`, `_rusu/prompts/`, `_rusu/_scripts/` and the entry files at the repository root are an installed copy of the engine. `_rusu/conventions/` holds the conventions this repository follows. `_rusu/plans/` holds its plans.
 
 A change to how this repository itself writes Python goes into `_rusu/conventions/`. A change to what a new project starts from goes into `library/`.
 
@@ -31,11 +31,11 @@ The test is whether a program reads the line. A pragma or directive a tool needs
 
 ### The engine has one editable copy
 
-A manual, a script, a prompt snippet or a root file of the engine is edited under `engine/`. The copy under `_rusu/engine/` and the entry files at the repository root are replaced whole by the next install, so an edit made there is lost.
+A manual, a script, a prompt snippet or a root file of the engine is edited under `engine/`. The copies under `_rusu/docs/`, `_rusu/prompts/` and `_rusu/_scripts/` and the entry files at the repository root are replaced whole by the next install, so an edit made there is lost.
 
-The manuals, the hooks and the commands all name `_rusu/engine/`, because that is where the engine sits in a project. That makes the installed copy look like the place to edit. "Fix the typo in `_rusu/engine/docs/plans/INSTRUCTIONS.md`" is the wrong action. The same fix in `engine/docs/plans/INSTRUCTIONS.md` is the right one, also for a change of one word.
+The manuals, the hooks and the commands all name `_rusu/docs/` and `_rusu/_scripts/`, because that is where the engine sits in a project. That makes the installed copy look like the place to edit. "Fix the typo in `_rusu/docs/plans/INSTRUCTIONS.md`" is the wrong action. The same fix in `engine/docs/plans/INSTRUCTIONS.md` is the right one, also for a change of one word.
 
-An install copies `engine/docs/`, `engine/scripts/` and `engine/prompts/` to `_rusu/engine/`, and the files under `engine/root/` to the repository root. An install that changed a git hook is followed by `uv run install_hook` from `_rusu/engine/scripts/`. The source is installed only when the user asks for it. Installing after an engine change because the installed copy is now behind is the wrong action.
+An install copies `engine/docs/` to `_rusu/docs/`, `engine/prompts/` to `_rusu/prompts/`, `engine/scripts/` to `_rusu/_scripts/`, and the files under `engine/root/` to the repository root. An install that changed a git hook is followed by `uv run install_hook` from `_rusu/_scripts/`. The source is installed only when the user asks for it. Installing after an engine change because the installed copy is now behind is the wrong action.
 
 ## Git
 

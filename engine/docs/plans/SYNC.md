@@ -44,7 +44,7 @@ Each plan `.md` file carries coverage, which is the set of code files it describ
 
 ## The scripts
 
-The scripts live in `_rusu/engine/scripts/` and run as `uv run <command>` from that folder. A path argument is relative to the repository root, and an absolute path works too. A relative path that names two different files, one from the current directory and one from the root, is refused. Every command has `--help`.
+The scripts live in `_rusu/_scripts/` and run as `uv run <command>` from that folder. A path argument is relative to the repository root, and an absolute path works too. A relative path that names two different files, one from the current directory and one from the root, is refused. Every command has `--help`.
 
 A failed write changes nothing and exits non-zero. Every refusal names the offending paths and states the fix.
 

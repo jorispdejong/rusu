@@ -4,7 +4,7 @@ hook_marker="recursive-planning-post-commit-hook"
 unset GIT_DIR GIT_WORK_TREE
 
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
-scripts_dir="$repo_root/_rusu/engine/scripts"
+scripts_dir="$repo_root/_rusu/_scripts"
 [ -d "$scripts_dir" ] || exit 0
 
 uv_cache=$(uv cache dir 2>/dev/null)
