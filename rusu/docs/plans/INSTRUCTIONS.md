@@ -12,7 +12,7 @@ Every agent works in the same system. So each agent leaves it cleaner than it fo
 
 Work is organized into **plans**, arranged as a tree. Each plan is a **concern**, which is one thing being built or solved. A plan decomposes into smaller child plans, which decompose further, down to the ones that hold the actual work.
 
-A plan takes one of two forms.
+A plan takes one of these forms.
 
 - A **plan folder** is a directory whose entry point is its `README.md`. It is the form for a concern that decomposes into children.
 - A **plan `.md` file**, such as `storage.md`, is a single file that is its own entry point. It is the form for a small sub-area that needs no further decomposition.
@@ -42,13 +42,13 @@ rusu/plans/
 
 `rusu/plans/` is itself the root plan. Its `README.md` is the entry point of the whole tree.
 
-A plan `.md` file is one of two kinds. It either describes code, or it is the work itself, such as research, a design or something done in the world. Both kinds live side by side in the tree. A plan with a `coverage.json` entry describes code and follows [CODE_BINDING.md](CODE_BINDING.md). A plan that is the work itself has no entry, and [its own section](#a-plan-that-is-the-work-itself) holds what differs for it.
+A plan `.md` file either describes code, or it is the work itself, such as research, a design or something done in the world. Both kinds live side by side in the tree. A plan with a `coverage.json` entry describes code and follows [CODE_BINDING.md](CODE_BINDING.md). A plan that is the work itself has no entry, and [its own section](#a-plan-that-is-the-work-itself) holds what differs for it.
 
-A well-structured plan folder forces a concern to be split into its parts, which makes it modular. That forces the code to be modular too. So the plan tree and the code tree mirror each other, and deviating from this is the exception. The opposite is also true. An ill-structured plan folder leads to ill-structured code. Structuring a concern well is very important.
+A well-structured plan folder forces a concern to be split into its parts, which makes it modular. That forces the code to be modular too. So the plan tree and the code tree mirror each other, and deviating from this is the exception. The opposite is also true. An ill-structured plan folder leads to ill-structured code.
 
 ## Timeless present
 
-The plan folders are the source of truth for every agent in the project. One rule underpins them and is followed always: **a plan is written in the timeless present, stating what it is, never what happened to it.**
+The plan folders are the source of truth for every agent in the project. One rule underpins them and is followed always. **A plan is written in the timeless present, stating what it is, never what happened to it.**
 
 Text that breaks this rule is always rewritten, whatever the cost. These are the common narration mistakes.
 
@@ -71,9 +71,9 @@ Write the way Feynman explains: clearly, plainly and to the point.
 - **Every prohibition is the shadow of a property, so write the property.**
 - **State the fact, then what follows.** No question posed before its answer, no announcing that a point is coming, no restating a conclusion.
 - **Emphasis is rare.** The default for a paragraph is no emphasis at all. It is reserved for a statement whose inversion would be a serious error.
-- **Don't count items.** "The plan contains these items" stays true when an item is added. "The plan contains four items" does not.
-- **No emojis and no glyphs.**
-- **Never hard-wrap prose.** A paragraph or a list item is one unbroken line.
+- **A list stands without its count.** "The plan contains these items" stays true when an item is added. "The plan contains four items" does not.
+- **Text is plain characters.** It holds no emojis and no glyphs.
+- **A paragraph or a list item is one unbroken line.** Prose is never hard-wrapped.
 
 ## The `README.md`
 
@@ -83,13 +83,13 @@ A README has these sections, and keeps them as the plan evolves: Intent, Plans, 
 
 ### Intent
 
-Intent holds two subsections, **What & why** and **Approach**.
+Intent holds the subsections **What & why** and **Approach**.
 
 **What & why** tells the reader why the plan folder exists and why the reader should care. It states the facts directly: "The problem is X", never "We need Y to avoid X". It never holds a solution. It defines the problem and nothing else.
 
 > A writer sometimes writes this section as a defense, such as "We need X to ensure that Y doesn't happen". A well-defined problem needs only arguments for its existence, not arguments against its non-existence.
 
-**Approach** is the solution: inputs, outputs and key mechanisms. It starts as `TBD` on a fresh plan and fills in as the solution emerges. A `TBD` approach means the plan is scoped and not yet solved, so the next move is research or design and not building. The approach is often a proposal before it is verified, and it changes over time. A well-researched half-solution is always better than a poorly researched full solution.
+**Approach** is the solution. It gives the inputs, the outputs and the key mechanisms. It starts as `TBD` on a fresh plan and fills in as the solution emerges. A `TBD` approach means the plan is scoped and not yet solved, so the next move is research or design and not building. The approach is often a proposal before it is verified, and it changes over time. A well-researched half-solution is always better than a poorly researched full solution.
 
 ### Plans
 
@@ -123,7 +123,7 @@ The details live inside the children. The cursor points at what is next and does
 
 ### Open threads
 
-Open threads are notes-to-self for the agents. They are the unknowns that shape the work: a thing to research, a decision the work itself settles, something a later step reveals. "Backoff tolerance unknown; test before step 3" is one.
+Open threads are notes-to-self for the agents. They are the unknowns that shape the work, such as a thing to research, a decision the work itself settles, or something a later step reveals. "Backoff tolerance unknown; test before step 3" is one.
 
 An open thread never blocks. The plan keeps moving while it sits there, and doing the work closes it. An item lives here only while open. Once resolved it leaves, and its reasoning moves to `MEMORY.md` only when it clears the memory bar. A thread that cannot be settled without the user becomes a question in `QUESTIONS.md`.
 
@@ -135,7 +135,7 @@ A `_docs/` folder is not a child plan. It never appears in the Plans list and it
 
 ## The plan `.md` file
 
-A plan `.md` file is looser than a README, because it is the working surface of whoever implements it. It keeps a light frame: the concern it covers, what already exists, what is missing, its steps and any open threads. It may be messy mid-implementation. Towards finalization it takes a cleaner shape.
+A plan `.md` file is looser than a README, because it is the working surface of whoever implements it. It keeps a light frame. The frame holds the concern it covers, what already exists, what is missing, its steps and any open threads. It may be messy mid-implementation. Towards finalization it takes a cleaner shape.
 
 Whether a concern is one plan `.md` file, several, or a plan folder is a gray area.
 
@@ -171,7 +171,7 @@ Some crossroads are not the agent's to settle. These are reshaping a tree whose 
 
 `QUESTIONS.md` solves this. The agent parks the question in the file. The user answers when it suits them. A later agent picks the work up from the answer.
 
-- **A plan question is never put to the user directly.** Wherever a manual says "confirm", "ask" or "raise", it means: write it in `QUESTIONS.md` and stop pursuing what it blocks.
+- **A plan question is never put to the user directly.** Wherever a manual says "confirm", "ask" or "raise", it means to write it in `QUESTIONS.md` and to stop pursuing what it blocks.
 - **Ease is not permission to answer it.** A crossroad stays blocking when one of its directions looks cheap to build, locally compatible or easy to undo. Taking that direction to keep the work moving silently answers a question that was the user's.
 - **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none.
 - **Raising a question.** Write it into the `QUESTIONS.md` beside the plan, set the blocked step to `[!]` with a note pointing there, propagate the marker upward, and continue on any work the question does not block.
@@ -195,7 +195,7 @@ A plan describes code, and code changes. The moment it does, the plan may be wro
 2. **Coverage is stamped last, after the commit.** A stamp records the state at `HEAD`, so a file is committed before it is stamped.
 3. **A plan never lists its own files.** Which files realize a plan is coverage's job.
 4. **A fact lives in the plan whose coverage holds the code that carries it.** Other plans link to that plan instead of restating the fact.
-5. **One concern per file keeps a flag meaningful.** A file holding several concerns flags every plan that covers it, on every edit. When drift reveals such a file, split it before anything else.
+5. **One concern per file keeps a flag meaningful.** A file holding several concerns flags every plan that covers it, on every edit. When drift reveals such a file, split it.
 
 The reasoning, the detail of these rules and the finished bar for a plan that describes code are in [CODE_BINDING.md](CODE_BINDING.md). Read it before working a plan that describes code.
 
@@ -211,7 +211,7 @@ At the very bottom are the code files. They are the raw implementation and the f
 
 ## A plan that is the work itself
 
-Some plans describe no code. The plan `.md` file is then the artifact: the research, the design or the argued position. Nothing verifies it but its sources.
+Some plans describe no code. The plan `.md` file is then the artifact, such as the research, the design or the argued position. Nothing verifies it but its sources.
 
 It has no entry in a `coverage.json`, so it is never stamped and never appears in `DRIFT.md`. `find_plans` reads coverage and does not find it, so search the plan prose instead.
 
@@ -224,7 +224,7 @@ When the concern becomes something to build, its place in the tree stays the sam
 
 ## The lifecycle of a plan
 
-A plan is not the same document at the start and the end of its life. It moves through these states. How a plan is worked from one state to the next is the worker's call.
+A plan is not the same document at the start and the end of its life. It moves through these states. How a plan is worked from one state to the next is the agent's call.
 
 ### 1. Framed
 
@@ -232,7 +232,7 @@ The plan holds the problem statement, and the approach is `TBD`.
 
 ### 2. In flight
 
-The approach and the steps evolve together as the plan is worked. A plan folder can be left and picked up by any worker, even in flight, so what is written must be trustworthy. The text holds only facts. Hunches, guesses and opinions stay out, because they steer the next worker before it has started.
+The approach and the steps evolve together as the plan is worked. A plan folder can be left and picked up by any agent, even in flight, so what is written must be trustworthy. The text holds only facts. Hunches, guesses and opinions stay out, because they steer the next agent before it has started.
 
 ### 3. Finalized
 
@@ -243,9 +243,9 @@ The approach and the steps evolve together as the plan is worked. A plan folder 
 
 ## The `DRIFT.md`
 
-`rusu/plans/DRIFT.md` exists when code and plans are out of sync. Drift is always resolved. A session that finds the file reconciles the drift before anything else, following [drift/CODE.md](drift/CODE.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
+`rusu/plans/DRIFT.md` exists when code and plans are out of sync. Drift is always resolved. A session that finds the file reconciles all of its drift before anything else, whoever caused it, following [drift/CODE.md](drift/CODE.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
 
-Drift that cannot be resolved in the session is committed with the file, so another clone can resolve it.
+Drift that waits on an answer in `QUESTIONS.md` is committed with the file, so another clone can resolve it once the answer is there.
 
 ## Navigation
 
@@ -253,7 +253,7 @@ The tree is travelled along its `README.md` files. A README states the concern o
 
 **A plan `.md` file is never read alone. Always read the `README.md` and `MEMORY.md` of the folder it sits in.** The README places the concern among its siblings and under its parent. The memory file keeps the agent from repeating a mistake.
 
-Beyond those, read whatever the work needs: the parent's README, a sibling plan, a supporting doc. There is no fixed reading list and no fixed depth.
+Beyond those, read whatever the work needs, such as the parent's README, a sibling plan or a supporting doc. There is no fixed reading list and no fixed depth.
 
 ## Restructuring
 
@@ -269,20 +269,20 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 
 A session begins with these steps, in order.
 
-1. **Reconcile drift.** When `rusu/plans/DRIFT.md` exists, all of its drift is reconciled before the request is taken up, whoever caused it. Every agent cleans up after the others.
+1. **Reconcile drift,** as [The `DRIFT.md`](#the-driftmd) states.
 2. **Find the plans of the request.**
     - Run `uv run find_plans <term...>` from `rusu/scripts/`. It maps paths and terms to the plans whose coverage holds them. It is read-only and always safe to run first.
     - Search the prose of the plan `.md` files for the same terms, because a plan that is the work itself has no coverage.
     - When no plan holds the request, place it with [INTAKE.md](INTAKE.md).
-3. **Read around the plan.** Always read the `README.md` and `MEMORY.md` of its folder. Read the parent's README and the child plans when the work needs them.
+3. **Read around the plan,** as [Navigation](#navigation) states.
 
 ## Ending a session
 
-The next worker arrives cold and reads only what you leave behind. So the tree is true at the moment you stop.
+The next agent arrives cold and reads only what you leave behind. So the tree is true at the moment you stop.
 
 1. **Update the plan folders.** Set the markers and the cursor on everything you worked. When a marker changes, update the parent's marker and cursor too. Keep walking up while the change is still visible, and stop at the first parent whose own status is unaffected. Resolved open threads leave the list, and what they settled goes into the Approach. Only a fact that clears the memory bar reaches `MEMORY.md`.
 2. **Run the checks** of every area the change reaches, as [PROJECT.md](../PROJECT.md) names them.
-3. **Commit the code and the prose by named path,** with `git commit -- <path...>`. Naming the paths commits those paths and nothing else.
+3. **Commit the code and the prose by named path,** with `git commit -- <path...>`.
 4. **Stamp coverage as the final commit** when the plan describes code.
 5. **Confirm no drift remains.**
 6. **Push,** when [PROJECT.md](../PROJECT.md) says the project pushes.
@@ -306,6 +306,6 @@ The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLO
 
 - A drift report too large to work file by file is handled with [drift/LARGE.md](drift/LARGE.md).
 - A parent whose markers or cursor disagree with its child is repaired with [drift/MARKERS.md](drift/MARKERS.md).
-- A cleanup pass has three forms. A recurring run over the tree follows [cleanup/RUN.md](cleanup/RUN.md). A one-off sweep of code and structure follows [cleanup/CODE.md](cleanup/CODE.md). Cleaning the docs of one plan folder follows [cleanup/plan/](cleanup/plan/README.md). `rusu/plans/cleanup.json` is the ledger of the runs. It is generated and never hand-edited.
+- A cleanup pass takes one of these forms. A recurring run over the tree follows [cleanup/RUN.md](cleanup/RUN.md). A one-off sweep of code and structure follows [cleanup/CODE.md](cleanup/CODE.md). Cleaning the docs of one plan folder follows [cleanup/plan/](cleanup/plan/README.md). `rusu/plans/cleanup.json` is the ledger of the runs. It is generated and never hand-edited.
 - A fresh clone gets its git hooks through [git/WORKFLOW.md](git/WORKFLOW.md), under Setting up a clone.
 - The commands of the project, such as its checks and tests, are in [PROJECT.md](../PROJECT.md).

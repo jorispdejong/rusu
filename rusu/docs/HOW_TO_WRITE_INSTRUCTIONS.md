@@ -1,4 +1,4 @@
-# How to write instructions for yourself
+# How to write instructions
 
 ## What & why
 
