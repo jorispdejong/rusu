@@ -18,5 +18,5 @@ A plan with a `TBD` Approach starts with context gathering, research, brainstorm
 - **Design to production-ready, not minimum-viable.**
 - **Design is expensive, effort is cheap.** Agents execute well-defined tasks at little cost. So a decision rests on scope and complexity, never on effort or the quickest win. Ask whether the thing is worth building, and if so, how to build it to be stable, robust and maintainable.
 - **Each proposition is sanity-tested before it is built.** Gather context, research, and write throwaway scripts, to catch anything that would steer the design.
-- **Each implementation is tested and verified.** When to test is the agent's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The project's test commands are in [PROJECT.md](PROJECT.md).
+- **Each implementation is tested and verified.** When to test is the agent's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The project's test commands are in [PROJECT.md](../PROJECT.md).
 - **A bug fix follows one arc:** reproduce, diagnose, fix, confirm the reproduction is gone.

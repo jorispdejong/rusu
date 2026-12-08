@@ -65,4 +65,4 @@ The code states none of these, because code holds no comments. A change to the t
 
 ## What sits outside the core
 
-The system lives in the `_rusu/` folder at the repository root, and everything else there belongs to the project. Inside a plan folder an underscore prefix marks a folder that is not a plan. The values of one project live in [PROJECT.md](../../../conventions/PROJECT.md) and in `_rusu/project.toml`, so every other file is the same in every project.
+The system lives in the `_rusu/` folder at the repository root, and everything else there belongs to the project. Inside a plan folder an underscore prefix marks a folder that is not a plan. The values of one project live in [PROJECT.md](../../../PROJECT.md) and in `_rusu/project.toml`, so every other file is the same in every project.

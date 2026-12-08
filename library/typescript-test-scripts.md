@@ -4,7 +4,7 @@ Test scripts are throwaway scripts that exercise implementation code against rea
 
 Test scripts let an agent research and verify behavior that isolated unit tests cannot show. Use them to inspect real database rows and external-service payloads, learn how a backend API behaves, watch a streaming parser handle real chunk boundaries, measure performance over repeated runs, feed weird or unexpected input through the implementation, and deliberately look for ways to break it. They are the right tool when the question is about the real system's behavior rather than one function's mocked contract.
 
-Scripts run on a TypeScript runtime that executes `.ts` files directly, resolves the project's path aliases and package imports, and loads the root's `.env`. A script then imports and runs the exact same modules production does, with no build step and no scaffolding. The project manual names the runtime and its commands: [PROJECT.md](PROJECT.md).
+Scripts run on a TypeScript runtime that executes `.ts` files directly, resolves the project's path aliases and package imports, and loads the root's `.env`. A script then imports and runs the exact same modules production does, with no build step and no scaffolding. The project manual names the runtime and its commands: [PROJECT.md](../PROJECT.md).
 
 ## Location and naming
 

@@ -10,10 +10,10 @@ The place a project keeps its own instructions on how it is built, and the way a
 
 A plan says what a part of the repository is and why. A convention says how it is built, such as how Python is written, how a screen is designed or how work is tracked. Some conventions reach outside the repository, to a design tool, an issue tracker or the remote.
 
-The project manual, `PROJECT.md`, sits in the flat folder `_rusu/conventions/`. `AGENTS.md` sends every session to it and to the agent manual. A convention reaches an agent in one of these ways.
+The project manual is `_rusu/PROJECT.md`, at the top of the folder. `AGENTS.md` sends every session to it and to the agent manual. A convention reaches an agent in one of these ways.
 
 - **Stated in full in the project manual.** Every session reads that file, so the rule is in front of the agent with no link to follow. This is for a rule every session holds, such as the rule against comments in code.
-- **Behind a line in the project manual.** The convention is one file in the conventions folder. Its line names the moment to read it and links to the file. This is for a rule that matters only in some work, such as how one framework is used.
+- **Behind a line in the project manual.** The convention is one file in the flat folder `_rusu/conventions/`. Its line names the moment to read it and links to the file. This is for a rule that matters only in some work, such as how one framework is used.
 
 The test is whether an agent that never opens the file does harm. When it does, the rule is stated in full. A rule behind a link is broken by every reader who skips the link.
 

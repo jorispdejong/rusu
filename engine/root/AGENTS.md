@@ -1,6 +1,6 @@
 # Project
 
-Read [_rusu/conventions/PROJECT.md](_rusu/conventions/PROJECT.md).
+Read [_rusu/PROJECT.md](_rusu/PROJECT.md).
 
 # How to work in this project
 

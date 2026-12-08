@@ -4,7 +4,7 @@ How the project runs and writes its committed pytest unit tests. These are herme
 
 ## Running
 
-The project's exact test commands are in the [project manual](PROJECT.md).
+The project's exact test commands are in the [project manual](../PROJECT.md).
 
 - **While implementing, run the folder that mirrors the code being changed.** The test folder mirrors the source folder path for path, so a change in one source folder is checked by running its mirrored test folder.
 - **Before closing out, run everything once.** It is the only run that sees a break in a domain other than the one being changed.

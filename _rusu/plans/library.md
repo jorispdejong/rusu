@@ -12,7 +12,7 @@ A project that starts with no conventions has to write every one from nothing. M
 
 The library is a flat list of templates in `library/` at the repository root. A template is a quick way to start one convention and nothing more. The templates cover working practices, the comment rule, Python and TypeScript with their unit tests and test scripts, and a handful of frameworks and tools.
 
-A template is written into a project by an agent, as [engine/conventions.md](engine/conventions.md) describes. From then on the project owns the text, and the library plays no further part. So a template carries no version and depends on little else. A link from a template to the project manual or to another template is written for the conventions folder of a project.
+A template is written into a project by an agent, as [engine/conventions.md](engine/conventions.md) describes. From then on the project owns the text, and the library plays no further part. So a template carries no version and depends on little else. A link from a template to the project manual or to another template is written for the conventions folder of a project, with the project manual one folder up.
 
 The list is flat. It is grouped only when a clear grouping shows itself.
 

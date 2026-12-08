@@ -1,6 +1,6 @@
 # Merging
 
-An agent merges a branch when [PROJECT.md](../../../../conventions/PROJECT.md) gives agents the merge, or when the user asks for one.
+An agent merges a branch when [PROJECT.md](../../../../PROJECT.md) gives agents the merge, or when the user asks for one.
 
 Each branch left its plans true for its own change. After the merge, the plans are true with both changes in place. You have what you need to get there, because the plans on both sides say what each change is for.
 
@@ -32,7 +32,7 @@ Only a real contradiction is handled this way. When you are merely unsure how th
 
 ## After the merge
 
-1. Run the checks for the areas the merge touched, as [PROJECT.md](../../../../conventions/PROJECT.md) names them.
+1. Run the checks for the areas the merge touched, as [PROJECT.md](../../../../PROJECT.md) names them.
 2. Run `uv run run_coverage --verbose` from `_rusu/engine/scripts/`. Clear the drift it reports, following [CODE.md](../drift/CODE.md).
 3. Commit what you changed, by named path.
 4. Stamp the plans you touched as the final commit, as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.

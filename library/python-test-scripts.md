@@ -10,7 +10,7 @@ A test script lives in the root of the Python service it exercises, where the re
 
 ## Running
 
-The project's command for running a script is in the [project manual](PROJECT.md).
+The project's command for running a script is in the [project manual](../PROJECT.md).
 
 Imports use the same package paths as production code for the service where the script runs:
 

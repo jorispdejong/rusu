@@ -1,6 +1,6 @@
 # Setting up the project
 
-This repository is a fresh copy of Rusu, and no project lives in it yet. This manual sets one up. It is followed once, and its result is a written [PROJECT.md](../../conventions/PROJECT.md).
+This repository is a fresh copy of Rusu, and no project lives in it yet. This manual sets one up. It is followed once, and its result is a written [PROJECT.md](../../PROJECT.md).
 
 Everything here is asked of the user directly, because no plan exists yet to hold a question.
 
@@ -10,7 +10,7 @@ Ask the user what the project is, who it is for, and what it is built with. Ask 
 
 ## 2. Write `PROJECT.md`
 
-Replace the whole of [PROJECT.md](../../conventions/PROJECT.md) with these sections. Every other manual points there for the values of the project.
+Replace the whole of [PROJECT.md](../../PROJECT.md) with these sections. Every other manual points there for the values of the project.
 
 ```md
 # <Project name>

@@ -42,7 +42,7 @@ Two agents that stamp plans in one folder both write its `coverage.json`, and gi
 
 ## What the project chooses
 
-[PROJECT.md](../../../../conventions/PROJECT.md) holds these choices.
+[PROJECT.md](../../../../PROJECT.md) holds these choices.
 
 - The base branch.
 - The protected branches, which an agent never commits or pushes to.

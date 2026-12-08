@@ -8,7 +8,7 @@ A trace is the record of what the model was sent and what it sent back: the syst
 
 ## Connecting
 
-The SDK reads its credentials and the tracing project name from `LANGSMITH_*` environment variables. The [project manual](PROJECT.md) names the env file that holds them and the project's tracing project. A script never handles the key itself. Credentials are never written into a manual, a plan or a script that is committed.
+The SDK reads its credentials and the tracing project name from `LANGSMITH_*` environment variables. The [project manual](../PROJECT.md) names the env file that holds them and the project's tracing project. A script never handles the key itself. Credentials are never written into a manual, a plan or a script that is committed.
 
 ```python
 import os

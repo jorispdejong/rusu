@@ -1,0 +1,70 @@
+# Rusu
+
+Rusu is a repository layout for projects built mostly by AI agents. This repository builds Rusu, and Rusu manages this repository. So the same thing exists here twice, once as the product and once in use, and the two are easy to confuse.
+
+## What is where
+
+- **`engine/`** is the source of the engine, the part of Rusu that is the same in every project. It holds the manuals, the scripts, the prompt snippets and, under `engine/root/`, the files a project receives at its root.
+- **`library/`** holds templates that other projects start their conventions from. It is not the place for a rule this repository follows.
+- **`_rusu/`** runs this repository. `_rusu/engine/` and the entry files at the repository root are an installed copy of the engine. `_rusu/conventions/` holds the conventions this repository follows. `_rusu/plans/` holds its plans.
+
+A change to how this repository itself writes Python goes into `_rusu/conventions/`. A change to what a new project starts from goes into `library/`.
+
+## Rules every session holds
+
+### Code files hold only code
+
+A plan is bound to the code it describes and is flagged when that code changes. A comment is bound to nothing, so it stays as it was when the code around it moves on. Everything about the code is therefore written in the plan folders, and a code file holds no comment and no docstring.
+
+These all break the rule, and each looks normal.
+
+- `# check the size before storing`, which says what the code does. When code is unclear, the naming is fixed or the function is split.
+- `# --- validation ---`, a banner. A file that needs signposting is split.
+- `"""Return the covered files."""`, a docstring that restates its function.
+- `# TODO: handle the empty case`, a note to a later reader. The open question goes into the plan.
+- `# changed to fix the upload bug`, which describes an edit. The diff already says it.
+- A block of commented-out code. Dead code is deleted.
+
+The rule holds for a short comment, for one that explains why and not what, and for code that is hard to follow.
+
+The test is whether a program reads the line. A pragma or directive a tool needs stays, and so does a docstring a framework requires to function. Every other comment and docstring goes.
+
+### The engine has one editable copy
+
+A manual, a script, a prompt snippet or a root file of the engine is edited under `engine/`. The copy under `_rusu/engine/` and the entry files at the repository root are replaced whole by the next install, so an edit made there is lost.
+
+The manuals, the hooks and the commands all name `_rusu/engine/`, because that is where the engine sits in a project. That makes the installed copy look like the place to edit. "Fix the typo in `_rusu/engine/docs/plans/INSTRUCTIONS.md`" is the wrong action. The same fix in `engine/docs/plans/INSTRUCTIONS.md` is the right one, also for a change of one word.
+
+An install copies `engine/docs/`, `engine/scripts/` and `engine/prompts/` to `_rusu/engine/`, and the files under `engine/root/` to the repository root. An install that changed a git hook is followed by `uv run install_hook` from `_rusu/engine/scripts/`. When the source is installed is the user's call. Ask the user before installing.
+
+## Git
+
+Work is committed on `main` directly. The repository has no remote, so nothing is pushed.
+
+## Tools
+
+Python runs through `uv`. `pip install` and a bare `python script.py` are the wrong commands. `uv add` and `uv run` are the right ones.
+
+## Checks
+
+| Area           | Run from          | Command         |
+| -------------- | ----------------- | --------------- |
+| Engine scripts | `engine/scripts/` | `uv run pytest` |
+
+The check of an area passes before a session that touched the area ends. The full run of the engine scripts takes several minutes, so a single test file is the faster check while working.
+
+## Rules at commit time
+
+A commit that stages a Python file under `engine/scripts/` runs `ruff` on it, for import order and format, and stages the rewritten file again. The rules are the `[[staged]]` entries in `_rusu/project.toml`.
+
+## Boundary
+
+The plans cover `engine/` and `library/`. A tracked file in either folder that no plan covers appears in the drift report as uncovered. Everything else in the repository is outside the boundary.
+
+## Conventions
+
+Each line names the moment to read one convention.
+
+- When writing Python, read [python-best-practices.md](conventions/python-best-practices.md).
+- When writing or running Python unit tests, read [python-unit-tests.md](conventions/python-unit-tests.md).
+- When checking Python code against real dependencies, read [python-test-scripts.md](conventions/python-test-scripts.md).

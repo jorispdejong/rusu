@@ -8,7 +8,7 @@ The examples use jest.
 
 ## Running and placing tests
 
-The project manual names the test commands: [PROJECT.md](PROJECT.md).
+The project manual names the test commands: [PROJECT.md](../PROJECT.md).
 
 - **While implementing:** run only the suites related to the files you changed.
 - **A folder or a single file:** run that path only.

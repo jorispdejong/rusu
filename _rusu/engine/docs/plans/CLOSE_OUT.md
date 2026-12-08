@@ -4,7 +4,7 @@
 
 ## Run the checks
 
-Run the check for every area the change reaches, as [PROJECT.md](../../../conventions/PROJECT.md) names them. That includes every place that reads what changed, and not only the place that defines it.
+Run the check for every area the change reaches, as [PROJECT.md](../../../PROJECT.md) names them. That includes every place that reads what changed, and not only the place that defines it.
 
 ## Commit by named path
 
@@ -51,7 +51,7 @@ Any drift the report holds is yours to clear, following [drift/CODE.md](drift/CO
 
 ## Push
 
-Push when [PROJECT.md](../../../conventions/PROJECT.md) says the project pushes, to the remote it names. A project with no remote does not push.
+Push when [PROJECT.md](../../../PROJECT.md) says the project pushes, to the remote it names. A project with no remote does not push.
 
 ## A sandboxed shell
 
