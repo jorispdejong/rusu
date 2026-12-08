@@ -24,4 +24,3 @@ The lint is a floor. It cannot see a false claim about a name that still exists.
 ## Open threads
 
 - Whether the comment check for other languages stays in the lint or becomes a staged-file rule of the project.
-- The lint enforces the comment rule, which a project holds as a convention.
