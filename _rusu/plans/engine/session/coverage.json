@@ -4,8 +4,8 @@
     "engine/docs/plans/INTAKE.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
   },
   "entry-files.md": {
-    "engine/root/.claude/settings.json": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/root/.codex/hooks.json": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/root/.claude/settings.json": "fbb5294d6cb3853ca3543c886329096cd37a543e",
+    "engine/root/.codex/hooks.json": "fbb5294d6cb3853ca3543c886329096cd37a543e",
     "engine/root/AGENTS.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
   },
   "git-hooks.md": {
