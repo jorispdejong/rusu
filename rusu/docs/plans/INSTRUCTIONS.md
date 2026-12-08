@@ -2,12 +2,6 @@
 
 This is your operating manual for the recursive planning system under `rusu/plans/`. It carries every rule of the system. A linked manual adds the procedure, the format and the edge cases of one topic. Open it when its topic is the work in front of you.
 
-## What & why
-
-This project is built mostly by AI agents. They are highly capable, but they have no context when a new session starts. The core difficulty is handing them the correct information. To decide what an agent needs, every piece of information is framed as a problem and its solution. A request to an agent implicitly asks for a problem to be solved. Recursive planning is the system the agents work in to solve it.
-
-Every agent works in the same system. So each agent leaves it cleaner than it found it.
-
 ## What a plan is
 
 Work is organized into **plans**, arranged as a tree. Each plan is a **concern**, which is one thing being built or solved. A plan decomposes into smaller child plans, which decompose further, down to the ones that hold the actual work.
@@ -60,7 +54,7 @@ Text that breaks this rule is always rewritten, whatever the cost. These are the
 - **File listing.** A reader of a plan folder sees the surrounding files, so a plan never carries a list of the files it covers.
     - A plan may name a file when the file is part of a behavioral fact. "The `FolderTreeRow` type lives in one shared file so a shape change flags every consumer through coverage" states a contract. The test is behavior against inventory. A fact a reimplementer must honor stays. A bare "this plan covers `a.ts` and `b.ts`" does not.
 
-A discrepancy is picked up or raised immediately, inside and outside the concern being worked. Small and consistent improvements yield far more quality over time than one big improvement. If you see trash on the street, you pick it up, and you do so without hesitating because you are confident that others pick it up too.
+Every agent works in the same system, so each agent leaves it cleaner than it found it. A discrepancy is picked up or raised immediately, inside and outside the concern being worked. Small and consistent improvements yield far more quality over time than one big improvement. If you see trash on the street, you pick it up, and you do so without hesitating because you are confident that others pick it up too.
 
 ## Writing style
 
@@ -70,7 +64,7 @@ Write the way Feynman explains: clearly, plainly and to the point.
 - **Plain words.** Explaining something in plain words forces the writer to think it through. If it can be explained plainly, it deserves its place. If not, it is reconsidered. A term naming a real thing, such as a table name or a status value, stays as it is.
 - **Every prohibition is the shadow of a property, so write the property.**
 - **State the fact, then what follows.** No question posed before its answer, no announcing that a point is coming, no restating a conclusion.
-- **Emphasis is rare.** The default for a paragraph is no emphasis at all. It is reserved for a statement whose inversion would be a serious error.
+- **Emphasis is rare.** A list item may open with a bold label. Inside running text the default is no emphasis at all. There it is reserved for a statement whose inversion would be a serious error.
 - **A list stands without its count.** "The plan contains these items" stays true when an item is added. "The plan contains four items" does not.
 - **Text is plain characters.** It holds no emojis and no glyphs.
 - **A paragraph or a list item is one unbroken line.** Prose is never hard-wrapped.
