@@ -1,13 +1,13 @@
 {
   "cleanup.md": {
-    "engine/docs/plans/cleanup/CODE.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/cleanup/RUN.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/cleanup/plan/1_shape.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/cleanup/plan/2_intent.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/cleanup/plan/3_placement.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/cleanup/plan/4_slots.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/cleanup/plan/5_prose.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/cleanup/plan/README.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
+    "engine/docs/plans/cleanup/CODE.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
+    "engine/docs/plans/cleanup/RUN.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
+    "engine/docs/plans/cleanup/plan/1_shape.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
+    "engine/docs/plans/cleanup/plan/2_intent.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
+    "engine/docs/plans/cleanup/plan/3_placement.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
+    "engine/docs/plans/cleanup/plan/4_slots.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
+    "engine/docs/plans/cleanup/plan/5_prose.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
+    "engine/docs/plans/cleanup/plan/README.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
     "engine/root/.agents/skills/cleanup/SKILL.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
     "engine/scripts/plans/cleanup.py": "755b826d153496a6d28de2a8b3907946e301108b",
     "engine/scripts/plans/cleanup_status.py": "755b826d153496a6d28de2a8b3907946e301108b",
@@ -49,8 +49,8 @@
   },
   "manuals.md": {
     "engine/docs/plans/CODE_BINDING.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/DESIGN.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/docs/plans/INSTRUCTIONS.md": "fbb5294d6cb3853ca3543c886329096cd37a543e",
+    "engine/docs/plans/DESIGN.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
+    "engine/docs/plans/INSTRUCTIONS.md": "090c1a0b5378e0222f51a6a17be1a7c2fd2f3424",
     "engine/docs/plans/files/MEMORY.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
     "engine/docs/plans/files/QUESTIONS.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
     "engine/docs/plans/files/TEMPLATES.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
