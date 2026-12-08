@@ -1,0 +1,45 @@
+{
+  "cleanup.md": {
+    "engine/scripts/plans/cleanup.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/cleanup_status.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/doc_lint.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/mark_cleaned.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_cleanup.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_doc_lint.py": "755b826d153496a6d28de2a8b3907946e301108b"
+  },
+  "coverage.md": {
+    "engine/scripts/.python-version": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/__init__.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/add_to_coverage.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/errors.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/git.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/paths.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/plan_md.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/remove_from_coverage.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/set_boundary.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/tree.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/pyproject.toml": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/conftest.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_add_to_coverage.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_path_resolution.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_remove_from_coverage.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_repo_root_discovery.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_set_boundary.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/uv.lock": "755b826d153496a6d28de2a8b3907946e301108b"
+  },
+  "drift.md": {
+    "engine/scripts/hooks/post-commit": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/detector.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/drift_file.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/history.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/history_reads.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/plans/run_coverage.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_detector.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_post_commit_hook.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_run_coverage.py": "755b826d153496a6d28de2a8b3907946e301108b"
+  },
+  "plan-search.md": {
+    "engine/scripts/plans/find_plans.py": "755b826d153496a6d28de2a8b3907946e301108b",
+    "engine/scripts/tests/test_find_plans.py": "755b826d153496a6d28de2a8b3907946e301108b"
+  }
+}
