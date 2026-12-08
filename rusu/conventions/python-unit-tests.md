@@ -1,10 +1,10 @@
 # Python Unit Tests
 
-How the project runs and writes its committed pytest unit tests. These are hermetic tests that mock every external seam. They are distinct from the throwaway real-dependency scripts in [TEST_SCRIPTS.md](TEST_SCRIPTS.md).
+How the project runs and writes its committed pytest unit tests. These are hermetic tests that mock every external seam. They are distinct from the throwaway real-dependency scripts in [python-test-scripts.md](python-test-scripts.md).
 
 ## Running
 
-The project's exact test commands are in the [project manual](../../../docs/PROJECT.md).
+The project's exact test commands are in the [project manual](../docs/PROJECT.md).
 
 - **While implementing, run the folder that mirrors the code being changed.** The test folder mirrors the source folder path for path, so a change in one source folder is checked by running its mirrored test folder.
 - **Before closing out, run everything once.** It is the only run that sees a break in a domain other than the one being changed.

@@ -1,14 +1,14 @@
 # TypeScript Unit Tests
 
-This file owns how stateful TypeScript is unit-tested. Unit tests are committed tests. They are distinct from the throwaway real-dependency scripts in [TEST_SCRIPTS.md](TEST_SCRIPTS.md). A unit test mocks the seams and asserts deterministic behavior. A test script hits the real system.
+This file owns how stateful TypeScript is unit-tested. Unit tests are committed tests. They are distinct from the throwaway real-dependency scripts in [typescript-test-scripts.md](typescript-test-scripts.md). A unit test mocks the seams and asserts deterministic behavior. A test script hits the real system.
 
-State management and async lifecycles are the parts most often left untested because they look hard to test. They are not. The method below makes each tricky flow a direct, deterministic test. The guiding principle is **test state where it lives**. A state machine extracted out of the UI framework is tested as plain async logic with no DOM. Only the framework binding is tested with a render. How a project that uses React tests its stores, hooks and components is in [REACT.md](../frameworks/REACT.md#testing).
+State management and async lifecycles are the parts most often left untested because they look hard to test. They are not. The method below makes each tricky flow a direct, deterministic test. The guiding principle is **test state where it lives**. A state machine extracted out of the UI framework is tested as plain async logic with no DOM. Only the framework binding is tested with a render. How a project that uses React tests its stores, hooks and components is in [typescript-react.md](typescript-react.md#testing).
 
 The examples use jest.
 
 ## Running and placing tests
 
-The project manual names the test commands: [PROJECT.md](../../../docs/PROJECT.md).
+The project manual names the test commands: [PROJECT.md](../docs/PROJECT.md).
 
 - **While implementing:** run only the suites related to the files you changed.
 - **A folder or a single file:** run that path only.

@@ -1,8 +1,8 @@
 # Supabase Best Practices
 
-This manual covers projects whose database, auth, and row-level security run on Supabase. It adds to the general Python manual at [../python/BEST_PRACTICES.md](../python/BEST_PRACTICES.md). A project takes this manual only when it uses Supabase.
+This manual covers projects whose database, auth, and row-level security run on Supabase. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). A project takes this manual only when it uses Supabase.
 
-It is the working guide for schema, RLS, migrations, generated types, and the boundaries through which app and API code reach the database. The project's actual commands live in [PROJECT.md](../../../docs/PROJECT.md).
+It is the working guide for schema, RLS, migrations, generated types, and the boundaries through which app and API code reach the database. The project's actual commands live in [PROJECT.md](../docs/PROJECT.md).
 
 ## Access Layers
 
@@ -48,7 +48,7 @@ A database function that runs with elevated privileges sets `search_path = ''` a
 
 ## Migration Workflow
 
-Migration files get their prefixes from the project's migration generator. [PROJECT.md](../../../docs/PROJECT.md) names the command.
+Migration files get their prefixes from the project's migration generator. [PROJECT.md](../docs/PROJECT.md) names the command.
 
 Larger changes are split by responsibility:
 
@@ -68,7 +68,7 @@ SQL style:
 
 Live Supabase CLI actions are never run automatically. `supabase db push`, `supabase db reset`, `supabase link`, `supabase unlink`, function deploys, and auth template deploys are human-run steps, unless the user explicitly asks to run them. When a task needs one of these actions, prepare the exact commands and their order.
 
-After a migration is applied to the target database, refresh the generated types with the project's type-generation command. [PROJECT.md](../../../docs/PROJECT.md) names it. Then update a per-concern alias file only for aliases that belong to the app-side public type surface. Add an alias only when a caller imports it.
+After a migration is applied to the target database, refresh the generated types with the project's type-generation command. [PROJECT.md](../docs/PROJECT.md) names it. Then update a per-concern alias file only for aliases that belong to the app-side public type surface. Add an alias only when a caller imports it.
 
 ## Query Chains in Python
 

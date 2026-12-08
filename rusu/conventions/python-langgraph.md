@@ -1,8 +1,8 @@
 # LangGraph Agent Best Practices
 
-This manual covers agent code built on LangGraph and LangChain tools. It adds to the general Python manual at [../python/BEST_PRACTICES.md](../python/BEST_PRACTICES.md). Read both before writing agent code. A project takes this manual only when it uses LangGraph.
+This manual covers agent code built on LangGraph and LangChain tools. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). Read both before writing agent code. A project takes this manual only when it uses LangGraph.
 
-Retry and cancellation follow [FASTAPI.md](FASTAPI.md).
+Retry and cancellation follow [python-fastapi.md](python-fastapi.md).
 
 ## Graph Patterns
 
@@ -40,8 +40,8 @@ The code rules forbid docstrings. A `@tool` function is the exception. The model
 
 ## LLM Interaction
 
-- An LLM call is wrapped in retry logic, following the retry rules in [FASTAPI.md](FASTAPI.md#retry-and-resilience).
-- An LLM call supports cancellation, following [FASTAPI.md](FASTAPI.md#cancellation-and-long-running-flows).
+- An LLM call is wrapped in retry logic, following the retry rules in [python-fastapi.md](python-fastapi.md#retry-and-resilience).
+- An LLM call supports cancellation, following [python-fastapi.md](python-fastapi.md#cancellation-and-long-running-flows).
 - An LLM call is isolated from orchestration logic.
 - Prompt construction is explicit and readable.
 

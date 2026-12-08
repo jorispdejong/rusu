@@ -1,6 +1,6 @@
 # React, Next.js and Zustand
 
-This file covers React, Next.js (App Router), Zustand, and React Testing Library. A project takes it only when it uses them. It adds framework rules on top of the general TypeScript conventions in [BEST_PRACTICES.md](../typescript/BEST_PRACTICES.md) and the general testing method in [UNIT_TESTS.md](../typescript/UNIT_TESTS.md). It does not repeat them.
+This file covers React, Next.js (App Router), Zustand, and React Testing Library. A project takes it only when it uses them. It adds framework rules on top of the general TypeScript conventions in [typescript-best-practices.md](typescript-best-practices.md) and the general testing method in [typescript-unit-tests.md](typescript-unit-tests.md). It does not repeat them.
 
 ## Core philosophy
 
@@ -199,7 +199,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ItemRespo
 
 ## Testing
 
-The general method in [UNIT_TESTS.md](../typescript/UNIT_TESTS.md) applies. Keep the stateful logic in a framework-agnostic core and test it there. This section covers the React layers on top. The toolchain is jest with ts-jest, the `jest-environment-jsdom` test environment, `@testing-library/react`, and `@testing-library/jest-dom`. A global setup file imports `jest-dom`, mocks `global.fetch`, and runs `jest.resetAllMocks()` before each test.
+The general method in [typescript-unit-tests.md](typescript-unit-tests.md) applies. Keep the stateful logic in a framework-agnostic core and test it there. This section covers the React layers on top. The toolchain is jest with ts-jest, the `jest-environment-jsdom` test environment, `@testing-library/react`, and `@testing-library/jest-dom`. A global setup file imports `jest-dom`, mocks `global.fetch`, and runs `jest.resetAllMocks()` before each test.
 
 ### Zustand stores: drive getState() directly
 
@@ -271,7 +271,7 @@ expect(screen.getByLabelText("Loading")).toBeInTheDocument();
 
 ### Test scripts and the request scope
 
-A [test script](../typescript/TEST_SCRIPTS.md) cannot run Next.js request-scoped code. A request-scoped database client that calls `cookies()` from `next/headers` throws `` `cookies` was called outside a request scope `` when run outside Next.js.
+A [test script](typescript-test-scripts.md) cannot run Next.js request-scoped code. A request-scoped database client that calls `cookies()` from `next/headers` throws `` `cookies` was called outside a request scope `` when run outside Next.js.
 
 ### What not to do
 

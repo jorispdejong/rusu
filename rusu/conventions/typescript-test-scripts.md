@@ -1,10 +1,10 @@
 # TypeScript Test Scripts
 
-Test scripts are throwaway scripts that exercise implementation code against real dependencies and real inputs. They are not unit tests, not mocked flows, and not permanent fixtures. The goal is quick iteration and manual verification: write a script, run it, observe the output, rewrite, repeat. Committed tests follow [UNIT_TESTS.md](UNIT_TESTS.md).
+Test scripts are throwaway scripts that exercise implementation code against real dependencies and real inputs. They are not unit tests, not mocked flows, and not permanent fixtures. The goal is quick iteration and manual verification: write a script, run it, observe the output, rewrite, repeat. Committed tests follow [typescript-unit-tests.md](typescript-unit-tests.md).
 
 Test scripts let an agent research and verify behavior that isolated unit tests cannot show. Use them to inspect real database rows and external-service payloads, learn how a backend API behaves, watch a streaming parser handle real chunk boundaries, measure performance over repeated runs, feed weird or unexpected input through the implementation, and deliberately look for ways to break it. They are the right tool when the question is about the real system's behavior rather than one function's mocked contract.
 
-Scripts run on a TypeScript runtime that executes `.ts` files directly, resolves the project's path aliases and package imports, and loads the root's `.env`. A script then imports and runs the exact same modules production does, with no build step and no scaffolding. The project manual names the runtime and its commands: [PROJECT.md](../../../docs/PROJECT.md).
+Scripts run on a TypeScript runtime that executes `.ts` files directly, resolves the project's path aliases and package imports, and loads the root's `.env`. A script then imports and runs the exact same modules production does, with no build step and no scaffolding. The project manual names the runtime and its commands: [PROJECT.md](../docs/PROJECT.md).
 
 ## Location and naming
 
@@ -48,7 +48,7 @@ Scripts exercise **request-independent** code, which runs the same regardless of
 
 - **Pure logic and utils.** Matching, parsing, branching, a streaming parser, payload builders.
 - **A database admin client.** A client that connects with the service credential from `.env` hits the real database. This is the script-friendly database entry point.
-- **The backend API.** `fetch` the running API the same way production code does, reading the API URL from the environment. This needs an **API you started yourself**, on a port you chose and confirmed empty, with the API URL set on the script's command line (a shell variable takes precedence over `.env`), stopped again when the script is done. [PLAYWRIGHT.md](../frameworks/PLAYWRIGHT.md) states why a listener on the default port is never taken to be yours. It also needs a **valid auth token**.
+- **The backend API.** `fetch` the running API the same way production code does, reading the API URL from the environment. This needs an **API you started yourself**, on a port you chose and confirmed empty, with the API URL set on the script's command line (a shell variable takes precedence over `.env`), stopped again when the script is done. [playwright.md](playwright.md) states why a listener on the default port is never taken to be yours. It also needs a **valid auth token**.
 
 What a script **cannot** reach is code that depends on a live request context: anything reading per-request headers, cookies, or the session. To exercise the database from a script, use the admin client, not the request-scoped client. To reproduce request-scoped behavior, drive it through the running app over HTTP instead.
 
@@ -106,6 +106,6 @@ Cache files named `tmp_*.json` are git-ignored at the root and are never committ
 
 ## Browser-driven verification
 
-Some UI behavior cannot be confirmed by a fetch-based script, such as real client state across a real navigation. Drive the app with Playwright against a server you started on a port you chose, per [PLAYWRIGHT.md](../frameworks/PLAYWRIGHT.md), instead of guessing from a read-through of the code. Delete the script and any screenshots when done. Nothing here is committed, as with any other test script.
+Some UI behavior cannot be confirmed by a fetch-based script, such as real client state across a real navigation. Drive the app with Playwright against a server you started on a port you chose, per [playwright.md](playwright.md), instead of guessing from a read-through of the code. Delete the script and any screenshots when done. Nothing here is committed, as with any other test script.
 
 A dev server that fails to bind its listen port, or a headless browser that fails at launch with a permission error, can be hitting a sandbox restriction rather than a bug in the command. Rerun with the sandbox disabled rather than debugging the command itself.

@@ -18,7 +18,7 @@ A plan folder holds these things.
 - **`QUESTIONS.md`** holds the questions waiting for the user. It exists only while one is open.
 - **`coverage.json`** is the bridge between the code and the plan `.md` files. It exists only where a plan describes code.
 - **Child plans**, each a plan folder or a plan `.md` file.
-- **`_docs/`** holds supporting documents. It is optional. The underscore marks it as a folder that is not a plan.
+- **`_docs/`** holds supporting material for this one plan. It is optional. The underscore marks it as a folder that is not a plan.
 
 ```
 rusu/plans/
@@ -123,7 +123,9 @@ An open thread never blocks. The plan keeps moving while it sits there, and doin
 
 ### Supporting docs
 
-This section is optional and usually absent. It holds pointers into the plan's `_docs/` folder, which is freeform reference material an agent must follow. Each pointer is a trigger and a link, such as "When touching the UI, follow [ui.md](_docs/ui.md)". The reader then opens only what is relevant.
+This section is optional and usually absent. It holds pointers into the plan's `_docs/` folder, which is freeform material that supports this one plan, such as a source it reasons from or the research behind its Approach. Each pointer is a trigger and a link, such as "Before changing the retry timing, read [provider-limits.md](_docs/provider-limits.md)". The reader then opens only what is relevant.
+
+A `_docs/` folder serves the plan it sits in and no other. A rule that holds beyond one plan is a convention of the project, and [PROJECT.md](../PROJECT.md) lists it.
 
 A `_docs/` folder is not a child plan. It never appears in the Plans list and it is never covered as code.
 
@@ -308,3 +310,4 @@ The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLO
 - A cleanup pass takes one of these forms. A recurring run over the tree follows [cleanup/RUN.md](cleanup/RUN.md). A one-off sweep of code and structure follows [cleanup/CODE.md](cleanup/CODE.md). Cleaning the docs of one plan folder follows [cleanup/plan/](cleanup/plan/README.md). `rusu/plans/cleanup.json` is the ledger of the runs. It is generated and never hand-edited.
 - A fresh clone gets its git hooks through [git/WORKFLOW.md](git/WORKFLOW.md), under Setting up a clone.
 - The commands of the project, such as its checks and tests, are in [PROJECT.md](../PROJECT.md).
+- The conventions of the project, such as how its code is written, are listed in [PROJECT.md](../PROJECT.md). Each line there names the moment to read one.

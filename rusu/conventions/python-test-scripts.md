@@ -1,6 +1,6 @@
 # Python Test Scripts
 
-These are throwaway scripts for manually exercising implementation code against real dependencies and real inputs. They are not unit tests, not mocked flows, and not permanent fixtures. The goal is quick iteration and manual verification: write a script, run it, observe the output, rewrite, repeat. Committed unit tests follow [UNIT_TESTS.md](UNIT_TESTS.md).
+These are throwaway scripts for manually exercising implementation code against real dependencies and real inputs. They are not unit tests, not mocked flows, and not permanent fixtures. The goal is quick iteration and manual verification: write a script, run it, observe the output, rewrite, repeat. Committed unit tests follow [python-unit-tests.md](python-unit-tests.md).
 
 Test scripts let an agent research and verify behavior that isolated unit tests cannot show. Use them to inspect real external-service payloads, learn how an API behaves, measure pipeline performance, check reliability over repeated runs, stress-test expensive or stateful flows, feed weird or unexpected input through the implementation, and deliberately look for ways to break it. They are the right tool when the question is about the real system's behavior rather than one function's mocked contract.
 
@@ -10,7 +10,7 @@ A test script lives in the root of the Python service it exercises, where the re
 
 ## Running
 
-The project's command for running a script is in the [project manual](../../../docs/PROJECT.md).
+The project's command for running a script is in the [project manual](../docs/PROJECT.md).
 
 Imports use the same package paths as production code for the service where the script runs:
 
@@ -20,7 +20,7 @@ from app.some.module import something
 
 ## Conventions
 
-These scripts are for debugging, verification, and exploration only. Normal production conventions from [BEST_PRACTICES.md](BEST_PRACTICES.md) are relaxed:
+These scripts are for debugging, verification, and exploration only. Normal production conventions from [python-best-practices.md](python-best-practices.md) are relaxed:
 
 - **No type hints.** Functions and variables do not need type annotations.
 - **No docstrings or comments.** The script is short-lived and self-evident from context.

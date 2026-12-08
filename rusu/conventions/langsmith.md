@@ -8,7 +8,7 @@ A trace is the record of what the model was sent and what it sent back: the syst
 
 ## Connecting
 
-The SDK reads its credentials and the tracing project name from `LANGSMITH_*` environment variables. The [project manual](../../../docs/PROJECT.md) names the env file that holds them and the project's tracing project. A script never handles the key itself. Credentials are never written into a manual, a plan or a script that is committed.
+The SDK reads its credentials and the tracing project name from `LANGSMITH_*` environment variables. The [project manual](../docs/PROJECT.md) names the env file that holds them and the project's tracing project. A script never handles the key itself. Credentials are never written into a manual, a plan or a script that is committed.
 
 ```python
 import os
@@ -19,11 +19,11 @@ client = Client()
 TRACE_PROJECT = os.environ["LANGSMITH_PROJECT"]
 ```
 
-Run query scripts from the service that owns the env file, through the project's Python runner. See [Python test scripts](../python/TEST_SCRIPTS.md).
+Run query scripts from the service that owns the env file, through the project's Python runner. See [Python test scripts](python-test-scripts.md).
 
 ## Finding a run
 
-A LangGraph agent run is a root run named `LangGraph`. See [LangGraph](LANGGRAPH.md). Filter by name. Subagent runs and some tools also land at the root, so the newest root run is often not the one you want:
+A LangGraph agent run is a root run named `LangGraph`. See [LangGraph](python-langgraph.md). Filter by name. Subagent runs and some tools also land at the root, so the newest root run is often not the one you want:
 
 ```python
 runs = list(client.list_runs(project_name=TRACE_PROJECT, is_root=True, filter='eq(name, "LangGraph")', limit=5))

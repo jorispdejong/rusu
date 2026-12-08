@@ -4,7 +4,7 @@ This manual covers Playwright. A project takes it only when it uses Playwright t
 
 Unit tests and database read-backs cannot observe runtime behavior. Async fetches, render loops, navigation and what actually paints are visible only in a running browser. A headless browser observes them. This manual is the generic recipe: start the app, sign in past the auth wall, and drive any authenticated surface. Driving notes that belong to one feature live with that feature's plan.
 
-The project's own values live in the [project manual](../../../docs/PROJECT.md): the dev server commands, the env file that holds the test account, the sign-in route and the git-ignored prefixes for throwaway files.
+The project's own values live in the [project manual](../docs/PROJECT.md): the dev server commands, the env file that holds the test account, the sign-in route and the git-ignored prefixes for throwaway files.
 
 ## What is already in place
 
@@ -77,7 +77,7 @@ Driving against whatever data happens to exist is the most common way a run prod
 - The state you need may already be gone. A bug that only reproduces on an empty record cannot be reproduced on a record you already wrote into. Re-running the same driver against the same fixture silently exercises a different code path, such as an update instead of an insert, and reports success.
 - The data you land on may not contain what you need at all.
 
-So create a disposable fixture per run with a privileged admin client, and delete it afterwards. A small helper script is easier than doing this through the UI. See [TypeScript test scripts](../typescript/TEST_SCRIPTS.md). Pass the fixture's name into the driver, not its id, and have the driver click by name.
+So create a disposable fixture per run with a privileged admin client, and delete it afterwards. A small helper script is easier than doing this through the UI. See [TypeScript test scripts](typescript-test-scripts.md). Pass the fixture's name into the driver, not its id, and have the driver click by name.
 
 Deletes need the privileged client. When row-level access rules grant no delete, an authenticated delete can return no error and remove nothing. Cleanup then silently does nothing and the next run inherits dirty state. Always clean up with the admin client, and verify the delete actually happened rather than trusting a success log.
 
