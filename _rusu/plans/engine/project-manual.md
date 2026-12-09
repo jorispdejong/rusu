@@ -10,16 +10,15 @@ The one file of a project that every session reads, the manual on writing it, an
 
 The entry file sends every session to two files. The agent manual describes the engine and is the same in every project, so it names no branch, no command and no tool of a project. `_rusu/PROJECT.md` is the project manual, and it holds what one project needs every agent to know. The engine asks it only for its rules, its checks and its conventions.
 
-Every line of the project manual is read by every agent, whatever its work. So a statement is in it only when an agent that never reads it does harm on unrelated work. A rule that matters to one kind of work is a convention, and a fact about one part of the project is in the plan of that part.
+Every line of the project manual is read by every agent, whatever its work. So it holds only what the project as a whole holds to. A rule for one kind of work is a convention, and a fact about one part of the project is in the plan of that part.
 
 The project manual is free in structure, and these things are fixed.
 
 - **It opens with one sentence that says what the project is,** followed by a link to the root plan.
-- **Each rule is a section of its own,** under a heading that states the rule. What a rule is about is the project's matter, such as its git flow or the tool a language runs through.
 - **A section named Checks** holds the check of each area, because the engine manuals speak of the project's checks.
 - **A section named Conventions** holds one line per convention.
 
-`HOW_TO_WRITE_PROJECT_MD.md` in the manuals of the engine states this to an agent that writes or rewrites the project manual. It builds on the manual on how to write instructions.
+`HOW_TO_WRITE_PROJECT_MD.md` in the manuals of the engine states this to an agent that writes or rewrites the project manual. It sends the agent to the manual on how to write instructions, and adds only where the project manual differs from every other manual. Those differences are that every session reads the project manual, and that it has this structure. A project with no checks or no conventions says so in the section.
 
 A value a script reads lives in `_rusu/project.toml` and never in the project manual. That file holds the staged-file rules, and [git-hooks.md](session/git-hooks.md) owns its format.
 
