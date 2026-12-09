@@ -40,7 +40,9 @@ An install copies `engine/docs/` to `_rusu/docs/`, `engine/prompts/` to `_rusu/p
 
 ## Git
 
-Work is committed on `main` directly. The repository has no remote, so nothing is pushed.
+Work is committed on `main` directly. The remote is `origin`, at `https://github.com/jorispdejong/rusu`. `main` is pushed when a session ends, after the coverage stamp.
+
+A release is a version tag such as `v0.2.0`, pushed to `origin`. Pushing one publishes binaries, so a tag is made and pushed only when the user asks for a release.
 
 ## Tools
 
