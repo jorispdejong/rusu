@@ -6,8 +6,7 @@ use crate::error::Error;
 use crate::sha256;
 use crate::source;
 use crate::version::Version;
-
-pub const HOME: &str = "https://github.com/jorispdejong/rusu";
+use crate::HOME;
 
 static RUNS: AtomicU32 = AtomicU32::new(0);
 

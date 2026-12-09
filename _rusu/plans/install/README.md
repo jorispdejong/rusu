@@ -25,11 +25,11 @@ An upgrade is built from blocks that each stand alone.
 
 - [x] [versions.md](versions.md) -> what a version is, the record a project keeps, and the check
 - [ ] [upgrade.md](upgrade.md) -> the two diffs, the two situations and the merge an agent makes
-- [ ] [first-install.md](first-install.md) -> how a project receives Rusu for the first time, with its starter files
+- [~] [first-install.md](first-install.md) -> how a project receives Rusu for the first time, with its starter files
 
 # Cursor
 
-[upgrade.md](upgrade.md) is next. It holds its design, and its commands wait on the way the binary reaches a machine, which [the cli](../cli/README.md) owns. [first-install.md](first-install.md) is framed and not designed.
+[first-install.md](first-install.md) has its command, and the files a project starts with are its open work. [upgrade.md](upgrade.md) holds its design and waits for its commands.
 
 # Open threads
 

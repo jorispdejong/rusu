@@ -1,3 +1,4 @@
+use std::path::Path;
 use std::process::Command;
 
 use crate::error::Error;
@@ -20,6 +21,21 @@ pub fn versions(source: &str) -> Result<Vec<Version>, Error> {
 
 pub fn newest(source: &str) -> Result<Version, Error> {
     versions(source)?.pop().ok_or_else(|| Error::NoVersions(source.to_string()))
+}
+
+pub fn clone(source: &str, version: Version, into: &Path) -> Result<(), Error> {
+    let output = Command::new("git")
+        .args(["clone", "--quiet", "--depth", "1", "--config", "core.autocrlf=false", "--branch", &version.tag(), "--", source])
+        .arg(into)
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .output()
+        .map_err(|cause| Error::Git(cause.to_string()))?;
+    if output.status.success() {
+        Ok(())
+    } else {
+        Err(Error::Git(String::from_utf8_lossy(&output.stderr).trim().to_string()))
+    }
 }
 
 pub fn parse_tags(listing: &str) -> Vec<Version> {

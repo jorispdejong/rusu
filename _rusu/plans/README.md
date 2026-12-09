@@ -28,7 +28,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-Inside [cli/](cli/README.md), the open work is the moment at which a machine without the binary fetches it. Inside [install/](install/README.md), the upgrade holds its design and waits on that. [website/](website/README.md) is framed and not designed. Inside [engine/](engine/README.md), the setup of a new project is the open work, together with the conventions and the manual on writing instructions that tie into it. The prompt snippets wait on the user's pruning.
+Inside [cli/](cli/README.md), the open work is the moment at which a machine without the binary fetches it. Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade holds its design. [website/](website/README.md) is framed and not designed. Inside [engine/](engine/README.md), the setup of a new project is the open work, together with the conventions and the manual on writing instructions that tie into it. The prompt snippets wait on the user's pruning.
 
 # Open threads
 

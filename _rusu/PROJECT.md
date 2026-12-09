@@ -24,7 +24,9 @@ The engine is installed only when the user asks for it.
 
 Work is committed on `main` directly. The remote is `origin`, at `https://github.com/jorispdejong/rusu`. `main` is pushed when a session ends, after the coverage stamp.
 
-A release is a version tag such as `v0.2.0`, pushed to `origin`. Pushing one publishes binaries, so a tag is made and pushed only when the user asks for a release.
+A release is a version tag, pushed to `origin`. Pushing one publishes binaries.
+
+The first version is not settled, so every release is `v0.1.0`. The tag is deleted on `origin` and made again on the new commit, and the workflow replaces the release. No other version tag is made until the user says the first version is done.
 
 ## Python runs through `uv` and Rust through `cargo`
 

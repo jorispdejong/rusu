@@ -6,22 +6,32 @@ Part of [install](README.md).
 
 How a project receives Rusu for the first time: the engine files, the record, and the files a project starts with. Bringing a project that holds Rusu to a newer version belongs to [upgrade.md](upgrade.md).
 
-## What exists
-
-To be filled in.
-
-## What is missing
-
-A manual an agent follows to install Rusu from an address. A source for the starter files, which are the blank project manual, the setup manual and the blank root plan.
-
 ## Approach
 
-TBD.
+### The command
+
+`rusu install` runs in the top folder of a project's git repository and places the newest version of the source there. `--source <address>` names another source than the Rusu repository.
+
+The command clones the source at the tag of that version into a temporary folder of its own, copies from it, and removes it. The clone keeps the line endings of the source.
+
+- **The engine folders** are `_rusu/docs/`, `_rusu/prompts/` and `_rusu/_scripts/`. They belong to the engine alone, so each is replaced whole.
+- **The root files** are the entry file and the hook files. A project may hold some of its own. An absent one is written. One the project holds with other content is left as it is, and the command names it in what it prints.
+- **The record** is written last, with the source and the version.
+
+A project with a record already holds Rusu, and the command refuses it. So an install that stopped halfway has no record, and running the command again completes it.
+
+A folder that is not the top of a git repository is refused. A source whose version lacks an engine folder is refused before anything is written.
+
+The binary knows where each part of the engine sits in the source and where it lands in a project.
 
 ## Steps
 
-No steps yet.
+- [x] The command that places the engine and writes the record
+- [ ] The files a project starts with
+- [ ] The manual an agent follows to install Rusu
 
 ## Open threads
 
-- An existing project holds an entry file and hook files of its own.
+- The starter files are the blank project manual, the setup manual and the blank root plan. They have no source.
+- A root file the project holds is left for an agent to merge by hand, and no manual says how.
+- The git hooks of the engine are installed by a script that runs through `uv`. The command does not run it.

@@ -12,7 +12,7 @@ Pushing a version tag starts the workflow. A tag that is no version starts nothi
 
 Each build job clones the repository at the tag with git itself. The job that publishes holds no copy of the repository and names it to the release command.
 
-A tag is a version, so a tag whose release failed is deleted and made again on the fixed commit.
+A tag is a version. A tag that is deleted and made again on another commit replaces its release: the workflow removes the release the tag holds before it publishes.
 
 The workflow builds the binary for Windows, macOS and Linux, each on x86-64 and on arm64. The Linux builds link statically against musl, so one file runs on any distribution. The version of the tag reaches the build as `RUSU_VERSION`, which [command.md](command.md) explains.
 

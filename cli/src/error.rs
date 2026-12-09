@@ -9,6 +9,9 @@ pub enum Error {
     Git(String),
     NoVersions(String),
     Update(String),
+    NoRepository(String),
+    Installed(String),
+    NoEngine(String, String, String),
 }
 
 impl fmt::Display for Error {
@@ -21,6 +24,9 @@ impl fmt::Display for Error {
             Error::Git(cause) => write!(f, "git failed: {cause}"),
             Error::NoVersions(source) => write!(f, "the source {source} has no version tag such as v1.2.3"),
             Error::Update(cause) => write!(f, "the update failed and this command is unchanged: {cause}"),
+            Error::NoRepository(folder) => write!(f, "{folder} is not the top folder of a git repository"),
+            Error::Installed(version) => write!(f, "the project already holds Rusu {version}: an upgrade brings it to a newer version"),
+            Error::NoEngine(source, version, folder) => write!(f, "the source {source} holds no {folder} at version {version}"),
         }
     }
 }
