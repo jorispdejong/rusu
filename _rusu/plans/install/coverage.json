@@ -1,12 +1,18 @@
 {
   "first-install.md": {
-    "cli/src/init.rs": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
+    "cli/src/engine.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
+    "cli/src/init.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
     "cli/tests/init.rs": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3"
+  },
+  "upgrade.md": {
+    "cli/src/upgrade.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
+    "cli/tests/upgrade.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
+    "engine/docs/UPGRADE.md": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335"
   },
   "versions.md": {
     "cli/src/check.rs": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579",
     "cli/src/record.rs": "162b0924f3e6e306afd1d13218b9a8d244ffad08f3f28433529b620ceadc33b3",
-    "cli/src/source.rs": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b",
+    "cli/src/source.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
     "cli/src/version.rs": "162b0924f3e6e306afd1d13218b9a8d244ffad08f3f28433529b620ceadc33b3",
     "cli/tests/check.rs": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579"
   }

@@ -4,10 +4,11 @@
     "cli/Cargo.lock": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
     "cli/Cargo.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
     "cli/rustfmt.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
-    "cli/src/error.rs": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b",
-    "cli/src/lib.rs": "2ef39c466d37641766558223fade13c5bdb5e6ee72559d67ebc318eb0a4030c3",
+    "cli/src/error.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
+    "cli/src/files.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
+    "cli/src/lib.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
     "cli/src/main.rs": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
-    "cli/tests/dispatch.rs": "2ef39c466d37641766558223fade13c5bdb5e6ee72559d67ebc318eb0a4030c3"
+    "cli/tests/dispatch.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335"
   },
   "reaching-a-machine.md": {
     "cli/install.ps1": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579",
