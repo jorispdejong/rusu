@@ -1,6 +1,6 @@
 {
   "entering-and-leaving.md": {
-    "engine/docs/plans/CLOSE_OUT.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
+    "engine/docs/plans/CLOSE_OUT.md": "a560c9246fe3ce5e338f2ba52ce8e77c07f43106",
     "engine/docs/plans/INTAKE.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce"
   },
   "entry-files.md": {
@@ -21,7 +21,7 @@
   },
   "git.md": {
     "engine/docs/plans/git/FAMILY.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/docs/plans/git/MERGE.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/docs/plans/git/WORKFLOW.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce"
+    "engine/docs/plans/git/MERGE.md": "a560c9246fe3ce5e338f2ba52ce8e77c07f43106",
+    "engine/docs/plans/git/WORKFLOW.md": "a560c9246fe3ce5e338f2ba52ce8e77c07f43106"
   }
 }
