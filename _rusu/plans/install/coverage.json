@@ -1,7 +1,7 @@
 {
   "first-install.md": {
-    "cli/src/init.rs": "33d31e12afdba50462d0494a105fd1ae1a3666b73012e52a849f2432ad93c59b",
-    "cli/tests/init.rs": "33d31e12afdba50462d0494a105fd1ae1a3666b73012e52a849f2432ad93c59b"
+    "cli/src/init.rs": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
+    "cli/tests/init.rs": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3"
   },
   "versions.md": {
     "cli/src/check.rs": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579",
