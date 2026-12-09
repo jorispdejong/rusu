@@ -11,7 +11,7 @@ struct Folder(PathBuf);
 impl Folder {
     fn new(name: &str) -> Folder {
         let number = COUNTER.fetch_add(1, Ordering::SeqCst);
-        let path = std::env::temp_dir().join(format!("rusu-test-install-{}-{number}-{name}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("rusu-test-init-{}-{number}-{name}", std::process::id()));
         std::fs::create_dir_all(&path).unwrap();
         Folder(path)
     }
@@ -81,7 +81,7 @@ fn places_the_newest_version_and_records_it() {
     let source = source();
     let project = project();
     let address = source.0.display().to_string();
-    assert_eq!(rusu::install::execute(&project.0, &address), Ok(format!("installed: Rusu 0.2.0 from {address}")));
+    assert_eq!(rusu::init::execute(&project.0, &address), Ok(format!("installed: Rusu 0.2.0 from {address}")));
     assert_eq!(text(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md"), "new manual\n");
     assert_eq!(text(&project.0, "_rusu/prompts/base.md"), "prompt\n");
     assert_eq!(text(&project.0, "_rusu/_scripts/plans/tool.py"), "tool\n");
@@ -101,7 +101,7 @@ fn leaves_a_root_file_the_project_holds_and_names_it() {
     put(&project.0, ".claude/settings.json", "{}\n");
     let address = source.0.display().to_string();
     assert_eq!(
-        rusu::install::execute(&project.0, &address),
+        rusu::init::execute(&project.0, &address),
         Ok(format!("installed: Rusu 0.2.0 from {address}\nleft as the project holds them:\n  AGENTS.md"))
     );
     assert_eq!(text(&project.0, "AGENTS.md"), "the project's own entry\n");
@@ -113,7 +113,7 @@ fn replaces_an_engine_folder_whole_when_no_record_exists() {
     let project = project();
     put(&project.0, "_rusu/docs/stale.md", "stale\n");
     put(&project.0, "_rusu/PROJECT.md", "the project manual\n");
-    rusu::install::execute(&project.0, &source.0.display().to_string()).unwrap();
+    rusu::init::execute(&project.0, &source.0.display().to_string()).unwrap();
     assert!(!project.0.join("_rusu/docs/stale.md").exists());
     assert_eq!(text(&project.0, "_rusu/PROJECT.md"), "the project manual\n");
 }
@@ -123,9 +123,9 @@ fn refuses_a_project_that_holds_a_record() {
     let source = source();
     let project = project();
     let address = source.0.display().to_string();
-    rusu::install::execute(&project.0, &address).unwrap();
+    rusu::init::execute(&project.0, &address).unwrap();
     put(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md", "edited\n");
-    assert_eq!(rusu::install::execute(&project.0, &address), Err(Error::Installed("0.2.0".to_string())));
+    assert_eq!(rusu::init::execute(&project.0, &address), Err(Error::Installed("0.2.0".to_string())));
     assert_eq!(text(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md"), "edited\n");
 }
 
@@ -134,7 +134,7 @@ fn refuses_a_folder_that_is_no_repository() {
     let source = source();
     let folder = Folder::new("plain");
     assert_eq!(
-        rusu::install::execute(&folder.0, &source.0.display().to_string()),
+        rusu::init::execute(&folder.0, &source.0.display().to_string()),
         Err(Error::NoRepository(folder.0.display().to_string()))
     );
     assert!(!folder.0.join("_rusu").exists());
@@ -148,9 +148,6 @@ fn refuses_a_source_without_an_engine() {
     commit(&folder.0, "v0.1.0");
     let project = project();
     let address = folder.0.display().to_string();
-    assert_eq!(
-        rusu::install::execute(&project.0, &address),
-        Err(Error::NoEngine(address, "0.1.0".to_string(), "engine/docs".to_string()))
-    );
+    assert_eq!(rusu::init::execute(&project.0, &address), Err(Error::NoEngine(address, "0.1.0".to_string(), "engine/docs".to_string())));
     assert!(!project.0.join("_rusu").exists());
 }

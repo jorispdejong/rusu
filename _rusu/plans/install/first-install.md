@@ -10,7 +10,7 @@ How a project receives Rusu for the first time: the engine files, the record, an
 
 ### The command
 
-`rusu install` runs in the top folder of a project's git repository and places the newest version of the source there. `--source <address>` names another source than the Rusu repository.
+`rusu init` runs in the top folder of a project's git repository and places the newest version of the source there. `--source <address>` names another source than the Rusu repository.
 
 The command clones the source at the tag of that version into a temporary folder of its own, copies from it, and removes it. The clone keeps the line endings of the source.
 

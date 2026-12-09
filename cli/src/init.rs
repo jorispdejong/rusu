@@ -14,7 +14,7 @@ pub fn run(project: &Path, args: &[String]) -> Result<String, Error> {
     let address = match args {
         [] => crate::HOME.to_string(),
         [flag, address] if flag == "--source" => address.clone(),
-        _ => return Err(Error::Usage("usage: rusu install [--source <address>]".to_string())),
+        _ => return Err(Error::Usage("usage: rusu init [--source <address>]".to_string())),
     };
     execute(project, &address)
 }
@@ -28,7 +28,7 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
         return Err(Error::Installed(record::read(&record_path)?.version.to_string()));
     }
     let version = source::newest(address)?;
-    let clone = std::env::temp_dir().join(format!("rusu-install-{}-{}", std::process::id(), RUNS.fetch_add(1, Ordering::SeqCst)));
+    let clone = std::env::temp_dir().join(format!("rusu-init-{}-{}", std::process::id(), RUNS.fetch_add(1, Ordering::SeqCst)));
     let result = source::clone(address, version, &clone).and_then(|()| place(&clone, project, address, version));
     remove_folder(&clone);
     let left = result?;
