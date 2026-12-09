@@ -142,7 +142,7 @@
     <rect class="node-on" x="555" y="260" width="210" height="80" rx="8"/><text class="band" x="571" y="292">rusu</text><text class="s" x="571" y="318">one binary, every project</text>
 
     <rect class="frame" x="840" y="40" width="380" height="340" rx="14"/><text class="h" x="856" y="30">project</text>
-    <rect class="core" x="870" y="80" width="320" height="80" rx="8"/><text class="band" x="886" y="112">engine copy</text><text class="s" x="886" y="138">_rusu/docs, prompts, _scripts, root files</text>
+    <rect class="core" x="870" y="80" width="320" height="80" rx="8"/><text class="band" x="886" y="112">engine copy</text><text class="s" x="886" y="138">_rusu/docs, _scripts, root files</text>
     <rect class="node-on" x="870" y="176" width="320" height="52" rx="8"/><text class="band" x="886" y="208">record</text><text class="s" x="960" y="208">source and version</text>
     <rect class="project" x="870" y="260" width="320" height="80" rx="8"/><text class="band" x="886" y="292">the project's own</text><text class="s" x="886" y="318">PROJECT.md, conventions, plans</text>
 
@@ -153,24 +153,6 @@
     <text class="s c" x="560" y="144">one tag, cloned beside the project</text>
     <path class="wall" d="M700 256 L700 126"/>
     <path class="mold" d="M740 120 C 800 120, 800 202, 866 202"/>
-</svg>
-
-<h3>Who owns which file <span>in a project</span></h3>
-<svg viewBox="0 0 1240 370" role="img" aria-label="Four kinds of file in a project. The engine folders belong to the engine alone: rusu init places them whole and rusu upgrade replaces them whole. The root files are shared with the project: rusu init writes one that is absent and leaves one the project holds, and rusu upgrade touches one only when the source changed it. The record is written last by both. The project's own files are never written by either.">
-    <text class="band c" x="650" y="30">rusu init</text><text class="band c" x="1040" y="30">rusu upgrade</text>
-    <rect class="core" x="20" y="46" width="420" height="64" rx="8"/><text class="t" x="36" y="74">_rusu/docs/  prompts/  _scripts/</text><text class="s" x="36" y="96">the engine alone</text>
-    <rect class="node" x="470" y="46" width="360" height="64" rx="32"/><text class="band c" x="650" y="84">placed whole</text>
-    <rect class="node" x="860" y="46" width="360" height="64" rx="32"/><text class="band c" x="1040" y="84">replaced whole</text>
-
-    <rect class="root" x="20" y="126" width="420" height="64" rx="8"/><text class="t" x="36" y="154">AGENTS.md  hook files  skills</text><text class="s" x="36" y="176">at the root, shared with the project</text>
-    <rect class="node" x="470" y="126" width="360" height="64" rx="32"/><text class="band c" x="650" y="154">written when absent</text><text class="s c" x="650" y="176">one the project holds is left and named</text>
-    <rect class="node" x="860" y="126" width="360" height="64" rx="32"/><text class="band c" x="1040" y="154">only one the source changed</text><text class="s c" x="1040" y="176">untouched: replaced &#183; edited: the agent</text>
-
-    <rect class="node-on" x="20" y="206" width="420" height="64" rx="8"/><text class="t" x="36" y="234">_rusu/rusu.toml</text><text class="s" x="36" y="256">the record</text>
-    <rect class="node-on" x="470" y="206" width="750" height="64" rx="32"/><text class="band c" x="845" y="244">written last</text>
-
-    <rect class="project" x="20" y="286" width="420" height="64" rx="8"/><text class="t" x="36" y="314">PROJECT.md  conventions/  plans/</text><text class="s" x="36" y="336">the project's own</text>
-    <rect class="gone" x="470" y="286" width="750" height="64" rx="32"/><text class="band c" x="845" y="324">never written</text>
 </svg>
 
 <h2>First install</h2>
