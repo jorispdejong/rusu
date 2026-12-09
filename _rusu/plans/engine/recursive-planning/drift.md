@@ -10,6 +10,8 @@ The detector that reads every stamp against git history, the drift report it wri
 
 ### What drift is
 
+Nothing mechanical can tell whether a plan is right. Git tells with certainty whether a file changed since a plan was last checked against it. So the detector does only the certain part, and every judgement is an agent's.
+
 Each plan `.md` file is judged against its own stamp, per covered file. Two plans that cover one file reconcile at different times. The detector reports these findings.
 
 - **Changed.** A covered file has commits that are not reachable from its stamp. The finding lists those commits.
@@ -40,7 +42,7 @@ Starting a process is the dominant cost on Windows, so the whole history is read
 
 The post-commit hook runs `run_coverage` after every commit. It is detached, with its input and output closed, so the commit returns at once and the scan can neither hold it open nor fail it. A repository without the scripts folder is left alone.
 
-When the default `uv` cache folder cannot be found or written, the hook points `uv` at a cache under the temporary folder.
+When the default `uv` cache folder cannot be found or written, the hook points `uv` at a cache under the temporary folder. A sandboxed commit would otherwise fail silently and leave a stale report in place.
 
 ## Open threads
 

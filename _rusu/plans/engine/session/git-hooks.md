@@ -22,6 +22,8 @@ The pre-commit hook runs the rules through `format_staged`. Each command receive
 
 Only regular files that exist on disk are handed to a rule. A symlink and a deletion never are.
 
+A commit that names its paths shows the hook a temporary index built from `HEAD` and those paths. So the hook sees exactly the files of that commit.
+
 ### The index guard
 
 Several agents commit in one working tree. Git holds no lock on the index while a pre-commit hook runs, so another process can stage or unstage a path mid-commit, and git would capture it.

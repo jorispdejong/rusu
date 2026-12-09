@@ -4,13 +4,13 @@ Part of [recursive planning](README.md).
 
 ## Scope
 
-The manuals that state the plan system to an agent: the agent manual, the manual for a plan that describes code, the formats of the files in a plan folder, and the design document for whoever maintains the system. The manuals of drift belong to [reconciling.md](reconciling.md), those of a cleanup to [cleanup/](cleanup/README.md), and those of a session to [the session](../session/README.md).
+The manuals that state the plan system to an agent: the agent manual, the manual for a plan that describes code, and the formats of the files in a plan folder. The manuals of drift belong to [reconciling.md](reconciling.md), those of a cleanup to [cleanup/](cleanup/README.md), and those of a session to [the session](../session/README.md).
 
 ## Approach
 
 ### One authority
 
-`INSTRUCTIONS.md` is the agent manual, and every session reads it. It carries every rule of the system. A linked manual adds the procedure, the format and the edge cases of one topic, and never introduces a rule the agent manual has not named. So an agent that reads only the agent manual is still safe.
+`INSTRUCTIONS.md` is the agent manual, and every session reads it. It carries every rule of the system. A linked manual adds the procedure, the format and the edge cases of one topic, and never introduces a rule the agent manual has not named. An agent follows a rule it has read, and it skips a linked manual whenever it judges that manual irrelevant. So an agent that reads only the agent manual is still safe.
 
 Where two manuals differ, the agent manual holds and the other is rewritten to match.
 
@@ -36,10 +36,6 @@ The manuals describe the system an agent works in and leave the way of working t
 A clear, mechanical reshape is the agent's to make. A reshape that is a real decision is raised as a question. Intake, drift and cleanup follow this one rule.
 
 "Confirm", "ask" and "raise" have one meaning in every manual, which is to write the question in `QUESTIONS.md`.
-
-### The design document
-
-`DESIGN.md` is written for a person who maintains the system, and no manual sends an agent to it. It holds the reasoning behind the shape of the system and the inner workings of the tooling, including the constraints the code obeys. It states no format and no rule an agent follows. Where it touches one, it links to the manual that owns it, so the two cannot disagree.
 
 ### Examples
 

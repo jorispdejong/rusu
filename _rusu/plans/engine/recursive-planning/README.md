@@ -8,21 +8,21 @@ Code is the final truth about what a project does, and it never states intent. A
 
 ## Approach
 
-Work is organized into plans, arranged as a tree. A plan is one concern. It splits into smaller child plans, down to the ones that hold the actual work. The tree mirrors the repository, so a concern and its code are found at the same place in both.
+Work is organized into plans, arranged as a tree. A plan is one concern. It splits into smaller child plans, down to the ones that hold the actual work. An agent holds one concern well, so it reads down the tree and stops at the concern it needs. The tree mirrors the repository, so a concern and its code are found at the same place in both. A well-carved plan pushes the code towards the same joints.
 
 A plan folder is entered through its `README.md`. The README states the problem and the solution of its concern, lists its children with a status marker each, and points at what is next. An agent reaches any plan by reading only READMEs on the way down.
 
-A plan is written in the timeless present. It states what the concern is, never what happened to it. So a plan carries no history, no dates and no status beyond its markers.
+A plan is written in the timeless present. It states what the concern is, never what happened to it. So a plan carries no history, no dates and no status beyond its markers. A reader then trusts it on a cold read, with nothing to separate from what once was. History lives in git.
 
-A plan either describes code or is the work itself, such as research or a design. A plan that describes code is bound to its files in a `coverage.json`, with the commit at which the two last agreed. A later commit to one of those files puts the plan in the drift report, and an agent reconciles it. Code holds no comments and no docstrings, because the plan carries the intent.
+A plan either describes code or is the work itself, such as research or a design. Both kinds follow every rule except how they are verified, so a concern moves from research to code without changing place. A plan that describes code is bound to its files in a `coverage.json`, with the commit at which the two last agreed. A later commit to one of those files puts the plan in the drift report, and an agent reconciles it. Code holds no comments and no docstrings, because the plan carries the intent.
 
-A plan folder has two further files. `MEMORY.md` holds what the next agent gets wrong without being told. `QUESTIONS.md` holds the decisions that are the user's, so an agent parks a question and the user answers when it suits them.
+A plan folder has two further files. `MEMORY.md` holds what the next agent gets wrong without being told. `QUESTIONS.md` holds the decisions that are the user's, so an agent parks a question and the user answers when it suits them. A decision that is the user's then does not depend on the user being present, and the rest of the work goes on.
 
 The shape of the tree changes as the work reveals itself. Reshaping it is part of the work.
 
 A cleanup run goes over the tree and its code slice by slice and marks what it settles in a ledger.
 
-`INSTRUCTIONS.md` in the manuals of the engine carries every rule of the system, and each linked manual adds the detail of one topic. `DESIGN.md` beside it holds the reasoning for whoever maintains the system.
+`INSTRUCTIONS.md` in the manuals of the engine carries every rule of the system, and each linked manual adds the detail of one topic.
 
 # Plans
 
@@ -30,7 +30,7 @@ A cleanup run goes over the tree and its code slice by slice and marks what it s
 - [x] [coverage.md](coverage.md) -> the record that ties a plan to its code files, the boundary, and the commands that write both
 - [x] [drift.md](drift.md) -> the detector, the drift report and the hook that runs it after every commit
 - [x] [plan-search.md](plan-search.md) -> the command that maps a request's terms to the plans that cover matching files
-- [x] [manuals.md](manuals.md) -> the agent manual, its linked manuals and the design document
+- [x] [manuals.md](manuals.md) -> the agent manual and its linked manuals
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
 - [~] [cleanup/](cleanup/README.md) -> the cleanup passes, their ledger and the lint
 

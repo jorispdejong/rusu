@@ -12,7 +12,9 @@ The record that ties a plan `.md` file to the code files it describes, the bound
 
 A `coverage.json` sits beside the plan `.md` files it serves. Its keys are the names of plan `.md` files in that folder. Under each key, every covered file maps to a commit, the stamp. A stamp is the commit at which the plan and the file last agreed. Files are named by their path from the repository root, with forward slashes.
 
-The plan tree is `_rusu/plans/` and it is the one root. No command takes a root.
+Coverage is kept per file, because a file is the smallest thing git reports on cheaply. A flag is then only as precise as the code is modular, which pushes the code towards one concern per file.
+
+The plan tree is `_rusu/plans/` and it is the one root. No command takes a root. A single root gives every agent the same starting file. An area that could be a root of its own is a child folder.
 
 ### The boundary
 

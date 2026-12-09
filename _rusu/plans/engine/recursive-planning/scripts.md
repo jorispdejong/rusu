@@ -10,7 +10,7 @@ The Python project that holds the commands of the plan system, and the code ever
 
 ### The package
 
-The tooling is one Python project with no runtime dependency. Every command runs as `uv run <command>` from the scripts folder.
+The tooling is one Python project with no runtime dependency. Every command runs as `uv run <command>` from the scripts folder. Each module holds one concern, such as git access, path resolution or the layout of the drift report, and each command is a module of its own.
 
 ### Arguments
 
