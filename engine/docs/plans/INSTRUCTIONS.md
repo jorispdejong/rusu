@@ -125,9 +125,7 @@ An open thread never blocks. The plan keeps moving while it sits there, and doin
 
 This section is optional and usually absent. It holds pointers into the plan's `_docs/` folder, which is freeform material that supports this one plan, such as a source it reasons from or the research behind its Approach. Each pointer is a trigger and a link, such as "Before changing the retry timing, read [provider-limits.md](_docs/provider-limits.md)". The reader then opens only what is relevant.
 
-A `_docs/` folder serves the plan it sits in and no other. A rule that holds beyond one plan is a convention of the project, and [PROJECT.md](../../PROJECT.md) lists it.
-
-A `_docs/` folder is not a child plan. It never appears in the Plans list and it is never covered as code.
+A `_docs/` folder serves the plan it sits in and no other. It is not a child plan. It never appears in the Plans list and it is never covered as code.
 
 ## The plan `.md` file
 

@@ -68,7 +68,7 @@ Work the list from top to bottom and stay inside the picked area. One area per r
 
 ### Per slice
 
-1. **Read** the slice's docs and covered code, the ancestors' READMEs, the slice's supporting docs, and each convention in [PROJECT.md](../../../PROJECT.md) whose moment applies. Read the slice's `MEMORY.md` before touching anything.
+1. **Read** the slice's docs and covered code, the ancestors' READMEs, the slice's supporting docs, and each relevant rule and convention in [PROJECT.md](../../../PROJECT.md). Read the slice's `MEMORY.md` before touching anything.
 2. **Code pass.** [CODE.md](CODE.md) step 1.
 3. **Reconcile.** [CODE.md](CODE.md) step 2, claim by claim. Run `uv run doc_lint <folder>` and clear each finding. A broken link is fixed. A name the code no longer contains is drift to true up. A comment or docstring in a covered file goes, and its content moves to the plan. A docstring a framework requires to function stays, such as the description a model reads to call a tool. `doc_lint` reports it all the same, and that finding is left. Each claim is still read against the code. A covered file that is gone loses its coverage here. A plan whose code is gone entirely is retired.
 4. **Doc pass.** [plan/](plan/README.md), every phase, over the slice's own docs. The slice also owns two edits to its direct parent: moving a shared rule up into the parent's README, and fixing the parent's marker and cursor for this child. These are the only edits that reach above the picked area. Anything else above it is raised.

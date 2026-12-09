@@ -12,7 +12,7 @@ The files that put an agent into the system at the start of a session: the entry
 
 A session-start hook copies `AGENTS.md` over `CLAUDE.md`, and copies `.agents/skills/` into `.claude/skills/`. One of the agent tools reads nothing under `.agents/`, and reads `AGENTS.md` only when no `CLAUDE.md` exists. So `AGENTS.md` and `.agents/` are the sources, and the copies are never edited. `CLAUDE.md` is committed. `.claude/skills/` is ignored by git, so it only ever holds what the hook copied. When `AGENTS.md` is missing, the hook says so and names the file to fix.
 
-A prompt hook tells the agent, before it writes code, to follow the project manual: to hold the rules it states and to read each convention it lists for that code.
+A prompt hook tells the agent, before it writes code, to read the project manual and to follow its rules and conventions.
 
 Both hooks are stated once per agent tool, in `.claude/settings.json` and in `.codex/hooks.json`.
 
