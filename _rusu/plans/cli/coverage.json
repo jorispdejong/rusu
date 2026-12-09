@@ -4,8 +4,8 @@
     "cli/Cargo.lock": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
     "cli/Cargo.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
     "cli/rustfmt.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
-    "cli/src/error.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a",
-    "cli/src/lib.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a",
+    "cli/src/error.rs": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b",
+    "cli/src/lib.rs": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b",
     "cli/src/main.rs": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f"
   },
   "reaching-a-machine.md": {
@@ -13,11 +13,11 @@
     "cli/install.sh": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a"
   },
   "release.md": {
-    ".github/workflows/release.yml": "96830a811435be622c8ce0a743e59d21747caee2e2e21c3bf3170f67831b401c"
+    ".github/workflows/release.yml": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b"
   },
   "self-update.md": {
     "cli/src/sha256.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a",
-    "cli/src/update.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a",
+    "cli/src/update.rs": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b",
     "cli/tests/update.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a"
   }
 }
