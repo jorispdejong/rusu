@@ -13,6 +13,8 @@ pub const HOME: &str = "https://github.com/jorispdejong/rusu";
 
 pub const USAGE: &str = "usage: rusu <command>\n\nthe project of the current folder:\n  init [--source <address>]\n                     place the newest version of Rusu in the project\n  upgrade --check [--source <address>]\n                     compare the version the project records with the newest version of the source\n\nthis command:\n  self update        replace this command with its newest release\n  --version          print the version of this command\n  --help             print this text";
 
+pub const SELF_USAGE: &str = "usage: rusu self <command>\n\ncommands:\n  update             replace this command with its newest release";
+
 pub fn binary_version() -> &'static str {
     option_env!("RUSU_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))
 }
@@ -37,7 +39,8 @@ pub fn run(args: &[String]) -> Result<String, Error> {
         }
         "self" => match args.get(1).map(String::as_str) {
             Some("update") => update::run(&args[2..]),
-            _ => Err(Error::Usage(update::USAGE.to_string())),
+            Some("--help") => Ok(SELF_USAGE.to_string()),
+            _ => Err(Error::Usage(SELF_USAGE.to_string())),
         },
         other => Err(Error::Usage(format!("unknown command `{other}`\n\n{USAGE}"))),
     }

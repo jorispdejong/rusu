@@ -24,6 +24,8 @@ A command is named by what it acts on.
 - **The life of Rusu in a project** takes a bare verb. There are two, `rusu init` and `rusu upgrade`. Looking for a newer version is `rusu upgrade --check`.
 - **The tooling of the engine** takes a noun for its concern and then a verb, such as `rusu coverage add`.
 
+`rusu --help` lists every command, by what it acts on. A group answers `--help` with its own commands alone, such as `rusu self --help`.
+
 A flag is a whole word behind two dashes, such as `--source`. Agents type the commands, so a short form buys nothing.
 
 Code is formatted with `cargo fmt` at a line width of 200, and `cargo clippy` passes with warnings as errors.

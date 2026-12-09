@@ -19,7 +19,8 @@ fn prints_the_usage_for_the_word_and_the_flag() {
 #[test]
 fn keeps_the_update_under_self() {
     assert!(matches!(run(&["update"]), Err(Error::Usage(_))));
-    assert_eq!(run(&["self"]), Err(Error::Usage(rusu::update::USAGE.to_string())));
+    assert_eq!(run(&["self"]), Err(Error::Usage(rusu::SELF_USAGE.to_string())));
+    assert_eq!(run(&["self", "--help"]), Ok(rusu::SELF_USAGE.to_string()));
     assert_eq!(run(&["self", "update", "extra"]), Err(Error::Usage(rusu::update::USAGE.to_string())));
 }
 
