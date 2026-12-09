@@ -1,27 +1,27 @@
 {
   "entering-and-leaving.md": {
-    "engine/docs/plans/CLOSE_OUT.md": "a560c9246fe3ce5e338f2ba52ce8e77c07f43106",
-    "engine/docs/plans/INTAKE.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce"
+    "engine/docs/plans/CLOSE_OUT.md": "e2faffab0d0a02e45e5d4b2d636eb03cda5719744265e653bec5b80884c56929",
+    "engine/docs/plans/INTAKE.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
   },
   "entry-files.md": {
-    "engine/root/.claude/settings.json": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/root/.codex/hooks.json": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/root/AGENTS.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce"
+    "engine/root/.claude/settings.json": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/root/.codex/hooks.json": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/root/AGENTS.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
   },
   "git-hooks.md": {
-    "engine/scripts/hooks/__init__.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/scripts/hooks/format_staged.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/scripts/hooks/install_hook.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/scripts/hooks/pre-commit": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/scripts/hooks/project_rules.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/scripts/tests/hooks/__init__.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/scripts/tests/hooks/test_format_staged.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/scripts/tests/hooks/test_install_hook.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/scripts/tests/hooks/test_pre_commit_hook.py": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce"
+    "engine/scripts/hooks/__init__.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/scripts/hooks/format_staged.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/scripts/hooks/install_hook.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/scripts/hooks/pre-commit": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/scripts/hooks/project_rules.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/scripts/tests/hooks/__init__.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/scripts/tests/hooks/test_format_staged.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/scripts/tests/hooks/test_install_hook.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/scripts/tests/hooks/test_pre_commit_hook.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
   },
   "git.md": {
-    "engine/docs/plans/git/FAMILY.md": "47cf3f36ca38b2cb3a70d36998b60785fbc55fce",
-    "engine/docs/plans/git/MERGE.md": "a560c9246fe3ce5e338f2ba52ce8e77c07f43106",
-    "engine/docs/plans/git/WORKFLOW.md": "a560c9246fe3ce5e338f2ba52ce8e77c07f43106"
+    "engine/docs/plans/git/FAMILY.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/docs/plans/git/MERGE.md": "e2faffab0d0a02e45e5d4b2d636eb03cda5719744265e653bec5b80884c56929",
+    "engine/docs/plans/git/WORKFLOW.md": "e2faffab0d0a02e45e5d4b2d636eb03cda5719744265e653bec5b80884c56929"
   }
 }

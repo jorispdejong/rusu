@@ -1,17 +1,17 @@
 {
   "how-to-write-instructions.md": {
-    "engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md": "a560c9246fe3ce5e338f2ba52ce8e77c07f43106"
+    "engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md": "e2faffab0d0a02e45e5d4b2d636eb03cda5719744265e653bec5b80884c56929"
   },
   "prompts.md": {
-    "engine/prompts/base.brainstorm.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.handoff.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.html.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.knowledge-export.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.present-questions.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.present-to-me.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.reflect-on-code.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.reflect-on-design.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.test-your-code.py.md": "3593506af684fe72a01e543a64b2e79064ee34d1",
-    "engine/prompts/base.test-your-code.ts.md": "3593506af684fe72a01e543a64b2e79064ee34d1"
+    "engine/prompts/base.brainstorm.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.handoff.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.html.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.knowledge-export.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.present-questions.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.present-to-me.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.reflect-on-code.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.reflect-on-design.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.test-your-code.py.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1",
+    "engine/prompts/base.test-your-code.ts.md": "6592cb4f790732de765cdfa88c59bb12ac8926c36aac59c9932616e30cc5adb1"
   }
 }

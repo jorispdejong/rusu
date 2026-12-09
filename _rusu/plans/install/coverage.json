@@ -1,9 +1,9 @@
 {
   "versions.md": {
-    "cli/src/check.rs": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/src/record.rs": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/src/source.rs": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/src/version.rs": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/tests/check.rs": "1b9271c70858168bf39103084b1fb34256de6054"
+    "cli/src/check.rs": "162b0924f3e6e306afd1d13218b9a8d244ffad08f3f28433529b620ceadc33b3",
+    "cli/src/record.rs": "162b0924f3e6e306afd1d13218b9a8d244ffad08f3f28433529b620ceadc33b3",
+    "cli/src/source.rs": "162b0924f3e6e306afd1d13218b9a8d244ffad08f3f28433529b620ceadc33b3",
+    "cli/src/version.rs": "162b0924f3e6e306afd1d13218b9a8d244ffad08f3f28433529b620ceadc33b3",
+    "cli/tests/check.rs": "162b0924f3e6e306afd1d13218b9a8d244ffad08f3f28433529b620ceadc33b3"
   }
 }

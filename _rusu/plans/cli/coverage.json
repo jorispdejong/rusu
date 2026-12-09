@@ -1,14 +1,14 @@
 {
   "command.md": {
-    "cli/.gitignore": "9b4dfe03631db6acd0082056722aad42efab9484",
-    "cli/Cargo.lock": "9b4dfe03631db6acd0082056722aad42efab9484",
-    "cli/Cargo.toml": "9b4dfe03631db6acd0082056722aad42efab9484",
-    "cli/rustfmt.toml": "9b4dfe03631db6acd0082056722aad42efab9484",
-    "cli/src/error.rs": "9b4dfe03631db6acd0082056722aad42efab9484",
-    "cli/src/lib.rs": "9b4dfe03631db6acd0082056722aad42efab9484",
-    "cli/src/main.rs": "9b4dfe03631db6acd0082056722aad42efab9484"
+    "cli/.gitignore": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
+    "cli/Cargo.lock": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
+    "cli/Cargo.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
+    "cli/rustfmt.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
+    "cli/src/error.rs": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
+    "cli/src/lib.rs": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
+    "cli/src/main.rs": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f"
   },
   "release.md": {
-    ".github/workflows/release.yml": "9b4dfe03631db6acd0082056722aad42efab9484"
+    ".github/workflows/release.yml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f"
   }
 }

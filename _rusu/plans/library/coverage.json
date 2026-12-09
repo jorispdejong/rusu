@@ -1,18 +1,18 @@
 {
   "templates.md": {
-    "library/code-comments.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/langsmith.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/playwright.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/python-best-practices.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/python-fastapi.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/python-langgraph.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/python-test-scripts.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/python-unit-tests.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/supabase.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/typescript-best-practices.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/typescript-react.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/typescript-test-scripts.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/typescript-unit-tests.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636",
-    "library/working.md": "7c51f72a0e84325c4ebff2eba9b010e4f0787636"
+    "library/code-comments.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/langsmith.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/playwright.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/python-best-practices.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/python-fastapi.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/python-langgraph.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/python-test-scripts.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/python-unit-tests.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/supabase.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/typescript-best-practices.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/typescript-react.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/typescript-test-scripts.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/typescript-unit-tests.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3",
+    "library/working.md": "2ebb766a9feaa76e4629343882c9d2d5483a3e007a1b6f9a4b16425fb7ed9dc3"
   }
 }
