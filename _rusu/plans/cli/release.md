@@ -10,6 +10,10 @@ The workflow that turns a version tag into a published release with one binary p
 
 Pushing a version tag starts the workflow. A tag that is no version starts nothing.
 
+Each build job clones the repository at the tag with git itself. The job that publishes holds no copy of the repository and names it to the release command.
+
+A tag is a version, so a tag whose release failed is deleted and made again on the fixed commit.
+
 The workflow builds the binary for Windows, macOS and Linux, each on x86-64 and on arm64. The Linux builds link statically against musl, so one file runs on any distribution. The version of the tag reaches the build as `RUSU_VERSION`, which [command.md](command.md) explains.
 
 The tests run on one target per operating system before its build. A failing test or build stops the whole release.
