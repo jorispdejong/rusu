@@ -3,16 +3,29 @@ use std::path::Path;
 use crate::error::Error;
 use crate::record;
 use crate::source;
+use crate::version::Version;
 
 pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
+    report(start, args, Version::parse(crate::binary_version()))
+}
+
+pub fn report(start: &Path, args: &[String], binary: Option<Version>) -> Result<String, Error> {
     let override_source = parse_args(args)?;
     let record = record::read(&record::find(start)?)?;
     let address = override_source.unwrap_or(record.source);
     let newest = source::newest(&address)?;
-    if newest > record.version {
-        Ok(format!("newer version: {newest} (the project records {})", record.version))
+    let line = if newest > record.version {
+        format!("newer version: {newest} (the project records {})", record.version)
     } else {
-        Ok(format!("up to date: {}", record.version))
+        format!("up to date: {}", record.version)
+    };
+    Ok(format!("{line}{}", behind(binary, record.version)))
+}
+
+pub fn behind(binary: Option<Version>, recorded: Version) -> String {
+    match binary {
+        Some(binary) if binary < recorded => format!("\nthis command is {binary}, older than the project: run `rusu update`"),
+        _ => String::new(),
     }
 }
 

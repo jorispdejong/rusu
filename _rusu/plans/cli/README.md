@@ -8,21 +8,25 @@ Agents run the tooling, and they need one surface to call. A surface that also h
 
 ## Approach
 
-The cli is one binary, `rusu`, written in Rust. Its crate is `cli/` at the repository root. The binary lives outside a project, at the version the project records.
+The cli is one binary, `rusu`, written in Rust. Its crate is `cli/` at the repository root. The binary lives outside every project. A machine holds one, and it serves every project on that machine.
+
+Two words stay apart. To update is to replace the binary on a machine with a newer release. To upgrade is to bring the copy of Rusu in a project to a newer version.
 
 The cli is a surface. It owns what is particular to a command line: the crate, the dispatch, the release and the way the binary reaches a machine. What a command does belongs to the plan of its concern, and that plan covers the code of the command.
 
 - `rusu check` belongs to [install/versions.md](../install/versions.md).
+- `rusu update` is particular to the binary and belongs to [self-update.md](self-update.md).
 
 # Plans
 
 - [~] [command.md](command.md) -> the crate, how a command is dispatched, and the version of the binary
 - [x] [release.md](release.md) -> the workflow that builds the binary per platform and publishes a release
-- [ ] [reaching-a-machine.md](reaching-a-machine.md) -> how the binary of the right version arrives on every machine that works on a project
+- [~] [reaching-a-machine.md](reaching-a-machine.md) -> the install scripts that put the binary on a machine for the first time
+- [x] [self-update.md](self-update.md) -> the command that replaces the binary with its newest release
 
 # Cursor
 
-[reaching-a-machine.md](reaching-a-machine.md) is next, because every command runs through the binary.
+[reaching-a-machine.md](reaching-a-machine.md) keeps one open step, the moment at which a machine without the binary fetches it. [command.md](command.md) waits on the order in which the engine's commands move in.
 
 # Open threads
 

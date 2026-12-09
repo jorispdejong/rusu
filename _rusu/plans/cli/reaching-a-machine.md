@@ -4,27 +4,32 @@ Part of [the cli](README.md).
 
 ## Scope
 
-How the binary arrives on every machine that works on a project, at the version the project records. Building and publishing the binary belongs to [release.md](release.md).
+How the binary arrives on a machine for the first time. Keeping it current belongs to [self-update.md](self-update.md). Building and publishing it belongs to [release.md](release.md).
 
-The binary lives outside the repository, so a fresh clone and a cloud sandbox start without it. The git hooks call it, so a machine without it cannot commit. One machine works on projects that record different versions.
-
-## What exists
-
-To be filled in.
-
-## What is missing
-
-A way to fetch the binary of one version from its release and to check it against the checksums. A moment at which a machine that lacks the binary fetches it, with no person or agent having to remember.
+The binary lives outside every repository, so a fresh clone and a cloud sandbox start without it.
 
 ## Approach
 
-TBD.
+A machine holds one binary, and it serves every project on that machine. It is the newest release, and a newer binary works on a project that records an older version.
+
+Two install scripts sit beside the crate, and each is fetched from the repository and run. `install.sh` serves Linux, macOS and a POSIX shell on Windows. `install.ps1` serves PowerShell on Windows. Both do the same things in the same order.
+
+- They pick the archive of the machine by its system and its chip.
+- They download the archive and `checksums.txt` from the newest release. A version as the first argument selects that release.
+- They verify the archive against its line in `checksums.txt`, and stop when the line is missing, the checksum differs, or the machine has no tool to compute one. An unverified binary is never installed.
+- They unpack the binary into `~/.rusu/bin`. `RUSU_INSTALL_DIR` names another folder.
+- They print the version the installed binary reports.
+
+The newest release is reached through the address GitHub redirects to its latest release. So a script calls no API and meets no rate limit.
+
+`install.ps1` adds the folder to the `PATH` of the user when it is not there. `install.sh` edits no shell file. It prints the folder when the `PATH` lacks it.
 
 ## Steps
 
-No steps yet.
+- [x] The two install scripts
+- [ ] A moment at which a machine without the binary fetches it
 
 ## Open threads
 
-- Whether a machine keeps one binary per project, or a cache of versions behind a launcher that reads the record.
-- Whether the session-start hook fetches a missing binary.
+- Whether the session-start hook fetches a missing binary, so a fresh clone and a cloud sandbox need no person or agent to remember.
+- The macOS binary is unsigned, and macOS may refuse to start a downloaded one.

@@ -61,14 +61,14 @@ fn project(source: &Path, version: &str) -> Folder {
 fn reports_a_newer_version() {
     let source = source_with_tags(&["v0.3.0", "v0.4.0", "v0.10.0", "nightly"]);
     let project = project(&source.0, "0.4.0");
-    assert_eq!(rusu::check::run(&project.0, &[]), Ok("newer version: 0.10.0 (the project records 0.4.0)".to_string()));
+    assert_eq!(rusu::check::report(&project.0, &[], None), Ok("newer version: 0.10.0 (the project records 0.4.0)".to_string()));
 }
 
 #[test]
 fn reports_up_to_date_from_any_folder_of_the_project() {
     let source = source_with_tags(&["v0.3.0", "v0.4.0"]);
     let project = project(&source.0, "0.4.0");
-    assert_eq!(rusu::check::run(&project.0.join("deep/inside"), &[]), Ok("up to date: 0.4.0".to_string()));
+    assert_eq!(rusu::check::report(&project.0.join("deep/inside"), &[], None), Ok("up to date: 0.4.0".to_string()));
 }
 
 #[test]
@@ -77,18 +77,31 @@ fn takes_another_source_when_one_is_named() {
     let other = source_with_tags(&["v0.5.0"]);
     let project = project(&recorded.0, "0.3.0");
     let args = ["--source".to_string(), other.0.display().to_string()];
-    assert_eq!(rusu::check::run(&project.0, &args), Ok("newer version: 0.5.0 (the project records 0.3.0)".to_string()));
+    assert_eq!(rusu::check::report(&project.0, &args, None), Ok("newer version: 0.5.0 (the project records 0.3.0)".to_string()));
 }
 
 #[test]
 fn refuses_a_source_without_a_version_tag() {
     let source = source_with_tags(&["nightly"]);
     let project = project(&source.0, "0.3.0");
-    assert_eq!(rusu::check::run(&project.0, &[]), Err(rusu::error::Error::NoVersions(source.0.display().to_string())));
+    assert_eq!(rusu::check::report(&project.0, &[], None), Err(rusu::error::Error::NoVersions(source.0.display().to_string())));
 }
 
 #[test]
 fn refuses_a_folder_outside_any_project() {
     let folder = Folder::new("nowhere");
-    assert!(matches!(rusu::check::run(&folder.0, &[]), Err(rusu::error::Error::NoRecord(_))));
+    assert!(matches!(rusu::check::report(&folder.0, &[], None), Err(rusu::error::Error::NoRecord(_))));
+}
+
+#[test]
+fn says_when_the_command_is_older_than_the_project() {
+    let source = source_with_tags(&["v0.4.0"]);
+    let project = project(&source.0, "0.4.0");
+    let older = rusu::version::Version::parse("0.3.0");
+    let same = rusu::version::Version::parse("0.4.0");
+    assert_eq!(
+        rusu::check::report(&project.0, &[], older),
+        Ok("up to date: 0.4.0\nthis command is 0.3.0, older than the project: run `rusu update`".to_string())
+    );
+    assert_eq!(rusu::check::report(&project.0, &[], same), Ok("up to date: 0.4.0".to_string()));
 }

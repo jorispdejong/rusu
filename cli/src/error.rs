@@ -8,6 +8,7 @@ pub enum Error {
     BadRecord(String, String),
     Git(String),
     NoVersions(String),
+    Update(String),
 }
 
 impl fmt::Display for Error {
@@ -19,6 +20,7 @@ impl fmt::Display for Error {
             Error::BadRecord(path, cause) => write!(f, "{path} is not a valid record: {cause}"),
             Error::Git(cause) => write!(f, "git failed: {cause}"),
             Error::NoVersions(source) => write!(f, "the source {source} has no version tag such as v1.2.3"),
+            Error::Update(cause) => write!(f, "the update failed and this command is unchanged: {cause}"),
         }
     }
 }

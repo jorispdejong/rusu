@@ -12,6 +12,7 @@ The product is these folders.
     - [`engine/docs/`](engine/docs/) holds the manuals. [`engine/docs/plans/INSTRUCTIONS.md`](engine/docs/plans/INSTRUCTIONS.md) is the manual every agent reads.    - [`engine/scripts/`](engine/scripts/) holds the tooling that binds plans to code and reports drift. It is Python with no dependency and runs with `uv`.
     - [`engine/prompts/`](engine/prompts/) holds prompt snippets a user pastes to steer a session.
     - [`engine/root/`](engine/root/) holds the files a project receives at its root: `AGENTS.md`, the skills, and the session hooks of two agent tools.
+- [`cli/`](cli/) is the source of `rusu`, the binary that installs Rusu in a project and upgrades it.
 - [`library/`](library/) holds templates. A template is a quick way to start one convention of a project.
 
 The project is these folders.
@@ -21,6 +22,24 @@ The project is these folders.
 - [`_rusu/conventions/`](_rusu/conventions/) holds the conventions of this repository.
 - [`_rusu/plans/`](_rusu/plans/) holds the plan tree. Its `README.md` is the root plan and the entry point of every session.
 - [`AGENTS.md`](AGENTS.md), `.agents/`, `.claude/` and `.codex/` at the root are the installed copy of `engine/root/`.
+
+## Installing the cli
+
+The `rusu` command is one binary per machine. It needs `git`, `curl` and `tar`.
+
+On Linux, macOS, or Git Bash on Windows:
+
+```
+curl -fsSL https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.sh | sh
+```
+
+In PowerShell on Windows:
+
+```
+irm https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.ps1 | iex
+```
+
+`rusu update` replaces the binary with its newest release.
 
 ## Changing the engine
 

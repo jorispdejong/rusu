@@ -31,6 +31,8 @@ A command finds the record by walking up from the current folder. A folder with 
 
 A source without a version tag is refused.
 
+When the binary is older than the version the project records, the check adds a line that says so and names `rusu update`.
+
 The call to git drops `GIT_DIR` and `GIT_WORK_TREE` from the environment, because a git hook exports them.
 
 ## Open threads
