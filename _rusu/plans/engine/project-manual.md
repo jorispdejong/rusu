@@ -4,22 +4,30 @@ Part of [the engine](README.md).
 
 ## Scope
 
-The one place for the values that differ per project, and the two files a new project receives to fill that place. The lines that list a project's conventions belong to [conventions.md](conventions.md).
+The one file of a project that every session reads, the manual on writing it, and the two files a new project receives to fill it. How a convention lives in a project belongs to [conventions.md](conventions.md).
 
 ## What exists
 
-The engine is the same in every project, so it names no branch, no command and no tool of a project. Where an engine manual needs such a value, it links to the project manual.
+The entry file sends every session to two files. The agent manual describes the engine and is the same in every project, so it names no branch, no command and no tool of a project. `_rusu/PROJECT.md` is the project manual, and it holds what one project needs every agent to know. The engine asks it only for its rules, its checks and its conventions.
 
-The project values live in two places, and a value lives in one of them only.
+Every line of the project manual is read by every agent, whatever its work. So a statement is in it only when an agent that never reads it does harm on unrelated work. A rule that matters to one kind of work is a convention, and a fact about one part of the project is in the plan of that part.
 
-- **`_rusu/PROJECT.md`** holds what an agent reads: what the project is, the rules every session holds, its branches and remote, its tools per language, the check to run per area, a pointer to the rules at commit time, and what the project keeps outside the boundary.
-- **`_rusu/project.toml`** holds what a script reads, which is the staged-file rules. [git-hooks.md](session/git-hooks.md) owns its format. The project manual points at it.
+The project manual is free in structure, and these things are fixed.
+
+- **It opens with one sentence that says what the project is,** followed by a link to the root plan.
+- **Each rule is a section of its own,** under a heading that states the rule. What a rule is about is the project's matter, such as its git flow or the tool a language runs through.
+- **A section named Checks** holds the check of each area, because the engine manuals speak of the project's checks.
+- **A section named Conventions** holds one line per convention.
+
+`HOW_TO_WRITE_PROJECT_MD.md` in the manuals of the engine states this to an agent that writes or rewrites the project manual. It builds on the manual on how to write instructions.
+
+A value a script reads lives in `_rusu/project.toml` and never in the project manual. That file holds the staged-file rules, and [git-hooks.md](session/git-hooks.md) owns its format.
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
 
 ## What is missing
 
-The setup manual. A blank project manual with a place for every choice a project makes about git, which [git.md](session/git.md) names.
+The setup manual and a blank project manual. A moment at which an agent is sent to the manual on writing the project manual.
 
 ## Approach
 
@@ -28,8 +36,9 @@ A new project receives two files beside each other at the top of its `_rusu/` fo
 ## Steps
 
 - [x] The project manual and the staged-file rules as the two homes of a project value
+- [x] The manual on writing the project manual
 - [ ] The setup manual and the blank project manual a new project receives
 
 ## Open threads
 
-- Templates in the library point at the project manual for values it has no place for, such as the command that runs a script, a test account and the tracing settings.
+- Templates in the library point at the project manual for the command that runs a script, a test account and the tracing settings. Whether such a value lives in the project manual or in the convention itself is open.

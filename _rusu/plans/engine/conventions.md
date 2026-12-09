@@ -12,7 +12,7 @@ A convention says how a part of the repository is built, such as how Python is w
 
 A convention reaches an agent through [the project manual](project-manual.md), in one of these ways.
 
-- **Stated in full in the project manual.** Every session reads that file, so the rule is in front of the agent with no link to follow. This is for a rule every session holds, such as the rule against comments in code.
+- **Stated in full in the project manual.** Every session reads that file, so the rule is in front of the agent with no link to follow. The rule is a section of its own there. This is for a rule an agent on any work can break, such as the rule against comments in code.
 - **Behind a line in the project manual.** The convention is one file in the flat folder `_rusu/conventions/`. Its line names the moment to read it and links to the file. This is for a rule that matters only in some work, such as how one framework is used.
 
 The test is whether an agent that never opens the file does harm. When it does, the rule is stated in full. A rule behind a link is broken by every reader who skips the link.

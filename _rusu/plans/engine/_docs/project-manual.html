@@ -109,7 +109,7 @@
 <body>
 <nav class="set"><a href="../../_docs/index.html">Rusu</a><a href="../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../session/_docs/session.html">Session</a><a href="../session/_docs/git.html">Git</a><a href="how-to-write-instructions.html">How to write instructions</a><a href="conventions.html">Conventions</a><a href="project-manual.html" aria-current="page">PROJECT.md</a><a href="../../install/_docs/install.html">Install</a></nav>
 <h2>What every session reads</h2>
-<svg viewBox="0 0 1240 430" role="img" aria-label="The entry file sends every session to two files. INSTRUCTIONS.md describes the engine of Rusu, which is the recursive planning system: the plan tree, the binding of a plan to its code, drift, how a session starts and ends, and the git rules. It is the same in every project, so it names no branch and no command, and it asks PROJECT.md for them. PROJECT.md holds what this one project needs every agent to know: the rules every session holds, the git choices, the tools, the checks and the conventions.">
+<svg viewBox="0 0 1240 430" role="img" aria-label="The entry file sends every session to two files. INSTRUCTIONS.md describes the engine of Rusu, which is the recursive planning system: the plan tree, the binding of a plan to its code, drift, how a session starts and ends, and the git rules. It is the same in every project, so it names no branch and no command, and it asks PROJECT.md only for its rules, its checks and its conventions. PROJECT.md holds what this one project needs every agent to know: its checks, its conventions and its own rules, each in a section of its own.">
     <defs>
         <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
@@ -149,44 +149,46 @@
     <rect class="core" x="346" y="330" width="200" height="26" rx="5"/><text class="s" x="356" y="348">git rules</text>
     <rect class="core" x="136" y="364" width="410" height="26" rx="5"/><text class="s" x="146" y="382">starting and ending a session</text>
 
-    <rect class="g-defaults" x="680" y="260" width="440" height="150" rx="8"/>
+    <rect class="g-defaults" x="680" y="260" width="440" height="116" rx="8"/>
     <text class="s" x="696" y="284">what this project needs every agent to know</text>
-    <rect class="defaults" x="696" y="296" width="200" height="26" rx="5"/><text class="s" x="706" y="314">git choices</text>
-    <rect class="defaults" x="906" y="296" width="200" height="26" rx="5"/><text class="s" x="916" y="314">tools</text>
-    <rect class="defaults" x="696" y="330" width="200" height="26" rx="5"/><text class="s" x="706" y="348">checks</text>
-    <rect class="defaults" x="906" y="330" width="200" height="26" rx="5"/><text class="s" x="916" y="348">conventions</text>
-    <rect class="defaults" x="696" y="364" width="410" height="26" rx="5"/><text class="s" x="706" y="382">rules every session holds</text>
+    <rect class="defaults" x="696" y="296" width="200" height="26" rx="5"/><text class="s" x="706" y="314">checks</text>
+    <rect class="defaults" x="906" y="296" width="200" height="26" rx="5"/><text class="s" x="916" y="314">conventions</text>
+    <rect class="defaults" x="696" y="330" width="410" height="26" rx="5"/><text class="s" x="706" y="348">its own rules, a section each</text>
 </svg>
 <h2>What PROJECT.md holds</h2>
-<svg viewBox="0 0 1240 520" role="img" aria-label="PROJECT.md holds three kinds of piece. A pointer sends the reader on: Project points at the root plan, and each line under Conventions points at one convention and names the moment to read it. A rule every session holds is stated in full, with no link to follow. A value answers a text that is written for every project and so cannot name it: the engine manuals ask for the git choices and for the checks, and a convention asks for a command under Tools.">
-    <rect class="panel" x="440" y="40" width="360" height="460" rx="10"/>
+<svg viewBox="0 0 1240 540" role="img" aria-label="PROJECT.md is free in structure. It opens with one sentence that says what the project is, and a link to the root plan. Each rule of the project is a section of its own, under a heading the project chooses, such as the rule that code files hold only code, or the project's git flow. Two sections are fixed, because the engine names them. Checks holds the check of each area. Conventions holds one line per convention, and each line names the moment to read one file in the conventions folder. The engine asks PROJECT.md for three things only: its rules, its checks and its conventions.">
+    <rect class="panel" x="440" y="40" width="360" height="480" rx="10"/>
     <text class="h" x="456" y="70">PROJECT.md</text>
 
     <rect class="node" x="456" y="84" width="328" height="44" rx="6"/><text class="band" x="470" y="111">Project</text><text class="s" x="772" y="111" style="text-anchor:end">pointer</text>
-    <rect class="node-on" x="456" y="148" width="328" height="60" rx="6"/><text class="band" x="470" y="183">Rules every session holds</text><text class="s" x="772" y="183" style="text-anchor:end">in full</text>
-    <rect class="defaults" x="456" y="232" width="328" height="44" rx="6"/><text class="band" x="470" y="259">Git</text><text class="s" x="772" y="259" style="text-anchor:end">value</text>
-    <rect class="defaults" x="456" y="288" width="328" height="44" rx="6"/><text class="band" x="470" y="315">Tools</text><text class="s" x="772" y="315" style="text-anchor:end">value</text>
-    <rect class="defaults" x="456" y="344" width="328" height="44" rx="6"/><text class="band" x="470" y="371">Checks</text><text class="s" x="772" y="371" style="text-anchor:end">value</text>
-    <rect class="node" x="456" y="420" width="328" height="60" rx="6"/><text class="band" x="470" y="446">Conventions</text><text class="s" x="470" y="466">one line per convention</text><text class="s" x="772" y="446" style="text-anchor:end">pointer</text>
 
-    <rect class="core" x="40" y="232" width="280" height="156" rx="8"/>
-    <text class="band" x="56" y="262">engine manuals</text>
-    <text class="s" x="56" y="284">name no branch, no command</text>
-    <path class="copy" d="M320 254 L452 254"/>
-    <path class="copy" d="M320 366 L452 366"/>
-    <text class="lbl" x="350" y="244">asks</text>
-    <text class="lbl" x="350" y="356">asks</text>
+    <rect class="frame" x="456" y="148" width="328" height="176" rx="8"/>
+    <text class="s" x="470" y="170">the project's own sections</text><text class="s" x="772" y="170" style="text-anchor:end">free</text>
+    <rect class="gone" x="470" y="182" width="300" height="36" rx="6"/><text class="band" x="484" y="205">Code files hold only code</text>
+    <rect class="gone" x="470" y="226" width="300" height="36" rx="6"/><text class="band" x="484" y="249">Git</text>
+    <rect class="gone" x="470" y="270" width="300" height="36" rx="6"/><text class="band" x="484" y="293">...</text>
+
+    <rect class="defaults" x="456" y="348" width="328" height="44" rx="6"/><text class="band" x="470" y="375">Checks</text><text class="s" x="772" y="375" style="text-anchor:end">fixed</text>
+    <rect class="defaults" x="456" y="404" width="328" height="60" rx="6"/><text class="band" x="470" y="430">Conventions</text><text class="s" x="470" y="450">one line per convention</text><text class="s" x="772" y="430" style="text-anchor:end">fixed</text>
+
+    <rect class="core" x="40" y="148" width="280" height="316" rx="8"/>
+    <text class="band" x="56" y="178">the engine</text>
+    <text class="s" x="56" y="200">manuals and prompt hook</text>
+    <path class="copy" d="M320 236 L452 236"/>
+    <path class="copy" d="M320 370 L452 370"/>
+    <path class="copy" d="M320 434 L452 434"/>
+    <text class="lbl" x="340" y="226">its rules</text>
+    <text class="lbl" x="340" y="360">its checks</text>
+    <text class="lbl" x="332" y="424">its conventions</text>
 
     <rect class="project" x="920" y="84" width="280" height="44" rx="6"/><text class="t" x="934" y="111">plans/README.md</text>
     <path class="walk" d="M784 106 L916 106"/>
 
-    <rect class="g-defaults" x="920" y="400" width="280" height="84" rx="8"/>
-    <text class="band" x="934" y="424">conventions/</text>
-    <rect class="defaults" x="934" y="440" width="252" height="28" rx="5"/><text class="t" x="944" y="459">python-unit-tests.md</text>
-    <path class="walk" d="M784 454 L930 454"/>
-    <text class="lbl-a" x="800" y="444">when testing</text>
-    <path class="copy" d="M1060 400 C 1060 310, 900 310, 790 310"/>
-    <text class="lbl" x="950" y="300">asks</text>
+    <rect class="g-defaults" x="920" y="392" width="280" height="84" rx="8"/>
+    <text class="band" x="934" y="416">conventions/</text>
+    <rect class="defaults" x="934" y="432" width="252" height="28" rx="5"/><text class="t" x="944" y="451">python-unit-tests.md</text>
+    <path class="walk" d="M784 446 L930 446"/>
+    <text class="lbl-a" x="800" y="436">when testing</text>
 </svg>
 <h2>Where a fact lives</h2>
 <svg viewBox="0 0 1240 390" role="img" aria-label="A fact about a project has one home, and who needs the fact decides which. A fact every session needs is stated in full in PROJECT.md. A fact one kind of work needs is a convention, behind a line in PROJECT.md. A fact about one part of the project is in the plan of that part. A fact a script reads is in project.toml or boundary.json. A fact that holds in every project is in the engine.">

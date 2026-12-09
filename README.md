@@ -9,7 +9,8 @@ This repository holds the product, and it is itself a project that Rusu manages.
 The product is these folders.
 
 - [`engine/`](engine/) is the source of the engine. The engine is the part of Rusu that is the same in every project.
-    - [`engine/docs/`](engine/docs/) holds the manuals. [`engine/docs/plans/INSTRUCTIONS.md`](engine/docs/plans/INSTRUCTIONS.md) is the manual every agent reads.    - [`engine/scripts/`](engine/scripts/) holds the tooling that binds plans to code and reports drift. It is Python with no dependency and runs with `uv`.
+    - [`engine/docs/`](engine/docs/) holds the manuals. [`engine/docs/plans/INSTRUCTIONS.md`](engine/docs/plans/INSTRUCTIONS.md) is the manual every agent reads.
+    - [`engine/scripts/`](engine/scripts/) holds the tooling that binds plans to code and reports drift. It is Python with no dependency and runs with `uv`.
     - [`engine/prompts/`](engine/prompts/) holds prompt snippets a user pastes to steer a session.
     - [`engine/root/`](engine/root/) holds the files a project receives at its root: `AGENTS.md`, the skills, and the session hooks of two agent tools.
 - [`cli/`](cli/) is the source of `rusu`, the binary that installs Rusu in a project and upgrades it.

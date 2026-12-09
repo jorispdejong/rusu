@@ -45,4 +45,5 @@ A link or a path inside the engine is written for the installed position.
 # Supporting docs
 
 - To see where the conventions sit beside the plans and the engine, how an agent finds one and where one comes from, open [conventions.html](_docs/conventions.html) in a browser.
+- To see what every session reads and what the project manual holds, open [project-manual.html](_docs/project-manual.html) in a browser.
 - To see a manual drawn as a box with walls, open [how-to-write-instructions.html](_docs/how-to-write-instructions.html) in a browser.
