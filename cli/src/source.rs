@@ -38,6 +38,47 @@ pub fn clone(source: &str, version: Version, into: &Path) -> Result<(), Error> {
     }
 }
 
+pub fn clone_whole(source: &str, into: &Path) -> Result<(), Error> {
+    let output = Command::new("git")
+        .args(["clone", "--quiet", "--no-checkout", "--config", "core.autocrlf=false", "--", source])
+        .arg(into)
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .output()
+        .map_err(|cause| Error::Git(cause.to_string()))?;
+    if output.status.success() {
+        Ok(())
+    } else {
+        Err(Error::Git(String::from_utf8_lossy(&output.stderr).trim().to_string()))
+    }
+}
+
+pub fn checkout(clone: &Path, version: Version) -> Result<(), Error> {
+    git(clone, &["checkout", "--quiet", "--force", "--detach", &version.tag()]).map(|_| ())
+}
+
+pub fn log(folder: &Path, range: &str, paths: &[String]) -> Result<String, Error> {
+    let mut args = vec!["log", "--format=commit %h%n%B", range, "--"];
+    args.extend(paths.iter().map(String::as_str));
+    git(folder, &args)
+}
+
+pub fn git(folder: &Path, args: &[&str]) -> Result<String, Error> {
+    let output = Command::new("git")
+        .current_dir(folder)
+        .args(["-c", "core.quotepath=false"])
+        .args(args)
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .output()
+        .map_err(|cause| Error::Git(cause.to_string()))?;
+    if output.status.success() {
+        Ok(String::from_utf8_lossy(&output.stdout).to_string())
+    } else {
+        Err(Error::Git(String::from_utf8_lossy(&output.stderr).trim().to_string()))
+    }
+}
+
 pub fn parse_tags(listing: &str) -> Vec<Version> {
     listing
         .lines()

@@ -18,18 +18,18 @@ An upgrade is built from blocks that each stand alone.
 
 - **The check** compares the recorded version with the newest version of the source.
 - **The two diffs** both start at the recorded version of the source. One runs to the new version of the source. The other runs to the engine files in the project.
-- **The upgrade** takes the two diffs. A project whose copy is untouched is overwritten. A project that edited any engine file is merged by an agent.
+- **The upgrade** takes the two diffs. A project whose copy is untouched is overwritten. A project that edited any engine file is merged by an agent, in a workspace beside the copy.
 - **The record** takes the new version when the upgrade is done.
 
 # Plans
 
 - [x] [versions.md](versions.md) -> what a version is, the record a project keeps, and the check
-- [ ] [upgrade.md](upgrade.md) -> the two diffs, the two situations and the merge an agent makes
+- [~] [upgrade.md](upgrade.md) -> the two diffs, the two situations, the workspace and the merge an agent makes
 - [~] [first-install.md](first-install.md) -> how a project receives Rusu for the first time, with its starter files
 
 # Cursor
 
-[first-install.md](first-install.md) has its command, and the files a project starts with are its open work. [upgrade.md](upgrade.md) holds its design and waits for its commands.
+[first-install.md](first-install.md) has its command, and the files a project starts with are its open work. [upgrade.md](upgrade.md) has its commands and its manual, and waits for an upgrade of a real project.
 
 # Open threads
 
@@ -37,4 +37,4 @@ No open threads yet.
 
 # Supporting docs
 
-- To see the building blocks on two timelines, the two situations, the two diffs and the merge drawn as a box, open [install.html](_docs/install.html) in a browser.
+- To see the three places Rusu lives in, the first install, and the upgrade with its two situations, its steps, its workspace and its merge drawn as a box, open [install.html](_docs/install.html) in a browser.

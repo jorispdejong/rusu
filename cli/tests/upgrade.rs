@@ -1,0 +1,247 @@
+use std::path::{Path, PathBuf};
+use std::process::Command;
+use std::sync::atomic::{AtomicU32, Ordering};
+
+use rusu::error::Error;
+use rusu::version::Version;
+
+static COUNTER: AtomicU32 = AtomicU32::new(0);
+
+struct Folder(PathBuf);
+
+impl Folder {
+    fn new(name: &str) -> Folder {
+        let number = COUNTER.fetch_add(1, Ordering::SeqCst);
+        let path = std::env::temp_dir().join(format!("rusu-test-upgrade-{}-{number}-{name}", std::process::id()));
+        std::fs::create_dir_all(&path).unwrap();
+        Folder(path)
+    }
+}
+
+impl Drop for Folder {
+    fn drop(&mut self) {
+        rusu::files::remove_tree(&self.0);
+    }
+}
+
+fn git(folder: &Path, args: &[&str]) {
+    let output = Command::new("git")
+        .current_dir(folder)
+        .args([
+            "-c",
+            "user.name=test",
+            "-c",
+            "user.email=test@example.com",
+            "-c",
+            "commit.gpgsign=false",
+            "-c",
+            "tag.gpgsign=false",
+            "-c",
+            "core.autocrlf=false",
+        ])
+        .args(args)
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&output.stderr));
+}
+
+fn put(folder: &Path, path: &str, text: &str) {
+    let target = folder.join(path);
+    std::fs::create_dir_all(target.parent().unwrap()).unwrap();
+    std::fs::write(target, text).unwrap();
+}
+
+fn text(folder: &Path, path: &str) -> String {
+    std::fs::read_to_string(folder.join(path)).unwrap()
+}
+
+fn commit(folder: &Path, message: &str) {
+    git(folder, &["add", "--all"]);
+    git(folder, &["commit", "--quiet", "--no-verify", "-m", message]);
+}
+
+fn recorded(project: &Path) -> String {
+    rusu::record::read(&project.join(rusu::record::RECORD_PATH)).unwrap().version.to_string()
+}
+
+struct World {
+    source: Folder,
+    project: Folder,
+}
+
+fn world() -> World {
+    let source = Folder::new("source");
+    git(&source.0, &["init", "--quiet"]);
+    put(&source.0, "engine/docs/MANUAL.md", "one\ntwo\nthree\n");
+    put(&source.0, "engine/docs/GONE.md", "leaves in the next version\n");
+    put(&source.0, "engine/docs/UPGRADE.md", "# Upgrade\n\nThe manual of the old version.\n");
+    put(&source.0, "engine/scripts/tool.py", "tool\n");
+    put(&source.0, "engine/root/AGENTS.md", "entry\n");
+    put(&source.0, "engine/root/.claude/settings.json", "{}\n");
+    commit(&source.0, "first version");
+    git(&source.0, &["tag", "v0.1.0"]);
+
+    let project = Folder::new("project");
+    git(&project.0, &["init", "--quiet"]);
+    put(&project.0, ".gitignore", ".venv/\n");
+    rusu::init::execute(&project.0, &source.0.display().to_string()).unwrap();
+    commit(&project.0, "install rusu");
+
+    put(&source.0, "engine/docs/MANUAL.md", "one\ntwo\nthree\nfour\n");
+    put(&source.0, "engine/docs/UPGRADE.md", "# Upgrade\n\nThe manual of the new version.\n");
+    std::fs::remove_file(source.0.join("engine/docs/GONE.md")).unwrap();
+    put(&source.0, "engine/docs/ADDED.md", "arrives in the next version\n");
+    commit(&source.0, "add a fourth line, because three were too few");
+    git(&source.0, &["tag", "v0.2.0"]);
+    World { source, project }
+}
+
+fn open(world: &World) -> Result<String, Error> {
+    rusu::upgrade::open(&world.project.0, None)
+}
+
+#[test]
+fn overwrites_an_untouched_copy_without_a_workspace() {
+    let world = world();
+    put(&world.project.0, "_rusu/_scripts/.venv/state", "local\n");
+    put(&world.project.0, "AGENTS.md", "the project's own entry\n");
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.2.0".to_string()));
+    assert_eq!(text(&world.project.0, "_rusu/docs/MANUAL.md"), "one\ntwo\nthree\nfour\n");
+    assert_eq!(text(&world.project.0, "_rusu/docs/ADDED.md"), "arrives in the next version\n");
+    assert!(!world.project.0.join("_rusu/docs/GONE.md").exists());
+    assert_eq!(text(&world.project.0, "_rusu/_scripts/.venv/state"), "local\n");
+    assert_eq!(text(&world.project.0, "AGENTS.md"), "the project's own entry\n");
+    assert!(!world.project.0.join(rusu::upgrade::WORKSPACE).exists());
+    assert_eq!(recorded(&world.project.0), "0.2.0");
+    assert_eq!(open(&world), Ok("up to date: 0.2.0".to_string()));
+}
+
+#[test]
+fn counts_a_copy_with_other_line_endings_as_untouched() {
+    let world = world();
+    put(&world.project.0, "_rusu/docs/MANUAL.md", "one\r\ntwo\r\nthree\r\n");
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.2.0".to_string()));
+}
+
+#[test]
+fn replaces_an_untouched_root_file_the_source_changed() {
+    let world = world();
+    put(&world.source.0, "engine/root/AGENTS.md", "new entry\n");
+    commit(&world.source.0, "reword the entry");
+    git(&world.source.0, &["tag", "v0.3.0"]);
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
+    assert_eq!(text(&world.project.0, "AGENTS.md"), "new entry\n");
+    assert_eq!(text(&world.project.0, ".claude/settings.json"), "{}\n");
+}
+
+#[test]
+fn opens_a_workspace_when_the_project_edited_the_engine() {
+    let world = world();
+    put(&world.project.0, "_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\n");
+    commit(&world.project.0, "start the manual at zero");
+    let opened = open(&world).unwrap();
+    assert!(opened.starts_with("an upgrade to 0.2.0 is open"), "{opened}");
+    let workspace = world.project.0.join(rusu::upgrade::WORKSPACE);
+    assert_eq!(text(&world.project.0, "_rusu/docs/MANUAL.md"), "zero\none\ntwo\nthree\n");
+    assert_eq!(recorded(&world.project.0), "0.1.0");
+    assert_eq!(text(&workspace, "old/_rusu/docs/MANUAL.md"), "one\ntwo\nthree\n");
+    assert_eq!(text(&workspace, "new/_rusu/docs/MANUAL.md"), "one\ntwo\nthree\nfour\n");
+    assert_eq!(text(&workspace, "local/_rusu/docs/MANUAL.md"), "zero\none\ntwo\nthree\n");
+    assert_eq!(text(&workspace, "merged/_rusu/docs/MANUAL.md"), "one\ntwo\nthree\nfour\n");
+    assert!(!workspace.join("old/AGENTS.md").exists());
+    assert!(text(&workspace, "source.diff").contains("+four"));
+    assert!(text(&workspace, "project.diff").contains("+zero"));
+    assert!(text(&workspace, "source-commits.txt").contains("because three were too few"));
+    assert!(text(&workspace, "project-commits.txt").contains("start the manual at zero"));
+    let report = text(&workspace, "UPGRADE.md");
+    assert!(report.starts_with("# Upgrade\n\nThe manual of the new version.\n\n## This upgrade\n"), "{report}");
+    assert!(report.contains("from version 0.1.0 to version 0.2.0"));
+    assert!(report.contains("The project changed these files.\n\n- `_rusu/docs/MANUAL.md`\n"));
+    assert!(report.contains("- `_rusu/docs/GONE.md`\n"));
+    let status = Command::new("git")
+        .current_dir(&world.project.0)
+        .args(["status", "--porcelain"])
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .output()
+        .unwrap();
+    assert_eq!(String::from_utf8_lossy(&status.stdout), "");
+    assert_eq!(open(&world), Ok("an upgrade to 0.2.0 is open: read _rusu/.upgrade/UPGRADE.md".to_string()));
+}
+
+#[test]
+fn finishes_by_swapping_the_merged_engine_in() {
+    let world = world();
+    put(&world.project.0, "_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\n");
+    put(&world.project.0, "_rusu/docs/OWN.md", "a manual the project added\n");
+    put(&world.project.0, "_rusu/_scripts/.venv/state", "local\n");
+    commit(&world.project.0, "edit the engine");
+    open(&world).unwrap();
+    let workspace = world.project.0.join(rusu::upgrade::WORKSPACE);
+    put(&workspace, "merged/_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\nfour\n");
+    assert_eq!(rusu::upgrade::finish(&world.project.0), Ok("upgraded: 0.1.0 -> 0.2.0".to_string()));
+    assert_eq!(text(&world.project.0, "_rusu/docs/MANUAL.md"), "zero\none\ntwo\nthree\nfour\n");
+    assert_eq!(text(&world.project.0, "_rusu/docs/ADDED.md"), "arrives in the next version\n");
+    assert!(!world.project.0.join("_rusu/docs/GONE.md").exists());
+    assert!(!world.project.0.join("_rusu/docs/OWN.md").exists());
+    assert_eq!(text(&world.project.0, "_rusu/_scripts/.venv/state"), "local\n");
+    assert!(!workspace.exists());
+    assert_eq!(recorded(&world.project.0), "0.2.0");
+    assert_eq!(rusu::upgrade::finish(&world.project.0), Err(Error::Upgrade("no upgrade is open".to_string())));
+}
+
+#[test]
+fn hands_an_edited_root_file_to_the_merge_only_when_the_source_changed_it() {
+    let world = world();
+    put(&world.source.0, "engine/root/AGENTS.md", "new entry\n");
+    commit(&world.source.0, "reword the entry");
+    git(&world.source.0, &["tag", "v0.3.0"]);
+    put(&world.project.0, "AGENTS.md", "the project's own entry\n");
+    put(&world.project.0, ".claude/settings.json", "{\"own\": true}\n");
+    commit(&world.project.0, "own the root files");
+    assert!(open(&world).unwrap().starts_with("an upgrade to 0.3.0 is open"));
+    let workspace = world.project.0.join(rusu::upgrade::WORKSPACE);
+    assert_eq!(text(&workspace, "local/AGENTS.md"), "the project's own entry\n");
+    assert_eq!(text(&workspace, "merged/AGENTS.md"), "new entry\n");
+    assert!(!workspace.join("merged/.claude/settings.json").exists());
+    put(&workspace, "merged/AGENTS.md", "the project's own entry, reworded\n");
+    rusu::upgrade::finish(&world.project.0).unwrap();
+    assert_eq!(text(&world.project.0, "AGENTS.md"), "the project's own entry, reworded\n");
+    assert_eq!(text(&world.project.0, ".claude/settings.json"), "{\"own\": true}\n");
+}
+
+#[test]
+fn refuses_to_finish_when_the_copy_changed_after_the_upgrade_opened() {
+    let world = world();
+    put(&world.project.0, "_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\n");
+    open(&world).unwrap();
+    put(&world.project.0, "_rusu/_scripts/tool.py", "edited later\n");
+    let refused = rusu::upgrade::finish(&world.project.0).unwrap_err().to_string();
+    assert!(refused.contains("_rusu/_scripts/tool.py") && refused.contains("rusu upgrade --abort"), "{refused}");
+    assert_eq!(text(&world.project.0, "_rusu/docs/MANUAL.md"), "zero\none\ntwo\nthree\n");
+    assert_eq!(recorded(&world.project.0), "0.1.0");
+}
+
+#[test]
+fn aborts_without_touching_the_project() {
+    let world = world();
+    put(&world.project.0, "_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\n");
+    open(&world).unwrap();
+    assert_eq!(rusu::upgrade::abort(&world.project.0), Ok("aborted: the project's copy of the engine is unchanged".to_string()));
+    assert!(!world.project.0.join(rusu::upgrade::WORKSPACE).exists());
+    assert_eq!(text(&world.project.0, "_rusu/docs/MANUAL.md"), "zero\none\ntwo\nthree\n");
+    assert_eq!(recorded(&world.project.0), "0.1.0");
+    assert_eq!(rusu::upgrade::abort(&world.project.0), Err(Error::Upgrade("no upgrade is open".to_string())));
+}
+
+#[test]
+fn refuses_a_command_older_than_the_new_version() {
+    let world = world();
+    assert_eq!(
+        rusu::upgrade::open(&world.project.0, Version::parse("0.1.0")),
+        Err(Error::OldBinary("0.1.0".to_string(), "0.2.0".to_string()))
+    );
+    assert_eq!(recorded(&world.project.0), "0.1.0");
+}

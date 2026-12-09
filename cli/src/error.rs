@@ -12,6 +12,8 @@ pub enum Error {
     NoRepository(String),
     Installed(String),
     NoEngine(String, String, String),
+    OldBinary(String, String),
+    Upgrade(String),
 }
 
 impl fmt::Display for Error {
@@ -27,6 +29,8 @@ impl fmt::Display for Error {
             Error::NoRepository(folder) => write!(f, "{folder} is not the top folder of a git repository"),
             Error::Installed(version) => write!(f, "the project already holds Rusu {version}: an upgrade brings it to a newer version"),
             Error::NoEngine(source, version, folder) => write!(f, "the source {source} holds no {folder} at version {version}"),
+            Error::OldBinary(binary, newest) => write!(f, "this command is {binary}, older than version {newest}: run `rusu self update`"),
+            Error::Upgrade(cause) => write!(f, "{cause}"),
         }
     }
 }

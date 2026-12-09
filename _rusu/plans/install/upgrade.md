@@ -4,19 +4,29 @@ Part of [install](README.md).
 
 ## Scope
 
-Bringing a project from the version it records to a newer one: the two diffs, the two situations, the merge an agent makes, and the new record. Finding out that a newer version exists belongs to [versions.md](versions.md).
+Bringing a project from the version it records to a newer one: the two diffs, the two situations, the workspace, the merge an agent makes, and the new record. Finding out that a newer version exists belongs to [versions.md](versions.md).
 
 A project may edit its copy of the engine. An upgrade that overwrites the copy destroys those edits. The manuals of the engine depend on each other, so an edit in one file can bear on a file that neither side touched.
 
-## What exists
-
-To be filled in.
-
-## What is missing
-
-The command that produces the two diffs. The command that overwrites an untouched copy. The upgrade report an agent merges from. The write of the new record.
-
 ## Approach
+
+### The commands
+
+- **`rusu upgrade`** brings the project to the newest version of the source. It finishes alone when the project's copy is untouched, and it opens a workspace when it is not.
+- **`rusu upgrade --finish`** swaps the merged engine in and writes the record.
+- **`rusu upgrade --abort`** removes the workspace and leaves the project as it is.
+
+The binary knows where each part of the engine sits in a version. So a binary older than the new version refuses the upgrade and names `rusu self update`.
+
+No command commits. The agent commits the swap and the record together.
+
+### What an upgrade covers
+
+The engine folders are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, and an upgrade covers them whole.
+
+A root file is covered only when the source changed it between the two versions. The hook files hold a project's own keys beside the engine's entries, so compared whole they always differ. A root file the source left alone stays as the project holds it.
+
+Files that tools leave in the scripts folder, such as a virtual environment, are no part of the copy. An upgrade neither compares nor removes them.
 
 ### The two diffs
 
@@ -25,16 +35,37 @@ Both diffs start at the old version, which is the source at the version the proj
 - **The source's diff** runs from the old version to the new version of the source.
 - **The project's diff** runs from the old version to the engine files in the project.
 
-Both name a file in one way, so a file reads the same on either side.
+Each comes with its commits, because a diff says what changed and a commit says why. The project's commits run from the point of the last upgrade, which is the commit that last changed the record.
+
+Two files that differ only in their line endings count as the same, because git may check a project out with other line endings than the source has.
 
 ### The two situations
 
-- **Untouched.** The project's diff is empty. Every engine file is overwritten with the new version, and no agent is needed.
-- **Edited.** The project's diff holds any change, even in one file. No file is overwritten. An agent assesses both diffs whole and merges.
+- **Untouched.** The project's diff is empty. The command swaps the new version in and writes the record, and no agent is needed.
+- **Edited.** The project's diff holds any change, even in one file. The command writes nothing to the project's copy. It opens a workspace, and an agent builds the merged engine there.
+
+Both end in the same step. The command swaps a whole engine in and then writes the record.
+
+### The workspace
+
+The workspace is `_rusu/.upgrade/`. It exists while an upgrade is open, and it ignores itself in git.
+
+- **`old/`, `new/` and `local/`** are the three versions, each whole and laid out as the root of a project. `local/` is the project's copy as it was when the upgrade opened.
+- **`merged/`** starts as a copy of `new/`. The agent builds the merged engine in it.
+- **The two diffs and their commits** are four files beside those folders.
+- **`UPGRADE.md`** is the report the agent works from.
+
+The project's copy stays whole until the swap, so the manuals that steer the agent hold still while it merges. An interrupted upgrade leaves the workspace in place, and `rusu upgrade` then points at it again.
+
+`rusu upgrade --finish` refuses when the project's copy changed after the upgrade opened, because the merge was made against `local/`. A swap that stopped halfway is completed by running the command again.
+
+### The report
+
+`UPGRADE.md` in the workspace has two parts. The first is the upgrade manual of the new version, `_rusu/docs/UPGRADE.md`, which states the world of an upgrade. The second is written by the command and holds the versions, the place of the two diffs, and the files each side changed.
+
+The manual sends the agent to the manual on how to write instructions first, because a merged engine is a set of instructions.
 
 ### The merge
-
-The agent works from an upgrade report, `UPGRADE.md`. The report sends it to the manual on how to write instructions first, because a merged engine is a set of instructions. The report states the world of an upgrade and holds the two diffs of this one.
 
 These hold for a merge.
 
@@ -45,7 +76,7 @@ These hold for a merge.
 
 An edit merges easily when the edit and the change of the source can both hold in the merged engine. The agent makes such a merge without asking.
 
-When an edit does not merge easily, the agent asks the user one question through the question tool. The report holds its words, and the agent copies them unchanged.
+When an edit does not merge easily, the agent asks the user one question through the question tool. The manual holds its words, and the agent copies them unchanged.
 
 - **Header:** `Rusu upgrade`
 - **Question:** This project's copy of Rusu has local changes that conflict with the new version. How should the conflicts be resolved?
@@ -60,12 +91,12 @@ A finished upgrade writes the new version into the record. The commit that chang
 
 ## Steps
 
-No steps yet.
+- [x] The commands, the workspace and the two diffs
+- [x] The upgrade manual of the engine
+- [ ] An upgrade of a real project, merged by an agent from the report
 
 ## Open threads
 
-- How an interrupted upgrade is picked up. Building the merged engine beside the live one, and swapping it in at the end, keeps the live engine whole.
-- The hook files at the root hold a project's own keys beside the engine's entries. Compared whole they always differ.
-- Where the two diffs are held while an agent merges.
 - How a convention that started from a library template learns that its template changed.
 - What a project is told when a new version asks something of its own files.
+- The binary lays out the old version by the layout it knows. A version that moves a folder of the engine has no way to say so.

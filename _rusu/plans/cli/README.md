@@ -15,6 +15,7 @@ Two words stay apart. To update is to replace the binary on a machine with a new
 The cli is a surface. It owns what is particular to a command line: the crate, the dispatch, the release and the way the binary reaches a machine. What a command does belongs to the plan of its concern, and that plan covers the code of the command.
 
 - `rusu upgrade --check` belongs to [install/versions.md](../install/versions.md).
+- `rusu upgrade` belongs to [install/upgrade.md](../install/upgrade.md).
 - `rusu init` belongs to [install/first-install.md](../install/first-install.md).
 - `rusu self update` is particular to the binary and belongs to [self-update.md](self-update.md).
 

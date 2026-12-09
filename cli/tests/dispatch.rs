@@ -27,6 +27,7 @@ fn keeps_the_update_under_self() {
 #[test]
 fn keeps_the_check_under_upgrade() {
     assert!(matches!(run(&["check"]), Err(Error::Usage(_))));
-    assert_eq!(run(&["upgrade"]), Err(Error::Usage(rusu::check::USAGE.to_string())));
+    assert_eq!(run(&["upgrade", "--finish", "extra"]), Err(Error::Usage(rusu::upgrade::USAGE.to_string())));
+    assert_eq!(run(&["upgrade", "--other"]), Err(Error::Usage(rusu::upgrade::USAGE.to_string())));
     assert_eq!(run(&["upgrade", "--check", "extra"]), Err(Error::Usage(rusu::check::USAGE.to_string())));
 }

@@ -21,7 +21,7 @@ The version of the binary is set when it is built. A release passes the version 
 A command is named by what it acts on.
 
 - **The binary itself** sits under `self`, such as `rusu self update`. Its version and its usage are the flags `--version` and `--help`, and `rusu help` prints the usage too.
-- **The life of Rusu in a project** takes a bare verb. There are two, `rusu init` and `rusu upgrade`. Looking for a newer version is `rusu upgrade --check`.
+- **The life of Rusu in a project** takes a bare verb. There are two, `rusu init` and `rusu upgrade`. A stage of an upgrade is a flag of it, such as `rusu upgrade --check` and `rusu upgrade --finish`.
 - **The tooling of the engine** takes a noun for its concern and then a verb, such as `rusu coverage add`.
 
 `rusu --help` lists every command, by what it acts on. A group answers `--help` with its own commands alone, such as `rusu self --help`.
