@@ -5,7 +5,7 @@
     "cli/Cargo.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
     "cli/rustfmt.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
     "cli/src/error.rs": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b",
-    "cli/src/lib.rs": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b",
+    "cli/src/lib.rs": "33d31e12afdba50462d0494a105fd1ae1a3666b73012e52a849f2432ad93c59b",
     "cli/src/main.rs": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f"
   },
   "reaching-a-machine.md": {
