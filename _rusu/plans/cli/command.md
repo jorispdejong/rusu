@@ -14,7 +14,17 @@ The first argument names the command. Every command returns either the text it p
 
 The version of the binary is set when it is built. A release passes the version of its tag through the environment variable `RUSU_VERSION`. A build without that variable reports the placeholder version of the crate, `0.0.0`. So no file is edited to make a release.
 
-`rusu version` prints the version of the binary.
+`rusu --version` prints the version of the binary.
+
+### The names of commands
+
+A command is named by what it acts on.
+
+- **The binary itself** sits under `self`, such as `rusu self update`. Its version and its usage are the flags `--version` and `--help`, and `rusu help` prints the usage too.
+- **The life of Rusu in a project** takes a bare verb. There are two, `rusu init` and `rusu upgrade`. Looking for a newer version is `rusu upgrade --check`.
+- **The tooling of the engine** takes a noun for its concern and then a verb, such as `rusu coverage add`.
+
+A flag is a whole word behind two dashes, such as `--source`. Agents type the commands, so a short form buys nothing.
 
 Code is formatted with `cargo fmt` at a line width of 200, and `cargo clippy` passes with warnings as errors.
 

@@ -11,7 +11,7 @@ use error::Error;
 
 pub const HOME: &str = "https://github.com/jorispdejong/rusu";
 
-pub const USAGE: &str = "usage: rusu <command>\n\ncommands:\n  version            print the version of this command\n  update             replace this command with its newest release\n  init [--source <address>]\n                     place the newest version of Rusu in the project of the current folder\n  check [--source <address>]\n                     compare the version the project records with the newest version of the source";
+pub const USAGE: &str = "usage: rusu <command>\n\nthe project of the current folder:\n  init [--source <address>]\n                     place the newest version of Rusu in the project\n  upgrade --check [--source <address>]\n                     compare the version the project records with the newest version of the source\n\nthis command:\n  self update        replace this command with its newest release\n  --version          print the version of this command\n  --help             print this text";
 
 pub fn binary_version() -> &'static str {
     option_env!("RUSU_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))
@@ -22,17 +22,23 @@ pub fn run(args: &[String]) -> Result<String, Error> {
         return Err(Error::Usage(USAGE.to_string()));
     };
     match command.as_str() {
-        "version" | "--version" | "-V" => Ok(format!("rusu {}", binary_version())),
-        "help" | "--help" | "-h" => Ok(USAGE.to_string()),
-        "check" => {
+        "--version" => Ok(format!("rusu {}", binary_version())),
+        "help" | "--help" => Ok(USAGE.to_string()),
+        "upgrade" => {
             let start = std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))?;
-            check::run(&start, &args[1..])
+            match args.get(1).map(String::as_str) {
+                Some("--check") => check::run(&start, &args[2..]),
+                _ => Err(Error::Usage(check::USAGE.to_string())),
+            }
         }
         "init" => {
             let project = std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))?;
             init::run(&project, &args[1..])
         }
-        "update" => update::run(&args[1..]),
+        "self" => match args.get(1).map(String::as_str) {
+            Some("update") => update::run(&args[2..]),
+            _ => Err(Error::Usage(update::USAGE.to_string())),
+        },
         other => Err(Error::Usage(format!("unknown command `{other}`\n\n{USAGE}"))),
     }
 }

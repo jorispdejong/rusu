@@ -40,7 +40,7 @@ In PowerShell on Windows:
 irm https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.ps1 | iex
 ```
 
-`rusu update` replaces the binary with its newest release.
+`rusu self update` replaces the binary with its newest release.
 
 ## Changing the engine
 

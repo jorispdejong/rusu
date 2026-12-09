@@ -1,0 +1,31 @@
+use rusu::error::Error;
+
+fn run(args: &[&str]) -> Result<String, Error> {
+    rusu::run(&args.iter().map(|arg| arg.to_string()).collect::<Vec<_>>())
+}
+
+#[test]
+fn prints_the_version_for_the_flag_only() {
+    assert_eq!(run(&["--version"]), Ok(format!("rusu {}", rusu::binary_version())));
+    assert!(matches!(run(&["version"]), Err(Error::Usage(_))));
+}
+
+#[test]
+fn prints_the_usage_for_the_word_and_the_flag() {
+    assert_eq!(run(&["help"]), Ok(rusu::USAGE.to_string()));
+    assert_eq!(run(&["--help"]), Ok(rusu::USAGE.to_string()));
+}
+
+#[test]
+fn keeps_the_update_under_self() {
+    assert!(matches!(run(&["update"]), Err(Error::Usage(_))));
+    assert_eq!(run(&["self"]), Err(Error::Usage(rusu::update::USAGE.to_string())));
+    assert_eq!(run(&["self", "update", "extra"]), Err(Error::Usage(rusu::update::USAGE.to_string())));
+}
+
+#[test]
+fn keeps_the_check_under_upgrade() {
+    assert!(matches!(run(&["check"]), Err(Error::Usage(_))));
+    assert_eq!(run(&["upgrade"]), Err(Error::Usage(rusu::check::USAGE.to_string())));
+    assert_eq!(run(&["upgrade", "--check", "extra"]), Err(Error::Usage(rusu::check::USAGE.to_string())));
+}

@@ -25,7 +25,7 @@ try {
 
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     Move-Item -Force (Join-Path $work "rusu.exe") (Join-Path $dir "rusu.exe")
-    Write-Output "installed $(& (Join-Path $dir 'rusu.exe') version) in $dir"
+    Write-Output "installed $(& (Join-Path $dir 'rusu.exe') --version) in $dir"
 
     $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
     if (-not $userPath) { $userPath = "" }

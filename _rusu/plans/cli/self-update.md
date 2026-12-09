@@ -8,7 +8,7 @@ The command that replaces the binary on a machine with its newest release. Bring
 
 ## Approach
 
-`rusu update` lists the version tags of the Rusu repository and takes the newest. When the binary is already that version, it says so and changes nothing.
+`rusu self update` lists the version tags of the Rusu repository and takes the newest. When the binary is already that version, it says so and changes nothing.
 
 Otherwise it downloads the archive of the machine and `checksums.txt` from the release of that version, into a temporary folder of its own. It verifies the archive against its line in `checksums.txt` and unpacks it. Then it puts the new binary in the place of the running one.
 

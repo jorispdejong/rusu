@@ -8,6 +8,8 @@ use crate::source;
 use crate::version::Version;
 use crate::HOME;
 
+pub const USAGE: &str = "usage: rusu self update";
+
 static RUNS: AtomicU32 = AtomicU32::new(0);
 
 pub struct Plan {
@@ -19,7 +21,7 @@ pub struct Plan {
 
 pub fn run(args: &[String]) -> Result<String, Error> {
     if !args.is_empty() {
-        return Err(Error::Usage("usage: rusu update".to_string()));
+        return Err(Error::Usage(USAGE.to_string()));
     }
     let target = std::env::current_exe().map_err(|cause| Error::Io("the path of this command".to_string(), cause.to_string()))?;
     let current = Version::parse(crate::binary_version()).unwrap_or(Version { major: 0, minor: 0, patch: 0 });

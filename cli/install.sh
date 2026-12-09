@@ -60,7 +60,7 @@ mkdir -p "$dir"
 mv "$work/$binary" "$dir/$binary"
 chmod +x "$dir/$binary"
 
-echo "installed $("$dir/$binary" version) in $dir"
+echo "installed $("$dir/$binary" --version) in $dir"
 case ":$PATH:" in
     *":$dir:"*) ;;
     *) echo "add $dir to the PATH of your shell to run it as rusu" ;;

@@ -101,7 +101,7 @@ fn says_when_the_command_is_older_than_the_project() {
     let same = rusu::version::Version::parse("0.4.0");
     assert_eq!(
         rusu::check::report(&project.0, &[], older),
-        Ok("up to date: 0.4.0\nthis command is 0.3.0, older than the project: run `rusu update`".to_string())
+        Ok("up to date: 0.4.0\nthis command is 0.3.0, older than the project: run `rusu self update`".to_string())
     );
     assert_eq!(rusu::check::report(&project.0, &[], same), Ok("up to date: 0.4.0".to_string()));
 }

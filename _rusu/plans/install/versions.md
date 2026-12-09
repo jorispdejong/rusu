@@ -25,13 +25,13 @@ A command finds the record by walking up from the current folder. A folder with 
 
 ### The check
 
-`rusu check` lists the tags of the source in one git call and takes the newest version among them. It prints one line. The line says the project is up to date, or it names the newer version beside the recorded one. The command writes nothing.
+`rusu upgrade --check` lists the tags of the source in one git call and takes the newest version among them. It prints one line. The line says the project is up to date, or it names the newer version beside the recorded one. The command writes nothing.
 
 `--source <address>` checks another source than the recorded one.
 
 A source without a version tag is refused.
 
-When the binary is older than the version the project records, the check adds a line that says so and names `rusu update`.
+When the binary is older than the version the project records, the check adds a line that says so and names `rusu self update`.
 
 The call to git drops `GIT_DIR` and `GIT_WORK_TREE` from the environment, because a git hook exports them.
 

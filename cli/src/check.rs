@@ -5,6 +5,8 @@ use crate::record;
 use crate::source;
 use crate::version::Version;
 
+pub const USAGE: &str = "usage: rusu upgrade --check [--source <address>]";
+
 pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     report(start, args, Version::parse(crate::binary_version()))
 }
@@ -24,7 +26,7 @@ pub fn report(start: &Path, args: &[String], binary: Option<Version>) -> Result<
 
 pub fn behind(binary: Option<Version>, recorded: Version) -> String {
     match binary {
-        Some(binary) if binary < recorded => format!("\nthis command is {binary}, older than the project: run `rusu update`"),
+        Some(binary) if binary < recorded => format!("\nthis command is {binary}, older than the project: run `rusu self update`"),
         _ => String::new(),
     }
 }
@@ -33,6 +35,6 @@ fn parse_args(args: &[String]) -> Result<Option<String>, Error> {
     match args {
         [] => Ok(None),
         [flag, address] if flag == "--source" => Ok(Some(address.clone())),
-        _ => Err(Error::Usage("usage: rusu check [--source <address>]".to_string())),
+        _ => Err(Error::Usage(USAGE.to_string())),
     }
 }
