@@ -275,24 +275,35 @@
     <text class="s" x="956" y="355">only when an edit does not merge easily</text>
 </svg>
 
-<h3>The upgrade workspace <span>the merged engine is built aside</span></h3>
-<svg viewBox="0 0 1240 330" role="img" aria-label="When any engine file was edited, rusu upgrade opens a workspace inside the project that is never committed. It holds the old version and the new version, each whole, the merged engine, which starts as the new version, and UPGRADE.md. The agent builds in the merged engine. The live engine stays whole and untouched until rusu upgrade --finish swaps the merged engine in. An interrupted upgrade leaves the workspace in place, so the next session picks it up. rusu upgrade --abort removes it.">
-    <rect class="node-on" x="40" y="105" width="210" height="60" rx="10"/><text class="band c" x="145" y="141">rusu upgrade</text>
-    <path class="copy" d="M250 135 L336 135"/><text class="lbl c" x="293" y="122">opens</text>
+<h3>The upgrade workspace <span>what the agent is handed, and where it builds</span></h3>
+<svg viewBox="0 0 1240 440" role="img" aria-label="When any engine file was edited, rusu upgrade opens a workspace inside the project that is never committed. UPGRADE.md is the way in. The two diffs are what the agent merges from, and each comes with its commits, which carry the intent: the source's diff runs from old to new, and the project's diff runs from old to local. The old and the new version are also there whole, as context. The agent builds the merged engine, which starts as the new version. The live engine stays whole until rusu upgrade --finish swaps the merged engine in. An interrupted upgrade leaves the workspace in place. rusu upgrade --abort removes it.">
+    <rect class="node-on" x="30" y="270" width="190" height="60" rx="10"/><text class="band c" x="125" y="306">rusu upgrade</text>
+    <path class="copy" d="M220 300 L296 300"/><text class="lbl c" x="258" y="287">opens</text>
 
-    <rect class="frame" x="340" y="50" width="560" height="230" rx="14"/>
-    <text class="h" x="356" y="40">workspace</text><text class="s" x="460" y="40">in the project, never committed</text>
-    <rect class="project" x="360" y="100" width="140" height="70" rx="8"/><text class="band c" x="430" y="132">old</text><text class="s c" x="430" y="154">whole</text>
-    <rect class="core" x="520" y="100" width="140" height="70" rx="8"/><text class="band c" x="590" y="132">new</text><text class="s c" x="590" y="154">whole</text>
-    <rect class="dev" x="680" y="100" width="200" height="70" rx="8"/><text class="lbl-a c" x="780" y="132" style="font-size:15px">merged</text><text class="s c" x="780" y="154">starts as new</text>
-    <text class="lbl-a c" x="780" y="88">the agent builds here</text>
-    <rect class="node" x="360" y="200" width="520" height="50" rx="8"/><text class="band c" x="620" y="230">UPGRADE.md</text>
+    <rect class="frame" x="300" y="50" width="600" height="320" rx="14"/>
+    <text class="h" x="316" y="40">workspace</text><text class="s" x="420" y="40">in the project, never committed</text>
+    <rect class="node" x="320" y="70" width="560" height="44" rx="8"/><text class="band c" x="600" y="98">UPGRADE.md</text>
 
-    <path class="mold" d="M880 135 L976 135"/><text class="lbl-m c" x="928" y="122">--finish</text>
-    <rect class="core" x="980" y="100" width="240" height="70" rx="8"/><text class="band c" x="1100" y="132">the live engine</text><text class="s c" x="1100" y="154">whole until the swap</text>
+    <rect x="320" y="134" width="270" height="70" rx="35" style="fill:var(--panel);stroke:var(--core-line);stroke-width:3"/>
+    <text class="band c" x="455" y="164">the source's diff</text><text class="s c" x="455" y="186">old &#8594; new, with its commits</text>
+    <rect x="610" y="134" width="270" height="70" rx="35" style="fill:var(--panel);stroke:var(--project-line);stroke-width:3"/>
+    <text class="band c" x="745" y="164">the project's diff</text><text class="s c" x="745" y="186">old &#8594; local, with its commits</text>
 
-    <text class="lbl" x="340" y="308">interrupted: it is still here</text>
-    <text class="lbl" x="700" y="308" style="fill:var(--bad)">--abort removes it</text>
+    <rect class="project" x="320" y="270" width="85" height="60" rx="8"/><text class="band c" x="362" y="306">old</text>
+    <rect class="core" x="415" y="270" width="85" height="60" rx="8"/><text class="band c" x="457" y="306">new</text>
+    <text class="s c" x="410" y="352">each whole, as context</text>
+
+    <path class="walk" d="M455 204 C 470 240, 520 250, 542 274"/>
+    <path class="walk" d="M745 204 C 720 240, 620 240, 582 274"/>
+    <circle class="dev" cx="562" cy="300" r="30"/><text class="t c" x="562" y="305">agent</text>
+    <path class="walk" d="M592 300 L646 300"/>
+    <rect class="dev" x="650" y="270" width="230" height="60" rx="8"/><text class="lbl-a c" x="765" y="296" style="font-size:15px">merged</text><text class="s c" x="765" y="318">starts as new</text>
+
+    <path class="mold" d="M880 300 L976 300"/><text class="lbl-m c" x="928" y="287">--finish</text>
+    <rect class="core" x="980" y="265" width="240" height="70" rx="8"/><text class="band c" x="1100" y="297">the live engine</text><text class="s c" x="1100" y="319">whole until the swap</text>
+
+    <text class="lbl" x="300" y="402">interrupted: it is still here</text>
+    <text class="lbl" x="760" y="402" style="fill:var(--bad)">--abort removes it</text>
 </svg>
 
 <h3>The two diffs</h3>

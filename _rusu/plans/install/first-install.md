@@ -14,7 +14,7 @@ How a project receives Rusu for the first time: the engine files, the record, an
 
 The command clones the source at the tag of that version into a temporary folder of its own, copies from it, and removes it. The clone keeps the line endings of the source.
 
-- **The engine folders** are `_rusu/docs/`, `_rusu/prompts/` and `_rusu/_scripts/`. They belong to the engine alone, so each is replaced whole.
+- **The engine folders** are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, so each is replaced whole.
 - **The root files** are the entry file and the hook files. A project may hold some of its own. An absent one is written. One the project holds with other content is left as it is, and the command names it in what it prints.
 - **The record** is written last, with the source and the version.
 

@@ -12,7 +12,7 @@ Agents carry out an install and an upgrade, and users do not. So the interface i
 
 Rusu is distributed from its git repository. A version is a tag of the form `v1.2.3` on a commit of that repository. The tag is the one home of the version number. A project holds a record that names the source and the version it took.
 
-The manuals and prompts of the engine are copied into a project. The binary that carries out the steps stays outside it.
+The manuals and scripts of the engine are copied into a project. The binary that carries out the steps stays outside it.
 
 An upgrade is built from blocks that each stand alone.
 

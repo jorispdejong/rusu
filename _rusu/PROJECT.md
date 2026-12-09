@@ -16,7 +16,7 @@ Code files should only contain code. Any documentation about the code should be 
 
 ## Edit the engine under `engine/`, never its installed copy
 
-`_rusu/docs/`, `_rusu/prompts/`, `_rusu/_scripts/` and the entry files at the repository root are an installed copy of `engine/`. An install replaces them whole, so an edit made there is lost. A fix to `_rusu/docs/plans/INSTRUCTIONS.md` is made in `engine/docs/plans/INSTRUCTIONS.md`, also when it is one word.
+`_rusu/docs/`, `_rusu/_scripts/` and the entry files at the repository root are an installed copy of `engine/`. An install replaces them whole, so an edit made there is lost. A fix to `_rusu/docs/plans/INSTRUCTIONS.md` is made in `engine/docs/plans/INSTRUCTIONS.md`, also when it is one word.
 
 The engine is installed only when the user asks for it.
 

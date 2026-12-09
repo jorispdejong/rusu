@@ -1,6 +1,6 @@
 # Prompt snippets
 
-Part of [the engine](README.md).
+Part of [the library](README.md).
 
 ## Scope
 
@@ -10,7 +10,7 @@ A user asks an agent for the same kinds of thing again and again, such as a brai
 
 ## What exists
 
-The snippets are single files in the prompts folder of the engine. Each one is a request the user pastes as it is. They cover brainstorming, a handoff, a page of visualizations, an export of knowledge, presenting questions and findings to the user, reflecting on code and on a design, and testing code in Python and in TypeScript.
+The snippets are single files in `library/prompts/`. Each one is a request the user pastes as it is. They cover brainstorming, a handoff, a page of visualizations, an export of knowledge, presenting questions and findings to the user, reflecting on code and on a design, and testing code in Python and in TypeScript.
 
 ## What is missing
 
@@ -26,4 +26,4 @@ No steps yet.
 
 ## Open threads
 
-- Whether the snippets are engine, the same in every project, or templates a project takes from the library.
+- How a project takes a snippet from the library.

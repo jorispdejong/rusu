@@ -15,11 +15,10 @@ The engine is the fixed part of Rusu. It is the same in every project, and a pro
 - **The manual on how to write instructions** lets any agent write or rewrite an instruction of a project well.
 - **The conventions mechanism** gives a project one place for its own instructions and one way to find them.
 - **The project manual** is the one place for the values that differ per project.
-- **The prompt snippets** are requests a user pastes into a session to steer it.
 
-The source of the engine is the `engine/` folder at the repository root. It holds the manuals, the scripts with their tests, the prompt snippets, and a folder that mirrors the root of a project. That last folder is the source of the entry file, the skills and the hooks, because the agent tools look for them at the root.
+The source of the engine is the `engine/` folder at the repository root. It holds the manuals, the scripts with their tests, and a folder that mirrors the root of a project. That last folder is the source of the entry file, the skills and the hooks, because the agent tools look for them at the root.
 
-An install places the manuals in a project as `_rusu/docs/`, the prompt snippets as `_rusu/prompts/` and the scripts as `_rusu/_scripts/`, and places the root files at the root. The underscore marks the scripts as a folder nobody needs to read. A project's own files sit outside those three folders, so an install replaces each of them whole. The project manual, the conventions and the staged-file rules are such files.
+An install places the manuals in a project as `_rusu/docs/` and the scripts as `_rusu/_scripts/`, and places the root files at the root. The underscore marks the scripts as a folder nobody needs to read. A project's own files sit outside those two folders, so an install replaces each of them whole. The project manual, the conventions and the staged-file rules are such files.
 
 A link or a path inside the engine is written for the installed position.
 
@@ -30,11 +29,10 @@ A link or a path inside the engine is written for the installed position.
 - [~] [how-to-write-instructions.md](how-to-write-instructions.md) -> the manual an agent follows when it writes an instruction
 - [~] [conventions.md](conventions.md) -> the one place for a project's own instructions and the way an agent finds them
 - [~] [project-manual.md](project-manual.md) -> the one place for the values of a project, and the files a new project receives to fill it
-- [ ] [prompts.md](prompts.md) -> the snippets a user pastes to steer a session
 
 # Cursor
 
-[project-manual.md](project-manual.md) is next, with the setup manual and the blank project manual a new project receives. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) are next with it. The open work of each is to integrate it into `_rusu/` and to send an agent to it at the right moment. That work ties in with the setup of a new project. [prompts.md](prompts.md) waits on the user's pruning.
+[project-manual.md](project-manual.md) is next, with the setup manual and the blank project manual a new project receives. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) are next with it. The open work of each is to integrate it into `_rusu/` and to send an agent to it at the right moment. That work ties in with the setup of a new project.
 
 # Open threads
 

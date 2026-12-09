@@ -56,7 +56,7 @@ fn source() -> Folder {
     let folder = Folder::new("source");
     git(&folder.0, &["init", "--quiet"]);
     put(&folder.0, "engine/docs/plans/INSTRUCTIONS.md", "old manual\n");
-    put(&folder.0, "engine/prompts/base.md", "prompt\n");
+    put(&folder.0, "library/prompts/base.md", "prompt\n");
     put(&folder.0, "engine/scripts/plans/tool.py", "tool\n");
     put(&folder.0, "engine/root/AGENTS.md", "entry\n");
     put(&folder.0, "engine/root/.claude/settings.json", "{}\n");
@@ -83,7 +83,7 @@ fn places_the_newest_version_and_records_it() {
     let address = source.0.display().to_string();
     assert_eq!(rusu::init::execute(&project.0, &address), Ok(format!("installed: Rusu 0.2.0 from {address}")));
     assert_eq!(text(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md"), "new manual\n");
-    assert_eq!(text(&project.0, "_rusu/prompts/base.md"), "prompt\n");
+    assert!(!project.0.join("_rusu/prompts").exists());
     assert_eq!(text(&project.0, "_rusu/_scripts/plans/tool.py"), "tool\n");
     assert_eq!(text(&project.0, "AGENTS.md"), "entry\n");
     assert_eq!(text(&project.0, ".claude/settings.json"), "{}\n");

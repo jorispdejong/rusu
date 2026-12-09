@@ -5,7 +5,7 @@ use crate::error::Error;
 use crate::record::{self, Record};
 use crate::source;
 
-pub const FOLDERS: [(&str, &str); 3] = [("engine/docs", "_rusu/docs"), ("engine/prompts", "_rusu/prompts"), ("engine/scripts", "_rusu/_scripts")];
+pub const FOLDERS: [(&str, &str); 2] = [("engine/docs", "_rusu/docs"), ("engine/scripts", "_rusu/_scripts")];
 pub const ROOT: &str = "engine/root";
 
 static RUNS: AtomicU32 = AtomicU32::new(0);
