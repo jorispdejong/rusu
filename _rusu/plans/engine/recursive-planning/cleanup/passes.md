@@ -16,6 +16,6 @@ A cleanup pass takes one of these forms, and the agent manual names them in one 
 
 Every edit of a pass preserves behavior. A bug is raised with a reproduction. A reshape follows the rule of [manuals.md](../manuals.md).
 
-A run commits where the project manual says work is committed. Where the project works on task branches, a run has a branch of its own and continues on an unmerged branch of an earlier run. With no such branch and a project where only the user opens one, the run stops and asks the user for it, because without a branch it can commit nothing.
+A run commits where the project's work is committed. Where the project works on task branches, a run has a branch of its own and continues on an unmerged branch of an earlier run. With no such branch and a project where only the user opens one, the run stops and asks the user for it, because without a branch it can commit nothing.
 
 The cleanup skill starts a run when the user types its command. It resolves what the user pointed at and hands over to the run manual. A plan folder as its argument makes that folder the area.

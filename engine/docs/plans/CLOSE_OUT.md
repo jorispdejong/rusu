@@ -2,10 +2,6 @@
 
 [INSTRUCTIONS.md](INSTRUCTIONS.md) lists the steps of ending a session. This manual holds the commands for the commits and the stamp.
 
-## Run the checks
-
-Run the check for every area the change reaches, as [PROJECT.md](../../PROJECT.md) names them. That includes every place that reads what changed, and not only the place that defines it.
-
 ## Commit by named path
 
 ```
@@ -51,7 +47,7 @@ Any drift the report holds is yours to clear, following [drift/CODE.md](drift/CO
 
 ## Push
 
-Push when [PROJECT.md](../../PROJECT.md) says the project pushes, to the remote it names. A project with no remote does not push.
+When the work is pushed, the stamp is pushed with the commits it covers. A clone that receives the commits without their stamp reads them as drift.
 
 ## A sandboxed shell
 

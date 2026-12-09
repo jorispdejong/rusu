@@ -12,7 +12,7 @@ The session states the system an agent works in, and leaves the work to the agen
 
 **Entering.** `AGENTS.md` at the root sends every session to the project manual and to the agent manual. A session that finds a drift report reconciles all of it before anything else, whoever caused it. Then the agent finds the plans of the request, by coverage and by prose. A request that no plan holds is placed in the tree and framed as a new plan. A plan is read together with its folder.
 
-**Leaving.** The tree is true at the moment the agent stops. The plan folders are updated, and the checks of the project pass. The code and the prose are committed by named path. Coverage is stamped as the final commit, and the agent confirms that no drift remains.
+**Leaving.** The tree is true at the moment the agent stops. The plan folders are updated. The code and the prose are committed by named path. Coverage is stamped as the final commit, and the agent confirms that no drift remains.
 
 **Git.** Recursive planning needs a few rules from git, and the session holds them. Every other choice about git is the project's, and its project manual states it.
 

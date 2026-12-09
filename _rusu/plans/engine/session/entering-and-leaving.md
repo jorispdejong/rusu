@@ -23,6 +23,6 @@ An obvious place is taken and reported. An ambiguous place among known candidate
 
 ### Close-out
 
-`CLOSE_OUT.md` holds the commands and the failure cases of the leaving steps: running the checks, committing by named path, stamping coverage last, confirming that no drift remains, and pushing when the project pushes. It also covers a shell that cannot reach the default `uv` cache.
+`CLOSE_OUT.md` holds the commands and the failure cases of the leaving steps: committing by named path, stamping coverage last, confirming that no drift remains, and pushing the stamp with the commits it covers. It also covers a shell that cannot reach the default `uv` cache.
 
 It states no step the agent manual lacks.
