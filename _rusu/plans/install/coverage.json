@@ -1,16 +1,4 @@
 {
-  "command.md": {
-    "cli/.gitignore": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/Cargo.lock": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/Cargo.toml": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/rustfmt.toml": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/src/error.rs": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/src/lib.rs": "1b9271c70858168bf39103084b1fb34256de6054",
-    "cli/src/main.rs": "1b9271c70858168bf39103084b1fb34256de6054"
-  },
-  "release.md": {
-    ".github/workflows/release.yml": "1b9271c70858168bf39103084b1fb34256de6054"
-  },
   "versions.md": {
     "cli/src/check.rs": "1b9271c70858168bf39103084b1fb34256de6054",
     "cli/src/record.rs": "1b9271c70858168bf39103084b1fb34256de6054",
