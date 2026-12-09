@@ -1,6 +1,6 @@
 # Reaching a machine
 
-Part of [install](README.md).
+Part of [the cli](README.md).
 
 ## Scope
 

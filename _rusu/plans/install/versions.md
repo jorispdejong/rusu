@@ -4,7 +4,7 @@ Part of [install](README.md).
 
 ## Scope
 
-What a version of Rusu is, the record a project keeps of the version it holds, and the command that checks for a newer one. Producing a release belongs to [release.md](release.md).
+What a version of Rusu is, the record a project keeps of the version it holds, and the command that checks for a newer one. Producing a release belongs to [release.md](../cli/release.md).
 
 ## Approach
 

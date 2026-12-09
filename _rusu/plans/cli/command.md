@@ -1,10 +1,10 @@
 # Command
 
-Part of [install](README.md).
+Part of [the cli](README.md).
 
 ## Scope
 
-The `rusu` binary: its crate, how it dispatches a command, how it reports an error, and how it knows its own version. What one command does belongs to the plan of that command.
+The `rusu` binary: its crate, how it dispatches a command, how it reports an error, and how it knows its own version. What one command does belongs to the plan of its concern, which [the cli README](README.md) names.
 
 ## Approach
 

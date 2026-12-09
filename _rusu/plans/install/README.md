@@ -6,15 +6,13 @@ A project that is not this repository has no way to receive Rusu. A project that
 
 The files a new project starts with have no source. They are the blank project manual, the setup manual and the blank root plan. [engine/project-manual.md](../engine/project-manual.md) says what the first two are.
 
-The tooling of the engine is Python that runs through `uv`. So every machine that works on a project needs `uv` before it can make a commit.
-
 ## Approach
 
-Agents carry out an install and an upgrade, and users do not. So the interface is a manual an agent reads, and tooling exists only where a step has to be exact.
+Agents carry out an install and an upgrade, and users do not. So the interface is a manual an agent reads. A step that has to be exact is a command of [the cli](../cli/README.md).
 
 Rusu is distributed from its git repository. A version is a tag of the form `v1.2.3` on a commit of that repository. The tag is the one home of the version number. A project holds a record that names the source and the version it took.
 
-The tooling is one binary, `rusu`, written in Rust. A release builds it once per platform and attaches the files to a GitHub release of the tag. The binary lives outside a project, and the manuals and prompts of the engine are copied into it.
+The manuals and prompts of the engine are copied into a project. The binary that carries out the steps stays outside it.
 
 An upgrade is built from blocks that each stand alone.
 
@@ -25,21 +23,17 @@ An upgrade is built from blocks that each stand alone.
 
 # Plans
 
-- [~] [command.md](command.md) -> the `rusu` binary, its crate and how a command is dispatched
 - [x] [versions.md](versions.md) -> what a version is, the record a project keeps, and the check
-- [~] [release.md](release.md) -> the workflow that builds the binary per platform and publishes a release
-- [ ] [reaching-a-machine.md](reaching-a-machine.md) -> how the binary of the right version arrives on every machine that works on a project
 - [ ] [upgrade.md](upgrade.md) -> the two diffs, the two situations and the merge an agent makes
 - [ ] [first-install.md](first-install.md) -> how a project receives Rusu for the first time, with its starter files
 
 # Cursor
 
-[release.md](release.md) waits on a GitHub repository to run in. [reaching-a-machine.md](reaching-a-machine.md) is next, because every later block runs through the binary. [upgrade.md](upgrade.md) holds its design and no code.
+[upgrade.md](upgrade.md) is next. It holds its design, and its commands wait on the way the binary reaches a machine, which [the cli](../cli/README.md) owns. [first-install.md](first-install.md) is framed and not designed.
 
 # Open threads
 
-- Whether the plan folder and the crate folder share one name.
-- The commands of the engine are Python scripts. Their move into the binary, one command at a time, has no order yet.
+No open threads yet.
 
 # Supporting docs
 
