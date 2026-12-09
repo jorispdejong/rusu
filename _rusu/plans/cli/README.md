@@ -17,12 +17,12 @@ The cli is a surface. It owns what is particular to a command line: the crate, t
 # Plans
 
 - [~] [command.md](command.md) -> the crate, how a command is dispatched, and the version of the binary
-- [~] [release.md](release.md) -> the workflow that builds the binary per platform and publishes a release
+- [x] [release.md](release.md) -> the workflow that builds the binary per platform and publishes a release
 - [ ] [reaching-a-machine.md](reaching-a-machine.md) -> how the binary of the right version arrives on every machine that works on a project
 
 # Cursor
 
-[release.md](release.md) waits on a GitHub repository to run in. [reaching-a-machine.md](reaching-a-machine.md) is next, because every command runs through the binary.
+[reaching-a-machine.md](reaching-a-machine.md) is next, because every command runs through the binary.
 
 # Open threads
 

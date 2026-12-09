@@ -25,7 +25,7 @@ A `checksums.txt` lists the SHA-256 of every archive. The release is published o
 ## Steps
 
 - [x] The workflow file
-- [ ] A release run on GitHub
+- [x] A release run on GitHub
 
 ## Open threads
 
