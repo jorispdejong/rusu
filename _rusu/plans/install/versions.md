@@ -1,0 +1,38 @@
+# Versions
+
+Part of [install](README.md).
+
+## Scope
+
+What a version of Rusu is, the record a project keeps of the version it holds, and the command that checks for a newer one. Producing a release belongs to [release.md](release.md).
+
+## Approach
+
+### A version
+
+A version is three numbers, such as `0.4.0`. It is ordered by number and never by text, so `0.10.0` is newer than `0.9.0`. A leading zero, a fourth number and a suffix such as `-beta.1` make a text no version.
+
+In the source, a version is a tag made of `v` and the version, such as `v0.4.0`. Every other tag is ignored.
+
+### The record
+
+A project records what it holds in `_rusu/rusu.toml`. The file has two lines, each a key and a quoted value.
+
+- **`source`** is the address of the Rusu repository, as git reads it. It is a local path or a URL.
+- **`version`** is the version the project took.
+
+A command finds the record by walking up from the current folder. A folder with no record above it is not a project. A line that breaks the format is refused with its line number. The record is written to a sibling temporary file and moved into place.
+
+### The check
+
+`rusu check` lists the tags of the source in one git call and takes the newest version among them. It prints one line. The line says the project is up to date, or it names the newer version beside the recorded one. The command writes nothing.
+
+`--source <address>` checks another source than the recorded one.
+
+A source without a version tag is refused.
+
+The call to git drops `GIT_DIR` and `GIT_WORK_TREE` from the environment, because a git hook exports them.
+
+## Open threads
+
+- Whether an upgrade may target a ref that is no version, such as a branch, and what the record then holds.

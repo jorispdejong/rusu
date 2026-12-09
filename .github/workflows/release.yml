@@ -1,0 +1,85 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            runner: windows-latest
+            name: windows_amd64
+          - target: aarch64-pc-windows-msvc
+            runner: windows-latest
+            name: windows_arm64
+          - target: x86_64-apple-darwin
+            runner: macos-latest
+            name: darwin_amd64
+          - target: aarch64-apple-darwin
+            runner: macos-latest
+            name: darwin_arm64
+          - target: x86_64-unknown-linux-musl
+            runner: ubuntu-latest
+            name: linux_amd64
+          - target: aarch64-unknown-linux-musl
+            runner: ubuntu-latest
+            name: linux_arm64
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version from the tag
+        run: echo "RUSU_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - name: Install the target
+        run: rustup target add ${{ matrix.target }}
+      - name: Install the linker for Linux on arm64
+        if: matrix.target == 'aarch64-unknown-linux-musl'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes gcc-aarch64-linux-gnu
+          echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
+      - name: Test
+        if: matrix.target == 'x86_64-pc-windows-msvc' || matrix.target == 'aarch64-apple-darwin' || matrix.target == 'x86_64-unknown-linux-musl'
+        working-directory: cli
+        run: cargo test --target ${{ matrix.target }}
+      - name: Build
+        working-directory: cli
+        run: cargo build --release --target ${{ matrix.target }}
+      - name: Pack
+        run: |
+          mkdir -p dist
+          binary=rusu
+          if [[ "${{ matrix.name }}" == windows_* ]]; then binary=rusu.exe; fi
+          tar -czf "dist/rusu_${{ matrix.name }}.tar.gz" -C "cli/target/${{ matrix.target }}/release" "$binary"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rusu_${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Write the checksums
+        working-directory: dist
+        run: sha256sum rusu_*.tar.gz > checksums.txt
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes --verify-tag

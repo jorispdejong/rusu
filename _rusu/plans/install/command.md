@@ -1,0 +1,28 @@
+# Command
+
+Part of [install](README.md).
+
+## Scope
+
+The `rusu` binary: its crate, how it dispatches a command, how it reports an error, and how it knows its own version. What one command does belongs to the plan of that command.
+
+## Approach
+
+The binary is one Rust crate in `cli/` at the repository root. It has no dependency beyond the standard library, so it builds without a network and starts fast.
+
+The first argument names the command. Every command returns either the text it prints or an error. The binary prints the text and exits with zero, or prints the error to standard error with the prefix `rusu:` and exits with one. A missing or unknown command prints the usage and counts as an error.
+
+The version of the binary is set when it is built. A release passes the version of its tag through the environment variable `RUSU_VERSION`. A build without that variable reports the placeholder version of the crate, `0.0.0`. So no file is edited to make a release.
+
+`rusu version` prints the version of the binary.
+
+Code is formatted with `cargo fmt` at a line width of 200, and `cargo clippy` passes with warnings as errors.
+
+## Steps
+
+- [x] The crate, the dispatch and the version of the binary
+- [ ] The commands of the engine, moved in from the Python scripts
+
+## Open threads
+
+- Whether the binary calls git as a process for good, or reads a repository through a library.

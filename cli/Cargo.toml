@@ -1,0 +1,15 @@
+[package]
+name = "rusu"
+version = "0.0.0"
+edition = "2021"
+description = "The command of Rusu"
+publish = false
+
+[[bin]]
+name = "rusu"
+path = "src/main.rs"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

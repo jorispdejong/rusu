@@ -5,6 +5,7 @@ Rusu is a repository layout for projects built mostly by AI agents. This reposit
 ## What is where
 
 - **`engine/`** is the source of the engine, the part of Rusu that is the same in every project. It holds the manuals, the scripts, the prompt snippets and, under `engine/root/`, the files a project receives at its root.
+- **`cli/`** is the source of `rusu`, the binary that installs Rusu in a project and upgrades it.
 - **`library/`** holds templates that other projects start their conventions from. It is not the place for a rule this repository follows.
 - **`_rusu/`** runs this repository. `_rusu/docs/`, `_rusu/prompts/`, `_rusu/_scripts/` and the entry files at the repository root are an installed copy of the engine. `_rusu/conventions/` holds the conventions this repository follows. `_rusu/plans/` holds its plans.
 
@@ -45,21 +46,24 @@ Work is committed on `main` directly. The repository has no remote, so nothing i
 
 Python runs through `uv`. `pip install` and a bare `python script.py` are the wrong commands. `uv add` and `uv run` are the right ones.
 
+Rust runs through `cargo`, from `cli/`.
+
 ## Checks
 
 | Area           | Run from          | Command         |
 | -------------- | ----------------- | --------------- |
 | Engine scripts | `engine/scripts/` | `uv run pytest` |
+| The binary     | `cli/`            | `cargo test`, then `cargo clippy --all-targets -- -D warnings` |
 
 The check of an area passes before a session that touched the area ends. The full run of the engine scripts takes several minutes, so a single test file is the faster check while working.
 
 ## Rules at commit time
 
-A commit that stages a Python file under `engine/scripts/` runs `ruff` on it, for import order and format, and stages the rewritten file again. The rules are the `[[staged]]` entries in `_rusu/project.toml`.
+A commit that stages a Python file under `engine/scripts/` runs `ruff` on it, for import order and format, and stages the rewritten file again. A commit that stages a Rust file under `cli/` runs `rustfmt` on it and stages the rewritten file again. The rules are the `[[staged]]` entries in `_rusu/project.toml`.
 
 ## Boundary
 
-The plans cover `engine/` and `library/`. A tracked file in either folder that no plan covers appears in the drift report as uncovered. Everything else in the repository is outside the boundary.
+The plans cover `engine/`, `library/`, `cli/` and `.github/`. A tracked file in one of those folders that no plan covers appears in the drift report as uncovered. Everything else in the repository is outside the boundary.
 
 ## Conventions
 

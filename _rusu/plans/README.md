@@ -22,12 +22,12 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 - [~] [engine/](engine/README.md) -> the part of Rusu that is the same in every project
 - [~] [library/](library/README.md) -> the templates a project starts a convention from
-- [ ] [cli/](cli/README.md) -> the way a project receives the engine and keeps it current
+- [~] [install/](install/README.md) -> the way a project receives Rusu and keeps it current, and the binary that carries it
 - [ ] [website/](website/README.md) -> a public face for Rusu
 
 # Cursor
 
-[cli/](cli/README.md) and [website/](website/README.md) are framed and not designed. Inside [engine/](engine/README.md), the setup of a new project is the open work, together with the conventions and the manual on writing instructions that tie into it. The prompt snippets wait on the user's pruning.
+Inside [install/](install/README.md), the release waits on a GitHub repository, and the way the binary reaches a machine is next. [website/](website/README.md) is framed and not designed. Inside [engine/](engine/README.md), the setup of a new project is the open work, together with the conventions and the manual on writing instructions that tie into it. The prompt snippets wait on the user's pruning.
 
 # Open threads
 

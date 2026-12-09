@@ -24,7 +24,7 @@ A template holds only what is true of any project that uses its language, framew
 
 ## What is missing
 
-A way for a project in use to reach the library, which belongs to [cli/](../cli/README.md). Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker.
+A way for a project in use to reach the library, which belongs to [install/](../install/README.md). Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker.
 
 ## Approach
 

@@ -1,5 +1,7 @@
 {
   "include": [
+    ".github",
+    "cli",
     "engine",
     "library"
   ],

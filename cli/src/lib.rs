@@ -1,0 +1,28 @@
+pub mod check;
+pub mod error;
+pub mod record;
+pub mod source;
+pub mod version;
+
+use error::Error;
+
+pub const USAGE: &str = "usage: rusu <command>\n\ncommands:\n  version            print the version of this command\n  check [--source <address>]\n                     compare the version the project records with the newest version of the source";
+
+pub fn binary_version() -> &'static str {
+    option_env!("RUSU_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))
+}
+
+pub fn run(args: &[String]) -> Result<String, Error> {
+    let Some(command) = args.first() else {
+        return Err(Error::Usage(USAGE.to_string()));
+    };
+    match command.as_str() {
+        "version" | "--version" | "-V" => Ok(format!("rusu {}", binary_version())),
+        "help" | "--help" | "-h" => Ok(USAGE.to_string()),
+        "check" => {
+            let start = std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))?;
+            check::run(&start, &args[1..])
+        }
+        other => Err(Error::Usage(format!("unknown command `{other}`\n\n{USAGE}"))),
+    }
+}

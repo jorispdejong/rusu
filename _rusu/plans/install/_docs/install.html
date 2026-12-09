@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Install</title>
+<style>
+    :root {
+        --bg: #f6f5f1;
+        --ink: #23262b;
+        --muted: #6d7178;
+        --frame: #c9c6bd;
+        --panel: #ffffff;
+        --core: #dbe8f7;
+        --core-line: #3f78b8;
+        --defaults: #dcefdc;
+        --defaults-line: #3d8a4a;
+        --project: #fbe6c8;
+        --project-line: #c07a17;
+        --root: #e9e7e0;
+        --mold: #b0407a;
+        --agent: #6d4fc4;
+        --bad: #c8453b;
+        --person: #24878a;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #17191c;
+            --ink: #e7e8ea;
+            --muted: #9aa0a8;
+            --frame: #3b3f45;
+            --panel: #1f2226;
+            --core: #1e3550;
+            --core-line: #6ea8e6;
+            --defaults: #1f3d25;
+            --defaults-line: #6cc47b;
+            --project: #4a3413;
+            --project-line: #e2a548;
+            --root: #2a2d32;
+            --mold: #e77bb0;
+            --agent: #a78bfa;
+            --bad: #f0685e;
+            --person: #5cc9c4;
+        }
+    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+    svg { display: block; width: 100%; max-width: 1240px; height: auto; margin: 12px auto 56px; }
+    h1, h2 { max-width: 1240px; margin: 32px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; color: var(--muted); font-weight: 600; }
+    .edge { stroke: var(--frame); stroke-width: 2; fill: none; }
+    .edge-on { stroke: var(--mold); stroke-width: 3; fill: none; }
+    .node { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .node-on { fill: var(--panel); stroke: var(--mold); stroke-width: 2.5; }
+    .dot { fill: var(--frame); }
+    .flow { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .c { text-anchor: middle; }
+    .ghost { opacity: 0.4; }
+    .trail { max-width: 1240px; margin: 28px auto 0; padding: 0 20px; box-sizing: border-box; }
+    .st { position: relative; margin-left: 20px; padding: 0 0 34px 44px; border-left: 3px solid var(--frame); }
+    .st:last-child { border-left-color: transparent; }
+    .st .n { position: absolute; left: -19px; top: -4px; width: 34px; height: 34px; border-radius: 50%; background: var(--muted); color: var(--bg); font: 700 16px system-ui, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; }
+    .st h3 { margin: 0; padding: 0; max-width: none; }
+    .st svg { margin: 10px 0 6px; max-width: 1160px; }
+    .st h3 { font-size: 18px; }
+    .st .without { margin: 0; font: 600 14px system-ui, "Segoe UI", sans-serif; color: var(--bad); }
+    .st .without b { font-weight: 700; }
+    .lbl-c { fill: var(--core-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .big { fill: var(--bad); font-size: 30px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    .x { fill: var(--ink); font-size: 12px; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    h3 { max-width: 1240px; margin: 40px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; font-size: 20px; }
+    h3 span { color: var(--muted); font-weight: 400; }
+    .wall { stroke: var(--mold); stroke-width: 2.5; stroke-dasharray: 3 7; fill: none; }
+    .gone { fill: none; stroke: var(--frame); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .frame { fill: none; stroke: var(--frame); stroke-width: 2; stroke-dasharray: 6 5; }
+    .panel { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .g-core { fill: none; stroke: var(--core-line); stroke-width: 1.5; }
+    .g-defaults { fill: none; stroke: var(--defaults-line); stroke-width: 1.5; }
+    .g-project { fill: none; stroke: var(--project-line); stroke-width: 1.5; }
+    .core { fill: var(--core); stroke: var(--core-line); stroke-width: 1.2; }
+    .defaults { fill: var(--defaults); stroke: var(--defaults-line); stroke-width: 1.2; }
+    .project { fill: var(--project); stroke: var(--project-line); stroke-width: 1.2; }
+    .root { fill: var(--root); stroke: var(--frame); stroke-width: 1.5; }
+    .dev { fill: var(--panel); stroke: var(--agent); stroke-width: 2; }
+    .person { fill: var(--panel); stroke: var(--person); stroke-width: 2; }
+    .avoid { fill: var(--panel); stroke: var(--bad); stroke-width: 2; }
+    .walk { fill: none; stroke: var(--agent); stroke-width: 2.5; marker-end: url(#a-walk); }
+    .ask { fill: none; stroke: var(--person); stroke-width: 2.5; marker-end: url(#a-person); }
+    .dead { fill: none; stroke: var(--bad); stroke-width: 2.5; }
+    .thin { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; }
+    .lbl-a { fill: var(--agent); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-t { fill: var(--person); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .split { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+    .t { fill: var(--ink); font-size: 14px; }
+    .h { fill: var(--ink); font-size: 17px; font-weight: 700; }
+    .s { fill: var(--muted); font-size: 13px; font-family: system-ui, "Segoe UI", sans-serif; }
+    .band { fill: var(--ink); font-size: 15px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .copy { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .covers { fill: none; stroke: var(--project-line); stroke-width: 2.5; stroke-dasharray: 7 5; marker-end: url(#a-project); }
+    .mold { fill: none; stroke: var(--mold); stroke-width: 2.5; marker-end: url(#a-mold); }
+    .lbl { fill: var(--muted); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-p { fill: var(--project-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-m { fill: var(--mold); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    nav.set { max-width: 1240px; margin: 20px auto 0; padding: 0 20px 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px system-ui, "Segoe UI", sans-serif; border-bottom: 1px solid var(--frame); }
+    nav.set a { color: var(--muted); text-decoration: none; }
+    nav.set a[aria-current] { color: var(--ink); font-weight: 600; }
+    svg a text { text-decoration: underline; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="a-walk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--agent)"/>
+        </marker>
+        <marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--person)"/>
+        </marker>
+        <marker id="a-project" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--project-line)"/>
+        </marker>
+        <marker id="a-mold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--mold)"/>
+        </marker>
+        <marker id="a-defaults" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--defaults-line)"/>
+        </marker>
+    </defs>
+</svg>
+<nav class="set"><a href="../../_docs/index.html">Rusu</a><a href="../../engine/recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../../engine/session/_docs/session.html">Session</a><a href="../../engine/session/_docs/git.html">Git</a><a href="../../engine/_docs/how-to-write-instructions.html">How to write instructions</a><a href="../../engine/_docs/conventions.html">Conventions</a><a href="../../engine/_docs/project-manual.html">PROJECT.md</a><a href="install.html" aria-current="page">Install</a></nav>
+<h1>Install</h1>
+<h2>Upgrade</h2>
+
+<h3>The building blocks <span>on two timelines</span></h3>
+<svg viewBox="0 0 1240 400" role="img" aria-label="Two timelines run side by side. The upper one is Rusu, with its versions 0.3.0, 0.4.0 and later 0.5.0. The lower one is the project. At one moment the project records version 0.3.0 and the point in its own history at which it took that version. After that the project edits engine files. The check compares the version the project records with the newest version of Rusu. The source's diff runs along the Rusu timeline from 0.3.0 to 0.4.0. The project's diff runs from Rusu at 0.3.0 to the engine files in the project now. The upgrade takes the two diffs. When it is done the project records version 0.4.0 and the new point.">
+    <text class="band" x="20" y="96">rusu</text>
+    <path class="copy" d="M120 90 L1210 90"/>
+    <circle cx="300" cy="90" r="9" style="fill:var(--core-line)"/><text class="band c" x="300" y="62">0.3.0</text>
+    <circle cx="1000" cy="90" r="9" style="fill:var(--core-line)"/><text class="band c" x="1000" y="62">0.4.0</text>
+    <circle class="ghost" cx="1150" cy="90" r="9" style="fill:var(--core-line)"/><text class="band c ghost" x="1150" y="62">0.5.0</text>
+    <path d="M300 112 L300 124 L1000 124 L1000 112" style="fill:none;stroke:var(--core-line);stroke-width:2"/>
+    <text class="lbl-c c" x="650" y="146">the source's diff</text>
+
+    <text class="band" x="20" y="326">project</text>
+    <path class="copy" d="M120 320 L1210 320"/>
+    <circle cx="300" cy="320" r="14" style="fill:none;stroke:var(--mold);stroke-width:2.5"/><circle cx="300" cy="320" r="8" style="fill:var(--mold)"/>
+    <text class="s c" x="300" y="356">records 0.3.0</text><text class="s c" x="300" y="374">and the point</text>
+    <circle cx="420" cy="320" r="6" style="fill:var(--project-line)"/>
+    <circle cx="540" cy="320" r="6" style="fill:var(--project-line)"/>
+    <text class="s c" x="480" y="356">edits</text>
+    <circle cx="660" cy="320" r="9" style="fill:var(--project-line)"/>
+    <text class="s c" x="660" y="356">local, now</text>
+    <rect class="gone" x="800" y="296" width="140" height="48" rx="10" style="fill:var(--bg)"/>
+    <text class="band c" x="870" y="326">upgrade</text>
+    <circle cx="1000" cy="320" r="14" style="fill:none;stroke:var(--mold);stroke-width:2.5"/><circle cx="1000" cy="320" r="8" style="fill:var(--mold)"/>
+    <text class="s c" x="1000" y="356">records 0.4.0</text><text class="s c" x="1000" y="374">and the point</text>
+
+    <path class="wall" d="M300 130 L300 302"/>
+    <text class="lbl-m" x="226" y="226">record</text>
+    <path class="wall" d="M1000 130 L1000 302"/>
+    <text class="lbl-m" x="1014" y="226">record</text>
+
+    <path class="covers" d="M312 100 C 430 190, 560 250, 652 312"/>
+    <text class="lbl-p" x="500" y="206">the project's diff</text>
+
+    <rect class="node" x="730" y="188" width="120" height="38" rx="19"/><text class="band c" x="790" y="212">check</text>
+    <path class="edge" d="M836 190 L990 102"/>
+    <path class="edge" d="M750 226 L668 310"/>
+</svg>
+
+<h3>Two situations</h3>
+<svg viewBox="0 0 1240 320" role="img" aria-label="The upgrade forks on one thing: whether the project edited its copy of the engine. When the copy is untouched, the upgrade is mechanical: the command overwrites every file with the new version. When any file was edited, an agent comes in, assesses and merges. Both ways end with the project on the new version.">
+    <rect class="project" x="20" y="125" width="240" height="70" rx="10"/>
+    <text class="band c" x="140" y="156">the project's copy</text>
+    <text class="s c" x="140" y="178">of the engine</text>
+
+    <path class="copy" d="M260 150 C 330 150, 320 80, 396 80"/>
+    <text class="lbl" x="296" y="70">untouched</text>
+    <rect class="core" x="400" y="50" width="440" height="60" rx="10"/>
+    <text class="band c" x="620" y="86">overwrite with the new version</text>
+    <path class="copy" d="M840 80 C 920 80, 900 150, 976 150"/>
+
+    <path class="walk" d="M260 170 C 330 170, 320 240, 396 240"/>
+    <text class="lbl-a" x="266" y="262">any file edited</text>
+    <circle class="dev" cx="430" cy="240" r="30"/><text class="t c" x="430" y="245">agent</text>
+    <path class="walk" d="M462 240 C 500 196, 540 284, 580 240 S 606 214, 626 236"/>
+    <rect class="dev" x="630" y="210" width="210" height="60" rx="10"/>
+    <text class="lbl-a c" x="735" y="246" style="font-size:15px">assess and merge</text>
+    <path class="walk" d="M840 240 C 920 240, 900 170, 976 170"/>
+
+    <rect class="core" x="980" y="125" width="240" height="70" rx="10"/>
+    <text class="band c" x="1100" y="166">on the new version</text>
+</svg>
+
+<h3>The two diffs</h3>
+<svg viewBox="0 0 1240 400" role="img" aria-label="Both diffs start at the old version, which is the source at the version the project records. The source's diff runs from the old version to the new version of the source. The project's diff runs from the old version to the engine files in the project now. Both are written in one naming of paths, so a file reads the same on either side. The record of the point of the last upgrade splits the project's diff in two: what the project already carried when it was last upgraded, and what was edited since. The two diffs are everything the upgrade takes.">
+    <rect class="node-on" x="450" y="30" width="340" height="76" rx="10"/>
+    <text class="h c" x="620" y="62">old version</text>
+    <text class="s c" x="620" y="88">the source at 0.3.0, as the project records</text>
+
+    <rect class="core" x="40" y="300" width="320" height="76" rx="10"/>
+    <text class="h c" x="200" y="332">new version</text>
+    <text class="s c" x="200" y="358">the source at 0.4.0</text>
+
+    <rect class="project" x="880" y="300" width="320" height="76" rx="10"/>
+    <text class="h c" x="1040" y="332">local</text>
+    <text class="s c" x="1040" y="358">the engine files in the project now</text>
+
+    <path class="copy" d="M450 68 C 300 68, 200 90, 200 148"/>
+    <rect x="70" y="152" width="260" height="46" rx="23" style="fill:var(--panel);stroke:var(--core-line);stroke-width:2"/>
+    <text class="band c" x="200" y="181">the source's diff</text>
+    <path class="copy" d="M200 198 L200 296"/>
+
+    <path class="copy" d="M790 68 C 940 68, 1040 90, 1040 148"/>
+    <rect x="910" y="152" width="260" height="46" rx="23" style="fill:var(--panel);stroke:var(--project-line);stroke-width:2"/>
+    <text class="band c" x="1040" y="181">the project's diff</text>
+    <path class="copy" d="M1040 254 L1040 296"/>
+    <rect class="project" x="910" y="212" width="125" height="38" rx="6"/><text class="s c" x="972" y="236">carried before</text>
+    <rect class="project" x="1045" y="212" width="125" height="38" rx="6"/><text class="s c" x="1107" y="236">edited since</text>
+    <path class="wall" d="M1040 204 L1040 258"/>
+    <text class="lbl-m" x="770" y="236">the point of the last upgrade</text>
+    <path d="M990 232 L1030 232" style="fill:none;stroke:var(--mold);stroke-width:2" marker-end="url(#a-mold)" transform="translate(0 -1)"/>
+
+    <rect x="500" y="152" width="240" height="46" rx="23" style="fill:none;stroke:var(--frame);stroke-width:1.5;stroke-dasharray:6 4"/>
+    <text class="s c" x="620" y="180">one naming of paths for both</text>
+    <path class="edge" d="M330 175 L500 175 M740 175 L910 175"/>
+
+    <rect class="gone" x="500" y="312" width="240" height="56" rx="10"/>
+    <text class="band c" x="620" y="346">upgrade</text>
+    <path class="copy" d="M250 198 C 300 300, 400 340, 496 340"/>
+    <path class="copy" d="M930 198 C 880 300, 840 340, 744 340"/>
+</svg>
+
+<h3>What the record holds <span>the version, and the point</span></h3>
+<svg viewBox="0 0 1240 300" role="img" aria-label="A finished upgrade records two things in the project. The version says which state of the source the project was upgraded to. The point says where in the project's own history that happened. Right after an upgrade the engine files in the project can already differ from the source at that version, by what a merge kept. The version alone cannot say that. The point tells what was carried at the upgrade apart from what the project edited after it.">
+    <text class="band" x="20" y="196">project</text>
+    <path class="edge" d="M140 190 L1160 190"/>
+
+    <circle cx="260" cy="190" r="14" style="fill:none;stroke:var(--mold);stroke-width:2.5"/><circle cx="260" cy="190" r="8" style="fill:var(--mold)"/>
+    <text class="s c" x="260" y="230">upgraded</text>
+    <rect class="core" x="170" y="40" width="180" height="34" rx="17"/><text class="band c" x="260" y="62">version 0.3.0</text>
+    <rect class="node-on" x="170" y="84" width="180" height="34" rx="17"/><text class="band c" x="260" y="106">the point</text>
+    <path class="wall" d="M260 122 L260 172"/>
+    <text class="s c" x="260" y="252">files here: 0.3.0 and what a merge kept</text>
+
+    <circle cx="480" cy="190" r="6" style="fill:var(--project-line)"/>
+    <circle cx="640" cy="190" r="6" style="fill:var(--project-line)"/>
+    <circle cx="800" cy="190" r="6" style="fill:var(--project-line)"/>
+    <path d="M440 160 L440 150 L840 150 L840 160" style="fill:none;stroke:var(--project-line);stroke-width:1.5"/>
+    <text class="lbl-p c" x="640" y="138">edited since the point</text>
+
+    <circle cx="1040" cy="190" r="14" style="fill:none;stroke:var(--mold);stroke-width:2.5"/><circle cx="1040" cy="190" r="8" style="fill:var(--mold)"/>
+    <text class="s c" x="1040" y="230">upgraded</text>
+    <rect class="core" x="950" y="40" width="180" height="34" rx="17"/><text class="band c" x="1040" y="62">version 0.4.0</text>
+    <rect class="node-on" x="950" y="84" width="180" height="34" rx="17"/><text class="band c" x="1040" y="106">the point</text>
+    <path class="wall" d="M1040 122 L1040 172"/>
+    <text class="s c" x="1040" y="252">files here: 0.4.0 and what a merge kept</text>
+</svg>
+
+<h3>The box of a merge <span>the world the agent resolves in</span></h3>
+<svg viewBox="0 0 1240 700" role="img" aria-label="The merge drawn as a box, the way the manual on writing instructions draws any manual. The reader is an agent that arrives cold, holding only the upgrade report. The report has two parts: the world of an upgrade, which is the same for every upgrade and comes from the new version, and the facts of this upgrade, which are generated. It sends the agent to the manual on writing instructions first, and to the two diffs. Inside the box is the world: the base, the new version and the local files, each whole, and the two sides with their diffs and commits. One thing always holds: the merged engine is the new version plus what the project carries. Inside the walls the agent moves freely and produces the merged engine. The walls are what always holds: the best possible engine comes first, a clear preference of the user is kept, an edit lands everywhere it reaches, each fact has one home and each term stays fixed, the engine's tests pass, and the text keeps no trace of the merge. An edit that merges easily is simply merged. A gate leads to the user only when an edit does not merge easily, and it carries one question whose words and two answers are fixed in the report: resolve automatically, or review each conflict. Below the box the closing command checks the result, sets the base to the new version and leaves a plain account of what was kept and what was dropped.">
+    <path d="M330 150 L900 150 M900 150 L900 232 M900 292 L900 560 M900 560 L650 560 M520 560 L330 560 M330 560 L330 400 M330 330 L330 150" style="fill:none;stroke:var(--defaults-line);stroke-width:5;stroke-linecap:round"/>
+    <path d="M520 560 L650 560" style="fill:none;stroke:var(--mold);stroke-width:5;stroke-dasharray:10 8;stroke-linecap:round"/>
+    <rect x="346" y="166" width="104" height="28" rx="7" style="fill:var(--panel);stroke:var(--project-line);stroke-width:2"/><text class="band c" x="398" y="185">the world</text>
+    <rect class="project" x="345" y="216" width="100" height="54" rx="8"/><text class="s c" x="395" y="248" style="fill:var(--ink);font-weight:600">base</text>
+    <rect class="project" x="455" y="216" width="100" height="54" rx="8"/><text class="s c" x="505" y="248" style="fill:var(--ink);font-weight:600">new</text>
+    <rect class="project" x="565" y="216" width="100" height="54" rx="8"/><text class="s c" x="615" y="248" style="fill:var(--ink);font-weight:600">local</text>
+    <rect class="node" x="675" y="216" width="100" height="54" rx="8"/><text class="s c" x="725" y="248" style="fill:var(--ink);font-weight:600">source side</text>
+    <rect class="node" x="785" y="216" width="100" height="54" rx="8"/><text class="s c" x="835" y="248" style="fill:var(--ink);font-weight:600">project side</text>
+    <text class="s" x="345" y="290">three versions, each whole, and the two sides</text>
+    <rect x="345" y="306" width="540" height="30" rx="15" style="fill:none;stroke:var(--project-line);stroke-width:1.5;stroke-dasharray:6 4"/><text class="band c" x="615" y="326">merged = new + what the project carries</text>
+    <path class="walk" d="M470 470 C 520 380, 600 400, 640 440 S 660 500, 696 478"/>
+    <circle class="dev" cx="440" cy="480" r="28"/><text class="t c" x="440" y="485">agent</text>
+    <rect class="core" x="700" y="446" width="170" height="60" rx="8"/><text class="band c" x="785" y="481">merged engine</text>
+
+    <rect x="40" y="52" width="113" height="28" rx="7" style="fill:var(--panel);stroke:var(--core-line);stroke-width:2"/><text class="band c" x="96" y="71">the report</text>
+    <rect class="core" x="40" y="92" width="260" height="104" rx="8"/>
+    <text class="band" x="54" y="116">_rusu/UPGRADE.md</text>
+    <rect class="panel" x="54" y="126" width="232" height="26" rx="5"/><text class="s c" x="170" y="144">the world of an upgrade</text>
+    <rect class="panel" x="54" y="158" width="232" height="26" rx="5"/><text class="s c" x="170" y="176">this upgrade, generated</text>
+    <rect class="node" x="40" y="222" width="260" height="30" rx="5"/><text class="s c" x="170" y="242">HOW_TO_WRITE_INSTRUCTIONS.md</text>
+    <text class="s" x="54" y="214">read first</text>
+    <path class="copy" d="M30 196 C 16 210, 16 228, 36 237"/>
+    <rect class="node" x="40" y="262" width="260" height="30" rx="5"/><text class="s c" x="170" y="282">the two diffs</text>
+    <path class="edge" d="M170 292 L184 336"/>
+    <circle class="dev" cx="190" cy="365" r="30" style="stroke-dasharray:5 4"/><text class="t c" x="190" y="370">agent</text>
+    <path class="walk" d="M220 365 L360 365"/>
+    <rect x="130" y="410" width="113" height="28" rx="7" style="fill:var(--panel);stroke:var(--agent);stroke-width:2"/><text class="band c" x="186" y="429">the reader</text>
+
+    <rect x="950" y="190" width="121" height="28" rx="7" style="fill:var(--panel);stroke:var(--person);stroke-width:2"/><text class="band c" x="1010" y="209">who decides</text>
+    <path class="ask" d="M860 262 L926 262"/>
+    <rect class="node" x="930" y="247" width="60" height="30" rx="5"/><text class="t c" x="960" y="267">?</text>
+    <path class="ask" d="M990 262 L1036 262"/>
+    <rect class="person" x="1040" y="245" width="100" height="34" rx="17"/><text class="band c" x="1090" y="267">user</text>
+    <text class="s" x="930" y="302">no easy merge: one fixed question, word for word</text>
+    <rect class="node" x="1148" y="228" width="84" height="26" rx="13"/><text class="s c" x="1190" y="246">automatic</text>
+    <rect class="node" x="1148" y="262" width="84" height="26" rx="13"/><text class="s c" x="1190" y="280">review each</text>
+
+    <path d="M903 420 L930 330 M903 520 L930 646" style="fill:none;stroke:var(--defaults-line);stroke-width:1.5;stroke-dasharray:5 4"/>
+    <rect class="panel" x="930" y="330" width="290" height="316" rx="10"/><text class="band" x="946" y="356">the walls</text>
+    <rect x="946" y="372" width="258" height="32" rx="16" style="fill:none;stroke:var(--defaults-line);stroke-width:1.5"/><text class="band c" x="1075" y="393" style="font-size:13.5px">the best possible engine comes first</text>
+    <rect x="946" y="416" width="258" height="32" rx="16" style="fill:none;stroke:var(--defaults-line);stroke-width:1.5"/><text class="band c" x="1075" y="437" style="font-size:13.5px">a clear preference of the user is kept</text>
+    <rect x="946" y="460" width="258" height="32" rx="16" style="fill:none;stroke:var(--defaults-line);stroke-width:1.5"/><text class="band c" x="1075" y="481" style="font-size:13.5px">an edit lands everywhere it reaches</text>
+    <rect x="946" y="504" width="258" height="32" rx="16" style="fill:none;stroke:var(--defaults-line);stroke-width:1.5"/><text class="band c" x="1075" y="525" style="font-size:13.5px">one home per fact, terms held fixed</text>
+    <rect x="946" y="548" width="258" height="32" rx="16" style="fill:none;stroke:var(--defaults-line);stroke-width:1.5"/><text class="band c" x="1075" y="569" style="font-size:13.5px">the engine's tests pass</text>
+    <rect x="946" y="592" width="258" height="32" rx="16" style="fill:none;stroke:var(--defaults-line);stroke-width:1.5"/><text class="band c" x="1075" y="613" style="font-size:13.5px">no trace of the merge in the text</text>
+
+    <rect class="core" x="525" y="612" width="120" height="36" rx="6"/><text class="band c" x="585" y="635">close</text>
+    <path d="M585 612 L585 570" style="fill:none;stroke:var(--mold);stroke-width:2" marker-end="url(#a-mold)"/>
+    <path class="mold" d="M645 630 L686 630"/>
+    <rect class="node-on" x="690" y="612" width="150" height="36" rx="18"/><text class="band c" x="765" y="635">base = new</text>
+    <text class="s" x="330" y="635">checks the walls it can</text>
+</svg>
+
+<h3>The parts of UPGRADE.md</h3>
+<svg viewBox="0 0 1240 570" role="img" aria-label="The upgrade report designed part by part, as the manual on writing instructions asks. The reader arrives cold holding the report, reads the manual on writing instructions first, and is safe with the report alone. The world holds the base, the new version and the local files, each whole, and two sides that are each a diff with its commits. An upgrade is open, merged or closed. The merged engine is the new version plus what the project carries. The world of an upgrade comes from the new version, the facts of this upgrade are generated and never hand-edited, and a carried edit has one home in the merged engine. The agent decides by default and simply makes an easy merge. A hard one brings one question to the user, with its words and its two answers fixed in the report: resolve automatically, or review each conflict. The rules are that the best possible engine comes first, a clear preference of the user is kept, an edit lands everywhere it reaches, and the text keeps no trace of the merge. It stays true because the engine's tests pass, the closing command checks and then sets the base to the new version, and a plain account says what was kept and what was dropped.">
+    <rect x="40" y="20" width="220" height="34" rx="8" style="fill:var(--panel);stroke:var(--agent);stroke-width:2"/><text class="band c" x="150" y="42">the reader</text>
+    <rect class="node" x="290" y="20" width="300" height="34" rx="17"/><text class="band c" x="440" y="42">arrives cold, holding UPGRADE.md</text>
+    <rect class="node" x="600" y="20" width="341" height="34" rx="17"/><text class="band c" x="770" y="42">reads HOW_TO_WRITE_INSTRUCTIONS first</text>
+    <rect class="node" x="951" y="20" width="250" height="34" rx="17"/><text class="band c" x="1076" y="42">safe with UPGRADE.md alone</text>
+    <rect x="40" y="84" width="220" height="34" rx="8" style="fill:var(--panel);stroke:var(--project-line);stroke-width:2"/><text class="band c" x="150" y="106">the world</text>
+    <rect class="node" x="290" y="84" width="266" height="34" rx="17"/><text class="band c" x="423" y="106">base, new, local, each whole</text>
+    <rect class="node" x="566" y="84" width="358" height="34" rx="17"/><text class="band c" x="745" y="106">two sides, each a diff with its commits</text>
+    <rect class="node" x="934" y="84" width="200" height="34" rx="17"/><text class="band c" x="1034" y="106">open, merged, closed</text>
+    <rect class="node" x="290" y="128" width="358" height="34" rx="17"/><text class="band c" x="469" y="150">merged = new + what the project carries</text>
+    <rect x="40" y="192" width="220" height="34" rx="8" style="fill:var(--panel);stroke:var(--core-line);stroke-width:2"/><text class="band c" x="150" y="214">the home of a fact</text>
+    <rect class="node" x="290" y="192" width="408" height="34" rx="17"/><text class="band c" x="494" y="214">the world of an upgrade: from the new version</text>
+    <rect class="node" x="708" y="192" width="383" height="34" rx="17"/><text class="band c" x="899" y="214">this upgrade: generated, never hand-edited</text>
+    <rect class="node" x="290" y="236" width="432" height="34" rx="17"/><text class="band c" x="506" y="258">a carried edit has one home in the merged engine</text>
+    <rect x="40" y="300" width="220" height="34" rx="8" style="fill:var(--panel);stroke:var(--person);stroke-width:2"/><text class="band c" x="150" y="322">who decides</text>
+    <rect class="node" x="290" y="300" width="200" height="34" rx="17"/><text class="band c" x="390" y="322">the agent by default</text>
+    <rect class="node" x="500" y="300" width="266" height="34" rx="17"/><text class="band c" x="633" y="322">an easy merge is simply made</text>
+    <rect class="node" x="776" y="300" width="408" height="34" rx="17"/><text class="band c" x="980" y="322">a hard one: one fixed question, word for word</text>
+    <rect class="node" x="290" y="344" width="416" height="34" rx="17"/><text class="band c" x="498" y="366">resolve automatically, or review each conflict</text>
+    <rect x="40" y="408" width="220" height="34" rx="8" style="fill:var(--panel);stroke:var(--defaults-line);stroke-width:2"/><text class="band c" x="150" y="430">the rule</text>
+    <rect class="node" x="290" y="408" width="333" height="34" rx="17"/><text class="band c" x="456" y="430">the best possible engine comes first</text>
+    <rect class="node" x="633" y="408" width="349" height="34" rx="17"/><text class="band c" x="807" y="430">a clear preference of the user is kept</text>
+    <rect class="node" x="290" y="452" width="324" height="34" rx="17"/><text class="band c" x="452" y="474">an edit lands everywhere it reaches</text>
+    <rect class="node" x="624" y="452" width="308" height="34" rx="17"/><text class="band c" x="778" y="474">no trace of the merge in the text</text>
+    <rect x="40" y="516" width="220" height="34" rx="8" style="fill:var(--panel);stroke:var(--mold);stroke-width:2"/><text class="band c" x="150" y="538">staying true</text>
+    <rect class="node" x="290" y="516" width="225" height="34" rx="17"/><text class="band c" x="402" y="538">the engine's tests pass</text>
+    <rect class="node" x="525" y="516" width="275" height="34" rx="17"/><text class="band c" x="662" y="538">close checks, then base = new</text>
+    <rect class="node" x="810" y="516" width="399" height="34" rx="17"/><text class="band c" x="1009" y="538">a plain account of what was kept and dropped</text>
+</svg>
+
+<h3>The base after a merge <span>is the new version as the source has it</span></h3>
+<svg viewBox="0 0 1240 320" role="img" aria-label="After a merge the base is the new version of the source, with the hashes of the source's own files, and never the merged files of the project. So what the project still carries after the merge shows as its difference from that new base. The next upgrade reads only the source's changes since the new base and the project's difference from the new base. The old base and the diffs taken against it are never read again. A base taken from the merged files would hide what the project carries, and the next upgrade would overwrite it.">
+    <text class="band" x="20" y="86">project</text>
+    <text class="band" x="20" y="236">source</text>
+
+    <path class="edge ghost" d="M200 230 L620 230"/>
+    <path class="edge-on" d="M620 230 L1040 230"/>
+    <path class="edge ghost" d="M200 80 L620 80"/>
+    <path class="edge" d="M620 80 L1040 80"/>
+
+    <circle class="ghost" cx="200" cy="230" r="9" style="fill:var(--muted)"/>
+    <text class="s c ghost" x="200" y="262">1df8df6</text>
+    <text class="s c ghost" x="200" y="280">old base</text>
+    <path class="thin ghost" d="M200 221 L200 89"/>
+    <circle class="ghost" cx="200" cy="80" r="9" style="fill:var(--project-line)"/>
+    <text class="s ghost" x="214" y="160">edits</text>
+    <text class="s c ghost" x="410" y="160">never read again</text>
+
+    <circle cx="620" cy="230" r="14" style="fill:none;stroke:var(--mold);stroke-width:2.5"/>
+    <circle cx="620" cy="230" r="8" style="fill:var(--mold)"/>
+    <text class="s c" x="620" y="266">9f3e2a1</text>
+    <text class="lbl-m c" x="620" y="286">base after the merge</text>
+    <text class="s c" x="620" y="304">the source's own files</text>
+    <path class="thin" d="M620 214 L620 89"/>
+    <circle cx="620" cy="80" r="9" style="fill:var(--project-line)"/>
+    <text class="lbl-p c" x="620" y="58">merged</text>
+    <text class="lbl" x="634" y="150" style="fill:var(--bad)">what the project still carries</text>
+
+    <circle cx="1040" cy="230" r="9" style="fill:var(--core-line)"/>
+    <text class="s c" x="1040" y="262">c4d5e6f</text>
+    <text class="s c" x="1040" y="280">next version</text>
+    <text class="lbl-c c" x="830" y="218">what the source changed</text>
+    <text class="s c" x="830" y="120">the next upgrade reads only these two</text>
+</svg>
+
+<h3>What each kind of file gets</h3>
+<svg viewBox="0 0 1240 640" role="img" aria-label="The upgrade treats each kind of file in its own way. The engine folders, the entry file and the engine's skills are overwritten when the project edited none of them, and merged by an agent when it did. In the hook files the engine's own entries are swapped and every project key is left alone. A convention is never written by the upgrade: when the template it started from changed, the convention is flagged and an agent rewrites it. The project manual, the staged-file rules and the plans are never written either: the source carries upgrade notes, and an agent carries out the ones added since the base. The merge, the flags and the notes are handed over in an upgrade report that exists while they are open. The engine record takes the new commit and the new hashes.">
+    <rect class="frame" x="20" y="40" width="330" height="580" rx="14"/>
+    <text class="h" x="36" y="30">new</text>
+    <text class="s" x="84" y="30">the source at the target commit</text>
+
+    <rect class="frame" x="830" y="40" width="390" height="580" rx="14"/>
+    <text class="h" x="846" y="30">local</text>
+    <text class="s" x="900" y="30">the project</text>
+
+    <rect class="panel" x="450" y="40" width="300" height="580" rx="14"/>
+    <text class="h c" x="600" y="72">upgrade</text>
+
+    <rect class="core" x="36" y="90" width="298" height="96" rx="8"/>
+    <text class="band" x="50" y="116">engine/</text>
+    <text class="t" x="50" y="142">docs/  prompts/  scripts/</text>
+    <text class="t" x="50" y="166">root/AGENTS.md  root skills</text>
+    <rect class="node" x="466" y="108" width="268" height="60" rx="14"/>
+    <text class="band c" x="600" y="134">overwrite, or</text>
+    <text class="band c" x="600" y="154">an agent merges</text>
+    <rect class="core" x="846" y="90" width="358" height="96" rx="8"/>
+    <text class="t" x="860" y="118">_rusu/docs/  prompts/  _scripts/</text>
+    <text class="t" x="860" y="142">AGENTS.md  .agents/skills/cleanup/</text>
+    <text class="s" x="860" y="168">the engine, with the edits the project carries</text>
+    <path class="copy" d="M334 138 L462 138"/><path class="copy" d="M734 138 L842 138"/>
+
+    <rect class="core" x="36" y="204" width="298" height="76" rx="8"/>
+    <text class="band" x="50" y="230">engine/root/</text>
+    <text class="t" x="50" y="256">hook entries</text>
+    <rect class="node" x="466" y="212" width="268" height="60" rx="14"/>
+    <text class="band c" x="600" y="248">swap the engine's entries</text>
+    <rect class="root" x="846" y="204" width="358" height="76" rx="8"/>
+    <text class="t" x="860" y="228">.claude/settings.json  .codex/hooks.json</text>
+    <rect class="core" x="860" y="240" width="160" height="28" rx="5"/><text class="s c" x="940" y="259">engine entries</text>
+    <rect class="panel" x="1030" y="240" width="160" height="28" rx="5"/><text class="s c" x="1110" y="259">project keys</text>
+    <path class="copy" d="M334 242 L462 242"/><path class="copy" d="M734 242 L856 252"/>
+
+    <rect class="defaults" x="36" y="298" width="298" height="76" rx="8"/>
+    <text class="band" x="50" y="324">library/</text>
+    <text class="t" x="50" y="350">a template that changed</text>
+    <rect class="dev" x="466" y="306" width="268" height="60" rx="14"/>
+    <text class="band c" x="600" y="332">flag the convention</text>
+    <text class="lbl-a c" x="600" y="352">an agent rewrites it</text>
+    <rect class="defaults" x="846" y="298" width="358" height="76" rx="8"/>
+    <text class="band" x="860" y="324">_rusu/conventions/</text>
+    <text class="s" x="860" y="350">the project's text, never written by the upgrade</text>
+    <path class="copy" d="M334 336 L462 336"/><path class="walk" d="M734 336 L842 336"/>
+
+    <rect class="project" x="36" y="392" width="298" height="76" rx="8"/>
+    <text class="band" x="50" y="418">upgrade notes</text>
+    <text class="t" x="50" y="444">those added since base</text>
+    <rect class="dev" x="466" y="400" width="268" height="60" rx="14"/>
+    <text class="band c" x="600" y="426">hand over the notes</text>
+    <text class="lbl-a c" x="600" y="446">an agent carries them out</text>
+    <rect class="project" x="846" y="392" width="358" height="76" rx="8"/>
+    <text class="t" x="860" y="420">_rusu/PROJECT.md  project.toml  plans/</text>
+    <text class="s" x="860" y="446">the project's own, never written by the upgrade</text>
+    <path class="copy" d="M334 430 L462 430"/><path class="walk" d="M734 430 L842 430"/>
+
+    <rect class="dev" x="846" y="486" width="358" height="48" rx="8"/>
+    <text class="t" x="860" y="508">_rusu/UPGRADE.md</text>
+    <text class="s" x="860" y="526">exists while a merge, a flag or a note is open</text>
+    <path class="walk" d="M600 366 C 600 384, 600 384, 600 396" style="marker-end:none"/>
+    <path class="walk" d="M600 460 C 600 510, 700 510, 842 510"/>
+
+    <circle cx="52" cy="578" r="8" style="fill:var(--mold)"/>
+    <text class="t" x="70" y="583">commit 9f3e2a1</text>
+    <rect class="node-on" x="466" y="558" width="268" height="40" rx="20"/><text class="band c" x="600" y="583">record</text>
+    <rect class="node-on" x="846" y="558" width="358" height="40" rx="8"/>
+    <text class="t" x="860" y="583">the record: new version, new point</text>
+    <path class="mold" d="M200 578 L462 578"/><path class="mold" d="M734 578 L842 578"/>
+</svg>
+
+<h3>A convention and its template <span>the same binding as a plan and its code</span></h3>
+<svg viewBox="0 0 1240 260" role="img" aria-label="A convention that started from a library template carries a stamp: the template and the commit at which the convention last took from it. When the template changes between that commit and the new one, the convention is flagged. An agent reads the change to the template, rewrites the convention where the change applies, and the stamp moves to the new commit. The upgrade never writes the convention itself.">
+    <rect class="defaults" x="20" y="30" width="330" height="56" rx="8"/>
+    <text class="t" x="36" y="56">library/python-fastapi.md</text>
+    <text class="s" x="36" y="76">at 1df8df6</text>
+    <rect class="defaults" x="20" y="174" width="330" height="56" rx="8"/>
+    <text class="t" x="36" y="200">library/python-fastapi.md</text>
+    <text class="s" x="36" y="220">at 9f3e2a1</text>
+    <path class="copy" d="M185 86 L185 170"/>
+    <text class="lbl" x="200" y="134">the change</text>
+
+    <rect class="node-on" x="450" y="30" width="300" height="56" rx="28"/>
+    <text class="band c" x="600" y="64">stamp: template at 1df8df6</text>
+    <path class="mold" d="M450 58 L354 58"/>
+    <path class="mold" d="M750 58 C 860 58, 1040 60, 1040 98"/>
+
+    <rect class="dev" x="450" y="174" width="300" height="56" rx="28"/>
+    <text class="lbl-a c" x="600" y="198">an agent reads the change</text>
+    <text class="lbl-a c" x="600" y="218">and rewrites what applies</text>
+    <path class="walk" d="M260 130 C 380 130, 380 202, 446 202"/>
+    <path class="walk" d="M750 202 C 900 202, 1040 200, 1040 162"/>
+
+    <rect class="defaults" x="880" y="102" width="340" height="56" rx="8"/>
+    <text class="t" x="896" y="128">_rusu/conventions/python-fastapi.md</text>
+    <text class="s" x="896" y="148">the project's text</text>
+</svg>
+
+<h3>The new version does the upgrade</h3>
+<svg viewBox="0 0 1240 130" role="img" aria-label="The installed upgrade command only fetches the source at the target commit and starts the upgrade code of that new version. The new version reads the old engine record and writes the project.">
+    <rect class="core" x="20" y="40" width="330" height="56" rx="8"/>
+    <text class="t" x="36" y="66">_rusu/_scripts  upgrade</text>
+    <text class="s" x="36" y="86">installed, old</text>
+    <path class="copy" d="M350 68 L446 68"/>
+    <text class="lbl c" x="398" y="56">fetches</text>
+    <rect class="core" x="450" y="40" width="300" height="56" rx="8"/>
+    <text class="t" x="466" y="66">source at 9f3e2a1</text>
+    <text class="s" x="466" y="86">its upgrade code runs</text>
+    <path class="copy" d="M750 68 L842 68"/>
+    <text class="lbl c" x="796" y="56">writes</text>
+    <rect class="project" x="846" y="40" width="358" height="56" rx="8"/>
+    <text class="t c" x="1025" y="74">the project</text>
+</svg>
+</body>
+</html>

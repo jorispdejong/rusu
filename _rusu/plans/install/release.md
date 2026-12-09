@@ -1,0 +1,28 @@
+# Release
+
+Part of [install](README.md).
+
+## Scope
+
+The workflow that turns a version tag into a published release with one binary per platform. How a binary gets from the release onto a machine belongs to [reaching-a-machine.md](reaching-a-machine.md).
+
+## Approach
+
+Pushing a version tag starts the workflow. A tag that is no version starts nothing.
+
+The workflow builds the binary for Windows, macOS and Linux, each on x86-64 and on arm64. The Linux builds link statically against musl, so one file runs on any distribution. The version of the tag reaches the build as `RUSU_VERSION`, which [command.md](command.md) explains.
+
+The tests run on one target per operating system before its build. A failing test or build stops the whole release.
+
+Each binary is packed alone into `rusu_<os>_<arch>.tar.gz`, with `darwin`, `linux` or `windows` as the system and `amd64` or `arm64` as the chip. The name carries no version, so the address of a file differs between releases only in the tag.
+
+A `checksums.txt` lists the SHA-256 of every archive. The release is published on the tag with the archives and the checksums, and its notes are generated from the commits.
+
+## Steps
+
+- [x] The workflow file
+- [ ] A release run on GitHub
+
+## Open threads
+
+- The macOS binaries are not signed.
