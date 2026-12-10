@@ -31,7 +31,3 @@ The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder
 - [x] The project manual and the staged-file rules as the two homes of a project value
 - [x] The manual on writing the project manual
 - [x] The route that sends an agent to the manual on writing the project manual
-
-## Open threads
-
-- Templates in the library point at the project manual for the command that runs a script, a test account and the tracing settings. Whether such a value lives in the project manual or in the convention itself is open.

@@ -66,7 +66,5 @@ To the engine every convention is of one kind. The project manual is the one fix
 
 ## Open threads
 
-- A no writes nothing, so the fixed line fires again in the next session. A user who wants it to stop tells the agent to remember that. How a no holds beyond one session belongs to [self-maintenance](../self-maintenance/updates.md).
-- An agent asks about a convention whose part of the stack is gone only when it comes across one. What sends an agent to look belongs to [self-maintenance](../self-maintenance/updates.md).
 - How a convention that holds for one area of a project states its scope.
 - What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.

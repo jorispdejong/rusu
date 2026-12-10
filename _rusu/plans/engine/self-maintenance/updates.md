@@ -42,3 +42,6 @@ Remembering has no store of its own. An update is an edit to a file the folder a
 - Whether an agent that is told to remember writes without asking.
 - Whether a remembered thing is always the project's, or one person's preference needs a home that is not committed.
 - The rule against an agent tool's own memory is stated in the manual, which only the subagent reads. The agent that is told to remember reads the entry file, and that file does not state it.
+- Where a project's own value for one kind of work lives, such as the command that runs a script, a test account or the tracing settings. The templates of the library send such a value to the project manual, which settles its home before the project has one.
+- A no to a convention writes nothing, so the question returns in the next session. How a no holds beyond one session is not stated.
+- An agent asks about a convention whose part of the stack is gone only when it comes across one. Nothing sends an agent to look.
