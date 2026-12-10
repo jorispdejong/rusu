@@ -22,7 +22,7 @@ The workspace exists while an upgrade is open. Git ignores it, and nothing in it
 The workspace also holds a diff for each side. A diff says what changed, and its commits say why.
 
 - **The source's diff** runs from `old/` to `new/`. It is `source.diff`, and its commits are in `source-commits.txt`.
-- **The project's diff** runs from `old/` to `local/`. It is `project.diff`, and its commits are in `project-commits.txt`. The commits run from the last upgrade of the project.
+- **The project's diff** runs from `old/` to `local/`. It is `project.diff`, and its commits are in `project-commits.txt`. They come in two groups. One holds the commits since the last upgrade of the project. The other holds the commits from before it, which say why the project made an edit it already carried then.
 
 The engine is the folders `_rusu/docs/` and `_rusu/_scripts/`, and the files at the root of the project that came with it. A root file is part of an upgrade only when the source changed it between the two versions. A hook file such as `.claude/settings.json` holds the project's own entries beside the engine's, so compared whole it always differs. The copies in the workspace hold only the root files the source changed. Every other root file stays as the project holds it.
 
@@ -60,7 +60,7 @@ An answer in the user's own words is yours to interpret. The question is asked a
 ## Before you leave
 
 - **`rusu upgrade --finish` ends the upgrade.** It swaps the merged engine into the project, writes the new version into `_rusu/rusu.toml`, and removes the workspace. A swap that stopped halfway is completed by running the command again.
-- **The swap and the record are one commit.** No command commits, so you make it after `rusu upgrade --finish`. Where the project's own rules say when a commit is made, those rules hold. The commit that changes `_rusu/rusu.toml` marks the point at which the project was upgraded. A later upgrade reads the project's commits from that point on.
+- **The swap and the record are one commit.** No command commits, so you make it after `rusu upgrade --finish`. Where the project's own rules say when a commit is made, those rules hold. The commit that changes `_rusu/rusu.toml` marks the point at which the project was upgraded. A later upgrade splits the project's commits at that point.
 - **The user is told what was kept and what was replaced.** The account is plain and short, and it names an edit by what it does for the user and not by its file.
 - **A session that ends before the merge is done leaves the workspace as it is.** `merged/` holds the work so far. `rusu upgrade` then points the next agent at this file, and that agent goes on from `merged/`.
 - **`rusu upgrade --abort` drops the upgrade.** It removes the workspace and leaves the project's copy of the engine as it is. It is for a user who wants to stop. It refuses while a swap is under way.

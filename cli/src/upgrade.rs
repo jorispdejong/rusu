@@ -15,6 +15,9 @@ pub const USAGE: &str = "usage: rusu upgrade [--check [--source <address>] | --f
 pub const WORKSPACE: &str = "_rusu/.upgrade";
 pub const MANUAL: &str = "_rusu/docs/UPGRADE.md";
 
+pub const SINCE: &str = "Since the last upgrade";
+pub const BEFORE: &str = "Carried from before the last upgrade";
+
 const TARGET: &str = "rusu.toml";
 const SWAPPING: &str = "swapping";
 const LOCAL_STATE: [&str; 4] = [".venv", "__pycache__", ".pytest_cache", ".ruff_cache"];
@@ -254,7 +257,9 @@ fn project_commits(project: &Path, roots: &BTreeSet<String>) -> Result<String, E
         return Ok(String::new());
     }
     let paths: Vec<String> = engine::FOLDERS.iter().map(|(_, folder)| folder.to_string()).chain(roots.iter().cloned()).collect();
-    source::log(project, &format!("{point}..HEAD"), &paths)
+    let since = source::log(project, &format!("{point}..HEAD"), &paths)?;
+    let before = source::log(project, point, &paths)?;
+    Ok(format!("{SINCE}\n\n{}\n\n{BEFORE}\n\n{}\n", since.trim_end(), before.trim_end()))
 }
 
 fn report(new: &Tree, record: &Record, newest: Version, by_source: &[String], by_project: &[String]) -> String {

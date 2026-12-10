@@ -35,7 +35,7 @@ Both diffs start at the old version, which is the source at the version the proj
 - **The source's diff** runs from the old version to the new version of the source.
 - **The project's diff** runs from the old version to the engine files in the project.
 
-Each comes with its commits, because a diff says what changed and a commit says why. The project's commits run from the point of the last upgrade, which is the commit that last changed the record.
+Each comes with its commits, because a diff says what changed and a commit says why. The project's commits come in two groups, split at the point of the last upgrade, which is the commit that last changed the record. The group from before that point says why the project made an edit it already carried then.
 
 Two files that differ only in their line endings count as the same, because git may check a project out with other line endings than the source has.
 

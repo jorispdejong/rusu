@@ -275,5 +275,13 @@ fn takes_the_merged_version_as_the_base_of_the_next_upgrade() {
         "{project_diff}"
     );
     let commits = text(&workspace, "project-commits.txt");
-    assert!(commits.contains("tune the tool") && !commits.contains("start the manual at zero"), "{commits}");
+    let (since, before) = commits.split_once(rusu::upgrade::BEFORE).unwrap();
+    assert!(
+        since.starts_with(rusu::upgrade::SINCE) && since.contains("tune the tool") && !since.contains("start the manual at zero"),
+        "{commits}"
+    );
+    assert!(
+        before.contains("start the manual at zero") && before.contains("upgrade rusu") && !before.contains("tune the tool"),
+        "{commits}"
+    );
 }
