@@ -1,5 +1,6 @@
 {
   "prompts.md": {
+    "library/prompts/cleanup.md": "b46498ae89fbe77611976b78c89efb2eecb6a3d0e8d9427934e1e59dbfcb0e29",
     "library/prompts/present-questions.md": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333",
     "library/prompts/present-to-me.md": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333"
   },

@@ -1,7 +1,7 @@
 {
   "entry-files.md": {
-    "engine/root/.claude/settings.json": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
-    "engine/root/.codex/hooks.json": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/root/.claude/settings.json": "b46498ae89fbe77611976b78c89efb2eecb6a3d0e8d9427934e1e59dbfcb0e29",
+    "engine/root/.codex/hooks.json": "b46498ae89fbe77611976b78c89efb2eecb6a3d0e8d9427934e1e59dbfcb0e29",
     "engine/root/AGENTS.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
   }
 }
