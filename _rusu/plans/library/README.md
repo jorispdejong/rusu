@@ -21,7 +21,7 @@ An index at the top of the library says when a project takes each template. A pr
 
 # Cursor
 
-[reach.md](reach.md) has its index, and its two commands are next. [design-step.md](design-step.md) is framed and not designed. [prompts.md](prompts.md) waits on the user's pruning.
+[reach.md](reach.md) has its index, and its two commands are next. [design-step.md](design-step.md) is framed and not designed. [prompts.md](prompts.md) waits on the way a project takes a snippet.
 
 # Open threads
 

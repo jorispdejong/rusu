@@ -6,15 +6,17 @@ Part of [the library](README.md).
 
 The reusable snippets a user pastes into a session to steer it.
 
-A user asks an agent for the same kinds of thing again and again, such as a brainstorm, a handoff, a reflection on a design or a visualization. Typing the request out each time loses the wording that worked.
+A user asks an agent for the same kinds of thing again and again. Typing the request out each time loses the wording that worked.
 
 ## What exists
 
-The snippets are single files in `library/prompts/`. Each one is a request the user pastes as it is. They cover brainstorming, a handoff, a page of visualizations, an export of knowledge, presenting questions and findings to the user, reflecting on code and on a design, and testing code in Python and in TypeScript.
+The snippets are single files in `library/prompts/`. Each one is a request the user pastes as it is. A snippet is specific to the user who wrote it, so the library holds only the ones that fit any user of Rusu. They cover presenting a matter to the user and walking the user through the questions in `QUESTIONS.md` files.
+
+A project keeps snippets of its own in `_rusu/prompts/`, and the library plays no part in those.
 
 ## What is missing
 
-The snippets are unpruned. The user prunes and rewrites them. Two of them link to a test suite that this repository does not hold.
+The snippet on questions names plan folders of one project.
 
 ## Approach
 
