@@ -41,4 +41,11 @@ The project has no checks.
 
 ## Conventions
 
-The project has no conventions.
+Each line names the moment to read one convention. The project has no conventions.
+
+The conventions follow the stack of the project. Each change below is put to the user as one yes-or-no question through the question tool, and is made only on a yes.
+
+- **A language, framework or tool that no line here names.** Before writing code in it, run `rusu library list`. When a template fits, ask whether to take it, with the templates it needs. `rusu library show <name>` prints a template. When no template fits, ask whether a convention is researched and written, and on a yes read [CREATE_NEW_CONVENTIONS.md](docs/CREATE_NEW_CONVENTIONS.md).
+- **A convention whose part of the stack is gone.** Ask whether to remove it. Its file and its line here go together.
+
+A convention is one file in `conventions/` with one line here. Read [HOW_TO_WRITE_INSTRUCTIONS.md](docs/HOW_TO_WRITE_INSTRUCTIONS.md) before you write one.

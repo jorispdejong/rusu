@@ -25,7 +25,7 @@ A `_docs/` folder inside a plan folder holds material for that one plan and no c
 
 ## What is missing
 
-The fixed line in the Conventions section of a project manual. A manual in the engine that states how a convention is taken from the library, written into a project and removed, with the words of the questions. `CREATE_NEW_CONVENTIONS.md`.
+`CREATE_NEW_CONVENTIONS.md`. The rules of the Conventions section in the project manual of this repository.
 
 ## Approach
 
@@ -33,7 +33,9 @@ A convention reaches a project from a template in the library, from the develope
 
 ### A part of the stack arrives
 
-The Conventions section of a project manual holds one fixed line. It fires before an agent writes code in a language, a framework or a tool that no line of the section names, and it sends the agent to the library. So a missing line is the signal, and it comes before the first code of that part is written.
+The rules on how conventions enter and leave a project are stated in the Conventions section of its project manual, short and in full. Every session reads that file, so they need no manual of their own. The project manual a project starts with carries them.
+
+The section holds one fixed line. It fires before an agent writes code in a language, a framework or a tool that no line of the section names, and it sends the agent to the library. So a missing line is the signal, and it comes before the first code of that part is written.
 
 The agent lists the library through the binary, as [library/reach.md](../library/reach.md) states.
 
@@ -63,12 +65,12 @@ To the engine every convention is of one kind. The project manual is the one fix
 ## Steps
 
 - [x] The flat folder and the lines in the project manual
-- [ ] The fixed line in the project manual a project starts with
-- [ ] The manual on taking, writing and removing a convention, with the questions
+- [x] The rules of the Conventions section in the project manual a project starts with
 - [ ] `CREATE_NEW_CONVENTIONS.md`
 
 ## Open threads
 
-- What a no leaves behind. With no line for that part, the fixed line fires again in the next session.
-- What makes an agent look for a convention whose part of the stack is gone.- How a convention that holds for one area of a project states its scope.
+- A no writes nothing, so the fixed line fires again in the next session. A user who wants it to stop tells the agent to remember that. How an agent remembers is not designed.
+- What makes an agent look for a convention whose part of the stack is gone.
+- How a convention that holds for one area of a project states its scope.
 - What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.
