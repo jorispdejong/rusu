@@ -24,7 +24,7 @@ A value a script reads lives in `_rusu/project.toml` and never in the project ma
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
 
-The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the setup manual. It holds the rules every project starts with as sections, which are the rule against comments in code and the practices for working a plan. Its Checks and Conventions sections say the project has none.
+The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the setup manual. It holds the rules every project starts with as sections, which are the rule against comments in code, the practices for working a plan and the rule for briefing a subagent. Its Checks and Conventions sections say the project has none.
 
 A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
 

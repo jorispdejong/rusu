@@ -35,6 +35,10 @@ A plan with a `TBD` Approach starts with context gathering, research, brainstorm
 - **Each implementation is tested and verified.** When to test is the agent's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The checks of the project are under [Checks](#checks).
 - **A bug fix follows one arc:** reproduce, diagnose, fix, confirm the reproduction is gone.
 
+## Spawning a subagent
+
+A subagent arrives cold and reads the repository itself. Its brief must be neutral and objective and add only what is deliberately written nowhere in the repository. Information in the repository must be pointed to, not repeated. Therefore, the brief is never more than a few sentences. A subagent is spawned because of its outside perspective, so they must not be steered into a particular direction.
+
 ## Checks
 
 The project has no checks.
