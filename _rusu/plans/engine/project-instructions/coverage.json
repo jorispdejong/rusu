@@ -2,6 +2,12 @@
   "conventions.md": {
     "engine/docs/CREATE_NEW_CONVENTIONS.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
   },
+  "project-md.md": {
+    "engine/docs/HOW_TO_WRITE_PROJECT_MD.md": "35abe23fb655ce5ee24b13e8be9bfac2d049d4540936150eff86967848750db1"
+  },
+  "project-setup.md": {
+    "starter-files/PROJECT.md": "35abe23fb655ce5ee24b13e8be9bfac2d049d4540936150eff86967848750db1"
+  },
   "staged-file-rules.md": {
     "engine/scripts/hooks/format_staged.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
     "engine/scripts/hooks/pre-commit": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
