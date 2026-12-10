@@ -35,7 +35,7 @@ A mark says the slice is settled, so it is refused while one of these holds.
 
 - A file of the slice is untracked or has uncommitted changes.
 - Coverage names a file that is gone at `HEAD`.
-- A covered file changed after its stamp.
+- A covered file changed after its stamp, or its stamp names no commit.
 - A plan doc of the slice links to a path that does not exist.
 - A deferral covers the slice.
 
