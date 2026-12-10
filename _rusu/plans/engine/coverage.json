@@ -1,4 +1,7 @@
 {
+  "conventions.md": {
+    "engine/docs/CREATE_NEW_CONVENTIONS.md": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333"
+  },
   "how-to-write-instructions.md": {
     "engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md": "e2faffab0d0a02e45e5d4b2d636eb03cda5719744265e653bec5b80884c56929"
   },
