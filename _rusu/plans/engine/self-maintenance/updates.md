@@ -45,3 +45,5 @@ Remembering has no store of its own. An update is an edit to a file the folder a
 - Where a project's own value for one kind of work lives, such as the command that runs a script, a test account or the tracing settings. The templates of the library send such a value to the project manual, which settles its home before the project has one.
 - A no to a convention writes nothing, so the question returns in the next session. How a no holds beyond one session is not stated.
 - An agent asks about a convention whose part of the stack is gone only when it comes across one. Nothing sends an agent to look.
+- How a convention that holds for one area of a project states its scope.
+- What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.

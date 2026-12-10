@@ -63,8 +63,3 @@ To the engine every convention is of one kind. The project manual is the one fix
 - [x] The flat folder and the lines in the project manual
 - [x] The rules of the Conventions section in the project manual a project starts with
 - [x] `CREATE_NEW_CONVENTIONS.md`
-
-## Open threads
-
-- How a convention that holds for one area of a project states its scope.
-- What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.
