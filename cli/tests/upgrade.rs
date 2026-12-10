@@ -248,3 +248,32 @@ fn refuses_a_command_older_than_the_new_version() {
     );
     assert_eq!(recorded(&world.project.0), "0.1.0");
 }
+
+#[test]
+fn takes_the_merged_version_as_the_base_of_the_next_upgrade() {
+    let world = world();
+    put(&world.project.0, "_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\n");
+    commit(&world.project.0, "start the manual at zero");
+    open(&world).unwrap();
+    let workspace = world.project.0.join(rusu::upgrade::WORKSPACE);
+    put(&workspace, "merged/_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\nfour\n");
+    rusu::upgrade::finish(&world.project.0).unwrap();
+    commit(&world.project.0, "upgrade rusu");
+    put(&world.project.0, "_rusu/_scripts/tool.py", "tool, tuned\n");
+    commit(&world.project.0, "tune the tool");
+
+    put(&world.source.0, "engine/docs/MANUAL.md", "one\ntwo\nthree\nfour\nfive\n");
+    commit(&world.source.0, "add a fifth line");
+    git(&world.source.0, &["tag", "v0.3.0"]);
+    assert!(open(&world).unwrap().starts_with("an upgrade to 0.3.0 is open"));
+    assert_eq!(text(&workspace, "old/_rusu/docs/MANUAL.md"), "one\ntwo\nthree\nfour\n");
+    let source_diff = text(&workspace, "source.diff");
+    assert!(source_diff.contains("+five") && !source_diff.contains("+four"), "{source_diff}");
+    let project_diff = text(&workspace, "project.diff");
+    assert!(
+        project_diff.contains("+zero") && project_diff.contains("+tool, tuned") && !project_diff.contains("four\n+") && !project_diff.contains("+four"),
+        "{project_diff}"
+    );
+    let commits = text(&workspace, "project-commits.txt");
+    assert!(commits.contains("tune the tool") && !commits.contains("start the manual at zero"), "{commits}");
+}
