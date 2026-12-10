@@ -20,10 +20,10 @@
   },
   "manuals.md": {
     "engine/docs/plans/CODE_BINDING.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/docs/plans/INSTRUCTIONS.md": "9f1424ea139b1af303e4df358a2411101dc09803bbc0982a6f1147c6595c28ea",
+    "engine/docs/plans/INSTRUCTIONS.md": "2ed78bb00950bf1c05e8a0f124d323c1f69454208c147b323a66a635b87bf729",
     "engine/docs/plans/files/MEMORY.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
     "engine/docs/plans/files/QUESTIONS.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/docs/plans/files/TEMPLATES.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
+    "engine/docs/plans/files/TEMPLATES.md": "2ed78bb00950bf1c05e8a0f124d323c1f69454208c147b323a66a635b87bf729"
   },
   "plan-search.md": {
     "engine/scripts/plans/find_plans.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
