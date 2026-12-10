@@ -43,12 +43,9 @@ jobs:
         run: echo "RUSU_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - name: Install the target
         run: rustup target add ${{ matrix.target }}
-      - name: Install the linker for Linux on arm64
+      - name: Link Linux on arm64 with the linker of the toolchain
         if: matrix.target == 'aarch64-unknown-linux-musl'
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes gcc-aarch64-linux-gnu
-          echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
+        run: echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld" >> "$GITHUB_ENV"
       - name: Test
         if: matrix.target == 'x86_64-pc-windows-msvc' || matrix.target == 'aarch64-apple-darwin' || matrix.target == 'x86_64-unknown-linux-musl'
         working-directory: cli

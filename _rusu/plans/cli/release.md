@@ -14,7 +14,7 @@ Each build job clones the repository at the tag with git itself. The job that pu
 
 A tag is a version. A tag that is deleted and made again on another commit replaces its release: the workflow removes the release the tag holds before it publishes.
 
-The workflow builds the binary for Windows, macOS and Linux, each on x86-64 and on arm64. The Linux builds link statically against musl, so one file runs on any distribution. The version of the tag reaches the build as `RUSU_VERSION`, which [command.md](command.md) explains.
+The workflow builds the binary for Windows, macOS and Linux, each on x86-64 and on arm64. The Linux builds link statically against musl, so one file runs on any distribution. The arm64 one is built on an x86-64 runner and linked with the linker the Rust toolchain ships, so the job installs no package. The version of the tag reaches the build as `RUSU_VERSION`, which [command.md](command.md) explains.
 
 The tests run on one target per operating system before its build. A failing test or build stops the whole release.
 
