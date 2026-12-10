@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from tests.support import Command, Repo
@@ -131,3 +133,13 @@ def test_subfolder_scope_surfaces_its_own_drift(repo: Repo, boundary: Command, a
     rc = run_cov("_rusu/plans/shell")
     assert rc == 1
     assert "_rusu/plans/shell/: drift in 1 plan" in capsys.readouterr().out
+
+
+def test_lost_stamp_rendered(base: Repo, run_cov: Command) -> None:
+    base.write("_rusu/plans/plan-a/coverage.json", json.dumps({"p.md": {"src/a.py": "0" * 40}}))
+    base.commit("plant a stamp that names no commit")
+    rc = run_cov()
+    assert rc == 1
+    drift = base.drift()
+    assert "- lost stamp src/a.py" in drift
+    assert "00000000 names no commit in this repository" in drift

@@ -1,6 +1,7 @@
 from typing import assert_never
 
-from plans.detector import ChangedFinding, RemovedFinding, Report
+from plans.detector import ChangedFinding, Finding, LostStampFinding, RemovedFinding, Report
+from plans.git import SHORT_SHA_LENGTH
 from plans.history_reads import Commit
 
 _DRIFT_MANUAL = "_rusu/docs/plans/drift/CODE.md"
@@ -31,13 +32,15 @@ def render(report: Report) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def _finding_lines(finding: ChangedFinding | RemovedFinding) -> list[str]:
+def _finding_lines(finding: Finding) -> list[str]:
     if isinstance(finding, ChangedFinding):
         return [f"- changed {finding.rel}", *_commit_lines(finding.commits)]
     if isinstance(finding, RemovedFinding):
         lines = [f"- removed {finding.rel}", *_commit_lines(finding.commits)]
         lines.extend(f"  {step.sha} rename -> {step.dst}" for step in finding.renames)
         return lines
+    if isinstance(finding, LostStampFinding):
+        return [f"- lost stamp {finding.rel}", f"  {finding.stamp[:SHORT_SHA_LENGTH]} names no commit in this repository"]
     assert_never(finding)
 
 

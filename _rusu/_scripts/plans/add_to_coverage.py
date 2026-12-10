@@ -6,7 +6,7 @@ from plans.errors import CoverageError, fail
 from plans.git import SHORT_SHA_LENGTH, git_dirty_files, git_head, git_repo_root, git_tracked_files, git_untracked_files
 from plans.paths import covered_by, posix_relative, resolve_path_arg
 from plans.plan_md import resolve_plan_md
-from plans.tree import COVERAGE_FILENAME, ensure_boundary, print_commit_hint, read_boundary, read_json, reject_plan_tree, write_json
+from plans.tree import COVERAGE_FILENAME, ensure_boundary, print_commit_hint, read_boundary, read_json, reject_rusu_folder, write_json
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -82,7 +82,7 @@ def _resolve_inputs(paths: list[str], repo_root: Path) -> list[str]:
         if not path.exists():
             raise CoverageError(f"path resolves to nothing on disk: {raw}")
         rel = posix_relative(path, repo_root)
-        reject_plan_tree(rel, raw)
+        reject_rusu_folder(rel, raw)
         rels.append(rel)
     return rels
 

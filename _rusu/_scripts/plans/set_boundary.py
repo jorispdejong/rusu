@@ -5,7 +5,7 @@ from pathlib import Path
 from plans.errors import CoverageError, fail
 from plans.git import git_repo_root
 from plans.paths import covered_by, is_within, posix_relative, resolve_path_arg
-from plans.tree import BOUNDARY_FILENAME, PLAN_TREE_DIR, plan_tree, read_boundary, reject_plan_tree, write_boundary
+from plans.tree import BOUNDARY_FILENAME, PLAN_TREE_DIR, plan_tree, read_boundary, reject_rusu_folder, write_boundary
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -59,7 +59,7 @@ def _normalize(raw: str, repo_root: Path) -> str:
     if not is_within(path, repo_root):
         raise CoverageError(f"path is outside the repository: {raw}")
     rel = posix_relative(path, repo_root)
-    reject_plan_tree(rel, raw)
+    reject_rusu_folder(rel, raw)
     return rel
 
 

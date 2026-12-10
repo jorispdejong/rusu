@@ -1,7 +1,11 @@
+import json
+
 import pytest
 
-from plans.detector import ChangedFinding, RemovedFinding, Report
+from plans.detector import ChangedFinding, Finding, LostStampFinding, RemovedFinding, Report
 from tests.support import Command, Detect, Repo
+
+UNKNOWN_COMMIT = "0" * 40
 
 
 @pytest.fixture
@@ -15,7 +19,7 @@ def base(repo: Repo, boundary: Command, add_cov: Command) -> Repo:
     return repo
 
 
-def findings_for(report: Report, md_id: str) -> list[ChangedFinding | RemovedFinding]:
+def findings_for(report: Report, md_id: str) -> list[Finding]:
     return report.by_md.get(md_id, [])
 
 
@@ -195,3 +199,39 @@ def test_md_id_is_root_relative_with_nesting(repo: Repo, boundary: Command, add_
     repo.commit("edit")
     report = detect()
     assert "plan-a/deep/p.md" in report.by_md
+
+
+def test_root_boundary_leaves_the_rusu_folder_out_of_scope(repo: Repo, boundary: Command, add_cov: Command, detect: Detect) -> None:
+    repo.write("src/a.py", "a")
+    repo.write("_rusu/plans/plan-a/p.md", "# p")
+    repo.write("_rusu/PROJECT.md", "# project")
+    repo.write("_rusu/docs/MANUAL.md", "# manual")
+    repo.write("_rusu/conventions/python.md", "# python")
+    repo.commit("init")
+    assert boundary("--include", ".") == 0
+    assert add_cov("_rusu/plans/plan-a/p.md", "src/a.py") == 0
+    report = detect()
+    assert {u.rel for u in report.uncovered} == set()
+
+
+def test_tracked_file_that_git_ignores_is_out_of_scope(base: Repo, add_cov: Command, detect: Detect) -> None:
+    base.write("src/generated/out.py", "out")
+    base.commit("track a generated file")
+    base.write(".gitignore", "src/generated/\n")
+    base.commit("ignore the generated folder")
+    add_cov("_rusu/plans/plan-a/p.md", "src/a.py", "src/b.py")
+    report = detect()
+    assert {u.rel for u in report.uncovered} == set()
+
+
+def test_stamp_that_names_no_commit_is_reported_and_leaves_the_others_judged(base: Repo, add_cov: Command, detect: Detect) -> None:
+    add_cov("_rusu/plans/plan-a/q.md", "src/b.py")
+    base.write("_rusu/plans/plan-a/coverage.json", json.dumps({"p.md": {"src/a.py": UNKNOWN_COMMIT}, "q.md": base.coverage("_rusu/plans/plan-a")["q.md"]}))
+    base.commit("plant a stamp that names no commit")
+    base.write("src/b.py", "b2")
+    base.commit("edit b")
+    report = detect()
+    assert findings_for(report, "plan-a/p.md") == [LostStampFinding("src/a.py", UNKNOWN_COMMIT)]
+    changed = findings_for(report, "plan-a/q.md")
+    assert [finding.rel for finding in changed] == ["src/b.py"]
+    assert isinstance(changed[0], ChangedFinding)

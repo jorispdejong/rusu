@@ -61,12 +61,12 @@ def git_windows(repo_root: Path, shas: set[str]) -> dict[str, Window]:
     known = git_known_commits(repo_root, sorted(shas))
     base = _octopus_base(repo_root, sorted(known))
     if base is None:
-        return {sha: _own_window(repo_root, sha) for sha in shas}
+        return {sha: _own_window(repo_root, sha) for sha in known}
     span = f"{base}..HEAD"
     shared = RangeRead(repo_root, span)
     parent_map = read_range_parents(repo_root, span)
     windows: dict[str, Window] = {}
-    for sha in shas:
+    for sha in known:
         if sha == base:
             windows[sha] = Window(shared, frozenset())
         elif sha in parent_map:

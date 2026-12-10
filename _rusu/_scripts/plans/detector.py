@@ -23,6 +23,15 @@ class RemovedFinding:
 
 
 @dataclass
+class LostStampFinding:
+    rel: str
+    stamp: str
+
+
+Finding = ChangedFinding | RemovedFinding | LostStampFinding
+
+
+@dataclass
 class UncoveredFinding:
     rel: str
     birth: Commit | None
@@ -31,10 +40,10 @@ class UncoveredFinding:
 @dataclass
 class Report:
     scope_rel: str
-    by_md: dict[str, list[ChangedFinding | RemovedFinding]] = field(default_factory=dict)
+    by_md: dict[str, list[Finding]] = field(default_factory=dict)
     uncovered: list[UncoveredFinding] = field(default_factory=list)
 
-    def add(self, md_id: str, finding: ChangedFinding | RemovedFinding) -> None:
+    def add(self, md_id: str, finding: Finding) -> None:
         self.by_md.setdefault(md_id, []).append(finding)
 
     @property
@@ -56,11 +65,15 @@ def build_report(repo_root: Path) -> Report:
         in_include = covered_by(rel, boundary["include"])
         removed = rel not in live
         for md_id in sorted(stamps[rel]):
-            window = windows[stamps[rel][md_id]]
+            stamp = stamps[rel][md_id]
+            window = windows.get(stamp)
             if removed:
-                report.add(md_id, RemovedFinding(rel, window.commits_for(rel), window.rename_trail(rel)))
+                report.add(md_id, RemovedFinding(rel, [], []) if window is None else RemovedFinding(rel, window.commits_for(rel), window.rename_trail(rel)))
                 continue
             if not in_include:
+                continue
+            if window is None:
+                report.add(md_id, LostStampFinding(rel, stamp))
                 continue
             commits = window.commits_for(rel)
             if commits:

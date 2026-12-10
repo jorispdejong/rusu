@@ -10,6 +10,7 @@ The report is grouped by plan `.md` file. Each block lists what is flagged again
 
 - **changed** means a covered file has commits after its stamp. The commits are listed, each with the number of files it touched.
 - **removed** means a covered file is gone. Its history up to its disappearance is listed, with any rename shown.
+- **lost stamp** means a stamp names no commit in the repository, as happens after history is rewritten or in a shallow clone. No commits are listed, because nothing is known about the file since the plan was last checked.
 - **uncovered** means a file inside the boundary that no plan covers, with the commit that introduced it.
 
 A renamed file shows as removed at its old path and uncovered at its new one. Both carry the same commit, which is how the two are matched.
@@ -18,7 +19,7 @@ A renamed file shows as removed at its old path and uncovered at its new one. Bo
 
 Read the plan and the code. Two cases remain.
 
-- **The plan and the code agree.** The coverage is stale. Stamp the changed file again with `add_to_coverage`. Drop a deleted file with `remove_from_coverage`. For a renamed file, drop the old path and add the new one, and first read the old path's history for edits made before the rename.
+- **The plan and the code agree.** The coverage is stale. Stamp the changed file again with `add_to_coverage`. A file with a lost stamp is stamped again the same way, once the whole plan has been read against the whole file. Drop a deleted file with `remove_from_coverage`. For a renamed file, drop the old path and add the new one, and first read the old path's history for edits made before the rename.
 - **The plan and the code disagree.** Decide which side is wrong. Usually the code moved ahead and the plan lags. Sometimes the code regressed. Fix it, then bring the coverage in line. When it is unclear which side is right, raise it in the plan's `QUESTIONS.md`, as [files/QUESTIONS.md](../files/QUESTIONS.md) describes.
 
 ## A file no plan covers

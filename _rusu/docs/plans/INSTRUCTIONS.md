@@ -189,11 +189,12 @@ The file format, an example, how to write the problem statement and how to resum
 
 A plan describes code, and code changes. The moment it does, the plan may be wrong, and a wrong plan reads exactly like a right one. `coverage.json` records, per plan `.md` file, which code files the plan describes and the commit at which the two last agreed. A later commit to one of those files surfaces in `DRIFT.md`, so an agent looks at it and reconciles.
 
+A flag is only as precise as the code is modular. A file that holds several concerns flags every plan that covers it, on every edit. When drift reveals such a file, split it.
+
 1. **`coverage.json` is generated and never hand-edited.** The scripts `add_to_coverage` and `remove_from_coverage` write it, and nothing else does.
 2. **Coverage is stamped last, after the commit.** A stamp records the state at `HEAD`, so a file is committed before it is stamped.
 3. **A plan never lists its own files.** Which files realize a plan is coverage's job.
 4. **A fact lives in the plan whose coverage holds the code that carries it.** Other plans link to that plan instead of restating the fact.
-5. **One concern per file keeps a flag meaningful.** A file holding several concerns flags every plan that covers it, on every edit. When drift reveals such a file, split it.
 
 The reasoning, the detail of these rules and the finished bar for a plan that describes code are in [CODE_BINDING.md](CODE_BINDING.md). Read it before working a plan that describes code.
 

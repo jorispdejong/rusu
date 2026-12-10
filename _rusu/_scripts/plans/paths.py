@@ -2,6 +2,8 @@ from pathlib import Path
 
 from plans.errors import CoverageError
 
+REPO_ROOT_REL = "."
+
 
 def resolve_path_arg(raw: str, repo_root: Path) -> Path:
     path = Path(raw)
@@ -31,4 +33,4 @@ def is_within(path: Path, root: Path) -> bool:
 
 
 def covered_by(rel: str, prefixes: list[str]) -> bool:
-    return any(rel == prefix or rel.startswith(prefix + "/") for prefix in prefixes)
+    return any(prefix == REPO_ROOT_REL or rel == prefix or rel.startswith(prefix + "/") for prefix in prefixes)

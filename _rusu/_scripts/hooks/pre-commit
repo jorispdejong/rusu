@@ -1,5 +1,5 @@
 #!/bin/sh
-hook_marker="recursive-planning-pre-commit-hook"
+hook_marker="rusu-pre-commit-hook"
 
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$repo_root" || exit 0
