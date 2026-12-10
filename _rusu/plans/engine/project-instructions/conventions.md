@@ -10,7 +10,7 @@ The templates a convention can start from belong to [the library](../../library/
 
 A convention says how a part of the repository is built, such as how Python is written, how a screen is designed or how work is tracked. Some conventions reach outside the repository, to a design tool, an issue tracker or the remote.
 
-A convention reaches an agent through [the project manual](project-manual.md), in one of these ways.
+A convention reaches an agent through [the project manual](project-md.md), in one of these ways.
 
 - **Stated in full in the project manual.** Every session reads that file, so the rule is in front of the agent with no link to follow. The rule is a section of its own there. This is for a rule an agent on any work can break, such as how the project uses git.
 - **Behind a line in the project manual.** The convention is one file in the flat folder `_rusu/conventions/`. Its line names the moment to read it and links to the file. This is for a rule that matters only in some work, such as how one framework is used.

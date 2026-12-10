@@ -20,7 +20,7 @@ A template holds only what is true of any project that uses its language, framew
 - A language has a template for its best practices, one for its unit tests and one for its test scripts. A framework template adds to its language template and does not repeat it. It names the templates it adds to at its top.
 - A template names no command of a project. Where it needs one, it links to the project manual.
 - A framework template prescribes no folder layout, because the code tree follows the plan tree. It states its separation rules without folder names.
-- A template is for a choice a project makes, such as a language, a framework or a tool. A rule every project starts with is a section of the project manual a new project receives, which belongs to [engine/project-instructions/project-manual.md](../engine/project-instructions/project-manual.md).
+- A template is for a choice a project makes, such as a language, a framework or a tool. A rule every project starts with is a section of the project manual a new project receives, which belongs to [engine/project-instructions/project-setup.md](../engine/project-instructions/project-setup.md).
 - The best practices template and the test scripts template of each language hold the rule against comments. The one docstring a template requires is that of a tool a model reads in order to call it.
 - A review is a reading of the best practices template, so the library holds no separate review template.
 

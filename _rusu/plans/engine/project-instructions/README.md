@@ -18,13 +18,14 @@ The engine holds no rule of a project. It holds the manuals an agent follows to 
 
 # Plans
 
-- [~] [project-manual.md](project-manual.md) -> the one file every session reads, the manual on writing it, and the files a new project receives to fill it
+- [~] [project-md.md](project-md.md) -> the one file every session reads, what is fixed in it, and the manual on writing it
+- [~] [project-setup.md](project-setup.md) -> the files a new project starts with and the manual that sets it up with the user
 - [~] [conventions.md](conventions.md) -> the rules for one kind of work, and the way an agent finds and changes them
 - [x] [staged-file-rules.md](staged-file-rules.md) -> the formatters and checks of a project that every commit passes through
 
 # Cursor
 
-[project-manual.md](project-manual.md) is next, with the setup manual a new project receives. The open work of [conventions.md](conventions.md) ties in with that setup.
+[project-setup.md](project-setup.md) is next, with the setup manual a new project receives. The open work of [project-md.md](project-md.md) and [conventions.md](conventions.md) ties in with that setup.
 
 # Open threads
 

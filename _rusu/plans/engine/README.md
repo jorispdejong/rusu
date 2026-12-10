@@ -32,7 +32,7 @@ A link or a path inside the engine is written for the installed position.
 
 # Cursor
 
-Inside [project-instructions/](project-instructions/README.md), the project manual is next, with the setup manual a new project receives. Inside [self-maintenance/](self-maintenance/README.md), the manual on writing instructions waits on a moment at which an agent is sent to it. That work ties in with the setup of a new project.
+Inside [project-instructions/](project-instructions/README.md), the setup of a new project is next, with its setup manual. Inside [self-maintenance/](self-maintenance/README.md), the manual on writing instructions waits on a moment at which an agent is sent to it. That work ties in with the setup of a new project.
 
 # Open threads
 

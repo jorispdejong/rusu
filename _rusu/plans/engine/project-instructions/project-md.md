@@ -1,10 +1,10 @@
-# Project manual
+# PROJECT.md
 
 ## What & why
 
-The agent manual is the same in every project, so it names no branch, no command and no tool of one project. Every agent in a project needs that project's rules, checks and conventions, whatever its work. A new project has none of them written down.
+The agent manual is the same in every project, so it names no branch, no command and no tool of one project. Every agent in a project needs that project's rules, checks and conventions, whatever its work.
 
-How a convention lives in a project belongs to [conventions.md](conventions.md).
+How a convention lives in a project belongs to [conventions.md](conventions.md). What a new project starts with, and how it is set up, belongs to [project-setup.md](project-setup.md).
 
 ## Approach
 
@@ -24,20 +24,10 @@ A value a script reads lives in `_rusu/project.toml` and never in the project ma
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
 
-The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the setup manual. It holds the practices for working a plan as a section, which every project starts with. Its Checks and Conventions sections say the project has none.
-
-A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
-
-### The setup of a new project
-
-A new project receives two files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. The other is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project. It also says how to write the answers down. Neither file is part of the engine, because they exist only until a project is set up.
-
 ## Steps
 
 - [x] The project manual and the staged-file rules as the two homes of a project value
 - [x] The manual on writing the project manual
-- [x] The project manual a new project starts with
-- [ ] The setup manual
 - [ ] A moment at which an agent is sent to the manual on writing the project manual
 
 ## Open threads
