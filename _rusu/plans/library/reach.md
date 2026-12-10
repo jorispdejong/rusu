@@ -45,4 +45,4 @@ A test of the binary reads the index of this repository and the files beside it,
 ## Open threads
 
 - Each call clones the source, as `rusu init` does. Whether the binary keeps a clone per version on the machine is open.
-- The prompt snippets have no tables. They enter the index when [prompts.md](prompts.md) is worked.
+- The prompts have no tables. They enter the index when [prompts.md](prompts.md) is worked.

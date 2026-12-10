@@ -15,13 +15,13 @@ The product is these folders.
 - [`cli/`](cli/) is the source of `rusu`, the binary that installs Rusu in a project and upgrades it.
 - [`library/`](library/) holds what a project can start from. [`library/index.toml`](library/index.toml) says when a project takes each template.
     - [`library/conventions/`](library/conventions/) holds templates. A template is a quick way to start one convention of a project.
-    - [`library/prompts/`](library/prompts/) holds prompt snippets a user pastes to steer a session.
+    - [`library/prompts/`](library/prompts/) keeps reusable prompts. A user sends one by naming its file.
 - [`starter-files/`](starter-files/) holds the files a new project starts with, such as its project manual.
 
 The project is these folders.
 
 - [`_rusu/docs/`](_rusu/docs/) and [`_rusu/_scripts/`](_rusu/_scripts/) are the installed copy of the engine. The agents that work in this repository follow this copy.
-- [`_rusu/prompts/`](_rusu/prompts/) holds the prompt snippets this repository took from the library.
+- [`_rusu/prompts/`](_rusu/prompts/) keeps the reusable prompts of this repository.
 - [`_rusu/PROJECT.md`](_rusu/PROJECT.md) is the project manual. It holds what is true of this repository, and it lists the conventions.
 - [`_rusu/conventions/`](_rusu/conventions/) holds the conventions of this repository.
 - [`_rusu/plans/`](_rusu/plans/) holds the plan tree. Its `README.md` is the root plan and the entry point of every session.
