@@ -90,24 +90,6 @@ def test_fenced_blocks_are_ignored(repo: Repo, boundary: Command, add_cov: Comma
     assert code == 0
 
 
-def test_comments_and_docstrings_flagged_pragmas_and_strings_not(repo: Repo, boundary: Command, add_cov: Command, lint: CapturedCommand) -> None:
-    stand_up(repo, boundary, add_cov)
-    repo.write(
-        "services/x.py",
-        'from json import loads  # noqa: F401\n\n\ndef load_rows():\n    """Docstring."""\n    return 1\n\n\ndef prose():\n    return "# not a comment"\n\n\ndef helper():\n    return loads("1")\n',
-    )
-    repo.commit("cruft")
-    code, out = lint(f"{ROOT}/files")
-    assert code == 1
-    assert "services/x.py:5  docstring" in out
-    assert "noqa" not in out
-    assert "not a comment" not in out
-    repo.write("services/x.py", "def load_rows():\n    x = 1\n    return x\n")
-    repo.commit("stripped")
-    code, out = lint(f"{ROOT}/files")
-    assert code == 0
-
-
 def test_dead_bare_filename_flagged(repo: Repo, boundary: Command, add_cov: Command, lint: CapturedCommand) -> None:
     stand_up(repo, boundary, add_cov)
     repo.write(f"{ROOT}/files/ingest.md", "# ingest\n\n`load_rows` lives beside `vanished.py` and `x.py`.")

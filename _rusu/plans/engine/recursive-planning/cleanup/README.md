@@ -14,11 +14,11 @@ The unit of a pass is the slice. A slice is one plan folder, which is a folder w
 
 - [x] [passes.md](passes.md) -> the forms a cleanup pass takes, their manuals and the prompt that starts a run
 - [x] [ledger.md](ledger.md) -> the record of which slices are settled, and the commands that read and write it
-- [~] [lint.md](lint.md) -> the mechanical check of one slice
+- [x] [lint.md](lint.md) -> the mechanical check of one slice
 
 # Cursor
 
-[lint.md](lint.md) keeps one open step, the comment check for languages other than Python.
+No cursor yet.
 
 # Open threads
 

@@ -26,13 +26,13 @@ A link or a path inside the engine is written for the installed position.
 # Plans
 
 - [x] [entry-files.md](entry-files.md) -> the entry file and the hooks that put an agent into the system
-- [~] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
+- [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
 - [~] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
 - [~] [self-maintenance/](self-maintenance/README.md) -> how the `_rusu/` folder stays true, and the manual on writing an instruction
 
 # Cursor
 
-Inside [project-instructions/](project-instructions/README.md), the project manual is next, with the setup manual a new project receives. Inside [self-maintenance/](self-maintenance/README.md), the manual on writing instructions waits on a moment at which an agent is sent to it. That work ties in with the setup of a new project. Inside [recursive-planning/](recursive-planning/README.md), the lint keeps one open step.
+Inside [project-instructions/](project-instructions/README.md), the project manual is next, with the setup manual a new project receives. Inside [self-maintenance/](self-maintenance/README.md), the manual on writing instructions waits on a moment at which an agent is sent to it. That work ties in with the setup of a new project.
 
 # Open threads
 

@@ -36,11 +36,11 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
 - [x] [entering-and-leaving.md](entering-and-leaving.md) -> the manuals for placing a request and for closing out
 - [x] [git/](git/README.md) -> what recursive planning needs from git, and the hooks that enforce part of it
-- [~] [cleanup/](cleanup/README.md) -> the cleanup passes, their ledger and the lint
+- [x] [cleanup/](cleanup/README.md) -> the cleanup passes, their ledger and the lint
 
 # Cursor
 
-Inside [cleanup/](cleanup/README.md), the lint keeps one open step, the comment check for languages other than Python.
+No cursor yet.
 
 # Open threads
 

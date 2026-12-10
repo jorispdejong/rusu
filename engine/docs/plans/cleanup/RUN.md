@@ -45,7 +45,7 @@ uv run doc_lint <plan-folder>                          the mechanical floor of a
 
 `mark_cleaned` refuses a slice while any of these holds: a slice file is uncommitted, coverage names a deleted file, a covered file changed after its stamp, a slice doc has a broken link, or a deferral covers the slice. So the script enforces the close-out order below. `--defer` and `--undefer` apply the user's decision, and a run uses them only when the user asks.
 
-`doc_lint` reports broken links, names the docs assert that match nothing in the code, and comments or docstrings in covered Python files. It reports every docstring, including one a framework requires. It is a floor. It cannot see a false claim about a name that still exists.
+`doc_lint` reports broken links and names the docs assert that match nothing in the code. It is a floor. It cannot see a false claim about a name that still exists.
 
 ## The run
 
@@ -70,7 +70,7 @@ Work the list from top to bottom and stay inside the picked area. One area per r
 
 1. **Read** the slice's docs and covered code, the ancestors' READMEs, the slice's supporting docs, and each relevant rule and convention in [PROJECT.md](../../../PROJECT.md). Read the slice's `MEMORY.md` before touching anything.
 2. **Code pass.** [CODE.md](CODE.md) step 1.
-3. **Reconcile.** [CODE.md](CODE.md) step 2, claim by claim. Run `uv run doc_lint <folder>` and clear each finding. A broken link is fixed. A name the code no longer contains is drift to true up. A comment or docstring in a covered file goes, and its content moves to the plan. A docstring a framework requires to function stays, such as the description a model reads to call a tool. `doc_lint` reports it all the same, and that finding is left. Each claim is still read against the code. A covered file that is gone loses its coverage here. A plan whose code is gone entirely is retired.
+3. **Reconcile.** [CODE.md](CODE.md) step 2, claim by claim. Run `uv run doc_lint <folder>` and clear each finding. A broken link is fixed. A name the code no longer contains is drift to true up. A comment or docstring in a covered file goes, and its content moves to the plan. No command reports one, so it is found by reading the code. A docstring a framework requires to function stays, such as the description a model reads to call a tool. Each claim is still read against the code. A covered file that is gone loses its coverage here. A plan whose code is gone entirely is retired.
 4. **Doc pass.** [plan/](plan/README.md), every phase, over the slice's own docs. The slice also owns two edits to its direct parent: moving a shared rule up into the parent's README, and fixing the parent's marker and cursor for this child. These are the only edits that reach above the picked area. Anything else above it is raised.
 5. **Structure.** [CODE.md](CODE.md) step 3. It compares the plan tree with the code tree. Coverage tracks files, so a plan folder whose code folder was reshaped away still reads healthy, and only this step sees it. "Structure fine" is a real verdict and needs no note. A structure that looks wrong and stays by agreement with the user goes on the mark's note.
 6. **Verify** with the project's check for the touched area. Run it once before the first edit to that area, as a baseline. The bar is that your diff adds no failures. A failure that was already there stays, and the report names it, because fixing it would change behavior. When the check cannot run in this environment, record that as the baseline and say so in the report. A run installs no toolchains.

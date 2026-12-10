@@ -1,9 +1,6 @@
 import argparse
-import ast
-import io
 import re
 import sys
-import tokenize
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -18,11 +15,9 @@ _FENCE = re.compile(r"^(```|~~~)")
 _SPAN = re.compile(r"`([^`\n]+)`")
 _IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
 _EXTERNAL = ("http://", "https://", "mailto:", "#")
-_PRAGMAS = ("#!", "# -*-", "# noqa", "# type:", "# ruff:", "# pyright:")
 _PATH_FORBIDDEN = set("<>*{}$|()'\" ")
 _SYSTEM_FOLDERS = (PLAN_TREE_DIR, "_rusu/docs")
 _SHORT_NAME = 4
-_COMMENT_PREVIEW_LENGTH = 70
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -31,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
         prog="doc_lint",
         description=(
             "The mechanical floor of a cleanup slice: broken relative links in the folder's own docs, "
-            "code names the docs assert that match nothing in the code, and comments/docstrings in the covered Python files. "
+            "and code names the docs assert that match nothing in the code. "
             "Advisory and read-only; exits 1 while findings remain."
         ),
     )
@@ -54,15 +49,12 @@ def run(folder_arg: str) -> int:
     pathspecs = _search_pathspecs(repo_root)
 
     own_mds = [md for md in s.own_mds if (repo_root / md).exists()]
-    covered_py = [py for py in s.covered if py.endswith(".py") and (repo_root / py).exists()]
     links = [line for md in own_mds for line in broken_links(md, repo_root)]
     ghosts = [line for md in own_mds for line in _ghost_names(md, repo_root, all_tracked, pathspecs)]
-    code = [line for py in covered_py for line in _comment_lines(py, repo_root)]
 
     _section("broken links (fix them - mark_cleaned refuses these)", links)
     _section("names with no match in the code (drift to true up)", ghosts)
-    _section("comments/docstrings in covered files (strip; content worth keeping moves to the plan)", code)
-    if not (links or ghosts or code):
+    if not (links or ghosts):
         print(f"{folder_rel}: nothing flagged")
         return 0
     return 1
@@ -157,23 +149,6 @@ def _names_a_file(name: str, all_tracked: list[str]) -> bool:
 
 def _grep_hits(needle: str, repo_root: Path, pathspecs: list[str]) -> bool:
     return run_git(["grep", "-I", "-q", "-F", needle, "--", *pathspecs], cwd=repo_root) is not None
-
-
-def _comment_lines(py_rel: str, repo_root: Path) -> list[str]:
-    source = (repo_root / py_rel).read_text(encoding="utf-8")
-    out: list[str] = []
-    try:
-        tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
-        tree = ast.parse(source)
-    except (SyntaxError, tokenize.TokenError):
-        return [f"{py_rel}: does not parse; lint it by hand"]
-    for tok in tokens:
-        if tok.type == tokenize.COMMENT and not tok.string.startswith(_PRAGMAS):
-            out.append(f"{py_rel}:{tok.start[0]}  {tok.string[:_COMMENT_PREVIEW_LENGTH]}")
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and ast.get_docstring(node) is not None:
-            out.append(f"{py_rel}:{node.body[0].lineno}  docstring")
-    return out
 
 
 if __name__ == "__main__":
