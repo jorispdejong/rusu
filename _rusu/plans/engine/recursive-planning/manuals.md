@@ -40,7 +40,3 @@ A clear, mechanical reshape is the agent's to make. A reshape that is a real dec
 ### Examples
 
 The manuals name no project. Their examples draw on a web application that stores files, with uploads, folders, a trash and a search.
-
-## Open threads
-
-- Whether one concern per file stays a numbered coverage rule in the agent manual or returns to prose.
