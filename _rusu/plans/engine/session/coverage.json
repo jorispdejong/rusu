@@ -6,7 +6,7 @@
   "entry-files.md": {
     "engine/root/.claude/settings.json": "9f1424ea139b1af303e4df358a2411101dc09803bbc0982a6f1147c6595c28ea",
     "engine/root/.codex/hooks.json": "9f1424ea139b1af303e4df358a2411101dc09803bbc0982a6f1147c6595c28ea",
-    "engine/root/AGENTS.md": "e4dd9064a1cef528aaba88d76cfba4e4fb0448a89cd63a205fea461438d27dca"
+    "engine/root/AGENTS.md": "956a2a253e722bc59339a111e34ca1fa2d738d86dbc856579d831814412ce28b"
   },
   "git-hooks.md": {
     "engine/scripts/hooks/__init__.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
