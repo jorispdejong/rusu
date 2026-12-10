@@ -7,7 +7,7 @@
   "upgrade.md": {
     "cli/src/upgrade.rs": "0a9b13911438aa52c2fb041957c0c3066ed48ecc83384a0c5ccf1544227525f0",
     "cli/tests/upgrade.rs": "0a9b13911438aa52c2fb041957c0c3066ed48ecc83384a0c5ccf1544227525f0",
-    "engine/docs/UPGRADE.md": "0a9b13911438aa52c2fb041957c0c3066ed48ecc83384a0c5ccf1544227525f0"
+    "engine/docs/UPGRADE.md": "7439e9171567ae54d391728c58d61214d5a16148fc27c49c0a6fdd0d109b9cc4"
   },
   "versions.md": {
     "cli/src/check.rs": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579",
