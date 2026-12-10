@@ -22,6 +22,8 @@ The manual, and the rule that sends an agent to it.
 
 The `_rusu/` folder is a living system. An agent that becomes aware that the folder needs an update is routed through one manual of the engine from that moment, `SELF_MAINTENANCE.md`. The manual opens by saying that self-maintenance is what keeps Rusu stable and that it is taken seriously.
 
+The rule that sends an agent to the manual lives in the entry file, `AGENTS.md`, because every session reads it. It says in a few sentences that Rusu is a living system, and it names the moments at which an agent reads the manual.
+
 The agent that became aware does not make the update itself. It spawns a subagent that picks up the self-maintenance, and it keeps its own task. It briefs the subagent on what might need updating. The subagent follows the manual on how to write instructions, and its objective is a coherent `_rusu/` system.
 
 An agent becomes aware in these ways.
@@ -44,7 +46,7 @@ No steps yet.
 
 ## Open threads
 
-- Where the rule lives that sends an agent to the manual, since every session has to read it.
+- The words of the rule in the entry file.
 - What the brief holds, since the subagent knows only what the brief says.
 - When the subagent is spawned. A statement an agent's own work makes false is only settled when that work is done.
 - Who puts a question to the user, such as removing a convention. A subagent has no way to ask.
