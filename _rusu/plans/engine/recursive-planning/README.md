@@ -22,6 +22,8 @@ The shape of the tree changes as the work reveals itself. Reshaping it is part o
 
 A cleanup run goes over the tree and its code slice by slice and marks what it settles in a ledger.
 
+Every session enters and leaves the tree the same way. It reconciles any drift first, whoever caused it. It finds the plans of its request, and places a request that no plan holds. It leaves the tree true, with the plan folders updated, the work committed by named path and coverage stamped last. Several agents share one working tree, so a few rules on git hold in every project.
+
 `INSTRUCTIONS.md` in the manuals of the engine carries every rule of the system, and each linked manual adds the detail of one topic.
 
 # Plans
@@ -32,6 +34,8 @@ A cleanup run goes over the tree and its code slice by slice and marks what it s
 - [x] [plan-search.md](plan-search.md) -> the command that maps a request's terms to the plans that cover matching files
 - [x] [manuals.md](manuals.md) -> the agent manual and its linked manuals
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
+- [x] [entering-and-leaving.md](entering-and-leaving.md) -> the manuals for placing a request and for closing out
+- [x] [git/](git/README.md) -> what recursive planning needs from git, and the hooks that enforce part of it
 - [~] [cleanup/](cleanup/README.md) -> the cleanup passes, their ledger and the lint
 
 # Cursor
@@ -45,3 +49,4 @@ No open threads yet.
 # Supporting docs
 
 - To see a plan tree, a plan folder and the binding between a plan and its code, open [recursive-planning.html](_docs/recursive-planning.html) in a browser.
+- To see a session from entering to leaving, open [session.html](_docs/session.html) in a browser.

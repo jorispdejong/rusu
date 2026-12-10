@@ -1,10 +1,10 @@
-# Git
+# Git rules
 
 ## What & why
 
 Several agents share one working tree and one history. A stamp points at a commit, so history that is rewritten turns every stamp on it into drift. A plain commit carries what another agent staged, and a restore reverts uncommitted edits, whoever made them. Every other choice about git differs per project.
 
-The hooks that enforce part of this belong to [git-hooks.md](git-hooks.md).
+The hooks that enforce part of this belong to [hooks.md](hooks.md).
 
 ## Approach
 

@@ -4,7 +4,7 @@
 
 An agent arrives cold and knows nothing of the plan system. It follows a rule it has read, and it skips a manual it judges irrelevant. So a rule that sits only in a linked manual is a rule some agents never see. One manual that held every procedure and every format would weigh on each session with detail it does not need.
 
-The manuals of drift belong to [reconciling.md](reconciling.md), those of a cleanup to [cleanup/](cleanup/README.md), and those of a session to [the session](../session/README.md).
+The manuals of drift belong to [reconciling.md](reconciling.md), those of a cleanup to [cleanup/](cleanup/README.md), those of a session to [entering-and-leaving.md](entering-and-leaving.md), and those of git to [git/](git/README.md).
 
 ## Approach
 

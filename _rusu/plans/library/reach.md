@@ -4,7 +4,7 @@
 
 An agent in a project cannot see the library, because the library sits in the Rusu repository. An agent that could see it would have to open every template to learn which ones fit the project.
 
-What a template holds belongs to [templates.md](templates.md). What an agent does with a template it took belongs to [engine/conventions.md](../engine/conventions.md).
+What a template holds belongs to [templates.md](templates.md). What an agent does with a template it took belongs to [engine/project-instructions/conventions.md](../engine/project-instructions/conventions.md).
 
 ## Approach
 

@@ -10,11 +10,12 @@ When each project invents these for itself, they differ per project and decay wi
 
 The engine is the fixed part of Rusu. It is the same in every project, and a project does not edit it. It has these parts.
 
-- **Recursive planning** stores what a project knows as a tree of plans, binds each plan to the code it describes, and flags a plan when that code changes.
-- **The session** states how an agent enters the project and how it leaves.
-- **The manual on how to write instructions** lets any agent write or rewrite an instruction of a project well.
-- **The conventions mechanism** gives a project one place for its own instructions and one way to find them.
-- **The project manual** is the one place for the values that differ per project.
+- **The entry files** put every agent into the system at the start of a session, whichever agent tool it runs in.
+- **Recursive planning** stores what a project knows as a tree of plans, binds each plan to the code it describes, and flags a plan when that code changes. It also states how a session enters the tree and how it leaves.
+- **The project instructions** give a project one place for its own rules and one way for an agent to find them.
+- **Self-maintenance** keeps the `_rusu/` folder true as the project changes, and holds the manual on writing an instruction well.
+
+The entry file sends an agent to each of the other parts. So an agent reaches the whole engine from the one file its tool loads.
 
 The source of the engine is the `engine/` folder at the repository root. It holds the manuals, the scripts with their tests, and a folder that mirrors the root of a project. That last folder is the source of the entry file, the skills and the hooks, because the agent tools look for them at the root.
 
@@ -24,26 +25,17 @@ A link or a path inside the engine is written for the installed position.
 
 # Plans
 
-- [~] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, and the drift report
-- [~] [session/](session/README.md) -> how an agent enters a project and how it leaves
-- [~] [how-to-write-instructions.md](how-to-write-instructions.md) -> the manual an agent follows when it writes an instruction
-- [~] [conventions.md](conventions.md) -> the one place for a project's own instructions and the way an agent finds them
-- [~] [project-manual.md](project-manual.md) -> the one place for the values of a project, and the files a new project receives to fill it
-- [~] [self-maintenance.md](self-maintenance.md) -> how the `_rusu/` folder of a project stays true and how what a user says outlives the session
+- [x] [entry-files.md](entry-files.md) -> the entry file and the hooks that put an agent into the system
+- [~] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
+- [~] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
+- [~] [self-maintenance/](self-maintenance/README.md) -> how the `_rusu/` folder stays true, and the manual on writing an instruction
 
 # Cursor
 
-[project-manual.md](project-manual.md) is next, with the setup manual a new project receives. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) are next with it. The open work of each is to integrate it into `_rusu/` and to send an agent to it at the right moment. That work ties in with the setup of a new project. [self-maintenance.md](self-maintenance.md) is being designed, and its manual is next.
+Inside [project-instructions/](project-instructions/README.md), the project manual is next, with the setup manual a new project receives. Inside [self-maintenance/](self-maintenance/README.md), the manual on writing instructions waits on a moment at which an agent is sent to it. That work ties in with the setup of a new project. Inside [recursive-planning/](recursive-planning/README.md), the lint keeps one open step.
 
 # Open threads
 
 - The manuals folder of the engine and the plan tree both carry the word plans. One holds the manuals of the plan system and the other holds the plans.
 - The folders inside `engine/` are split by kind of file, and this plan tree is split by part. Which shape the source takes is open.
 - From the source folder, a link to the project manual or the plan tree points at nothing.
-
-# Supporting docs
-
-- To see where the conventions sit beside the plans and the engine, how an agent finds one and where one comes from, open [conventions.html](_docs/conventions.html) in a browser.
-- To see what every session reads and what the project manual holds, open [project-manual.html](_docs/project-manual.html) in a browser.
-- To see how an agent becomes aware that `_rusu/` needs an update and where it is routed, open [self-maintenance.html](_docs/self-maintenance.html) in a browser.
-- To see a manual drawn as a box with walls, open [how-to-write-instructions.html](_docs/how-to-write-instructions.html) in a browser.

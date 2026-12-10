@@ -1,0 +1,18 @@
+{
+  "hooks.md": {
+    "engine/scripts/hooks/__init__.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/scripts/hooks/format_staged.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/scripts/hooks/install_hook.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/scripts/hooks/pre-commit": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/scripts/hooks/project_rules.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/scripts/tests/hooks/__init__.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/scripts/tests/hooks/test_format_staged.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/scripts/tests/hooks/test_install_hook.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/scripts/tests/hooks/test_pre_commit_hook.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
+  },
+  "rules.md": {
+    "engine/docs/plans/git/FAMILY.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/docs/plans/git/MERGE.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/docs/plans/git/WORKFLOW.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
+  }
+}

@@ -18,6 +18,10 @@
     "engine/scripts/tests/plans/test_detector.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
     "engine/scripts/tests/plans/test_run_coverage.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
   },
+  "entering-and-leaving.md": {
+    "engine/docs/plans/CLOSE_OUT.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/docs/plans/INTAKE.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
+  },
   "manuals.md": {
     "engine/docs/plans/CODE_BINDING.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
     "engine/docs/plans/INSTRUCTIONS.md": "2ed78bb00950bf1c05e8a0f124d323c1f69454208c147b323a66a635b87bf729",

@@ -1,16 +1,14 @@
-# Self-maintenance
+# Updates
 
 ## What & why
 
-What a user says in a session is gone when the session ends, so the next agent makes the user say it again. What `_rusu/` states goes stale when the project changes, and a stale statement reads exactly like a true one. The plans have coverage to flag this. The project manual and the conventions have nothing.
+An agent learns that `_rusu/` needs an update while it works on something else. The update competes with its task for attention, and what the agent knows of the need is gone when the session ends.
 
-Self-maintenance decides whether Rusu holds over a long time. A project whose `_rusu/` folder is kept true stays stable. A project whose folder drifts is steered wrong by it with full confidence.
-
-How a plan stays true to the code it describes belongs to [recursive-planning/](recursive-planning/README.md).
+How a plan stays true to the code it describes belongs to [recursive planning](../recursive-planning/README.md).
 
 ## Approach
 
-Rusu is a context management system that maintains itself. An agent in a project is both the user of `_rusu/` and its maintainer. The entry file, `AGENTS.md`, says so, because every session reads it. [session/entry-files.md](session/entry-files.md) owns that file.
+Rusu is a context management system that maintains itself. An agent in a project is both the user of `_rusu/` and its maintainer. The entry file, `AGENTS.md`, says so, because every session reads it. [entry-files.md](../entry-files.md) owns that file.
 
 Maintenance of `_rusu/` is always delegated. The agent that becomes aware that the folder needs an update never makes the update itself. It spawns a subagent the moment it becomes aware, tells the subagent what it saw, and goes on with its own task. So maintenance never clutters the task at hand, and no agent weighs whether an update is worth its attention.
 

@@ -4,7 +4,7 @@
 
 A project has formatters and checks that every commit passes through, and they differ per project. Several agents commit in one working tree, so the commit of one agent can capture what another staged.
 
-The post-commit hook belongs to [drift.md](../recursive-planning/drift.md).
+The post-commit hook belongs to [drift.md](../drift.md).
 
 ## Approach
 

@@ -1,15 +1,7 @@
 {
-  "conventions.md": {
-    "engine/docs/CREATE_NEW_CONVENTIONS.md": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333"
-  },
-  "how-to-write-instructions.md": {
-    "engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md": "e2faffab0d0a02e45e5d4b2d636eb03cda5719744265e653bec5b80884c56929"
-  },
-  "project-manual.md": {
-    "engine/docs/HOW_TO_WRITE_PROJECT_MD.md": "1144d655f02d3966fbed31157de359439093b648efbc48f73bc2e7ad41ec4ac6",
-    "starter-files/PROJECT.md": "e4dd9064a1cef528aaba88d76cfba4e4fb0448a89cd63a205fea461438d27dca"
-  },
-  "self-maintenance.md": {
-    "engine/docs/SELF_MAINTENANCE.md": "e4dd9064a1cef528aaba88d76cfba4e4fb0448a89cd63a205fea461438d27dca"
+  "entry-files.md": {
+    "engine/root/.claude/settings.json": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/root/.codex/hooks.json": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
+    "engine/root/AGENTS.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
   }
 }

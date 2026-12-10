@@ -10,7 +10,7 @@ An agent starts a session knowing nothing of Rusu, and it reads only what its ow
 
 - **It opens on what Rusu is to that agent.** The agent is both the user of `_rusu/` and its maintainer.
 - **Using it** sends every session to the project manual and to the agent manual.
-- **Maintaining it** states that maintenance of `_rusu/` is always delegated, and names the moments at which the agent spawns a subagent for it. [self-maintenance.md](../self-maintenance.md) owns that rule.
+- **Maintaining it** states that maintenance of `_rusu/` is always delegated, and names the moments at which the agent spawns a subagent for it. [self-maintenance](self-maintenance/README.md) owns that rule.
 - **The rules an agent on any work can break** are stated in full. They are how a subagent is briefed and that a code file holds only code.
 
 A session-start hook copies `AGENTS.md` over `CLAUDE.md`, and copies `.agents/skills/` into `.claude/skills/`. One of the agent tools reads nothing under `.agents/`, and reads `AGENTS.md` only when no `CLAUDE.md` exists. So `AGENTS.md` and `.agents/` are the sources, and the copies are never edited. `CLAUDE.md` is committed. `.claude/skills/` is ignored by git, so it only ever holds what the hook copied. When `AGENTS.md` is missing, the hook says so and names the file to fix.
