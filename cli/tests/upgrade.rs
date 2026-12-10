@@ -181,12 +181,15 @@ fn finishes_by_swapping_the_merged_engine_in() {
     open(&world).unwrap();
     let workspace = world.project.0.join(rusu::upgrade::WORKSPACE);
     put(&workspace, "merged/_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\nfour\n");
+    put(&workspace, "merged/_rusu/_scripts/.venv/state", "left by a test run in the workspace\n");
+    put(&workspace, "merged/_rusu/_scripts/__pycache__/tool.pyc", "cache\n");
     assert_eq!(rusu::upgrade::finish(&world.project.0), Ok("upgraded: 0.1.0 -> 0.2.0".to_string()));
     assert_eq!(text(&world.project.0, "_rusu/docs/MANUAL.md"), "zero\none\ntwo\nthree\nfour\n");
     assert_eq!(text(&world.project.0, "_rusu/docs/ADDED.md"), "arrives in the next version\n");
     assert!(!world.project.0.join("_rusu/docs/GONE.md").exists());
     assert!(!world.project.0.join("_rusu/docs/OWN.md").exists());
     assert_eq!(text(&world.project.0, "_rusu/_scripts/.venv/state"), "local\n");
+    assert!(!world.project.0.join("_rusu/_scripts/__pycache__").exists());
     assert!(!workspace.exists());
     assert_eq!(recorded(&world.project.0), "0.2.0");
     assert_eq!(rusu::upgrade::finish(&world.project.0), Err(Error::Upgrade("no upgrade is open".to_string())));

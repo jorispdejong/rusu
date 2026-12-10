@@ -33,7 +33,7 @@ An upgrade is built from blocks that each stand alone.
 
 # Open threads
 
-No open threads yet.
+- How a project reaches the library, for a convention template and for a prompt snippet.
 
 # Supporting docs
 

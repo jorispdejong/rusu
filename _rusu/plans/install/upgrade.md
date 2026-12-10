@@ -51,7 +51,7 @@ Both end in the same step. The command swaps a whole engine in and then writes t
 The workspace is `_rusu/.upgrade/`. It exists while an upgrade is open, and it ignores itself in git.
 
 - **`old/`, `new/` and `local/`** are the three versions, each whole and laid out as the root of a project. `local/` is the project's copy as it was when the upgrade opened.
-- **`merged/`** starts as a copy of `new/`. The agent builds the merged engine in it.
+- **`merged/`** starts as a copy of `new/`. The agent builds the merged engine in it. It is the whole engine the project will hold, so a file of the project's copy that it lacks is removed by the swap, also a file the project added.
 - **The two diffs and their commits** are four files beside those folders.
 - **`UPGRADE.md`** is the report the agent works from.
 
@@ -73,6 +73,7 @@ These hold for a merge.
 - A clear preference of the user is kept. Its intent is kept and not its text. The source wins only where the edit would break something the new version relies on.
 - An edit lands everywhere it reaches.
 - The merged text keeps no trace of the merge.
+- The tests of the merged scripts pass. They run with `uv run pytest` inside the merged scripts folder, and what that run leaves there stays out of the swap.
 
 An edit merges easily when the edit and the change of the source can both hold in the merged engine. The agent makes such a merge without asking.
 

@@ -27,5 +27,4 @@ The address of the Rusu repository is a constant of the binary.
 ## Open threads
 
 - An update compares version numbers. So a release that is replaced under the same version reaches a machine through the install script and not through an update.
-
 - A binary built from source reports the version `0.0.0`, so an update replaces it with the newest release.

@@ -43,6 +43,10 @@ irm https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.ps1 | i
 
 `rusu self update` replaces the binary with its newest release.
 
+## Putting Rusu in a project
+
+In the top folder of a project's git repository, `rusu init` places the newest version of the engine and records it. `rusu upgrade` brings the project to a newer version later. Where the project edited its copy of the engine, an agent merges the two, following the manual the command writes.
+
 ## Changing the engine
 
 Edit the source in `engine/`. The installed copy in `_rusu/` and the entry files at the root change only when the source is installed again.
