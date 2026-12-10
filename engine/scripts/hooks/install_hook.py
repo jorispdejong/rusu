@@ -9,8 +9,8 @@ from plans.errors import CoverageError, fail
 from plans.git import git_discovery_env, git_repo_root
 
 HOOK_MARKERS = {
-    "pre-commit": "recursive-planning-pre-commit-hook",
-    "post-commit": "recursive-planning-post-commit-hook",
+    "pre-commit": "rusu-pre-commit-hook",
+    "post-commit": "rusu-post-commit-hook",
 }
 SOURCE_DIR = Path(__file__).resolve().parent
 

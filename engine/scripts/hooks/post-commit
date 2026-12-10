@@ -1,5 +1,5 @@
 #!/bin/sh
-hook_marker="recursive-planning-post-commit-hook"
+hook_marker="rusu-post-commit-hook"
 
 unset GIT_DIR GIT_WORK_TREE
 

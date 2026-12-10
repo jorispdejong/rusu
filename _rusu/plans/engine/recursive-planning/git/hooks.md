@@ -31,7 +31,3 @@ Several agents commit in one working tree. Git holds no lock on the index while 
 The hook records the whole index on entry. After the rules ran, it stages again only the files a rule rewrote. Staging the whole set again would bring back a path another process had unstaged. On exit the hook builds the index it was entitled to produce, which is the entry index with only the rewritten files' content swapped in. When the real index differs from it in even one entry, the commit is aborted and the index is left as it stands. So no staging is lost, and the message names the paths another process wrote.
 
 The hook's work is batched, because starting a process is slow on Windows. One temporary folder, one `git hash-object` call and one `awk` pass serve every staged file.
-
-## Open threads
-
-- The hook markers carry the name recursive-planning.
