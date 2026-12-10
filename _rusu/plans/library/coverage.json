@@ -4,22 +4,20 @@
     "library/prompts/present-to-me.md": "788fcc34da65ec1130354817cdc1bf4dc315bd3b987b24c3c9d24340b29e417a"
   },
   "reach.md": {
-    "library/index.toml": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6"
+    "library/index.toml": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40"
   },
   "templates.md": {
-    "library/conventions/code-comments.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/langsmith.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/playwright.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/python-best-practices.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/python-fastapi.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/python-langgraph.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/python-test-scripts.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/python-unit-tests.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/supabase.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/typescript-best-practices.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/typescript-react.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/typescript-test-scripts.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/typescript-unit-tests.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6",
-    "library/conventions/working.md": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6"
+    "library/conventions/langsmith.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/playwright.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/python-best-practices.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/python-fastapi.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/python-langgraph.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/python-test-scripts.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/python-unit-tests.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/supabase.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/typescript-best-practices.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/typescript-react.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/typescript-test-scripts.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40",
+    "library/conventions/typescript-unit-tests.md": "593a4ad95ae7fc6cb8b5ad24ea5f5d4a0a4b2b0f71b9e9aa84173cb7ae581a40"
   }
 }
