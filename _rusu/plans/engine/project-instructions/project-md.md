@@ -20,6 +20,8 @@ The project manual is free in structure, and these things are fixed.
 
 `HOW_TO_WRITE_PROJECT_MD.md` in the manuals of the engine states this to an agent that writes or rewrites the project manual. It sends the agent to the manual on how to write instructions, and adds only where the project manual differs from every other manual. Those differences are that every session reads the project manual, and that it has this structure. A project with no checks or no conventions says so in the section.
 
+An agent reaches that manual through self-maintenance. The entry file hands every update of `_rusu/` to a subagent, and `SELF_MAINTENANCE.md` sends the subagent to the manual before it edits the project manual. [updates.md](../self-maintenance/updates.md) owns that route.
+
 A value a script reads lives in `_rusu/project.toml` and never in the project manual. That file holds the staged-file rules, and [staged-file-rules.md](staged-file-rules.md) owns its format.
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
@@ -28,7 +30,7 @@ The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder
 
 - [x] The project manual and the staged-file rules as the two homes of a project value
 - [x] The manual on writing the project manual
-- [ ] A moment at which an agent is sent to the manual on writing the project manual
+- [x] The route that sends an agent to the manual on writing the project manual
 
 ## Open threads
 

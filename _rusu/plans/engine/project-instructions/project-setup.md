@@ -18,3 +18,7 @@ A new project receives two files beside each other at the top of its `_rusu/` fo
 
 - [x] The project manual a new project starts with
 - [ ] The setup manual
+
+## Open threads
+
+- The setup writes most of the project manual, so the setup manual has to send its agent to the manual on writing it.
