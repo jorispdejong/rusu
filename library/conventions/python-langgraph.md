@@ -1,6 +1,6 @@
 # LangGraph Agent Best Practices
 
-This manual covers agent code built on LangGraph and LangChain tools. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). Read both before writing agent code. A project takes this manual only when it uses LangGraph.
+This manual covers agent code built on LangGraph and LangChain tools. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). Read both before writing agent code.
 
 Retry and cancellation follow [python-fastapi.md](python-fastapi.md).
 

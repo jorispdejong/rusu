@@ -4,7 +4,7 @@ Part of [the library](README.md).
 
 ## Scope
 
-The templates in `library/`. How a convention lives in a project belongs to [engine/conventions.md](../engine/conventions.md).
+The templates in `library/conventions/`. How a convention lives in a project belongs to [engine/conventions.md](../engine/conventions.md).
 
 ## What exists
 
@@ -16,7 +16,8 @@ The list is grouped only when a clear grouping shows itself.
 
 A template holds only what is true of any project that uses its language, framework or tool.
 
-- A language has a template for its best practices, one for its unit tests and one for its test scripts. A framework template adds to its language template and does not repeat it. It says at its top what it covers.
+- A template holds only the convention, as the agent that follows it in a project reads it. When a project takes a template is stated in the index, which belongs to [reach.md](reach.md).
+- A language has a template for its best practices, one for its unit tests and one for its test scripts. A framework template adds to its language template and does not repeat it. It names the templates it adds to at its top.
 - A template names no command of a project. Where it needs one, it links to the project manual.
 - A framework template prescribes no folder layout, because the code tree follows the plan tree. It states its separation rules without folder names.
 - The template for the rule against comments says that a project states it in full in its project manual. The best practices template and the test scripts template of each language hold that rule too. The one docstring a template requires is that of a tool a model reads in order to call it.
@@ -24,7 +25,7 @@ A template holds only what is true of any project that uses its language, framew
 
 ## What is missing
 
-A way for a project in use to reach the library, which belongs to [install/](../install/README.md). Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker.
+Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker.
 
 ## Approach
 

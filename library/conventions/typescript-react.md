@@ -1,6 +1,6 @@
 # React, Next.js and Zustand
 
-This file covers React, Next.js (App Router), Zustand, and React Testing Library. A project takes it only when it uses them. It adds framework rules on top of the general TypeScript conventions in [typescript-best-practices.md](typescript-best-practices.md) and the general testing method in [typescript-unit-tests.md](typescript-unit-tests.md). It does not repeat them.
+This file covers React, Next.js (App Router), Zustand, and React Testing Library. It adds framework rules on top of the general TypeScript conventions in [typescript-best-practices.md](typescript-best-practices.md) and the general testing method in [typescript-unit-tests.md](typescript-unit-tests.md). It does not repeat them.
 
 ## Core philosophy
 

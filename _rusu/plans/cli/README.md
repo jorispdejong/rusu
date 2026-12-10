@@ -17,6 +17,7 @@ The cli is a surface. It owns what is particular to a command line: the crate, t
 - `rusu upgrade --check` belongs to [install/versions.md](../install/versions.md).
 - `rusu upgrade` belongs to [install/upgrade.md](../install/upgrade.md).
 - `rusu init` belongs to [install/first-install.md](../install/first-install.md).
+- `rusu library list` and `rusu library show` belong to [library/reach.md](../library/reach.md).
 - `rusu self update` is particular to the binary and belongs to [self-update.md](self-update.md).
 
 # Plans

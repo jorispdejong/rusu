@@ -1,7 +1,6 @@
 # Supabase Best Practices
 
-This manual covers projects whose database, auth, and row-level security run on Supabase. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). A project takes this manual only when it uses Supabase.
-
+This manual covers projects whose database, auth, and row-level security run on Supabase. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md).
 It is the working guide for schema, RLS, migrations, generated types, and the boundaries through which app and API code reach the database. The project's actual commands live in [PROJECT.md](../PROJECT.md).
 
 ## Access Layers

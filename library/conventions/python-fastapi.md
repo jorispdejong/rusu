@@ -1,6 +1,6 @@
 # FastAPI Backend Best Practices
 
-This manual covers backend services built on FastAPI. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). Read both before writing backend code. A project takes this manual only when it uses FastAPI.
+This manual covers backend services built on FastAPI. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). Read both before writing backend code.
 
 The rules assume an async-first service, FastAPI endpoints, and production deployment constraints. Agent code inside the service follows [python-langgraph.md](python-langgraph.md). Database access follows [supabase.md](supabase.md) when the project uses Supabase.
 

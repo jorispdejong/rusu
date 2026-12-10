@@ -13,7 +13,8 @@ The product is these folders.
     - [`engine/scripts/`](engine/scripts/) holds the tooling that binds plans to code and reports drift. It is Python with no dependency and runs with `uv`.
     - [`engine/root/`](engine/root/) holds the files a project receives at its root: `AGENTS.md`, the skills, and the session hooks of two agent tools.
 - [`cli/`](cli/) is the source of `rusu`, the binary that installs Rusu in a project and upgrades it.
-- [`library/`](library/) holds templates. A template is a quick way to start one convention of a project.
+- [`library/`](library/) holds what a project can start from. [`library/index.toml`](library/index.toml) says when a project takes each template.
+    - [`library/conventions/`](library/conventions/) holds templates. A template is a quick way to start one convention of a project.
     - [`library/prompts/`](library/prompts/) holds prompt snippets a user pastes to steer a session.
 
 The project is these folders.

@@ -1,0 +1,45 @@
+[conventions.working]
+when = "Any project, as its starting practices for how a solution is designed, built and verified."
+
+[conventions.code-comments]
+when = "The project holds code."
+
+[conventions.python-best-practices]
+when = "The project holds Python code."
+
+[conventions.python-unit-tests]
+when = "The project keeps committed pytest unit tests."
+
+[conventions.python-test-scripts]
+when = "The project checks Python code against real dependencies with throwaway scripts."
+
+[conventions.python-fastapi]
+when = "The project has a backend service built on FastAPI."
+needs = ["python-best-practices"]
+
+[conventions.python-langgraph]
+when = "The project has agent code built on LangGraph."
+needs = ["python-best-practices"]
+
+[conventions.typescript-best-practices]
+when = "The project holds TypeScript code."
+
+[conventions.typescript-unit-tests]
+when = "The project keeps committed unit tests for TypeScript."
+
+[conventions.typescript-test-scripts]
+when = "The project checks TypeScript code against real dependencies with throwaway scripts."
+
+[conventions.typescript-react]
+when = "The project uses React, Next.js or Zustand."
+needs = ["typescript-best-practices", "typescript-unit-tests"]
+
+[conventions.supabase]
+when = "The database, the auth or the row-level security of the project runs on Supabase."
+needs = ["python-best-practices"]
+
+[conventions.langsmith]
+when = "The project traces its agent runs to LangSmith."
+
+[conventions.playwright]
+when = "The project uses Playwright to verify UI behavior in a real browser."

@@ -1,7 +1,5 @@
 # Driving a web app with Playwright
 
-This manual covers Playwright. A project takes it only when it uses Playwright to verify UI behavior in a real browser.
-
 Unit tests and database read-backs cannot observe runtime behavior. Async fetches, render loops, navigation and what actually paints are visible only in a running browser. A headless browser observes them. This manual is the generic recipe: start the app, sign in past the auth wall, and drive any authenticated surface. Driving notes that belong to one feature live with that feature's plan.
 
 The project's own values live in the [project manual](../PROJECT.md): the dev server commands, the env file that holds the test account, the sign-in route and the git-ignored prefixes for throwaway files.

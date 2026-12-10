@@ -1,7 +1,5 @@
 # Querying LangSmith
 
-This manual covers LangSmith. A project takes it only when it traces its agent runs to LangSmith.
-
 This is how to query those traces with the LangSmith Python SDK. It covers the general mechanics, independent of what you are investigating. Agent-specific caveats, such as which tools never appear in a trace, live with the agent's own plan.
 
 A trace is the record of what the model was sent and what it sent back: the system prompt, the bound tool list, the tool calls with their arguments, the reasoning and the results. Anything you would otherwise infer about a run by re-deriving it from config or reading it off a downstream artifact, read here instead.
