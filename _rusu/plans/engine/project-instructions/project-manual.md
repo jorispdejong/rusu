@@ -20,7 +20,7 @@ The project manual is free in structure, and these things are fixed.
 
 `HOW_TO_WRITE_PROJECT_MD.md` in the manuals of the engine states this to an agent that writes or rewrites the project manual. It sends the agent to the manual on how to write instructions, and adds only where the project manual differs from every other manual. Those differences are that every session reads the project manual, and that it has this structure. A project with no checks or no conventions says so in the section.
 
-A value a script reads lives in `_rusu/project.toml` and never in the project manual. That file holds the staged-file rules, and [git/hooks.md](../recursive-planning/git/hooks.md) owns its format.
+A value a script reads lives in `_rusu/project.toml` and never in the project manual. That file holds the staged-file rules, and [staged-file-rules.md](staged-file-rules.md) owns its format.
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
 
