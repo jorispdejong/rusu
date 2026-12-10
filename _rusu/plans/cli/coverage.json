@@ -15,7 +15,7 @@
     "cli/install.sh": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579"
   },
   "release.md": {
-    ".github/workflows/release.yml": "f9f908a2bf694b73e34dab748f90a24d9299028384c378de5b68c6edb41cf24b"
+    ".github/workflows/release.yml": "c910c664a921b224886ce093846e53d0d413cf62b08183e09dd4af16a4b4f4af"
   },
   "self-update.md": {
     "cli/src/sha256.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a",
