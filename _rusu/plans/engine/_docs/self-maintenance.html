@@ -129,7 +129,7 @@
 <nav class="set"><a href="../../_docs/index.html">Rusu</a><a href="../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../session/_docs/session.html">Session</a><a href="../session/_docs/git.html">Git</a><a href="how-to-write-instructions.html">How to write instructions</a><a href="conventions.html">Conventions</a><a href="self-maintenance.html" aria-current="page">Self-maintenance</a><a href="project-manual.html">PROJECT.md</a><a href="../../install/_docs/install.html">Install</a></nav>
 
 <h3>An agent becomes aware that _rusu/ needs an update</h3>
-<svg viewBox="0 0 1240 470" role="img" aria-label="An agent in a session becomes aware that the rusu folder of the project needs an update. This happens in four ways. The user tells it directly, such as remember this. The user tells it indirectly, such as do not ask me again. The agent's own work makes a statement in the folder false. Or the agent reads a statement in the folder that is already false. From that moment the agent is routed through one manual, SELF_MAINTENANCE.md. The manual opens by saying that self-maintenance is what keeps Rusu stable and must be taken seriously, and then says what to do. The update lands in the home of the fact: the project manual for what holds in every session, a convention for one kind of work, a plan for one part of the project, and project.toml for a value a script reads.">
+<svg viewBox="0 0 1240 470" role="img" aria-label="An agent in a session becomes aware that the rusu folder of the project needs an update. This happens in four ways. The user tells it directly, such as remember this. The user tells it indirectly, such as do not ask me again. The agent's own work makes a statement in the folder false. Or the agent reads a statement in the folder that is already false. From that moment the agent is routed through one manual, SELF_MAINTENANCE.md. The manual opens by saying that self-maintenance is what keeps Rusu stable and must be taken seriously, and then tells the agent to hand the update to a subagent. The update lands in the home of the fact: the project manual for what holds in every session, a convention for one kind of work, a plan for one part of the project, and project.toml for a value a script reads.">
     <text class="s" x="40" y="44">how it becomes aware</text>
 
     <rect class="person" x="40" y="60" width="300" height="60" rx="8"/>
@@ -166,7 +166,7 @@
     <text class="band c" x="755" y="212">Self-maintenance keeps</text>
     <text class="band c" x="755" y="232">Rusu stable.</text>
     <text class="band c" x="755" y="256">Take it seriously.</text>
-    <text class="s c" x="755" y="290">then: what to do</text>
+    <text class="s c" x="755" y="290">then: hand it to a subagent</text>
 
     <path class="walk" d="M900 225 L954 225"/>
 
@@ -185,6 +185,42 @@
     <text class="t" x="988" y="320">project.toml</text>
     <text class="s" x="988" y="342">a value a script reads</text>
     <text class="s" x="976" y="396">the update lands in the home of the fact</text>
+</svg>
+
+<h3>What the manual tells the agent to do</h3>
+<svg viewBox="0 0 1240 400" role="img" aria-label="The agent that became aware does not make the update itself. It spawns a subagent and keeps its own task. It gives the subagent a brief that says what might need updating: what the user said, what changed in the project, and which statements may be false. The subagent follows HOW_TO_WRITE_INSTRUCTIONS.md. Its objective is a coherent rusu system, so it edits the folder where each fact lives and leaves the folder coherent as a whole. It reports back what it changed.">
+    <circle class="dev" cx="110" cy="200" r="50"/>
+    <text class="t c" x="110" y="196">agent</text>
+    <text class="s c" x="110" y="214">is aware</text>
+    <text class="s c" x="110" y="130">keeps its own task</text>
+    <path class="walk" d="M160 200 L224 200"/>
+    <text class="lbl-a" x="166" y="188">spawns</text>
+
+    <rect class="node" x="230" y="130" width="300" height="140" rx="8"/>
+    <text class="band" x="246" y="158">the brief</text>
+    <text class="s" x="246" y="184">what might need updating:</text>
+    <text class="s" x="246" y="208">what the user said</text>
+    <text class="s" x="246" y="228">what changed in the project</text>
+    <text class="s" x="246" y="248">which statements may be false</text>
+    <path class="walk" d="M530 200 L589 200"/>
+
+    <rect class="core" x="520" y="40" width="260" height="34" rx="6"/><text class="t c" x="650" y="62">HOW_TO_WRITE_INSTRUCTIONS.md</text>
+    <path class="edge" d="M650 74 L650 145"/>
+    <circle class="dev" cx="650" cy="200" r="55"/>
+    <text class="t c" x="650" y="196">subagent</text>
+    <text class="s c" x="650" y="214">self-maintenance</text>
+    <text class="lbl-m" x="820" y="80">objective: a coherent _rusu/</text>
+
+    <path class="walk" d="M705 200 L794 200"/>
+    <rect class="panel" x="800" y="100" width="400" height="200" rx="12" style="stroke:var(--mold);stroke-width:2.5"/>
+    <text class="h" x="820" y="134">_rusu/</text>
+    <text class="s" x="820" y="170">edited where each fact lives</text>
+    <text class="s" x="820" y="194">no second copy of a fact</text>
+    <text class="s" x="820" y="218">no statement left false</text>
+    <text class="s" x="820" y="242">coherent as a whole</text>
+
+    <path class="walk" d="M650 255 C 650 360, 110 360, 110 256"/>
+    <text class="lbl-a" x="300" y="372">reports what it changed</text>
 </svg>
 </body>
 </html>
