@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Self-maintenance</title>
+<style>
+    :root {
+        --bg: #f6f5f1;
+        --ink: #23262b;
+        --muted: #6d7178;
+        --frame: #c9c6bd;
+        --panel: #ffffff;
+        --core: #dbe8f7;
+        --core-line: #3f78b8;
+        --defaults: #dcefdc;
+        --defaults-line: #3d8a4a;
+        --project: #fbe6c8;
+        --project-line: #c07a17;
+        --root: #e9e7e0;
+        --mold: #b0407a;
+        --agent: #6d4fc4;
+        --bad: #c8453b;
+        --person: #24878a;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #17191c;
+            --ink: #e7e8ea;
+            --muted: #9aa0a8;
+            --frame: #3b3f45;
+            --panel: #1f2226;
+            --core: #1e3550;
+            --core-line: #6ea8e6;
+            --defaults: #1f3d25;
+            --defaults-line: #6cc47b;
+            --project: #4a3413;
+            --project-line: #e2a548;
+            --root: #2a2d32;
+            --mold: #e77bb0;
+            --agent: #a78bfa;
+            --bad: #f0685e;
+            --person: #5cc9c4;
+        }
+    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+    svg { display: block; width: 100%; max-width: 1240px; height: auto; margin: 12px auto 56px; }
+    h1, h2 { max-width: 1240px; margin: 32px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; color: var(--muted); font-weight: 600; }
+    .edge { stroke: var(--frame); stroke-width: 2; fill: none; }
+    .edge-on { stroke: var(--mold); stroke-width: 3; fill: none; }
+    .node { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .node-on { fill: var(--panel); stroke: var(--mold); stroke-width: 2.5; }
+    .dot { fill: var(--frame); }
+    .flow { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .c { text-anchor: middle; }
+    .ghost { opacity: 0.4; }
+    .trail { max-width: 1240px; margin: 28px auto 0; padding: 0 20px; box-sizing: border-box; }
+    .st { position: relative; margin-left: 20px; padding: 0 0 34px 44px; border-left: 3px solid var(--frame); }
+    .st:last-child { border-left-color: transparent; }
+    .st .n { position: absolute; left: -19px; top: -4px; width: 34px; height: 34px; border-radius: 50%; background: var(--muted); color: var(--bg); font: 700 16px system-ui, "Segoe UI", sans-serif; display: flex; align-items: center; justify-content: center; }
+    .st h3 { margin: 0; padding: 0; max-width: none; }
+    .st svg { margin: 10px 0 6px; max-width: 1160px; }
+    .st h3 { font-size: 18px; }
+    .st .without { margin: 0; font: 600 14px system-ui, "Segoe UI", sans-serif; color: var(--bad); }
+    .st .without b { font-weight: 700; }
+    .lbl-c { fill: var(--core-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .big { fill: var(--bad); font-size: 30px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    .x { fill: var(--ink); font-size: 12px; font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    h3 { max-width: 1240px; margin: 40px auto 0; padding: 0 20px; font-family: system-ui, "Segoe UI", sans-serif; font-size: 20px; }
+    h3 span { color: var(--muted); font-weight: 400; }
+    .wall { stroke: var(--mold); stroke-width: 2.5; stroke-dasharray: 3 7; fill: none; }
+    .gone { fill: none; stroke: var(--frame); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .frame { fill: none; stroke: var(--frame); stroke-width: 2; stroke-dasharray: 6 5; }
+    .panel { fill: var(--panel); stroke: var(--frame); stroke-width: 1.5; }
+    .g-core { fill: none; stroke: var(--core-line); stroke-width: 1.5; }
+    .g-defaults { fill: none; stroke: var(--defaults-line); stroke-width: 1.5; }
+    .g-project { fill: none; stroke: var(--project-line); stroke-width: 1.5; }
+    .core { fill: var(--core); stroke: var(--core-line); stroke-width: 1.2; }
+    .defaults { fill: var(--defaults); stroke: var(--defaults-line); stroke-width: 1.2; }
+    .project { fill: var(--project); stroke: var(--project-line); stroke-width: 1.2; }
+    .root { fill: var(--root); stroke: var(--frame); stroke-width: 1.5; }
+    .dev { fill: var(--panel); stroke: var(--agent); stroke-width: 2; }
+    .person { fill: var(--panel); stroke: var(--person); stroke-width: 2; }
+    .avoid { fill: var(--panel); stroke: var(--bad); stroke-width: 2; }
+    .walk { fill: none; stroke: var(--agent); stroke-width: 2.5; marker-end: url(#a-walk); }
+    .ask { fill: none; stroke: var(--person); stroke-width: 2.5; marker-end: url(#a-person); }
+    .dead { fill: none; stroke: var(--bad); stroke-width: 2.5; }
+    .thin { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; }
+    .lbl-a { fill: var(--agent); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-t { fill: var(--person); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .split { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+    .t { fill: var(--ink); font-size: 14px; }
+    .h { fill: var(--ink); font-size: 17px; font-weight: 700; }
+    .s { fill: var(--muted); font-size: 13px; font-family: system-ui, "Segoe UI", sans-serif; }
+    .band { fill: var(--ink); font-size: 15px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .copy { fill: none; stroke: var(--muted); stroke-width: 2.5; marker-end: url(#a-copy); }
+    .covers { fill: none; stroke: var(--project-line); stroke-width: 2.5; stroke-dasharray: 7 5; marker-end: url(#a-project); }
+    .mold { fill: none; stroke: var(--mold); stroke-width: 2.5; marker-end: url(#a-mold); }
+    .lbl { fill: var(--muted); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-p { fill: var(--project-line); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    .lbl-m { fill: var(--mold); font-size: 13px; font-weight: 700; font-family: system-ui, "Segoe UI", sans-serif; }
+    nav.set { max-width: 1240px; margin: 20px auto 0; padding: 0 20px 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px system-ui, "Segoe UI", sans-serif; border-bottom: 1px solid var(--frame); }
+    nav.set a { color: var(--muted); text-decoration: none; }
+    nav.set a[aria-current] { color: var(--ink); font-weight: 600; }
+    svg a text { text-decoration: underline; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="a-walk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--agent)"/>
+        </marker>
+        <marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--person)"/>
+        </marker>
+        <marker id="a-project" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--project-line)"/>
+        </marker>
+        <marker id="a-mold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--mold)"/>
+        </marker>
+    </defs>
+</svg>
+<nav class="set"><a href="../../_docs/index.html">Rusu</a><a href="../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../session/_docs/session.html">Session</a><a href="../session/_docs/git.html">Git</a><a href="how-to-write-instructions.html">How to write instructions</a><a href="conventions.html">Conventions</a><a href="self-maintenance.html" aria-current="page">Self-maintenance</a><a href="project-manual.html">PROJECT.md</a><a href="../../install/_docs/install.html">Install</a></nav>
+
+<h3>An agent becomes aware that _rusu/ needs an update</h3>
+<svg viewBox="0 0 1240 470" role="img" aria-label="An agent in a session becomes aware that the rusu folder of the project needs an update. This happens in four ways. The user tells it directly, such as remember this. The user tells it indirectly, such as do not ask me again. The agent's own work makes a statement in the folder false. Or the agent reads a statement in the folder that is already false. From that moment the agent is routed through one manual, SELF_MAINTENANCE.md. The manual opens by saying that self-maintenance is what keeps Rusu stable and must be taken seriously, and then says what to do. The update lands in the home of the fact: the project manual for what holds in every session, a convention for one kind of work, a plan for one part of the project, and project.toml for a value a script reads.">
+    <text class="s" x="40" y="44">how it becomes aware</text>
+
+    <rect class="person" x="40" y="60" width="300" height="60" rx="8"/>
+    <text class="band" x="56" y="86">told directly</text>
+    <text class="s" x="56" y="106">“Remember this.”</text>
+
+    <rect class="person" x="40" y="150" width="300" height="60" rx="8"/>
+    <text class="band" x="56" y="176">told indirectly</text>
+    <text class="s" x="56" y="196">“Don't ask me again.”</text>
+
+    <rect class="dev" x="40" y="240" width="300" height="60" rx="8"/>
+    <text class="band" x="56" y="266">caused</text>
+    <text class="s" x="56" y="286">its own work made a statement false</text>
+
+    <rect class="dev" x="40" y="330" width="300" height="60" rx="8"/>
+    <text class="band" x="56" y="356">found</text>
+    <text class="s" x="56" y="376">it reads a statement that is false</text>
+
+    <path class="ask" d="M340 90 C 400 90, 400 195, 426 204"/>
+    <path class="ask" d="M340 180 L422 212"/>
+    <path class="walk" d="M340 270 L422 240"/>
+    <path class="walk" d="M340 360 C 400 360, 400 257, 426 248"/>
+
+    <circle class="dev" cx="475" cy="225" r="50"/>
+    <text class="t c" x="475" y="221">agent</text>
+    <text class="s c" x="475" y="239">is aware</text>
+
+    <path class="mold" d="M525 225 L604 225"/>
+    <text class="lbl-m" x="532" y="212">routed</text>
+
+    <rect class="core" x="610" y="140" width="290" height="170" rx="10" style="stroke:var(--mold);stroke-width:2.5"/>
+    <text class="t c" x="755" y="170">SELF_MAINTENANCE.md</text>
+    <path class="edge" d="M626 184 L884 184"/>
+    <text class="band c" x="755" y="212">Self-maintenance keeps</text>
+    <text class="band c" x="755" y="232">Rusu stable.</text>
+    <text class="band c" x="755" y="256">Take it seriously.</text>
+    <text class="s c" x="755" y="290">then: what to do</text>
+
+    <path class="walk" d="M900 225 L954 225"/>
+
+    <rect class="panel" x="960" y="40" width="250" height="380" rx="12"/>
+    <text class="h" x="976" y="70">_rusu/</text>
+    <rect class="defaults" x="976" y="86" width="218" height="60" rx="6"/>
+    <text class="t" x="988" y="110">PROJECT.md</text>
+    <text class="s" x="988" y="132">holds in every session</text>
+    <rect class="defaults" x="976" y="156" width="218" height="60" rx="6"/>
+    <text class="t" x="988" y="180">conventions/</text>
+    <text class="s" x="988" y="202">holds for one kind of work</text>
+    <rect class="project" x="976" y="226" width="218" height="60" rx="6"/>
+    <text class="t" x="988" y="250">plans/</text>
+    <text class="s" x="988" y="272">one part of the project</text>
+    <rect class="node" x="976" y="296" width="218" height="60" rx="6"/>
+    <text class="t" x="988" y="320">project.toml</text>
+    <text class="s" x="988" y="342">a value a script reads</text>
+    <text class="s" x="976" y="396">the update lands in the home of the fact</text>
+</svg>
+</body>
+</html>
