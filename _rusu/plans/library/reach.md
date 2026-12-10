@@ -1,14 +1,14 @@
 # Reach
 
-Part of [the library](README.md).
-
-## Scope
-
-The index of the library and the command through which a project reads the library. What a template holds belongs to [templates.md](templates.md). What an agent does with a template it took belongs to [engine/conventions.md](../engine/conventions.md).
+## What & why
 
 An agent in a project cannot see the library, because the library sits in the Rusu repository. An agent that could see it would have to open every template to learn which ones fit the project.
 
-## What exists
+What a template holds belongs to [templates.md](templates.md). What an agent does with a template it took belongs to [engine/conventions.md](../engine/conventions.md).
+
+## Approach
+
+The binary serves the templates, and an install copies no template into a project. A template that sat in a project would be found by a search and read as a rule of that project.
 
 ### The index
 
@@ -21,13 +21,7 @@ A template file holds only the convention. What the file says is read by the age
 
 Every template in `library/conventions/` has one table, and every table has one file.
 
-## What is missing
-
-A way to read one file from a source that is neither a folder nor a GitHub repository.
-
-## Approach
-
-The binary serves the templates, and an install copies no template into a project. A template that sat in a project would be found by a search and read as a rule of that project.
+### The commands
 
 - **`rusu library list`** prints each template with its `when` and its `needs`. It reads the index and no template.
 - **`rusu library show <name>`** prints one template as the file holds it. A name the index does not hold is refused, and the refusal names `rusu library list`.
@@ -60,4 +54,5 @@ A test of the binary reads the index of this repository and the files beside it.
 
 ## Open threads
 
+- Whether a source that is neither a folder nor a GitHub repository gets a way to serve one file.
 - The prompts have no tables. They enter the index when [prompts.md](prompts.md) is worked.

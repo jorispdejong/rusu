@@ -1,10 +1,10 @@
 # Command
 
-Part of [the cli](README.md).
+## What & why
 
-## Scope
+Agents run the tooling of Rusu through one binary. They call a command by its name, read its error and check its version. A command that does one of these in a way of its own has to be learned apart from the others.
 
-The `rusu` binary: its crate, how it dispatches a command, how it reports an error, and how it knows its own version. What one command does belongs to the plan of its concern, which [the cli README](README.md) names.
+What one command does belongs to the plan of its concern, which [the cli README](README.md) names.
 
 ## Approach
 

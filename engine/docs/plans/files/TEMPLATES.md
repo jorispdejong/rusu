@@ -39,17 +39,7 @@ No open threads yet.
 ```md
 # <Concern>
 
-Part of [<parent concern>](README.md).
-
-## Scope
-
-The concern this plan covers and where it ends.
-
-## What exists
-
-To be filled in.
-
-## What is missing
+## What & why
 
 To be filled in.
 
@@ -66,4 +56,4 @@ No steps yet.
 No open threads yet.
 ```
 
-The frame of a plan `.md` file is light. A plan keeps the parts that serve it and drops the rest.
+The frame of a plan `.md` file is light. Every plan keeps What & why and Approach. Steps and Open threads stay while they serve the plan.

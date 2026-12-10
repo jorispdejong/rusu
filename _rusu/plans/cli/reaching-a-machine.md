@@ -1,12 +1,10 @@
 # Reaching a machine
 
-Part of [the cli](README.md).
+## What & why
 
-## Scope
+The binary lives outside every repository, so a fresh clone and a cloud sandbox start without it. A machine fetches it from the internet, and a binary that is not the published one runs with the rights of whoever installed it.
 
-How the binary arrives on a machine for the first time. Keeping it current belongs to [self-update.md](self-update.md). Building and publishing it belongs to [release.md](release.md).
-
-The binary lives outside every repository, so a fresh clone and a cloud sandbox start without it.
+Keeping it current belongs to [self-update.md](self-update.md). Building and publishing it belongs to [release.md](release.md).
 
 ## Approach
 

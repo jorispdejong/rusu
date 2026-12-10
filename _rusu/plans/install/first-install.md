@@ -1,10 +1,10 @@
 # First install
 
-Part of [install](README.md).
+## What & why
 
-## Scope
+A project that is not the Rusu repository holds no engine, no record of a version and none of the files a project starts with. An install that stops halfway leaves a project that holds part of Rusu.
 
-How a project receives Rusu for the first time: the engine files, the record, and the files a project starts with. Bringing a project that holds Rusu to a newer version belongs to [upgrade.md](upgrade.md).
+Bringing a project that holds Rusu to a newer version belongs to [upgrade.md](upgrade.md).
 
 ## Approach
 

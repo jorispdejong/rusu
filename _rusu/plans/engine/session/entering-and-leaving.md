@@ -1,10 +1,10 @@
 # Entering and leaving
 
-Part of [the session](README.md).
+## What & why
 
-## Scope
+Every session reads the agent manual, and it states the start and the end of a session in full. Two moments need detail that would weigh on every session that never reaches them. One is a request that no plan holds. The other is the commands of a close-out, with the ways they fail.
 
-The two manuals that hold the detail of how a session starts and ends: placing a request that no plan holds, and the commands of a close-out. The steps themselves are stated in full in the agent manual, which [manuals.md](../recursive-planning/manuals.md) owns.
+The steps themselves belong to the agent manual, which [manuals.md](../recursive-planning/manuals.md) owns.
 
 ## Approach
 

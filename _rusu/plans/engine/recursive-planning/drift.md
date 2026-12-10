@@ -1,10 +1,10 @@
 # Drift
 
-Part of [recursive planning](README.md).
+## What & why
 
-## Scope
+Code changes after a plan was last checked against it, and nobody is told. An agent that arrives later reads the plan as true. Nothing mechanical can tell whether a plan is right.
 
-The detector that reads every stamp against git history, the drift report it writes, the command that runs it, and the hook that runs it after every commit. Writing the stamps belongs to [coverage.md](coverage.md).
+Writing the stamps belongs to [coverage.md](coverage.md).
 
 ## Approach
 

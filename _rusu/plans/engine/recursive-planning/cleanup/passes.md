@@ -1,10 +1,10 @@
 # Passes
 
-Part of [cleanup](README.md).
+## What & why
 
-## Scope
+A cleanup is asked for in different situations. One is a recurring run with nobody present. One is a single campaign over code and structure. One is the docs of one plan folder. Each needs its own limits on what the agent touches and on how it asks.
 
-The forms a cleanup pass takes, the manual of each, and the skill that starts a run. The record a run leaves belongs to [ledger.md](ledger.md).
+The record a run leaves belongs to [ledger.md](ledger.md).
 
 ## Approach
 

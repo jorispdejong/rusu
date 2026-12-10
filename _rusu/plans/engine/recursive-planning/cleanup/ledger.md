@@ -1,10 +1,10 @@
 # Ledger
 
-Part of [cleanup](README.md).
+## What & why
 
-## Scope
+A cleanup covers the tree over many runs, and each run starts cold. A run cannot tell a settled slice from an untouched one, or from one that changed after it was settled.
 
-The record of which slices a cleanup settled, and the commands that read and write it. What a slice is belongs to [the cleanup README](README.md).
+What a slice is belongs to [the cleanup README](README.md).
 
 ## Approach
 

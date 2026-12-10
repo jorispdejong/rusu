@@ -1,10 +1,10 @@
 # Versions
 
-Part of [install](README.md).
+## What & why
 
-## Scope
+A project holds a copy of the engine, and the copy does not say which version it is or where it came from. So a project cannot tell whether a newer version exists, and an upgrade has no starting point to compare from.
 
-What a version of Rusu is, the record a project keeps of the version it holds, and the command that checks for a newer one. Producing a release belongs to [release.md](../cli/release.md).
+Producing a release belongs to [release.md](../cli/release.md).
 
 ## Approach
 

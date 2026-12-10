@@ -1,10 +1,8 @@
 # Plan search
 
-Part of [recursive planning](README.md).
+## What & why
 
-## Scope
-
-The command that maps a request's terms to the plans whose covered files match them.
+A request names files, features and terms, and never the plan that holds them. An agent that reads the tree from the top to find that plan spends its context on plans it does not need.
 
 ## Approach
 

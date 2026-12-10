@@ -1,12 +1,12 @@
 # Project manual
 
-Part of [the engine](README.md).
+## What & why
 
-## Scope
+The agent manual is the same in every project, so it names no branch, no command and no tool of one project. Every agent in a project needs that project's rules, checks and conventions, whatever its work. A new project has none of them written down.
 
-The one file of a project that every session reads, the manual on writing it, and the two files a new project receives to fill it. How a convention lives in a project belongs to [conventions.md](conventions.md).
+How a convention lives in a project belongs to [conventions.md](conventions.md).
 
-## What exists
+## Approach
 
 The entry file sends every session to two files. The agent manual describes the engine and is the same in every project, so it names no branch, no command and no tool of a project. `_rusu/PROJECT.md` is the project manual, and it holds what one project needs every agent to know. The engine asks it only for its rules, its checks and its conventions.
 
@@ -24,15 +24,11 @@ A value a script reads lives in `_rusu/project.toml` and never in the project ma
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
 
-The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the setup manual. It holds the rules every project starts with as sections, which are the rule against comments in code, the practices for working a plan and the rule for briefing a subagent. Its Checks and Conventions sections say the project has none.
+The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the setup manual. It holds the practices for working a plan as a section, which every project starts with. Its Checks and Conventions sections say the project has none.
 
 A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
 
-## What is missing
-
-The setup manual. A moment at which an agent is sent to the manual on writing the project manual.
-
-## Approach
+### The setup of a new project
 
 A new project receives two files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. The other is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project. It also says how to write the answers down. Neither file is part of the engine, because they exist only until a project is set up.
 
@@ -42,6 +38,7 @@ A new project receives two files beside each other at the top of its `_rusu/` fo
 - [x] The manual on writing the project manual
 - [x] The project manual a new project starts with
 - [ ] The setup manual
+- [ ] A moment at which an agent is sent to the manual on writing the project manual
 
 ## Open threads
 

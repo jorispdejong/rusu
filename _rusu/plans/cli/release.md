@@ -1,10 +1,10 @@
 # Release
 
-Part of [the cli](README.md).
+## What & why
 
-## Scope
+A machine receives the binary ready-made and never builds it. So every version needs one binary per system and chip, at an address a script can work out from the version alone. A release made by hand differs from the one before it.
 
-The workflow that turns a version tag into a published release with one binary per platform. How a binary gets from the release onto a machine belongs to [reaching-a-machine.md](reaching-a-machine.md).
+How a binary gets from the release onto a machine belongs to [reaching-a-machine.md](reaching-a-machine.md).
 
 ## Approach
 

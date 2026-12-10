@@ -1,10 +1,8 @@
 # Lint
 
-Part of [cleanup](README.md).
+## What & why
 
-## Scope
-
-The command that checks one slice mechanically.
+Some faults of a slice are certain and need no judgement, such as a link to a missing file, a name the code no longer holds and a comment in a code file. An agent that hunts them by reading misses some, and spends its attention on what a command finds with certainty.
 
 ## Approach
 

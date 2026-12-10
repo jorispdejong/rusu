@@ -1,10 +1,10 @@
 # Scripts package
 
-Part of [recursive planning](README.md).
+## What & why
 
-## Scope
+The plan system has several commands, and each one resolves a path, writes a file and calls git. A command that does one of these in a way of its own answers differently from the others on the same input. A file written halfway, or a git call that answers for the wrong repository, corrupts the records the system rests on.
 
-The Python project that holds the commands of the plan system, and the code every command shares: how an argument is resolved, how a file is written, and how git is called. What one command does belongs to the plan of that command.
+What one command does belongs to the plan of that command.
 
 ## Approach
 

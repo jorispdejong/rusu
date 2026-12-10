@@ -1,12 +1,10 @@
 # Upgrade
 
-Part of [install](README.md).
+## What & why
 
-## Scope
+A project holds the version of Rusu it took, and newer versions appear. A project may edit its copy of the engine. An upgrade that overwrites the copy destroys those edits. The manuals of the engine depend on each other, so an edit in one file can bear on a file that neither side touched.
 
-Bringing a project from the version it records to a newer one: the two diffs, the two situations, the workspace, the merge an agent makes, and the new record. Finding out that a newer version exists belongs to [versions.md](versions.md).
-
-A project may edit its copy of the engine. An upgrade that overwrites the copy destroys those edits. The manuals of the engine depend on each other, so an edit in one file can bear on a file that neither side touched.
+Finding out that a newer version exists belongs to [versions.md](versions.md).
 
 ## Approach
 

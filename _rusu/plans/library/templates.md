@@ -1,14 +1,14 @@
 # Templates
 
-Part of [the library](README.md).
+## What & why
 
-## Scope
+A project that takes up a language, a framework or a tool writes its convention from nothing. A template that grew out of one project states that project's choices as rules, such as a user id on every log call, one result type for every query and a named component library.
 
-The templates in `library/conventions/`. How a convention lives in a project belongs to [engine/conventions.md](../engine/conventions.md).
+How a convention lives in a project belongs to [engine/conventions.md](../engine/conventions.md).
 
-## What exists
+## Approach
 
-The templates cover Python and TypeScript with their unit tests and test scripts, and a handful of frameworks and tools.
+The templates are the files of `library/conventions/`. They cover Python and TypeScript with their unit tests and test scripts, and a handful of frameworks and tools.
 
 Once a template is written into a project, the library plays no further part. So a template carries no version and depends on little else. A link from a template to the project manual or to another template is written for the conventions folder of a project, with the project manual one folder up.
 
@@ -24,18 +24,9 @@ A template holds only what is true of any project that uses its language, framew
 - The best practices template and the test scripts template of each language hold the rule against comments. The one docstring a template requires is that of a tool a model reads in order to call it.
 - A review is a reading of the best practices template, so the library holds no separate review template.
 
-## What is missing
-
-Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker.
-
-Some templates state one project's choices as rules, such as a user id on every log call, one result type for every query and a named component library.
-
-## Approach
-
-TBD.
-
 ## Steps
 
+- [ ] Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker
 - [ ] Refine and rewrite the templates, so each holds only what is true of any project that uses its part of the stack
 
 ## Open threads

@@ -1,18 +1,18 @@
 # Conventions
 
-Part of [the engine](README.md).
+## What & why
 
-## Scope
+A project has its own rules on how it is built, such as how Python is written, how a screen is designed or how work is tracked. An agent that arrives cold knows none of them. A rule that sits where the agent does not look is broken. The stack of a project changes, so its rules change with it.
 
-The place a project keeps its own instructions on how it is built, and the way an agent finds and changes them. The templates a convention can start from belong to [the library](../library/README.md).
+The templates a convention can start from belong to [the library](../library/README.md).
 
-## What exists
+## Approach
 
 A convention says how a part of the repository is built, such as how Python is written, how a screen is designed or how work is tracked. Some conventions reach outside the repository, to a design tool, an issue tracker or the remote.
 
 A convention reaches an agent through [the project manual](project-manual.md), in one of these ways.
 
-- **Stated in full in the project manual.** Every session reads that file, so the rule is in front of the agent with no link to follow. The rule is a section of its own there. This is for a rule an agent on any work can break, such as the rule against comments in code.
+- **Stated in full in the project manual.** Every session reads that file, so the rule is in front of the agent with no link to follow. The rule is a section of its own there. This is for a rule an agent on any work can break, such as how the project uses git.
 - **Behind a line in the project manual.** The convention is one file in the flat folder `_rusu/conventions/`. Its line names the moment to read it and links to the file. This is for a rule that matters only in some work, such as how one framework is used.
 
 The test is whether an agent that never opens the file does harm. When it does, the rule is stated in full. A rule behind a link is broken by every reader who skips the link.
@@ -23,11 +23,7 @@ The conventions are a living set. A part of the stack that arrives brings its co
 
 A `_docs/` folder inside a plan folder holds material for that one plan and no convention.
 
-## What is missing
-
-A way to notice a convention whose part of the stack is gone, and a way for a no to hold beyond one session. Both belong to [self-maintenance.md](self-maintenance.md).
-
-## Approach
+### Entering a project
 
 A convention reaches a project from a template in the library, from the developer's own documents, or from something the developer tells the agent to remember. None of them is copied in. An agent writes each one into the project, following the manual on how to write instructions.
 
@@ -70,6 +66,7 @@ To the engine every convention is of one kind. The project manual is the one fix
 
 ## Open threads
 
-- A no writes nothing, so the fixed line fires again in the next session. A user who wants it to stop tells the agent to remember that.
+- A no writes nothing, so the fixed line fires again in the next session. A user who wants it to stop tells the agent to remember that. How a no holds beyond one session belongs to [self-maintenance.md](self-maintenance.md).
+- An agent asks about a convention whose part of the stack is gone only when it comes across one. What sends an agent to look belongs to [self-maintenance.md](self-maintenance.md).
 - How a convention that holds for one area of a project states its scope.
 - What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.

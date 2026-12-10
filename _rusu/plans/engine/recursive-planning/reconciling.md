@@ -1,10 +1,10 @@
 # Reconciling
 
-Part of [recursive planning](README.md).
+## What & why
 
-## Scope
+The drift report says which plans and code stopped agreeing, and it cannot say which side is right. The markers and the cursor of a parent can disagree with its child in the same way. An agent that meets either has to bring the two back into agreement without guessing.
 
-The manuals an agent follows when plans and code, or a parent and its child, no longer agree. The detector that finds the disagreement belongs to [drift.md](drift.md).
+The detector that finds the disagreement belongs to [drift.md](drift.md).
 
 ## Approach
 

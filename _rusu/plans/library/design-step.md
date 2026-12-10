@@ -1,18 +1,8 @@
 # Design step
 
-Part of [the library](README.md).
+## What & why
 
-## Scope
-
-The template for the rule that a screen is researched and drawn before it is built.
-
-## What exists
-
-To be filled in.
-
-## What is missing
-
-A statement of the design step that fits any project. It names no design tool of one project, no app and no file of one team.
+A project that draws screens wants a rule that a screen is researched and drawn before it is built. Most such projects want much the same rule, and each one writes it from nothing. The rule as one project states it names the design tool, the app and the files of one team, so it fits no other project.
 
 ## Approach
 

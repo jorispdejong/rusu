@@ -1,10 +1,10 @@
 # Coverage
 
-Part of [recursive planning](README.md).
+## What & why
 
-## Scope
+A plan describes code, and nothing ties the two together. When the code changes, the plan stays as it was, and a wrong plan reads exactly like a right one.
 
-The record that ties a plan `.md` file to the code files it describes, the boundary of covered code, and the commands that write both. Reading the record to find drift belongs to [drift.md](drift.md). How a command resolves its arguments and writes its files belongs to [scripts.md](scripts.md).
+Finding the plans whose code changed belongs to [drift.md](drift.md). How a command resolves its arguments and writes its files belongs to [scripts.md](scripts.md).
 
 ## Approach
 

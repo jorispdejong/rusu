@@ -1,10 +1,10 @@
 # Self-update
 
-Part of [the cli](README.md).
+## What & why
 
-## Scope
+The binary on a machine stays at the release it was installed from, while newer releases appear. A binary older than a version of Rusu refuses to upgrade a project to it. Replacing a program while it runs can leave a machine with no working binary.
 
-The command that replaces the binary on a machine with its newest release. Bringing a project to a newer version of Rusu is a different thing and belongs to [install/upgrade.md](../install/upgrade.md).
+Bringing a project to a newer version of Rusu is a different thing and belongs to [install/upgrade.md](../install/upgrade.md).
 
 ## Approach
 

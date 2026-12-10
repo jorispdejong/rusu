@@ -129,7 +129,11 @@ A `_docs/` folder serves the plan it sits in and no other. It is not a child pla
 
 ## The plan `.md` file
 
-A plan `.md` file is looser than a README, because it is the working surface of whoever implements it. It keeps a light frame. The frame holds the concern it covers, what already exists, what is missing, its steps and any open threads. It may be messy mid-implementation. Towards finalization it takes a cleaner shape.
+A plan `.md` file is looser than a README, because it is the working surface of whoever implements it. It keeps a light frame of What & why, Approach, Steps and Open threads. The empty file is in [files/TEMPLATES.md](files/TEMPLATES.md).
+
+What & why and Approach follow the same rules as in a README. What & why also says where the concern ends, by naming the plan that holds what lies beyond it. Steps lists the work of the plan, each step with a status marker.
+
+The file may be messy mid-implementation. Towards finalization it takes a cleaner shape.
 
 Whether a concern is one plan `.md` file, several, or a plan folder is a gray area.
 

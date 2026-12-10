@@ -1,14 +1,10 @@
 # Prompts
 
-Part of [the library](README.md).
-
-## Scope
-
-The reusable prompts in `library/prompts/`.
+## What & why
 
 A user asks an agent for the same kinds of thing again and again. Typing the request out each time loses the wording that worked.
 
-## What exists
+## Approach
 
 A prompt is a request kept in a file, so the user sends it by naming the file. `library/prompts/` is the folder that keeps them, one file each. The prompts are mostly for the user. A user who wants a reflection after an agent wrote code sends the path of the prompt for it, such as `_rusu/prompts/reflect-on-code.md`, as the whole message.
 
@@ -17,12 +13,6 @@ A prompt is specific to the user who wrote it, so the library holds only the one
 A project keeps its prompts in `_rusu/prompts/`. That folder is the project's own, and it holds prompts the library does not.
 
 A prompt speaks of a project as Rusu lays it out, such as the plan tree at `_rusu/plans`, and names nothing of one project.
-
-## What is missing
-
-A choice of which prompts a project receives.
-
-## Approach
 
 An install copies every prompt of the library into `_rusu/prompts/`, as [install/first-install.md](../install/first-install.md) states. A template for a convention is never copied that way, and [reach.md](reach.md) says how a project reads one.
 
