@@ -16,6 +16,7 @@ Each plan `.md` file is judged against its own stamp, per covered file. Two plan
 
 - **Changed.** A covered file has commits that are not reachable from its stamp. The finding lists those commits.
 - **Removed.** A covered file is gone at `HEAD`. Existence at `HEAD` is checked first, so a file that is gone is never reported as changed. The finding lists its commits and its rename trail.
+- **Lost stamp.** A stamp names no commit in the repository, as happens after history is rewritten or in a shallow clone. Nothing is known about the file since the plan was last checked, so the finding names the stamp and lists no commits.
 - **Uncovered.** A tracked file inside the boundary has no stamp under any plan. [coverage.md](coverage.md) says which files the boundary never holds. The finding names the oldest commit that touched the path.
 
 A file under an exclude is skipped and its stamp is kept, so removing the exclude flags it again. A covered file outside every include is reported only when it is removed.
@@ -33,7 +34,7 @@ The report is written to a sibling temporary file and moved into place. It is no
 Starting a process is the dominant cost on Windows, so the whole history is read in a fixed number of git calls however many stamps exist.
 
 - **One shared read serves every stamp.** The best common ancestor of all stamped commits bounds one log read up to `HEAD`. A commit belongs to a stamp's window when it is not reachable from that stamp. Reachability comes from one read of the commit graph of the same range.
-- **A stamp that names no commit is dropped before the common ancestor is computed.** One unknown commit makes that computation fail for all of them.
+- **A stamp that names no commit gets no history read.** It is set aside before the common ancestor is computed, because one unknown commit makes that computation fail for all of them.
 - **A stamp outside the shared range gets a history read of its own.** This holds for a stamp that is not an ancestor of `HEAD`.
 - **Commits per path are read with rename detection off.** A rename then shows as a delete on the old name and an add on the new one. Each path is given exactly the commits that touched that name, and a rename counts as one file in its commit's total.
 - **The rename trail is read with rename detection on, and only when a removed file asks for it.** A rename made by a commit outside the stamp's window belongs to an earlier life of the path and stays out of the trail.
@@ -43,7 +44,3 @@ Starting a process is the dominant cost on Windows, so the whole history is read
 The post-commit hook runs `run_coverage` after every commit. It is detached, with its input and output closed, so the commit returns at once and the scan can neither hold it open nor fail it. A repository without the scripts folder is left alone.
 
 When the default `uv` cache folder cannot be found or written, the hook points `uv` at a cache under the temporary folder. A sandboxed commit would otherwise fail silently and leave a stale report in place.
-
-## Open threads
-
-- A stamp that names no commit gets a history read that fails and reads as no changes. Whether such a stamp is reported as drift is open.

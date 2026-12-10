@@ -109,6 +109,7 @@ The detector reads and reports. It writes only `DRIFT.md`. It applies the bounda
 
 - **changed.** A covered file exists and has commits after its stamp. The finding carries those commits, each with the number of files it touched.
 - **removed.** A covered file is gone at `HEAD`. Existence is checked first, so a vanished file is never also changed. The finding carries the path's history up to its disappearance, with any rename shown.
+- **lost stamp.** A stamp names no commit in the repository, as happens after history is rewritten or in a shallow clone. The finding carries the stamp and no commits, because nothing is known about the file since the plan was last checked.
 - **uncovered.** A file inside the boundary that no plan covers, with the commit that introduced it.
 
 A renamed file is a removed finding at the old path and an uncovered one at the new path. Joining the two is the agent's inference, and the shared commit makes it possible. A file created and deleted again after the stamp produces no finding.

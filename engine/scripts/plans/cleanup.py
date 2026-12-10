@@ -153,7 +153,7 @@ def stale_stamps(folder: Path, repo_root: Path) -> list[str]:
             for f, sha in md_map.items():
                 stamps.setdefault(f, set()).add(sha)
     windows = git_windows(repo_root, {sha for shas in stamps.values() for sha in shas})
-    return sorted(f for f, shas in stamps.items() if any(windows[sha].commits_for(f) for sha in shas))
+    return sorted(f for f, shas in stamps.items() if any(sha not in windows or windows[sha].commits_for(f) for sha in shas))
 
 
 def is_whole_tree(scan_root: Path, repo_root: Path) -> bool:
