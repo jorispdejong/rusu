@@ -16,19 +16,22 @@ A prompt is specific to the user who wrote it, so the library holds only the one
 
 A project keeps its prompts in `_rusu/prompts/`. That folder is the project's own, and it holds prompts the library does not.
 
+A prompt speaks of a project as Rusu lays it out, such as the plan tree at `_rusu/plans`, and names nothing of one project.
+
 ## What is missing
 
-The prompt on questions names plan folders of one project.
+A choice of which prompts a project receives.
 
 ## Approach
 
-TBD.
+An install copies every prompt of the library into `_rusu/prompts/`, as [install/first-install.md](../install/first-install.md) states. A template for a convention is never copied that way, and [reach.md](reach.md) says how a project reads one.
 
 ## Steps
 
-No steps yet.
+- [x] The prompts that fit any user of Rusu
+- [x] Every prompt placed in a project by an install
 
 ## Open threads
 
-- How a project takes a prompt from the library.
+- Which prompts an install places, once a project should not receive all of them.
 - Whether a manual of the engine names a prompt by its path.

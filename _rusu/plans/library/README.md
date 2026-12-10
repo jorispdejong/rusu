@@ -10,18 +10,18 @@ The library is the `library/` folder at the repository root. Its templates are a
 
 The library also keeps reusable prompts, in `library/prompts/`. A prompt is a request kept in a file, mostly for the user, who sends it by naming the file.
 
-An index at the top of the library says when a project takes each template. A project reads the library through the binary.
+An index at the top of the library says when a project takes each template. A project reads the templates through the binary, and an install places the prompts in it.
 
 # Plans
 
 - [~] [templates.md](templates.md) -> the templates in `library/conventions/` and what a template holds
-- [~] [reach.md](reach.md) -> the index of the library and the command a project reads it through
-- [ ] [prompts.md](prompts.md) -> the reusable prompts a user sends by naming their file
+- [x] [reach.md](reach.md) -> the index of the library and the command a project reads it through
+- [x] [prompts.md](prompts.md) -> the reusable prompts a user sends by naming their file
 - [ ] [design-step.md](design-step.md) -> the rule that a screen is researched and drawn before it is built
 
 # Cursor
 
-[reach.md](reach.md) has its index, and its two commands are next. [design-step.md](design-step.md) is framed and not designed. [prompts.md](prompts.md) waits on the way a project takes a prompt.
+[templates.md](templates.md) is next, with the rewrite of the templates. [design-step.md](design-step.md) is framed and not designed.
 
 # Open threads
 

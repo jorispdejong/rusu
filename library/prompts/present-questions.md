@@ -1,6 +1,6 @@
 You are going to help me answer questions in QUESTIONS.md files.
 
-If it's not clear what questions this prompt pertains to, walk through context/plans and pick up the first QUESTIONS.md file you find. Start with the staging plan folders (not context/plans/v2). When all staging plan folders are clear, continue to context/plans/v2.
+If it's not clear what questions this prompt pertains to, walk through _rusu/plans and pick up the first QUESTIONS.md file you find.
 
 Follow [present-to-me](present-to-me.md) so that I can answer the questions.
 The default is one by one, but they may be grouped if applicable.

@@ -67,7 +67,7 @@ fn escape(value: &str) -> String {
     value.replace('\\', "\\\\").replace('"', "\\\"")
 }
 
-fn unquote(value: &str) -> Option<String> {
+pub fn unquote(value: &str) -> Option<String> {
     let inner = value.strip_prefix('"')?.strip_suffix('"')?;
     let mut result = String::new();
     let mut characters = inner.chars();

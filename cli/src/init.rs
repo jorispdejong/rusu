@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use crate::engine::{self, FOLDERS, ROOT};
+use crate::engine::{self, FOLDERS, PROMPTS, ROOT};
 use crate::error::Error;
 use crate::files;
 use crate::record::{self, Record};
@@ -52,14 +52,20 @@ fn place(clone: &Path, project: &Path, address: &str, version: Version) -> Resul
         }
         files::copy_tree(&clone.join(from), &target)?;
     }
+    let mut left = place_absent(&clone.join(ROOT), project, Path::new(""))?;
+    left.extend(place_absent(&clone.join(PROMPTS.0), project, Path::new(PROMPTS.1))?);
+    Ok(left)
+}
+
+fn place_absent(from: &Path, project: &Path, into: &Path) -> Result<Vec<String>, Error> {
     let mut left = Vec::new();
-    let root = clone.join(ROOT);
-    for file in files::list(&root)? {
-        let target = project.join(&file);
+    for file in files::list(from)? {
+        let path = into.join(&file);
+        let target = project.join(&path);
         if !target.exists() {
-            files::copy(&root.join(&file), &target)?;
-        } else if files::read(&target)? != files::read(&root.join(&file))? {
-            left.push(files::slashed(&file));
+            files::copy(&from.join(&file), &target)?;
+        } else if files::read(&target)? != files::read(&from.join(&file))? {
+            left.push(files::slashed(&path));
         }
     }
     Ok(left)

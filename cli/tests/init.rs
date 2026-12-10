@@ -60,7 +60,7 @@ fn source() -> Folder {
     put(&folder.0, "engine/scripts/plans/tool.py", "tool\n");
     put(&folder.0, "engine/root/AGENTS.md", "entry\n");
     put(&folder.0, "engine/root/.claude/settings.json", "{}\n");
-    put(&folder.0, "library/template.md", "template\n");
+    put(&folder.0, "library/conventions/template.md", "template\n");
     commit(&folder.0, "v0.1.0");
     put(&folder.0, "engine/docs/plans/INSTRUCTIONS.md", "new manual\n");
     commit(&folder.0, "v0.2.0");
@@ -83,7 +83,8 @@ fn places_the_newest_version_and_records_it() {
     let address = source.0.display().to_string();
     assert_eq!(rusu::init::execute(&project.0, &address), Ok(format!("installed: Rusu 0.2.0 from {address}")));
     assert_eq!(text(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md"), "new manual\n");
-    assert!(!project.0.join("_rusu/prompts").exists());
+    assert_eq!(text(&project.0, "_rusu/prompts/base.md"), "prompt\n");
+    assert!(!project.0.join("_rusu/conventions").exists());
     assert_eq!(text(&project.0, "_rusu/_scripts/plans/tool.py"), "tool\n");
     assert_eq!(text(&project.0, "AGENTS.md"), "entry\n");
     assert_eq!(text(&project.0, ".claude/settings.json"), "{}\n");
@@ -150,4 +151,17 @@ fn refuses_a_source_without_an_engine() {
     let address = folder.0.display().to_string();
     assert_eq!(rusu::init::execute(&project.0, &address), Err(Error::NoEngine(address, "0.1.0".to_string(), "engine/docs".to_string())));
     assert!(!project.0.join("_rusu").exists());
+}
+
+#[test]
+fn leaves_a_prompt_the_project_holds_and_names_it() {
+    let source = source();
+    let project = project();
+    put(&project.0, "_rusu/prompts/base.md", "the project's own prompt\n");
+    let address = source.0.display().to_string();
+    assert_eq!(
+        rusu::init::execute(&project.0, &address),
+        Ok(format!("installed: Rusu 0.2.0 from {address}\nleft as the project holds them:\n  _rusu/prompts/base.md"))
+    );
+    assert_eq!(text(&project.0, "_rusu/prompts/base.md"), "the project's own prompt\n");
 }

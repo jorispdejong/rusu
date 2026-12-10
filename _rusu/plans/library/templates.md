@@ -28,15 +28,16 @@ A template holds only what is true of any project that uses its language, framew
 
 Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker.
 
+Some templates state one project's choices as rules, such as a user id on every log call, one result type for every query and a named component library.
+
 ## Approach
 
 TBD.
 
 ## Steps
 
-No steps yet.
+- [ ] Refine and rewrite the templates, so each holds only what is true of any project that uses its part of the stack
 
 ## Open threads
 
-- Some templates state one project's choices as rules, such as a user id on every log call, one result type for every query and a named component library.
 - Whether a developer keeps a set of templates they always take.

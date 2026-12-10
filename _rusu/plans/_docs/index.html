@@ -110,7 +110,7 @@
 <nav class="set"><a href="index.html" aria-current="page">Rusu</a><a href="../engine/recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../engine/session/_docs/session.html">Session</a><a href="../engine/session/_docs/git.html">Git</a><a href="../engine/_docs/how-to-write-instructions.html">How to write instructions</a><a href="../engine/_docs/conventions.html">Conventions</a><a href="../engine/_docs/self-maintenance.html">Self-maintenance</a><a href="../engine/_docs/project-manual.html">PROJECT.md</a><a href="../install/_docs/install.html">Install</a></nav>
 <h1>Rusu</h1>
 <h2>The project</h2>
-<svg viewBox="0 0 1240 680" role="img" aria-label="The Rusu repository manages itself. It holds a rusu folder like any project does, with its own plans, its own project manual, conventions and prompts, and an installed copy of the engine. Beside that folder sits the product: the source of the engine, the starter files, the library, the binary and the website. The plans in the rusu folder describe each part of the product. The binary installs the engine in the repository's own rusu folder and in a new project in the same way. A new project starts with the project manual from the starter files. The library holds an index, the templates for conventions and the reusable prompts. A template from the library becomes a convention of the Rusu repository or of a new project. The source of the entry file, the skills and the hooks is a folder inside the engine that mirrors the repository root.">
+<svg viewBox="0 0 1240 680" role="img" aria-label="The Rusu repository manages itself. It holds a rusu folder like any project does, with its own plans, its own project manual, conventions and prompts, and an installed copy of the engine. Beside that folder sits the product: the source of the engine, the starter files, the library, the binary and the website. The plans in the rusu folder describe each part of the product. The binary installs the engine in the repository's own rusu folder and in a new project in the same way. It places the prompts of the library in a new project too. A new project starts with the project manual from the starter files. The library holds an index, the templates for conventions and the reusable prompts. A template from the library becomes a convention of the Rusu repository or of a new project. The source of the entry file, the skills and the hooks is a folder inside the engine that mirrors the repository root.">
     <defs>
         <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
@@ -213,9 +213,11 @@
     <rect class="gone" x="898" y="362" width="274" height="24" rx="5"/>
     <rect class="defaults" x="886" y="296" width="298" height="24" rx="5"/><text class="t" x="900" y="313">PROJECT.md</text>
 
-    <rect class="core" x="886" y="408" width="298" height="146" rx="8"/>
-    <text class="band" x="900" y="432">docs/</text><text class="band" x="900" y="458">_scripts/</text>
-    <text class="s" x="900" y="484">engine, installed</text>
+    <rect class="defaults" x="886" y="404" width="298" height="24" rx="5"/><text class="t" x="900" y="421">prompts/</text>
+
+    <rect class="core" x="886" y="436" width="298" height="118" rx="8"/>
+    <text class="band" x="900" y="462">docs/</text><text class="band" x="900" y="488">_scripts/</text>
+    <text class="s" x="900" y="514">engine, installed</text>
 
     <rect class="root" x="870" y="590" width="330" height="40" rx="10"/>
     <text class="t" x="886" y="615">AGENTS.md  .claude/  .codex/</text>

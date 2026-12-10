@@ -23,26 +23,41 @@ Every template in `library/conventions/` has one table, and every table has one 
 
 ## What is missing
 
-The command, and the test that holds every file to one table.
+A way to read one file from a source that is neither a folder nor a GitHub repository.
 
 ## Approach
 
-The binary serves the library, and no part of the library is copied into a project by an install. A template that sat in a project would be found by a search and read as a rule of that project.
+The binary serves the templates, and an install copies no template into a project. A template that sat in a project would be found by a search and read as a rule of that project.
 
 - **`rusu library list`** prints each template with its `when` and its `needs`. It reads the index and no template.
-- **`rusu library show <name>`** prints one template as the file holds it.
+- **`rusu library show <name>`** prints one template as the file holds it. A name the index does not hold is refused, and the refusal names `rusu library list`.
 
-Both read the source the project records, at the version it records. So the library a project sees matches the engine it holds.
+Both read the source the project records, at the version it records. So the library a project sees matches the engine it holds. Both find the record by walking up from the current folder.
 
-A test of the binary reads the index of this repository and the files beside it, and fails on a file without a table or a table without a file.
+### One file on demand
+
+A command fetches only the file it prints, and the source is never cloned for it. So `list` fetches the index, and `show` fetches the index and one template.
+
+- **A source that is a folder** is read through git, as the file stands at the tag of the version.
+- **A source that is a GitHub repository** is read with `curl` from the raw address of the file at that tag.
+- **Any other source** is refused, with a message that says it serves no single file.
+
+A file the source lacks at that version is refused by its path and the version.
+
+### The reader of the index
+
+The binary reads the index itself. It reads a table header of a folder and a name, a `when` with a quoted value, and a `needs` with a list of quoted names on one line. A line that breaks this is refused with its line number, and so is a table without a `when`.
+
+### The test
+
+A test of the binary reads the index of this repository and the files beside it. It fails on a file without a table, on a table without a file, and on a `needs` that names no table.
 
 ## Steps
 
 - [x] The index and the folder of the templates
-- [ ] The two commands
-- [ ] The test that holds every file to one table
+- [x] The two commands
+- [x] The test that holds every file to one table
 
 ## Open threads
 
-- Each call clones the source, as `rusu init` does. Whether the binary keeps a clone per version on the machine is open.
 - The prompts have no tables. They enter the index when [prompts.md](prompts.md) is worked.

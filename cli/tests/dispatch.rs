@@ -31,3 +31,11 @@ fn keeps_the_check_under_upgrade() {
     assert_eq!(run(&["upgrade", "--other"]), Err(Error::Usage(rusu::upgrade::USAGE.to_string())));
     assert_eq!(run(&["upgrade", "--check", "extra"]), Err(Error::Usage(rusu::check::USAGE.to_string())));
 }
+
+#[test]
+fn keeps_the_templates_under_library() {
+    assert!(matches!(run(&["list"]), Err(Error::Usage(_))));
+    assert_eq!(run(&["library"]), Err(Error::Usage(rusu::library::USAGE.to_string())));
+    assert_eq!(run(&["library", "--help"]), Ok(rusu::library::USAGE.to_string()));
+    assert_eq!(run(&["library", "show"]), Err(Error::Usage(rusu::library::USAGE.to_string())));
+}

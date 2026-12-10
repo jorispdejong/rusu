@@ -14,6 +14,7 @@ pub enum Error {
     NoEngine(String, String, String),
     OldBinary(String, String),
     Upgrade(String),
+    Library(String),
 }
 
 impl fmt::Display for Error {
@@ -31,6 +32,7 @@ impl fmt::Display for Error {
             Error::NoEngine(source, version, folder) => write!(f, "the source {source} holds no {folder} at version {version}"),
             Error::OldBinary(binary, newest) => write!(f, "this command is {binary}, older than version {newest}: run `rusu self update`"),
             Error::Upgrade(cause) => write!(f, "{cause}"),
+            Error::Library(cause) => write!(f, "{cause}"),
         }
     }
 }
