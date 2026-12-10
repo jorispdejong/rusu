@@ -1,15 +1,7 @@
 {
   "prompts.md": {
-    "library/prompts/base.brainstorm.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.handoff.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.html.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.knowledge-export.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.present-questions.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.present-to-me.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.reflect-on-code.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.reflect-on-design.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.test-your-code.py.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3",
-    "library/prompts/base.test-your-code.ts.md": "0e3d94965ccd602a7f4500d21549c1e0289a68ac7552221adeb22ee0c9ab00f3"
+    "library/prompts/present-questions.md": "788fcc34da65ec1130354817cdc1bf4dc315bd3b987b24c3c9d24340b29e417a",
+    "library/prompts/present-to-me.md": "788fcc34da65ec1130354817cdc1bf4dc315bd3b987b24c3c9d24340b29e417a"
   },
   "reach.md": {
     "library/index.toml": "d58b3e8667a6d4e5ba77c59a83f12b30ae50fb9bd68e5e6ac9c92754009946f6"
