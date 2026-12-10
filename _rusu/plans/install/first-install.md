@@ -32,6 +32,6 @@ The binary knows where each part of the engine sits in the source and where it l
 
 ## Open threads
 
-- The starter files are the blank project manual, the setup manual and the blank root plan. They have no source.
+- The starter files are the project manual a project starts with, the setup manual and the blank root plan. Their source is `starter-files/` at the repository root, which holds the project manual. The command does not place them.
 - A root file the project holds is left for an agent to merge by hand, and no manual says how.
 - The git hooks of the engine are installed by a script that runs through `uv`. The command does not run it.

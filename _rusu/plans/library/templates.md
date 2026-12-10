@@ -8,7 +8,7 @@ The templates in `library/conventions/`. How a convention lives in a project bel
 
 ## What exists
 
-The templates cover working practices, the comment rule, Python and TypeScript with their unit tests and test scripts, and a handful of frameworks and tools.
+The templates cover Python and TypeScript with their unit tests and test scripts, and a handful of frameworks and tools.
 
 Once a template is written into a project, the library plays no further part. So a template carries no version and depends on little else. A link from a template to the project manual or to another template is written for the conventions folder of a project, with the project manual one folder up.
 
@@ -20,7 +20,8 @@ A template holds only what is true of any project that uses its language, framew
 - A language has a template for its best practices, one for its unit tests and one for its test scripts. A framework template adds to its language template and does not repeat it. It names the templates it adds to at its top.
 - A template names no command of a project. Where it needs one, it links to the project manual.
 - A framework template prescribes no folder layout, because the code tree follows the plan tree. It states its separation rules without folder names.
-- The template for the rule against comments says that a project states it in full in its project manual. The best practices template and the test scripts template of each language hold that rule too. The one docstring a template requires is that of a tool a model reads in order to call it.
+- A template is for a choice a project makes, such as a language, a framework or a tool. A rule every project starts with is a section of the project manual a new project receives, which belongs to [engine/project-manual.md](../engine/project-manual.md).
+- The best practices template and the test scripts template of each language hold the rule against comments. The one docstring a template requires is that of a tool a model reads in order to call it.
 - A review is a reading of the best practices template, so the library holds no separate review template.
 
 ## What is missing

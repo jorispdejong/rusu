@@ -14,6 +14,29 @@ If you break this rule, I will stop the session immediately.
 
 Code files should only contain code. Any documentation about the code should be written in plan folders.
 
+## Working a plan
+
+These practices cover how a solution is designed, built and verified.
+
+### Designing the solution
+
+A plan folder is designed on the premise that the solution is unknown and is revealed through iterative design, implementation and verification. A spine gives the plan something to hold on to. The spine is the set of overarching steps that hold true whatever the solution turns out to be. A spine exists when common sense dictates clear steps in the problem. Otherwise there is none, and the approach and steps build up as information emerges.
+
+The scope of the design depends on the altitude.
+
+- A high-level or large concern designs the scope split and a robust shape, not the code.
+- A low-level or small concern designs the actual implementation.
+
+A plan with a `TBD` Approach starts with context gathering, research, brainstorming or design.
+
+### Building and verifying
+
+- **Design to production-ready, not minimum-viable.**
+- **Design is expensive, effort is cheap.** Agents execute well-defined tasks at little cost. So a decision rests on scope and complexity, never on effort or the quickest win. Ask whether the thing is worth building, and if so, how to build it to be stable, robust and maintainable.
+- **Each proposition is sanity-tested before it is built.** Gather context, research, and write throwaway scripts, to catch anything that would steer the design.
+- **Each implementation is tested and verified.** When to test is the agent's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The checks of the project are under [Checks](#checks).
+- **A bug fix follows one arc:** reproduce, diagnose, fix, confirm the reproduction is gone.
+
 ## Edit the engine under `engine/`, never its installed copy
 
 `_rusu/docs/`, `_rusu/_scripts/` and the entry files at the repository root are an installed copy of `engine/`. An install replaces them whole, so an edit made there is lost. A fix to `_rusu/docs/plans/INSTRUCTIONS.md` is made in `engine/docs/plans/INSTRUCTIONS.md`, also when it is one word.

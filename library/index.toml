@@ -1,9 +1,3 @@
-[conventions.working]
-when = "Any project, as its starting practices for how a solution is designed, built and verified."
-
-[conventions.code-comments]
-when = "The project holds code."
-
 [conventions.python-best-practices]
 when = "The project holds Python code."
 

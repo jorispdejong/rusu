@@ -16,6 +16,7 @@ The product is these folders.
 - [`library/`](library/) holds what a project can start from. [`library/index.toml`](library/index.toml) says when a project takes each template.
     - [`library/conventions/`](library/conventions/) holds templates. A template is a quick way to start one convention of a project.
     - [`library/prompts/`](library/prompts/) holds prompt snippets a user pastes to steer a session.
+- [`starter-files/`](starter-files/) holds the files a new project starts with, such as its project manual.
 
 The project is these folders.
 

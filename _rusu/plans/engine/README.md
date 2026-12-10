@@ -32,7 +32,7 @@ A link or a path inside the engine is written for the installed position.
 
 # Cursor
 
-[project-manual.md](project-manual.md) is next, with the setup manual and the blank project manual a new project receives. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) are next with it. The open work of each is to integrate it into `_rusu/` and to send an agent to it at the right moment. That work ties in with the setup of a new project.
+[project-manual.md](project-manual.md) is next, with the setup manual a new project receives. [conventions.md](conventions.md) and [how-to-write-instructions.md](how-to-write-instructions.md) are next with it. The open work of each is to integrate it into `_rusu/` and to send an agent to it at the right moment. That work ties in with the setup of a new project.
 
 # Open threads
 

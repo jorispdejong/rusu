@@ -46,4 +46,3 @@ A test of the binary reads the index of this repository and the files beside it,
 
 - Each call clones the source, as `rusu init` does. Whether the binary keeps a clone per version on the machine is open.
 - The prompt snippets have no tables. They enter the index when [prompts.md](prompts.md) is worked.
-- The template for the rule against comments tells the agent that takes it to state the rule in full in the project manual. That sentence is for the agent that chooses, and the index has no key for it.

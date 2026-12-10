@@ -24,19 +24,24 @@ A value a script reads lives in `_rusu/project.toml` and never in the project ma
 
 The layout of the `_rusu/` folder is fixed, so the plan tree, the scripts folder and the manuals folder are constants of the engine and not project values.
 
+The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the setup manual. It holds the rules every project starts with as sections, which are the rule against comments in code and the practices for working a plan. Its Checks and Conventions sections say the project has none.
+
+A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
+
 ## What is missing
 
-The setup manual and a blank project manual. A moment at which an agent is sent to the manual on writing the project manual.
+The setup manual. A moment at which an agent is sent to the manual on writing the project manual.
 
 ## Approach
 
-A new project receives two files beside each other at the top of its `_rusu/` folder. One is a blank project manual, `PROJECT.md`, which says the project is not set up and points at the other. The other is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project. It also says how to write the answers down. Neither file is part of the engine, because they exist only until a project is set up.
+A new project receives two files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. The other is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project. It also says how to write the answers down. Neither file is part of the engine, because they exist only until a project is set up.
 
 ## Steps
 
 - [x] The project manual and the staged-file rules as the two homes of a project value
 - [x] The manual on writing the project manual
-- [ ] The setup manual and the blank project manual a new project receives
+- [x] The project manual a new project starts with
+- [ ] The setup manual
 
 ## Open threads
 
