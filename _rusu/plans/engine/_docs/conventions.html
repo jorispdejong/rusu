@@ -310,7 +310,7 @@
 </svg>
 
 <h3>When no line names what the agent is about to write</h3>
-<svg viewBox="0 0 1240 430" role="img" aria-label="An agent is about to write code in a language, framework or tool, such as FastAPI or Go. It looks in the Conventions section of the project manual and finds no line that names it. A fixed line in that section fires and sends the agent to the library, which it lists through the binary. When a template fits, as for FastAPI, the agent asks the user through the question tool, and the user answers yes or no in one click. On a yes the agent reads the template through the binary and writes it into the project. On a no nothing is written. When no template fits, as for Go, the agent reads CREATE_NEW_CONVENTIONS.md, researches online and writes the convention itself, following HOW_TO_WRITE_INSTRUCTIONS.md. Both paths end in one file in the conventions folder and one line in the project manual.">
+<svg viewBox="0 0 1240 430" role="img" aria-label="An agent is about to write code in a language, framework or tool, such as FastAPI or Go. It looks in the Conventions section of the project manual and finds no line that names it. A fixed line in that section fires and sends the agent to the library, which it lists through the binary. When a template fits, as for FastAPI, the agent asks the user through the question tool, and the user answers yes or no in one click. On a yes the agent reads the template through the binary and writes it into the project. On a no nothing is written. When no template fits, as for Go, the agent asks the user in the same way whether a convention should be researched and written. On a no nothing is written. On a yes the agent reads CREATE_NEW_CONVENTIONS.md, researches online and writes the convention itself, following HOW_TO_WRITE_INSTRUCTIONS.md. Both paths end in one file in the conventions folder and one line in the project manual.">
     <rect class="node" x="40" y="170" width="170" height="60" rx="8"/>
     <text class="band c" x="125" y="196">about to write</text>
     <text class="s c" x="125" y="216">FastAPI or Go code</text>
@@ -343,14 +343,16 @@
     <text class="t c" x="1085" y="100">rusu library show</text>
     <text class="s c" x="1085" y="120">the agent writes it in</text>
 
-    <rect class="core" x="700" y="300" width="230" height="70" rx="8"/>
-    <text class="t c" x="815" y="330">CREATE_NEW_CONVENTIONS.md</text>
-    <text class="s c" x="815" y="350">research online</text>
-    <path class="walk" d="M930 335 L964 335"/>
+    <rect class="person" x="700" y="300" width="230" height="70" rx="35"/>
+    <text class="band c" x="815" y="330">ask the user</text>
+    <text class="s c" x="815" y="350">yes or no, in one click</text>
+    <text class="s c" x="815" y="390" style="fill:var(--person)">no: nothing is written</text>
+    <path class="ask" d="M930 335 L964 335"/>
+    <text class="lbl-t" x="934" y="324">yes</text>
 
     <rect class="core" x="970" y="300" width="230" height="70" rx="8"/>
-    <text class="band c" x="1085" y="330">the agent writes it</text>
-    <text class="s c" x="1085" y="350">per HOW_TO_WRITE_INSTRUCTIONS.md</text>
+    <text class="t c" x="1085" y="330">CREATE_NEW_CONVENTIONS.md</text>
+    <text class="s c" x="1085" y="350">research online, then write it in</text>
 
     <path class="walk" d="M1085 140 L1085 179"/>
     <path class="walk" d="M1085 300 L1085 261"/>

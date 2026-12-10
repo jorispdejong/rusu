@@ -25,7 +25,7 @@ A `_docs/` folder inside a plan folder holds material for that one plan and no c
 
 ## What is missing
 
-The fixed line in the Conventions section of a project manual. A manual in the engine that states how a convention is taken from the library, written into a project and removed, with the words of the two questions. `CREATE_NEW_CONVENTIONS.md`.
+The fixed line in the Conventions section of a project manual. A manual in the engine that states how a convention is taken from the library, written into a project and removed, with the words of the questions. `CREATE_NEW_CONVENTIONS.md`.
 
 ## Approach
 
@@ -38,15 +38,15 @@ The Conventions section of a project manual holds one fixed line. It fires befor
 The agent lists the library through the binary, as [library/reach.md](../library/reach.md) states.
 
 - **A template fits.** The agent asks the user whether to take it, together with the templates it needs. On a yes the agent writes them into the project. On a no nothing is written.
-- **No template fits.** The agent follows `CREATE_NEW_CONVENTIONS.md`, a manual of the engine. It tells the agent to research the part online and to write the convention itself, following the manual on how to write instructions.
+- **No template fits.** The agent asks the user whether a convention should be researched and written into the project. On a no nothing is written. On a yes the agent follows `CREATE_NEW_CONVENTIONS.md`, a manual of the engine. It tells the agent to research the part online and to write the convention itself, following the manual on how to write instructions.
 
 ### A part of the stack leaves
 
 An agent that finds a convention whose part of the stack the repository no longer holds asks the user whether to remove it. On a yes the file and its line go. On a no the convention stays.
 
-### The two questions
+### The questions
 
-Taking a template and removing a convention both go to the user through the question tool, and never through `QUESTIONS.md`. Each question is answered with a yes or a no in one click, so the user spends no more than a glance on it.
+Taking a template, researching a convention and removing a convention all go to the user through the question tool, and never through `QUESTIONS.md`. Each question is answered with a yes or a no in one click, so the user spends no more than a glance on it.
 
 ### After a template is taken
 
@@ -64,13 +64,11 @@ To the engine every convention is of one kind. The project manual is the one fix
 
 - [x] The flat folder and the lines in the project manual
 - [ ] The fixed line in the project manual a project starts with
-- [ ] The manual on taking, writing and removing a convention, with the two questions
+- [ ] The manual on taking, writing and removing a convention, with the questions
 - [ ] `CREATE_NEW_CONVENTIONS.md`
 
 ## Open threads
 
-- What a no to a template leaves behind. With no line for that part, the fixed line fires again in the next session.
-- What makes an agent look for a convention whose part of the stack is gone.
-- Whether the user is asked before an agent writes a convention from its own research.
-- How a convention that holds for one area of a project states its scope.
+- What a no leaves behind. With no line for that part, the fixed line fires again in the next session.
+- What makes an agent look for a convention whose part of the stack is gone.- How a convention that holds for one area of a project states its scope.
 - What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.
