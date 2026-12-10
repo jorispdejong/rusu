@@ -18,7 +18,7 @@ A project may edit its copy of the engine. An upgrade that overwrites the copy d
 
 The binary knows where each part of the engine sits in a version. So a binary older than the new version refuses the upgrade and names `rusu self update`.
 
-No command commits. The agent commits the swap and the record together.
+No command commits. The agent commits the swap and the record together, and the project's own rules on committing hold over that.
 
 ### What an upgrade covers
 
@@ -57,7 +57,7 @@ The workspace is `_rusu/.upgrade/`. It exists while an upgrade is open, and it i
 
 The project's copy stays whole until the swap, so the manuals that steer the agent hold still while it merges. An interrupted upgrade leaves the workspace in place, and `rusu upgrade` then points at it again.
 
-`rusu upgrade --finish` refuses when the project's copy changed after the upgrade opened, because the merge was made against `local/`. A swap that stopped halfway is completed by running the command again.
+`rusu upgrade --finish` refuses when the project's copy changed after the upgrade opened, because the merge was made against `local/`. The agent may then abort and open the upgrade again without asking. A swap that stopped halfway is completed by running the command again.
 
 ### The report
 
@@ -76,6 +76,8 @@ These hold for a merge.
 - The tests of the merged scripts pass. They run with `uv run pytest` inside the merged scripts folder, and what that run leaves there stays out of the swap.
 
 An edit merges easily when the edit and the change of the source can both hold in the merged engine. The agent makes such a merge without asking.
+
+Whether an edit is a clear preference, and whether it merges easily, are the agent's to judge. An edit the agent cannot place is a conflict.
 
 When an edit does not merge easily, the agent asks the user one question through the question tool. The manual holds its words, and the agent copies them unchanged.
 
