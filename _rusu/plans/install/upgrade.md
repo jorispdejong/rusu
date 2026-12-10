@@ -100,6 +100,5 @@ A finished upgrade writes the new version into the record. The commit that chang
 
 ## Open threads
 
-- How a convention that started from a library template learns that its template changed.
 - What a project is told when a new version asks something of its own files.
 - The binary lays out the old version by the layout it knows. A version that moves a folder of the engine has no way to say so.

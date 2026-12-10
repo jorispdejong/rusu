@@ -25,11 +25,34 @@ A `_docs/` folder inside a plan folder holds material for that one plan and no c
 
 ## What is missing
 
-A manual in the engine that states how a convention is written into a project. A moment at which an agent is sent to that manual, such as the setup of a new project, the arrival of a part of the stack, or a rule the developer tells the agent to remember.
+The fixed line in the Conventions section of a project manual. A manual in the engine that states how a convention is taken from the library, written into a project and removed, with the words of the two questions. `CREATE_NEW_CONVENTIONS.md`.
 
 ## Approach
 
 A convention reaches a project from a template in the library, from the developer's own documents, or from something the developer tells the agent to remember. None of them is copied in. An agent writes each one into the project, following the manual on how to write instructions.
+
+### A part of the stack arrives
+
+The Conventions section of a project manual holds one fixed line. It fires before an agent writes code in a language, a framework or a tool that no line of the section names, and it sends the agent to the library. So a missing line is the signal, and it comes before the first code of that part is written.
+
+The agent lists the library through the binary, as [library/reach.md](../library/reach.md) states.
+
+- **A template fits.** The agent asks the user whether to take it, together with the templates it needs. On a yes the agent writes them into the project. On a no nothing is written.
+- **No template fits.** The agent follows `CREATE_NEW_CONVENTIONS.md`, a manual of the engine. It tells the agent to research the part online and to write the convention itself, following the manual on how to write instructions.
+
+### A part of the stack leaves
+
+An agent that finds a convention whose part of the stack the repository no longer holds asks the user whether to remove it. On a yes the file and its line go. On a no the convention stays.
+
+### The two questions
+
+Taking a template and removing a convention both go to the user through the question tool, and never through `QUESTIONS.md`. Each question is answered with a yes or a no in one click, so the user spends no more than a glance on it.
+
+### After a template is taken
+
+The project owns the text, and the library plays no further part. The project keeps no record of the template or of its version, so a template that changes reaches no project that took it.
+
+### Writing
 
 Writing has these outcomes. A file and its line are added. An existing file is rewritten, when the rule belongs in a file that is already there. A file and its line are removed, when the convention no longer holds.
 
@@ -40,9 +63,14 @@ To the engine every convention is of one kind. The project manual is the one fix
 ## Steps
 
 - [x] The flat folder and the lines in the project manual
-- [ ] The manual on writing a convention into a project
+- [ ] The fixed line in the project manual a project starts with
+- [ ] The manual on taking, writing and removing a convention, with the two questions
+- [ ] `CREATE_NEW_CONVENTIONS.md`
 
 ## Open threads
 
+- What a no to a template leaves behind. With no line for that part, the fixed line fires again in the next session.
+- What makes an agent look for a convention whose part of the stack is gone.
+- Whether the user is asked before an agent writes a convention from its own research.
 - How a convention that holds for one area of a project states its scope.
 - What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.

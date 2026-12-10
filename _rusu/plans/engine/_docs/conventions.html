@@ -258,137 +258,124 @@
     <rect class="defaults" x="972" y="228" width="196" height="30" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="t" x="984" y="248">rust</text>
 </svg>
 
-<h3>The library</h3>
-<svg viewBox="0 0 1240 300" role="img" aria-label="The library lives in the Rusu repository. Its templates are a flat list in library/conventions/, one file each, such as python-best-practices.md and python-fastapi.md. An index, index.toml, says when a project takes each template. A template is a quick way to start a convention. Once a template is written into a project, the project owns it and the library plays no further part. A developer keeps a set of the templates they always take, such as linear and paper; that set is not designed yet.">
-    <rect class="frame" x="40" y="40" width="892" height="240" rx="14"/><text class="h" x="56" y="30">library</text><text class="s" x="140" y="30">templates in library/conventions/, and index.toml says when a project takes each</text>
-    <rect class="defaults" x="60" y="62" width="276" height="30" rx="5"/><text class="t" x="72" y="82">python-best-practices.md</text>
-    <rect class="defaults" x="350" y="62" width="276" height="30" rx="5"/><text class="t" x="362" y="82">python-tests.md</text>
-    <rect class="defaults" x="640" y="62" width="276" height="30" rx="5"/><text class="t" x="652" y="82">python-fastapi.md</text>
-    <rect class="defaults" x="60" y="104" width="276" height="30" rx="5"/><text class="t" x="72" y="124">typescript-best-practices.md</text>
-    <rect class="defaults" x="350" y="104" width="276" height="30" rx="5"/><text class="t" x="362" y="124">typescript-tests.md</text>
-    <rect class="defaults" x="640" y="104" width="276" height="30" rx="5"/><text class="t" x="652" y="124">react.md</text>
-    <rect class="defaults" x="60" y="146" width="276" height="30" rx="5"/><text class="t" x="72" y="166">supabase.md</text>
-    <rect class="defaults" x="350" y="146" width="276" height="30" rx="5"/><text class="t" x="362" y="166">playwright.md</text>
-    <rect class="defaults" x="640" y="146" width="276" height="30" rx="5"/><text class="t" x="652" y="166">paper.md</text>
-    <rect class="defaults" x="60" y="188" width="276" height="30" rx="5"/><text class="t" x="72" y="208">linear.md</text>
-    <rect class="defaults" x="350" y="188" width="276" height="30" rx="5"/><text class="t" x="362" y="208">git-task-branch.md</text>
-    <rect class="defaults" x="640" y="188" width="276" height="30" rx="5"/><text class="t" x="652" y="208">rust-best-practices.md</text>
-    <rect class="person" x="972" y="80" width="228" height="36" rx="18"/><text class="band c" x="1086" y="103">developer</text>
-    <path class="ask" d="M1086 116 L1086 144"/>
-    <rect x="972" y="150" width="228" height="114" rx="10" style="fill:none;stroke:var(--mold);stroke-width:2;stroke-dasharray:6 4"/><text class="band" x="988" y="176">always taken</text>
-    <rect class="defaults" x="988" y="188" width="200" height="30" rx="5"/><text class="t" x="1000" y="208">linear.md</text>
-    <rect class="defaults" x="988" y="224" width="200" height="30" rx="5"/><text class="t" x="1000" y="244">paper.md</text>
-    <path class="ask" d="M972 230 L938 230"/>
-</svg>
-
 <h3>A convention through the life of a project</h3>
-<svg viewBox="0 0 1240 430" role="img" aria-label="The conventions of one project over time. After rusu init, the project manual holds the rules every project starts with, and the conventions folder is empty. When a plan decides on FastAPI, nothing changes. Before the first FastAPI file is written, an agent reads the library through the binary, takes the FastAPI template and the Python template it needs, and writes both into the project, each as a file and a line in the project manual. From then on the project owns the text and edits it. When FastAPI leaves the project, its file and its line are removed.">
-    <path class="copy" d="M30 70 L1210 70"/>
+<svg viewBox="0 0 1240 430" role="img" aria-label="The conventions of one project over time. After rusu init, the project manual holds the rules every project starts with, and the conventions folder is empty. When FastAPI arrives, before its first file is written, an agent reads the library through the binary and asks the user whether to take the FastAPI template and the Python template it needs. On a yes it writes both into the project, each as a file and a line in the project manual. From then on the project owns the text and edits it, and the library plays no part. When FastAPI leaves the project, the agent asks the user, and on a yes the file and its line are removed.">
+    <path class="copy" d="M40 70 L1200 70"/>
 
-    <circle cx="130" cy="70" r="8" style="fill:var(--muted)"/><text class="band c" x="130" y="42">rusu init</text><path class="edge" d="M130 78 L130 100"/>
-    <rect class="panel" x="25" y="100" width="210" height="260" rx="10"/>
-    <text class="s" x="37" y="122">PROJECT.md</text>
-    <rect class="node" x="37" y="130" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="47" y="147">comments in code</text>
-    <rect class="node" x="37" y="158" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="47" y="175">working a plan</text>
-    <text class="s" x="37" y="236">conventions/</text>
-    <rect class="gone" x="37" y="244" width="186" height="24" rx="5"/>
-    <text class="s c" x="130" y="384">the starter rules arrive</text>
-    <text class="s c" x="130" y="402">with the project manual</text>
+    <circle cx="170" cy="70" r="8" style="fill:var(--muted)"/><text class="band c" x="170" y="42">rusu init</text><path class="edge" d="M170 78 L170 100"/>
+    <rect class="panel" x="60" y="100" width="220" height="260" rx="10"/>
+    <text class="s" x="72" y="122">PROJECT.md</text>
+    <rect class="node" x="72" y="130" width="196" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="82" y="147">comments in code</text>
+    <rect class="node" x="72" y="158" width="196" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="82" y="175">working a plan</text>
+    <text class="s" x="72" y="236">conventions/</text>
+    <rect class="gone" x="72" y="244" width="196" height="24" rx="5"/>
+    <text class="s c" x="170" y="384">the starter rules arrive</text>
+    <text class="s c" x="170" y="402">with the project manual</text>
 
-    <circle cx="375" cy="70" r="8" style="fill:var(--project-line)"/><text class="band c" x="375" y="42">a plan decides: FastAPI</text><path class="edge" d="M375 78 L375 100"/>
-    <rect class="panel" x="270" y="100" width="210" height="260" rx="10"/>
-    <text class="s" x="282" y="122">PROJECT.md</text>
-    <rect class="node" x="282" y="130" width="186" height="24" rx="5"/><text class="s" x="292" y="147">comments in code</text>
-    <rect class="node" x="282" y="158" width="186" height="24" rx="5"/><text class="s" x="292" y="175">working a plan</text>
-    <text class="s" x="282" y="236">conventions/</text>
-    <rect class="gone" x="282" y="244" width="186" height="24" rx="5"/>
-    <text class="s c" x="375" y="384">nothing changes</text>
+    <circle cx="470" cy="70" r="8" style="fill:var(--defaults-line)"/><text class="band c" x="470" y="42">FastAPI arrives</text><path class="edge" d="M470 78 L470 100"/>
+    <rect class="panel" x="360" y="100" width="220" height="260" rx="10"/>
+    <text class="s" x="372" y="122">PROJECT.md</text>
+    <rect class="node" x="372" y="130" width="196" height="24" rx="5"/><text class="s" x="382" y="147">comments in code</text>
+    <rect class="node" x="372" y="158" width="196" height="24" rx="5"/><text class="s" x="382" y="175">working a plan</text>
+    <rect class="node" x="372" y="186" width="196" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="382" y="203">two lines, one per file</text>
+    <text class="s" x="372" y="236">conventions/</text>
+    <rect class="defaults" x="372" y="244" width="196" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="382" y="261">python-best-practices</text>
+    <rect class="defaults" x="372" y="272" width="196" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="382" y="289">python-fastapi</text>
+    <text class="s c" x="470" y="384">before its first file is written</text>
+    <text class="s c" x="470" y="402" style="fill:var(--person)">the user says yes</text>
 
-    <circle cx="620" cy="70" r="8" style="fill:var(--defaults-line)"/><text class="band c" x="620" y="42">before the first FastAPI file</text><path class="edge" d="M620 78 L620 100"/>
-    <rect class="panel" x="515" y="100" width="210" height="260" rx="10"/>
-    <text class="s" x="527" y="122">PROJECT.md</text>
-    <rect class="node" x="527" y="130" width="186" height="24" rx="5"/><text class="s" x="537" y="147">comments in code</text>
-    <rect class="node" x="527" y="158" width="186" height="24" rx="5"/><text class="s" x="537" y="175">working a plan</text>
-    <rect class="node" x="527" y="186" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="537" y="203">two lines, one per file</text>
-    <text class="s" x="527" y="236">conventions/</text>
-    <rect class="defaults" x="527" y="244" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="537" y="261">python-best-practices</text>
-    <rect class="defaults" x="527" y="272" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="537" y="289">python-fastapi</text>
-    <text class="s c" x="620" y="384">rusu library list, then show</text>
-    <text class="s c" x="620" y="402">the agent writes both in</text>
+    <circle cx="770" cy="70" r="8" style="fill:var(--agent)"/><text class="band c" x="770" y="42">the project edits it</text><path class="edge" d="M770 78 L770 100"/>
+    <rect class="panel" x="660" y="100" width="220" height="260" rx="10"/>
+    <text class="s" x="672" y="122">PROJECT.md</text>
+    <rect class="node" x="672" y="130" width="196" height="24" rx="5"/><text class="s" x="682" y="147">comments in code</text>
+    <rect class="node" x="672" y="158" width="196" height="24" rx="5"/><text class="s" x="682" y="175">working a plan</text>
+    <rect class="node" x="672" y="186" width="196" height="24" rx="5"/><text class="s" x="682" y="203">two lines, one per file</text>
+    <text class="s" x="672" y="236">conventions/</text>
+    <rect class="defaults" x="672" y="244" width="196" height="24" rx="5"/><text class="s" x="682" y="261">python-best-practices</text>
+    <rect class="defaults" x="672" y="272" width="196" height="24" rx="5" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="682" y="289">python-fastapi</text>
+    <text class="s c" x="770" y="384">the project owns the text</text>
+    <text class="s c" x="770" y="402">the library plays no part</text>
 
-    <circle cx="865" cy="70" r="8" style="fill:var(--agent)"/><text class="band c" x="865" y="42">the project edits it</text><path class="edge" d="M865 78 L865 100"/>
-    <rect class="panel" x="760" y="100" width="210" height="260" rx="10"/>
-    <text class="s" x="772" y="122">PROJECT.md</text>
-    <rect class="node" x="772" y="130" width="186" height="24" rx="5"/><text class="s" x="782" y="147">comments in code</text>
-    <rect class="node" x="772" y="158" width="186" height="24" rx="5"/><text class="s" x="782" y="175">working a plan</text>
-    <rect class="node" x="772" y="186" width="186" height="24" rx="5"/><text class="s" x="782" y="203">two lines, one per file</text>
-    <text class="s" x="772" y="236">conventions/</text>
-    <rect class="defaults" x="772" y="244" width="186" height="24" rx="5"/><text class="s" x="782" y="261">python-best-practices</text>
-    <rect class="defaults" x="772" y="272" width="186" height="24" rx="5" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="782" y="289">python-fastapi</text>
-    <text class="s c" x="865" y="384">the project owns the text</text>
-    <text class="s c" x="865" y="402">the library plays no part</text>
-
-    <circle cx="1110" cy="70" r="8" style="fill:var(--bad)"/><text class="band c" x="1110" y="42">FastAPI leaves</text><path class="edge" d="M1110 78 L1110 100"/>
-    <rect class="panel" x="1005" y="100" width="210" height="260" rx="10"/>
-    <text class="s" x="1017" y="122">PROJECT.md</text>
-    <rect class="node" x="1017" y="130" width="186" height="24" rx="5"/><text class="s" x="1027" y="147">comments in code</text>
-    <rect class="node" x="1017" y="158" width="186" height="24" rx="5"/><text class="s" x="1027" y="175">working a plan</text>
-    <rect class="node" x="1017" y="186" width="186" height="24" rx="5"/><text class="s" x="1027" y="203">one line</text>
-    <text class="s" x="1017" y="236">conventions/</text>
-    <rect class="defaults" x="1017" y="244" width="186" height="24" rx="5"/><text class="s" x="1027" y="261">python-best-practices</text>
-    <rect x="1017" y="272" width="186" height="24" rx="5" style="fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4"/><text class="s" x="1027" y="289" style="opacity:.6">python-fastapi</text><path d="M1023 284 L1197 284" style="stroke:var(--bad);stroke-width:2"/>
-    <text class="s c" x="1110" y="384">the file and its line go</text>
+    <circle cx="1070" cy="70" r="8" style="fill:var(--bad)"/><text class="band c" x="1070" y="42">FastAPI leaves</text><path class="edge" d="M1070 78 L1070 100"/>
+    <rect class="panel" x="960" y="100" width="220" height="260" rx="10"/>
+    <text class="s" x="972" y="122">PROJECT.md</text>
+    <rect class="node" x="972" y="130" width="196" height="24" rx="5"/><text class="s" x="982" y="147">comments in code</text>
+    <rect class="node" x="972" y="158" width="196" height="24" rx="5"/><text class="s" x="982" y="175">working a plan</text>
+    <rect class="node" x="972" y="186" width="196" height="24" rx="5"/><text class="s" x="982" y="203">one line</text>
+    <text class="s" x="972" y="236">conventions/</text>
+    <rect class="defaults" x="972" y="244" width="196" height="24" rx="5"/><text class="s" x="982" y="261">python-best-practices</text>
+    <rect x="972" y="272" width="196" height="24" rx="5" style="fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4"/><text class="s" x="982" y="289" style="opacity:.6">python-fastapi</text><path d="M978 284 L1162 284" style="stroke:var(--bad);stroke-width:2"/>
+    <text class="s c" x="1070" y="384">the file and its line go</text>
+    <text class="s c" x="1070" y="402" style="fill:var(--person)">the user says yes</text>
 </svg>
 
-<h3>Open: what moves a convention in and out</h3>
-<svg viewBox="0 0 1240 540" role="img" aria-label="Four decisions that are not settled, each with a proposed answer and an alternative. First, what sends an agent to the library: proposed is a fixed line in the Conventions section of the project manual that fires before code is written in a language, framework or tool that no line names; the alternative is that the library is read only at setup and when the user asks. Second, who takes a template: proposed is that the agent takes it once the stack is decided and reports it; the alternative is that the user approves every new convention first. Third, what takes a convention out: proposed is a property that holds when a session ends, with the cleanup run as a second check; the alternative is a script that compares the conventions with the stack. Fourth, what a taken template keeps of the library: proposed is nothing; the alternative is a record of the template and its version, so an upgrade can flag a changed template.">
-    <text class="s" x="470" y="26" style="fill:var(--mold);font-weight:700">proposed</text>
-    <text class="s" x="860" y="26">alternative</text>
+<h3>When no line names what the agent is about to write</h3>
+<svg viewBox="0 0 1240 430" role="img" aria-label="An agent is about to write code in a language, framework or tool, such as FastAPI or Go. It looks in the Conventions section of the project manual and finds no line that names it. A fixed line in that section fires and sends the agent to the library, which it lists through the binary. When a template fits, as for FastAPI, the agent asks the user through the question tool, and the user answers yes or no in one click. On a yes the agent reads the template through the binary and writes it into the project. On a no nothing is written. When no template fits, as for Go, the agent reads CREATE_NEW_CONVENTIONS.md, researches online and writes the convention itself, following HOW_TO_WRITE_INSTRUCTIONS.md. Both paths end in one file in the conventions folder and one line in the project manual.">
+    <rect class="node" x="40" y="170" width="170" height="60" rx="8"/>
+    <text class="band c" x="125" y="196">about to write</text>
+    <text class="s c" x="125" y="216">FastAPI or Go code</text>
+    <path class="walk" d="M210 200 L244 200"/>
 
-    <text class="h" x="40" y="70">What sends an agent</text>
-    <text class="h" x="40" y="92">to the library</text>
-    <rect class="node-on" x="460" y="40" width="370" height="96" rx="8"/>
-    <text class="band" x="476" y="66">A fixed line in PROJECT.md</text>
-    <text class="s" x="476" y="90">Before writing code in a language, framework or</text>
-    <text class="s" x="476" y="108">tool that no line names, read the manual.</text>
-    <text class="s" x="476" y="126">The prompt hook already sends agents there.</text>
-    <rect class="node" x="850" y="40" width="370" height="96" rx="8"/>
-    <text class="band" x="866" y="66">Only setup and the user</text>
-    <text class="s" x="866" y="90">The library is read when a project is set up</text>
-    <text class="s" x="866" y="108">and when the user asks for a convention.</text>
+    <rect class="g-defaults" x="250" y="150" width="200" height="100" rx="8"/>
+    <text class="band" x="264" y="176">PROJECT.md</text>
+    <text class="s" x="264" y="200">no line names it,</text>
+    <text class="s" x="264" y="218">so the fixed line fires</text>
+    <path class="walk" d="M450 200 L484 200"/>
 
-    <text class="h" x="40" y="194">Who takes a template</text>
-    <rect class="node-on" x="460" y="164" width="370" height="96" rx="8"/>
-    <text class="band" x="476" y="190">The agent</text>
-    <text class="s" x="476" y="214">It takes a template once the stack is decided,</text>
-    <text class="s" x="476" y="232">and reports what it took. An unclear clash</text>
-    <text class="s" x="476" y="250">with an existing rule goes to the user.</text>
-    <rect class="node" x="850" y="164" width="370" height="96" rx="8"/>
-    <text class="band" x="866" y="190">The user</text>
-    <text class="s" x="866" y="214">Every new convention waits for a yes,</text>
-    <text class="s" x="866" y="232">and the code that needs it waits too.</text>
+    <rect class="core" x="490" y="170" width="170" height="60" rx="8"/>
+    <text class="t c" x="575" y="205">rusu library list</text>
 
-    <text class="h" x="40" y="318">What takes a convention out</text>
-    <rect class="node-on" x="460" y="288" width="370" height="96" rx="8"/>
-    <text class="band" x="476" y="314">A property at session end</text>
-    <text class="s" x="476" y="338">Every convention names a part of the stack</text>
-    <text class="s" x="476" y="356">the repository still holds. The cleanup run</text>
-    <text class="s" x="476" y="374">checks it a second time.</text>
-    <rect class="node" x="850" y="288" width="370" height="96" rx="8"/>
-    <text class="band" x="866" y="314">A script</text>
-    <text class="s" x="866" y="338">It compares the conventions with the stack</text>
-    <text class="s" x="866" y="356">and flags one whose part is gone.</text>
+    <path class="walk" d="M660 185 C 684 185, 670 105, 694 105"/>
+    <text class="lbl-a" x="560" y="110">a template fits</text>
+    <text class="s" x="560" y="128">FastAPI</text>
+    <path class="walk" d="M660 215 C 684 215, 670 335, 694 335"/>
+    <text class="lbl-a" x="560" y="300">no template fits</text>
+    <text class="s" x="560" y="318">Go</text>
 
-    <text class="h" x="40" y="442">What a taken template</text>
-    <text class="h" x="40" y="464">keeps of the library</text>
-    <rect class="node-on" x="460" y="412" width="370" height="96" rx="8"/>
-    <text class="band" x="476" y="438">Nothing</text>
-    <text class="s" x="476" y="462">The project owns the text. A changed template</text>
-    <text class="s" x="476" y="480">reaches no project that took it.</text>
-    <rect class="node" x="850" y="412" width="370" height="96" rx="8"/>
-    <text class="band" x="866" y="438">A record</text>
-    <text class="s" x="866" y="462">The project records the template and its version,</text>
-    <text class="s" x="866" y="480">so an upgrade flags a template that changed.</text>
+    <rect class="person" x="700" y="70" width="230" height="70" rx="35"/>
+    <text class="band c" x="815" y="100">ask the user</text>
+    <text class="s c" x="815" y="120">yes or no, in one click</text>
+    <text class="s c" x="815" y="160" style="fill:var(--person)">no: nothing is written</text>
+    <path class="ask" d="M930 105 L964 105"/>
+    <text class="lbl-t" x="934" y="94">yes</text>
+
+    <rect class="core" x="970" y="70" width="230" height="70" rx="8"/>
+    <text class="t c" x="1085" y="100">rusu library show</text>
+    <text class="s c" x="1085" y="120">the agent writes it in</text>
+
+    <rect class="core" x="700" y="300" width="230" height="70" rx="8"/>
+    <text class="t c" x="815" y="330">CREATE_NEW_CONVENTIONS.md</text>
+    <text class="s c" x="815" y="350">research online</text>
+    <path class="walk" d="M930 335 L964 335"/>
+
+    <rect class="core" x="970" y="300" width="230" height="70" rx="8"/>
+    <text class="band c" x="1085" y="330">the agent writes it</text>
+    <text class="s c" x="1085" y="350">per HOW_TO_WRITE_INSTRUCTIONS.md</text>
+
+    <path class="walk" d="M1085 140 L1085 179"/>
+    <path class="walk" d="M1085 300 L1085 261"/>
+    <rect class="defaults" x="970" y="185" width="230" height="70" rx="8"/>
+    <text class="band c" x="1085" y="215">the project</text>
+    <text class="s c" x="1085" y="235">one file and one line</text>
+</svg>
+
+<h3>When a part of the stack is gone</h3>
+<svg viewBox="0 0 1240 150" role="img" aria-label="An agent finds a convention whose part of the stack the repository no longer holds. It asks the user through the question tool, and the user answers yes or no in one click. On a yes the file and its line in the project manual are removed. On a no the convention stays.">
+    <rect class="node" x="40" y="40" width="330" height="70" rx="8"/>
+    <text class="band c" x="205" y="70">a convention whose part is gone</text>
+    <text class="s c" x="205" y="90">python-fastapi, and no FastAPI code</text>
+    <path class="walk" d="M370 75 L464 75"/>
+
+    <rect class="person" x="470" y="40" width="230" height="70" rx="35"/>
+    <text class="band c" x="585" y="70">ask the user</text>
+    <text class="s c" x="585" y="90">yes or no, in one click</text>
+    <text class="s c" x="585" y="132" style="fill:var(--person)">no: the convention stays</text>
+    <path class="ask" d="M700 75 L794 75"/>
+    <text class="lbl-t" x="734" y="64">yes</text>
+
+    <rect x="800" y="40" width="330" height="70" rx="8" style="fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4"/>
+    <text class="band c" x="965" y="70">the file and its line go</text>
+    <text class="s c" x="965" y="90">from conventions/ and PROJECT.md</text>
 </svg>
 </body>
 </html>
