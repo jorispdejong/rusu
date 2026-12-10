@@ -9,7 +9,7 @@ Read these at the start of every session.
 - The project: [_rusu/PROJECT.md](_rusu/PROJECT.md).
 - How to work in it: [_rusu/docs/plans/INSTRUCTIONS.md](_rusu/docs/plans/INSTRUCTIONS.md).
 
-Skip only if undoubtably irrelevant.
+Skip only if undoubtedly irrelevant.
 
 ## Maintaining it
 
@@ -27,7 +27,7 @@ A subagent arrives cold and reads the repository itself. Its brief must be neutr
 
 ## Code holds only code
 
-A code file holds no comment and no docstring. Everything about the code is written in the plan folders, because a comment is a reliability of one more place where information goes stale.
+A code file holds no comment and no docstring. Everything about the code is written in the plan folders, because a comment is one more place where information goes stale.
 
 - Unclear code gets a better name or a split, never a comment or a banner.
 - Dead code is deleted, and an open question goes in the plan. A TODO, commented-out code and a note on your own edit are all comments.
