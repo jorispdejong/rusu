@@ -103,6 +103,9 @@
     nav.set { max-width: 1240px; margin: 20px auto 0; padding: 0 20px 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px system-ui, "Segoe UI", sans-serif; border-bottom: 1px solid var(--frame); }
     nav.set a { color: var(--muted); text-decoration: none; }
     nav.set a[aria-current] { color: var(--ink); font-weight: 600; }
+    nav.sub { max-width: 1240px; margin: 8px auto 0; padding: 0 20px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 13px system-ui, "Segoe UI", sans-serif; }
+    nav.sub a { color: var(--muted); text-decoration: none; }
+    nav.sub a[aria-current] { color: var(--ink); font-weight: 600; }
     svg a text { text-decoration: underline; }
 </style>
 </head>
@@ -126,7 +129,8 @@
         </marker>
     </defs>
 </svg>
-<nav class="set"><a href="../../../_docs/index.html">Rusu</a><a href="../../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../../recursive-planning/_docs/session.html">Session</a><a href="../../recursive-planning/git/_docs/git.html">Git</a><a href="../../self-maintenance/_docs/how-to-write-instructions.html">How to write instructions</a><a href="conventions.html" aria-current="page">Conventions</a><a href="../../self-maintenance/_docs/self-maintenance.html">Self-maintenance</a><a href="project-manual.html">PROJECT.md</a><a href="../../../install/_docs/install.html">Install</a></nav>
+<nav class="set"><a href="../../../_docs/index.html">Rusu</a><a href="../../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="project-manual.html" aria-current="page">Project instructions</a><a href="../../self-maintenance/_docs/self-maintenance.html">Self-maintenance</a><a href="../../../install/_docs/install.html">Install</a></nav>
+<nav class="sub"><a href="project-manual.html">PROJECT.md</a><a href="conventions.html" aria-current="page">Conventions</a></nav>
 
 <h3>The repository</h3>
 <svg viewBox="-310 0 1550 664" role="img" aria-label="One repository, drawn from the bottom up, with the world outside it on the left. At the bottom is the engine of Rusu, which is fixed: recursive planning, session and the manual on how to write instructions. On top of the engine stand the conventions and the plans, side by side. The project manual is its own file below the conventions, at the top of the folder. Above them is everything else in the repository: designs, code, documents and research. A plan describes what one of those things is and why it exists. The conventions are a living set. A convention for one kind of thing says how that kind is made, as python does for the api and typescript for the web. The project manual states the project itself and fills in what the engine leaves open. A convention that goes outside connects the repository to something beyond it: the agent goes out to Paper and comes back with a design, issues live in Linear, and the git flow moves commits between the repository and its remote.">

@@ -103,11 +103,14 @@
     nav.set { max-width: 1240px; margin: 20px auto 0; padding: 0 20px 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px system-ui, "Segoe UI", sans-serif; border-bottom: 1px solid var(--frame); }
     nav.set a { color: var(--muted); text-decoration: none; }
     nav.set a[aria-current] { color: var(--ink); font-weight: 600; }
+    nav.sub { max-width: 1240px; margin: 8px auto 0; padding: 0 20px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 13px system-ui, "Segoe UI", sans-serif; }
+    nav.sub a { color: var(--muted); text-decoration: none; }
+    nav.sub a[aria-current] { color: var(--ink); font-weight: 600; }
     svg a text { text-decoration: underline; }
 </style>
 </head>
 <body>
-<nav class="set"><a href="index.html" aria-current="page">Rusu</a><a href="../engine/recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../engine/recursive-planning/_docs/session.html">Session</a><a href="../engine/recursive-planning/git/_docs/git.html">Git</a><a href="../engine/self-maintenance/_docs/how-to-write-instructions.html">How to write instructions</a><a href="../engine/project-instructions/_docs/conventions.html">Conventions</a><a href="../engine/self-maintenance/_docs/self-maintenance.html">Self-maintenance</a><a href="../engine/project-instructions/_docs/project-manual.html">PROJECT.md</a><a href="../install/_docs/install.html">Install</a></nav>
+<nav class="set"><a href="index.html" aria-current="page">Rusu</a><a href="../engine/recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../engine/project-instructions/_docs/project-manual.html">Project instructions</a><a href="../engine/self-maintenance/_docs/self-maintenance.html">Self-maintenance</a><a href="../install/_docs/install.html">Install</a></nav>
 <h1>Rusu</h1>
 <h2>The project</h2>
 <svg viewBox="0 0 1240 680" role="img" aria-label="The Rusu repository manages itself. It holds a rusu folder like any project does, with its own plans, its own project manual, conventions and prompts, and an installed copy of the engine. Beside that folder sits the product: the source of the engine, the starter files, the library, the binary and the website. The plans in the rusu folder describe each part of the product. The binary installs the engine in the repository's own rusu folder and in a new project in the same way. It places the prompts of the library in a new project too. A new project starts with the project manual from the starter files. The library holds an index, the templates for conventions and the reusable prompts. A template from the library becomes a convention of the Rusu repository or of a new project. The source of the entry file, the skills and the hooks is a folder inside the engine that mirrors the repository root.">
@@ -166,8 +169,8 @@
     <rect class="g-core" x="450" y="110" width="310" height="192" rx="8"/>
     <text class="band" x="466" y="134">engine/</text>
     <a href="../engine/recursive-planning/_docs/recursive-planning.html"><rect class="core" x="466" y="144" width="278" height="32" rx="6"/><text class="band c" x="605" y="165">recursive planning</text></a>
-    <a href="../engine/recursive-planning/_docs/session.html"><rect class="core" x="466" y="182" width="278" height="32" rx="6"/><text class="band c" x="605" y="203">session</text></a>
-    <a href="../engine/self-maintenance/_docs/how-to-write-instructions.html"><rect class="core" x="466" y="220" width="278" height="32" rx="6"/><text class="band c" x="605" y="241">how to write instructions</text></a>
+    <a href="../engine/project-instructions/_docs/project-manual.html"><rect class="core" x="466" y="182" width="278" height="32" rx="6"/><text class="band c" x="605" y="203">project instructions</text></a>
+    <a href="../engine/self-maintenance/_docs/self-maintenance.html"><rect class="core" x="466" y="220" width="278" height="32" rx="6"/><text class="band c" x="605" y="241">self-maintenance</text></a>
     <rect class="core" x="466" y="260" width="278" height="30" rx="6"/><text class="t" x="476" y="280">root/  AGENTS.md, hooks</text>
 
     <a href="../engine/project-instructions/_docs/project-manual.html"><rect class="g-defaults" x="450" y="314" width="310" height="34" rx="8"/><text class="band" x="466" y="336">starter-files/</text></a>

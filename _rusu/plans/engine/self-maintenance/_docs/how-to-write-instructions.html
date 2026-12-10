@@ -103,6 +103,9 @@
     nav.set { max-width: 1240px; margin: 20px auto 0; padding: 0 20px 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px system-ui, "Segoe UI", sans-serif; border-bottom: 1px solid var(--frame); }
     nav.set a { color: var(--muted); text-decoration: none; }
     nav.set a[aria-current] { color: var(--ink); font-weight: 600; }
+    nav.sub { max-width: 1240px; margin: 8px auto 0; padding: 0 20px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 13px system-ui, "Segoe UI", sans-serif; }
+    nav.sub a { color: var(--muted); text-decoration: none; }
+    nav.sub a[aria-current] { color: var(--ink); font-weight: 600; }
     svg a text { text-decoration: underline; }
 </style>
 </head>
@@ -126,7 +129,8 @@
         </marker>
     </defs>
 </svg>
-<nav class="set"><a href="../../../_docs/index.html">Rusu</a><a href="../../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../../recursive-planning/_docs/session.html">Session</a><a href="../../recursive-planning/git/_docs/git.html">Git</a><a href="how-to-write-instructions.html" aria-current="page">How to write instructions</a><a href="../../project-instructions/_docs/conventions.html">Conventions</a><a href="self-maintenance.html">Self-maintenance</a><a href="../../project-instructions/_docs/project-manual.html">PROJECT.md</a><a href="../../../install/_docs/install.html">Install</a></nav>
+<nav class="set"><a href="../../../_docs/index.html">Rusu</a><a href="../../recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../../project-instructions/_docs/project-manual.html">Project instructions</a><a href="self-maintenance.html" aria-current="page">Self-maintenance</a><a href="../../../install/_docs/install.html">Install</a></nav>
+<nav class="sub"><a href="self-maintenance.html">Updates</a><a href="how-to-write-instructions.html" aria-current="page">How to write instructions</a></nav>
 
 <h3>A path, no limits, a box</h3>
 <svg viewBox="0 0 1240 300" role="img" aria-label="Three ways to instruct an agent. A playbook is a path of numbered steps, and a case off the path cannot be reached. No limits lets the agent wander into harm. A box has walls: inside it the agent moves freely and reaches the unforeseen case, and the harm stays outside the walls.">
