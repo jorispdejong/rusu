@@ -110,7 +110,7 @@
 <nav class="set"><a href="index.html" aria-current="page">Rusu</a><a href="../engine/recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../engine/session/_docs/session.html">Session</a><a href="../engine/session/_docs/git.html">Git</a><a href="../engine/_docs/how-to-write-instructions.html">How to write instructions</a><a href="../engine/_docs/conventions.html">Conventions</a><a href="../engine/_docs/project-manual.html">PROJECT.md</a><a href="../install/_docs/install.html">Install</a></nav>
 <h1>Rusu</h1>
 <h2>The project</h2>
-<svg viewBox="0 0 1240 680" role="img" aria-label="The Rusu repository manages itself. It holds a rusu folder like any project does, with its own plans, its own project manual and conventions, and an installed copy of the engine. Beside that folder sits the product: the source of the engine, the library of templates, the install and the website. The plans in the rusu folder describe each part of the product. The install places the engine in the repository's own rusu folder and into a new project in the same way. A template from the library becomes a convention of the Rusu repository or of a new project. The source of the entry file, the skills and the hooks is a folder inside the engine that mirrors the repository root.">
+<svg viewBox="0 0 1240 680" role="img" aria-label="The Rusu repository manages itself. It holds a rusu folder like any project does, with its own plans, its own project manual, conventions and prompts, and an installed copy of the engine. Beside that folder sits the product: the source of the engine, the starter files, the library, the binary and the website. The plans in the rusu folder describe each part of the product. The binary installs the engine in the repository's own rusu folder and in a new project in the same way. A new project starts with the project manual from the starter files. The library holds an index, the templates for conventions and the reusable prompts. A template from the library becomes a convention of the Rusu repository or of a new project. The source of the entry file, the skills and the hooks is a folder inside the engine that mirrors the repository root.">
     <defs>
         <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
@@ -141,54 +141,59 @@
 
     <rect class="g-project" x="56" y="134" width="268" height="150" rx="8"/>
     <text class="band" x="70" y="158">plans/</text>
-    <path class="edge" d="M142 218 L200 175 M142 218 L200 203 M142 218 L200 231 M142 218 L200 259"/>
+    <path class="edge" d="M142 218 L200 170 M142 218 L200 194 M142 218 L200 218 M142 218 L200 242 M142 218 L200 266"/>
     <rect class="project" x="72" y="207" width="70" height="22" rx="5"/><text class="s" x="82" y="223">rusu</text>
-    <rect class="project" x="200" y="164" width="110" height="22" rx="5"/><text class="s" x="210" y="180">engine</text>
-    <rect class="project" x="200" y="192" width="110" height="22" rx="5"/><text class="s" x="210" y="208">library</text>
-    <rect class="project" x="200" y="220" width="110" height="22" rx="5"/><text class="s" x="210" y="236">install</text>
-    <rect class="project" x="200" y="248" width="110" height="22" rx="5"/><text class="s" x="210" y="264">website</text>
+    <rect class="project" x="200" y="160" width="110" height="20" rx="5"/><text class="s" x="210" y="175">engine</text>
+    <rect class="project" x="200" y="184" width="110" height="20" rx="5"/><text class="s" x="210" y="199">library</text>
+    <rect class="project" x="200" y="208" width="110" height="20" rx="5"/><text class="s" x="210" y="223">install</text>
+    <rect class="project" x="200" y="232" width="110" height="20" rx="5"/><text class="s" x="210" y="247">cli</text>
+    <rect class="project" x="200" y="256" width="110" height="20" rx="5"/><text class="s" x="210" y="271">website</text>
 
     <rect class="g-defaults" x="56" y="328" width="268" height="68" rx="8"/>
     <text class="band" x="70" y="350">conventions/</text>
     <rect class="defaults" x="56" y="296" width="268" height="24" rx="5"/><text class="t" x="70" y="313">PROJECT.md</text>
     <rect class="defaults" x="196" y="362" width="116" height="24" rx="5"/><text class="t" x="206" y="379">python.md</text>
     <rect class="defaults" x="68" y="362" width="120" height="24" rx="5"/><text class="t" x="78" y="379">linear.md</text>
-    
 
-    <rect class="core" x="56" y="408" width="268" height="146" rx="8"/>
-    <text class="band" x="70" y="432">docs/</text><text class="band" x="70" y="458">prompts/</text><text class="band" x="70" y="484">_scripts/</text>
-    <text class="s" x="70" y="510">engine, installed</text>
+    <rect class="defaults" x="56" y="404" width="268" height="24" rx="5"/><text class="t" x="70" y="421">prompts/</text>
+
+    <rect class="core" x="56" y="436" width="268" height="118" rx="8"/>
+    <text class="band" x="70" y="462">docs/</text><text class="band" x="70" y="488">_scripts/</text>
+    <text class="s" x="70" y="514">engine, installed</text>
 
     <text class="s" x="450" y="100">the product</text>
 
-    <rect class="g-core" x="450" y="110" width="310" height="200" rx="8"/>
-    <text class="band" x="466" y="136">engine/</text>
-    <a href="../engine/recursive-planning/_docs/recursive-planning.html"><rect class="core" x="466" y="148" width="278" height="44" rx="6"/><text class="band c" x="605" y="175">recursive planning</text></a>
-    <a href="../engine/session/_docs/session.html"><rect class="core" x="466" y="198" width="278" height="44" rx="6"/><text class="band c" x="605" y="225">session</text></a>
-    <a href="../engine/_docs/how-to-write-instructions.html"><rect class="core" x="466" y="248" width="278" height="44" rx="6"/><text class="band c" x="605" y="275">how to write instructions</text></a>
+    <rect class="g-core" x="450" y="110" width="310" height="192" rx="8"/>
+    <text class="band" x="466" y="134">engine/</text>
+    <a href="../engine/recursive-planning/_docs/recursive-planning.html"><rect class="core" x="466" y="144" width="278" height="32" rx="6"/><text class="band c" x="605" y="165">recursive planning</text></a>
+    <a href="../engine/session/_docs/session.html"><rect class="core" x="466" y="182" width="278" height="32" rx="6"/><text class="band c" x="605" y="203">session</text></a>
+    <a href="../engine/_docs/how-to-write-instructions.html"><rect class="core" x="466" y="220" width="278" height="32" rx="6"/><text class="band c" x="605" y="241">how to write instructions</text></a>
+    <rect class="core" x="466" y="260" width="278" height="30" rx="6"/><text class="t" x="476" y="280">root/  AGENTS.md, hooks</text>
 
-    <a href="../engine/_docs/conventions.html"><rect class="g-defaults" x="450" y="324" width="310" height="96" rx="8"/><text class="band" x="466" y="348">library/</text></a>
-    <rect class="defaults" x="466" y="358" width="278" height="24" rx="5"/><text class="t" x="476" y="375">python-best-practices.md</text>
-    <rect class="defaults" x="466" y="388" width="278" height="24" rx="5"/><text class="t" x="476" y="405">python-fastapi.md</text>
+    <a href="../engine/_docs/project-manual.html"><rect class="g-defaults" x="450" y="314" width="310" height="34" rx="8"/><text class="band" x="466" y="336">starter-files/</text></a>
+    <text class="t" x="610" y="336">PROJECT.md</text>
 
-    <rect class="node" x="450" y="434" width="310" height="44" rx="8"/><text class="band" x="466" y="461">install/</text>
-    <rect class="node" x="450" y="490" width="310" height="44" rx="8"/><text class="band" x="466" y="517">website/</text>
+    <a href="../engine/_docs/conventions.html"><rect class="g-defaults" x="450" y="360" width="310" height="126" rx="8"/><text class="band" x="466" y="384">library/</text></a>
+    <rect class="node" x="466" y="394" width="278" height="24" rx="5"/><text class="t" x="476" y="411">index.toml</text>
+    <rect class="defaults" x="466" y="424" width="278" height="24" rx="5"/><text class="t" x="476" y="441">conventions/  python-fastapi.md</text>
+    <rect class="defaults" x="466" y="454" width="278" height="24" rx="5"/><text class="t" x="476" y="471">prompts/  present-to-me.md</text>
 
-    <rect class="core" x="450" y="546" width="310" height="30" rx="8"/>
-    <text class="t" x="466" y="566">engine/root/  AGENTS.md, hooks</text>
+    <rect class="node" x="450" y="496" width="310" height="32" rx="8"/><text class="band" x="466" y="517">cli/</text><text class="s" x="520" y="517">the rusu binary</text>
+    <rect class="gone" x="450" y="536" width="310" height="32" rx="8"/><text class="band" x="466" y="557">website/</text>
 
     <rect class="root" x="40" y="590" width="720" height="40" rx="10"/>
     <text class="t" x="56" y="615">AGENTS.md   .agents/   .claude/   .codex/</text>
 
-    <path class="covers" d="M310 175 C 370 175, 380 160, 444 160"/>
-    <path class="covers" d="M310 203 C 390 203, 370 340, 444 340"/>
-    <path class="covers" d="M310 231 C 410 231, 360 446, 444 446"/>
-    <path class="covers" d="M310 259 C 420 259, 350 512, 444 512"/>
-    <text class="lbl-p" x="356" y="150">describes</text>
+    <path class="covers" d="M310 170 C 370 170, 380 130, 444 130"/>
+    <path class="covers" d="M310 194 C 390 194, 370 372, 444 372"/>
+    <path class="covers" d="M310 218 C 410 218, 360 504, 444 504"/>
+    <path class="covers" d="M310 242 C 400 242, 370 516, 444 516"/>
+    <path class="covers" d="M310 266 C 390 266, 380 552, 444 552"/>
+    <text class="lbl-p" x="356" y="136">describes</text>
 
-    <path class="copy" d="M450 468 C 400 468, 390 490, 330 490"/>
-    <text class="lbl" x="346" y="520">installs</text>
-    <path d="M450 400 C 400 400, 380 374, 318 374" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-defaults)"/>
+    <path class="copy" d="M450 522 C 400 522, 390 496, 330 496"/>
+    <text class="lbl" x="346" y="540">installs</text>
+    <path d="M450 436 C 400 436, 380 374, 318 374" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-defaults)"/>
 
     <rect class="frame" x="850" y="40" width="370" height="610" rx="14"/>
     <text class="h" x="866" y="30">a new project</text>
@@ -209,16 +214,128 @@
     <rect class="defaults" x="886" y="296" width="298" height="24" rx="5"/><text class="t" x="900" y="313">PROJECT.md</text>
 
     <rect class="core" x="886" y="408" width="298" height="146" rx="8"/>
-    <text class="band" x="900" y="432">docs/</text><text class="band" x="900" y="458">prompts/</text><text class="band" x="900" y="484">_scripts/</text>
-    <text class="s" x="900" y="510">engine, installed</text>
+    <text class="band" x="900" y="432">docs/</text><text class="band" x="900" y="458">_scripts/</text>
+    <text class="s" x="900" y="484">engine, installed</text>
 
     <rect class="root" x="870" y="590" width="330" height="40" rx="10"/>
     <text class="t" x="886" y="615">AGENTS.md  .claude/  .codex/</text>
 
-    <path class="copy" d="M760 456 C 820 456, 810 480, 880 480"/>
-    <text class="lbl" x="790" y="500">installs</text>
-    <path d="M760 372 C 830 372, 820 374, 892 374" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-defaults)"/>
-    <text class="s" x="786" y="358" style="fill:var(--defaults-line);font-weight:700">template</text>
+    <path d="M760 331 C 820 331, 820 308, 880 308" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-defaults)"/>
+    <text class="s" x="776" y="298" style="fill:var(--defaults-line);font-weight:700">starts with</text>
+    <path d="M760 436 C 830 436, 820 374, 892 374" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-defaults)"/>
+    <text class="s" x="772" y="460" style="fill:var(--defaults-line);font-weight:700">template</text>
+    <path class="copy" d="M760 512 C 820 512, 810 480, 880 480"/>
+    <text class="lbl" x="790" y="536">installs</text>
+</svg>
+
+<h2>A convention through the life of a project</h2>
+<svg viewBox="0 0 1240 430" role="img" aria-label="The conventions of one project over time. After rusu init, the project manual holds the rules every project starts with, and the conventions folder is empty. When a plan decides on FastAPI, nothing changes. Before the first FastAPI file is written, an agent reads the library through the binary, takes the FastAPI template and the Python template it needs, and writes both into the project, each as a file and a line in the project manual. From then on the project owns the text and edits it. When FastAPI leaves the project, its file and its line are removed.">
+    <path class="copy" d="M30 70 L1210 70"/>
+
+    <circle cx="130" cy="70" r="8" style="fill:var(--muted)"/><text class="band c" x="130" y="42">rusu init</text><path class="edge" d="M130 78 L130 100"/>
+    <rect class="panel" x="25" y="100" width="210" height="260" rx="10"/>
+    <text class="s" x="37" y="122">PROJECT.md</text>
+    <rect class="node" x="37" y="130" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="47" y="147">comments in code</text>
+    <rect class="node" x="37" y="158" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="47" y="175">working a plan</text>
+    <text class="s" x="37" y="236">conventions/</text>
+    <rect class="gone" x="37" y="244" width="186" height="24" rx="5"/>
+    <text class="s c" x="130" y="384">the starter rules arrive</text>
+    <text class="s c" x="130" y="402">with the project manual</text>
+
+    <circle cx="375" cy="70" r="8" style="fill:var(--project-line)"/><text class="band c" x="375" y="42">a plan decides: FastAPI</text><path class="edge" d="M375 78 L375 100"/>
+    <rect class="panel" x="270" y="100" width="210" height="260" rx="10"/>
+    <text class="s" x="282" y="122">PROJECT.md</text>
+    <rect class="node" x="282" y="130" width="186" height="24" rx="5"/><text class="s" x="292" y="147">comments in code</text>
+    <rect class="node" x="282" y="158" width="186" height="24" rx="5"/><text class="s" x="292" y="175">working a plan</text>
+    <text class="s" x="282" y="236">conventions/</text>
+    <rect class="gone" x="282" y="244" width="186" height="24" rx="5"/>
+    <text class="s c" x="375" y="384">nothing changes</text>
+
+    <circle cx="620" cy="70" r="8" style="fill:var(--defaults-line)"/><text class="band c" x="620" y="42">before the first FastAPI file</text><path class="edge" d="M620 78 L620 100"/>
+    <rect class="panel" x="515" y="100" width="210" height="260" rx="10"/>
+    <text class="s" x="527" y="122">PROJECT.md</text>
+    <rect class="node" x="527" y="130" width="186" height="24" rx="5"/><text class="s" x="537" y="147">comments in code</text>
+    <rect class="node" x="527" y="158" width="186" height="24" rx="5"/><text class="s" x="537" y="175">working a plan</text>
+    <rect class="node" x="527" y="186" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="537" y="203">two lines, one per file</text>
+    <text class="s" x="527" y="236">conventions/</text>
+    <rect class="defaults" x="527" y="244" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="537" y="261">python-best-practices</text>
+    <rect class="defaults" x="527" y="272" width="186" height="24" rx="5" style="stroke:var(--ink);stroke-width:2.5"/><text class="s" x="537" y="289">python-fastapi</text>
+    <text class="s c" x="620" y="384">rusu library list, then show</text>
+    <text class="s c" x="620" y="402">the agent writes both in</text>
+
+    <circle cx="865" cy="70" r="8" style="fill:var(--agent)"/><text class="band c" x="865" y="42">the project edits it</text><path class="edge" d="M865 78 L865 100"/>
+    <rect class="panel" x="760" y="100" width="210" height="260" rx="10"/>
+    <text class="s" x="772" y="122">PROJECT.md</text>
+    <rect class="node" x="772" y="130" width="186" height="24" rx="5"/><text class="s" x="782" y="147">comments in code</text>
+    <rect class="node" x="772" y="158" width="186" height="24" rx="5"/><text class="s" x="782" y="175">working a plan</text>
+    <rect class="node" x="772" y="186" width="186" height="24" rx="5"/><text class="s" x="782" y="203">two lines, one per file</text>
+    <text class="s" x="772" y="236">conventions/</text>
+    <rect class="defaults" x="772" y="244" width="186" height="24" rx="5"/><text class="s" x="782" y="261">python-best-practices</text>
+    <rect class="defaults" x="772" y="272" width="186" height="24" rx="5" style="stroke:var(--agent);stroke-width:2.5"/><text class="s" x="782" y="289">python-fastapi</text>
+    <text class="s c" x="865" y="384">the project owns the text</text>
+    <text class="s c" x="865" y="402">the library plays no part</text>
+
+    <circle cx="1110" cy="70" r="8" style="fill:var(--bad)"/><text class="band c" x="1110" y="42">FastAPI leaves</text><path class="edge" d="M1110 78 L1110 100"/>
+    <rect class="panel" x="1005" y="100" width="210" height="260" rx="10"/>
+    <text class="s" x="1017" y="122">PROJECT.md</text>
+    <rect class="node" x="1017" y="130" width="186" height="24" rx="5"/><text class="s" x="1027" y="147">comments in code</text>
+    <rect class="node" x="1017" y="158" width="186" height="24" rx="5"/><text class="s" x="1027" y="175">working a plan</text>
+    <rect class="node" x="1017" y="186" width="186" height="24" rx="5"/><text class="s" x="1027" y="203">one line</text>
+    <text class="s" x="1017" y="236">conventions/</text>
+    <rect class="defaults" x="1017" y="244" width="186" height="24" rx="5"/><text class="s" x="1027" y="261">python-best-practices</text>
+    <rect x="1017" y="272" width="186" height="24" rx="5" style="fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4"/><text class="s" x="1027" y="289" style="opacity:.6">python-fastapi</text><path d="M1023 284 L1197 284" style="stroke:var(--bad);stroke-width:2"/>
+    <text class="s c" x="1110" y="384">the file and its line go</text>
+</svg>
+
+<h2>Open: what moves a convention in and out</h2>
+<svg viewBox="0 0 1240 540" role="img" aria-label="Four decisions that are not settled, each with a proposed answer and an alternative. First, what sends an agent to the library: proposed is a fixed line in the Conventions section of the project manual that fires before code is written in a language, framework or tool that no line names; the alternative is that the library is read only at setup and when the user asks. Second, who takes a template: proposed is that the agent takes it once the stack is decided and reports it; the alternative is that the user approves every new convention first. Third, what takes a convention out: proposed is a property that holds when a session ends, with the cleanup run as a second check; the alternative is a script that compares the conventions with the stack. Fourth, what a taken template keeps of the library: proposed is nothing; the alternative is a record of the template and its version, so an upgrade can flag a changed template.">
+    <text class="s" x="470" y="26" style="fill:var(--mold);font-weight:700">proposed</text>
+    <text class="s" x="860" y="26">alternative</text>
+
+    <text class="h" x="40" y="70">What sends an agent</text>
+    <text class="h" x="40" y="92">to the library</text>
+    <rect class="node-on" x="460" y="40" width="370" height="96" rx="8"/>
+    <text class="band" x="476" y="66">A fixed line in PROJECT.md</text>
+    <text class="s" x="476" y="90">Before writing code in a language, framework or</text>
+    <text class="s" x="476" y="108">tool that no line names, read the manual.</text>
+    <text class="s" x="476" y="126">The prompt hook already sends agents there.</text>
+    <rect class="node" x="850" y="40" width="370" height="96" rx="8"/>
+    <text class="band" x="866" y="66">Only setup and the user</text>
+    <text class="s" x="866" y="90">The library is read when a project is set up</text>
+    <text class="s" x="866" y="108">and when the user asks for a convention.</text>
+
+    <text class="h" x="40" y="194">Who takes a template</text>
+    <rect class="node-on" x="460" y="164" width="370" height="96" rx="8"/>
+    <text class="band" x="476" y="190">The agent</text>
+    <text class="s" x="476" y="214">It takes a template once the stack is decided,</text>
+    <text class="s" x="476" y="232">and reports what it took. An unclear clash</text>
+    <text class="s" x="476" y="250">with an existing rule goes to the user.</text>
+    <rect class="node" x="850" y="164" width="370" height="96" rx="8"/>
+    <text class="band" x="866" y="190">The user</text>
+    <text class="s" x="866" y="214">Every new convention waits for a yes,</text>
+    <text class="s" x="866" y="232">and the code that needs it waits too.</text>
+
+    <text class="h" x="40" y="318">What takes a convention out</text>
+    <rect class="node-on" x="460" y="288" width="370" height="96" rx="8"/>
+    <text class="band" x="476" y="314">A property at session end</text>
+    <text class="s" x="476" y="338">Every convention names a part of the stack</text>
+    <text class="s" x="476" y="356">the repository still holds. The cleanup run</text>
+    <text class="s" x="476" y="374">checks it a second time.</text>
+    <rect class="node" x="850" y="288" width="370" height="96" rx="8"/>
+    <text class="band" x="866" y="314">A script</text>
+    <text class="s" x="866" y="338">It compares the conventions with the stack</text>
+    <text class="s" x="866" y="356">and flags one whose part is gone.</text>
+
+    <text class="h" x="40" y="442">What a taken template</text>
+    <text class="h" x="40" y="464">keeps of the library</text>
+    <rect class="node-on" x="460" y="412" width="370" height="96" rx="8"/>
+    <text class="band" x="476" y="438">Nothing</text>
+    <text class="s" x="476" y="462">The project owns the text. A changed template</text>
+    <text class="s" x="476" y="480">reaches no project that took it.</text>
+    <rect class="node" x="850" y="412" width="370" height="96" rx="8"/>
+    <text class="band" x="866" y="438">A record</text>
+    <text class="s" x="866" y="462">The project records the template and its version,</text>
+    <text class="s" x="866" y="480">so an upgrade flags a template that changed.</text>
 </svg>
 </body>
 </html>
