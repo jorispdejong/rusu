@@ -1,6 +1,6 @@
 # Git
 
-[INSTRUCTIONS.md](../INSTRUCTIONS.md) states the git rules. This manual holds the reasoning behind them, the staged-path trap, the setup of a clone and what a project chooses for itself.
+[INSTRUCTIONS.md](../INSTRUCTIONS.md) states the git rules. This manual holds the reasoning behind them, the staged-path trap, the flows a project can choose and the setup of a clone.
 
 ## Stamp last
 
@@ -40,24 +40,14 @@ Without the plan, nobody would have checked whether the retry and the size limit
 
 Two agents that stamp plans in one folder both write its `coverage.json`, and git reports a conflict on that file too. The file is generated. The scripts write it again after the merge, and nobody edits it by hand.
 
-## What the project chooses
+## The project's own flow
 
-[PROJECT.md](../../../PROJECT.md) holds these choices.
-
-- The base branch.
-- The protected branches, which an agent never commits or pushes to.
-- Whether an agent works on a task branch, and who opens one.
-- Who merges a branch: the user, or an agent.
-- The remote, and when an agent pushes.
-
-Every choice works with recursive planning, as long as the stamp is last and merges are merge commits. These are examples.
+Which branch the work happens on, who merges it and when it is pushed are the project's own. Every flow works with recursive planning, as long as the stamp is last and merges are merge commits. These are examples.
 
 - An agent commits its work and its stamp on the base branch. Nothing is merged.
 - An agent works on a task branch off the base branch and pushes every commit. The user reviews the branch and merges it.
 - An agent works on a task branch and merges it into the base branch itself when the work is done.
 - Several agents each work a part of one large concern on a child branch, in a clone of their own. A merge brings the parts into their parent branch, following [FAMILY.md](FAMILY.md).
-
-When `PROJECT.md` does not say otherwise, an agent stays on the branch it stands on. `git branch --show-current` names it.
 
 ## Setting up a clone
 

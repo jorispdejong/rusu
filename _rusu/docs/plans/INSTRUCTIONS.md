@@ -125,13 +125,15 @@ An open thread never blocks. The plan keeps moving while it sits there, and doin
 
 This section is optional and usually absent. It holds pointers into the plan's `_docs/` folder, which is freeform material that supports this one plan, such as a source it reasons from or the research behind its Approach. Each pointer is a trigger and a link, such as "Before changing the retry timing, read [provider-limits.md](_docs/provider-limits.md)". The reader then opens only what is relevant.
 
-A `_docs/` folder serves the plan it sits in and no other. A rule that holds beyond one plan is a convention of the project, and [PROJECT.md](../../PROJECT.md) lists it.
-
-A `_docs/` folder is not a child plan. It never appears in the Plans list and it is never covered as code.
+A `_docs/` folder serves the plan it sits in and no other. It is not a child plan. It never appears in the Plans list and it is never covered as code.
 
 ## The plan `.md` file
 
-A plan `.md` file is looser than a README, because it is the working surface of whoever implements it. It keeps a light frame. The frame holds the concern it covers, what already exists, what is missing, its steps and any open threads. It may be messy mid-implementation. Towards finalization it takes a cleaner shape.
+A plan `.md` file is looser than a README, because it is the working surface of whoever implements it. It keeps a light frame of What & why, Approach, Steps and Open threads. The empty file is in [files/TEMPLATES.md](files/TEMPLATES.md).
+
+What & why and Approach follow the same rules as in a README. What & why also says where the concern ends, by naming the plan that holds what lies beyond it. Steps lists the work of the plan, each step with a status marker.
+
+The file may be messy mid-implementation. Towards finalization it takes a cleaner shape.
 
 Whether a concern is one plan `.md` file, several, or a plan folder is a gray area.
 
@@ -277,8 +279,6 @@ A plan is read together with its folder, as [Navigation](#navigation) states.
 
 The next agent arrives cold and reads only what you leave behind. So the tree is true at the moment you stop.
 
-The checks of every area the change reaches pass, as [PROJECT.md](../../PROJECT.md) names them.
-
 The steps below have a fixed order. A commit holds the plan folders as they were updated. A stamp records that commit. The drift check reads the stamps.
 
 1. **Update the plan folders.** Set the markers and the cursor on everything you worked. When a marker changes, update the parent's marker and cursor too. Keep walking up while the change is still visible, and stop at the first parent whose own status is unaffected. Resolved open threads leave the list, and what they settled goes into the Approach. Only a fact that clears the memory bar reaches `MEMORY.md`.
@@ -286,7 +286,7 @@ The steps below have a fixed order. A commit holds the plan folders as they were
 3. **Stamp coverage as the final commit** when the plan describes code.
 4. **Confirm no drift remains.**
 
-The stamp is pushed with the commits it covers, when [PROJECT.md](../../PROJECT.md) says the project pushes.
+When the work is pushed, the stamp is pushed with the commits it covers.
 
 The commands and their failure cases are in [CLOSE_OUT.md](CLOSE_OUT.md). Read it before your first commit of a session.
 
@@ -297,8 +297,7 @@ Several agents share one working tree. These rules keep one agent's work safe fr
 - **Commit only the paths you name.** A plain `git commit` after `git add` carries every staged path, including another agent's.
 - **Never restore the working tree.** `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` all revert uncommitted edits, whoever made them. An agent running one destroys work it cannot see. Read a committed version with `git show HEAD:<path>`.
 - **Never squash, rebase or force-push.** Each replaces commits with new ones, and a stamp that points at a replaced commit reads as drift. A branch is merged with a merge commit.
-- **Never commit or push to a protected branch.** [PROJECT.md](../../PROJECT.md) names them.
-- **Branch, merge and push only as [PROJECT.md](../../PROJECT.md) says.** It states which branch the work happens on, who merges it and when it is pushed. When it gives agents the merge, or the user asks for one, follow [git/MERGE.md](git/MERGE.md).
+- **Read [git/MERGE.md](git/MERGE.md) before you merge a branch.** A merge brings the plans and the stamps of two sides into one tree.
 - **A merge conflict in a plan file is resolved by rewriting the plan.** Two changes touched one concern, and the plan states what is true with both in place.
 
 The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLOW.md](git/WORKFLOW.md). Read it before your first commit in a repository that is new to you.
@@ -309,5 +308,3 @@ The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLO
 - A parent whose markers or cursor disagree with its child is repaired with [drift/MARKERS.md](drift/MARKERS.md).
 - A cleanup pass takes one of these forms. A recurring run over the tree follows [cleanup/RUN.md](cleanup/RUN.md). A one-off sweep of code and structure follows [cleanup/CODE.md](cleanup/CODE.md). Cleaning the docs of one plan folder follows [cleanup/plan/](cleanup/plan/README.md). `_rusu/plans/cleanup.json` is the ledger of the runs. It is generated and never hand-edited.
 - A fresh clone gets its git hooks through [git/WORKFLOW.md](git/WORKFLOW.md), under Setting up a clone.
-- The commands of the project, such as its checks and tests, are in [PROJECT.md](../../PROJECT.md).
-- The conventions of the project, such as how its code is written, are in [PROJECT.md](../../PROJECT.md). A rule every session holds is stated there in full. Every other convention has a line there that names the moment to read it.

@@ -2,18 +2,6 @@
 
 Rusu is a dependable engine for AI-native software projects. See [plans/README.md](plans/README.md).
 
-## Never write comments/docstring in the code
-
-If you break this rule, I will stop the session immediately.
-
-- **Never** write a comment that says what the code does. If the code is unclear, fix the naming or split the function. Do not narrate it.
-- **Never** write a section or banner comment (`# --- Validation ---`, `// Handlers`). A file that needs signposting is a file that needs splitting.
-- **Never** write a docstring, unless a framework or interface genuinely requires one to function.
-- **Never** leave commented-out code, TODOs, or notes to a future reader. Delete dead code; put open questions in the plan.
-- **Never** describe your own edit (`// added`, `# new helper`, `// changed to fix X`). The diff already says this.
-
-Code files should only contain code. Any documentation about the code should be written in plan folders.
-
 ## Working a plan
 
 These practices cover how a solution is designed, built and verified.
@@ -36,10 +24,6 @@ A plan with a `TBD` Approach starts with context gathering, research, brainstorm
 - **Each proposition is sanity-tested before it is built.** Gather context, research, and write throwaway scripts, to catch anything that would steer the design.
 - **Each implementation is tested and verified.** When to test is the agent's call. Every implementation tests the happy flow, tests the edge cases and errors, and gets a creative attempt to break it. The checks of the project are under [Checks](#checks).
 - **A bug fix follows one arc:** reproduce, diagnose, fix, confirm the reproduction is gone.
-
-## Spawning a subagent
-
-A subagent arrives cold and reads the repository itself. Its brief must be neutral and objective and add only what is deliberately written nowhere in the repository. Information in the repository must be pointed to, not repeated. Therefore, the brief is never more than a few sentences. A subagent is spawned because of its outside perspective, so it must not be steered into a particular direction.
 
 ## Edit the engine under `engine/`, never its installed copy
 

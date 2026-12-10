@@ -15,7 +15,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "echo 'Before writing or editing any code, follow _rusu/PROJECT.md: hold the rules it states, and read each convention it lists for the code you are touching. Ignore this if the message is not about code.'"
+                        "command": "echo 'Before writing or editing any code, read _rusu/PROJECT.md and follow its rules and conventions. Ignore this if the message is not about code.'"
                     }
                 ]
             }

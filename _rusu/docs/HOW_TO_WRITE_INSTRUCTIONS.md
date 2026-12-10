@@ -41,7 +41,7 @@ Copies of a fact written in two files come apart. The next edit changes one copy
 - **Each fact has one home, and every other file links to it.** A list of trash rules in both UPLOADS.md and TRASH.md says too much in one and too little in the other.
 - **The home follows the reader, not the topic.** A rule lives in the file each of its readers opens first. If every reader of the upload manual needs the rule for restoring a file, the rule lives there in full.
 - **A rule that the readers of two files both need lives in the file both read first.** Where no such file exists, one file is its home. The other states the rule in one sentence and links to the home as the place to edit.
-- **What holds in every project is kept apart from what one project chooses.** A general manual says "Never commit or push to a protected branch. PROJECT.md names them." A project choice written into a general manual is wrong in every other project that reads it.
+- **What holds in every project is kept apart from what one project chooses.** A general manual says "A branch is merged with a merge commit", which holds wherever it is read. "Work is merged into `develop`" is the choice of one project, and its home is that project's PROJECT.md. A project choice written into a general manual is wrong in every other project that reads it.
 - **A link carries no summary of what it points at.** "Trashed files are removed after a while (see TRASH.md for details)" is a vague copy of a fact whose home is elsewhere.
 
 The check is a search. Take each fact you wrote and search the manuals for it. A second full statement is a copy, and one of them is deleted. Then take each file and name its readers. A reader that opens only this file finds every rule it needs in it.
