@@ -5,5 +5,12 @@
   "project-manual.md": {
     "engine/docs/HOW_TO_WRITE_PROJECT_MD.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
     "starter-files/PROJECT.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
+  },
+  "staged-file-rules.md": {
+    "engine/scripts/hooks/format_staged.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
+    "engine/scripts/hooks/pre-commit": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
+    "engine/scripts/hooks/project_rules.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
+    "engine/scripts/tests/hooks/test_format_staged.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
+    "engine/scripts/tests/hooks/test_pre_commit_hook.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76"
   }
 }
