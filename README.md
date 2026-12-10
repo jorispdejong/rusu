@@ -11,7 +11,7 @@ The product is these folders.
 - [`engine/`](engine/) is the source of the engine. The engine is the part of Rusu that is the same in every project.
     - [`engine/docs/`](engine/docs/) holds the manuals. [`engine/docs/plans/INSTRUCTIONS.md`](engine/docs/plans/INSTRUCTIONS.md) is the manual every agent reads.
     - [`engine/scripts/`](engine/scripts/) holds the tooling that binds plans to code and reports drift. It is Python with no dependency and runs with `uv`.
-    - [`engine/root/`](engine/root/) holds the files a project receives at its root: `AGENTS.md`, the skills, and the session hooks of two agent tools.
+    - [`engine/root/`](engine/root/) holds the files a project receives at its root: `AGENTS.md` and the session hooks of two agent tools.
 - [`cli/`](cli/) is the source of `rusu`, the binary that installs Rusu in a project and upgrades it.
 - [`library/`](library/) holds what a project can start from. [`library/index.toml`](library/index.toml) says when a project takes each template.
     - [`library/conventions/`](library/conventions/) holds templates. A template is a quick way to start one convention of a project.
@@ -25,7 +25,7 @@ The project is these folders.
 - [`_rusu/PROJECT.md`](_rusu/PROJECT.md) is the project manual. It holds what is true of this repository, and it lists the conventions.
 - [`_rusu/conventions/`](_rusu/conventions/) holds the conventions of this repository.
 - [`_rusu/plans/`](_rusu/plans/) holds the plan tree. Its `README.md` is the root plan and the entry point of every session.
-- [`AGENTS.md`](AGENTS.md), `.agents/`, `.claude/` and `.codex/` at the root are the installed copy of `engine/root/`.
+- [`AGENTS.md`](AGENTS.md), `.claude/` and `.codex/` at the root are the installed copy of `engine/root/`.
 
 ## Installing the cli
 

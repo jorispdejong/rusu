@@ -9,5 +9,4 @@ __pycache__/
 .vscode/
 .DS_Store
 
-.claude/skills/
 .claude/settings.local.json

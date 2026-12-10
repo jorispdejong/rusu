@@ -12,7 +12,7 @@ The unit of a pass is the slice. A slice is one plan folder, which is a folder w
 
 # Plans
 
-- [x] [passes.md](passes.md) -> the forms a cleanup pass takes, their manuals and the skill that starts a run
+- [x] [passes.md](passes.md) -> the forms a cleanup pass takes, their manuals and the prompt that starts a run
 - [x] [ledger.md](ledger.md) -> the record of which slices are settled, and the commands that read and write it
 - [~] [lint.md](lint.md) -> the mechanical check of one slice
 

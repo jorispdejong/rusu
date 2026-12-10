@@ -18,4 +18,4 @@ Every edit of a pass preserves behavior. A bug is raised with a reproduction. A 
 
 A run commits where the project's work is committed. Where the project works on task branches, a run has a branch of its own and continues on an unmerged branch of an earlier run. With no such branch and a project where only the user opens one, the run stops and asks the user for it, because without a branch it can commit nothing.
 
-The cleanup skill starts a run when the user types its command. It resolves what the user pointed at and hands over to the run manual. A plan folder as its argument makes that folder the area.
+A prompt of the library starts a run, and [library/prompts.md](../../../library/prompts.md) owns it. The user sends it by naming its file. It sends the agent to the run manual, and a plan folder named with it makes that folder the area.
