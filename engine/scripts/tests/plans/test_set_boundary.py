@@ -64,7 +64,7 @@ def test_plan_tree_path_refused(repo: Repo, boundary: Command, capsys: pytest.Ca
     setup_plan(repo)
     rc = boundary("--include", "_rusu/plans/plan-a")
     assert rc == 1
-    assert "plan tree" in capsys.readouterr().err
+    assert "inside the Rusu folder" in capsys.readouterr().err
 
 
 def test_nonexistent_path_refused(repo: Repo, boundary: Command, capsys: pytest.CaptureFixture[str]) -> None:
@@ -79,3 +79,12 @@ def test_nothing_to_do_refused(repo: Repo, boundary: Command, capsys: pytest.Cap
     rc = boundary()
     assert rc == 1
     assert "nothing to do" in capsys.readouterr().err
+
+
+def test_rusu_folder_path_refused(repo: Repo, boundary: Command, capsys: pytest.CaptureFixture[str]) -> None:
+    setup_plan(repo)
+    repo.write("_rusu/conventions/python.md", "# python")
+    repo.commit("add a convention")
+    rc = boundary("--include", "_rusu/conventions")
+    assert rc == 1
+    assert "inside the Rusu folder" in capsys.readouterr().err

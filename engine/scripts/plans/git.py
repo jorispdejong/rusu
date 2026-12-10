@@ -36,6 +36,10 @@ def git_tracked_files(repo_root: Path, relpaths: list[str]) -> list[str]:
     return _list_files(repo_root, ["ls-files", "-z"], relpaths)
 
 
+def git_ignored_tracked_files(repo_root: Path, relpaths: list[str]) -> list[str]:
+    return _list_files(repo_root, ["ls-files", "-z", "--cached", "--ignored", "--exclude-standard"], relpaths)
+
+
 def git_untracked_files(repo_root: Path, relpaths: list[str]) -> list[str]:
     return _list_files(repo_root, ["ls-files", "-z", "--others", "--exclude-standard"], relpaths)
 

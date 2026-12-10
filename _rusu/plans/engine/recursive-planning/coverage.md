@@ -20,7 +20,9 @@ The plan tree is `_rusu/plans/` and it is the one root. No command takes a root.
 
 `_rusu/plans/boundary.json` holds the boundary of covered code as a list of included paths and a list of excluded paths. An exclude carves a subtree back out of an include. A tree with no boundary file has an empty boundary. The first add creates the empty file.
 
-`set_boundary` is the only writer of the boundary. It adds or drops an include or an exclude. It refuses an exclude that falls under no include, a path that does not exist, a path outside the repository, and a path inside the plan tree. Dropping an entry that is not stored is refused.
+Two kinds of file are never inside the boundary, whatever it includes. The `_rusu/` folder holds the plans, the manuals and the conventions, and none of them is work a plan describes. A file that git ignores is out too, also when git tracks it. So the repository root is a valid include, and it leaves a project nothing to carve out by hand.
+
+`set_boundary` is the only writer of the boundary. It adds or drops an include or an exclude. It refuses an exclude that falls under no include, a path that does not exist, a path outside the repository, and a path inside the `_rusu/` folder. Dropping an entry that is not stored is refused.
 
 ### Adding
 
@@ -32,7 +34,7 @@ An add is all or nothing. Every refusal happens before anything is written. An a
 - A file is not tracked by git.
 - A file falls outside the boundary. The refusal prints the `set_boundary` command that widens it.
 - A file has uncommitted changes. The stamp records `HEAD`, so a stamp taken before the commit reads as drift the moment the file is committed.
-- A path lies inside the plan tree, because coverage points at code and never at plans.
+- A path lies inside the `_rusu/` folder, because coverage points at the work of the project and never at its plans, manuals or conventions.
 - The `coverage.json` holds a key for a plan `.md` file that no longer exists. The refusal prints the command that drops it.
 
 ### Removing
@@ -40,7 +42,3 @@ An add is all or nothing. Every refusal happens before anything is written. An a
 `remove_from_coverage <plan> <path...>` is the only way a file leaves a plan's coverage. A folder drops every covered file under it. An entry left empty is removed. A path that covers nothing under the plan is refused.
 
 A deleted plan's key is dropped whole, with no path arguments. It is the one command whose target does not exist on disk.
-
-## Open threads
-
-- A boundary that includes the repository root puts the files of the plan tree in scope. They then read as uncovered, and coverage refuses them.

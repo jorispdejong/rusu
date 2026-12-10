@@ -3,10 +3,11 @@ import os
 from pathlib import Path
 
 from plans.errors import CoverageError
-from plans.git import git_tracked_files
+from plans.git import git_ignored_tracked_files, git_tracked_files
 from plans.paths import covered_by, is_within, posix_relative
 
-PLAN_TREE_DIR = "_rusu/plans"
+RUSU_DIR = "_rusu"
+PLAN_TREE_DIR = f"{RUSU_DIR}/plans"
 COVERAGE_FILENAME = "coverage.json"
 BOUNDARY_FILENAME = "boundary.json"
 DRIFT_FILENAME = "DRIFT.md"
@@ -21,9 +22,9 @@ def require_inside_plan_tree(path: Path, repo_root: Path, raw: str) -> None:
         raise CoverageError(f"{raw} is not inside the plan tree ({PLAN_TREE_DIR}/)")
 
 
-def reject_plan_tree(rel: str, raw: str) -> None:
-    if covered_by(rel, [PLAN_TREE_DIR]):
-        raise CoverageError(f"refusing to cover a path inside the plan tree ({PLAN_TREE_DIR}/): {raw}; coverage points at code, not at plans")
+def reject_rusu_folder(rel: str, raw: str) -> None:
+    if covered_by(rel, [RUSU_DIR]):
+        raise CoverageError(f"refusing a path inside the Rusu folder ({RUSU_DIR}/): {raw}; coverage points at the work of the project, never at its plans, manuals or conventions")
 
 
 def read_json(path: Path, what: str) -> dict:
@@ -67,7 +68,8 @@ def ensure_boundary(repo_root: Path) -> None:
 def in_scope_files(boundary: dict, repo_root: Path) -> set[str]:
     if not boundary["include"]:
         return set()
-    return {tracked for tracked in git_tracked_files(repo_root, boundary["include"]) if not covered_by(tracked, boundary["exclude"])}
+    tracked = set(git_tracked_files(repo_root, boundary["include"])) - set(git_ignored_tracked_files(repo_root, boundary["include"]))
+    return {rel for rel in tracked if not covered_by(rel, [RUSU_DIR, *boundary["exclude"]])}
 
 
 def print_commit_hint(written: Path, repo_root: Path, message: str = "Stamp coverage") -> None:

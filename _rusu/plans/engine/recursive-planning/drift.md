@@ -16,7 +16,7 @@ Each plan `.md` file is judged against its own stamp, per covered file. Two plan
 
 - **Changed.** A covered file has commits that are not reachable from its stamp. The finding lists those commits.
 - **Removed.** A covered file is gone at `HEAD`. Existence at `HEAD` is checked first, so a file that is gone is never reported as changed. The finding lists its commits and its rename trail.
-- **Uncovered.** A tracked file inside the boundary has no stamp under any plan. The finding names the oldest commit that touched the path.
+- **Uncovered.** A tracked file inside the boundary has no stamp under any plan. [coverage.md](coverage.md) says which files the boundary never holds. The finding names the oldest commit that touched the path.
 
 A file under an exclude is skipped and its stamp is kept, so removing the exclude flags it again. A covered file outside every include is reported only when it is removed.
 

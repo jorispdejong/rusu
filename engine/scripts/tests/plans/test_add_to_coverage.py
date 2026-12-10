@@ -116,7 +116,7 @@ def test_readme_refused(planned: Repo, add_cov: Command, capsys: pytest.CaptureF
 def test_plans_path_refused(planned: Repo, add_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
     rc = add_cov("_rusu/plans/plan-a/p.md", "_rusu/plans/plan-a/q.md")
     assert rc == 1
-    assert "plan tree" in capsys.readouterr().err
+    assert "inside the Rusu folder" in capsys.readouterr().err
 
 
 def test_docs_folder_path_refused(planned: Repo, add_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
@@ -124,7 +124,7 @@ def test_docs_folder_path_refused(planned: Repo, add_cov: Command, capsys: pytes
     planned.commit("add supporting docs")
     rc = add_cov("_rusu/plans/plan-a/p.md", "_rusu/plans/plan-a/_docs/ui.md")
     assert rc == 1
-    assert "plan tree" in capsys.readouterr().err
+    assert "inside the Rusu folder" in capsys.readouterr().err
 
 
 def test_nonexistent_path_refused(planned: Repo, add_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
@@ -202,3 +202,11 @@ def test_orphaned_key_for_a_deleted_md_refused(planned: Repo, add_cov: Command, 
     assert "_rusu/plans/plan-a/q.md" in err
     assert "remove_from_coverage _rusu/plans/plan-a/q.md" in err
     assert "p.md" not in planned.coverage("_rusu/plans/plan-a")
+
+
+def test_rusu_folder_path_refused(planned: Repo, add_cov: Command, capsys: pytest.CaptureFixture[str]) -> None:
+    planned.write("_rusu/PROJECT.md", "# project")
+    planned.commit("add the project manual")
+    rc = add_cov("_rusu/plans/plan-a/p.md", "_rusu/PROJECT.md")
+    assert rc == 1
+    assert "inside the Rusu folder" in capsys.readouterr().err

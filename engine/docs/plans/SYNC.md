@@ -17,6 +17,8 @@ The boundary is the part of the repository the plans own. It is stored in `_rusu
 }
 ```
 
+The `_rusu/` folder and every file git ignores are never inside the boundary, whatever it includes. So `set_boundary --include .` takes in the whole repository and needs no exclude for them.
+
 Code outside the boundary is invisible to the system. A tree with no `boundary.json` owns nothing and reads as clean. The first `add_to_coverage` creates the empty file.
 
 Widening the boundary is cheap and deliberate. Coverage that would land outside it is refused, so the boundary always reflects a decision.
@@ -57,7 +59,7 @@ It refuses these.
 - An untracked file under a named path. Commit it first.
 - A file with uncommitted changes. Commit first, then stamp.
 - A file outside the boundary. The refusal prints the `set_boundary --include` command that widens it. Nothing is covered, not even the files inside the boundary.
-- A path inside `_rusu/plans/`. Coverage points at code.
+- A path inside `_rusu/`. Coverage points at the work of the project, never at its plans, manuals or conventions.
 - A path that does not exist, or one holding no file git knows.
 - A `coverage.json` holding a key for a plan `.md` file that is gone. The refusal prints the `remove_from_coverage` command that drops the key.
 - A plan `.md` file that is missing, sits outside `_rusu/plans/`, or is a `README.md`.
@@ -81,7 +83,7 @@ It refuses these.
 --remove-exclude <path>   drop an exclude by its stored path
 ```
 
-Each flag repeats. It refuses an exclude that falls under no include, a removal of a path that is not stored, and a path inside `_rusu/plans/`.
+Each flag repeats. It refuses an exclude that falls under no include, a removal of a path that is not stored, and a path inside `_rusu/`.
 
 An agent runs it only when `add_to_coverage` refuses a file outside the boundary and prints the command. Setting the boundary up front is an optional step for the person starting the project.
 
