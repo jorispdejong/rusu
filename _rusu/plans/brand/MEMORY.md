@@ -51,3 +51,7 @@ A board or a page holds one idea per section, with few elements and much empty s
 ## The home page says little
 
 The figures and the structure of a home page carry it, and its text is short. A small note that does not fit the section it sits in, such as a line on session hooks for Claude and Codex, is left out. **Why:** the user liked the figures and structures of Tidal, but found a bit too much text in it and small notes that did not fit. **Mistake it prevents:** filling a home page with side paragraphs, subtitles, taglines and small notes on platforms or mechanisms.
+
+## Rusu is explained without a comparison
+
+A section that explains Rusu shows Rusu at work once. It holds no without and with, no before and after, no broken half beside a whole half and no faded version of anything. **Why:** the user rejected five designs of the problem and the idea because "they all have this notion of without/with rusu, whereas I simply want to explain rusu." **Mistake it prevents:** drawing the problem as a second picture beside the idea, such as the same scene once without Rusu and once with it.

@@ -24,11 +24,11 @@ Tidal is the favourite direction of the user, on the page "Tidal". The luminous 
 
 The home page of Tidal is lean. Its figures and its structure carry it, and its paragraphs are short. It has no pill above the headline, no note on the platforms, no frosted note over the mark in the hero, no paragraph beside "How it works" or "What is in the box", no subtitle under the two figures of the idea and no tagline in the footer. The user calls the lean home page great.
 
-On the home page of Tidal the problem and the idea are two sections, "Every session starts from nothing." and "Each one leaves it ready for the next." In the words of the user, "The problem and the idea are part of the same thing to convey", so an alternative for them conveys both in one design and never as two sections placed under each other.
+On the home page of Tidal the problem and the idea are two sections, "Every session starts from nothing." and "Each one leaves it ready for the next." In the words of the user, "The problem and the idea are part of the same thing to convey", so an alternative for them is one section that explains Rusu and never two sections placed under each other. It shows Rusu at work once, as [MEMORY.md](MEMORY.md) holds, and that an agent starts every session cold appears in it only as a fact within the explanation.
 
 ### The alternatives on the page "Tidal"
 
-Beside the brand board and the home page, the page "Tidal" holds ten alternatives, each one artboard 1440 pixels wide in the character of Tidal. The user asked for five unique heroes and for five different designs of the problem and the idea, to compare side by side. Each is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains.
+Beside the brand board and the home page, the page "Tidal" holds ten alternatives, each one artboard 1440 pixels wide in the character of Tidal. The user asked for five unique heroes and for five different designs of the section that explains Rusu, to compare side by side. Each is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains.
 
 Five heroes each replace the first screen of the home page, with its navigation. Each holds the headline "The project engine for agents", at most one short supporting sentence, the install action and optionally the install line, and the rest is the visual. Each is named "Hero · " and its name.
 
@@ -36,15 +36,15 @@ Five heroes each replace the first screen of the home page, with its navigation.
 2. **Family.** The logo stands with its variations, so that one thing reads as constant while many things differ.
 3. **Passage.** Agents arrive, pass through the open centre of the mark and leave, while the mark stays where it is.
 4. **Type.** The headline is set very large and the mark lives inside the typography, as part of the words.
-5. **Assembly.** The mark comes into being, its loops drawn, turned, woven and lit, so the engine reads as built from one simple rule, and the eye lands on the finished mark.
+5. **Assembly.** The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark. Six small stages grow along a rising line before the finished shaded mark, each a step of the construction or a version of the mark in [logo.md](logo.md), namely one loop, four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. The user has not yet seen the six stages.
 
-Five sections each replace the two sections after the hero with one section that shows the problem and the idea together. Each is a figure first, with a few short headlines and labels, and is named "Problem and idea · " and its name.
+Five sections each replace the two sections after the hero with one section that explains what Rusu is. Rusu keeps a project ready for agents and tells them how to work in it, so each agent finds its way in, does its part and leaves the project ready for the next, one after another and many at once. Each section is a figure first, with a few short headlines and labels and no paragraph longer than two lines, and is named "Explain · " and its name.
 
-1. **Same scene twice.** One scene drawn twice with a single difference, the same agents and sessions once without Rusu and once with it.
-2. **One line.** One continuous figure that begins broken and scattered as the problem and resolves into something whole as the idea, with no border between the two.
-3. **Handover.** The moment between two sessions, what one agent leaves and what the next finds, a gap without Rusu and a handover with it.
-4. **Empty centre.** The open centre of the mark, first agents moving with nothing to pass through, then the same agents with the project in the middle of them.
-5. **Layers.** Each agent's work is a layer, drifting out of line without Rusu and stacking into one thing that holds its shape with it.
+1. **One visit.** One agent is followed through one session as a single path. It arrives cold, finds its way in, does its part and leaves the project ready, and the project is the place the path goes through.
+2. **Many at once.** The project stands in the middle with many agents around it at the same moment, each on its own part and none in the way of another.
+3. **What the project holds.** The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named.
+4. **The loop.** The explanation is drawn on the ribbon of the mark, which has no end. An agent reads the project, works in it and maintains it for the next, who reads it again.
+5. **One engine, many projects.** Several projects stand side by side, each its own variation of the mark, with the one engine all of them share.
 
 ### The variations of Tidal
 
@@ -65,8 +65,9 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] Design four variations of Tidal in Paper, each with a brand board and a full home page.
 - [x] The user reviews the four variations and names the one liked most.
 - [x] The user reviews the leaner home page of Tidal.
-- [x] Design five heroes and five sections of the problem and the idea on the page "Tidal".
-- [ ] The user reviews the five heroes and the five sections of the problem and the idea on the page "Tidal".
+- [x] Design five heroes on the page "Tidal".
+- [ ] Design five sections that explain Rusu on the page "Tidal".
+- [ ] The user reviews the five heroes and the five sections that explain Rusu on the page "Tidal".
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 

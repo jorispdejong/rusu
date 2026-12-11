@@ -23,11 +23,11 @@ The rest of the brand is chosen from strongly different directions, each shown a
 # Plans
 
 - [!] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it, awaiting answer in QUESTIONS.md
-- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with five heroes and five sections of the problem and the idea on the page of Tidal and the revised home page of Still water, the variation of Tidal liked most by the user, awaiting the review of the user
+- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with five heroes and five sections that explain Rusu on the page of Tidal and the revised home page of Still water, the variation of Tidal liked most by the user, awaiting the review of the user
 
 # Cursor
 
-Next is the review by the user of the five heroes and the five sections of the problem and the idea on the page of Tidal and of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the design of the five sections that explain Rusu on the page of Tidal, then the review by the user of them, of the five heroes and of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 
