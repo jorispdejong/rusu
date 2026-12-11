@@ -26,11 +26,11 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [~] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
 - [~] [website/](website/README.md) -> a public face for Rusu
 - [ ] [docs/](docs/README.md) -> the documentation of Rusu for a person and for an agent, at `docs.rusu.app`
-- [~] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
+- [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
 
 # Cursor
 
-Inside [cli/](cli/README.md), the open work is the moment at which a machine without the binary fetches it. Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. [docs/](docs/README.md) is framed and not designed. Inside [brand/](brand/README.md), the brand system waits for the review of the user. Inside [website/](website/README.md), the header, the footer and the pages wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the commands that read the library are next.
+Inside [cli/](cli/README.md), the open work is the moment at which a machine without the binary fetches it. Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. [docs/](docs/README.md) is framed and not designed. Inside [website/](website/README.md), the header, the footer and the pages wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the commands that read the library are next.
 
 # Open threads
 

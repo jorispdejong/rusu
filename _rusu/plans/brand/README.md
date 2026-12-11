@@ -25,12 +25,12 @@ The palette, the typefaces, the voice and the graphic language are the brand sys
 # Plans
 
 - [x] [logo/](logo/README.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it
-- [~] [system.md](system.md) -> the palette, type, voice and graphic language of Rusu, on the board "brand"
+- [x] [system.md](system.md) -> the palette, type, voice and graphic language of Rusu, on the board "brand"
 - [x] [tokens.md](tokens.md) -> the colours, gradients and typefaces of the brand as files that code builds from
 
 # Cursor
 
-Next is the review by the user of the board "brand" in [system.md](system.md).
+No step of the brand is open. The type scale in [tokens.md](tokens.md) waits until code needs sizes.
 
 # Open threads
 
