@@ -27,7 +27,7 @@ The rest of the brand is chosen from strongly different directions, each shown a
 
 # Cursor
 
-Next is the review by the user of the hero of Tidal with the label "Tell your agent" above its prompt and without its supporting sentence, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the review by the user of the hero of Tidal with the label "Tell your agent" inside the pill of its prompt and without its supporting sentence, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 

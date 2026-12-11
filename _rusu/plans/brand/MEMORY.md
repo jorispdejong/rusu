@@ -60,6 +60,10 @@ A section that explains Rusu shows Rusu at work once. It holds no without and wi
 
 The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on both pages as secondary actions. **Why:** the user wants an agent to do the whole installation for the person, with docs.rusu.app written for exactly that, and still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
 
+## The label of the prompt is inside the pill, above the prompt
+
+The pill of the prompt is expanded into a taller rounded box that holds the label "Tell your agent" at its top left and the prompt beneath it, so label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it, rejected the label as a chip inside the pill beside the prompt with "No. On the left above.", and answered the label as a tab on the edge of the pill with "No, can't we expand the pill?" **Mistake it prevents:** setting the label as a free line above the pill, as a tab on its edge, or inside the pill beside the prompt.
+
 ## The install page jokingly says to ask an agent
 
 The install page tells a person, with a light joke, to just ask their agent. It keeps the commands for a person who really wants to install by hand. **Why:** the user wants the page to say "more jokingly to just ask an agent unless they really want to do it themselves". **Mistake it prevents:** writing the install page as a plain list of commands, or as dry instructions on prompting an agent.
