@@ -6,7 +6,7 @@ Rusu has no public face. A person who hears of it has nowhere to learn what it i
 
 ## Approach
 
-The look of the website follows from the brand, so the home page is designed together with it. Each brand direction in [directions.md](../brand/directions.md) carries a full home page beside its brand board. The home page of the direction the user chooses is the start of the website design.
+The look of the website follows from the brand, so the home page is designed together with it. The home page and the install page of Tidal, the direction in [directions.md](../brand/directions.md) carried forward, are the start of the website design.
 
 How the site is built and where it is hosted is TBD.
 
@@ -16,7 +16,7 @@ No child plans yet.
 
 # Cursor
 
-Next is the confirmation by the user of Still water, the variation of Tidal in [directions.md](../brand/directions.md) liked most, whose home page is the start of the website design.
+Next are the reviews by the user of the home page of Tidal in [directions.md](../brand/directions.md).
 
 # Open threads
 

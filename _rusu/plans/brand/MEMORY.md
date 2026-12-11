@@ -58,7 +58,7 @@ A section that explains Rusu shows Rusu at work once. It holds no without and wi
 
 ## Asking an agent is the default way to install
 
-The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on both pages as secondary actions. **Why:** the user wants an agent to do the whole installation for the person, with docs.rusu.app written for exactly that, and still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
+The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on both pages as secondary actions. The closing section of the home page holds the same prompt with Install and Docs below it, as the user asked. **Why:** the user wants an agent to do the whole installation for the person, with docs.rusu.app written for exactly that, and still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
 
 ## The label of the prompt is a folder tab on the box of the prompt
 
