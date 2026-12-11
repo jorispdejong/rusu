@@ -1,6 +1,10 @@
 # Self-maintenance
 
-`_rusu/` is everything an agent knows about this project. Each agent trusts what it reads there. A statement that went false steers every later session wrong, with full confidence. Something the user said that nobody wrote down has to be said again to every agent that follows. No agent keeps a memory of its own, so what is not written in `_rusu/` is lost. Nothing keeps the folder true but the agents that use it.
+This project uses Rusu. Rusu provides agents a system to work in that scales well. `_rusu/` is everything an agent knows about this project and how to work in it.
+
+At its core, `_rusu/` is a collection of instructions and a tools to streamline many agents working in a single project.
+
+Each agent trusts what it reads there. A statement that went false steers every later session wrong, with full confidence. Something the user said that nobody wrote down has to be said again to every agent that follows. No agent keeps a memory of its own, so what is not written in `_rusu/` is lost. Nothing keeps the folder true but the agents that use it.
 
 You were spawned with a brief. An update is everything you change in `_rusu/` because of that brief, and it can be empty. `AGENTS.md` tells every agent to delegate maintenance. You are the agent it is delegated to, so you make the update yourself. No subagent is spawned for it or for a part of it.
 
