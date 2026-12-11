@@ -6,7 +6,7 @@ The logo is settled, and the rest of the brand is open. Its palette, typefaces, 
 
 ## Approach
 
-The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. The page "Tidal" also holds its install page. Every artboard shows the light theme of the direction.
+The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. The page "Tidal" also holds its install page and the variations of its hero. Every artboard shows the light theme of the direction.
 
 - **The brand board** shows the system of the direction. It holds the logo and its permitted versions, the palette with hex values, the typefaces with a specimen, example lines of the voice, the graphic language, and a few small applications such as an app icon, a social card, a terminal line or a docs header.
 - **The home page** is the full page a person lands on, from top to bottom. It holds the navigation, the hero, the problem, the idea, how it works, what is in the box, a closing call to action and the footer. Its main action is a prompt for a person to give their agent, with Install and Docs as secondary actions, as [MEMORY.md](MEMORY.md) holds.
@@ -33,6 +33,16 @@ The section is a figure first, with a few short headlines and labels and no para
 The home page of Tidal opens with the hero Orbit, below its navigation. The navigation holds the logo at the left and, at the right, two text links, Install and Docs with the arrow beside Docs, followed by a theme icon, a small sun in navy ink. The hero is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains. The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark.
 
 The headline "The project engine for agents" stands at the left, with no supporting sentence. Below the headline stands the white rounded box of the prompt, holding the prompt "Read docs.rusu.app and add Rusu to my project" with a coral button at the right that reads "Copy", the word the user chose for it. On its top left sits a folder tab, a white tab with rounded top corners that holds the label "Tell your agent" in small blue capitals. The tab joins the box without a seam, and the top-left corner of the box is square where the tab meets it, so the label and the prompt read as one object. Below the box stand two text links, Install with an arrow pointing right and Docs with the arrow pointing up and to the right. The finished shaded mark stands at the centre of the visual, and five small stages sit on a near-circle around it, each turned a little less than the one before, so the composition turns the way the mark turns. Each stage is a step of the construction or a version of the mark in [logo.md](logo.md), namely four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. No stage is a single bare loop, and no stage carries a label. The left of the hero, behind the headline, is plain page ground with no pool of light, as the user asked, and soft light in mint and cyan stands behind the mark. The user approved the prompt as the main action of the hero and the install page, and approved the label on its folder tab.
+
+### The variations of the hero of Tidal
+
+The picture of the hero is open. In the words of the user, "The thing I'm not convinced about is the big logo with the assembly orbit." So five variations of the hero rethink the big shaded mark and the orbit of stages around it. Each keeps the navigation, the headline, the box of the prompt with its folder tab, and the links Install and Docs as they are, in wording and in form, and adds no text. They may move as a group when a variation needs another layout. Each variation is an artboard 1440 wide and 960 high on the page "Tidal", named "Hero · " and the name of the variation.
+
+- **Many.** No single big mark. Many variations of the mark in different sizes stand for many projects, and none of them is the hero on its own.
+- **Quiet.** One mark, smaller than in Orbit, with much air around it and no orbit, path or stages.
+- **Crop.** The mark is so large that the hero holds only part of it. The ribbon runs off the edges and becomes the landscape of the hero.
+- **Centre.** The headline and the prompt stand in the middle of the hero, and the mark is something they sit in, on or above.
+- **Tide.** Movement across the hero in place of an object at the right, with marks or their lines drifting, rising or passing through like water coming in.
 
 ### "How it works" on the home page of Tidal
 
@@ -89,6 +99,8 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] Place Terminal as "How it works" on the home page of Tidal.
 - [x] The user reviews Terminal as "How it works" on the home page of Tidal.
 - [x] Make the footer of the home page of Tidal one row with a GitHub icon, and add a theme icon at the right of Docs in the navigation of the home page and the install page.
+- [ ] Design five variations of the hero of Tidal on the page "Tidal" that rethink the big mark and its orbit.
+- [ ] The user reviews the five variations of the hero of Tidal.
 - [ ] The user reviews the footer and the theme icon of Tidal.
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
