@@ -22,33 +22,25 @@ Every direction holds to the same rules.
 
 Tidal is the favourite direction of the user, on the page "Tidal". The luminous shaded mark is the hero, nested in its own centre and zoomed, under frosted panels and among large soft shapes of light. Clear figures show how sessions follow each other and how many agents share one project. Ground `#F5F8FB`, navy ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD`, and coral `#FF6B4A` for actions. Sora for display, Manrope for text. The voice is warm and forward-looking, and concrete at the end of every thought.
 
-The home page of Tidal is lean. Its figures and its structure carry it, and its paragraphs are short. It has no pill above the headline, no note on the platforms, no frosted note over the mark in the hero, no paragraph beside "How it works" or "What is in the box", no subtitle under the two figures of the idea and no tagline in the footer. The user calls the lean home page great.
+The home page of Tidal is lean. Its figures and its structure carry it, and its paragraphs are short. It has no pill above the headline, no note on the platforms, no frosted note over the mark in the hero, no paragraph beside "How it works" or "What is in the box", and no tagline in the footer. The user calls the lean home page great.
 
-On the home page of Tidal the problem and the idea are two sections, "Every session starts from nothing." and "Each one leaves it ready for the next." In the words of the user, "The problem and the idea are part of the same thing to convey", so an alternative for them is one section that explains Rusu and never two sections placed under each other. It shows Rusu at work once, as [MEMORY.md](MEMORY.md) holds, and that an agent starts every session cold appears in it only as a fact within the explanation.
+In the words of the user, "The problem and the idea are part of the same thing to convey". So on the home page of Tidal one section, "What the project holds", stands between the hero and "How it works", in place of a problem and an idea. It explains what Rusu is. Rusu keeps a project ready for agents and tells them how to work in it, so each agent finds its way in, does its part and leaves the project ready for the next, one after another and many at once. It shows Rusu at work once, as [MEMORY.md](MEMORY.md) holds, and that an agent starts every session cold appears in it only as a fact within the explanation.
 
-### The alternatives on the page "Tidal"
+The section is a figure first, with a few short headlines and labels and no paragraph longer than two lines. The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named. It opens with "Agents come and go. The project stays ready." set in two lines, and that line appears nowhere else in the section. It sits in a card, a rounded panel with the gradient from mint to blue and two pools of light. The user approves the section in its card. Beside the home page, the same section also stands as its own artboard, named "Explain · What the project holds".
 
-Beside the brand board and the home page, the page "Tidal" holds alternatives for the hero and for the section that explains Rusu, each one artboard 1440 pixels wide in the character of Tidal. Each is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains.
+### The heroes on the page "Tidal"
+
+Beside the brand board and the home page, the page "Tidal" holds alternatives for the hero, each one artboard 1440 pixels wide in the character of Tidal. Each is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains. The home page keeps its first hero until the user chooses one of them.
 
 A hero replaces the first screen of the home page, with its navigation. It holds the headline "The project engine for agents", at most one short supporting sentence, the install action and optionally the install line, and the rest is the visual. It is named "Hero · " and its name.
 
 The hero the user keeps is **Assembly**, which in the words of the user "looks good now". The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark. The headline stands at the left. Five small stages grow along a rising line before the finished shaded mark, each a step of the construction or a version of the mark in [logo.md](logo.md), namely four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. No stage is a single bare loop, and no stage carries a label.
 
-The user asked for three variations and enhancements of Assembly. Each keeps the mark growing through stages that differ only a little, ending in the shaded mark, and is named "Hero · Assembly · " and its name. The user has not yet seen them.
+The user asked for three variations and enhancements of Assembly. Each keeps the mark growing through stages that differ only a little, ending in the shaded mark, and is named "Hero · Assembly · " and its name. The user has not yet chosen among them.
 
 1. **Finer.** The same composition, refined, so the mark seems to develop continuously. Eight small stages stand before the shaded mark, each about 1.18 times the size of the one before, along one smooth curve, and light arrives only in the last two.
 2. **Orbit.** The shaded mark stands at the centre, and the five stages sit on a near-circle around it, each turned a little less than the one before, so the composition turns the way the mark turns.
 3. **Scale.** The shaded mark is 1000 pixels wide and runs off the right edge of the screen. The stages are about twice as large as in Assembly and overlap along the bottom, with no line between them. The headline is set at 116 pixels, so that it holds its own against them.
-
-Five sections each replace the two sections after the hero with one section that explains what Rusu is. Rusu keeps a project ready for agents and tells them how to work in it, so each agent finds its way in, does its part and leaves the project ready for the next, one after another and many at once. Each section is a figure first, with a few short headlines and labels and no paragraph longer than two lines, and is named "Explain · " and its name.
-
-1. **One visit.** One agent is followed through one session as a single path. It arrives cold, finds its way in, does its part and leaves the project ready, and the project is the place the path goes through.
-2. **Many at once.** The project stands in the middle with many agents around it at the same moment, each on its own part and none in the way of another.
-3. **What the project holds.** The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named. It opens with "Agents come and go. The project stays ready." set in two lines, and that line appears nowhere else on the board. As the user asked, it sits in a card like that of "The loop", a rounded panel with the gradient from mint to blue and two pools of light.
-4. **The loop.** The explanation is drawn on the ribbon of the mark, which has no end. An agent reads the project, works in it and maintains it for the next, who reads it again.
-5. **One engine, many projects.** Several projects stand side by side, each its own variation of the mark, with the one engine all of them share.
-
-"What the project holds" is the section the user likes most. The user has not yet seen it open with "Agents come and go. The project stays ready." nor seen it in its card.
 
 ### The variations of Tidal
 
@@ -73,7 +65,8 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] Design five sections that explain Rusu on the page "Tidal".
 - [x] The user reviews the five heroes and the five sections that explain Rusu on the page "Tidal".
 - [x] Design three variations of the Assembly hero on the page "Tidal".
-- [ ] The user reviews the three variations of Assembly, and the new opening line and the card of "What the project holds".
+- [x] Place "What the project holds" on the home page of Tidal as its one section between the hero and "How it works".
+- [ ] The user chooses among the three variations of Assembly.
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 
