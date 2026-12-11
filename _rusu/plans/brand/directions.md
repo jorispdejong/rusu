@@ -49,7 +49,7 @@ The user reviews the six pages and says which direction they like. The chosen di
 ## Steps
 
 - [x] Design eight strongly different directions in Paper, each with a brand board and a full home page.
-- [~] Design six new directions in Paper that rewrite and merge the first eight, each with a brand board and a full home page.
+- [x] Design six new directions in Paper that rewrite and merge the first eight, each with a brand board and a full home page.
 - [ ] The user reviews the six directions and chooses one.
 - [ ] Write the chosen direction out as the brand.
 

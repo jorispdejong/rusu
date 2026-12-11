@@ -27,7 +27,7 @@ The rest of the brand is chosen from strongly different directions, each shown a
 
 # Cursor
 
-Next is the second round of six directions in [directions.md](directions.md), then the choice by the user of one of them, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the choice by the user of one of the six directions of the second round in [directions.md](directions.md), and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 
