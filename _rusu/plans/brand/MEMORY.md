@@ -55,3 +55,7 @@ The figures and the structure of a home page carry it, and its text is short. A 
 ## Rusu is explained without a comparison
 
 A section that explains Rusu shows Rusu at work once. It holds no without and with, no before and after, no broken half beside a whole half and no faded version of anything. **Why:** the user rejected five designs of the problem and the idea because "they all have this notion of without/with rusu, whereas I simply want to explain rusu." **Mistake it prevents:** drawing the problem as a second picture beside the idea, such as the same scene once without Rusu and once with it.
+
+## The install is offered as the command
+
+A home page offers the install of Rusu as the full `curl` install command, easy to copy. No button says "Install". **Why:** Rusu installs through one `curl` command, and the user said that "Install means nothing". **Mistake it prevents:** placing an "Install" or "Install rusu" button in the navigation or under the headline.

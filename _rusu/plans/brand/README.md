@@ -27,7 +27,7 @@ The rest of the brand is chosen from strongly different directions, each shown a
 
 # Cursor
 
-Next is the review by the user of the home page of Tidal with Orbit as its hero, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the review by the user of the home page of Tidal with Orbit as its hero and the install command as what a person sees first, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 
