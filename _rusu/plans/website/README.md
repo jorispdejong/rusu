@@ -16,7 +16,7 @@ No child plans yet.
 
 # Cursor
 
-Next is the choice by the user of one of the four variations of Tidal in [directions.md](../brand/directions.md).
+Next is the confirmation by the user of Still water, the variation of Tidal in [directions.md](../brand/directions.md) liked most, whose home page is the start of the website design.
 
 # Open threads
 

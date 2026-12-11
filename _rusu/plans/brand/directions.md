@@ -26,20 +26,21 @@ Tidal is the favourite direction of the user, on the page "Tidal". The luminous 
 
 The variations of Tidal carry one idea, in the words of the user: "all kinds of variations of the logo are used, to indicate that every project is different, but the engine stays the same. Agents come and go, but the project remains." The user also wants each a little less crowded than Tidal, and allows its colours to change, for example into colours that seem almost random while the brand stays distinct.
 
-The logo stays one fixed mark. Beside it stands the family of variations of the mark described in [logo.md](logo.md), each standing for a project. Each variation keeps the character of Tidal, namely the luminous shaded mark, soft pools of light, Sora and Manrope, and a calm modern product page. Each shows fewer elements per section and more empty space than Tidal. Each sits on its own page after the page "Tidal", named "Tidal 1 · Same sea", "Tidal 2 · Any colour", "Tidal 3 · One warm loop" and "Tidal 4 · Still water". The user has not yet seen them.
+The logo stays one fixed mark. Beside it stands the family of variations of the mark described in [logo.md](logo.md), each standing for a project. Each variation keeps the character of Tidal, namely the luminous shaded mark, soft pools of light, Sora and Manrope, and a calm modern product page. Each shows fewer elements per section and more empty space than Tidal. Each sits on its own page after the page "Tidal", named "Tidal 1 · Same sea", "Tidal 2 · Any colour", "Tidal 3 · One warm loop" and "Tidal 4 · Still water".
 
 1. **Same sea.** Every variation of the mark wears the sea gradient of the logo. The shape differs and the colour never does, so the colour is the engine and the shape is the project. The palette is the palette of Tidal. It is the closest of the four to Tidal.
 2. **Any colour.** Every loop of every variation takes one of seven bright hues, so no two projects look alike, and the logo itself carries four of them. The page around the marks stays quiet and almost colourless, so the marks carry all the colour. The construction and lighting of the marks, navy ink, one near-white ground, Sora and generous space hold the brand together. Ground `#F7F7FA`, ink navy `#0E1B4D`, and the hues blue `#2F5BEA`, cyan `#1FBFD3`, green `#1FB37A`, violet `#7B4DF0`, pink `#F0549B`, coral `#FF6B4A` and amber `#F5A623`. Actions are navy.
 3. **One warm loop.** Every mark is sea-coloured except one coral loop. The sea loops are the project, which remains. The coral loop is the agent passing through, in a different place in every variation. The logo has one coral loop too. Coral appears elsewhere only in the main action. The palette is the palette of Tidal, with peach `#FFD9CC` for a soft warm glow.
-4. **Still water.** The quietest of the four, as a calm green sea with one small sun. The shaded logo appears once per board, large. The variations appear mostly as fine outlines and small solids, like a set of signs, with only a few shaded. Much of each board is empty ground. Ground `#F6F9F8`, deep sea ink `#0B2A3B`, teal `#0E7C86`, aqua `#4FD1C5`, foam `#D9F7EE`, and sun `#FF9F2E` for actions only. Sora is set lighter than in Tidal. The voice is calm and assured and says a thing once.
+4. **Still water.** The quietest of the four, as a calm green sea with one small sun. The variations appear mostly as fine outlines and small solids, like a set of signs, with only a few shaded. Much of each board is empty ground. The brand board shows the shaded logo once, large. On the home page the header and the footer carry the same shaded logo as the hero. In place of the problem, the home page holds a section headed "Agents come and go. The project remains." It shows the logo cropped large off the left edge, beside a small figure of agents passing over one lasting project line. Ground `#F6F9F8`, deep sea ink `#0B2A3B`, teal `#0E7C86`, aqua `#4FD1C5`, foam `#D9F7EE`, and sun `#FF9F2E` for actions only. Sora is set lighter than in Tidal. The voice is calm and assured and says a thing once.
 
-The user reviews the four variations side by side and chooses one. The chosen direction becomes the brand, and its home page is the start of the website design.
+Still water is the variation the user likes most. The user has not yet seen its home page with the shaded logo in the header and footer and the section "Agents come and go. The project remains." Once the user confirms Still water, it becomes the brand, and its home page is the start of the website design.
 
 ## Steps
 
 - [x] Design strongly different directions in Paper, each with a brand board and a full home page, from which the user names a favourite.
 - [x] Design four variations of Tidal in Paper, each with a brand board and a full home page.
-- [ ] The user reviews the four variations and chooses one.
+- [x] The user reviews the four variations and names the one liked most.
+- [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 
 ## Open threads
