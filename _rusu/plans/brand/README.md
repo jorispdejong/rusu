@@ -23,11 +23,11 @@ The rest of the brand is chosen from strongly different directions, each shown a
 # Plans
 
 - [!] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it, awaiting answer in QUESTIONS.md
-- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with the Orbit hero and six variations of its picture, a prompt for an agent as its main action, the one section that explains Rusu and "How it works" as one binary and many projects on the home page of Tidal, its install page, and the revised home page of Still water, the variation of Tidal liked most by the user
+- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with the hero Many around the centre, a prompt for an agent as its main action, the one section that explains Rusu and "How it works" as one binary and many projects on the home page of Tidal, its install page, and the revised home page of Still water, the variation of Tidal liked most by the user
 
 # Cursor
 
-Next is the review by the user of the board "Hero · Centre" with plain page ground in its open centre and of the board "Hero · Many around the centre" with its marks drawn from the ideas on the board "Rusu logo — explorations" and varied in shape, in [directions.md](directions.md), then the review by the user of the footer and the theme icon of Tidal in [directions.md](directions.md), then the review of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the review by the user of the home page of Tidal with Many around the centre as its hero, in [directions.md](directions.md), then the review by the user of the footer and the theme icon of Tidal in [directions.md](directions.md), then the review of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 
