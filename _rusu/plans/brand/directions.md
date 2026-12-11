@@ -6,7 +6,7 @@ The logo is settled, and the rest of the brand is open. Its palette, typefaces, 
 
 ## Approach
 
-The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. Both artboards show the light theme of the direction. The pages named "empty" after them hold nothing.
+The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. Both artboards show the light theme of the direction.
 
 - **The brand board** shows the system of the direction. It holds the logo and its permitted versions, the palette with hex values, the typefaces with a specimen, example lines of the voice, the graphic language, and a few small applications such as an app icon, a social card, a terminal line or a docs header.
 - **The home page** is the full page a person lands on, from top to bottom. It holds the navigation, the hero, the problem, the idea, how it works, what is in the box, a closing call to action and the footer. The navigation holds Docs, Library, GitHub and an install action.
@@ -26,7 +26,7 @@ Tidal is the favourite direction of the user, on the page "Tidal". The luminous 
 
 The variations of Tidal carry one idea, in the words of the user: "all kinds of variations of the logo are used, to indicate that every project is different, but the engine stays the same. Agents come and go, but the project remains." The user also wants each a little less crowded than Tidal, and allows its colours to change, for example into colours that seem almost random while the brand stays distinct.
 
-The logo stays one fixed mark. Beside it stands the family of variations of the mark described in [logo.md](logo.md), each standing for a project. Each variation keeps the character of Tidal, namely the luminous shaded mark, soft pools of light, Sora and Manrope, and a calm modern product page. Each shows fewer elements per section and more empty space than Tidal. Each sits on its own page after the page "Tidal".
+The logo stays one fixed mark. Beside it stands the family of variations of the mark described in [logo.md](logo.md), each standing for a project. Each variation keeps the character of Tidal, namely the luminous shaded mark, soft pools of light, Sora and Manrope, and a calm modern product page. Each shows fewer elements per section and more empty space than Tidal. Each sits on its own page after the page "Tidal", named "Tidal 1 · Same sea", "Tidal 2 · Any colour", "Tidal 3 · One warm loop" and "Tidal 4 · Still water". The user has not yet seen them.
 
 1. **Same sea.** Every variation of the mark wears the sea gradient of the logo. The shape differs and the colour never does, so the colour is the engine and the shape is the project. The palette is the palette of Tidal. It is the closest of the four to Tidal.
 2. **Any colour.** Every loop of every variation takes one of seven bright hues, so no two projects look alike, and the logo itself carries four of them. The page around the marks stays quiet and almost colourless, so the marks carry all the colour. The construction and lighting of the marks, navy ink, one near-white ground, Sora and generous space hold the brand together. Ground `#F7F7FA`, ink navy `#0E1B4D`, and the hues blue `#2F5BEA`, cyan `#1FBFD3`, green `#1FB37A`, violet `#7B4DF0`, pink `#F0549B`, coral `#FF6B4A` and amber `#F5A623`. Actions are navy.
@@ -38,7 +38,7 @@ The user reviews the four variations side by side and chooses one. The chosen di
 ## Steps
 
 - [x] Design strongly different directions in Paper, each with a brand board and a full home page, from which the user names a favourite.
-- [~] Design four variations of Tidal in Paper, each with a brand board and a full home page.
+- [x] Design four variations of Tidal in Paper, each with a brand board and a full home page.
 - [ ] The user reviews the four variations and chooses one.
 - [ ] Write the chosen direction out as the brand.
 

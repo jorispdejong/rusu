@@ -30,7 +30,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-Inside [cli/](cli/README.md), the open work is the moment at which a machine without the binary fetches it. Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. [docs/](docs/README.md) is framed and not designed. Inside [brand/](brand/README.md), four variations of Tidal, the favourite direction for the brand and the home page of the [website/](website/README.md), are in design and wait for the choice of the user, and the logo waits on where its scripts live. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the commands that read the library are next.
+Inside [cli/](cli/README.md), the open work is the moment at which a machine without the binary fetches it. Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. [docs/](docs/README.md) is framed and not designed. Inside [brand/](brand/README.md), four variations of Tidal, the favourite direction for the brand and the home page of the [website/](website/README.md), are designed and wait for the review and choice of the user, and the logo waits on where its scripts live. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the commands that read the library are next.
 
 # Open threads
 
