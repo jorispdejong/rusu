@@ -10,7 +10,7 @@ The documentation has two readers. A person wants to understand how Rusu works a
 
 ## Approach
 
-The site at `docs.rusu.app` is written so that an agent can do the whole installation for a person. The person says something like "Read docs.rusu.app and add Rusu to my project", and the agent does everything else. The hero and the install page of the [website](../website/README.md) lead with that prompt, as [MEMORY.md](../brand/MEMORY.md) of the brand holds.
+The site at `docs.rusu.app` is written so that an agent can do the whole installation for a person. The person says something like "Read docs.rusu.app and add Rusu to my project", and the agent does everything else. The hero and the install page of the [website](../website/README.md) lead with that prompt, as [MEMORY.md](../website/MEMORY.md) of the website holds.
 
 The rest of the approach is TBD.
 
