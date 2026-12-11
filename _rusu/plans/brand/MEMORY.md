@@ -12,6 +12,26 @@ The shared workshop is one image of the idea behind Rusu. **Why:** the user offe
 
 No brand direction is built on an internal mechanism of Rusu, such as the plan tree, the flagging of drift or the stamping of coverage. **Why:** the user rejected a round of directions built on these, because the brand sits a few levels higher, at the idea of keeping a project agent-ready while many agents work on it. **Mistake it prevents:** reading the engine's manuals and turning its most distinctive mechanism into a visual or verbal motif.
 
+## Every direction is shown in its light theme only
+
+Every direction has a light and a dark theme, and its boards show only the light theme. No section, band or panel sits on a black or near-black ground, except a code block. **Why:** the user wants to compare the directions in one theme and infers the dark theme from the light one. **Mistake it prevents:** designing a direction on a dark ground, or showing its dark theme beside the light one.
+
+## The brand has real colour
+
+A direction carries several real colours beside its ground and its ink, and uses them. **Why:** the user found a near black and white palette too colourless, and doubted that one blue beside white is enough. **Mistake it prevents:** building a direction from black, white and a single accent.
+
+## Nothing in the brand suggests that Rusu measures
+
+No direction shows dimension lines, units, scales, rulers, tolerances or crosshairs. **Why:** Rusu measures nothing, and the user found that the measurements of a technical-drawing direction made it look as if it did. **Mistake it prevents:** carrying out a technical or schematic direction with the trappings of an engineering drawing.
+
+## The brand is grown-up
+
+No direction reads as made for children. **Why:** the user called the rounded cards of a cheerful direction childish, as if it targets children. **Mistake it prevents:** using speech bubbles, tilted cards, walls of small rounded tiles or bubbly shapes to make a direction friendly.
+
+## The home page is a product site
+
+The home page reads as the site of a product. **Why:** the user rejected directions that read as an editorial, as an art monograph that is too simplistic and wants to be artsy, and as a brutalist manual. **Mistake it prevents:** styling the home page as a magazine, a gallery or a manual.
+
 ## The logo is simple and not mathematical
 
 The logo is a simple mark with little going on, also in the recursive or fractal direction. **Why:** the user rejected a sheet of recursive and fractal marks, namely rep-tiles, an H-tree, a Hilbert curve, a dragon curve, a Sierpinski-like pattern and a letter r built from r's, as too mathematical and complex. **Mistake it prevents:** carrying out the recursive direction with a classic fractal or space-filling figure, or with a mark that repeats itself many levels deep.
