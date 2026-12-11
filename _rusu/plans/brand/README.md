@@ -27,7 +27,7 @@ The rest of the brand is chosen from strongly different directions, each shown a
 
 # Cursor
 
-Next is the review by the user of the board "Hero · Centre" with plain page ground in its open centre, in [directions.md](directions.md), then the review by the user of the footer and the theme icon of Tidal in [directions.md](directions.md), then the review of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the review by the user of the board "Hero · Centre" with plain page ground in its open centre and of the board "Hero · Many around the centre" with its faded marks, in [directions.md](directions.md), then the review by the user of the footer and the theme icon of Tidal in [directions.md](directions.md), then the review of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 
