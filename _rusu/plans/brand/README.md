@@ -14,7 +14,7 @@ One image of the idea is a shared workshop. Many people build the same thing in 
 
 The brand draws nothing from the word "Rusu" and nothing from Japanese culture.
 
-The headline the brand builds on is "The project engine for agents."
+The headline is "The project engine for agents." It is settled, and the brand builds on it.
 
 The brand directions are explored in the Paper file "Rusu — Brand explorations".
 
