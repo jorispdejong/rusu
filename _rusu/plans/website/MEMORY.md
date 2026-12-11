@@ -1,1 +1,49 @@
 # Memory
+
+## The header and the footer live on their own boards
+
+The navigation and the footer are drawn only on the boards "header" and "footer". The boards "home" and "install" hold neither. **Why:** the user asked to separate them into boards and remove them from the other boards, so that "there is a single place of truth for it". **Mistake it prevents:** drawing a navigation or a footer into a page board, or editing a copy of one there.
+
+## The home page is a product site
+
+The home page reads as the site of a product. **Why:** the user rejected directions that read as an editorial, as an art monograph that is too simplistic and wants to be artsy, and as a brutalist manual. **Mistake it prevents:** styling the home page as a magazine, a gallery or a manual.
+
+## The home page says little
+
+The figures and the structure of a home page carry it, and its text is short. A small note that does not fit the section it sits in, such as a line on session hooks for Claude and Codex, is left out. **Why:** the user liked the figures and structures of their favourite direction, but found a bit too much text in it and small notes that did not fit. **Mistake it prevents:** filling a home page with side paragraphs, subtitles, taglines and small notes on platforms or mechanisms.
+
+## Rusu is explained without a comparison
+
+A section that explains Rusu shows Rusu at work once. It holds no without and with, no before and after, no broken half beside a whole half and no faded version of anything. **Why:** the user rejected five designs of the problem and the idea because "they all have this notion of without/with rusu, whereas I simply want to explain rusu." **Mistake it prevents:** drawing the problem as a second picture beside the idea, such as the same scene once without Rusu and once with it.
+
+## Asking an agent is the default way to install
+
+The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on the home page as secondary actions. The closing section of the home page holds the same prompt with Install and Docs below it, as the user asked. **Why:** the user wants an agent to do the whole installation for the person, with docs.rusu.app written for exactly that, and still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
+
+## The label of the prompt is a folder tab on the box of the prompt
+
+The label "Tell your agent" sits on a white folder tab joined without a seam to the top left of the white box of the prompt, so label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it, rejected the label as a chip inside the box beside the prompt with "No. On the left above.", rejected a blue chip overlapping the border of the box with "No, can't we expand the pill?", and, shown the label inside an expanded box above the prompt, asked "Maybe more like a tab?" **Mistake it prevents:** setting the label as a free line above the box, inside the box beside the prompt, or as a coloured chip laid over the border of the box, and reading the rejected blue chip as a rejection of every tab.
+
+## The install page jokingly says to ask an agent
+
+The install page tells a person, with a light joke, to just ask their agent. It keeps the commands for a person who really wants to install by hand. **Why:** the user wants the page to say "more jokingly to just ask an agent unless they really want to do it themselves". **Mistake it prevents:** writing the install page as a plain list of commands, or as dry instructions on prompting an agent.
+
+## How it works shows one binary and many projects
+
+The section "How it works" conveys one `rusu` binary on a machine from which many projects are made, with `rusu init` as how a project comes to be. `rusu upgrade` is not a core part of it, and may appear in the section on the three parts. **Why:** the user wants to convey "that there is a single binary cli that is then used to create many projects with rusu", and does not want to mention `rusu upgrade` as a core part. **Mistake it prevents:** presenting the cli as a list of commands such as `init`, `upgrade` and `self update`, or as numbered steps of an install.
+
+## How it works holds no card
+
+The section "How it works" stands on the page ground, with no rounded panel, gradient panel or frame holding its figure or its text. **Why:** the section above it, "What the project holds", sits in a card, and the user said "the part of the website above it has a card, so the new design cannot have a card." **Mistake it prevents:** setting "How it works" inside a rounded gradient panel like the card of the section above it.
+
+## The install has a page of its own
+
+The home page offers Install and Docs both in the hero and in the header. In the header a theme icon follows Docs, as the user asked. Install leads to an install page that holds the install commands, and in the hero it carries an arrow pointing right. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, an install page, and a right arrow on Install. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the header.
+
+## The footer is one row
+
+The footer is one row with the logo of the header, Install, Docs and a GitHub icon. **Why:** the user asked to remove the columns Commands and Library and the address `github.com/jorispdejong/rusu`, and wanted GitHub as "an icon somewhere". The user called an older logo in the footer "old". **Mistake it prevents:** adding columns of links to the footer, writing out the address of the repository, or placing a logo in the footer other than the one in the header.
+
+## The theme icon comes before the dark theme
+
+The header carries a theme icon while the boards still show only the light theme. **Why:** asked whether to design the dark theme now, the user answered "Not now". **Mistake it prevents:** designing the dark theme because the theme icon implies one.
