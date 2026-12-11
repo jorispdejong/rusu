@@ -6,7 +6,7 @@ The logo is settled, and the rest of the brand is open. Its palette, typefaces, 
 
 ## Approach
 
-The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide, and the page "Tidal" also holds the alternatives for its home page described under Tidal. Every artboard shows the light theme of the direction.
+The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. Every artboard shows the light theme of the direction.
 
 - **The brand board** shows the system of the direction. It holds the logo and its permitted versions, the palette with hex values, the typefaces with a specimen, example lines of the voice, the graphic language, and a few small applications such as an app icon, a social card, a terminal line or a docs header.
 - **The home page** is the full page a person lands on, from top to bottom. It holds the navigation, the hero, the problem, the idea, how it works, what is in the box, a closing call to action and the footer. The navigation holds Docs, Library, GitHub and an install action.
@@ -20,27 +20,19 @@ Every direction holds to the same rules.
 
 ### Tidal
 
-Tidal is the favourite direction of the user, on the page "Tidal". The luminous shaded mark is the hero, nested in its own centre and zoomed, under frosted panels and among large soft shapes of light. Clear figures show how sessions follow each other and how many agents share one project. Ground `#F5F8FB`, navy ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD`, and coral `#FF6B4A` for actions. Sora for display, Manrope for text. The voice is warm and forward-looking, and concrete at the end of every thought.
+Tidal is the favourite direction of the user, on the page "Tidal". The luminous shaded mark carries the page, among frosted panels and large soft shapes of light. Clear figures show how sessions follow each other and how many agents share one project. Ground `#F5F8FB`, navy ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD`, and coral `#FF6B4A` for actions. Sora for display, Manrope for text. The voice is warm and forward-looking, and concrete at the end of every thought.
 
 The home page of Tidal is lean. Its figures and its structure carry it, and its paragraphs are short. It has no pill above the headline, no note on the platforms, no frosted note over the mark in the hero, no paragraph beside "How it works" or "What is in the box", and no tagline in the footer. The user calls the lean home page great.
 
 In the words of the user, "The problem and the idea are part of the same thing to convey". So on the home page of Tidal one section, "What the project holds", stands between the hero and "How it works", in place of a problem and an idea. It explains what Rusu is. Rusu keeps a project ready for agents and tells them how to work in it, so each agent finds its way in, does its part and leaves the project ready for the next, one after another and many at once. It shows Rusu at work once, as [MEMORY.md](MEMORY.md) holds, and that an agent starts every session cold appears in it only as a fact within the explanation.
 
-The section is a figure first, with a few short headlines and labels and no paragraph longer than two lines. The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named. It opens with the label "Inside a project", the headline "Agents come and go. The project stays ready." set in two lines, and the sentence "An agent starts every session cold. The project holds what it needs, and Rusu keeps it ready." The headline appears nowhere else in the section. These three stand on the page ground above a card, a rounded panel with the gradient from mint to blue and two pools of light. The card holds everything below them, namely the figure with its four named parts and the closing lines. The user has not yet seen the section with its opening above the card. Beside the home page, the same section also stands as its own artboard, named "Explain · What the project holds".
+The section is a figure first, with a few short headlines and labels and no paragraph longer than two lines. The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named. It opens with the label "Inside a project", the headline "Agents come and go. The project stays ready." set in two lines, and the sentence "An agent starts every session cold. The project holds what it needs, and Rusu keeps it ready." The headline appears nowhere else in the section. These three stand on the page ground above a card, a rounded panel with the gradient from mint to blue and two pools of light. The card holds everything below them, namely the figure with its four named parts and the closing lines. The user calls the section with its opening above the card great.
 
-### The heroes on the page "Tidal"
+### The hero of Tidal
 
-Beside the brand board and the home page, the page "Tidal" holds alternatives for the hero, each one artboard 1440 pixels wide in the character of Tidal. Each is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains. The home page keeps its first hero until the user chooses one of them.
+The home page of Tidal opens with the hero Orbit, below its navigation. It is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains. The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark.
 
-A hero replaces the first screen of the home page, with its navigation. It holds the headline "The project engine for agents", at most one short supporting sentence, the install action and optionally the install line, and the rest is the visual. It is named "Hero · " and its name.
-
-The hero the user keeps is **Assembly**, which in the words of the user "looks good now". The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark. The headline stands at the left. Five small stages grow along a rising line before the finished shaded mark, each a step of the construction or a version of the mark in [logo.md](logo.md), namely four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. No stage is a single bare loop, and no stage carries a label.
-
-Three variations and enhancements of Assembly stand beside it. Each grows the mark through stages, ends in the shaded mark, and is named "Hero · Assembly · " and its name. The user has not yet chosen among them.
-
-1. **Finer.** The same composition, refined, so the mark seems to develop continuously. Eight small stages stand before the shaded mark, each about 1.18 times the size of the one before, along one smooth curve, and light arrives only in the last two.
-2. **Orbit.** The shaded mark stands at the centre, and the five stages sit on a near-circle around it, each turned a little less than the one before, so the composition turns the way the mark turns.
-3. **Colour.** The composition of Assembly, with stages that are more colourful and differ more from one another, as the user asked. The five stages are four loops as lines in cyan, violet `#7A6FF0`, coral and blue, the woven outline with each lobe in its own colour, contour lines with each lobe in its own colour, the flat mark with lobes in navy, cyan, coral and blue, and a matte mark whose lobes each run between two colours. Violet stands outside the palette of Tidal, and in Colour coral marks stages as well as actions. The user has not yet seen Colour.
+The headline "The project engine for agents" stands at the left, with one short supporting sentence and the install action below it. The hero has no install line. The finished shaded mark stands at the centre of the visual, and five small stages sit on a near-circle around it, each turned a little less than the one before, so the composition turns the way the mark turns. Each stage is a step of the construction or a version of the mark in [logo.md](logo.md), namely four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. No stage is a single bare loop, and no stage carries a label. The left of the hero, behind the headline, is plain page ground with no pool of light, as the user asked, and soft light in mint and cyan stands behind the mark. The user has not yet reviewed the home page with Orbit as its hero in this form.
 
 ### The variations of Tidal
 
@@ -66,8 +58,10 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] The user reviews the five heroes and the five sections that explain Rusu on the page "Tidal".
 - [x] Design three variations of the Assembly hero on the page "Tidal".
 - [x] Place "What the project holds" on the home page of Tidal as its one section between the hero and "How it works".
-- [ ] The user chooses among the three variations of Assembly.
-- [ ] The user reviews "What the project holds" with its opening above the card.
+- [x] The user chooses among the three variations of Assembly.
+- [x] The user reviews "What the project holds" with its opening above the card.
+- [x] Place Orbit as the hero of the home page of Tidal.
+- [ ] The user reviews the home page of Tidal with Orbit as its hero.
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 

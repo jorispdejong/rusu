@@ -23,11 +23,11 @@ The rest of the brand is chosen from strongly different directions, each shown a
 # Plans
 
 - [!] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it, awaiting answer in QUESTIONS.md
-- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with the Assembly hero, its three variations and the one section that explains Rusu on the page of Tidal, and the revised home page of Still water, the variation of Tidal liked most by the user
+- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with the Orbit hero and the one section that explains Rusu on the home page of Tidal, and the revised home page of Still water, the variation of Tidal liked most by the user
 
 # Cursor
 
-Next is the choice by the user among the three variations of the Assembly hero on the page of Tidal, the review by the user of "What the project holds" with its opening above the card, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the review by the user of the home page of Tidal with Orbit as its hero, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 
