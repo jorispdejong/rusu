@@ -19,3 +19,7 @@ The logo is a simple mark with little going on, also in the recursive or fractal
 ## The logo has an open centre
 
 The four lobes of the logo wind around an open centre and never close it. **Why:** the user rejected a construction whose lobes curled into the centre and met there, because the mark has an open centre. **Mistake it prevents:** building the mark from lobes that meet at its centre, such as four caps joined by a rim and cut by spines curling inward.
+
+## The shading of the logo is natural and has no crisp bands
+
+The light on the logo changes softly across each lobe, as on a real ribbon. **Why:** the user called a shading built from a light band of fixed width along each covering edge far below par and too mechanical. A crisp light band around the open centre reads as a camera iris. **Mistake it prevents:** shading the mark with hard-edged bands of light, along the lobes or around the centre.
