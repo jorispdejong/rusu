@@ -1,6 +1,6 @@
 # Q1
 
-The shapes of the logo are drawn by a small script from six numbers. The script sits in a temporary folder on one machine, so the next session cannot find or rerun it.
+The shapes of the logo are drawn by a small script from a few numbers, such as the size, offset and twist of one ellipse. The script sits in a temporary folder on one machine, so the next session cannot find or rerun it.
 
 Where should the script that draws the logo live?
 

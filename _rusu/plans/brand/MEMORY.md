@@ -15,3 +15,7 @@ No brand direction is built on an internal mechanism of Rusu, such as the plan t
 ## The logo is simple and not mathematical
 
 The logo is a simple mark with little going on, also in the recursive or fractal direction. **Why:** the user rejected a sheet of recursive and fractal marks, namely rep-tiles, an H-tree, a Hilbert curve, a dragon curve, a Sierpinski-like pattern and a letter r built from r's, as too mathematical and complex. **Mistake it prevents:** carrying out the recursive direction with a classic fractal or space-filling figure, or with a mark that repeats itself many levels deep.
+
+## The logo has an open centre
+
+The four lobes of the logo wind around an open centre and never close it. **Why:** the user rejected a construction whose lobes curled into the centre and met there, because the mark has an open centre. **Mistake it prevents:** building the mark from lobes that meet at its centre, such as four caps joined by a rim and cut by spines curling inward.
