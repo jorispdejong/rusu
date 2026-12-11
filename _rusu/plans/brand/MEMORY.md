@@ -56,6 +56,14 @@ The figures and the structure of a home page carry it, and its text is short. A 
 
 A section that explains Rusu shows Rusu at work once. It holds no without and with, no before and after, no broken half beside a whole half and no faded version of anything. **Why:** the user rejected five designs of the problem and the idea because "they all have this notion of without/with rusu, whereas I simply want to explain rusu." **Mistake it prevents:** drawing the problem as a second picture beside the idea, such as the same scene once without Rusu and once with it.
 
+## Asking an agent is the default way to install
+
+The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on both pages as secondary actions. **Why:** the user wants an agent to do the whole installation for the person, with docs.rusu.app written for exactly that, and still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
+
+## The install page jokingly says to ask an agent
+
+The install page tells a person, with a light joke, to just ask their agent. It keeps the commands for a person who really wants to install by hand. **Why:** the user wants the page to say "more jokingly to just ask an agent unless they really want to do it themselves". **Mistake it prevents:** writing the install page as a plain list of commands, or as dry instructions on prompting an agent.
+
 ## The install has a page of its own
 
-A home page offers two actions, Install and Docs, both in the hero and in the navigation. Install leads to an install page that holds the install commands. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for an Install and a Docs button in the hero, the same two as text links at the right of the navigation, and an install page. **Mistake it prevents:** placing the install command in the hero in place of the Install button, or adding links beside Install and Docs in the navigation.
+A home page offers Install and Docs both in the hero and in the navigation. Install leads to an install page that holds the install commands, and it carries an arrow pointing right. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, an install page, and a right arrow on Install. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the navigation.
