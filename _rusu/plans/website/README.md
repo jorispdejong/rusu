@@ -6,17 +6,17 @@ Rusu has no public face. A person who hears of it has nowhere to learn what it i
 
 ## Approach
 
-The look of the website follows from the brand, so the home page is designed together with it. The home page and the install page of Tidal, the direction in [directions.md](../brand/directions.md) carried forward, are the start of the website design.
+The look of the website follows from the [brand](../brand/README.md). The home page and the install page are designed with it in Paper, in [pages.md](pages.md).
 
 How the site is built and where it is hosted is TBD.
 
 # Plans
 
-No child plans yet.
+- [~] [pages.md](pages.md) -> the header, the footer, the home page and the install page, on the page "website"
 
 # Cursor
 
-Next are the reviews by the user of the home page of Tidal in [directions.md](../brand/directions.md).
+Next are the reviews by the user of the boards "header" and "footer" and of the page "website" in [pages.md](pages.md).
 
 # Open threads
 
