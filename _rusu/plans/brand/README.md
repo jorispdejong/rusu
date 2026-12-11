@@ -6,7 +6,7 @@ Rusu has no brand. The [website](../website/README.md) and the [docs](../docs/RE
 
 ## Approach
 
-The brand expresses the idea behind Rusu. Rusu keeps a project scaling well while many agents work on it at the same time. It is the engine that keeps a project agent-ready. It tells agents how to work, so that every agent, arriving cold with no context, can work in the project and leave it in good shape for the next.
+The brand expresses the idea behind Rusu. Rusu keeps a project scaling well while many agents, or workers, work on it at the same time. It is the engine that keeps a project agent-ready. It tells agents how to work, so that every agent, arriving cold with no context, can work in the project and leave it in good shape for the next.
 
 The brand sits at that level, a few levels above the mechanisms that carry the idea out. The plan tree, the flagging of drift and the stamping of coverage are how Rusu works, and the brand is drawn from none of them.
 
@@ -14,7 +14,7 @@ One image of the idea is a shared workshop. Many people build the same thing in 
 
 The brand draws nothing from the word "Rusu" and nothing from Japanese culture.
 
-The tagline is settled before any design. The design follows from it.
+The headline the brand builds on is "The project engine for agents."
 
 The brand directions are explored in the Paper file "Rusu — Brand explorations".
 
@@ -24,7 +24,7 @@ No child plans yet.
 
 # Cursor
 
-The tagline is next.
+The brand directions are explored in the Paper file.
 
 # Open threads
 
