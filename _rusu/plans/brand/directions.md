@@ -28,23 +28,27 @@ On the home page of Tidal the problem and the idea are two sections, "Every sess
 
 ### The alternatives on the page "Tidal"
 
-Beside the brand board and the home page, the page "Tidal" holds ten alternatives, each one artboard 1440 pixels wide in the character of Tidal. The user asked for five unique heroes and for five different designs of the section that explains Rusu, to compare side by side. Each is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains.
+Beside the brand board and the home page, the page "Tidal" holds alternatives for the hero and for the section that explains Rusu, each one artboard 1440 pixels wide in the character of Tidal. Each is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains.
 
-Five heroes each replace the first screen of the home page, with its navigation. Each holds the headline "The project engine for agents", at most one short supporting sentence, the install action and optionally the install line, and the rest is the visual. Each is named "Hero · " and its name.
+A hero replaces the first screen of the home page, with its navigation. It holds the headline "The project engine for agents", at most one short supporting sentence, the install action and optionally the install line, and the rest is the visual. It is named "Hero · " and its name.
 
-1. **Monument.** The logo is the whole hero, enormous and cropped by the edges of the screen, with the headline in or against it.
-2. **Family.** The logo stands with its variations, so that one thing reads as constant while many things differ.
-3. **Passage.** Agents arrive, pass through the open centre of the mark and leave, while the mark stays where it is.
-4. **Type.** The headline is set very large and the mark lives inside the typography, as part of the words.
-5. **Assembly.** The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark. Six small stages grow along a rising line before the finished shaded mark, each a step of the construction or a version of the mark in [logo.md](logo.md), namely one loop, four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. The user has not yet seen the six stages.
+The hero the user keeps is **Assembly**, which in the words of the user "looks good now". The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark. The headline stands at the left. Five small stages grow along a rising line before the finished shaded mark, each a step of the construction or a version of the mark in [logo.md](logo.md), namely four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. No stage is a single bare loop, and no stage carries a label.
+
+The user asked for three variations and enhancements of Assembly. Each keeps the mark growing through stages that differ only a little, ending in the shaded mark, and is named "Hero · Assembly · " and its name.
+
+1. **Finer.** The same composition, refined, with more and subtler stages, so the mark seems to develop continuously and its light arrives gradually toward the end.
+2. **Orbit.** The stages curve around or spiral into the finished mark, so the composition turns the way the mark turns.
+3. **Scale.** The stages and the finished mark are much larger, overlap or run off the edges of the screen, and the headline holds its own against them.
 
 Five sections each replace the two sections after the hero with one section that explains what Rusu is. Rusu keeps a project ready for agents and tells them how to work in it, so each agent finds its way in, does its part and leaves the project ready for the next, one after another and many at once. Each section is a figure first, with a few short headlines and labels and no paragraph longer than two lines, and is named "Explain · " and its name.
 
 1. **One visit.** One agent is followed through one session as a single path. It arrives cold, finds its way in, does its part and leaves the project ready, and the project is the place the path goes through.
 2. **Many at once.** The project stands in the middle with many agents around it at the same moment, each on its own part and none in the way of another.
-3. **What the project holds.** The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named.
+3. **What the project holds.** The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named. It opens with "Agents come and go. The project stays ready." set in two lines, and that line appears nowhere else on the board.
 4. **The loop.** The explanation is drawn on the ribbon of the mark, which has no end. An agent reads the project, works in it and maintains it for the next, who reads it again.
 5. **One engine, many projects.** Several projects stand side by side, each its own variation of the mark, with the one engine all of them share.
+
+"What the project holds" is the section the user likes most. The user has not yet seen it open with "Agents come and go. The project stays ready."
 
 ### The variations of Tidal
 
@@ -66,8 +70,10 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] The user reviews the four variations and names the one liked most.
 - [x] The user reviews the leaner home page of Tidal.
 - [x] Design five heroes on the page "Tidal".
-- [ ] Design five sections that explain Rusu on the page "Tidal".
-- [ ] The user reviews the five heroes and the five sections that explain Rusu on the page "Tidal".
+- [x] Design five sections that explain Rusu on the page "Tidal".
+- [x] The user reviews the five heroes and the five sections that explain Rusu on the page "Tidal".
+- [ ] Design three variations of the Assembly hero on the page "Tidal".
+- [ ] The user reviews the three variations of Assembly and the new opening line of "What the project holds".
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 
