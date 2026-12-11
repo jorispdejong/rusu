@@ -1,9 +1,13 @@
 # Memory
 
-## The brand is built from the system design and not from the name
+## The brand is not built from the name
 
 No brand direction leans on the word "Rusu" or on Japanese culture. **Why:** the user has no connection with Japanese culture and rejected every direction built on the name or on Japan. **Mistake it prevents:** proposing a direction drawn from what "Rusu" means or sounds like, or from Japanese motifs, because the name invites it.
 
 ## The workshop is an example of the idea
 
-The shared workshop is one image of an agent that is both the user and the maintainer of a repository. **Why:** the user offered it as an example and not as the brand. **Mistake it prevents:** treating the workshop as the settled brand and building every direction on it.
+The shared workshop is one image of the idea behind Rusu. **Why:** the user offered it as an example and not as the brand. **Mistake it prevents:** treating the workshop as the settled brand and building every direction on it.
+
+## The brand is built from the idea and not from the mechanisms
+
+No brand direction is built on an internal mechanism of Rusu, such as the plan tree, the flagging of drift or the stamping of coverage. **Why:** the user rejected a round of directions built on these, because the brand sits a few levels higher, at the idea of keeping a project agent-ready while many agents work on it. **Mistake it prevents:** reading the engine's manuals and turning its most distinctive mechanism into a visual or verbal motif.

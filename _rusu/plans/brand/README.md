@@ -6,11 +6,15 @@ Rusu has no brand. The [website](../website/README.md) and the [docs](../docs/RE
 
 ## Approach
 
-The brand comes from the system design of Rusu. An agent working in a repository is both the user and the maintainer of it, and the brand expresses that.
+The brand expresses the idea behind Rusu. Rusu keeps a project scaling well while many agents work on it at the same time. It is the engine that keeps a project agent-ready. It tells agents how to work, so that every agent, arriving cold with no context, can work in the project and leave it in good shape for the next.
 
-One image of this idea is a shared workshop. Many people build the same thing in it, and they keep the workshop fitted to that thing. The image is an example of the idea and not the brand itself.
+The brand sits at that level, a few levels above the mechanisms that carry the idea out. The plan tree, the flagging of drift and the stamping of coverage are how Rusu works, and the brand is drawn from none of them.
+
+One image of the idea is a shared workshop. Many people build the same thing in it, and they keep the workshop fitted to that thing. The image is an example of the idea and not the brand itself.
 
 The brand draws nothing from the word "Rusu" and nothing from Japanese culture.
+
+The tagline is settled before any design. The design follows from it.
 
 The brand directions are explored in the Paper file "Rusu — Brand explorations".
 
@@ -20,7 +24,7 @@ No child plans yet.
 
 # Cursor
 
-The brand directions are explored in the Paper file.
+The tagline is next.
 
 # Open threads
 
