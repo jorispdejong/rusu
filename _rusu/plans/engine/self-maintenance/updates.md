@@ -28,9 +28,10 @@ Remembering has no store of its own. An update is an edit to a file the folder a
 - What is about one part of the project lives in the plan of that part.
 - A value a script reads lives in `_rusu/project.toml`.
 - What holds for one user only lives in the user instructions. [user-instructions.md](../user-instructions.md) owns them.
-- What fits none of these lives in a manual of the engine, as the last resort.
 
-A gap in a manual of the engine is fixed in that manual. A project may rewrite its copy of the engine, and such an edit takes extra care. The parts of the engine fit into one another, and that fit silently rules out many cases. An edit to one part can bring back a case that another part relied on never meeting. So before an edit to the engine, the subagent finds everything that rests on the part it changes.
+The manuals of the engine hold how Rusu itself works, and never a fact about one project. An edit to them improves the engine. It is made when a manual is wrong, unclear or silent. A project may rewrite its copy of the engine. The parts of the engine fit into one another, and that fit silently rules out many cases. An edit to one part can bring back a case that another part relied on never meeting. So before an edit to the engine, the subagent finds everything that rests on the part it changes.
+
+The manual has this order. It opens on why maintenance matters. Then it states how `_rusu/` works and how it is divided. Then it states how the subagent decides, and last how it edits.
 
 One update has these parts.
 
@@ -40,7 +41,9 @@ One update has these parts.
 
 An update never adds tension. Tension is two statements that a cold reader cannot both obey, or cannot rank. A bold change serves the system when the conservative one leaves tension standing.
 
-The subagent decides by default. A call that neither the brief nor the repository can show belongs to the user. The subagent makes no edit on it. Its last message is a report to the agent that spawned it. The report states what changed, what was not written and why, and each call that waits on the user.
+How `_rusu/` is organized is decided by the subagent and is never put to the user, who very likely does not know how Rusu works inside. What the user wants belongs to the user, when neither the brief nor the repository shows it. The subagent makes no edit on it.
+
+The subagent leaves its edits uncommitted, and the agent that spawned it commits them by named path. Its last message is a report to that agent. The report names each file it edited, what was not written and why, and each decision that waits on the user.
 
 ## Steps
 
@@ -52,7 +55,7 @@ The subagent decides by default. A call that neither the brief nor the repositor
 
 - The agent that works a plan updates that plan itself, as the manual on recursive planning states. Where that ends and delegated maintenance begins is not stated.
 - Whether the agent passes the report on to the user. The entry file does not say.
-- Whether the subagent commits its own edits, and who stamps coverage when it edited a plan that describes code.
+- The entry file does not tell the agent to commit what the subagent edited, or to stamp coverage after it.
 - The entry file tells the agent to say what it saw and keeps a brief to a few sentences. The evidence of a session can be longer than that.
 - A fact that holds for one user only has no home in the manual until [user-instructions.md](../user-instructions.md) is designed.
 - Whether an agent that is told to remember writes without asking.
