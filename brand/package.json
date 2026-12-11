@@ -3,9 +3,16 @@
   "private": true,
   "type": "module",
   "imports": {
-    "#logo/*": "./logo/*"
+    "#logo/*": "./logo/*",
+    "#tokens/*": "./tokens/*"
   },
   "scripts": {
-    "draw": "node logo/draw.ts"
+    "draw": "node logo/draw.ts",
+    "tokens": "node tokens/write.ts",
+    "check": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
   }
 }

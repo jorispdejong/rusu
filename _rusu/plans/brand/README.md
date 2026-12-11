@@ -20,16 +20,17 @@ The brand lives in the Paper file "rusu". Its page "brand" holds the boards of t
 
 The logo is a ribbon with four lobes, worked out in [logo/](logo/README.md). Scripts in `brand/` at the root of the repository draw every file of the logo that a board places.
 
-The palette, the typefaces, the voice and the graphic language are the brand system, in [system.md](system.md).
+The palette, the typefaces, the voice and the graphic language are the brand system, in [system.md](system.md). The palette, the gradients and the typefaces are also files in `brand/tokens/` that the website, the docs and the logo build from, in [tokens.md](tokens.md).
 
 # Plans
 
 - [x] [logo/](logo/README.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it
 - [~] [system.md](system.md) -> the palette, type, voice and graphic language of Rusu, on the board "brand"
+- [x] [tokens.md](tokens.md) -> the colours, gradients and typefaces of the brand as files that code builds from
 
 # Cursor
 
-Next is the review by the user of the board "brand" in [system.md](system.md), then the questions in [QUESTIONS.md](QUESTIONS.md).
+Next is the review by the user of the board "brand" in [system.md](system.md).
 
 # Open threads
 

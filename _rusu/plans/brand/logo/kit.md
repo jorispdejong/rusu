@@ -6,7 +6,7 @@ The board "brand" and the pages of the website place the mark in the palette of 
 
 ## Approach
 
-The kit takes the palette of [system.md](../system.md), namely ground, ink, blue, cyan, mint and coral, in that order. Ink is also the dark ground, and coral the accent. It adds these colours.
+The kit reads the palette of the brand from the [tokens](../tokens.md), and names its colours ink, paper, blue, cyan, mint and coral, in that order. Paper is the ground of the tokens. Ink is also the dark ground, and coral the accent. It adds these colours.
 
 - **The sea** is the tone of the shaded mark, from ink through blue and cyan to `#D6FBEC`.
 - **The light look** takes the sea, a white glow at 0.3, and bridges of `#E3F6F4` and `#D3EFEF`.

@@ -45,15 +45,15 @@ Python runs through `uv`. `pip install` and a bare `python script.py` are the wr
 
 Rust runs through `cargo`, from `cli/`.
 
-TypeScript runs through `node`, which strips the types and runs a `.ts` file directly. The TypeScript of `brand/` has no dependencies and no build step.
+TypeScript runs through `node`, which strips the types and runs a `.ts` file directly. The TypeScript of `brand/` has no build step. Its only dependencies are `typescript` and `@types/node`, for the type check, and `npm install` in `brand/` fetches them.
 
 ## Checks
 
-| Area           | Run from          | Command                                                         |
-| -------------- | ----------------- | --------------------------------------------------------------- |
-| Engine scripts | `engine/scripts/` | `uv run pytest`                                                 |
-| The binary     | `cli/`            | `cargo test`, then `cargo clippy --all-targets -- -D warnings`  |
-| The logo files | `brand/`          | `npm run draw`, then `git status --short brand` lists no change |
+| Area            | Run from          | Command                                                                                            |
+| --------------- | ----------------- | -------------------------------------------------------------------------------------------------- |
+| Engine scripts  | `engine/scripts/` | `uv run pytest`                                                                                    |
+| The binary      | `cli/`            | `cargo test`, then `cargo clippy --all-targets -- -D warnings`                                     |
+| The brand files | `brand/`          | `npm run check`, then `npm run draw` and `npm run tokens`, then `git status --short brand` lists no change |
 
 The check of an area passes before a session that touched the area ends. The full run of the engine scripts takes several minutes, so a single test file is the faster check while working.
 

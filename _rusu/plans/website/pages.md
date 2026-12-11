@@ -18,7 +18,7 @@ The board "header" holds the navigation. The logo stands at the left, the shaded
 
 ### The footer
 
-The board "footer" holds one row below a thin rule in the gradient of the brand, from blue through cyan and mint to coral. The row holds the logo of the header with the headline "The project engine for agents" beside it at the left, and Install, Docs with its arrow, and a GitHub icon at the right. The footer holds no columns of links and no address of the repository. The user asked for GitHub as "an icon somewhere". The footer ends the home page. The install page ends without it until the user asks for it there, and asked about it, the user answered "Not now".
+The board "footer" holds one row below a thin rule in the gradient of the [brand system](../brand/system.md). The row holds the logo of the header with the headline "The project engine for agents" beside it at the left, and Install, Docs with its arrow, and a GitHub icon at the right. The footer holds no columns of links and no address of the repository. The user asked for GitHub as "an icon somewhere". The footer ends the home page. The install page ends without it until the user asks for it there, and asked about it, the user answered "Not now".
 
 ### The home page
 

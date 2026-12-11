@@ -1,0 +1,15 @@
+:root {
+  --color-ground: #F5F8FB;
+  --color-ink: #0E1B4D;
+  --color-blue: #2452E0;
+  --color-cyan: #22C3D6;
+  --color-mint: #B8F5DD;
+  --color-coral: #FF6B4A;
+  --gradient-brand-stops: var(--color-blue) 0%, var(--color-cyan) 50%, var(--color-mint) 85%, var(--color-coral) 100%;
+  --gradient-brand: linear-gradient(in oklab 90deg, var(--gradient-brand-stops));
+  --gradient-sea-stops: var(--color-ink) 0%, var(--color-blue) 30%, var(--color-cyan) 62%, var(--color-mint) 88%, var(--color-ground) 100%;
+  --gradient-sea: linear-gradient(in oklab 90deg, var(--gradient-sea-stops));
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
+}
