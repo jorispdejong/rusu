@@ -8,7 +8,7 @@ When each project invents these for itself, they differ per project and decay wi
 
 ## Approach
 
-The engine is the fixed part of Rusu. It is the same in every project, and a project does not edit it. It has these parts.
+The engine is the fixed part of Rusu. It comes the same to every project. A project may rewrite its copy, and an upgrade merges those edits with the new version. It has these parts.
 
 - **The entry files** put every agent into the system at the start of a session, whichever agent tool it runs in.
 - **Recursive planning** stores what a project knows as a tree of plans, binds each plan to the code it describes, and flags a plan when that code changes. It also states how a session enters the tree and how it leaves.
@@ -29,10 +29,11 @@ A link or a path inside the engine is written for the installed position.
 - [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
 - [~] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
 - [~] [self-maintenance/](self-maintenance/README.md) -> how the `_rusu/` folder stays true, and the manual on writing an instruction
+- [ ] [user-instructions.md](user-instructions.md) -> what holds for one user only, kept out of git
 
 # Cursor
 
-Inside [project-instructions/](project-instructions/README.md), the setup of a new project is next, with its setup manual. Inside [self-maintenance/](self-maintenance/README.md), the open threads of the updates are next, and the manual on writing instructions waits on a moment at which an agent is sent to it. That work ties in with the setup of a new project.
+Inside [project-instructions/](project-instructions/README.md), the setup of a new project is next, with its setup manual. Inside [self-maintenance/](self-maintenance/README.md), the design of `SELF_MAINTENANCE.md` is next, and the manual on writing instructions waits on a moment at which an agent is sent to it. That work ties in with the setup of a new project. [user-instructions.md](user-instructions.md) waits on a design.
 
 # Open threads
 

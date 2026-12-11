@@ -10,7 +10,7 @@ How a plan stays true to the code it describes belongs to [recursive planning](.
 
 Rusu is a context management system that maintains itself. An agent in a project is both the user of `_rusu/` and its maintainer. The entry file, `AGENTS.md`, says so, because every session reads it. [entry-files.md](../entry-files.md) owns that file.
 
-Maintenance of `_rusu/` is always delegated. The agent that becomes aware that the folder needs an update never makes the update itself. It spawns a subagent the moment it becomes aware, tells the subagent what it saw, and goes on with its own task. So maintenance never clutters the task at hand, and no agent weighs whether an update is worth its attention.
+Maintenance of `_rusu/` is always delegated. The agent that becomes aware that the folder needs an update never makes the update itself. It spawns a subagent the moment it becomes aware, tells the subagent what it saw, and goes on with its own task. The subagent never saw the session, so the brief carries its evidence. That is the user's words, what the agent did and what it had read. The agent does not diagnose, because it is the one that was corrected. So maintenance never clutters the task at hand, and no agent weighs whether an update is worth its attention.
 
 The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. The subagent is its only reader. The manual opens by saying that self-maintenance is what keeps Rusu stable and that it is taken seriously. It says that the subagent makes the update itself, so the rule on delegating does not send it on to a further subagent. It sends the subagent to the manual on how to write instructions, and its objective is a coherent `_rusu/` system.
 
@@ -27,6 +27,18 @@ Remembering has no store of its own. An update is an edit to a file the folder a
 - What holds for one kind of work lives in a convention.
 - What is about one part of the project lives in the plan of that part.
 - A value a script reads lives in `_rusu/project.toml`.
+- What holds for one user only lives in the user instructions. [user-instructions.md](../user-instructions.md) owns them.
+- What fits none of these lives in a manual of the engine, as the last resort.
+
+A gap in a manual of the engine is fixed in that manual. A project may rewrite its copy of the engine, and such an edit takes extra care. The parts of the engine fit into one another, and that fit silently rules out many cases. An edit to one part can bring back a case that another part relied on never meeting. So before an edit to the engine, the subagent finds everything that rests on the part it changes.
+
+One update has these parts.
+
+- **Understanding.** The subagent places the brief in the whole of `_rusu/`. It finds where the update sits and which flows it touches. A brief that adds or removes a convention is understood once those flows are known.
+- **Whether it is worth fixing.** The test is whether a cold agent in a similar session makes the same mistake. Writing nothing is a valid end.
+- **The change, by its reach.** A change is measured by how far it reaches through the system, and never by the size of the edit. A sharpened sentence can reach further than an added one. In doubt the conservative change is made. A bold change is made only when it serves the system. A later agent treats what is written as true, so a small change that is wrong is corrected more easily than a large one.
+
+An update never adds tension. Tension is two statements that a cold reader cannot both obey, or cannot rank.
 
 ## Steps
 
@@ -40,7 +52,6 @@ Remembering has no store of its own. An update is an edit to a file the folder a
 - The agent that works a plan updates that plan itself, as the manual on recursive planning states. Where that ends and delegated maintenance begins is not stated.
 - Whether the subagent reports what it changed, and whether the agent passes that on to the user.
 - Whether an agent that is told to remember writes without asking.
-- Whether a remembered thing is always the project's, or one person's preference needs a home that is not committed.
 - The rule against an agent tool's own memory is stated in the manual, which only the subagent reads. The agent that is told to remember reads the entry file, and that file does not state it.
 - Where a project's own value for one kind of work lives, such as the command that runs a script, a test account or the tracing settings. The templates of the library send such a value to the project manual, which settles its home before the project has one.
 - A no to a convention writes nothing, so the question returns in the next session. How a no holds beyond one session is not stated.
