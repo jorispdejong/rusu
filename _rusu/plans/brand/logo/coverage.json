@@ -18,8 +18,8 @@
     "brand/logo/draw/place.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
     "brand/logo/draw/shaded.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
     "brand/logo/draw/shadow.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
-    "brand/package.json": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
-    "brand/tsconfig.json": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3"
+    "brand/package.json": "62eede72bf6a4877a756eefecce6445544dd3cf814d6e255239410e39d9aeef8",
+    "brand/tsconfig.json": "62eede72bf6a4877a756eefecce6445544dd3cf814d6e255239410e39d9aeef8"
   },
   "explorations.md": {
     "brand/logo/explorations/angles.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
@@ -44,7 +44,7 @@
   "kit.md": {
     "brand/logo/kit/files.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
     "brand/logo/kit/mark-files.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
-    "brand/logo/kit/palette.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
+    "brand/logo/kit/palette.ts": "62eede72bf6a4877a756eefecce6445544dd3cf814d6e255239410e39d9aeef8",
     "brand/logo/kit/project-files.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
     "brand/logo/kit/projects.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3",
     "brand/logo/kit/scene-files.ts": "074a8925cac159636f90c8385514d8097e585e180efd70e52f194709c64a5fc3"
