@@ -60,9 +60,9 @@ A section that explains Rusu shows Rusu at work once. It holds no without and wi
 
 The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on both pages as secondary actions. **Why:** the user wants an agent to do the whole installation for the person, with docs.rusu.app written for exactly that, and still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
 
-## The label of the prompt is inside the pill, above the prompt
+## The label of the prompt is a folder tab on the box of the prompt
 
-The pill of the prompt is expanded into a taller rounded box that holds the label "Tell your agent" at its top left and the prompt beneath it, so label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it, rejected the label as a chip inside the pill beside the prompt with "No. On the left above.", and answered the label as a tab on the edge of the pill with "No, can't we expand the pill?" **Mistake it prevents:** setting the label as a free line above the pill, as a tab on its edge, or inside the pill beside the prompt.
+The label "Tell your agent" sits on a white folder tab joined without a seam to the top left of the white box of the prompt, so label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it, rejected the label as a chip inside the box beside the prompt with "No. On the left above.", rejected a blue chip overlapping the border of the box with "No, can't we expand the pill?", and, shown the label inside an expanded box above the prompt, asked "Maybe more like a tab?" **Mistake it prevents:** setting the label as a free line above the box, inside the box beside the prompt, or as a coloured chip laid over the border of the box, and reading the rejected blue chip as a rejection of every tab.
 
 ## The install page jokingly says to ask an agent
 
