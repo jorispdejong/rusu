@@ -24,12 +24,12 @@ The palette, the typefaces, the voice and the graphic language are the brand sys
 
 # Plans
 
-- [!] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it, awaiting answer in QUESTIONS.md
+- [~] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it
 - [~] [system.md](system.md) -> the palette, type, voice and graphic language of Rusu, on the board "brand"
 
 # Cursor
 
-Next is the review by the user of the board "brand" in [system.md](system.md), then the questions in [QUESTIONS.md](QUESTIONS.md).
+Next is the move of the logo scripts into this repository in [logo.md](logo.md), and the review by the user of the board "brand" in [system.md](system.md), then the questions in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 

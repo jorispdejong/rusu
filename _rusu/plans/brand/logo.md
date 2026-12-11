@@ -25,6 +25,8 @@ The mark is built from one ellipse, the loop, repeated at four quarter turns.
 
 The mark has a family of variations. Each is built by the same rule from one loop, with three to seven loops in place of four and with its own offset, swing, radii and twist. In the brand a variation stands for a project. It does so in the figure "Every project its own" on the board "brand", described in [system.md](system.md). It does so too in the hero of the home page, described in [pages.md](../website/pages.md). The logo itself stays the one mark with four loops.
 
+The scripts that draw the mark, its variations and the explorations live in this repository, in a folder of their own.
+
 The lengths are in the units of the script that draws the mark, in which the view reaches 1.2805 from the centre. The script also holds the colours of the shading and the bridges, and the gaps between the lobes in the monochrome and flat versions. The filled and duotone versions carry the shading. The outline, monochrome and flat versions carry none.
 
 ## Steps
@@ -32,7 +34,7 @@ The lengths are in the units of the script that draws the mark, in which the vie
 - [x] Work out the construction of the mark in Paper, so its geometry, its crossings and its shading are explicit.
 - [x] Derive the variations from the construction, namely filled, outline, monochrome, flat and duotone.
 - [x] Draw ideas from the mark on the board "logo — explorations", such as other colours, angles, the mark pulled apart, and the mark in motion and in use.
-- [!] Keep the scripts that draw the mark and the explorations where a later agent finds and runs them, awaiting answer in QUESTIONS.md.
+- [ ] Move the scripts that draw the mark and the explorations into a folder of their own in this repository.
 
 ## Open threads
 
