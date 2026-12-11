@@ -68,6 +68,10 @@ The label "Tell your agent" sits on a white folder tab joined without a seam to 
 
 The install page tells a person, with a light joke, to just ask their agent. It keeps the commands for a person who really wants to install by hand. **Why:** the user wants the page to say "more jokingly to just ask an agent unless they really want to do it themselves". **Mistake it prevents:** writing the install page as a plain list of commands, or as dry instructions on prompting an agent.
 
+## How it works shows one binary and many projects
+
+The section "How it works" conveys one `rusu` binary on a machine from which many projects are made, with `rusu init` as how a project comes to be. `rusu upgrade` is not a core part of it, and may appear in the section on the three parts. **Why:** the user wants to convey "that there is a single binary cli that is then used to create many projects with rusu", and does not want to mention `rusu upgrade` as a core part. **Mistake it prevents:** presenting the cli as a list of commands such as `init`, `upgrade` and `self update`, or as numbered steps of an install.
+
 ## The install has a page of its own
 
 A home page offers Install and Docs both in the hero and in the navigation. Install leads to an install page that holds the install commands, and it carries an arrow pointing right. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, an install page, and a right arrow on Install. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the navigation.
