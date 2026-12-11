@@ -47,3 +47,7 @@ The light on the logo changes softly across each lobe, as on a real ribbon. **Wh
 ## The brand is uncrowded
 
 A board or a page holds one idea per section, with few elements and much empty space. A panel, a caption or a figure that a section works without is left out. **Why:** the user found Tidal, their favourite direction, a little too crowded. **Mistake it prevents:** filling a section with panels, captions, figures or walls of marks because empty space looks unfinished.
+
+## The home page says little
+
+The figures and the structure of a home page carry it, and its text is short. A small note that does not fit the section it sits in, such as a line on session hooks for Claude and Codex, is left out. **Why:** the user liked the figures and structures of Tidal, but found a bit too much text in it and small notes that did not fit. **Mistake it prevents:** filling a home page with side paragraphs, subtitles, taglines and small notes on platforms or mechanisms.
