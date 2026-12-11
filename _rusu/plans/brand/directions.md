@@ -38,6 +38,8 @@ The headline "The project engine for agents" stands at the left, with no support
 
 On the home page of Tidal the section "How it works" is headed "One binary, three commands." The user wants it to convey one thing instead, in their words: "there is a single binary cli that is then used to create many projects with rusu." So the section shows one `rusu` binary on a machine and the many projects that come from it, each one different, with `rusu init` as how a project comes to be. `rusu upgrade` is not a core part of it. It may stay in "Three parts that travel together.", the section "What is in the box". The section has no numbered steps and does not explain installing, because the hero leads with the prompt for an agent and installing has a page of its own.
 
+The section "How it works" holds no card. Its figure and text stand on the page ground, with no rounded panel, gradient panel or frame around them. In the words of the user, "the part of the website above it has a card, so the new design cannot have a card." That part is the card of "What the project holds".
+
 Five alternatives for the section are in design on the page "Tidal", each one artboard 1440 pixels wide holding only the section, named "Binary · " and its name, for the user to compare side by side.
 
 1. **Source.** The binary is a single source at one side, and projects flow out of it one after another, each its own shape.
@@ -82,7 +84,7 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] The user reviews the home page of Tidal with Orbit as its hero and the prompt for an agent as its main action, and the install page of Tidal.
 - [x] Remove the supporting sentence from the hero of Tidal and set the label "Tell your agent" on a folder tab at the top left of the box of the prompt.
 - [x] The user reviews the hero of Tidal with the label "Tell your agent" on a folder tab and without its supporting sentence.
-- [ ] Design five alternatives for "How it works" on the page "Tidal" that show one binary and the many projects made with it.
+- [~] Design five alternatives for "How it works" on the page "Tidal" that show one binary and the many projects made with it.
 - [ ] The user reviews the five alternatives for "How it works".
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
