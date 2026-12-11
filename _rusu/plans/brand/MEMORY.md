@@ -11,3 +11,7 @@ The shared workshop is one image of the idea behind Rusu. **Why:** the user offe
 ## The brand is built from the idea and not from the mechanisms
 
 No brand direction is built on an internal mechanism of Rusu, such as the plan tree, the flagging of drift or the stamping of coverage. **Why:** the user rejected a round of directions built on these, because the brand sits a few levels higher, at the idea of keeping a project agent-ready while many agents work on it. **Mistake it prevents:** reading the engine's manuals and turning its most distinctive mechanism into a visual or verbal motif.
+
+## The logo is simple and not mathematical
+
+The logo is a simple mark with little going on, also in the recursive or fractal direction. **Why:** the user rejected a sheet of recursive and fractal marks, namely rep-tiles, an H-tree, a Hilbert curve, a dragon curve, a Sierpinski-like pattern and a letter r built from r's, as too mathematical and complex. **Mistake it prevents:** carrying out the recursive direction with a classic fractal or space-filling figure, or with a mark that repeats itself many levels deep.
