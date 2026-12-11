@@ -36,11 +36,11 @@ A hero replaces the first screen of the home page, with its navigation. It holds
 
 The hero the user keeps is **Assembly**, which in the words of the user "looks good now". The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark. The headline stands at the left. Five small stages grow along a rising line before the finished shaded mark, each a step of the construction or a version of the mark in [logo.md](logo.md), namely four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. No stage is a single bare loop, and no stage carries a label.
 
-The user asked for three variations and enhancements of Assembly. Each keeps the mark growing through stages that differ only a little, ending in the shaded mark, and is named "Hero · Assembly · " and its name. The user has not yet chosen among them.
+Three variations and enhancements of Assembly stand beside it. Each grows the mark through stages, ends in the shaded mark, and is named "Hero · Assembly · " and its name. The user has not yet chosen among them.
 
 1. **Finer.** The same composition, refined, so the mark seems to develop continuously. Eight small stages stand before the shaded mark, each about 1.18 times the size of the one before, along one smooth curve, and light arrives only in the last two.
 2. **Orbit.** The shaded mark stands at the centre, and the five stages sit on a near-circle around it, each turned a little less than the one before, so the composition turns the way the mark turns.
-3. **Scale.** The shaded mark is 1000 pixels wide and runs off the right edge of the screen. The stages are about twice as large as in Assembly and overlap along the bottom, with no line between them. The headline is set at 116 pixels, so that it holds its own against them.
+3. **Colour.** The composition of Assembly, with stages that are more colourful and differ more from one another, as the user asked. The five stages are four loops as lines in cyan, violet `#7A6FF0`, coral and blue, the woven outline with each lobe in its own colour, contour lines with each lobe in its own colour, the flat mark with lobes in navy, cyan, coral and blue, and a matte mark whose lobes each run between two colours. Violet stands outside the palette of Tidal, and in Colour coral marks stages as well as actions. The user has not yet seen Colour.
 
 ### The variations of Tidal
 
