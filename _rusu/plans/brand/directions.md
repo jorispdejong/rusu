@@ -36,13 +36,14 @@ The headline "The project engine for agents" stands at the left, with no support
 
 ### The variations of the hero of Tidal
 
-The picture of the hero is open. In the words of the user, "The thing I'm not convinced about is the big logo with the assembly orbit." So five variations of the hero rethink the big shaded mark and the orbit of stages around it. Each keeps the navigation, the headline, the box of the prompt with its folder tab, and the links Install and Docs as they are, in wording and in form, and adds no text. They may move as a group when a variation needs another layout. Each variation is an artboard 1440 wide and 960 high on the page "Tidal", named "Hero · " and the name of the variation.
+The picture of the hero is open. In the words of the user, "The thing I'm not convinced about is the big logo with the assembly orbit." So six variations of the hero rethink the big shaded mark and the orbit of stages around it. Each keeps the navigation, the headline, the box of the prompt with its folder tab, and the links Install and Docs as they are, in wording and in form, and adds no text. They may move as a group when a variation needs another layout. Each variation is an artboard 1440 wide and 960 high on the page "Tidal", named "Hero · " and the name of the variation. The boards stand in two rows to the right of the install board. The top row holds Many, Many around the centre and Quiet, and the row below holds Crop, Centre and Tide.
 
-- **Many.** No single big mark. Many variations of the mark in different sizes stand for many projects, and none of them is the hero on its own.
-- **Quiet.** One mark, smaller than in Orbit, with much air around it and no orbit, path or stages.
-- **Crop.** The mark is so large that the hero holds only part of it. The ribbon runs off the edges and becomes the landscape of the hero.
-- **Centre.** The headline and the prompt stand in the middle of the hero, and the mark is something they sit in, on or above.
-- **Tide.** Movement across the hero in place of an object at the right, with marks or their lines drifting, rising or passing through like water coming in.
+- **Many.** No single big mark. Many shaded marks in different sizes stand for many projects, and none of them is the hero on its own. They are scattered across the right of the hero, two of them large and the rest small, over soft light in mint.
+- **Many around the centre.** Many, arranged around the centre. The headline, the prompt and the links stand in the middle of the hero, and shaded marks in different sizes are scattered around them on every side. The two largest run off the left and the right edge.
+- **Quiet.** One mark, smaller than in Orbit, with much air around it and no orbit, path or stages. The shaded mark floats at the right above a soft pool of mint light.
+- **Crop.** The mark is so large that the hero holds only part of it. The ribbon runs off the edges and becomes the landscape of the hero, filling its right and its bottom.
+- **Centre.** The headline and the prompt stand in the middle of the hero, and the mark is something they sit in. The mark is drawn as large contour lines in blue and cyan across the whole hero, and the headline and the prompt sit in its open centre. The open centre is plain page ground with no glow. In the words of the user, "I like the Centre board, but can you do something different about the hue in the centre. That looks weird". Orbit stays the hero of the home page until the user chooses another.
+- **Tide.** Movement across the hero in place of an object at the right. A band of fine lines sweeps up from the bottom left to the top right, and marks ride on it, growing from a small outline at the bottom to a large shaded mark at the top right.
 
 ### "How it works" on the home page of Tidal
 
@@ -99,8 +100,10 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] Place Terminal as "How it works" on the home page of Tidal.
 - [x] The user reviews Terminal as "How it works" on the home page of Tidal.
 - [x] Make the footer of the home page of Tidal one row with a GitHub icon, and add a theme icon at the right of Docs in the navigation of the home page and the install page.
-- [ ] Design five variations of the hero of Tidal on the page "Tidal" that rethink the big mark and its orbit.
-- [ ] The user reviews the five variations of the hero of Tidal.
+- [x] Design six variations of the hero of Tidal on the page "Tidal" that rethink the big mark and its orbit.
+- [x] The user reviews the six variations of the hero of Tidal.
+- [x] Remove the mint glow from the open centre of the board "Hero · Centre".
+- [ ] The user reviews the board "Hero · Centre" with plain page ground in its open centre.
 - [ ] The user reviews the footer and the theme icon of Tidal.
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
