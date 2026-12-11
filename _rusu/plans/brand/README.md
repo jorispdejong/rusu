@@ -23,11 +23,11 @@ The rest of the brand is chosen from strongly different directions, each shown a
 # Plans
 
 - [!] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it, awaiting answer in QUESTIONS.md
-- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one
+- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with four variations of Tidal in design
 
 # Cursor
 
-Next is the choice by the user of one of the six directions of the second round in [directions.md](directions.md), and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the design of the four variations of Tidal in [directions.md](directions.md) and the choice of one by the user, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 

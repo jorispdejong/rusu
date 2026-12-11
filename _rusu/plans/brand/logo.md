@@ -23,9 +23,11 @@ The construction on the sheet is the mark the user had in mind. It is built from
 - **The bridges.** Where two neighbouring loops meet on the outer rim, a bridge fills the notch between them. Its outer edge is a straight line that touches both loops. The four bridges lie under the lobes and join the loops. The bridges are pale, so on a coloured ground they show as a pale diamond behind the mark.
 - **The shading.** Each lobe is shaded across its width. It is light where it comes out from under its neighbour and dark where it covers the next loop. A soft highlight runs along the edge of the loop that covers it. The shading feels natural and not mechanical, as the user asked.
 
+The mark has a family of variations. Each is built by the same rule from one loop, with three to seven loops in place of four and with its own offset, swing, radii and twist. The family stands beside the logo in the variations of Tidal in [directions.md](directions.md), where each variation stands for a project. The logo itself stays the one mark with four loops.
+
 The lengths are in the units of the script that draws the mark, in which the view reaches 1.2805 from the centre. The script also holds the colors of the shading and the bridges, and the gaps between the lobes in the monochrome and flat versions. The filled and duotone versions carry the shading. The outline, monochrome and flat versions carry none.
 
-The scripts that draw the mark, the explorations and the logo files of each brand direction sit in a temporary folder outside the repository, which a later session does not have. Where they live is a question for the user in [QUESTIONS.md](QUESTIONS.md).
+The scripts that draw the mark, the explorations, the family of variations and the logo files of each brand direction sit in a temporary folder outside the repository, which a later session does not have. Where they live is a question for the user in [QUESTIONS.md](QUESTIONS.md).
 
 ## Steps
 

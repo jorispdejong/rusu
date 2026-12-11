@@ -16,7 +16,7 @@ No child plans yet.
 
 # Cursor
 
-Next is the choice by the user of one brand direction in [directions.md](../brand/directions.md).
+Next is the choice by the user of one of the four variations of Tidal in [directions.md](../brand/directions.md).
 
 # Open threads
 

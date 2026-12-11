@@ -43,3 +43,7 @@ The four lobes of the logo wind around an open centre and never close it. **Why:
 ## The shading of the logo is natural and has no crisp bands
 
 The light on the logo changes softly across each lobe, as on a real ribbon. **Why:** the user called a shading built from a light band of fixed width along each covering edge far below par and too mechanical. A crisp light band around the open centre reads as a camera iris. **Mistake it prevents:** shading the mark with hard-edged bands of light, along the lobes or around the centre.
+
+## The brand is uncrowded
+
+A board or a page holds one idea per section, with few elements and much empty space. A panel, a caption or a figure that a section works without is left out. **Why:** the user found Tidal, their favourite direction, a little too crowded. **Mistake it prevents:** filling a section with panels, captions, figures or walls of marks because empty space looks unfinished.
