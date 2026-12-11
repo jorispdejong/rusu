@@ -6,7 +6,7 @@ The logo is settled, and the rest of the brand is open. Its palette, typefaces, 
 
 ## Approach
 
-The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. Both artboards show the light theme of the direction.
+The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide, and the page "Tidal" also holds the alternatives for its home page described under Tidal. Every artboard shows the light theme of the direction.
 
 - **The brand board** shows the system of the direction. It holds the logo and its permitted versions, the palette with hex values, the typefaces with a specimen, example lines of the voice, the graphic language, and a few small applications such as an app icon, a social card, a terminal line or a docs header.
 - **The home page** is the full page a person lands on, from top to bottom. It holds the navigation, the hero, the problem, the idea, how it works, what is in the box, a closing call to action and the footer. The navigation holds Docs, Library, GitHub and an install action.
@@ -22,7 +22,29 @@ Every direction holds to the same rules.
 
 Tidal is the favourite direction of the user, on the page "Tidal". The luminous shaded mark is the hero, nested in its own centre and zoomed, under frosted panels and among large soft shapes of light. Clear figures show how sessions follow each other and how many agents share one project. Ground `#F5F8FB`, navy ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD`, and coral `#FF6B4A` for actions. Sora for display, Manrope for text. The voice is warm and forward-looking, and concrete at the end of every thought.
 
-The home page of Tidal is lean. Its figures and its structure carry it, and its paragraphs are short. It has no pill above the headline, no note on the platforms, no frosted note over the mark in the hero, no paragraph beside "How it works" or "What is in the box", no subtitle under the two figures of the idea and no tagline in the footer. The user has not yet seen the leaner home page.
+The home page of Tidal is lean. Its figures and its structure carry it, and its paragraphs are short. It has no pill above the headline, no note on the platforms, no frosted note over the mark in the hero, no paragraph beside "How it works" or "What is in the box", no subtitle under the two figures of the idea and no tagline in the footer. The user calls the lean home page great.
+
+On the home page of Tidal the problem and the idea are two sections, "Every session starts from nothing." and "Each one leaves it ready for the next." In the words of the user, "The problem and the idea are part of the same thing to convey", so an alternative for them conveys both in one design and never as two sections placed under each other.
+
+### The alternatives on the page "Tidal"
+
+Beside the brand board and the home page, the page "Tidal" holds ten alternatives, each one artboard 1440 pixels wide in the character of Tidal. The user asked for five unique heroes and for five different designs of the problem and the idea, to compare side by side. Each is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains.
+
+Five heroes each replace the first screen of the home page, with its navigation. Each holds the headline "The project engine for agents", at most one short supporting sentence, the install action and optionally the install line, and the rest is the visual. Each is named "Hero · " and its name.
+
+1. **Monument.** The logo is the whole hero, enormous and cropped by the edges of the screen, with the headline in or against it.
+2. **Family.** The logo stands with its variations, so that one thing reads as constant while many things differ.
+3. **Passage.** Agents arrive, pass through the open centre of the mark and leave, while the mark stays where it is.
+4. **Type.** The headline is set very large and the mark lives inside the typography, as part of the words.
+5. **Assembly.** The mark comes into being, its loops drawn, turned, woven and lit, so the engine reads as built from one simple rule, and the eye lands on the finished mark.
+
+Five sections each replace the two sections after the hero with one section that shows the problem and the idea together. Each is a figure first, with a few short headlines and labels, and is named "Problem and idea · " and its name.
+
+1. **Same scene twice.** One scene drawn twice with a single difference, the same agents and sessions once without Rusu and once with it.
+2. **One line.** One continuous figure that begins broken and scattered as the problem and resolves into something whole as the idea, with no border between the two.
+3. **Handover.** The moment between two sessions, what one agent leaves and what the next finds, a gap without Rusu and a handover with it.
+4. **Empty centre.** The open centre of the mark, first agents moving with nothing to pass through, then the same agents with the project in the middle of them.
+5. **Layers.** Each agent's work is a layer, drifting out of line without Rusu and stacking into one thing that holds its shape with it.
 
 ### The variations of Tidal
 
@@ -42,7 +64,9 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] Design strongly different directions in Paper, each with a brand board and a full home page, from which the user names a favourite.
 - [x] Design four variations of Tidal in Paper, each with a brand board and a full home page.
 - [x] The user reviews the four variations and names the one liked most.
-- [ ] The user reviews the leaner home page of Tidal.
+- [x] The user reviews the leaner home page of Tidal.
+- [x] Design five heroes and five sections of the problem and the idea on the page "Tidal".
+- [ ] The user reviews the five heroes and the five sections of the problem and the idea on the page "Tidal".
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 
