@@ -26,7 +26,7 @@ The home page of Tidal is lean. Its figures and its structure carry it, and its 
 
 In the words of the user, "The problem and the idea are part of the same thing to convey". So on the home page of Tidal one section, "What the project holds", stands between the hero and "How it works", in place of a problem and an idea. It explains what Rusu is. Rusu keeps a project ready for agents and tells them how to work in it, so each agent finds its way in, does its part and leaves the project ready for the next, one after another and many at once. It shows Rusu at work once, as [MEMORY.md](MEMORY.md) holds, and that an agent starts every session cold appears in it only as a fact within the explanation.
 
-The section is a figure first, with a few short headlines and labels and no paragraph longer than two lines. The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named. It opens with "Agents come and go. The project stays ready." set in two lines, and that line appears nowhere else in the section. It sits in a card, a rounded panel with the gradient from mint to blue and two pools of light. The user approves the section in its card. Beside the home page, the same section also stands as its own artboard, named "Explain · What the project holds".
+The section is a figure first, with a few short headlines and labels and no paragraph longer than two lines. The mark is opened up or looked into, to show what a project that runs on Rusu holds for an agent and how those things sit together, with its parts named. It opens with the label "Inside a project", the headline "Agents come and go. The project stays ready." set in two lines, and the sentence "An agent starts every session cold. The project holds what it needs, and Rusu keeps it ready." The headline appears nowhere else in the section. These three stand on the page ground above a card, a rounded panel with the gradient from mint to blue and two pools of light. The card holds everything below them, namely the figure with its four named parts and the closing lines. The user has not yet seen the section with its opening above the card. Beside the home page, the same section also stands as its own artboard, named "Explain · What the project holds".
 
 ### The heroes on the page "Tidal"
 
@@ -67,6 +67,7 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] Design three variations of the Assembly hero on the page "Tidal".
 - [x] Place "What the project holds" on the home page of Tidal as its one section between the hero and "How it works".
 - [ ] The user chooses among the three variations of Assembly.
+- [ ] The user reviews "What the project holds" with its opening above the card.
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 

@@ -27,7 +27,7 @@ The rest of the brand is chosen from strongly different directions, each shown a
 
 # Cursor
 
-Next is the choice by the user among the three variations of the Assembly hero on the page of Tidal, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the choice by the user among the three variations of the Assembly hero on the page of Tidal, the review by the user of "What the project holds" with its opening above the card, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 
