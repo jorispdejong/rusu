@@ -16,7 +16,7 @@ The brand draws nothing from the word "Rusu" and nothing from Japanese culture.
 
 The headline is "The project engine for agents." It is settled, and the brand builds on it.
 
-The brand directions are explored in the Paper file "Rusu — Brand explorations".
+The logo comes first, on its own, before the rest of the brand. It is explored in the conversation with the user and not in the Paper file "Rusu — Brand explorations". One direction for it is a recursive or fractal mark, which the user suggested, and it is explored beside other directions.
 
 # Plans
 
@@ -24,7 +24,7 @@ No child plans yet.
 
 # Cursor
 
-The brand directions are explored in the Paper file.
+The logo is explored in the conversation.
 
 # Open threads
 
