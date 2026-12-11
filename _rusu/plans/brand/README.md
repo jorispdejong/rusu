@@ -16,15 +16,15 @@ The brand draws nothing from the word "Rusu" and nothing from Japanese culture.
 
 The headline is "The project engine for agents." It is settled, and the brand builds on it.
 
-The logo comes first, on its own, before the rest of the brand. It is explored in the conversation with the user and not in the Paper file "Rusu — Brand explorations". One direction for it is a recursive or fractal mark, which the user suggested, and it is explored beside other directions. In every direction the mark is simple, with little going on, and it does not read as mathematical.
+The logo comes first, on its own, before the rest of the brand. It is a ribbon with four lobes, worked out in [logo.md](logo.md). The mark is simple, with little going on, and it does not read as mathematical.
 
 # Plans
 
-No child plans yet.
+- [ ] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations and animations follow from it
 
 # Cursor
 
-The logo is explored in the conversation.
+Next is the construction of the mark in [logo.md](logo.md).
 
 # Open threads
 
