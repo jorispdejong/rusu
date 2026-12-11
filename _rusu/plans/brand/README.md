@@ -23,11 +23,11 @@ The rest of the brand is chosen from strongly different directions, each shown a
 # Plans
 
 - [!] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it, awaiting answer in QUESTIONS.md
-- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with the Orbit hero, a prompt for an agent as its main action, the one section that explains Rusu and the alternatives for "How it works" on the home page of Tidal, its install page, and the revised home page of Still water, the variation of Tidal liked most by the user
+- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one, with the Orbit hero, a prompt for an agent as its main action, the one section that explains Rusu and "How it works" as one binary and many projects on the home page of Tidal, its install page, and the revised home page of Still water, the variation of Tidal liked most by the user
 
 # Cursor
 
-Next is the design of five alternatives for "How it works" on the home page of Tidal, which show one binary and the many projects made with it, and their review by the user, the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the review by the user of the revised home page of Still water in [directions.md](directions.md), and the confirmation of Still water as the brand, and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 

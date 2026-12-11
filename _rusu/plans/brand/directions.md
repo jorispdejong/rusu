@@ -6,7 +6,7 @@ The logo is settled, and the rest of the brand is open. Its palette, typefaces, 
 
 ## Approach
 
-The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. The page "Tidal" also holds its install page and the alternatives for its section "How it works" described under Tidal. Every artboard shows the light theme of the direction.
+The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. The page "Tidal" also holds its install page. Every artboard shows the light theme of the direction.
 
 - **The brand board** shows the system of the direction. It holds the logo and its permitted versions, the palette with hex values, the typefaces with a specimen, example lines of the voice, the graphic language, and a few small applications such as an app icon, a social card, a terminal line or a docs header.
 - **The home page** is the full page a person lands on, from top to bottom. It holds the navigation, the hero, the problem, the idea, how it works, what is in the box, a closing call to action and the footer. Its main action is a prompt for a person to give their agent, with Install and Docs as secondary actions, as [MEMORY.md](MEMORY.md) holds.
@@ -36,17 +36,11 @@ The headline "The project engine for agents" stands at the left, with no support
 
 ### "How it works" on the home page of Tidal
 
-On the home page of Tidal the section "How it works" is headed "One binary, three commands." The user wants it to convey one thing instead, in their words: "there is a single binary cli that is then used to create many projects with rusu." So the section shows one `rusu` binary on a machine and the many projects that come from it, each one different, with `rusu init` as how a project comes to be. `rusu upgrade` is not a core part of it. It may stay in "Three parts that travel together.", the section "What is in the box". The section has no numbered steps and does not explain installing, because the hero leads with the prompt for an agent and installing has a page of its own.
+The section "How it works" on the home page of Tidal conveys one thing, in the words of the user: "there is a single binary cli that is then used to create many projects with rusu." It shows one `rusu` binary on a machine and the many projects that come from it, each one different, with `rusu init` as how a project comes to be. `rusu upgrade` is not a core part of it, and may appear in "Three parts that travel together.", the section "What is in the box". The section has no numbered steps and does not explain installing, because the hero leads with the prompt for an agent and installing has a page of its own.
 
 The section "How it works" holds no card. Its figure and text stand on the page ground, with no rounded panel, gradient panel or frame around them. In the words of the user, "the part of the website above it has a card, so the new design cannot have a card." That part is the card of "What the project holds".
 
-Five alternatives for the section are in design on the page "Tidal", each one artboard 1440 pixels wide holding only the section, named "Binary · " and its name, for the user to compare side by side.
-
-1. **Source.** The binary is a single source at one side, and projects flow out of it one after another, each its own shape.
-2. **Terminal.** A terminal, drawn in the light way of Tidal, where the same short command is typed in different folders and each time a different project mark appears.
-3. **Stamp.** The binary is a tool that makes. The logo is pressed, cast or printed again and again, and every impression comes out as a different project.
-4. **Shelf.** The machine is a place. One binary lives on it, and around it stand the projects made with it, as a collection a person would recognise as their own folders.
-5. **Constellation.** The binary stands at the centre and the projects around it at different distances and sizes, each tied to it by the one command that made it.
+The section is the design Terminal, which the user chose from five alternatives, the others being a source, a stamp, a shelf of folders and a constellation. It opens with the label "One binary, many projects" and the headline "One binary. / Project after project." in two lines, with the sentence "One `rusu` on your machine. Every project it runs in is different. The engine is the same." at the right. Below them, at the left, stands a white terminal window with three small dots in its title bar. In it `rusu init` is typed in five folders, `~/recipes`, `~/billing-api`, `~/thesis`, `~/home-lab` and `~/game-jam`, and a last line `~/next` ends in a coral cursor. From each line a thin blue thread runs right to a shaded project mark, a variation of the logo with a shape and size of its own, among soft pools of mint, cyan and blue light.
 
 ### The install page of Tidal
 
@@ -84,8 +78,9 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] The user reviews the home page of Tidal with Orbit as its hero and the prompt for an agent as its main action, and the install page of Tidal.
 - [x] Remove the supporting sentence from the hero of Tidal and set the label "Tell your agent" on a folder tab at the top left of the box of the prompt.
 - [x] The user reviews the hero of Tidal with the label "Tell your agent" on a folder tab and without its supporting sentence.
-- [~] Design five alternatives for "How it works" on the page "Tidal" that show one binary and the many projects made with it.
-- [ ] The user reviews the five alternatives for "How it works".
+- [x] Design five alternatives for "How it works" on the page "Tidal" that show one binary and the many projects made with it.
+- [x] The user reviews the five alternatives for "How it works" and chooses one.
+- [x] Place Terminal as "How it works" on the home page of Tidal.
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 

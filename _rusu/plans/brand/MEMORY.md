@@ -74,7 +74,7 @@ The section "How it works" conveys one `rusu` binary on a machine from which man
 
 ## How it works holds no card
 
-The section "How it works" stands on the page ground, with no rounded panel, gradient panel or frame holding its figure or its text. **Why:** the section above it, "What the project holds", sits in a card, and the user said "the part of the website above it has a card, so the new design cannot have a card." **Mistake it prevents:** setting an alternative for "How it works" inside a rounded gradient panel like the card of the section above it.
+The section "How it works" stands on the page ground, with no rounded panel, gradient panel or frame holding its figure or its text. **Why:** the section above it, "What the project holds", sits in a card, and the user said "the part of the website above it has a card, so the new design cannot have a card." **Mistake it prevents:** setting "How it works" inside a rounded gradient panel like the card of the section above it.
 
 ## The install has a page of its own
 
