@@ -20,11 +20,11 @@ The logo comes first, on its own, before the rest of the brand. It is a ribbon w
 
 # Plans
 
-- [ ] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations and animations follow from it
+- [~] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations and animations follow from it
 
 # Cursor
 
-Next is the construction of the mark in [logo.md](logo.md).
+Next is the review by the user of the draft construction in [logo.md](logo.md), and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 
