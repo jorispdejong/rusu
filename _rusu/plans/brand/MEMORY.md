@@ -78,4 +78,12 @@ The section "How it works" stands on the page ground, with no rounded panel, gra
 
 ## The install has a page of its own
 
-A home page offers Install and Docs both in the hero and in the navigation. Install leads to an install page that holds the install commands, and it carries an arrow pointing right. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, an install page, and a right arrow on Install. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the navigation.
+A home page offers Install and Docs both in the hero and in the navigation. In the navigation a theme icon follows Docs, as the user asked. Install leads to an install page that holds the install commands, and it carries an arrow pointing right. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, an install page, and a right arrow on Install. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the navigation.
+
+## The footer is one row
+
+The footer of a home page is one row with the logo of the navigation, Install, Docs and a GitHub icon. **Why:** the user asked to remove the columns Commands and Library and the address `github.com/jorispdejong/rusu`, and wanted GitHub as "an icon somewhere". The user called an older logo in the footer "old". **Mistake it prevents:** adding columns of links to the footer, writing out the address of the repository, or placing a logo in the footer other than the one in the navigation.
+
+## The theme icon comes before the dark theme
+
+The navigation carries a theme icon while the boards still show only the light theme. **Why:** asked whether to design a dark theme for Tidal now, the user answered "Not now". **Mistake it prevents:** designing the dark theme of Tidal because the theme icon implies one.
