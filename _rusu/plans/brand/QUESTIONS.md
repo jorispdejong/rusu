@@ -1,6 +1,6 @@
 # Q1
 
-The shapes of the logo are drawn by small scripts from a few numbers, such as the size, offset and twist of one ellipse. The same scripts draw the explorations of the mark. They sit in a temporary folder on one machine, so the next session cannot find or rerun them.
+The shapes of the logo are drawn by small scripts from a few numbers, such as the size, offset and twist of one ellipse. The same scripts draw the explorations of the mark and the logo files that each brand direction in [directions.md](directions.md) places. They sit in a temporary folder on one machine, so the next session cannot find or rerun them.
 
 Where should the scripts that draw the logo live?
 

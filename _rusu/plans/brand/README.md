@@ -18,13 +18,16 @@ The headline is "The project engine for agents." It is settled, and the brand bu
 
 The logo comes first, on its own, before the rest of the brand. It is a ribbon with four lobes, worked out in [logo.md](logo.md). The mark is simple, with little going on, and it does not read as mathematical.
 
+The rest of the brand is chosen from strongly different directions, each shown as a brand board beside a full home page, in [directions.md](directions.md). The chosen direction also sets the look of the [website](../website/README.md).
+
 # Plans
 
-- [~] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it
+- [!] [logo.md](logo.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it, awaiting answer in QUESTIONS.md
+- [~] [directions.md](directions.md) -> the directions for the palette, type, voice and home page of Rusu, from which the user chooses one
 
 # Cursor
 
-Next is the review by the user of the explorations drawn from the mark in [logo.md](logo.md), and the question in [QUESTIONS.md](QUESTIONS.md).
+Next is the choice by the user of one of the eight directions in [directions.md](directions.md), and the question in [QUESTIONS.md](QUESTIONS.md).
 
 # Open threads
 

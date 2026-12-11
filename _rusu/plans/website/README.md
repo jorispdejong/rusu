@@ -6,7 +6,9 @@ Rusu has no public face. A person who hears of it has nowhere to learn what it i
 
 ## Approach
 
-TBD.
+The look of the website follows from the brand, so the home page is designed together with it. Each brand direction in [directions.md](../brand/directions.md) carries a full home page beside its brand board. The home page of the direction the user chooses is the start of the website design.
+
+How the site is built and where it is hosted is TBD.
 
 # Plans
 
@@ -14,7 +16,7 @@ No child plans yet.
 
 # Cursor
 
-No cursor yet.
+Next is the choice by the user of one brand direction in [directions.md](../brand/directions.md).
 
 # Open threads
 
