@@ -1,0 +1,11 @@
+{
+  "name": "rusu-brand",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#logo/*": "./logo/*"
+  },
+  "scripts": {
+    "draw": "node logo/draw.ts"
+  }
+}

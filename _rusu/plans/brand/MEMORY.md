@@ -35,15 +35,3 @@ Nothing in the brand reads as made for children. **Why:** the user called the ro
 ## The brand is uncrowded
 
 A board or a page holds one idea per section, with few elements and much empty space. A panel, a caption or a figure that a section works without is left out. **Why:** the user found their favourite direction a little too crowded. **Mistake it prevents:** filling a section with panels, captions, figures or walls of marks because empty space looks unfinished.
-
-## The logo is simple and not mathematical
-
-The logo is a simple mark with little going on, also in the recursive or fractal direction. **Why:** the user rejected a sheet of recursive and fractal marks, namely rep-tiles, an H-tree, a Hilbert curve, a dragon curve, a Sierpinski-like pattern and a letter r built from r's, as too mathematical and complex. **Mistake it prevents:** carrying out the recursive direction with a classic fractal or space-filling figure, or with a mark that repeats itself many levels deep.
-
-## The logo has an open centre
-
-The four lobes of the logo wind around an open centre and never close it. **Why:** the user rejected a construction whose lobes curled into the centre and met there, because the mark has an open centre. **Mistake it prevents:** building the mark from lobes that meet at its centre, such as four caps joined by a rim and cut by spines curling inward.
-
-## The shading of the logo is natural and has no crisp bands
-
-The light on the logo changes softly across each lobe, as on a real ribbon. **Why:** the user called a shading built from a light band of fixed width along each covering edge far below par and too mechanical. A crisp light band around the open centre reads as a camera iris. **Mistake it prevents:** shading the mark with hard-edged bands of light, along the lobes or around the centre.

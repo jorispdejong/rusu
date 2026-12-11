@@ -39,18 +39,21 @@ A release is a version tag, pushed to `origin`. Pushing one publishes binaries.
 
 The first version is not settled, so every release is `v0.1.0`. The tag is deleted on `origin` and made again on the new commit, and the workflow replaces the release. No other version tag is made until the user says the first version is done.
 
-## Python runs through `uv` and Rust through `cargo`
+## Python runs through `uv`, Rust through `cargo` and TypeScript through `node`
 
 Python runs through `uv`. `pip install` and a bare `python script.py` are the wrong commands. `uv add` and `uv run` are the right ones.
 
 Rust runs through `cargo`, from `cli/`.
 
+TypeScript runs through `node`, which strips the types and runs a `.ts` file directly. The TypeScript of `brand/` has no dependencies and no build step.
+
 ## Checks
 
-| Area           | Run from          | Command                                                        |
-| -------------- | ----------------- | -------------------------------------------------------------- |
-| Engine scripts | `engine/scripts/` | `uv run pytest`                                                |
-| The binary     | `cli/`            | `cargo test`, then `cargo clippy --all-targets -- -D warnings` |
+| Area           | Run from          | Command                                                         |
+| -------------- | ----------------- | --------------------------------------------------------------- |
+| Engine scripts | `engine/scripts/` | `uv run pytest`                                                 |
+| The binary     | `cli/`            | `cargo test`, then `cargo clippy --all-targets -- -D warnings`  |
+| The logo files | `brand/`          | `npm run draw`, then `git status --short brand` lists no change |
 
 The check of an area passes before a session that touched the area ends. The full run of the engine scripts takes several minutes, so a single test file is the faster check while working.
 
@@ -61,6 +64,7 @@ Each line names the moment to read one convention.
 - When writing Python, read [python-best-practices.md](conventions/python-best-practices.md).
 - When writing or running Python unit tests, read [python-unit-tests.md](conventions/python-unit-tests.md).
 - When checking Python code against real dependencies, read [python-test-scripts.md](conventions/python-test-scripts.md).
+- When writing TypeScript, read [typescript-best-practices.md](conventions/typescript-best-practices.md).
 
 The conventions follow the stack of the project. Each change below is put to the user as one yes-or-no question through the question tool, and is made only on a yes.
 

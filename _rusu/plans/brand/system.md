@@ -2,7 +2,7 @@
 
 ## What & why
 
-The logo alone does not make a brand. The palette, the typefaces, the voice and the graphic language decide how Rusu looks and sounds wherever it appears. The [website](../website/README.md) and the [docs](../docs/README.md) both build on them. This plan ends at the brand system. The mark itself is held by [logo.md](logo.md), and the pages of the website by [pages.md](../website/pages.md).
+The logo alone does not make a brand. The palette, the typefaces, the voice and the graphic language decide how Rusu looks and sounds wherever it appears. The [website](../website/README.md) and the [docs](../docs/README.md) both build on them. This plan ends at the brand system. The mark itself is held by [logo/](logo/README.md), and the pages of the website by [pages.md](../website/pages.md).
 
 ## Approach
 
@@ -19,7 +19,7 @@ The luminous shaded mark carries a page, among frosted panels and large soft sha
 These rules hold for everything drawn in the brand.
 
 - Every claim is true to the repository. Nothing shows a customer, a testimonial, a number, another company's logo or a feature that Rusu does not have.
-- The mark is always placed from the logo files that the logo scripts draw in the palette of the brand, at their own proportions.
+- The mark is always placed from the files of the [kit](logo/kit.md), which the logo scripts draw in the palette of the brand, at their own proportions.
 - Every entry in [MEMORY.md](MEMORY.md) binds the brand.
 
 ### The board "brand"
