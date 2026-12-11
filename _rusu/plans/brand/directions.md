@@ -6,10 +6,10 @@ The logo is settled, and the rest of the brand is open. Its palette, typefaces, 
 
 ## Approach
 
-The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. Every artboard shows the light theme of the direction.
+The directions sit in the Paper file "Rusu — Brand explorations", one page each, after the page "Logo". Each page holds two artboards, side by side and 1440 pixels wide. The page "Tidal" holds a third, its install page. Every artboard shows the light theme of the direction.
 
 - **The brand board** shows the system of the direction. It holds the logo and its permitted versions, the palette with hex values, the typefaces with a specimen, example lines of the voice, the graphic language, and a few small applications such as an app icon, a social card, a terminal line or a docs header.
-- **The home page** is the full page a person lands on, from top to bottom. It holds the navigation, the hero, the problem, the idea, how it works, what is in the box, a closing call to action and the footer. The navigation holds Docs, Library and GitHub. The install is offered as the install command, as [MEMORY.md](MEMORY.md) holds.
+- **The home page** is the full page a person lands on, from top to bottom. It holds the navigation, the hero, the problem, the idea, how it works, what is in the box, a closing call to action and the footer. Install and Docs are its two actions, as [MEMORY.md](MEMORY.md) holds.
 
 Every direction holds to the same rules.
 
@@ -30,9 +30,13 @@ The section is a figure first, with a few short headlines and labels and no para
 
 ### The hero of Tidal
 
-The home page of Tidal opens with the hero Orbit, below its navigation, whose links Docs, Library and GitHub stand in its centre. It is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains. The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark.
+The home page of Tidal opens with the hero Orbit, below its navigation. The navigation holds the logo at the left and two text links at the right, Install and Docs, with the arrow beside Docs. It is made with little text and no small extras, from logo files in the palette of Tidal, and carries the idea that every project is different while the engine stays the same, and that agents come and go while the project remains. The mark comes into being, so the engine reads as built from one simple rule, and the eye lands on the finished mark.
 
-The headline "The project engine for agents" stands at the left, with one short supporting sentence below it. Below the sentence stands the full install command in a white pill with a coral Copy button. The user asked for a decision on what a person sees first on the home page, and has not yet confirmed that it is the install command. The finished shaded mark stands at the centre of the visual, and five small stages sit on a near-circle around it, each turned a little less than the one before, so the composition turns the way the mark turns. Each stage is a step of the construction or a version of the mark in [logo.md](logo.md), namely four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. No stage is a single bare loop, and no stage carries a label. The left of the hero, behind the headline, is plain page ground with no pool of light, as the user asked, and soft light in mint and cyan stands behind the mark. The user has not yet reviewed the home page with Orbit as its hero in this form, with the links of the navigation in its centre and the install command in the hero.
+The headline "The project engine for agents" stands at the left, with one short supporting sentence below it. Below the sentence stand two buttons, a coral Install button and a white Docs button with the arrow. The finished shaded mark stands at the centre of the visual, and five small stages sit on a near-circle around it, each turned a little less than the one before, so the composition turns the way the mark turns. Each stage is a step of the construction or a version of the mark in [logo.md](logo.md), namely four loops, the woven outline, contour lines, the flat blue mark, and a matte mark from blue to cyan without glow. The steps between the stages are small, because the user wants the mark to grow through variations of the logo without a large jump from one stage to the next. No stage is a single bare loop, and no stage carries a label. The left of the hero, behind the headline, is plain page ground with no pool of light, as the user asked, and soft light in mint and cyan stands behind the mark. The user has not yet seen the Install and Docs buttons in the hero or the two links at the right of the navigation.
+
+### The install page of Tidal
+
+The install page of Tidal is the board "Tidal — Install", beside the home page on the page "Tidal". It has the navigation of the home page. Its headline is "One command, once per machine." Below it a card holds the shell command and the PowerShell command, each with a Copy button. Below the card the heading "Put Rusu in a project." stands over `rusu init`, `rusu upgrade` and `rusu self update`. The user has not yet seen the install page.
 
 ### The variations of Tidal
 
@@ -61,7 +65,8 @@ Still water is the variation the user likes most. The user approved the larger s
 - [x] The user chooses among the three variations of Assembly.
 - [x] The user reviews "What the project holds" with its opening above the card.
 - [x] Place Orbit as the hero of the home page of Tidal.
-- [ ] The user reviews the home page of Tidal with Orbit as its hero, and decides whether the install command is what a person sees first.
+- [x] Place Install and Docs in the hero and the navigation of the home page of Tidal, and design its install page.
+- [ ] The user reviews the home page of Tidal with Orbit as its hero and Install and Docs as its actions, and the install page of Tidal.
 - [ ] The user reviews the revised home page of Still water and confirms it as the brand.
 - [ ] Write the chosen direction out as the brand.
 

@@ -56,6 +56,6 @@ The figures and the structure of a home page carry it, and its text is short. A 
 
 A section that explains Rusu shows Rusu at work once. It holds no without and with, no before and after, no broken half beside a whole half and no faded version of anything. **Why:** the user rejected five designs of the problem and the idea because "they all have this notion of without/with rusu, whereas I simply want to explain rusu." **Mistake it prevents:** drawing the problem as a second picture beside the idea, such as the same scene once without Rusu and once with it.
 
-## The install is offered as the command
+## The install has a page of its own
 
-A home page offers the install of Rusu as the full `curl` install command, easy to copy. No button says "Install". **Why:** Rusu installs through one `curl` command, and the user said that "Install means nothing". **Mistake it prevents:** placing an "Install" or "Install rusu" button in the navigation or under the headline.
+A home page offers two actions, Install and Docs, both in the hero and in the navigation. Install leads to an install page that holds the install commands. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for an Install and a Docs button in the hero, the same two as text links at the right of the navigation, and an install page. **Mistake it prevents:** placing the install command in the hero in place of the Install button, or adding links beside Install and Docs in the navigation.
