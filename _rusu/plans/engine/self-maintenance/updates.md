@@ -38,7 +38,9 @@ One update has these parts.
 - **Whether it is worth fixing.** The test is whether a cold agent in a similar session makes the same mistake. Writing nothing is a valid end.
 - **The change, by its reach.** A change is measured by how far it reaches through the system, and never by the size of the edit. A sharpened sentence can reach further than an added one. In doubt the conservative change is made. A bold change is made only when it serves the system. A later agent treats what is written as true, so a small change that is wrong is corrected more easily than a large one.
 
-An update never adds tension. Tension is two statements that a cold reader cannot both obey, or cannot rank.
+An update never adds tension. Tension is two statements that a cold reader cannot both obey, or cannot rank. A bold change serves the system when the conservative one leaves tension standing.
+
+The subagent decides by default. A call that neither the brief nor the repository can show belongs to the user. The subagent makes no edit on it. Its last message is a report to the agent that spawned it. The report states what changed, what was not written and why, and each call that waits on the user.
 
 ## Steps
 
@@ -48,9 +50,11 @@ An update never adds tension. Tension is two statements that a cold reader canno
 
 ## Open threads
 
-- Who puts a question to the user, such as removing a convention. A subagent has no way to ask.
 - The agent that works a plan updates that plan itself, as the manual on recursive planning states. Where that ends and delegated maintenance begins is not stated.
-- Whether the subagent reports what it changed, and whether the agent passes that on to the user.
+- Whether the agent passes the report on to the user. The entry file does not say.
+- Whether the subagent commits its own edits, and who stamps coverage when it edited a plan that describes code.
+- The entry file tells the agent to say what it saw and keeps a brief to a few sentences. The evidence of a session can be longer than that.
+- A fact that holds for one user only has no home in the manual until [user-instructions.md](../user-instructions.md) is designed.
 - Whether an agent that is told to remember writes without asking.
 - The rule against an agent tool's own memory is stated in the manual, which only the subagent reads. The agent that is told to remember reads the entry file, and that file does not state it.
 - Where a project's own value for one kind of work lives, such as the command that runs a script, a test account or the tracing settings. The templates of the library send such a value to the project manual, which settles its home before the project has one.
