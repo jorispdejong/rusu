@@ -90,11 +90,11 @@ The `_rusu/` folder of this repository is an installed copy. It runs the Python 
 - [x] The foundation
 - [x] The coverage group
 - [x] The drift group
-- [ ] The cleanup group
+- [x] The cleanup group
 - [x] The hooks group
 - [x] The switch of the manuals
 - [x] The switch of the install and the upgrade
-- [ ] The removal of `engine/scripts/`
+- [x] The removal of `engine/scripts/`
 - [ ] The plans and their coverage brought to the Rust modules
 - [ ] The engine installed again in this repository, with `files` as a glob in `_rusu/project.toml`
 
