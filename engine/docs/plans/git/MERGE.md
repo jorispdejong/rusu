@@ -11,7 +11,7 @@ Each branch left its plans true for its own change. After the merge, the plans a
 
 Read both sides of the conflict. Read the What & why and the Approach of the plans around it. Then write the file as it should read with both changes in place.
 
-- **`coverage.json`, `DRIFT.md`, `boundary.json` and `cleanup.json`.** These are generated. Take either side to finish the merge, then let the script write the file again. For `coverage.json`, read each plan in it against the merged code and run `add_to_coverage` for that plan.
+- **`coverage.json`, `DRIFT.md`, `boundary.json` and `cleanup.json`.** These are generated. Take either side to finish the merge, then let the command write the file again. For `coverage.json`, read each plan in it against the merged code and run `rusu coverage add` for that plan.
 - **The Plans list.** Keep the marker each side set. When both sides changed the marker of the same child, read the child and set the marker from what it says, as [MARKERS.md](../drift/MARKERS.md) explains.
 - **The cursor.** Write it new from the merged Plans list. Two cursors pasted together point nowhere.
 - **`MEMORY.md`.** Keep the entries of both sides. Drop one that is an exact copy of another, and one the other side's change made false. Add no entry about the merge.
@@ -31,7 +31,7 @@ Only a real contradiction is handled this way. When you are merely unsure how th
 ## After the merge
 
 1. Run the project's checks for the areas the merge touched.
-2. Run `uv run run_coverage --verbose` from `_rusu/_scripts/`. Clear the drift it reports, following [CODE.md](../drift/CODE.md).
+2. Run `rusu drift check --verbose`. Clear the drift it reports, following [CODE.md](../drift/CODE.md).
 3. Commit what you changed, by named path.
 4. Stamp the plans you touched as the final commit, as [CLOSE_OUT.md](../CLOSE_OUT.md) describes.
 Merging several child branches into one parent branch, each from its own clone, follows [FAMILY.md](FAMILY.md).

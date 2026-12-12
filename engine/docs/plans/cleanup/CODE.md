@@ -12,19 +12,19 @@ That is why the later steps are worth more than the first. One clean folder amon
 
 **Do not be afraid of large tasks.** A sweep that does only the cheap local fixes has skipped the part that pays.
 
-## The scripts a sweep uses
+## The commands a sweep uses
 
-Run these from `_rusu/_scripts/`. [SYNC.md](../SYNC.md) is the full reference.
+[SYNC.md](../SYNC.md) is the full reference.
 
 ```
-uv run find_plans <term...>                       which plans cover code matching these terms
-uv run add_to_coverage <plan.md> <path...>        cover these paths under this plan, stamped at HEAD
-uv run remove_from_coverage <plan.md> <path...>   drop these paths, or the whole key of a deleted plan when no path is given
-uv run run_coverage [<folder>] --verbose          drift for the whole tree, or for the plans under one folder
+rusu plans find <term...>                  which plans cover code matching these terms
+rusu coverage add <plan.md> <path...>      cover these paths under this plan, stamped at HEAD
+rusu coverage remove <plan.md> <path...>   drop these paths, or the whole key of a deleted plan when no path is given
+rusu drift check [<folder>] --verbose      drift for the whole tree, or for the plans under one folder
 ```
 
-- **`find_plans` takes search terms and not only a path.** A path answers who owns a file. Terms for a concept answer the question step 3 asks, which is what else in the tree looks like this.
-- **`add_to_coverage` never removes.** When a sweep deletes or renames a file, the old entry stays until `remove_from_coverage` drops it. A deleted file never drifts, so nothing reminds you. Check a rewritten plan's entries against the files that exist before closing the slice.
+- **`rusu plans find` takes search terms and not only a path.** A path answers who owns a file. Terms for a concept answer the question step 3 asks, which is what else in the tree looks like this.
+- **`rusu coverage add` never removes.** When a sweep deletes or renames a file, the old entry stays until `rusu coverage remove` drops it. A deleted file never drifts, so nothing reminds you. Check a rewritten plan's entries against the files that exist before closing the slice.
 - **A `README.md` covers no code.** Code that needs an owner needs a plan `.md` file.
 
 ## The campaign folder and its ledger
@@ -66,7 +66,7 @@ Stop advancing and reread the ledger from the top. Ask whether anything learned 
 
 Code files hold only code, and intent lives in the plans. The only comments that stay are the ones a tool needs, such as a pragma or a type-checker directive.
 
-A comment that restates the code goes. A comment that explains why holds real information in the wrong place. Its content moves to the owning plan before the comment goes, and `uv run find_plans <path>` finds that plan. Behavior goes into the plan's Approach. A reason goes into its `MEMORY.md` when it clears the memory bar. Content that is neither goes with the comment. Rationale leaves the code only after someone has read it.
+A comment that restates the code goes. A comment that explains why holds real information in the wrong place. Its content moves to the owning plan before the comment goes, and `rusu plans find <path>` finds that plan. Behavior goes into the plan's Approach. A reason goes into its `MEMORY.md` when it clears the memory bar. Content that is neither goes with the comment. Rationale leaves the code only after someone has read it.
 
 Then apply the project's conventions in [PROJECT.md](../../../PROJECT.md).
 
@@ -145,7 +145,7 @@ A finding needs one of these signs. A shape that only differs from the one you w
 
 ### Look outside the folder first
 
-Every sign above is about the relationship between places, so none is visible from inside one folder. Before judging a slice, find its relatives. Run `find_plans` on the concepts the slice deals with. Search for its distinctive names, its shared types, and its calls to the same outside library. Read the neighbouring plans.
+Every sign above is about the relationship between places, so none is visible from inside one folder. Before judging a slice, find its relatives. Run `rusu plans find` on the concepts the slice deals with. Search for its distinctive names, its shared types, and its calls to the same outside library. Read the neighbouring plans.
 
 This is the expensive part, and every step 3 does it. A step 3 without it reports "structure fine" everywhere, which certifies the mess.
 
@@ -182,8 +182,8 @@ So a look-back that finds a question answered by later work resolves it like any
 - Every slice has a ledger entry, and a final look-back leaves nothing to reopen.
 - Every disagreement between code and plan is resolved or open in `QUESTIONS.md`.
 - Every structural finding is fixed, routed to its procedure, or raised.
-- `uv run run_coverage --verbose` exits clean.
+- `rusu drift check --verbose` exits clean.
 - No plan for deleted code stands, and no deletion left orphaned code behind.
 - Every lasting finding lives in the permanent plan that owns it, and the campaign folder is deleted.
 
-A clean `run_coverage` means only that every covered file matches its stamp. A sweep that skipped the probes of step 2 is not done.
+A clean `rusu drift check` means only that every covered file matches its stamp. A sweep that skipped the probes of step 2 is not done.
