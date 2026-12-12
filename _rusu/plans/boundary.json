@@ -1,9 +1,21 @@
 {
   "include": [
+    ".editorconfig",
     ".github",
+    ".prettierignore",
+    ".prettierrc.json",
+    "apps/docs/eslint.config.mjs",
+    "apps/docs/next.config.ts",
+    "apps/docs/package.json",
+    "apps/docs/postcss.config.mjs",
+    "apps/docs/src",
+    "apps/docs/tests",
+    "apps/docs/tsconfig.json",
+    "apps/website",
     "cli",
     "engine",
     "library",
+    "package.json",
     "packages/brand/logo/construction/files.ts",
     "packages/brand/logo/construction/frame.ts",
     "packages/brand/logo/construction/layered-shading.ts",
@@ -55,7 +67,11 @@
     "packages/brand/tokens/tokens.ts",
     "packages/brand/tokens/write.ts",
     "packages/brand/tsconfig.json",
-    "starter-files"
+    "packages/config",
+    "packages/ui",
+    "packages/utils",
+    "starter-files",
+    "turbo.json"
   ],
   "exclude": []
 }
