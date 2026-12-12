@@ -31,12 +31,12 @@ The project owns these parts.
 - **`conventions/` holds how one kind of work is done,** such as how one language is written. A convention is one file there with one line in `PROJECT.md`, and the two change together. The question is whether only an agent doing that kind of work needs the statement. It is not a plan. It says how work is done, where a plan says what a part of the project is.
 - **`plans/` holds what each part of the project is and why.** It is a tree that mirrors the project. The question is whether only an agent working on that part needs the statement. A statement about several parts lives in the plan that is their common parent. It is not `PROJECT.md`. A rule for the whole project lives there. Read [the manual of the plans](plans/INSTRUCTIONS.md) before you edit a plan.
 - **The `MEMORY.md` of a plan folder holds what is that way on purpose.** The question is whether a later agent would undo it. It is not a notebook of what the user said.
-- **`project.toml` holds the values a script reads.** Its only reader is a script.
+- **`project.toml` holds the values a command of `rusu` reads.** Its only reader is a command.
 - **`prompts/` holds prompts of the project.** An agent reads one when it is handed to it.
 
 The engine is these parts.
 
-- **`docs/` holds the manuals, and `_scripts/` holds the scripts.** `AGENTS.md` and the hook files at the root of the repository belong to the engine too.
+- **`docs/` holds the manuals.** `AGENTS.md` and the hook files at the root of the repository belong to the engine too. The commands the manuals call belong to the `rusu` binary, which lives outside the project.
 - **Every statement in the engine holds in any project.** The engine is not `PROJECT.md`. How this project works lives there.
 - **An edit to the engine improves Rusu itself.** It is made when a manual is wrong, unclear or silent about how Rusu works.
 - **The parts of the engine fit into one another.** That fit silently rules out many cases.
@@ -44,8 +44,8 @@ The engine is these parts.
 These hold across both sides.
 
 - **A statement has one home.** Its home is the file that its reader has open at the moment the reader needs it.
-- **A plan that describes code is checked by a script.** When the code changes, the script reports the plan as out of step. `PROJECT.md`, a convention and a manual are checked by hand. They stay true only through an update such as yours.
-- **`coverage.json`, `DRIFT.md` and `cleanup.json` are generated and never hand-edited.** A script writes each of them, and a hand edit is overwritten.
+- **A plan that describes code is checked by a command.** When the code changes, the command reports the plan as out of step. `PROJECT.md`, a convention and a manual are checked by hand. They stay true only through an update such as yours.
+- **`coverage.json`, `DRIFT.md` and `cleanup.json` are generated and never hand-edited.** A command writes each of them, and a hand edit is overwritten.
 - **Remembering has no store of its own.** An update edits one of the parts above, in the place where the reader already looks. A new file such as `_rusu/NOTES.md`, or a section such as "Notes from the user" at the end of `PROJECT.md`, is a store nobody was told to read.
 - **Nothing is ever saved to the memory of an agent tool,** such as a `MEMORY.md` the tool keeps for itself outside the repository. That memory sits on one machine and belongs to one tool, so a later agent never sees it.
 

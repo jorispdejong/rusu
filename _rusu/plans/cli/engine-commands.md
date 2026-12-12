@@ -87,10 +87,10 @@ The `_rusu/` folder of this repository is an installed copy. It runs the Python 
 
 - [x] The foundation
 - [ ] The coverage group
-- [ ] The drift group
+- [x] The drift group
 - [ ] The cleanup group
 - [ ] The hooks group
-- [ ] The switch of the manuals
+- [x] The switch of the manuals
 - [x] The switch of the install and the upgrade
 - [ ] The removal of `engine/scripts/`
 - [ ] The plans and their coverage brought to the Rust modules

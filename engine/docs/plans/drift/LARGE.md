@@ -21,7 +21,7 @@ Carve the groups from what the sweep found. They need not match the folder tree.
 
 1. **Document.** For the files with real drift, write the plan fresh from the code as it stands, to the finished bar in [CODE_BINDING.md](../CODE_BINDING.md). Before overwriting a plan, read its old Intent and Approach. The code is the truth about behavior, and that does not license dropping the reason the old plan gave. When the old plan names a concern the code no longer addresses, resolve which side is right.
 2. **Reconcile.** A plan that merely lags is realigned directly. A structural question is raised in `QUESTIONS.md`, and that line of work stops there. Such questions are whether a concern needs splitting and whether a new pattern needs its own plan.
-3. **Close out.** Stamp the coverage of every plan touched, and confirm with `run_coverage <folder> --verbose` that the report no longer flags the group.
+3. **Close out.** Stamp the coverage of every plan touched, and confirm with `rusu drift check <folder> --verbose` that the report no longer flags the group.
 
 ## Settle an old intent by reading the file that would carry it
 
@@ -33,9 +33,9 @@ This often settles a conflict with no question to the user. Check the code befor
 
 ## Coverage after a rewrite
 
-A rewritten plan covers a different set of files than before. `add_to_coverage` adds and updates the paths it is given and removes nothing.
+A rewritten plan covers a different set of files than before. `rusu coverage add` adds and updates the paths it is given and removes nothing.
 
-- **A plan `.md` file that is renamed or merged away** leaves its whole coverage orphaned. Drop it with `remove_from_coverage <plan.md>` and no paths.
-- **A plan that survives but covered files now deleted** keeps those entries until each is dropped with `remove_from_coverage <plan.md> <path...>`.
+- **A plan `.md` file that is renamed or merged away** leaves its whole coverage orphaned. Drop it with `rusu coverage remove <plan.md>` and no paths.
+- **A plan that survives but covered files now deleted** keeps those entries until each is dropped with `rusu coverage remove <plan.md> <path...>`.
 
 Check the plan's coverage from before the rewrite against the files that exist now. The stamp is finished after that.

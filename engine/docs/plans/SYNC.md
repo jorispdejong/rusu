@@ -17,9 +17,9 @@ The boundary is the part of the repository the plans own. It is stored in `_rusu
 }
 ```
 
-The `_rusu/` folder and every file git ignores are never inside the boundary, whatever it includes. So `set_boundary --include .` takes in the whole repository and needs no exclude for them.
+The `_rusu/` folder and every file git ignores are never inside the boundary, whatever it includes. So `rusu boundary set --include .` takes in the whole repository and needs no exclude for them.
 
-Code outside the boundary is invisible to the system. A tree with no `boundary.json` owns nothing and reads as clean. The first `add_to_coverage` creates the empty file.
+Code outside the boundary is invisible to the system. A tree with no `boundary.json` owns nothing and reads as clean. The first `rusu coverage add` creates the empty file.
 
 Widening the boundary is cheap and deliberate. Coverage that would land outside it is refused, so the boundary always reflects a decision.
 
@@ -42,15 +42,15 @@ Each plan `.md` file carries coverage, which is the set of code files it describ
 - Each file has its own stamp, so one stale file leaves the others in sync.
 - A `README.md` covers no code.
 
-`coverage.json` and `boundary.json` are generated. They are read through the scripts' output and never edited.
+`coverage.json` and `boundary.json` are generated. They are read through the output of the commands and never edited.
 
-## The scripts
+## The commands
 
-The scripts live in `_rusu/_scripts/` and run as `uv run <command>` from that folder. A path argument is relative to the repository root, and an absolute path works too. A relative path that names two different files, one from the current directory and one from the root, is refused. Every command has `--help`.
+The commands are those of the `rusu` binary, and each runs from any folder of the repository. A path argument is relative to the repository root, and an absolute path works too. A relative path that names two different files, one from the current directory and one from the root, is refused. Every command has `--help`.
 
 A failed write changes nothing and exits non-zero. Every refusal names the offending paths and states the fix.
 
-### `add_to_coverage <plan.md> <path...>`
+### `rusu coverage add <plan.md> <path...>`
 
 It merges the files under the named paths into the plan's coverage and stamps each at `HEAD`. Files it was not given stay as they are. Running it again on a reviewed file is how that file is reconciled.
 
@@ -58,13 +58,13 @@ It refuses these.
 
 - An untracked file under a named path. Commit it first.
 - A file with uncommitted changes. Commit first, then stamp.
-- A file outside the boundary. The refusal prints the `set_boundary --include` command that widens it. Nothing is covered, not even the files inside the boundary.
+- A file outside the boundary. The refusal prints the `rusu boundary set --include` command that widens it. Nothing is covered, not even the files inside the boundary.
 - A path inside `_rusu/`. Coverage points at the work of the project, never at its plans, manuals or conventions.
 - A path that does not exist, or one holding no file git knows.
-- A `coverage.json` holding a key for a plan `.md` file that is gone. The refusal prints the `remove_from_coverage` command that drops the key.
+- A `coverage.json` holding a key for a plan `.md` file that is gone. The refusal prints the `rusu coverage remove` command that drops the key.
 - A plan `.md` file that is missing, sits outside `_rusu/plans/`, or is a `README.md`.
 
-### `remove_from_coverage <plan.md> [<path...>]`
+### `rusu coverage remove <plan.md> [<path...>]`
 
 It drops the named paths from the plan's coverage. This is the only way a file leaves a plan. With no paths, it drops the whole key of a plan `.md` file that is deleted.
 
@@ -74,7 +74,7 @@ It refuses these.
 - A deleted plan named with paths, or a present plan named without them.
 - A plan that is gone and has no coverage.
 
-### `set_boundary [flags]`
+### `rusu boundary set [flags]`
 
 ```
 --include <path>          add a file or directory to the boundary
@@ -85,23 +85,23 @@ It refuses these.
 
 Each flag repeats. It refuses an exclude that falls under no include, a removal of a path that is not stored, and a path inside `_rusu/`.
 
-An agent runs it only when `add_to_coverage` refuses a file outside the boundary and prints the command. Setting the boundary up front is an optional step for the person starting the project.
+An agent runs it only when `rusu coverage add` refuses a file outside the boundary and prints the command. Setting the boundary up front is an optional step for the person starting the project.
 
 An exclude takes effect on the next detector run. The excluded file is skipped and keeps its stamp, so removing the exclude flags it again from where it stood.
 
-### `run_coverage [<folder>] [--verbose]`
+### `rusu drift check [<folder>] [--verbose]`
 
 It runs the detector and refreshes `_rusu/plans/DRIFT.md`. The file is written when there is drift and deleted when there is none. It always prints a one-line result, and exits non-zero when it found drift. `--verbose` also prints the findings.
 
 A folder of the plan tree narrows the printed result and the exit code to the plans under it. The report file still covers the whole tree.
 
-### `find_plans <term...> [--under <folder>] [--limit N]`
+### `rusu plans find <term...> [--under <folder>] [--limit N]`
 
 It searches coverage for plans whose covered file paths contain a term, and ranks them by overlap. It is read-only.
 
-### `install_hook`
+### `rusu hooks install`
 
-It installs the two git hooks into the clone. [git/WORKFLOW.md](git/WORKFLOW.md) says when to run it.
+It writes the two git hooks into the clone. [git/WORKFLOW.md](git/WORKFLOW.md) says when to run it.
 
 ## The detector
 
@@ -136,7 +136,7 @@ One block per flagged plan, then the uncovered files. A file covered by several 
 
 ## The hooks
 
-Hooks are local to a clone and are not committed. `install_hook` copies them into the clone's hooks folder. It replaces a hook that carries this system's marker and refuses to replace one that does not.
+Hooks are local to a clone and are not committed. The binary carries them, and `rusu hooks install` writes them into the clone's hooks folder. It replaces a hook that carries this system's marker and refuses to replace one that does not.
 
 **The post-commit hook runs the detector after every commit.** It runs in the background and never blocks or fails a commit. It catches a person's commits as well as an agent's. So a `DRIFT.md` is expected between a code commit and the stamp that clears it.
 
@@ -146,11 +146,11 @@ Hooks are local to a clone and are not committed. `install_hook` copies them int
 [[staged]]
 name = "format python"
 under = "backend"
-files = '\.py$'
+files = '*.py'
 run = ["uv", "run", "--project", "backend", "ruff", "format", "--"]
 ```
 
-`files` is an expression matched against each staged path. `under` limits the rule to one folder and is optional. `run` is the command, and it receives the matching staged paths as arguments. Every rule runs from the repository root, whatever `under` says, so the command names the project it runs in. The rules run in the order written. A rule that fails aborts the commit. The hook re-stages the files a rule rewrote.
+`files` is a glob matched against each staged path. A glob without a slash is matched against the file name, and a glob with a slash against the path from the repository root. `*` matches any run of characters inside one path segment, `**` matches any run of characters, slashes included, and `?` matches one character that is not a slash. Every other character matches itself. `under` limits the rule to one folder and is optional. `run` is the command, and it receives the matching staged paths as arguments. Every rule runs from the repository root, whatever `under` says, so the command names the project it runs in. The rules run in the order written. A rule that fails aborts the commit. The hook re-stages the files a rule rewrote.
 
 Formatting at commit time keeps formatting out of drift. The committed content is always formatted, so a later format run changes no covered file.
 
