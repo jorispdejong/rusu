@@ -79,7 +79,15 @@ The move is made beside the Python, and the switch is one change.
     - The manuals. Every manual under `engine/docs/`, every prompt under `library/prompts/` and the `README.md` at the repository root name the commands of the binary. A command runs from any folder of the repository, so no manual sends an agent to the scripts folder. What a manual says about `uv`, a Python environment or the tests of the scripts goes. The manual that describes a staged-file rule describes `files` as a glob.
     - The install and the upgrade. A version of the engine holds its manuals and may hold a scripts folder. The install places what the version holds. An upgrade to a version without a scripts folder removes the files of the one a project holds, and leaves what tools wrote there.
     - The removal of `engine/scripts/`.
-4. **The plans.** Each plan under `engine/recursive-planning/` that describes a script describes the Rust module, and its coverage points there. [scripts.md](../engine/recursive-planning/scripts.md) states the shared code of the commands as the crate holds it.
+4. **The plans.** Each plan that describes a script describes the Rust module, and its coverage points there. The drift the move left is reconciled with it. This step carries the following.
+    - [scripts.md](../engine/recursive-planning/scripts.md) gives way to `shared-code.md` beside it, which states the shared code of the commands as the crate holds it. That file sits in the working tree, drafted and not committed.
+    - A plan that covered a Python module covers the Rust module of the same concern, with its test file. The history of a commit range stays with the drift plan. The hook scripts stay with the plans that held them.
+    - [command.md](command.md) takes the section Results of this plan, the two folders of modules, and the helper that dispatches a group and reads the flags of a command.
+    - The plan of the staged-file rules takes the glob of the section Dependencies, the TOML reader and the refusal of a regular expression.
+    - The post-commit hook runs when the repository holds `_rusu/plans/`.
+    - `rusu hooks install` returns its text when it is done. So when the second hook is refused, the line on the first hook is not printed, while its file is written.
+    - Two faults came over from the scripts unchanged, and each is an open thread of the coverage plan. A file refused only because an exclude covers it gets a `rusu boundary set` line without a flag. `rusu coverage add <plan.md> .` covers the files under `_rusu/` too, because only a path that itself sits inside `_rusu/` is refused.
+    - This plan is removed last, with its line in the README, and the last step of [command.md](command.md) is done.
 
 Coverage is stamped once, on `main`, after the last merge. A branch of a group carries no stamp, because two branches that stamp one folder both write its `coverage.json`.
 
