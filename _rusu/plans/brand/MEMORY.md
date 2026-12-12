@@ -26,7 +26,7 @@ The light neutrals stay close to white and the dark neutrals close to black, eac
 
 ## The light ground has no hint of pink
 
-The ground of the light theme leans toward cyan, with its green and blue above its red, and the large soft pools of light on it are mint and cyan. **Why:** the user saw a slight hint of pink in the background of the whole page in the light theme and does not want it. The ground was `#F5F8FB` and pools were blue then. **Mistake it prevents:** a light ground whose blue rises above its green, or a large pool of blue on the page, which tints the page toward pink.
+The ground of the light theme is `#FAFCFC`, close to white, with its green and blue level and above its red, and the large soft pools of light on it are mint and cyan. **Why:** the user saw a slight hint of pink in the background of the whole page in the light theme and does not want it. They saw it with the ground at `#F5F8FB` and blue pools, and again with the ground at `#F2F7F9`, whose blue rises above its green. The user then tried values themselves and chose `#FAFCFC`. **Mistake it prevents:** a light ground whose blue rises above its green, or a large pool of blue on the page, which tints the page toward pink, and replacing the ground the user chose with a more tinted one.
 
 ## The brand has real colour
 
