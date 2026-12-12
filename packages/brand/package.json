@@ -1,18 +1,23 @@
 {
-  "name": "rusu-brand",
+  "name": "@rusu/brand",
   "private": true,
   "type": "module",
   "imports": {
     "#logo/*": "./logo/*",
     "#tokens/*": "./tokens/*"
   },
+  "exports": {
+    "./tokens.css": "./tokens/tokens.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./logo/*.svg": "./logo/files/kit/*.svg"
+  },
   "scripts": {
     "draw": "node logo/draw.ts",
     "tokens": "node tokens/write.ts",
-    "check": "tsc -p ."
+    "check-types": "tsc -p ."
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "typescript": "^7.0.2"
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
   }
 }

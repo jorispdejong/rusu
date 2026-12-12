@@ -1,0 +1,65 @@
+import type { ContentFile, DocPage, DocTree, OutlineEntry } from './types';
+
+const INDEX_NAME = 'index';
+const MARKDOWN_EXTENSION = '.md';
+const ORDER_PREFIX = /^\d+-/;
+const TITLE_LINE = /^# (.+)(?:\n|$)/;
+const ROOT_ROUTE = '/';
+
+type Placed = { page: DocPage; sortKey: string };
+
+function routeOf(slugs: string[]): string {
+  return slugs.length === 0 ? ROOT_ROUTE : `/${slugs.join('/')}`;
+}
+
+function place(file: ContentFile): Placed {
+  const names = file.path.slice(0, -MARKDOWN_EXTENSION.length).split('/');
+  const located = names.at(-1) === INDEX_NAME ? names.slice(0, -1) : names;
+  const title = file.source.match(TITLE_LINE);
+  if (!title?.[1]) throw new Error(`A page starts with its title as a level-one heading: ${file.path}`);
+
+  const slugs = located.map(name => name.replace(ORDER_PREFIX, ''));
+  return {
+    sortKey: located.at(-1) ?? '',
+    page: {
+      title: title[1].trim(),
+      route: routeOf(slugs),
+      slugs,
+      source: file.source,
+      body: file.source.slice(title[0].length).trim(),
+      parent: null,
+      children: [],
+    },
+  };
+}
+
+function readingOrder(page: DocPage): DocPage[] {
+  return [page, ...page.children.flatMap(readingOrder)];
+}
+
+export function buildTree(files: ContentFile[]): DocTree {
+  const placed = files.filter(file => file.path.endsWith(MARKDOWN_EXTENSION)).map(place);
+  const byRoute = new Map<string, DocPage>();
+  for (const { page } of placed) {
+    if (byRoute.has(page.route)) throw new Error(`Two files make the page ${page.route}`);
+    byRoute.set(page.route, page);
+  }
+
+  const root = byRoute.get(ROOT_ROUTE);
+  if (!root) throw new Error('The content folder holds an index.md');
+
+  const ordered = placed.toSorted((a, b) => a.sortKey.localeCompare(b.sortKey));
+  for (const { page } of ordered) {
+    if (page === root) continue;
+    const parent = byRoute.get(routeOf(page.slugs.slice(0, -1)));
+    if (!parent) throw new Error(`The folder of ${page.route} holds an index.md`);
+    page.parent = { title: parent.title, route: parent.route };
+    parent.children.push(page);
+  }
+
+  return { root, pages: readingOrder(root), byRoute };
+}
+
+export function outlineOf(page: DocPage): OutlineEntry {
+  return { title: page.title, route: page.route, children: page.children.map(outlineOf) };
+}

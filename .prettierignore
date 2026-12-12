@@ -1,0 +1,12 @@
+/*
+!/apps
+!/packages
+!/package.json
+!/turbo.json
+!/.prettierrc.json
+
+/packages/brand
+*.md
+.next
+.turbo
+next-env.d.ts

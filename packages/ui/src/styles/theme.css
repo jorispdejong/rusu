@@ -1,0 +1,33 @@
+@import '@rusu/brand/tokens.css';
+
+@theme inline reference {
+  --color-*: initial;
+  --color-ground: var(--color-ground);
+  --color-ink: var(--color-ink);
+  --color-blue: var(--color-blue);
+  --color-cyan: var(--color-cyan);
+  --color-mint: var(--color-mint);
+  --color-coral: var(--color-coral);
+
+  --font-*: initial;
+  --font-display: var(--font-display);
+  --font-text: var(--font-text);
+  --font-code: var(--font-code);
+}
+
+@source '..';
+
+@layer base {
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-text);
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-code);
+  }
+}

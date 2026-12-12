@@ -1,0 +1,4 @@
+{
+  "extends": "@rusu/config/typescript/base.json",
+  "include": ["src"]
+}

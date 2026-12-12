@@ -1,0 +1,40 @@
+{
+  "name": "@rusu/ui",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#*": "./src/*"
+  },
+  "exports": {
+    "./styles/theme.css": "./src/styles/theme.css",
+    "./class-names": "./src/class-names.ts",
+    "./fonts": "./src/fonts.ts",
+    "./logo": "./src/logo/logo.tsx",
+    "./site-header": "./src/site-header/site-header.tsx",
+    "./external-link": "./src/external-link/external-link.tsx"
+  },
+  "scripts": {
+    "check-types": "tsc -p .",
+    "lint": "eslint .",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@rusu/brand": "workspace:*",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.3"
+  },
+  "peerDependencies": {
+    "next": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@rusu/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "eslint": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:"
+  }
+}

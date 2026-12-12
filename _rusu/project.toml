@@ -3,3 +3,15 @@ name = "rustfmt (cli)"
 under = "cli"
 files = '*.rs'
 run = ["rustfmt", "--edition", "2021", "--config-path", "cli/rustfmt.toml", "--"]
+
+[[staged]]
+name = "prettier (apps)"
+under = "apps"
+files = '*'
+run = ["bunx", "prettier", "--write", "--ignore-unknown", "--"]
+
+[[staged]]
+name = "prettier (packages)"
+under = "packages"
+files = '*'
+run = ["bunx", "prettier", "--write", "--ignore-unknown", "--"]

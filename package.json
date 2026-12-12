@@ -1,0 +1,38 @@
+{
+  "name": "rusu",
+  "private": true,
+  "packageManager": "bun@1.2.19",
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "@tailwindcss/postcss": "4.3.5",
+      "@types/bun": "1.4.5",
+      "@types/node": "26.6.12",
+      "@types/react": "19.3.3",
+      "@types/react-dom": "19.3.0",
+      "eslint": "10.17.0",
+      "next": "16.5.1",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "tailwindcss": "4.3.5",
+      "typescript": "6.0.3"
+    }
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "7.0.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.14"
+  }
+}
