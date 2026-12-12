@@ -80,7 +80,7 @@ The move is made beside the Python, and the switch is one change.
     - The install and the upgrade. A version of the engine holds its manuals and may hold a scripts folder. The install places what the version holds. An upgrade to a version without a scripts folder removes the files of the one a project holds, and leaves what tools wrote there.
     - The removal of `engine/scripts/`.
 4. **The plans.** Each plan that describes a script describes the Rust module, and its coverage points there. The drift the move left is reconciled with it. This step carries the following.
-    - [scripts.md](../engine/recursive-planning/scripts.md) gives way to `shared-code.md` beside it, which states the shared code of the commands as the crate holds it. That file sits in the working tree, drafted and not committed.
+    - [scripts.md](../engine/recursive-planning/scripts.md) gives way to `shared-code.md` beside it, which states the shared code of the commands as the crate holds it. That file is drafted, and the README does not list it yet.
     - A plan that covered a Python module covers the Rust module of the same concern, with its test file. The history of a commit range stays with the drift plan. The hook scripts stay with the plans that held them.
     - [command.md](command.md) takes the section Results of this plan, the two folders of modules, and the helper that dispatches a group and reads the flags of a command.
     - The plan of the staged-file rules takes the glob of the section Dependencies, the TOML reader and the refusal of a regular expression.
