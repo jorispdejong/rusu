@@ -12,7 +12,7 @@ Rusu is a context management system that maintains itself. An agent in a project
 
 Maintenance of `_rusu/` is always delegated. The agent that becomes aware that the folder needs an update never makes the update itself. It spawns a subagent the moment it becomes aware, tells the subagent what it saw, and goes on with its own task. The subagent never saw the session, so the brief carries its evidence. That is the user's words, what the agent did and what it had read. The agent does not diagnose, because it is the one that was corrected. So maintenance never clutters the task at hand, and no agent weighs whether an update is worth its attention.
 
-The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. The subagent is its only reader. The manual opens by saying that self-maintenance is what keeps Rusu stable and that it is taken seriously. It says that the subagent makes the update itself, so the rule on delegating does not send it on to a further subagent. It sends the subagent to the manual on how to write instructions, and its objective is a coherent `_rusu/` system.
+The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. The subagent is its only reader. The manual opens by saying that `_rusu/` is everything an agent knows about the project and how to work in it, and that only the agents that use it keep it true. It says that the subagent makes the update itself, so the rule on delegating does not send it on to a further subagent. It sends the subagent to the manual on how to write instructions, and its objective is a coherent `_rusu/` system.
 
 An agent becomes aware in these ways.
 
@@ -26,7 +26,7 @@ Remembering has no store of its own. An update is an edit to a file the folder a
 - What holds in every session lives in the project manual.
 - What holds for one kind of work lives in a convention.
 - What is about one part of the project lives in the plan of that part.
-- A value a script reads lives in `_rusu/project.toml`.
+- A value a command of `rusu` reads lives in `_rusu/project.toml`.
 - What holds for one user only lives in the user instructions. [user-instructions.md](../user-instructions.md) owns them.
 
 The manuals of the engine hold how Rusu itself works, and never a fact about one project. An edit to them improves the engine. It is made when a manual is wrong, unclear or silent. A project may rewrite its copy of the engine. The parts of the engine fit into one another, and that fit silently rules out many cases. An edit to one part can bring back a case that another part relied on never meeting. So before an edit to the engine, the subagent finds everything that rests on the part it changes.

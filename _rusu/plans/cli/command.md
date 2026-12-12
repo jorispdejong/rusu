@@ -10,7 +10,27 @@ What one command does belongs to the plan of its concern, which [the cli README]
 
 The binary is one Rust crate in `cli/` at the repository root. It has no dependency beyond the standard library, so it builds without a network and starts fast.
 
-The first argument names the command. Every command returns either the text it prints or an error. The binary prints the text and exits with zero, or prints the error to standard error with the prefix `rusu:` and exits with one. A missing or unknown command prints the usage and counts as an error.
+The first argument names the command. A missing or unknown command prints the usage and counts as an error.
+
+### Results
+
+A command returns the text it prints, or an error. The binary prints the text and exits with zero. A command that prints nothing prints no empty line.
+
+Some commands complete and still report something to act on, such as drift or a broken link. Such a command returns its text as findings. The binary prints findings to standard output without a prefix and exits with one.
+
+A command that fails returns an error. The binary prints it to standard error as `rusu: <message>` and exits with one.
+
+### The modules of a command
+
+A command of the engine is one module with a `run` function. The commands of the plan system are modules under `cli/src/plans/`, and the hook commands are modules under `cli/src/hooks/`. The code that several commands share sits beside them, and [shared-code.md](../engine/recursive-planning/shared-code.md) owns it.
+
+The binary reads the current directory of the process once, and hands it to the command as the folder it starts from. A command never reads the current directory itself. So the tests of the crate run side by side in one process.
+
+A group of the engine's commands is dispatched by one helper. A group called with no command, or with a command it lacks, answers with the usage of the group as an error. `--help` as the command prints the usage of the group. `--help` among the arguments of a command, before a bare `--`, prints the usage of that command and runs nothing.
+
+A command reads its arguments through one parser. A flag takes its value as the next word or behind an equals sign, such as `--under docs` and `--under=docs`. Flags and other arguments come in any order. Every word after a bare `--` is an argument and never a flag. A flag may repeat. A command that takes one value reads the last, and a command that takes a list reads them all. A flag the command does not know, and a flag without its value, are answered with the usage of the command.
+
+### The version
 
 The version of the binary is set when it is built. A release passes the version of its tag through the environment variable `RUSU_VERSION`. A build without that variable reports the placeholder version of the crate, `0.0.0`. So no file is edited to make a release.
 

@@ -10,7 +10,7 @@ What a slice is belongs to [the cleanup README](README.md).
 
 ### The record
 
-The ledger is `_rusu/plans/cleanup.json`. It is keyed by a folder's path inside the plan tree, and the root folder has the key `.`. Only `mark_cleaned` writes it.
+The ledger is `_rusu/plans/cleanup.json`. It is keyed by a folder's path inside the plan tree, and the root folder has the key `.`. Only `rusu cleanup mark` writes it.
 
 An entry carries a verdict.
 
@@ -23,13 +23,13 @@ A slice with no entry reads as never cleaned. The ledger describes the current t
 
 A slice is in one of these states: never cleaned, stale, clean or deferred.
 
-`cleanup_status` prints how many slices are in each state, over the whole scan and per area. An area is a top-level folder of the plan tree, and the root folder's own slice belongs to no area. The areas with the most slices that are never cleaned or stale come first. `--verbose` also lists every slice under its area. `--under <folder>` limits the scan to one folder of the tree.
+`rusu cleanup status` prints how many slices are in each state, over the whole scan and per area. An area is a top-level folder of the plan tree, and the root folder's own slice belongs to no area. The areas with the most slices that are never cleaned or stale come first. `--verbose` also lists every slice under its area. `--under <folder>` limits the scan to one folder of the tree.
 
 `--pick` prints the work list of one area. The list holds the slices that are never cleaned or stale, in reverse order of their paths, so a child comes before its parent and the order is the same on every run. Over the whole tree it chooses the area with the most such slices, and the root folder's slice only when no area has one. With `--under`, the named folder is the area.
 
 ### Marking
 
-`mark_cleaned <folder>` records `cleaned`, and `--no-cleanup` records `no-cleanup-needed`. Both are stamped at `HEAD`. A note is optional.
+`rusu cleanup mark <folder>` records `cleaned`, and `--no-cleanup` records `no-cleanup-needed`. Both are stamped at `HEAD`. A note is optional.
 
 A mark says the slice is settled, so it is refused while one of these holds.
 

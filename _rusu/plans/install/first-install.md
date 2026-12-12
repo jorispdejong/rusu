@@ -21,7 +21,7 @@ The command clones the source at the tag of that version into a temporary folder
 
 A project with a record already holds Rusu, and the command refuses it. So an install that stopped halfway has no record, and running the command again completes it.
 
-A folder that is not the top of a git repository is refused. A source whose version lacks an engine folder is refused before anything is written.
+A folder that is not the top of a git repository is refused. A source whose version lacks the manuals is refused before anything is written.
 
 The binary knows where each part of the engine sits in the source and where it lands in a project.
 

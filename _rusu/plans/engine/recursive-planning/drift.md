@@ -23,9 +23,9 @@ A file under an exclude is skipped and its stamp is kept, so removing the exclud
 
 ### The report
 
-`run_coverage` judges the whole tree and refreshes `_rusu/plans/DRIFT.md`. The file is written when there is drift and deleted when there is none. It groups the findings per plan, lists the uncovered files last, and opens with a pointer to the manual that reconciles it.
+`rusu drift check` judges the whole tree and refreshes `_rusu/plans/DRIFT.md`. The file is written when there is drift and deleted when there is none. It groups the findings per plan, lists the uncovered files last, and opens with a pointer to the manual that reconciles it.
 
-With a folder inside the tree as its argument, the command still refreshes the one report for the whole tree. It narrows its printed result and its exit code to the plans under that folder. The command prints one line, and exits non-zero when it finds drift in its scope. `--verbose` also prints the findings in its scope, when there are any.
+With a folder inside the tree as its argument, the command still refreshes the one report for the whole tree. It narrows its printed result and its exit code to the plans under that folder. The command prints one line. When it finds drift in its scope it returns that line as findings, so it exits with one. `--verbose` also prints the findings in its scope, when there are any. A folder that is absent or outside the plan tree is refused, and so is a second folder.
 
 The report is written to a sibling temporary file and moved into place. It is not ignored by git, because drift that waits on an answer is committed with it, as [reconciling.md](reconciling.md) states.
 
@@ -41,6 +41,6 @@ Starting a process is the dominant cost on Windows, so the whole history is read
 
 ### The post-commit hook
 
-The post-commit hook runs `run_coverage` after every commit. It is detached, with its input and output closed, so the commit returns at once and the scan can neither hold it open nor fail it. A repository without the scripts folder is left alone.
+The post-commit hook runs `rusu drift check` from the repository root after every commit. It is detached, with its input and output closed, so the commit returns at once and the scan can neither hold it open nor fail it. It runs only when the repository holds `_rusu/plans/`. It drops `GIT_DIR` and `GIT_WORK_TREE` first, so the scan answers for the repository of the commit.
 
-When the default `uv` cache folder cannot be found or written, the hook points `uv` at a cache under the temporary folder. A sandboxed commit would otherwise fail silently and leave a stale report in place.
+The binary carries the source of the hook, and [git/hooks.md](git/hooks.md) owns how it is installed.

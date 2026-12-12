@@ -10,9 +10,13 @@ The staged-file rules the pre-commit hook runs belong to [staged-file-rules.md](
 
 ### The installer
 
-`install_hook` copies the pre-commit and the post-commit hook into the folder git names as its hooks folder. That folder is shared by every linked worktree and follows a configured hooks path.
+The binary carries the sources of the pre-commit and the post-commit hook. `rusu hooks install` writes both into the folder git names as its hooks folder, and makes them executable. That folder is shared by every linked worktree and follows a configured hooks path. The command takes no argument, and it finds the repository from any folder inside it.
 
 A hook carries a marker that names it as this system's. The installer replaces a hook that carries the marker. It refuses to replace one that does not, and tells the user to merge by hand. It also refuses a source hook without its marker, because a later install would not recognize it.
+
+The hooks are written in order, the pre-commit hook first. The command prints a line per hook it wrote, and only once both are written. So when the post-commit hook is refused, the pre-commit hook is written and its line is not printed.
+
+The hooks call `rusu`, so a clone needs the binary on its path. An update of the binary updates no installed hook, and the hooks are installed again after it.
 
 ### The index guard
 

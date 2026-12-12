@@ -6,7 +6,7 @@ Some faults of a slice cannot be seen by reading the slice. A link to a missing 
 
 ## Approach
 
-`doc_lint <folder>` reports these things for one slice, and exits non-zero when it reports any.
+`rusu cleanup lint <folder>` reports these things for one slice. It returns them as findings, so it exits with one when it reports any.
 
 - **Broken links** in the slice's plan docs. Links inside a code span or a fenced block are skipped, and so are external links and anchors.
 - **Names with no match in the code.** A name is taken from a code span when it looks like code, such as a path, a dotted name or a name with an underscore or mixed case. A name that ends in the extension of a tracked file is checked as a file name only. Other names are searched in the code inside the boundary. With an empty boundary the search covers everything outside the plan tree and the installed manuals.

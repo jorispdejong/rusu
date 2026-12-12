@@ -8,9 +8,27 @@ The hook that runs the rules, its installer and its index guard belong to [git/h
 
 ## Approach
 
-A project states its staged-file rules in `_rusu/project.toml`, as a list of `[[staged]]` entries. An entry has a `name`, a `files` expression over paths from the repository root, an optional `under` folder, and a `run` command. A formatter and a check are the same kind of entry.
+### The rules file
 
-The pre-commit hook runs the rules through `format_staged`. Each command receives the staged paths its entry selects, in the order the entries are written. A command that fails aborts the commit. A repository with no rules file runs none. An entry that lacks a part, or holds an invalid expression, is refused with its position in the file.
+A project states its staged-file rules in `_rusu/project.toml`, as a list of `[[staged]]` entries. An entry has a `name`, a `files` glob, an optional `under` folder, and a `run` command as a list of words. A formatter and a check are the same kind of entry.
+
+An entry that lacks a part is refused with its position in the file. An empty `under` reads as no folder, and the slashes around an `under` are dropped.
+
+### The glob
+
+A glob without a slash is matched against the file name. A glob with a slash is matched against the path from the repository root. `*` matches any run of characters inside one path segment. `**` matches any run of characters, slashes included. `?` matches one character that is not a slash. Every other character matches itself. An empty glob matches nothing.
+
+A `files` that holds a backslash, starts with `^` or ends with `$` is a regular expression of a project that predates the glob. The entry is refused with its name and position. Read as a glob it would select nothing, and the rule would stop running without a sign.
+
+### The TOML reader
+
+The binary uses the standard library alone, so it holds its own reader for the part of TOML that the rules file uses. That part is a table, an array of tables, a key with a string in double or single quotes, an array of strings and a comment. A double-quoted string takes the escapes of TOML, and a single-quoted one takes none. A file that holds anything else, or a key or table given twice, is refused with its line.
+
+### Running the rules
+
+`rusu hooks format <paths-file>` runs the rules over the paths a file lists, one per line, from the repository root. The pre-commit hook calls it when the rules file exists and the commit holds a regular file. Each rule runs in the order the entries are written, from the repository root whatever the folder the command starts in. Its command receives the listed paths its entry selects, in chunks that stay inside the command length limit. A rule that selects nothing does not run.
+
+A command that fails stops the run, and the run fails with the name of the rule. So the commit is aborted. A command that cannot be found is reported with the rule's name. A repository with no rules file runs none, and a clean run prints nothing.
 
 Only regular files that exist on disk are handed to a rule. A symlink and a deletion never are.
 

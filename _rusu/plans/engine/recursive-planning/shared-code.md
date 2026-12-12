@@ -10,13 +10,9 @@ What one command does belongs to the plan of that command. How a command is name
 
 ### The modules
 
-The commands of the plan system are modules of the binary, under `cli/src/plans/`. Each command is one module with a `run` function. Each shared module holds one concern, such as git access, path resolution or the files of the plan tree.
-
-A command receives the folder it starts from as an argument. It never reads the current directory of the process, so the tests of the crate run side by side in one process.
+The shared code sits beside the commands of the plan system, under `cli/src/plans/`, and the hook commands use it too. Each shared module holds one concern, such as git access, path resolution, JSON or the files of the plan tree. The history of a commit range is shared code of the detector alone, and [drift.md](drift.md) owns it.
 
 ### Arguments
-
-A flag takes its value as the next word or behind an equals sign, such as `--under docs` and `--under=docs`. Flags and other arguments come in any order. Every word after a bare `--` is an argument and never a flag. A flag the command does not know is answered with the usage of the command.
 
 A plan argument is a `.md` file inside the plan tree. A `README.md` covers no code and is refused as a key.
 
@@ -52,12 +48,4 @@ Paths are handed to git in chunks that stay inside the command length limit.
 
 ### Tests
 
-The tests sit in `cli/tests/`, one file per group of commands. Each test runs against a git repository of its own, built in a temporary folder by one shared helper module.
-
-## Steps
-
-No steps yet.
-
-## Open threads
-
-No open threads yet.
+The tests sit in `cli/tests/`, one file per group of commands and one for the shared code. Each test runs against a git repository of its own, built in a temporary folder by one shared helper module.

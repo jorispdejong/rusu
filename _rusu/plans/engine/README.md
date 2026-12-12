@@ -17,9 +17,9 @@ The engine is the fixed part of Rusu. It comes the same to every project. A proj
 
 The entry file sends an agent to each of the other parts. So an agent reaches the whole engine from the one file its tool loads.
 
-The source of the engine is the `engine/` folder at the repository root. It holds the manuals, the scripts with their tests, and a folder that mirrors the root of a project. That last folder is the source of the entry file and the hooks, because the agent tools look for them at the root.
+The source of the engine is the `engine/` folder at the repository root. It holds the manuals and a folder that mirrors the root of a project. That last folder is the source of the entry file and the hooks, because the agent tools look for them at the root.
 
-An install places the manuals in a project as `_rusu/docs/` and the scripts as `_rusu/_scripts/`, and places the root files at the root. The underscore marks the scripts as a folder nobody needs to read. A project's own files sit outside those two folders, so an install replaces each of them whole. The project manual, the conventions and the staged-file rules are such files.
+An install places the manuals in a project as `_rusu/docs/`, and places the root files at the root. A project's own files sit outside that folder, so an install replaces it whole. The project manual, the conventions and the staged-file rules are such files. The commands the manuals call belong to the `rusu` binary, which lives outside every project, and [the cli](../cli/README.md) holds it.
 
 A link or a path inside the engine is written for the installed position.
 

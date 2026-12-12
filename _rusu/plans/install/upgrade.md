@@ -57,7 +57,7 @@ The workspace is `_rusu/.upgrade/`. It exists while an upgrade is open, and it i
 
 The project's copy stays whole until the swap, so the manuals that steer the agent hold still while it merges. An interrupted upgrade leaves the workspace in place, and `rusu upgrade` then points at it again.
 
-`rusu upgrade --finish` refuses when the project's copy changed after the upgrade opened, because the merge was made against `local/`. The agent may then abort and open the upgrade again without asking. A swap that stopped halfway is completed by running the command again.
+`rusu upgrade --finish` refuses when the project's copy changed after the upgrade opened, because the merge was made against `local/`. The agent may then abort and open the upgrade again without asking. It also refuses a `merged/` that lacks an engine folder `new/` holds. A swap that stopped halfway is completed by running the command again.
 
 ### The report
 
