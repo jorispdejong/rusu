@@ -45,6 +45,7 @@ grep -xF -f "$tmpdir/regular" "$staged_lines" |
 
 project_rules="_rusu/project.toml"
 if [ -f "$project_rules" ] && [ -s "$present_lines" ]; then
+	command -v rusu >/dev/null 2>&1 || fail "  rusu is not on PATH, so the rules in $project_rules cannot run"
 	rusu hooks format "$present_lines" || fail "  a project rule in $project_rules failed"
 fi
 

@@ -705,3 +705,84 @@ fn a_regular_expression_in_files_is_refused() {
     }
     assert!(staged(&repo, &rule("glob", "(group)/*+*.py", &["true"], None), &["src/a.py"]).is_ok());
 }
+
+#[test]
+fn a_rule_whose_command_is_empty_is_refused() {
+    let repo = Repo::new();
+    let cause = refusal(staged(&repo, "[[staged]]\nname = 'n'\nfiles = '*.py'\nrun = ['']\n", &["src/a.py"]));
+    assert_eq!(cause, "_rusu/project.toml: [[staged]] entry 1 (n) needs run, a non-empty list of command parts");
+}
+
+#[cfg(unix)]
+mod without_the_binary {
+    use std::os::unix::fs::PermissionsExt;
+    use std::process::{Command, Output};
+
+    use rusu::hooks::install;
+
+    use super::support::{stderr, Repo};
+
+    fn path_without_rusu() -> String {
+        let inherited = std::env::var("PATH").unwrap();
+        let kept: Vec<&str> = inherited.split(':').filter(|folder| !std::path::Path::new(folder).join("rusu").exists()).collect();
+        kept.join(":")
+    }
+
+    fn place(repo: &Repo, name: &str, source: &str) {
+        let hooks = repo.path(".git/hooks");
+        std::fs::create_dir_all(&hooks).unwrap();
+        std::fs::write(hooks.join(name), source).unwrap();
+        std::fs::set_permissions(hooks.join(name), std::fs::Permissions::from_mode(0o755)).unwrap();
+    }
+
+    fn commit(repo: &Repo) -> Output {
+        Command::new("git")
+            .args(["commit", "--quiet", "-m", "change"])
+            .current_dir(&repo.root)
+            .env("PATH", path_without_rusu())
+            .env_remove("GIT_DIR")
+            .env_remove("GIT_WORK_TREE")
+            .env_remove("GIT_INDEX_FILE")
+            .output()
+            .unwrap()
+    }
+
+    #[test]
+    fn pre_commit_aborts_and_says_the_binary_is_missing() {
+        let repo = Repo::new();
+        repo.write("_rusu/project.toml", "");
+        repo.commit("base");
+        place(&repo, "pre-commit", install::PRE_COMMIT);
+        repo.write("src/a.py", "a");
+        repo.git(&["add", "src/a.py"]);
+        let before = repo.head();
+        let output = commit(&repo);
+        assert!(!output.status.success());
+        assert!(stderr(&output).contains("rusu is not on PATH, so the rules in _rusu/project.toml cannot run"), "{}", stderr(&output));
+        assert_eq!(repo.head(), before);
+    }
+
+    #[test]
+    fn pre_commit_passes_without_the_binary_when_the_project_has_no_rules_file() {
+        let repo = Repo::new();
+        place(&repo, "pre-commit", install::PRE_COMMIT);
+        repo.write("src/a.py", "a");
+        repo.git(&["add", "src/a.py"]);
+        assert!(commit(&repo).status.success());
+    }
+
+    #[test]
+    fn post_commit_lets_the_commit_stand_and_says_drift_is_not_checked() {
+        let repo = Repo::new();
+        repo.write("_rusu/plans/README.md", "# plans");
+        repo.commit("base");
+        place(&repo, "post-commit", install::POST_COMMIT);
+        repo.write("src/a.py", "a");
+        repo.git(&["add", "src/a.py"]);
+        let before = repo.head();
+        let output = commit(&repo);
+        assert!(output.status.success());
+        assert!(stderr(&output).contains("post-commit: rusu is not on PATH, so drift is not checked."), "{}", stderr(&output));
+        assert_ne!(repo.head(), before);
+    }
+}

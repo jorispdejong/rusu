@@ -48,7 +48,7 @@ fn parse_rule(entry: &Table, position: usize) -> Result<StagedRule, Error> {
         return refuse(format!("({name}) needs files, a glob over repo-relative paths"));
     };
     let run = match toml::get(entry, "run") {
-        Some(Value::Strings(run)) if !run.is_empty() => run.clone(),
+        Some(Value::Strings(run)) if run.first().is_some_and(|command| !command.is_empty()) => run.clone(),
         _ => return refuse(format!("({name}) needs run, a non-empty list of command parts")),
     };
     let under = match toml::get(entry, "under") {

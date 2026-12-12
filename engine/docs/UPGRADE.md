@@ -60,6 +60,7 @@ An answer in the user's own words is yours to interpret. The question is asked a
 
 - **`rusu upgrade --finish` ends the upgrade.** It swaps the merged engine into the project, writes the new version into `_rusu/rusu.toml`, and removes the workspace. A swap that stopped halfway is completed by running the command again.
 - **The swap and the record are one commit.** No command commits, so you make it after `rusu upgrade --finish`. Where the project's own rules say when a commit is made, those rules hold. The commit that changes `_rusu/rusu.toml` marks the point at which the project was upgraded. A later upgrade splits the project's commits at that point.
+- **The hooks of the clone are written again.** Run `rusu hooks install` after `rusu upgrade --finish`. An installed hook is a copy, and a hook from an older version calls scripts the upgrade removed, so every commit fails until it is replaced. Every other clone of the project runs the command once too.
 - **The user is told what was kept and what was replaced.** The account is plain and short, and it names an edit by what it does for the user and not by its file.
 - **A session that ends before the merge is done leaves the workspace as it is.** `merged/` holds the work so far. `rusu upgrade` then points the next agent at this file, and that agent goes on from `merged/`.
 - **`rusu upgrade --abort` drops the upgrade.** It removes the workspace and leaves the project's copy of the engine as it is. It is for a user who wants to stop. It refuses while a swap is under way.

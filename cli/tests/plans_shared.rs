@@ -183,3 +183,16 @@ fn the_commit_hint_names_the_root_and_the_written_file() {
         )
     );
 }
+
+#[test]
+fn a_write_leaves_no_temporary_file_and_replaces_the_file_whole() {
+    let repo = Repo::new();
+    let path = repo.write("_rusu/plans/coverage.json", "old");
+    tree::write_text_atomically(&path, "new\n").unwrap();
+    assert_eq!(repo.read("_rusu/plans/coverage.json").unwrap(), "new\n");
+    let names: Vec<String> = std::fs::read_dir(repo.path("_rusu/plans"))
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name().to_string_lossy().to_string())
+        .collect();
+    assert_eq!(names, ["coverage.json"]);
+}

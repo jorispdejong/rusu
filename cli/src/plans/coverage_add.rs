@@ -105,7 +105,8 @@ fn expand_to_files(rels: &[String], root: &Path) -> Result<Expanded, Error> {
             untracked.insert(rel.clone());
         }
     }
-    let files: Vec<String> = tracked.union(&untracked).cloned().collect();
+    let files: Vec<String> = tracked.union(&untracked).filter(|file| !covered_by(file, &[tree::RUSU_DIR])).cloned().collect();
+    untracked.retain(|file| !covered_by(file, &[tree::RUSU_DIR]));
     let barren: BTreeSet<String> = rels.iter().filter(|rel| !files.iter().any(|file| covered_by(file, &[rel.as_str()]))).cloned().collect();
     Ok(Expanded {
         files,
@@ -123,7 +124,14 @@ fn reject_outside_boundary(files: &[String], boundary: &Boundary) -> Result<(), 
     if outside.is_empty() {
         return Ok(());
     }
-    let widen: Vec<String> = outside.iter().filter(|file| !covered_by(file, &boundary.include)).map(|file| format!("--include {file}")).collect();
+    let mut widen: Vec<String> = outside.iter().filter(|file| !covered_by(file, &boundary.include)).map(|file| format!("--include {file}")).collect();
+    widen.extend(
+        boundary
+            .exclude
+            .iter()
+            .filter(|entry| outside.iter().any(|file| covered_by(file, &[entry.as_str()])))
+            .map(|entry| format!("--remove-exclude {entry}")),
+    );
     Err(Error::Refused(format!(
         "these files fall outside the boundary; nothing was covered (the add is all-or-nothing). Widen the boundary, then retry:\n  {}\n\n  rusu boundary set {}",
         outside.join("\n  "),

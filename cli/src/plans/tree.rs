@@ -59,7 +59,7 @@ pub fn write_json(path: &Path, entries: Entries) -> Result<(), Error> {
 
 pub fn write_text_atomically(path: &Path, text: &str) -> Result<(), Error> {
     let mut name = path.file_name().map(|name| name.to_os_string()).unwrap_or_default();
-    name.push(".tmp");
+    name.push(format!(".{}.tmp", std::process::id()));
     let staging = path.with_file_name(name);
     std::fs::write(&staging, text).map_err(|cause| files::io(&staging, cause))?;
     std::fs::rename(&staging, path).map_err(|cause| files::io(path, cause))

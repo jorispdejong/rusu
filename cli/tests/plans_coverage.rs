@@ -633,3 +633,35 @@ fn the_binary_prints_the_stamp_and_exits_with_zero() {
     assert!(stdout(&output).starts_with("covered 1 file(s) under p.md"));
     assert!(stdout(&output).ends_with("-- _rusu/plans/plan-a/coverage.json\n"));
 }
+
+#[test]
+fn add_of_a_folder_leaves_out_the_files_of_the_rusu_folder() {
+    let repo = planned();
+    boundary(&repo, &["--include", "."]).unwrap();
+    repo.commit("boundary");
+    add(&repo, &[PLAN, "."]).unwrap();
+    assert_eq!(covered_files(&repo, "p.md"), ["src/a.py", "src/b.py"]);
+}
+
+#[test]
+fn add_of_a_folder_that_holds_only_the_rusu_folder_covers_nothing() {
+    let repo = Repo::new();
+    repo.write(PLAN, "# p");
+    repo.commit("init");
+    boundary(&repo, &["--include", "."]).unwrap();
+    assert!(refusal(add(&repo, &[PLAN, "."])).starts_with("these paths hold no file git knows about"));
+    assert_eq!(repo.coverage(FOLDER), None);
+}
+
+#[test]
+fn add_names_the_exclude_to_remove_for_a_file_an_exclude_covers() {
+    let repo = planned();
+    repo.write("src/vendor/v.py", "v");
+    repo.write("other/x.py", "x");
+    repo.commit("more");
+    boundary(&repo, &["--exclude", "src/vendor"]).unwrap();
+    let message = refusal(add(&repo, &[PLAN, "src/vendor/v.py"]));
+    assert!(message.ends_with("retry:\n  src/vendor/v.py\n\n  rusu boundary set --remove-exclude src/vendor"), "{message}");
+    let message = refusal(add(&repo, &[PLAN, "src/vendor/v.py", "other/x.py"]));
+    assert!(message.ends_with("\n\n  rusu boundary set --include other/x.py --remove-exclude src/vendor"), "{message}");
+}
