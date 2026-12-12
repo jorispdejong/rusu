@@ -71,7 +71,13 @@ pub fn chunked(items: &[String]) -> std::slice::Chunks<'_, String> {
 }
 
 pub fn run<S: AsRef<str>>(args: &[S], cwd: &Path) -> Result<Option<String>, Error> {
-    let output = Command::new("git").args(args.iter().map(AsRef::as_ref)).current_dir(cwd).output().map_err(|_| missing_git())?;
+    let output = Command::new("git")
+        .args(args.iter().map(AsRef::as_ref))
+        .current_dir(cwd)
+        .env_remove(HOOK_PINNED_VARIABLES[0])
+        .env_remove(HOOK_PINNED_VARIABLES[1])
+        .output()
+        .map_err(|_| missing_git())?;
     if !output.status.success() {
         return Ok(None);
     }
@@ -82,6 +88,8 @@ fn run_with_input(args: &[&str], stdin: &str, cwd: &Path) -> Result<Option<Strin
     let mut child = Command::new("git")
         .args(args)
         .current_dir(cwd)
+        .env_remove(HOOK_PINNED_VARIABLES[0])
+        .env_remove(HOOK_PINNED_VARIABLES[1])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())

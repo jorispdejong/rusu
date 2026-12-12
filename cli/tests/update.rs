@@ -1,28 +1,11 @@
+mod support;
+
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::atomic::{AtomicU32, Ordering};
 
 use rusu::update::{archive_name, binary_name, execute, Plan};
 use rusu::version::Version;
-
-static COUNTER: AtomicU32 = AtomicU32::new(0);
-
-struct Folder(PathBuf);
-
-impl Folder {
-    fn new(name: &str) -> Folder {
-        let number = COUNTER.fetch_add(1, Ordering::SeqCst);
-        let path = std::env::temp_dir().join(format!("rusu-update-test-{}-{number}-{name}", std::process::id()));
-        std::fs::create_dir_all(&path).unwrap();
-        Folder(path)
-    }
-}
-
-impl Drop for Folder {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
-}
+use support::Folder;
 
 fn run(folder: &Path, program: &str, args: &[&str]) {
     let output = Command::new(program).current_dir(folder).args(args).env_remove("GIT_DIR").env_remove("GIT_WORK_TREE").output().unwrap();

@@ -74,7 +74,7 @@ pub fn remove_tree(folder: &Path) {
         let path = folder.join(file);
         if let Ok(metadata) = std::fs::metadata(&path) {
             let mut permissions = metadata.permissions();
-            #[allow(clippy::permissions_set_readonly_false)]
+            #[expect(clippy::permissions_set_readonly_false)]
             permissions.set_readonly(false);
             let _ = std::fs::set_permissions(&path, permissions);
         }
