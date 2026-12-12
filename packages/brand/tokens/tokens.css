@@ -17,10 +17,11 @@
   --font-code: "JetBrains Mono", ui-monospace, monospace;
 }
 :root[data-theme='dark'] {
-  --color-ground: #080E2A;
-  --color-ink: #EAF0FB;
-  --color-blue: #4A76F7;
-  --color-mint: #175E52;
-  --color-surface: #111A40;
-  --color-night: #040818;
+  --color-ground: #0B0C10;
+  --color-ink: #ECEEF3;
+  --color-blue: #869FEA;
+  --color-cyan: #5DB6C6;
+  --color-mint: #1A3A38;
+  --color-surface: #16181E;
+  --color-night: #050609;
 }

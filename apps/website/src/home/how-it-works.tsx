@@ -122,7 +122,7 @@ const Terminal = () => (
   <div
     className={cn(
       RISE,
-      'relative flex w-full max-w-[500px] flex-col rounded-3xl border border-surface bg-surface/85 shadow-[0_24px_60px] shadow-night/12 xl:absolute xl:top-[98px] xl:left-[72px] xl:h-[544px] xl:w-[500px]',
+      'relative flex w-full max-w-[500px] flex-col rounded-3xl border border-surface bg-surface/85 dark:border-ink/10 shadow-[0_24px_60px] shadow-night/12 xl:absolute xl:top-[98px] xl:left-[72px] xl:h-[544px] xl:w-[500px]',
     )}
   >
     <div className='flex h-14 shrink-0 items-center gap-2 border-b border-ink/7 px-6'>

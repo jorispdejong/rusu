@@ -20,6 +20,10 @@ Nothing in the brand is built on an internal mechanism of Rusu, such as the plan
 
 The boards of the brand and the website show only the light theme. No section, band or panel sits on a black or near-black ground, except a code block. The dark theme is designed as its colours alone, which stand in the file as tokens. **Why:** the user infers the dark theme from the light one, and asked for a dark theme on the whole website with no design in Paper beyond its colours. **Mistake it prevents:** drawing boards of the dark theme, or showing the dark theme beside the light one.
 
+## The neutrals stay close to white and black
+
+The light neutrals stay close to white and the dark neutrals close to black, each with only a slight variation that works with the blue. The dark theme is not navy, and its blue and cyan are softened rather than bright. Blue, cyan, mint and coral carry the colour of the brand there. **Why:** the user found a navy dark theme too blue and amateurish, and asked for one more modern and professional, in the way of sites made for developers. The user also said that blue tends to make a dark theme feel neon, which they do not want. **Mistake it prevents:** tinting the dark ground or surface toward navy so it matches the navy ink of the light theme, or using a bright, saturated blue or cyan on the dark ground.
+
 ## The brand has real colour
 
 The brand carries several real colours beside its ground and its ink, and uses them. **Why:** the user found a near black and white palette too colourless, and doubted that one blue beside white is enough. **Mistake it prevents:** reducing the palette to black, white and a single accent.

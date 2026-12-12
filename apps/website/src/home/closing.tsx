@@ -9,7 +9,7 @@ import { PromptActions } from '@/prompt/prompt-actions';
 
 export const Closing = () => (
   <section className='flex justify-center px-5 pt-20 pb-10 lg:px-8 lg:pt-[120px]'>
-    <Reveal className='relative flex w-full max-w-[1376px] flex-col justify-center gap-8 overflow-clip rounded-[28px] bg-linear-120 from-blue via-[color-mix(in_oklab,var(--color-blue)_72%,var(--color-cyan))] via-45% to-cyan px-6 dark:from-[color-mix(in_oklab,var(--color-blue)_62%,var(--color-night))] dark:via-[color-mix(in_oklab,var(--color-blue)_50%,var(--color-night))] dark:to-[color-mix(in_oklab,var(--color-cyan)_55%,var(--color-night))] py-16 lg:rounded-[44px] lg:px-20 xl:h-[600px] xl:py-0'>
+    <Reveal className='relative flex w-full max-w-[1376px] flex-col justify-center gap-8 overflow-clip rounded-[28px] bg-linear-120 from-blue via-[color-mix(in_oklab,var(--color-blue)_72%,var(--color-cyan))] via-45% to-cyan px-6 dark:from-surface dark:via-[color-mix(in_oklab,var(--color-blue)_16%,var(--color-surface))] dark:to-[color-mix(in_oklab,var(--color-cyan)_34%,var(--color-surface))] dark:inset-ring dark:inset-ring-ink/10 py-16 lg:rounded-[44px] lg:px-20 xl:h-[600px] xl:py-0'>
       <Image
         src={zoom}
         alt=''

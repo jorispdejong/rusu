@@ -27,7 +27,7 @@ export const InTheBox = () => (
         <article
           className={cn(
             LIFT,
-            'relative flex min-h-[420px] flex-col justify-end gap-3.5 overflow-clip rounded-[32px] bg-linear-150 from-blue via-[color-mix(in_oklab,var(--color-blue)_68%,var(--color-night))] via-55% to-cyan to-[130%] dark:from-[color-mix(in_oklab,var(--color-blue)_66%,var(--color-night))] dark:via-[color-mix(in_oklab,var(--color-blue)_42%,var(--color-night))] p-8 text-white hover:shadow-[0_24px_50px] hover:shadow-blue/25 lg:h-[520px] lg:p-10',
+            'relative flex min-h-[420px] flex-col justify-end gap-3.5 overflow-clip rounded-[32px] bg-linear-150 from-blue via-[color-mix(in_oklab,var(--color-blue)_68%,var(--color-night))] via-55% to-cyan to-[130%] dark:from-[color-mix(in_oklab,var(--color-blue)_30%,var(--color-surface))] dark:via-surface dark:to-[color-mix(in_oklab,var(--color-cyan)_30%,var(--color-surface))] dark:inset-ring dark:inset-ring-ink/10 p-8 text-white hover:shadow-[0_24px_50px] hover:shadow-blue/25 lg:h-[520px] lg:p-10',
           )}
         >
           <Image

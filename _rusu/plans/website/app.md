@@ -29,7 +29,8 @@ The page title of the home page is "Rusu, the project engine for agents". Every 
 Most of a page changes with the values of the tokens alone. A few parts take the `dark:` variant.
 
 - The marks of the hero drawn in ink on the ground colour, contours, echo and rings, are inverted with their hues turned back, so they stay light on the dark ground and keep their colours.
-- The blue gradient of the card of the engine in "In the box" and of the card of the closing section is mixed toward night, so the cards stay deep beside the dark page. The label of the engine card is cyan, and a link of the closing card fades its white on hover in place of turning mint.
+- The blue gradient of the card of the engine in "In the box" and of the card of the closing section is mixed toward surface, so each card is a dark surface with a low glow of blue and cyan rather than a blue panel. The label of the engine card is cyan, and a link of the closing card fades its white on hover in place of turning mint.
+- These two cards, the box of the prompt and the terminal of "How it works" take a faint ring of ink at 10%, because a shadow does not show on the dark ground.
 
 ### The routes
 

@@ -37,7 +37,7 @@ Every colour is a brand token, named by what it is.
 - `white` carries text on a coral button, on `night` and on a card in the blue gradient, where ink would not hold its contrast. It stays white in both themes.
 - **No section, band or panel stands on a dark ground in the light theme,** except a block of code.
 
-The site has a light and a dark theme, and a switch in the header moves between them. The dark theme is the same page with the dark values of the tokens. A part that does not hold in those values, such as a gradient mixed toward `night` or a line drawing in ink, takes the `dark:` variant of Tailwind, still with tokens.
+The site has a light and a dark theme, and a switch in the header moves between them. The dark theme is the same page with the dark values of the tokens. A part that does not hold in those values, such as the blue gradient of a card or a line drawing in ink, takes the `dark:` variant of Tailwind, still with tokens.
 
 ## Type
 
