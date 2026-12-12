@@ -13,11 +13,14 @@
   "dependencies": {
     "@rusu/ui": "workspace:*",
     "@rusu/utils": "workspace:*",
+    "mdast-util-to-string": "4.0.0",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-markdown": "10.1.0",
-    "remark-gfm": "4.0.1"
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5"
   },
   "devDependencies": {
     "@rusu/config": "workspace:*",

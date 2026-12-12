@@ -1,8 +1,15 @@
-export type Heading = { id: string; title: string; depth: number };
+import { toString } from 'mdast-util-to-string';
+import remarkGfm from 'remark-gfm';
+import remarkParse from 'remark-parse';
+import { unified } from 'unified';
 
-const HEADING_LINE = /^(#{2,4}) (.+)$/;
-const CODE_FENCE = '```';
-const INLINE_MARKS = /[*_`]/g;
+export type Heading = { id: string; title: string; depth: number; line: number };
+
+const SHALLOWEST_LEVEL = 2;
+const DEEPEST_LEVEL = 4;
+const EMPTY_SLUG = 'section';
+
+const parser = unified().use(remarkParse).use(remarkGfm);
 
 export function slugifyHeading(text: string): string {
   return text
@@ -13,25 +20,26 @@ export function slugifyHeading(text: string): string {
 }
 
 export function extractHeadings(markdown: string): Heading[] {
-  const found: { level: number; title: string }[] = [];
-  let isInFence = false;
-
-  for (const line of markdown.split('\n')) {
-    if (line.startsWith(CODE_FENCE)) {
-      isInFence = !isInFence;
-      continue;
-    }
-    if (isInFence) continue;
-
-    const match = line.match(HEADING_LINE);
-    if (!match?.[1] || !match[2]) continue;
-    found.push({ level: match[1].length, title: match[2].replace(INLINE_MARKS, '').trim() });
-  }
+  const found = parser
+    .parse(markdown)
+    .children.flatMap(node =>
+      node.type === 'heading' && node.depth >= SHALLOWEST_LEVEL && node.depth <= DEEPEST_LEVEL && node.position
+        ? [{ level: node.depth, title: toString(node).trim(), line: node.position.start.line }]
+        : [],
+    );
 
   const shallowest = Math.min(...found.map(heading => heading.level));
-  return found.map(heading => ({
-    id: slugifyHeading(heading.title),
-    title: heading.title,
-    depth: heading.level - shallowest,
-  }));
+  const timesUsed = new Map<string, number>();
+
+  return found.map(heading => {
+    const slug = slugifyHeading(heading.title) || EMPTY_SLUG;
+    const earlierUses = timesUsed.get(slug) ?? 0;
+    timesUsed.set(slug, earlierUses + 1);
+    return {
+      id: earlierUses === 0 ? slug : `${slug}-${earlierUses}`,
+      title: heading.title,
+      depth: heading.level - shallowest,
+      line: heading.line,
+    };
+  });
 }

@@ -14,15 +14,15 @@ The article opens with a header. A page below the first names its parent above t
 
 The body is the Markdown of the page, with tables, strikethrough and task lists. Raw HTML in the Markdown is not rendered.
 
-- A heading of the second, third or fourth level gets an id made from its text. The text is lowercased, stripped of punctuation, and its words are joined by single dashes.
-- A link whose address starts with one `/` is a link inside the site. A link that starts with `#` jumps inside the page. Every other link opens a new tab, as the `ExternalLink` of [ui.md](../../workspace/ui.md).
+- A heading of the second, third or fourth level gets an id made from the text a reader sees, without the marks of a link, of emphasis or of code. The text is lowercased, stripped of punctuation, and its words are joined by single dashes. A heading whose text repeats an earlier one gets a number after its id, `-1` for the first repeat. A heading without a letter or a digit gets `section`. So every id on a page is its own.
+- A link that starts with `#` jumps inside the page. A link with a scheme, such as `https:` or `mailto:`, or with two leading slashes leads to another site and opens a new tab, as the `ExternalLink` of [ui.md](../../workspace/ui.md). Every other link, a path or a relative address, is a link inside the site. A link whose scheme could run code, such as `javascript:`, loses its address.
 - Code stands in a framed block that scrolls sideways inside itself, and so does a table.
 
 The article ends with the previous and the next page in reading order, each as a card with its title. The first page has no previous card and the last no next.
 
 ### The outline
 
-The outline lists the headings of the second to the fourth level, in order, each as a link to its id. The marks of inline code and emphasis are left out of its text. A line inside a fenced code block is never a heading. The shallowest level on the page stands at the left and a deeper one is indented. A page without such headings has no outline.
+The outline lists the headings of the second to the fourth level, in order, each as a link to its id, with the text a reader sees. The headings are read once per page, by the parser that renders the body, and the body takes its ids from that same list by the line each heading stands on. So the outline and the article cannot disagree on what a heading is or on its id. The shallowest level on the page stands at the left and a deeper one is indented. A page without such headings has no outline.
 
 The outline marks the section being read. That is the last heading that has passed a line 140 pixels below the top of the window, and the first heading while none has. At the end of a page that scrolls, the last heading is marked, because a short last section can never reach the line. The marked entry is announced as the current location.
 

@@ -1,46 +1,41 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 import { ExternalLink } from '@rusu/ui/external-link';
 
-import { slugifyHeading } from './headings';
-
-const SITE_PATH = /^\/(?!\/)/;
-const IN_PAGE = /^#/;
-
-function textOf(children: ReactNode): string {
-  if (typeof children === 'string' || typeof children === 'number') return String(children);
-  if (Array.isArray(children)) return children.map(textOf).join('');
-  if (children && typeof children === 'object' && 'props' in children) {
-    return textOf((children.props as { children?: ReactNode }).children);
-  }
-  return '';
-}
+import type { Heading } from './headings';
+import { linkKind } from './link-kind';
 
 interface MarkdownProps {
   source: string;
+  headings: Heading[];
 }
 
-export const Markdown = ({ source }: MarkdownProps) => (
-  <div className='doc-prose'>
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      skipHtml
-      components={{
-        h2: ({ children }) => <h2 id={slugifyHeading(textOf(children))}>{children}</h2>,
-        h3: ({ children }) => <h3 id={slugifyHeading(textOf(children))}>{children}</h3>,
-        h4: ({ children }) => <h4 id={slugifyHeading(textOf(children))}>{children}</h4>,
-        a: ({ href = '', children }) => {
-          if (SITE_PATH.test(href)) return <Link href={href}>{children}</Link>;
-          if (IN_PAGE.test(href)) return <a href={href}>{children}</a>;
-          return <ExternalLink href={href}>{children}</ExternalLink>;
-        },
-      }}
-    >
-      {source}
-    </ReactMarkdown>
-  </div>
-);
+export const Markdown = ({ source, headings }: MarkdownProps) => {
+  const idByLine = new Map(headings.map(heading => [heading.line, heading.id]));
+  const idOf = (node: ExtraProps['node']) => idByLine.get(node?.position?.start.line ?? -1);
+
+  return (
+    <div className='doc-prose'>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        skipHtml
+        components={{
+          h2: ({ node, children }) => <h2 id={idOf(node)}>{children}</h2>,
+          h3: ({ node, children }) => <h3 id={idOf(node)}>{children}</h3>,
+          h4: ({ node, children }) => <h4 id={idOf(node)}>{children}</h4>,
+          a: ({ href = '', children }) => {
+            const kind = linkKind(href);
+            if (kind === 'in-site') return <Link href={href}>{children}</Link>;
+            if (kind === 'in-page') return <a href={href}>{children}</a>;
+            return <ExternalLink href={href}>{children}</ExternalLink>;
+          },
+        }}
+      >
+        {source}
+      </ReactMarkdown>
+    </div>
+  );
+};

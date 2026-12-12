@@ -10,14 +10,14 @@ The site knows nothing about the docs until it reads them. From a folder of Mark
 
 A page is a Markdown file under `content/`, at any depth. A file that does not end in `.md` is no page.
 
-- **The first line is the title,** as a level-one heading. The body is everything after it, without the space around it. The source is the file as written.
+- **The first line is the title,** as a level-one heading. The body is everything after it, without the space around it. The source is the file as written, without a byte-order mark and with every line ending as a single line feed. So a file saved on Windows is a page like any other.
 - **`index.md` is the page of its folder.** The `index.md` at the top is the first page of the site, at `/`.
 - **A number and a dash before a name set its place,** such as `02-reference` or `01-install.md`. They are left out of the address.
 - **The address of a page is its path without the numbers and the extension.** `02-reference/01-init.md` is at `/reference/init`.
 
 ### The tree
 
-Every page but the first has a parent, the page at the address one part shorter. The children of a page stand in the order of their names as written, numbers included. The reading order of the site is the tree walked depth first, a page before its children.
+Every page but the first has a parent, the page at the address one part shorter. The children of a page stand in the order of their names as written. A number in a name counts as a number, so `10-` comes after `2-`. The reading order of the site is the tree walked depth first, a page before its children.
 
 Building the tree fails, with the path or the address in the message, in these cases.
 

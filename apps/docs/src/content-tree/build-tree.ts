@@ -5,6 +5,9 @@ const MARKDOWN_EXTENSION = '.md';
 const ORDER_PREFIX = /^\d+-/;
 const TITLE_LINE = /^# (.+)(?:\n|$)/;
 const ROOT_ROUTE = '/';
+const BYTE_ORDER_MARK = /^\uFEFF/;
+const WINDOWS_LINE_END = /\r\n/g;
+const ORDER_LOCALE = 'en';
 
 type Placed = { page: DocPage; sortKey: string };
 
@@ -15,7 +18,8 @@ function routeOf(slugs: string[]): string {
 function place(file: ContentFile): Placed {
   const names = file.path.slice(0, -MARKDOWN_EXTENSION.length).split('/');
   const located = names.at(-1) === INDEX_NAME ? names.slice(0, -1) : names;
-  const title = file.source.match(TITLE_LINE);
+  const source = file.source.replace(BYTE_ORDER_MARK, '').replace(WINDOWS_LINE_END, '\n');
+  const title = source.match(TITLE_LINE);
   if (!title?.[1]) throw new Error(`A page starts with its title as a level-one heading: ${file.path}`);
 
   const slugs = located.map(name => name.replace(ORDER_PREFIX, ''));
@@ -25,8 +29,8 @@ function place(file: ContentFile): Placed {
       title: title[1].trim(),
       route: routeOf(slugs),
       slugs,
-      source: file.source,
-      body: file.source.slice(title[0].length).trim(),
+      source,
+      body: source.slice(title[0].length).trim(),
       parent: null,
       children: [],
     },
@@ -48,7 +52,7 @@ export function buildTree(files: ContentFile[]): DocTree {
   const root = byRoute.get(ROOT_ROUTE);
   if (!root) throw new Error('The content folder holds an index.md');
 
-  const ordered = placed.toSorted((a, b) => a.sortKey.localeCompare(b.sortKey));
+  const ordered = placed.toSorted((a, b) => a.sortKey.localeCompare(b.sortKey, ORDER_LOCALE, { numeric: true }));
   for (const { page } of ordered) {
     if (page === root) continue;
     const parent = byRoute.get(routeOf(page.slugs.slice(0, -1)));

@@ -55,6 +55,25 @@ describe('buildTree', () => {
     });
   });
 
+  test('orders a page numbered ten after a page numbered two', () => {
+    const files = [
+      { path: 'index.md', source: '# Home\n' },
+      { path: '10-last.md', source: '# Last\n' },
+      { path: '2-second.md', source: '# Second\n' },
+      { path: '01-first.md', source: '# First\n' },
+    ];
+
+    expect(buildTree(files).pages.map(page => page.route)).toEqual(['/', '/first', '/second', '/last']);
+  });
+
+  test('reads a file saved with a byte-order mark and Windows line ends', () => {
+    const root = buildTree([{ path: 'index.md', source: '\uFEFF# Home\r\n\r\nWelcome.\r\n' }]).root;
+
+    expect(root.title).toBe('Home');
+    expect(root.body).toBe('Welcome.');
+    expect(root.source).toBe('# Home\n\nWelcome.\n');
+  });
+
   test('refuses a page without a title', () => {
     expect(() => buildTree([{ path: 'index.md', source: 'No heading here.\n' }])).toThrow('index.md');
   });

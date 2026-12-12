@@ -18,6 +18,7 @@ interface DocPageProps {
 
 export const DocPage = ({ page }: DocPageProps) => {
   const { previous, next } = getNeighbours(page);
+  const headings = extractHeadings(page.body);
 
   return (
     <div className='flex w-full flex-1'>
@@ -37,13 +38,13 @@ export const DocPage = ({ page }: DocPageProps) => {
         </header>
 
         <div className='mt-10 max-w-[720px]'>
-          <Markdown source={page.body} />
+          <Markdown source={page.body} headings={headings} />
           <PageNeighbours previous={previous} next={next} />
         </div>
       </article>
 
       <aside className='sticky top-0 hidden max-h-dvh w-[230px] shrink-0 self-start overflow-y-auto py-12 xl:block'>
-        <TableOfContents headings={extractHeadings(page.body)} />
+        <TableOfContents headings={headings} />
       </aside>
     </div>
   );
