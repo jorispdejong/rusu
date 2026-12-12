@@ -27,7 +27,7 @@ export const InTheBox = () => (
         <article
           className={cn(
             LIFT,
-            'relative flex min-h-[420px] flex-col justify-end gap-3.5 overflow-clip rounded-[32px] bg-linear-150 from-blue via-[color-mix(in_oklab,var(--color-blue)_68%,var(--color-ink))] via-55% to-cyan to-[130%] p-8 text-white hover:shadow-[0_24px_50px] hover:shadow-blue/25 lg:h-[520px] lg:p-10',
+            'relative flex min-h-[420px] flex-col justify-end gap-3.5 overflow-clip rounded-[32px] bg-linear-150 from-blue via-[color-mix(in_oklab,var(--color-blue)_68%,var(--color-night))] via-55% to-cyan to-[130%] dark:from-[color-mix(in_oklab,var(--color-blue)_66%,var(--color-night))] dark:via-[color-mix(in_oklab,var(--color-blue)_42%,var(--color-night))] p-8 text-white hover:shadow-[0_24px_50px] hover:shadow-blue/25 lg:h-[520px] lg:p-10',
           )}
         >
           <Image
@@ -37,7 +37,7 @@ export const InTheBox = () => (
             height={440}
             className='pointer-events-none absolute -top-[90px] -right-[90px] size-[300px] max-w-none animate-turn opacity-90 xl:-top-[110px] xl:-right-[120px] xl:size-[440px]'
           />
-          <p className={`relative text-mint ${PART_NAME}`}>engine</p>
+          <p className={`relative text-mint dark:text-cyan ${PART_NAME}`}>engine</p>
           <h3 className='relative font-display text-[28px] leading-[34px] font-semibold tracking-[-0.02em] lg:text-[34px] lg:leading-10'>
             The part that is the same in every project
           </h3>
@@ -51,7 +51,7 @@ export const InTheBox = () => (
           <article
             className={cn(
               LIFT,
-              'flex flex-col gap-6 rounded-[32px] border border-ink/6 bg-white px-8 py-9 hover:shadow-[0_20px_44px] hover:shadow-ink/8 lg:px-10 xl:h-[250px] xl:flex-row xl:items-center xl:gap-9',
+              'flex flex-col gap-6 rounded-[32px] border border-ink/6 bg-surface px-8 py-9 hover:shadow-[0_20px_44px] hover:shadow-night/8 lg:px-10 xl:h-[250px] xl:flex-row xl:items-center xl:gap-9',
             )}
           >
             <div className='flex flex-col gap-3 xl:w-[300px] xl:shrink-0'>
@@ -61,7 +61,7 @@ export const InTheBox = () => (
                 Puts Rusu in a project and brings it to newer versions.
               </p>
             </div>
-            <pre className='flex grow flex-col gap-2 overflow-x-auto rounded-[18px] bg-ink px-6 py-[22px] text-[14px] leading-[22px] text-white'>
+            <pre className='flex grow flex-col gap-2 overflow-x-auto rounded-[18px] bg-night px-6 py-[22px] text-[14px] leading-[22px] text-white'>
               {COMMANDS.map(command => (
                 <code key={command}>
                   <span className='text-cyan select-none'>$ </span>

@@ -22,7 +22,7 @@ The hero and the install page lead with one prompt for a person to give their ag
 
 ## The label of the prompt is a folder tab on the box of the prompt
 
-The label "Tell your agent" sits on a white folder tab joined without a seam to the top left of the white box of the prompt, so label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it, rejected the label as a chip inside the box beside the prompt with "No. On the left above.", rejected a blue chip overlapping the border of the box with "No, can't we expand the pill?", and, shown the label inside an expanded box above the prompt, asked "Maybe more like a tab?" **Mistake it prevents:** setting the label as a free line above the box, inside the box beside the prompt, or as a coloured chip laid over the border of the box, and reading the rejected blue chip as a rejection of every tab.
+The label "Tell your agent" sits on a folder tab joined without a seam to the top left of the box of the prompt, in the colour of the box, so label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it, rejected the label as a chip inside the box beside the prompt with "No. On the left above.", rejected a blue chip overlapping the border of the box with "No, can't we expand the pill?", and, shown the label inside an expanded box above the prompt, asked "Maybe more like a tab?" **Mistake it prevents:** setting the label as a free line above the box, inside the box beside the prompt, or as a coloured chip laid over the border of the box, and reading the rejected blue chip as a rejection of every tab.
 
 ## The install page jokingly says to ask an agent
 
@@ -38,12 +38,8 @@ The section "How it works" stands on the page ground, with no rounded panel, gra
 
 ## The install has a page of its own
 
-The home page offers Install and Docs both in the hero and in the header. In the header a theme icon follows Docs, as the user asked. Install leads to an install page that holds the install commands, and in the hero it carries an arrow pointing right. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, an install page, and a right arrow on Install. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the header.
+The home page offers Install and Docs both in the hero and in the header. In the header the theme switch follows Docs, as the user asked. Install leads to an install page that holds the install commands, and in the hero it carries an arrow pointing right. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, an install page, and a right arrow on Install. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the header.
 
 ## The footer is one row
 
 The footer is one row with the logo of the header, Install, Docs and a GitHub icon. **Why:** the user asked to remove the columns Commands and Library and the address `github.com/jorispdejong/rusu`, and wanted GitHub as "an icon somewhere". The user called an older logo in the footer "old". **Mistake it prevents:** adding columns of links to the footer, writing out the address of the repository, or placing a logo in the footer other than the one in the header.
-
-## The theme icon comes before the dark theme
-
-The header carries a theme icon while the boards still show only the light theme. **Why:** asked whether to design the dark theme now, the user answered "Not now". **Mistake it prevents:** designing the dark theme because the theme icon implies one.

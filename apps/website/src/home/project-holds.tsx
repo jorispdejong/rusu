@@ -113,7 +113,7 @@ const FigureLines = () => (
           className='animate-agent [offset-distance:100%] [offset-rotate:0deg]'
           style={{ offsetPath: `path('${curveOf(agent)}')`, animationDelay: `${agent.delaySeconds}s` }}
         >
-          <circle r='18' fill='var(--color-white)' fillOpacity='0.85' />
+          <circle r='18' fill='var(--color-surface)' fillOpacity='0.85' />
           <circle r='7' fill='var(--color-coral)' />
         </g>
       </g>

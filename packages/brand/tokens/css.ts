@@ -1,8 +1,9 @@
-import { COLOURS, GRADIENTS, TYPEFACES } from './tokens.ts';
+import { COLOURS, DARK_COLOURS, GRADIENTS, TYPEFACES } from './tokens.ts';
 import type { Colour, Stop } from './tokens.ts';
 
 const GRADIENT_SPACE = 'in oklab';
 const GRADIENT_DIRECTION = '90deg';
+const DARK_SELECTOR = ":root[data-theme='dark']";
 
 function isColour(name: string): name is Colour {
   return Object.hasOwn(COLOURS, name);
@@ -14,6 +15,13 @@ function checkStops(name: string, stops: Stop[]): void {
     if (!isColour(stop.colour)) throw new Error(`gradient ${name} names an unknown colour ${stop.colour}`);
     if (stop.at < 0 || stop.at > 100) throw new Error(`gradient ${name} has a stop outside 0 to 100`);
     if (i > 0 && stop.at < stops[i - 1].at) throw new Error(`gradient ${name} has stops out of order`);
+  });
+}
+
+function darkColours(): string[] {
+  return Object.entries(DARK_COLOURS).map(([name, value]) => {
+    if (!isColour(name)) throw new Error(`the dark theme names an unknown colour ${name}`);
+    return `  --color-${name}: ${value};`;
   });
 }
 
@@ -32,5 +40,15 @@ export function css(): string {
     ];
   });
   const typefaces = Object.entries(TYPEFACES).map(([role, face]) => `  --font-${role}: ${quoted(face.family)}, ${face.fallback};`);
-  return [':root {', ...colours, ...gradients, ...typefaces, '}', ''].join('\n');
+  return [
+    ':root {',
+    ...colours,
+    ...gradients,
+    ...typefaces,
+    '}',
+    `${DARK_SELECTOR} {`,
+    ...darkColours(),
+    '}',
+    '',
+  ].join('\n');
 }

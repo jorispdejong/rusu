@@ -9,6 +9,8 @@
   --color-mint: var(--color-mint);
   --color-coral: var(--color-coral);
   --color-white: var(--color-white);
+  --color-surface: var(--color-surface);
+  --color-night: var(--color-night);
 
   --font-*: initial;
   --font-display: var(--font-display);
@@ -17,6 +19,8 @@
 }
 
 @source '..';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @layer base {
   :root {
@@ -27,6 +31,14 @@
     :root {
       --site-header-height: 5.875rem;
     }
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   html:has(dialog[open]) {

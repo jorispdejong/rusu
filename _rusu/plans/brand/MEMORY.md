@@ -18,7 +18,7 @@ Nothing in the brand is built on an internal mechanism of Rusu, such as the plan
 
 ## The boards show the light theme only
 
-The boards of the brand and the website show only the light theme. No section, band or panel sits on a black or near-black ground, except a code block. **Why:** the user infers the dark theme from the light one, and answered "Not now" when asked whether to design the dark theme. **Mistake it prevents:** designing on a dark ground, or showing the dark theme beside the light one.
+The boards of the brand and the website show only the light theme. No section, band or panel sits on a black or near-black ground, except a code block. The dark theme is designed as its colours alone, which stand in the file as tokens. **Why:** the user infers the dark theme from the light one, and asked for a dark theme on the whole website with no design in Paper beyond its colours. **Mistake it prevents:** drawing boards of the dark theme, or showing the dark theme beside the light one.
 
 ## The brand has real colour
 

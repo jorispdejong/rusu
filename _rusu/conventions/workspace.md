@@ -73,5 +73,6 @@ The colours and the typefaces have one home, `packages/brand/tokens/tokens.json`
 - **The palette of Tailwind is switched off.** `text-red-500` and `bg-slate-100` produce nothing. A colour the tokens do not hold is added to the tokens first, which is a change to the brand and a decision for the user.
 - **A typeface is `font-display`, `font-text` or `font-code`.** The fonts themselves are loaded once, in `packages/ui/src/fonts.ts`, with the weights the tokens name. An app imports that file in its root layout and loads no font of its own.
 - **A token added to `tokens.json` is also added to `theme.css`.** A test in `packages/ui` fails when the two lists differ.
+- **The dark theme changes values, never names.** `tokens.json` holds under `dark` the colours whose value differs there, and an app turns the theme on with `data-theme='dark'` on its root element. A class that applies only in the dark theme takes the `dark:` variant, which `theme.css` binds to that attribute.
 
 Sizes, spacing and radii are not tokens yet. They are written as Tailwind values where they are used.

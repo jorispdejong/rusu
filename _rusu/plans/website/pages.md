@@ -6,13 +6,13 @@ A person who lands on the website decides in a few seconds whether Rusu is for t
 
 ## Approach
 
-The header, the footer, the home page and the install page are designed in Paper. The designs of the home page and the install page hold only the content between the header and the footer, so a change to the header or the footer is made in one place.
+The header, the footer, the home page and the install page are designed in Paper, in the light theme. Every page also comes in a dark theme, which has no design beyond its colours. The designs of the home page and the install page hold only the content between the header and the footer, so a change to the header or the footer is made in one place.
 
 The pages hold to the rules of the [brand system](../brand/system.md) and to every entry in [MEMORY.md](MEMORY.md) and in the [MEMORY.md of the brand](../brand/MEMORY.md).
 
 ### The header
 
-The header crowns every page and stays at the top of the window while the page scrolls. It holds the logo, which leads to the home page, and the navigation: Install, Docs, which opens the docs in a new tab, and a theme icon. At a phone width the navigation folds into a menu that opens over the whole page. A person reaches the install page and the docs from anywhere on the site.
+The header crowns every page and stays at the top of the window while the page scrolls. It holds the logo, which leads to the home page, and the navigation: Install, Docs, which opens the docs in a new tab, and a switch between the light and the dark theme. At a phone width the navigation folds into a menu that opens over the whole page. A person reaches the install page and the docs from anywhere on the site.
 
 ### The footer
 
@@ -40,7 +40,7 @@ An address the site does not have shows a page that says so, with the headline "
 
 - [x] Design the home page and the install page in Paper with the brand.
 - [x] Design the header and the footer apart from the home page and the install page.
-- [ ] The user reviews the header, the footer and the theme icon.
+- [ ] The user reviews the header, the footer and the theme switch.
 - [ ] The user reviews the home page and the install page, the hero and the closing section.
 
 ## Open threads

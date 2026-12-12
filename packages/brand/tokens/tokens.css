@@ -6,6 +6,8 @@
   --color-mint: #B8F5DD;
   --color-coral: #FF6B4A;
   --color-white: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-night: #0E1B4D;
   --gradient-brand-stops: var(--color-blue) 0%, var(--color-cyan) 50%, var(--color-mint) 85%, var(--color-coral) 100%;
   --gradient-brand: linear-gradient(in oklab 90deg, var(--gradient-brand-stops));
   --gradient-sea-stops: var(--color-ink) 0%, var(--color-blue) 30%, var(--color-cyan) 62%, var(--color-mint) 88%, var(--color-ground) 100%;
@@ -13,4 +15,12 @@
   --font-display: "Sora", system-ui, sans-serif;
   --font-text: "Manrope", system-ui, sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, monospace;
+}
+:root[data-theme='dark'] {
+  --color-ground: #080E2A;
+  --color-ink: #EAF0FB;
+  --color-blue: #4A76F7;
+  --color-mint: #175E52;
+  --color-surface: #111A40;
+  --color-night: #040818;
 }

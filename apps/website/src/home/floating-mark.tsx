@@ -1,6 +1,8 @@
 import Image, { type StaticImageData } from 'next/image';
 import type { CSSProperties } from 'react';
 
+import { cn } from '@rusu/ui/class-names';
+
 const ARRIVAL_STEP_MILLISECONDS = 70;
 const DRIFT_SECONDS = [13, 17, 11, 19, 15, 21];
 const DRIFT_OFFSETS = [
@@ -17,11 +19,12 @@ interface FloatingMarkProps {
   size: number;
   degrees: number;
   order: number;
+  isInkDrawing?: boolean;
   className?: string;
   style: CSSProperties;
 }
 
-export const FloatingMark = ({ image, size, degrees, order, className, style }: FloatingMarkProps) => {
+export const FloatingMark = ({ image, size, degrees, order, isInkDrawing, className, style }: FloatingMarkProps) => {
   const drift = DRIFT_OFFSETS[order % DRIFT_OFFSETS.length]!;
   const driftStyle = {
     '--drift-seconds': `${DRIFT_SECONDS[order % DRIFT_SECONDS.length]}s`,
@@ -41,7 +44,7 @@ export const FloatingMark = ({ image, size, degrees, order, className, style }: 
               width={size}
               height={size}
               loading='eager'
-              className='max-w-none animate-drift'
+              className={cn('max-w-none animate-drift', isInkDrawing && 'dark:hue-rotate-180 dark:invert')}
               style={driftStyle}
             />
           </span>

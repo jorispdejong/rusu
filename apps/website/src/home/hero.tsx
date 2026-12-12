@@ -32,6 +32,7 @@ export const Hero = () => (
           size={mark.size}
           degrees={mark.degrees}
           order={order}
+          isInkDrawing={mark.isInkDrawing}
           className='absolute'
           style={{ left: `${mark.leftPercent}%`, top: `${mark.topPercent}%` }}
         />

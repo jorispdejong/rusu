@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import mark from '@rusu/brand/logo/mark.svg';
 import tokens from '@rusu/brand/tokens.json';
 import '@rusu/ui/fonts';
+import { THEME_SCRIPT } from '@rusu/ui/theme-script';
 import { WEBSITE_URL } from '@rusu/utils/site-links';
 
 import { Header } from '@/shell/header';
@@ -21,7 +22,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: SITE_DESCRIPTION, description: SITE_SUMMARY },
 };
 
-export const viewport: Viewport = { themeColor: tokens.colours.ground };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: tokens.colours.ground },
+    { media: '(prefers-color-scheme: dark)', color: tokens.dark.ground },
+  ],
+};
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -29,7 +35,10 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang='en'>
+    <html lang='en' suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className='flex min-h-dvh flex-col antialiased'>
         <Header />
         {children}

@@ -16,6 +16,7 @@ Both sites show the same brand: its colours, its typefaces, its mark and its hea
 - It registers each colour and each typeface of the tokens with Tailwind, under the name the token has. So `text-ink`, `bg-blue/10` and `font-display` exist, and each reads the property of the brand.
 - It clears the palette and the font families Tailwind ships. A class such as `text-red-500` produces nothing.
 - It tells Tailwind to read the source of this package for class names, so a class used only in a shared component reaches the stylesheet of the app.
+- It binds the variant `dark` to an element under a root with `data-theme='dark'`, and sets the colour scheme of the browser to dark there and to light everywhere else. An app that never sets the attribute stays light.
 - It sets the body to the ground colour, the ink colour and the text typeface, and code elements to the code typeface.
 - It gives every element that has the focus of a keyboard a blue outline of 2 pixels, 3 pixels away from it.
 - It sets `--site-header-height`, the height of the header at rest: 4rem, and 5.875rem from the width `lg` up. A part that sits under the header or stays in view below it reads this value.
@@ -34,6 +35,8 @@ A test reads the names of the colours and typefaces from the stylesheet of the t
 - **`Logo`** is the mark beside the wordmark "rusu", as one link. The mark is the shaded mark of the kit, at 38 pixels. The wordmark is set in the display typeface at 24 pixels, tight. The link is named "Rusu" for a screen reader, and the image of the mark carries no text of its own. A caller gives the address the logo leads to. On hover the mark turns a quarter turn.
 - **`SiteHeader`** is the header of a site. It stays at the top of the window, `--site-header-height` tall, and holds the logo at the left and a navigation named "Main" at the right, on one content edge of at most 1440 pixels. At rest it has no ground and no rule. Once the page has scrolled 24 pixels, a ground of the page colour fades in behind it, blurred and slightly see-through, with a faint rule below, and from the width `lg` up the header shrinks to 68 pixels. Below the width `sm` the navigation is hidden, and a button with three lines, named "Open the menu", opens the menu in its place. A caller gives the address of the logo, the links of the navigation and the links of the menu.
 - **The menu of the header** is no export of its own, since only `SiteHeader` shows it. It is a modal dialog named "Menu" that covers the whole screen in the ground colour. It repeats the logo at the top with a button that closes it, named "Close the menu", and holds a navigation named "Menu" with the links the caller gives, set large in the display typeface. A click on a link, a change of page or the key Escape closes it.
+- **`ThemeSwitch`** is a button that moves to the other theme by setting `data-theme` on the root element, and keeps the choice in local storage under `theme`. It shows a sun in the light theme and a moon in the dark theme, which turn and grow into each other, and it is named "Switch between the light and the dark theme" for a screen reader. Where the browser can, the whole page crossfades into the other theme, unless the reader asked for reduced motion. A labelled switch, for the menu of the header, reads "Dark theme" or "Light theme" after the theme it moves to, beside a smaller icon.
+- **`THEME_SCRIPT`** in `theme-script.ts` is the text of a small script an app runs in the head of its root layout, before the page paints. It sets `data-theme` on the root element to the theme last chosen, kept in local storage under `theme`, and otherwise to the colour scheme the system prefers. When storage cannot be read, the page is light. The root element of an app that runs it suppresses the warning of a hydration mismatch, since the attribute is set before React runs.
 - **`ExternalLink`** is a link that opens a new tab. It shows an arrow pointing up and to the right after its text, sized to the text, and tells a screen reader that it opens a new tab. On hover the arrow moves a little up and to the right.
 
 `cn` in `class-names.ts` joins class names and lets a later Tailwind class win over an earlier one that sets the same property.
@@ -42,6 +45,7 @@ A test reads the names of the colours and typefaces from the stylesheet of the t
 
 - [x] Build the theme, the fonts, the logo, the header and the external link.
 - [x] Keep the header in view, with a menu at a phone width.
+- [x] Build the theme switch and the script that sets the theme before the page paints.
 
 ## Open threads
 

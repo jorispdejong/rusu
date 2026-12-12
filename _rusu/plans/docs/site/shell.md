@@ -10,9 +10,9 @@ The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its 
 
 ### The layout
 
-The root layout sets the language to English, loads the fonts of `@rusu/ui`, and renders the header above a row that holds the tree of pages and the page. The row keeps one content edge of at most 1440 pixels.
+The root layout sets the language to English, loads the fonts of `@rusu/ui`, runs the theme script of `@rusu/ui` in the head, and renders the header above a row that holds the tree of pages and the page. The row keeps one content edge of at most 1440 pixels.
 
-The header is the `SiteHeader` of `@rusu/ui`, which stays at the top of the window. Its logo leads to the first page. Its navigation holds Website and GitHub, and each opens a new tab. At a phone width the same two links stand in the menu of the header.
+The header is the `SiteHeader` of `@rusu/ui`, which stays at the top of the window. Its logo leads to the first page. Its navigation holds Website and GitHub, each opening a new tab, and the theme switch of `@rusu/ui`. At a phone width the two links and the labelled switch stand in the menu of the header.
 
 ### The tree of pages
 

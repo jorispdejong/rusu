@@ -35,9 +35,9 @@ export const Install = () => (
       <div className='w-full max-w-[1440px] animate-rise px-5 [animation-delay:150ms] lg:px-8'>
         <div className='relative flex flex-col items-center overflow-clip rounded-[28px] bg-linear-135 from-mint/40 via-cyan/14 via-45% to-blue/12 px-4 py-10 sm:px-8 lg:rounded-[44px] lg:px-[68px] lg:py-[72px]'>
           <Pool className='-top-[120px] left-[880px] size-[700px] from-blue/18' />
-          <div className='relative flex w-full max-w-[920px] flex-col items-center gap-[22px] rounded-[28px] bg-white/85 px-4 py-10 shadow-[0_12px_36px] shadow-ink/8 sm:px-7'>
+          <div className='relative flex w-full max-w-[920px] flex-col items-center gap-[22px] rounded-[28px] bg-surface/85 px-4 py-10 shadow-[0_12px_36px] shadow-night/8 sm:px-7'>
             <h2 className='font-display text-[22px] leading-7 font-semibold'>Tell your agent</h2>
-            <div className='flex max-w-full items-center gap-5 rounded-[28px] bg-ink py-[9px] pr-[9px] pl-6 text-ground transition-shadow duration-500 has-data-[status=copied]:shadow-[0_14px_40px] has-data-[status=copied]:shadow-cyan/50 sm:rounded-full sm:pl-7'>
+            <div className='flex max-w-full items-center gap-5 rounded-[28px] bg-night py-[9px] pr-[9px] pl-6 text-white transition-shadow duration-500 has-data-[status=copied]:shadow-[0_14px_40px] has-data-[status=copied]:shadow-cyan/50 sm:rounded-full sm:pl-7'>
               <code className='min-w-0 text-[15px] leading-[26px] select-all sm:text-[17px] md:whitespace-nowrap'>
                 {AGENT_INSTALL_PROMPT}
               </code>
@@ -79,7 +79,7 @@ export const Install = () => (
               <div
                 className={cn(
                   LIFT,
-                  'flex h-full flex-col items-start gap-3.5 rounded-3xl bg-white p-7 ring-1 ring-ink/7 hover:shadow-[0_16px_36px] hover:shadow-ink/8',
+                  'flex h-full flex-col items-start gap-3.5 rounded-3xl bg-surface p-7 ring-1 ring-ink/7 hover:shadow-[0_16px_36px] hover:shadow-night/8',
                 )}
               >
                 <code className='rounded-full bg-mint/50 px-3.5 py-1.5 text-[14px] leading-5 font-medium'>

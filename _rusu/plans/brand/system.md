@@ -6,7 +6,7 @@ The logo alone does not make a brand. The palette, the typefaces, the voice and 
 
 ## Approach
 
-The brand system is designed in Paper. Its design shows only the light theme of the brand.
+The brand system is designed in Paper. Its design shows only the light theme of the brand. The dark theme is its colours alone, held by the [tokens](tokens.md).
 
 The luminous shaded mark carries a page, among frosted panels and large soft shapes of light.
 

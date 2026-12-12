@@ -94,6 +94,7 @@ export const HeroField = () => {
           size={mark.size}
           degrees={mark.degrees}
           order={order}
+          isInkDrawing={mark.isInkDrawing}
           className='group/mark absolute translate-x-(--pull-x) translate-y-(--pull-y) transition-[translate] duration-1000 ease-settle'
           style={{ left: mark.left, top: mark.top }}
         />

@@ -32,8 +32,12 @@ Every colour is a brand token, named by what it is.
 - `blue` carries the small label above a headline and the part of a headline that is stressed.
 - `coral` is for actions, and is kept to a small warm touch. A page holds few coral things.
 - `mint`, `cyan` and `blue` make the large soft pools of light and the gradients behind a figure.
-- `white` lifts a box that holds something to copy, such as the prompt or a terminal window. It also carries text on a coral button and on a card in the blue gradient, where ink would not hold its contrast.
-- **No section, band or panel stands on a dark ground,** except a block of code. The site has a light theme only until the user asks for a dark one.
+- `surface` lifts a box or a card off the page, such as the prompt or a terminal window.
+- `night` is the ground of a block of code and the colour of a shadow. It stays dark in both themes.
+- `white` carries text on a coral button, on `night` and on a card in the blue gradient, where ink would not hold its contrast. It stays white in both themes.
+- **No section, band or panel stands on a dark ground in the light theme,** except a block of code.
+
+The site has a light and a dark theme, and a switch in the header moves between them. The dark theme is the same page with the dark values of the tokens. A part that does not hold in those values, such as a gradient mixed toward `night` or a line drawing in ink, takes the `dark:` variant of Tailwind, still with tokens.
 
 ## Type
 
@@ -107,7 +111,8 @@ Before a page of the website is done, check these.
 - The page reads as the site of a product.
 - Each section holds one idea, and nothing in it could be left out.
 - No direction in either `MEMORY.md` has come back.
-- Every colour is a token, coral is kept to actions, and no section is dark.
+- Every colour is a token, coral is kept to actions, and no section is dark in the light theme.
+- The page holds in the dark theme, with text in strong contrast.
 - Headlines are Sora SemiBold, text is Manrope, and what is typed or copied is JetBrains Mono.
 - No two sections in a row stand in a card.
 - The prompt is the main action, with Install and Docs beside it.

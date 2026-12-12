@@ -10,7 +10,8 @@ The website and the docs are built in code, and each needs the colours, the grad
 
 ### The values
 
-- **Colours.** Ground `#F5F8FB`, ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD`, coral `#FF6B4A` and white `#FFFFFF`, in that order.
+- **Colours.** Ground `#F5F8FB`, ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD`, coral `#FF6B4A`, white `#FFFFFF`, surface `#FFFFFF` and night `#0E1B4D`, in that order. Surface is the colour of a box that lifts off the page. Night is a ground that stays dark in both themes, for a block of code and a shadow. White stays white in both themes.
+- **The dark theme.** It changes the values of some colours and adds none: ground `#080E2A`, ink `#EAF0FB`, blue `#4A76F7`, mint `#175E52`, surface `#111A40` and night `#040818`. Cyan, coral and white keep their values.
 - **The gradient of the brand.** Blue at 0, cyan at 50, mint at 85 and coral at 100. It is the thin rule of the footer of the website.
 - **The sea gradient.** Ink at 0, blue at 30, cyan at 62, mint at 88 and the ground at 100. It is the gradient under Colour in the brand system.
 - **Typefaces.** Display is Sora at weight 600, with `system-ui, sans-serif` behind it. Text is Manrope at weights 400, 600 and 700, with `system-ui, sans-serif` behind it. Code is JetBrains Mono at weights 400, 500 and 600, with `ui-monospace, monospace` behind it.
@@ -28,7 +29,9 @@ The stylesheet holds one `:root` rule of custom properties, in the order of the 
 
 The names follow the theme of Tailwind 4, so a site built with it can take the properties as they are.
 
-A run stops with an error and writes nothing when a gradient has fewer than two stops, names a colour the palette lacks, places a stop outside 0 to 100, or places its stops out of order.
+A second rule, `:root[data-theme='dark']`, sets `--color-<name>` again for each colour of the dark theme. A site turns the dark theme on by setting `data-theme='dark'` on its root element, and every property built from a colour, a gradient included, follows.
+
+A run stops with an error and writes nothing when a gradient has fewer than two stops, names a colour the palette lacks, places a stop outside 0 to 100, or places its stops out of order, or when the dark theme names a colour the palette lacks.
 
 ### The logo reads its palette from the tokens
 

@@ -54,7 +54,7 @@ A page answers three questions at all times: what the docs hold, where this page
 
 ## Colour and type
 
-The colours and typefaces are the brand tokens, used as [website-ui.md](website-ui.md) states them: `ground` for the page, `ink` for text, `blue` for links, for the current place and for the label above a title, Sora SemiBold for titles and headings, Manrope for prose and JetBrains Mono for code. `coral` marks an action and has no place in the prose. The docs show the light theme only until the user asks for a dark one.
+The colours and typefaces are the brand tokens, used as [website-ui.md](website-ui.md) states them: `ground` for the page, `ink` for text, `blue` for links, for the current place and for the label above a title, Sora SemiBold for titles and headings, Manrope for prose and JetBrains Mono for code. `coral` marks an action and has no place in the prose. The docs have the light and the dark theme of the website, and the same switch in the header moves between them.
 
 ## Responsive behavior
 

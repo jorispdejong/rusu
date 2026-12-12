@@ -43,11 +43,11 @@ A board shows one moment. Its name is `NN · subject · state`, all lowercase, s
 - A state that one part causes in another is drawn on the page of that other part, and named after its cause.
 - The layout of a screen is drawn once, on a shell board. Its regions are placeholders, each labelled with the region and the page that draws it. A placeholder is a layer named `placeholder · <region>`.
 - A board is as wide as its part renders. A whole page is 1440 pixels wide at the desktop width.
-- The boards show the light theme. A dark theme is drawn only once the user asks for it.
+- The boards show the light theme. The dark theme is held in the file only as tokens, and no board draws it.
 
 ## Tokens
 
-The tokens of the file mirror `packages/brand/tokens/tokens.json`, and the code is their source. A value that changes there is changed in the file in the same session, and a token is never changed in the file alone.
+The tokens of the file mirror `packages/brand/tokens/tokens.json`, and the code is their source. A value that changes there is changed in the file in the same session, and a token is never changed in the file alone. A colour of the palette is `--color-<name>`, and its value in the dark theme is `--color-dark-<name>`.
 
 A board uses a token through `var(--…)` and not a raw value. A raw value that equals a token is bound to the token when its board is next changed.
 

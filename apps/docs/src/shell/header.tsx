@@ -1,5 +1,6 @@
 import { ExternalLink } from '@rusu/ui/external-link';
 import { SiteHeader } from '@rusu/ui/site-header';
+import { ThemeSwitch } from '@rusu/ui/theme-switch';
 import { GITHUB_URL, WEBSITE_URL } from '@rusu/utils/site-links';
 
 const SiteLinks = () => (
@@ -10,7 +11,16 @@ const SiteLinks = () => (
 );
 
 export const Header = () => (
-  <SiteHeader homeHref='/' menu={<SiteLinks />}>
+  <SiteHeader
+    homeHref='/'
+    menu={
+      <>
+        <SiteLinks />
+        <ThemeSwitch isLabelled />
+      </>
+    }
+  >
     <SiteLinks />
+    <ThemeSwitch />
   </SiteHeader>
 );
