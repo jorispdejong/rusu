@@ -25,7 +25,7 @@ The mark is built from one ellipse, the loop, repeated at four quarter turns.
 
 The mark has a family of variations. Each is built by the same rule from one loop, with three to seven loops in place of four and with its own offset, swing, radii and twist. In the brand a variation stands for a project. It does so in the figure "Every project its own" of the brand system, described in [system.md](../system.md). It does so too in the hero of the home page, described in [pages.md](../../website/pages.md). The logo itself stays the one mark with four loops.
 
-Every file the designs place is drawn by the TypeScript scripts in `packages/brand/logo/`, from the settings of the mark. One run draws three sets of files into `packages/brand/logo/files/`. The construction set holds the steps and the variations of the reconstruction. The explorations set holds the ideas of the explorations. The kit holds the mark in the palette of the brand, for the brand system and the pages of the website. The files are committed beside the scripts, and a run of the scripts reproduces them byte for byte.
+Every file the designs place is drawn by the TypeScript scripts in `packages/brand/logo/`, from the settings of the mark. One run draws three sets of files into `packages/brand/logo/files/`. The construction set holds the steps and the variations of the reconstruction. The explorations set holds the ideas of the explorations. The kit holds the mark in the palette of the brand, for the brand system and the pages of the website. The files are committed beside the scripts, and a run of the scripts reproduces them byte for byte. The hero of the home page also places files of the explorations as marks of projects.
 
 # Plans
 

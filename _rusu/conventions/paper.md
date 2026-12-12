@@ -53,7 +53,7 @@ A board uses a token through `var(--…)` and not a raw value. A raw value that 
 
 ## The mark
 
-The mark on a board is always a file of the kit in `packages/brand/logo/files/kit/`, placed at its own proportions. It is never drawn by hand on a board, because a mark drawn by hand drifts from the mark.
+The mark on a board is always a file the scripts of `packages/brand` draw, placed at its own proportions. The mark of Rusu is a file of the kit in `packages/brand/logo/files/kit/`. A project's mark is a file of the kit or of the explorations in `packages/brand/logo/files/explorations/`. A mark is never drawn by hand on a board, because a mark drawn by hand drifts from the mark.
 
 ## The guides of Paper give way to the guides here
 

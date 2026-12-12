@@ -28,11 +28,11 @@ The site is the site of a product. It is not an editorial, not a gallery and not
 Every colour is a brand token, named by what it is.
 
 - `ground` is the page. The site is mostly page.
-- `ink` carries every headline and all text.
+- `ink` carries headlines and text.
 - `blue` carries the small label above a headline and the part of a headline that is stressed.
 - `coral` is for actions, and is kept to a small warm touch. A page holds few coral things.
 - `mint`, `cyan` and `blue` make the large soft pools of light and the gradients behind a figure.
-- White lifts a box that holds something to copy, such as the prompt or a terminal window.
+- `white` lifts a box that holds something to copy, such as the prompt or a terminal window. It also carries text on a coral button and on a card in the blue gradient, where ink would not hold its contrast.
 - **No section, band or panel stands on a dark ground,** except a block of code. The site has a light theme only until the user asks for a dark one.
 
 ## Type
@@ -53,7 +53,7 @@ Every colour is a brand token, named by what it is.
 
 ## The mark
 
-- The mark is always a file of the kit in `packages/brand`, at its own proportions.
+- Every mark is a file drawn by the scripts of `packages/brand`, at its own proportions. The mark of Rusu is a file of the kit. A project's mark is a file of the kit or of the explorations of the logo.
 - Marks that stand around text draw less attention than the text, through their size and their line.
 - A project's mark may differ in shape, colour and line. The mark of Rusu itself does not.
 
@@ -104,7 +104,7 @@ Before a page of the website is done, check these.
 - Headlines are Sora SemiBold, text is Manrope, and what is typed or copied is JetBrains Mono.
 - No two sections in a row stand in a card.
 - The prompt is the main action, with Install and Docs beside it.
-- Every mark is a file of the kit.
+- Every mark is a file drawn by the scripts of `packages/brand`, and the mark of Rusu is a file of the kit.
 - Every claim is true to the repository.
 - A link that opens a new tab shows it and says so.
 - The page holds at a phone width without scrolling sideways.

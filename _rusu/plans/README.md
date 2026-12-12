@@ -31,7 +31,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. Inside [docs/](docs/README.md), the site stands and what the docs say is not designed. Inside [website/](website/README.md), the app stands, and the header, the footer and the pages wait for the review of the user before they are built. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the rewrite of the templates is next.
+Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. Inside [docs/](docs/README.md), the site stands and what the docs say is not designed. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the rewrite of the templates is next.
 
 # Open threads
 

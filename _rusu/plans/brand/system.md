@@ -10,7 +10,7 @@ The brand system is designed in Paper. Its design shows only the light theme of 
 
 The luminous shaded mark carries a page, among frosted panels and large soft shapes of light.
 
-- **Palette.** The ground, navy ink, blue, cyan, mint, and coral for actions. The gradient of the brand runs from blue through cyan and mint to coral. The sea gradient runs from navy through blue, cyan and mint to the ground.
+- **Palette.** The ground, navy ink, blue, cyan, mint, coral for actions, and white. The gradient of the brand runs from blue through cyan and mint to coral. The sea gradient runs from navy through blue, cyan and mint to the ground.
 - **Type.** Sora SemiBold for display, Manrope for text, JetBrains Mono for code.
 - **Voice.** Warm and forward-looking, and concrete at the end of every thought.
 
@@ -19,7 +19,7 @@ The values of the palette, the gradients and the typefaces are the [tokens](toke
 These rules hold for everything drawn in the brand.
 
 - Every claim is true to the repository. Nothing shows a customer, a testimonial, a number, another company's logo or a feature that Rusu does not have.
-- The mark is always placed from the files of the [kit](logo/kit.md), which the logo scripts draw in the palette of the brand, at their own proportions.
+- The mark is always placed from the files of the [kit](logo/kit.md), which the logo scripts draw in the palette of the brand, at their own proportions. A project's mark may also be a file of the [explorations](logo/explorations.md).
 - Every entry in [MEMORY.md](MEMORY.md) binds the brand.
 
 ### The design of the brand system

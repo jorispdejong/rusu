@@ -6,20 +6,20 @@ Rusu has no public face. A person who hears of it has nowhere to learn what it i
 
 ## Approach
 
-The look of the website follows from the [brand](../brand/README.md). The home page and the install page are designed with it in Paper, in [pages.md](pages.md).
+The look of the website follows from the [brand](../brand/README.md). The header, the footer, the home page and the install page are designed with it in Paper, and what each holds is in [pages.md](pages.md).
 
 The site is a Next.js app in `apps/website`, held by [app.md](app.md). It shares the brand, the header and the toolchain with the docs through [workspace/](../workspace/README.md). How a page looks and behaves is stated in the convention [website-ui.md](../../conventions/website-ui.md).
 
-Where the site is hosted is TBD.
+The address of the site is `https://rusu.app`. Where the site is hosted is TBD.
 
 # Plans
 
 - [~] [pages.md](pages.md) -> the header, the footer, the home page and the install page
-- [~] [app.md](app.md) -> the app that serves the pages, with its shell and its routes
+- [x] [app.md](app.md) -> the app that serves the pages, with its shell and its routes
 
 # Cursor
 
-The pages of [app.md](app.md) are built from their designs once the user has reviewed them. Next are the reviews by the user of the header, the footer, the home page and the install page in [pages.md](pages.md).
+The header, the footer, the home page and the install page are built from their designs. Next are the reviews by the user in [pages.md](pages.md). The narrow widths have no design.
 
 # Open threads
 

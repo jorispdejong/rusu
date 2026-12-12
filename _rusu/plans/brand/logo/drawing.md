@@ -14,6 +14,8 @@ The construction, the explorations and the kit draw the same mark in many ways, 
 
 A run draws three sets, into `construction/`, `explorations/` and `kit/` under `packages/brand/logo/files/`. Each set folder is removed and written again whole. So a file that no script draws leaves the folder, and a file edited by hand is overwritten. A run draws the same bytes every time, and the committed files are a run of the committed scripts.
 
+The package `@rusu/brand` offers the files of the kit to the apps as `@rusu/brand/logo/<name>.svg`, and those of the explorations as `@rusu/brand/logo/explorations/<name>.svg`. The construction is offered to no app. The website imports files of the kit and of the explorations by name, so a file that a run no longer draws, or draws under another name, breaks the build of the website.
+
 ### A drawing
 
 A part is a pair of SVG strings, the definitions such as gradients and the body. Parts are wrapped in a transform, joined in order, or written raw.
