@@ -2,8 +2,8 @@
   "hooks.md": {
     "cli/src/hooks/check.rs": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d",
     "cli/src/hooks/install.rs": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d",
-    "cli/src/hooks/pre-commit": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d",
-    "cli/tests/hooks.rs": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d"
+    "cli/src/hooks/pre-commit": "d38ed0e5cccf2aa09cf77a61e192b6878dddc3d2cdf189bc9750bce13c38d4d1",
+    "cli/tests/hooks.rs": "d38ed0e5cccf2aa09cf77a61e192b6878dddc3d2cdf189bc9750bce13c38d4d1"
   },
   "rules.md": {
     "engine/docs/plans/git/FAMILY.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",

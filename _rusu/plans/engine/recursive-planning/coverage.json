@@ -12,7 +12,7 @@
     "cli/src/plans/drift_file.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/history_reads.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/hooks.rs": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d",
+    "cli/tests/hooks.rs": "d38ed0e5cccf2aa09cf77a61e192b6878dddc3d2cdf189bc9750bce13c38d4d1",
     "cli/tests/plans_drift.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/tests/plans_history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
