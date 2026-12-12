@@ -22,9 +22,9 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang='en'>
-      <body className='flex min-h-dvh flex-col'>
+      <body className='flex min-h-dvh flex-col antialiased'>
         <Header />
-        <main className='flex flex-1 flex-col'>{children}</main>
+        {children}
       </body>
     </html>
   );

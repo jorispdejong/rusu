@@ -9,7 +9,8 @@
   "exports": {
     "./tokens.css": "./tokens/tokens.css",
     "./tokens.json": "./tokens/tokens.json",
-    "./logo/*.svg": "./logo/files/kit/*.svg"
+    "./logo/*.svg": "./logo/files/kit/*.svg",
+    "./logo/explorations/*.svg": "./logo/files/explorations/*.svg"
   },
   "scripts": {
     "draw": "node logo/draw.ts",

@@ -9,21 +9,19 @@ interface ExternalLinkProps {
 }
 
 export const ExternalLink = ({ href, className, children }: ExternalLinkProps) => (
-  <a href={href} target='_blank' rel='noreferrer' className={cn('inline-flex items-center gap-1', className)}>
+  <a href={href} target='_blank' rel='noreferrer' className={cn('inline-flex items-center gap-[0.4em]', className)}>
     {children}
     <svg
       aria-hidden='true'
-      width='11'
-      height='11'
-      viewBox='0 0 24 24'
+      viewBox='0 0 14 14'
       fill='none'
       stroke='currentColor'
-      strokeWidth='2.5'
+      strokeWidth='1.8'
       strokeLinecap='round'
       strokeLinejoin='round'
+      className='size-[0.8em] shrink-0'
     >
-      <line x1='7' y1='17' x2='17' y2='7' />
-      <polyline points='7 7 17 7 17 17' />
+      <path d='M3.5 10.5L10.5 3.5M4.5 3.5H10.5V9.5' />
     </svg>
     <span className='sr-only'>(opens in a new tab)</span>
   </a>

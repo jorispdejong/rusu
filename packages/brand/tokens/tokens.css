@@ -5,6 +5,7 @@
   --color-cyan: #22C3D6;
   --color-mint: #B8F5DD;
   --color-coral: #FF6B4A;
+  --color-white: #FFFFFF;
   --gradient-brand-stops: var(--color-blue) 0%, var(--color-cyan) 50%, var(--color-mint) 85%, var(--color-coral) 100%;
   --gradient-brand: linear-gradient(in oklab 90deg, var(--gradient-brand-stops));
   --gradient-sea-stops: var(--color-ink) 0%, var(--color-blue) 30%, var(--color-cyan) 62%, var(--color-mint) 88%, var(--color-ground) 100%;

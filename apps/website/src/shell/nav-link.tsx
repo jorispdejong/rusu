@@ -13,7 +13,11 @@ export const NavLink = ({ href, children }: NavLinkProps) => {
   const pathname = usePathname();
 
   return (
-    <Link href={href} aria-current={pathname === href ? 'page' : undefined}>
+    <Link
+      href={href}
+      aria-current={pathname === href ? 'page' : undefined}
+      className='rounded-sm transition-colors hover:text-blue'
+    >
       {children}
     </Link>
   );

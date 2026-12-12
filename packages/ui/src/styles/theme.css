@@ -8,6 +8,7 @@
   --color-cyan: var(--color-cyan);
   --color-mint: var(--color-mint);
   --color-coral: var(--color-coral);
+  --color-white: var(--color-white);
 
   --font-*: initial;
   --font-display: var(--font-display);
@@ -29,5 +30,10 @@
   samp,
   pre {
     font-family: var(--font-code);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
   }
 }

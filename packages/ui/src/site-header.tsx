@@ -8,10 +8,10 @@ interface SiteHeaderProps {
 }
 
 export const SiteHeader = ({ homeHref, children }: SiteHeaderProps) => (
-  <header className='border-b border-ink/10'>
-    <div className='mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-10'>
+  <header>
+    <div className='mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-5 sm:px-10 lg:px-16 lg:py-7'>
       <Logo href={homeHref} />
-      <nav aria-label='Main' className='flex items-center gap-6 text-[15px] font-semibold'>
+      <nav aria-label='Main' className='flex items-center gap-6 text-[15px] leading-5 font-semibold sm:gap-10'>
         {children}
       </nav>
     </div>
