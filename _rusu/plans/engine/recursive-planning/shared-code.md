@@ -48,4 +48,4 @@ Paths are handed to git in chunks that stay inside the command length limit.
 
 ### Tests
 
-The tests sit in `cli/tests/`, one file per group of commands and one for the shared code. Each test runs against a git repository of its own, built in a temporary folder by one shared helper module.
+The tests sit in `cli/tests/`, one file per group of commands and one for the shared code. Each test runs against a git repository of its own, built in a temporary folder by one shared helper module. A test that runs a hook script is built on Unix alone.

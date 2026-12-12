@@ -2,7 +2,7 @@
 
 ## What & why
 
-Several agents commit in one working tree, so the commit of one agent can capture what another staged. A hook that a clone does not hold protects nothing, and a project may hold hooks of its own that an install must leave alone.
+Several agents commit in one working tree, so the commit of one agent can capture what another staged. A hook that a clone does not hold protects nothing, and a project may hold hooks of its own that an install must leave alone. A hook stays as it was written while the binary moves on, so a clone can run a hook that calls what the binary no longer offers.
 
 The staged-file rules the pre-commit hook runs belong to [staged-file-rules.md](../../project-instructions/staged-file-rules.md). The post-commit hook belongs to [drift.md](../drift.md).
 
@@ -17,6 +17,14 @@ A hook carries a marker that names it as this system's. The installer replaces a
 The hooks are written in order, the pre-commit hook first. The command prints a line per hook it wrote, and only once both are written. So when the post-commit hook is refused, the pre-commit hook is written and its line is not printed.
 
 The hooks call `rusu`, so a clone needs the binary on its path. A hook that finds no binary says so, as [staged-file-rules.md](../../project-instructions/staged-file-rules.md) and [drift.md](../drift.md) state for each hook. An update of the binary updates no installed hook, and the hooks are installed again after it.
+
+### The stale-hook check
+
+`rusu hooks check` compares each hook in the hooks folder of the clone with the source the binary carries. It takes no argument. A hook that carries the marker and differs from its source is stale. The comparison drops the carriage return before each line feed, so a hook checked out with CRLF is not stale. A hook that is absent, or that does not carry the marker, is left out, because it is not this system's to judge.
+
+When no hook is stale the command prints nothing. Otherwise it fails, names the stale hooks and gives `rusu hooks install` as the fix.
+
+The pre-commit hook runs the check first, before it reads the index. A stale hook then aborts the commit with the message of the check, and the commit goes through once the hooks are installed again. When `rusu` is not on the path, the hook skips the check.
 
 ### The index guard
 

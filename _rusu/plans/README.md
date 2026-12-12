@@ -23,14 +23,14 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [~] [engine/](engine/README.md) -> the part of Rusu that is the same in every project
 - [~] [library/](library/README.md) -> the templates a project starts a convention from
 - [~] [install/](install/README.md) -> the way a project receives Rusu and keeps it current
-- [~] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
+- [x] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
 - [~] [website/](website/README.md) -> a public face for Rusu
 - [ ] [docs/](docs/README.md) -> the documentation of Rusu for a person and for an agent, at `docs.rusu.app`
 - [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
 
 # Cursor
 
-Inside [cli/](cli/README.md), the move of the engine's commands into the binary waits on the engine being installed again, which happens when the user asks for it. Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. [docs/](docs/README.md) is framed and not designed. Inside [website/](website/README.md), the header, the footer and the pages wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the commands that read the library are next.
+Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. [docs/](docs/README.md) is framed and not designed. Inside [website/](website/README.md), the header, the footer and the pages wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the rewrite of the templates is next.
 
 # Open threads
 
@@ -38,4 +38,4 @@ Inside [cli/](cli/README.md), the move of the engine's commands into the binary 
 
 # Supporting docs
 
-- To see how the repository is laid out and how a project receives Rusu, open [index.html](_docs/index.html) in a browser.
+- To see the parts of Rusu in a project, the reach of each part, and the agent as user and maintainer of the folder, open [index.html](_docs/index.html) in a browser.

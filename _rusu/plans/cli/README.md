@@ -21,20 +21,19 @@ The cli is a surface. It owns what is particular to a command line: the crate, t
 - `rusu init` belongs to [install/first-install.md](../install/first-install.md).
 - `rusu library list` and `rusu library show` belong to [library/reach.md](../library/reach.md).
 - `rusu coverage`, `rusu boundary`, `rusu drift`, `rusu plans` and `rusu cleanup` belong to the plans of [recursive planning](../engine/recursive-planning/README.md).
-- `rusu hooks install` belongs to [git/hooks.md](../engine/recursive-planning/git/hooks.md), and `rusu hooks format` to [staged-file-rules.md](../engine/project-instructions/staged-file-rules.md).
+- `rusu hooks install` and `rusu hooks check` belong to [git/hooks.md](../engine/recursive-planning/git/hooks.md), and `rusu hooks format` to [staged-file-rules.md](../engine/project-instructions/staged-file-rules.md).
 - `rusu self update` is particular to the binary and belongs to [self-update.md](self-update.md).
 
 # Plans
 
-- [~] [command.md](command.md) -> the crate, how a command is dispatched, and the version of the binary
+- [x] [command.md](command.md) -> the crate, how a command is dispatched, and the version of the binary
 - [x] [release.md](release.md) -> the workflow that builds the binary per platform and publishes a release
 - [x] [reaching-a-machine.md](reaching-a-machine.md) -> the install scripts that put the binary on a machine for the first time
 - [x] [self-update.md](self-update.md) -> the command that replaces the binary with its newest release
-- [~] [engine-commands.md](engine-commands.md) -> the move of the engine's commands from the Python scripts into the binary
 
 # Cursor
 
-[engine-commands.md](engine-commands.md) waits on the engine being installed again in this repository, which happens when the user asks for it. The last step of [command.md](command.md) closes with it.
+No cursor yet.
 
 # Open threads
 

@@ -54,7 +54,7 @@ Code is formatted with `cargo fmt` at a line width of 200, and `cargo clippy` pa
 ## Steps
 
 - [x] The crate, the dispatch and the version of the binary
-- [ ] The commands of the engine, moved in from the Python scripts
+- [x] The commands of the engine, each a module of its concern
 
 ## Open threads
 
