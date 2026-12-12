@@ -34,15 +34,17 @@ export const FloatingMark = ({ image, size, degrees, order, className, style }: 
     <span className={className} style={style}>
       <span className='block animate-arrive' style={{ animationDelay: `${order * ARRIVAL_STEP_MILLISECONDS}ms` }}>
         <span className='block origin-top-left' style={{ rotate: `${degrees}deg` }}>
-          <Image
-            src={image}
-            alt=''
-            width={size}
-            height={size}
-            loading='eager'
-            className='max-w-none animate-drift'
-            style={driftStyle}
-          />
+          <span data-turns='' className='block transition-[rotate] duration-700 ease-out data-near:rotate-90'>
+            <Image
+              src={image}
+              alt=''
+              width={size}
+              height={size}
+              loading='eager'
+              className='max-w-none animate-drift'
+              style={driftStyle}
+            />
+          </span>
         </span>
       </span>
     </span>
