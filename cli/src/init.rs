@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use crate::engine::{self, FOLDERS, PROMPTS, ROOT};
+use crate::engine::{self, PROMPTS, ROOT};
 use crate::error::Error;
 use crate::files;
 use crate::record::{self, Record};
@@ -45,7 +45,7 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
 
 fn place(clone: &Path, project: &Path, address: &str, version: Version) -> Result<Vec<String>, Error> {
     engine::require(clone, address, version)?;
-    for (from, to) in FOLDERS {
+    for (from, to) in engine::held(clone) {
         let target = project.join(to);
         if target.exists() {
             std::fs::remove_dir_all(&target).map_err(|cause| files::io(&target, cause))?;

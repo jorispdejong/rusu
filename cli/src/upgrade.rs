@@ -73,8 +73,10 @@ pub fn finish(start: &Path) -> Result<String, Error> {
     let local = read_tree(&workspace.join("local"))?;
     let mut merged = read_tree(&workspace.join("merged"))?;
     merged.retain(|path, _| !is_local_state(path));
+    let new = read_tree(&workspace.join("new"))?;
     for (_, folder) in engine::FOLDERS {
-        if !merged.keys().any(|path| path.starts_with(&format!("{folder}/"))) {
+        let within = |tree: &Tree| tree.keys().any(|path| path.starts_with(&format!("{folder}/")));
+        if within(&new) && !within(&merged) {
             return Err(Error::Upgrade(format!("the merged engine holds no {folder}")));
         }
     }

@@ -22,6 +22,8 @@ No command commits. The agent commits the swap and the record together, and the 
 
 The engine folders are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, and an upgrade covers them whole.
 
+Every version of the engine holds the manuals. A version may hold a scripts folder, and the versions whose tooling is in the binary hold none. An upgrade to such a version removes the files of the scripts folder the project holds.
+
 A root file is covered only when the source changed it between the two versions. The hook files hold a project's own keys beside the engine's entries, so compared whole they always differ. A root file the source left alone stays as the project holds it.
 
 Files that tools leave in the scripts folder, such as a virtual environment, are no part of the copy. An upgrade neither compares nor removes them.
@@ -71,7 +73,6 @@ These hold for a merge.
 - A clear preference of the user is kept. Its intent is kept and not its text. The source wins only where the edit would break something the new version relies on.
 - An edit lands everywhere it reaches.
 - The merged text keeps no trace of the merge.
-- The tests of the merged scripts pass. They run with `uv run pytest` inside the merged scripts folder, and what that run leaves there stays out of the swap.
 
 An edit merges easily when the edit and the change of the source can both hold in the merged engine. The agent makes such a merge without asking.
 

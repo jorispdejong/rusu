@@ -285,3 +285,57 @@ fn takes_the_merged_version_as_the_base_of_the_next_upgrade() {
         "{commits}"
     );
 }
+
+fn drop_the_scripts(world: &World) {
+    std::fs::remove_dir_all(world.source.0.join("engine/scripts")).unwrap();
+    commit(&world.source.0, "move the tooling into the binary");
+    git(&world.source.0, &["tag", "v0.3.0"]);
+}
+
+#[test]
+fn removes_the_scripts_of_a_project_when_the_new_version_holds_none() {
+    let world = world();
+    drop_the_scripts(&world);
+    put(&world.project.0, "_rusu/_scripts/.venv/state", "local\n");
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
+    assert!(!world.project.0.join("_rusu/_scripts/tool.py").exists());
+    assert_eq!(text(&world.project.0, "_rusu/_scripts/.venv/state"), "local\n");
+    assert_eq!(text(&world.project.0, "_rusu/docs/ADDED.md"), "arrives in the next version\n");
+    assert_eq!(recorded(&world.project.0), "0.3.0");
+}
+
+#[test]
+fn removes_the_last_folder_of_the_scripts_when_no_tool_wrote_there() {
+    let world = world();
+    drop_the_scripts(&world);
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
+    assert!(!world.project.0.join("_rusu/_scripts").exists());
+}
+
+#[test]
+fn finishes_a_merge_into_a_version_without_scripts() {
+    let world = world();
+    drop_the_scripts(&world);
+    put(&world.project.0, "_rusu/_scripts/tool.py", "tool, tuned\n");
+    commit(&world.project.0, "tune the tool");
+    assert!(open(&world).unwrap().starts_with("an upgrade to 0.3.0 is open"));
+    let workspace = world.project.0.join(rusu::upgrade::WORKSPACE);
+    assert!(!workspace.join("new/_rusu/_scripts").exists());
+    assert_eq!(text(&workspace, "local/_rusu/_scripts/tool.py"), "tool, tuned\n");
+    assert_eq!(rusu::upgrade::finish(&world.project.0), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
+    assert!(!world.project.0.join("_rusu/_scripts").exists());
+    assert_eq!(recorded(&world.project.0), "0.3.0");
+}
+
+#[test]
+fn upgrades_between_two_versions_without_scripts() {
+    let world = world();
+    drop_the_scripts(&world);
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
+    commit(&world.project.0, "upgrade rusu");
+    put(&world.source.0, "engine/docs/MANUAL.md", "one\ntwo\nthree\nfour\nfive\n");
+    commit(&world.source.0, "add a fifth line");
+    git(&world.source.0, &["tag", "v0.4.0"]);
+    assert_eq!(open(&world), Ok("upgraded: 0.3.0 -> 0.4.0".to_string()));
+    assert_eq!(text(&world.project.0, "_rusu/docs/MANUAL.md"), "one\ntwo\nthree\nfour\nfive\n");
+}

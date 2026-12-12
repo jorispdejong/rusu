@@ -165,3 +165,15 @@ fn leaves_a_prompt_the_project_holds_and_names_it() {
     );
     assert_eq!(text(&project.0, "_rusu/prompts/base.md"), "the project's own prompt\n");
 }
+
+#[test]
+fn places_a_version_that_holds_no_scripts_folder() {
+    let source = source();
+    std::fs::remove_dir_all(source.0.join("engine/scripts")).unwrap();
+    commit(&source.0, "v0.3.0");
+    let project = project();
+    let address = source.0.display().to_string();
+    assert_eq!(rusu::init::execute(&project.0, &address), Ok(format!("installed: Rusu 0.3.0 from {address}")));
+    assert_eq!(text(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md"), "unreleased manual\n");
+    assert!(!project.0.join("_rusu/_scripts").exists());
+}

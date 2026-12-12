@@ -4,21 +4,24 @@ use crate::error::Error;
 use crate::files;
 use crate::version::Version;
 
-pub const FOLDERS: [(&str, &str); 2] = [("engine/docs", "_rusu/docs"), ("engine/scripts", "_rusu/_scripts")];
+pub const MANUALS: &str = "engine/docs";
+pub const FOLDERS: [(&str, &str); 2] = [(MANUALS, "_rusu/docs"), ("engine/scripts", "_rusu/_scripts")];
 pub const ROOT: &str = "engine/root";
 pub const PROMPTS: (&str, &str) = ("library/prompts", "_rusu/prompts");
 
 pub fn require(clone: &Path, address: &str, version: Version) -> Result<(), Error> {
-    for (from, _) in FOLDERS {
-        if !clone.join(from).is_dir() {
-            return Err(Error::NoEngine(address.to_string(), version.to_string(), from.to_string()));
-        }
+    if clone.join(MANUALS).is_dir() {
+        return Ok(());
     }
-    Ok(())
+    Err(Error::NoEngine(address.to_string(), version.to_string(), MANUALS.to_string()))
+}
+
+pub fn held(clone: &Path) -> Vec<(&'static str, &'static str)> {
+    FOLDERS.into_iter().filter(|(from, _)| clone.join(from).is_dir()).collect()
 }
 
 pub fn lay_out(clone: &Path, into: &Path) -> Result<(), Error> {
-    for (from, to) in FOLDERS {
+    for (from, to) in held(clone) {
         files::copy_tree(&clone.join(from), &into.join(to))?;
     }
     files::copy_tree(&clone.join(ROOT), into)

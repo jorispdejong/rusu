@@ -14,7 +14,7 @@ Bringing a project that holds Rusu to a newer version belongs to [upgrade.md](up
 
 The command clones the source at the tag of that version into a temporary folder of its own, copies from it, and removes it. The clone keeps the line endings of the source.
 
-- **The engine folders** are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, so each is replaced whole.
+- **The engine folders** are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, so each is replaced whole. A version places the scripts folder only when it holds one.
 - **The root files** are the entry file and the hook files. A project may hold some of its own. An absent one is written. One the project holds with other content is left as it is, and the command names it in what it prints.
 - **The prompts** are every file of `library/prompts/` in the source, and they land in `_rusu/prompts/`. That folder is the project's own, so a prompt is placed as a root file is. An absent one is written, and one the project holds with other content is left and named. No template for a convention is copied, and [library/reach.md](../library/reach.md) says how a project reads one.
 - **The record** is written last, with the source and the version.
@@ -35,4 +35,4 @@ The binary knows where each part of the engine sits in the source and where it l
 
 - The starter files are the project manual a project starts with, the setup manual and the blank root plan. Their source is `starter-files/` at the repository root, which holds the project manual. The command does not place them.
 - A root file the project holds is left for an agent to merge by hand, and no manual says how.
-- The git hooks of the engine are installed by a script that runs through `uv`. The command does not run it.
+- The git hooks of the engine are installed by `rusu hooks install`. The command does not run it.
