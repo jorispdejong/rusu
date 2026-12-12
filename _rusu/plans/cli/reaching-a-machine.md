@@ -2,7 +2,7 @@
 
 ## What & why
 
-The binary lives outside every repository, so a fresh clone and a cloud sandbox start without it. A machine fetches it from the internet, and a binary that is not the published one runs with the rights of whoever installed it.
+The binary lives outside every repository, so a machine that works on a project needs it installed. A machine fetches it from the internet, and a binary that is not the published one runs with the rights of whoever installed it.
 
 Keeping it current belongs to [self-update.md](self-update.md). Building and publishing it belongs to [release.md](release.md).
 
@@ -22,12 +22,12 @@ The newest release is reached through the address GitHub redirects to its latest
 
 `install.ps1` adds the folder to the `PATH` of the user when it is not there. `install.sh` edits no shell file. It prints the folder when the `PATH` lacks it.
 
+A machine that works on a project has `rusu` installed and on its `PATH`. Installing it is a small task, so nothing fetches a missing binary, neither the session-start hook nor any other moment. A git hook that finds no binary says so, as [git/hooks.md](../engine/recursive-planning/git/hooks.md) states.
+
 ## Steps
 
 - [x] The two install scripts
-- [ ] A moment at which a machine without the binary fetches it
 
 ## Open threads
 
-- Whether the session-start hook fetches a missing binary, so a fresh clone and a cloud sandbox need no person or agent to remember.
 - The macOS binary is unsigned, and macOS may refuse to start a downloaded one.
