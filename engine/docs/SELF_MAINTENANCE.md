@@ -1,29 +1,32 @@
 # Self-maintenance
 
-This project uses Rusu. Rusu provides agents a system to work in that scales well. `_rusu/` is everything an agent knows about this project and how to work in it.
+An agent starts every session knowing nothing. In a project that runs on Rusu, the project explains itself. It states what it is, why it is that way and how to work in it. `_rusu/` is that explanation.
 
-At its core, `_rusu/` is a collection of instructions that streamline many agents working in a single project.
+Agents come and go. Each one reads the explanation, does its work and leaves. The agents that read the explanation are the ones that keep it true. So every session leaves the project easier to work in than it found it. The project keeps growing, and no person has to hold it in their head.
 
-Each agent trusts what it reads there. A statement that went false steers every later session wrong, with full confidence. Something the user said that nobody wrote down has to be said again to every agent that follows. No agent keeps a memory of its own, so what is not written in `_rusu/` is lost. Nothing keeps the folder true but the agents that use it.
+Nothing else keeps the explanation true. Each agent trusts what it reads there. A statement that went false steers every later session wrong, with full confidence. Something the user said that nobody wrote down has to be said again to every agent that follows. No agent keeps a memory of its own, so what is not written in `_rusu/` is lost.
 
 You were spawned with a brief. An update is everything you change in `_rusu/` because of that brief, and it can be empty. `AGENTS.md` tells every agent to delegate maintenance. You are the agent it is delegated to, so you make the update yourself. No subagent is spawned for it or for a part of it.
 
 The reader of everything you write is a later agent. It arrives cold. It saw neither the session behind the brief nor the text you replaced.
 
-## How `_rusu/` works
+## How Rusu works in a project
 
 A statement changed in one file changes what an agent does in another. An update made with one file in view breaks something in a file that was never opened.
 
-### How an agent moves through it
+### The two paths through it
+
+An agent is on one of two paths. On the first it works in the project. On the second it maintains `_rusu/`.
 
 - **Every session enters through `AGENTS.md` at the root of the repository.** It sends the agent to `_rusu/PROJECT.md` and to `_rusu/docs/plans/INSTRUCTIONS.md`.
 - **Every other file is read because a file sends an agent to it at a named moment.** `PROJECT.md` names the moment to read each convention. A README in `_rusu/plans/` leads to its children. A manual in `_rusu/docs/` links to another manual with the action that opens it. A statement in a file that no agent is sent to is not read.
+- **Maintenance is the second path.** An agent at work never makes the update itself. It hands what it saw to a subagent, at the moments `AGENTS.md` names, and goes on with its task.
 
 The check is to take the file you are about to edit and name the file that sends an agent to it, with the moment.
 
 ### How it is divided
 
-`_rusu/` has two sides. One side belongs to the project and states what is true of this project. The other side is the engine, which states how Rusu itself works. Each part below comes with the question that sends a statement there, and with the neighbor it is confused with.
+`_rusu/` has two sides. One side belongs to the project and states what is true of this project. The other side is the engine, which states how Rusu itself works. Both sides have the same shape. One file is read in every session, and every other file is read at a named moment. Each part below comes with the question that sends a statement there, and with the neighbor it is confused with.
 
 The project owns these parts.
 

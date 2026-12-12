@@ -112,126 +112,134 @@
 <body>
 <nav class="set"><a href="index.html" aria-current="page">Rusu</a><a href="../engine/recursive-planning/_docs/recursive-planning.html">Recursive planning</a><a href="../engine/project-instructions/_docs/project-manual.html">Project instructions</a><a href="../engine/self-maintenance/_docs/self-maintenance.html">Self-maintenance</a><a href="../install/_docs/install.html">Install</a></nav>
 <h1>Rusu</h1>
-<h2>The project</h2>
-<svg viewBox="0 0 1240 680" role="img" aria-label="The Rusu repository manages itself. It holds a rusu folder like any project does, with its own plans, its own project manual, conventions and prompts, and an installed copy of the engine. Beside that folder sits the product: the source of the engine, the starter files, the library, the binary and the website. The plans in the rusu folder describe each part of the product. The binary installs the engine in the repository's own rusu folder and in a new project in the same way. It places the prompts of the library in a new project too. A new project starts with the project manual from the starter files. The library holds an index, the templates for conventions and the reusable prompts. A template from the library becomes a convention of the Rusu repository or of a new project. The source of the entry file and the hooks is a folder inside the engine that mirrors the repository root.">
+<h2>The parts of Rusu in a project</h2>
+<svg viewBox="0 0 1560 930" role="img" aria-label="One repository that runs on Rusu, drawn from the bottom up. The rusu folder holds instructions on the left and plans on the right. The instructions are three layers stacked on one another, and every layer has the same shape: one file that is read in every session, and files beside it that are read when they apply. The bottom layer is the engine, for every project. The middle layer is the project instructions, for this project: PROJECT.md is read in every session and the conventions are read when they apply. The top layer is the user instructions, for one developer on one machine, drawn dashed. A layer fills in what the layer below it leaves open, as a command that differs per machine is left open by the project and filled in by the user. An agent arrives cold and enters through AGENTS.md at the root. It is sent straight up to PROJECT.md and on to the user instructions, and it branches off to the plans manual of the engine, which leads into the plans. Together the layers say how the work is done, inside the repository and outside it. The plans say what each part is and why. Working and maintaining are two paths. The agent works in the repository. At a moment to maintain, when something is told, caused or found, it hands a brief to a subagent and goes on working. The subagent follows the self-maintenance manual, and it writes to any part of the folder.">
     <defs>
-        <marker id="a-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
-        </marker>
-        <marker id="a-walk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--agent)"/>
-        </marker>
-        <marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--person)"/>
-        </marker>
-        <marker id="a-project" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--project-line)"/>
-        </marker>
-        <marker id="a-mold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--mold)"/>
-        </marker>
-        <marker id="a-defaults" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--defaults-line)"/>
-        </marker>
+        <marker id="a-conv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--defaults-line)"/></marker>
+        <marker id="a-project" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--project-line)"/></marker>
+        <marker id="a-walk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--agent)"/></marker>
+        <marker id="a-mold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mold)"/></marker>
+        <marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--person)"/></marker>
     </defs>
 
-    <rect class="frame" x="20" y="40" width="760" height="610" rx="14"/>
-    <text class="h" x="36" y="30">rusu repository</text>
+    <rect class="frame" x="40" y="54" width="230" height="80" rx="14"/><text class="h" x="56" y="40">outside</text>
+    <rect class="node" x="56" y="80" width="94" height="28" rx="5"/><rect class="node" x="160" y="80" width="94" height="28" rx="5"/>
 
-    <rect class="panel" x="40" y="70" width="300" height="500" rx="10"/>
-    <text class="h" x="56" y="100">_rusu/</text>
-    <text class="s" x="56" y="120">runs this repository</text>
+    <rect class="frame" x="320" y="54" width="930" height="846" rx="14"/><text class="h" x="336" y="40">repository</text>
+    <rect class="node" x="340" y="92" width="160" height="30" rx="5"/>
+    <rect class="node" x="520" y="92" width="160" height="30" rx="5"/>
+    <rect class="node" x="700" y="92" width="160" height="30" rx="5"/>
+    <rect class="node" x="880" y="92" width="160" height="30" rx="5"/>
+    <rect class="node" x="1060" y="92" width="160" height="30" rx="5"/>
 
-    <rect class="g-project" x="56" y="134" width="268" height="150" rx="8"/>
-    <text class="band" x="70" y="158">plans/</text>
-    <path class="edge" d="M142 218 L200 169 M142 218 L200 189 M142 218 L200 209 M142 218 L200 229 M142 218 L200 249 M142 218 L200 269"/>
-    <rect class="project" x="72" y="207" width="70" height="22" rx="5"/><text class="s" x="82" y="223">rusu</text>
-    <rect class="project" x="200" y="160" width="110" height="18" rx="5"/><text class="s" x="210" y="173">engine</text>
-    <rect class="project" x="200" y="180" width="110" height="18" rx="5"/><text class="s" x="210" y="193">library</text>
-    <rect class="project" x="200" y="200" width="110" height="18" rx="5"/><text class="s" x="210" y="213">install</text>
-    <rect class="project" x="200" y="220" width="110" height="18" rx="5"/><text class="s" x="210" y="233">cli</text>
-    <rect class="project" x="200" y="240" width="110" height="18" rx="5"/><text class="s" x="210" y="253">website</text>
-    <rect class="project" x="200" y="260" width="110" height="18" rx="5"/><text class="s" x="210" y="273">docs</text>
+    <rect class="panel" x="340" y="190" width="880" height="630" rx="12"/><text class="h" x="360" y="224">_rusu</text>
 
-    <rect class="g-defaults" x="56" y="328" width="268" height="68" rx="8"/>
-    <text class="band" x="70" y="350">conventions/</text>
-    <rect class="defaults" x="56" y="296" width="268" height="24" rx="5"/><text class="t" x="70" y="313">PROJECT.md</text>
-    <rect class="defaults" x="196" y="362" width="116" height="24" rx="5"/><text class="t" x="206" y="379">python.md</text>
-    <rect class="defaults" x="68" y="362" width="120" height="24" rx="5"/><text class="t" x="78" y="379">linear.md</text>
+    <rect x="380" y="290" width="420" height="100" rx="10" style="fill:none;stroke:var(--person);stroke-width:1.5;stroke-dasharray:5 5"/>
+    <text class="band" x="610" y="314">user instructions</text><text class="s" x="610" y="332">one developer, one machine</text>
+    <rect x="396" y="318" width="170" height="54" rx="6" style="fill:none;stroke:var(--person);stroke-width:1.5;stroke-dasharray:5 5"/>
+    <rect x="610" y="346" width="80" height="26" rx="5" style="fill:none;stroke:var(--person);stroke-width:1.5;stroke-dasharray:5 5"/><rect x="700" y="346" width="80" height="26" rx="5" style="fill:none;stroke:var(--person);stroke-width:1.5;stroke-dasharray:5 5"/>
+    <rect x="500" y="344" width="56" height="20" rx="4" style="fill:var(--person);stroke:none"/>
 
-    <rect class="defaults" x="56" y="404" width="268" height="24" rx="5"/><text class="t" x="70" y="421">prompts/</text>
+    <rect class="g-defaults" x="380" y="420" width="420" height="240" rx="10"/>
+    <text class="band" x="610" y="446">project instructions</text><text class="s" x="610" y="464">this project</text>
+    <rect class="defaults" x="396" y="500" width="170" height="80" rx="6"/><text class="t c" x="481" y="556">PROJECT.md</text>
+    <rect x="500" y="508" width="56" height="20" rx="4" style="fill:var(--panel);stroke:var(--person);stroke-width:1.5;stroke-dasharray:4 3"/>
+    <rect class="defaults" x="610" y="486" width="80" height="26" rx="5"/><rect class="defaults" x="700" y="486" width="80" height="26" rx="5"/>
+    <rect class="defaults" x="610" y="527" width="80" height="26" rx="5"/><rect class="defaults" x="700" y="527" width="80" height="26" rx="5"/>
+    <rect class="defaults" x="610" y="568" width="80" height="26" rx="5"/><rect class="defaults" x="700" y="568" width="80" height="26" rx="5"/>
+    <text class="s c" x="695" y="622">conventions</text>
 
-    <rect class="core" x="56" y="436" width="268" height="118" rx="8"/>
-    <text class="band" x="70" y="462">docs/</text><text class="band" x="70" y="488">_scripts/</text>
-    <text class="s" x="70" y="514">engine, installed</text>
+    <rect class="g-core" x="590" y="710" width="610" height="90" rx="10"/>
+    <text class="band" x="606" y="734">engine</text><text class="s" x="1184" y="734" style="text-anchor:end">every project</text>
+    <a href="../engine/recursive-planning/_docs/recursive-planning.html"><rect class="core" x="606" y="746" width="150" height="30" rx="5"/><text class="t c" x="681" y="766">plans manual</text></a>
+    <a href="../engine/self-maintenance/_docs/self-maintenance.html"><rect class="core" x="1018" y="746" width="158" height="30" rx="5"/><text class="t" x="1030" y="766">self-maintenance</text></a>
 
-    <text class="s" x="450" y="100">the product</text>
+    <rect class="g-project" x="830" y="290" width="370" height="370" rx="10"/><text class="band" x="1184" y="316" style="text-anchor:end">plans</text>
+    <path class="edge" d="M1015 416 L915 460 M1015 416 L1015 460 M1015 416 L1115 460 M1015 486 L965 530 M1015 486 L1065 530"/>
+    <rect class="project" x="985" y="390" width="60" height="26" rx="6"/>
+    <rect class="project" x="885" y="460" width="60" height="26" rx="6"/>
+    <rect class="project" x="985" y="460" width="60" height="26" rx="6"/>
+    <rect class="project" x="1085" y="460" width="60" height="26" rx="6"/>
+    <rect class="project" x="935" y="530" width="60" height="26" rx="6"/>
+    <rect class="project" x="1035" y="530" width="60" height="26" rx="6"/>
 
-    <rect class="g-core" x="450" y="110" width="310" height="192" rx="8"/>
-    <text class="band" x="466" y="134">engine/</text>
-    <a href="../engine/recursive-planning/_docs/recursive-planning.html"><rect class="core" x="466" y="144" width="278" height="32" rx="6"/><text class="band c" x="605" y="165">recursive planning</text></a>
-    <a href="../engine/project-instructions/_docs/project-manual.html"><rect class="core" x="466" y="182" width="278" height="32" rx="6"/><text class="band c" x="605" y="203">project instructions</text></a>
-    <a href="../engine/self-maintenance/_docs/self-maintenance.html"><rect class="core" x="466" y="220" width="278" height="32" rx="6"/><text class="band c" x="605" y="241">self-maintenance</text></a>
-    <rect class="core" x="466" y="260" width="278" height="30" rx="6"/><text class="t" x="476" y="280">root/  AGENTS.md, hooks</text>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M400 290 C 400 200, 155 260, 155 140"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M440 290 C 440 200, 420 190, 420 128"/>
+    <path style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-conv)" d="M600 290 L600 128"/>
+    <path class="covers" d="M915 460 C 915 280, 780 250, 780 128"/>
+    <path class="covers" d="M1015 390 C 1015 260, 960 230, 960 128"/>
+    <path class="covers" d="M1115 460 C 1115 300, 1140 250, 1140 128"/>
+    <text class="lbl-p" x="450" y="170" style="fill:var(--defaults-line)">how the work is done</text>
+    <text class="lbl-p" x="810" y="170">what it is, and why</text>
 
-    <a href="../engine/project-instructions/_docs/project-manual.html"><rect class="g-defaults" x="450" y="314" width="310" height="34" rx="8"/><text class="band" x="466" y="336">starter-files/</text></a>
-    <text class="t" x="610" y="336">PROJECT.md</text>
+    <path class="ask" d="M528 364 L528 502"/><text class="lbl-t" x="538" y="410">per machine</text>
 
-    <a href="../engine/project-instructions/_docs/conventions.html"><rect class="g-defaults" x="450" y="360" width="310" height="126" rx="8"/><text class="band" x="466" y="384">library/</text></a>
-    <rect class="node" x="466" y="394" width="278" height="24" rx="5"/><text class="t" x="476" y="411">index.toml</text>
-    <rect class="defaults" x="466" y="424" width="278" height="24" rx="5"/><text class="t" x="476" y="441">conventions/  python-fastapi.md</text>
-    <rect class="defaults" x="466" y="454" width="278" height="24" rx="5"/><text class="t" x="476" y="471">prompts/  present-to-me.md</text>
+    <circle class="dev" cx="155" cy="862" r="44"/><text class="t c" x="155" y="859">agent</text><text class="s c" x="155" y="876">arrives cold</text>
+    <path class="walk" d="M199 862 L390 862"/><text class="lbl-a" x="270" y="850">enters</text>
+    <rect class="dev" x="396" y="842" width="170" height="40" rx="8"/><text class="band c" x="481" y="867">AGENTS.md</text>
+    <path class="walk" d="M481 842 L481 586"/>
+    <path class="walk" d="M481 761 L600 761"/>
+    <circle cx="481" cy="761" r="4" style="fill:var(--agent)"/>
+    <path class="walk" d="M481 500 L481 378"/>
+    <path class="walk" d="M681 746 C 681 690, 900 720, 900 666"/>
+    <text class="lbl-a" x="471" y="682" style="text-anchor:end">every session</text>
+    <path class="walk" style="stroke-width:1.5" d="M566 540 L604 501"/><path class="walk" style="stroke-width:1.5" d="M566 540 L604 540"/><path class="walk" style="stroke-width:1.5" d="M566 540 L604 579"/>
+    <path class="walk" style="stroke-width:1.5;stroke-dasharray:4 4" d="M566 352 L604 358"/>
+    <text class="lbl-a c" x="695" y="644">when it applies</text>
 
-    <rect class="node" x="450" y="496" width="310" height="32" rx="8"/><text class="band" x="466" y="517">cli/</text><text class="s" x="520" y="517">the rusu binary</text>
-    <rect class="gone" x="450" y="536" width="310" height="32" rx="8"/><text class="band" x="466" y="557">website/</text>
+    <circle class="dev" cx="1405" cy="107" r="44"/><text class="t c" x="1405" y="104">agent</text><text class="s c" x="1405" y="121">at work</text>
+    <path class="walk" d="M1361 107 L1226 107"/><text class="lbl-a" x="1270" y="95">works</text>
+    <path class="mold" d="M1405 151 L1405 204"/>
+    <rect class="node" x="1290" y="210" width="230" height="70" rx="8" style="stroke:var(--mold)"/>
+    <text class="band c" x="1405" y="240">a moment to maintain</text>
+    <text class="s c" x="1405" y="262">told, caused or found</text>
+    <path class="mold" d="M1405 280 L1405 468"/><text class="lbl-m" x="1417" y="380">a brief</text>
+    <circle cx="1405" cy="520" r="46" style="fill:var(--panel);stroke:var(--mold);stroke-width:2"/><text class="t c" x="1405" y="517">subagent</text><text class="s c" x="1405" y="534">arrives cold</text>
+    <path style="fill:none;stroke:var(--mold);stroke-width:2.5" d="M1226 290 L1236 290 L1236 800 L1226 800"/>
+    <path class="mold" d="M1359 520 L1242 520"/><text class="lbl-m" x="1272" y="508">writes</text>
+    <path class="mold" d="M1372 553 C 1300 620, 1320 761, 1182 761"/><text class="lbl-m" x="1262" y="790">follows</text>
+</svg>
 
-    <rect class="root" x="40" y="590" width="720" height="40" rx="10"/>
-    <text class="t" x="56" y="615">AGENTS.md   .claude/   .codex/</text>
+<h2>The loop over sessions</h2>
+<svg viewBox="0 0 1240 460" role="img" aria-label="Three sessions in a row, each with its own agent. Every agent arrives cold and knows nothing of the session before it. It reads the rusu folder as the agent before it left it, and that is its use of the folder. It works in the repository, and the project grows with every session. Before it stops it writes back what its work changed and what the developer said that holds beyond the session, and that is its maintenance of the folder. The folder it leaves is the folder the next agent reads. One agent holds both roles, and nobody else keeps the folder.">
+    <defs>
+        <marker id="a-walk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--agent)"/></marker>
+        <marker id="a-person" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--person)"/></marker>
+    </defs>
+    <text class="s c" x="330" y="40">session</text><text class="s c" x="620" y="40">next session</text><text class="s c" x="910" y="40">the session after</text>
 
-    <path class="covers" d="M310 170 C 370 170, 380 130, 444 130"/>
-    <path class="covers" d="M310 194 C 390 194, 370 372, 444 372"/>
-    <path class="covers" d="M310 218 C 410 218, 360 504, 444 504"/>
-    <path class="covers" d="M310 242 C 400 242, 370 516, 444 516"/>
-    <path class="covers" d="M310 266 C 390 266, 380 552, 444 552"/>
-    <text class="lbl-p" x="356" y="136">describes</text>
+    <circle class="dev" cx="330" cy="110" r="44"/><text class="t c" x="330" y="107">agent</text><text class="s c" x="330" y="124">arrives cold</text>
+    <circle class="dev" cx="620" cy="110" r="44"/><text class="t c" x="620" y="107">agent</text><text class="s c" x="620" y="124">arrives cold</text>
+    <circle class="dev" cx="910" cy="110" r="44"/><text class="t c" x="910" y="107">agent</text><text class="s c" x="910" y="124">arrives cold</text>
 
-    <path class="copy" d="M450 522 C 400 522, 390 496, 330 496"/>
-    <text class="lbl" x="346" y="540">installs</text>
-    <path d="M450 436 C 400 436, 380 374, 318 374" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-defaults)"/>
+    <rect class="panel" x="120" y="250" width="130" height="50" rx="8"/><text class="h c" x="185" y="281">_rusu</text>
+    <rect class="panel" x="410" y="250" width="130" height="50" rx="8"/><text class="h c" x="475" y="281">_rusu</text>
+    <rect class="panel" x="700" y="250" width="130" height="50" rx="8"/><text class="h c" x="765" y="281">_rusu</text>
+    <rect class="panel" x="990" y="250" width="130" height="50" rx="8"/><text class="h c" x="1055" y="281">_rusu</text>
 
-    <rect class="frame" x="850" y="40" width="370" height="610" rx="14"/>
-    <text class="h" x="866" y="30">a new project</text>
+    <path class="ask" d="M205 250 C 220 190, 260 150, 290 134"/>
+    <path class="walk" d="M370 134 C 400 150, 440 190, 455 244"/>
+    <path class="ask" d="M495 250 C 510 190, 550 150, 580 134"/>
+    <path class="walk" d="M660 134 C 690 150, 730 190, 745 244"/>
+    <path class="ask" d="M785 250 C 800 190, 840 150, 870 134"/>
+    <path class="walk" d="M950 134 C 980 150, 1020 190, 1035 244"/>
 
-    <rect class="root" x="870" y="70" width="330" height="70" rx="10"/>
-    <text class="t" x="886" y="110">the rest of the repository</text>
+    <text class="lbl-t" x="274" y="100" style="text-anchor:end">reads it</text><text class="lbl-a" x="386" y="100">leaves it true</text>
+    <text class="lbl-t" x="564" y="100" style="text-anchor:end">reads it</text><text class="lbl-a" x="676" y="100">leaves it true</text>
+    <text class="lbl-t" x="854" y="100" style="text-anchor:end">reads it</text><text class="lbl-a" x="966" y="100">leaves it true</text>
 
-    <rect class="panel" x="870" y="160" width="330" height="410" rx="10"/>
-    <text class="h" x="886" y="190">_rusu/</text>
-    <text class="s" x="886" y="208">runs that project</text>
+    <rect class="root" x="120" y="306" width="130" height="18" rx="5"/><text class="s c" x="185" y="319.5">the project</text>
+    <rect class="root" x="410" y="306" width="130" height="32" rx="5"/><text class="s c" x="475" y="326.5">the project</text>
+    <rect class="root" x="700" y="306" width="130" height="46" rx="5"/><text class="s c" x="765" y="333.5">the project</text>
+    <rect class="root" x="990" y="306" width="130" height="60" rx="5"/><text class="s c" x="1055" y="340.5">the project</text>
+    <text class="s c" x="185" y="392">as the last agent left it</text>
+    <text class="s c" x="475" y="392">what the next agent reads</text>
+    <text class="s c" x="765" y="392">what the next agent reads</text>
+    <text class="s c" x="1055" y="392">and so on</text>
 
-    <rect class="g-project" x="886" y="220" width="298" height="64" rx="8"/>
-    <text class="band" x="900" y="257">plans/</text>
-
-    <rect class="g-defaults" x="886" y="328" width="298" height="68" rx="8"/>
-    <text class="band" x="900" y="350">conventions/</text>
-    <rect class="gone" x="898" y="362" width="274" height="24" rx="5"/>
-    <rect class="defaults" x="886" y="296" width="298" height="24" rx="5"/><text class="t" x="900" y="313">PROJECT.md</text>
-
-    <rect class="defaults" x="886" y="404" width="298" height="24" rx="5"/><text class="t" x="900" y="421">prompts/</text>
-
-    <rect class="core" x="886" y="436" width="298" height="118" rx="8"/>
-    <text class="band" x="900" y="462">docs/</text><text class="band" x="900" y="488">_scripts/</text>
-    <text class="s" x="900" y="514">engine, installed</text>
-
-    <rect class="root" x="870" y="590" width="330" height="40" rx="10"/>
-    <text class="t" x="886" y="615">AGENTS.md  .claude/  .codex/</text>
-
-    <path d="M760 331 C 820 331, 820 308, 880 308" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-defaults)"/>
-    <text class="s" x="776" y="298" style="fill:var(--defaults-line);font-weight:700">starts with</text>
-    <path d="M760 436 C 830 436, 820 374, 892 374" style="fill:none;stroke:var(--defaults-line);stroke-width:2.5;marker-end:url(#a-defaults)"/>
-    <text class="s" x="772" y="460" style="fill:var(--defaults-line);font-weight:700">template</text>
-    <path class="copy" d="M760 512 C 820 512, 810 480, 880 480"/>
-    <text class="lbl" x="790" y="536">installs</text>
+    <text class="lbl-t" x="430" y="436">reading is the use</text>
+    <text class="lbl-a" x="620" y="436">writing is the maintenance</text>
+    <text class="s" x="850" y="436">one agent does both</text>
 </svg>
 
 </body>

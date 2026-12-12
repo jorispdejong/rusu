@@ -34,4 +34,4 @@ No open threads yet.
 # Supporting docs
 
 - To see what every session reads and what the project manual holds, open [project-manual.html](_docs/project-manual.html) in a browser.
-- To see where the conventions sit beside the plans and the engine, how an agent finds one and where one comes from, open [conventions.html](_docs/conventions.html) in a browser.
+- To see how an agent finds a convention, where one comes from and how the set changes with the stack, open [conventions.html](_docs/conventions.html) in a browser.
