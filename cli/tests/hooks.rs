@@ -417,7 +417,10 @@ mod scripts {
             }
             repo.write("_rusu/project.toml", "");
             repo.commit("base");
-            let path = stub_bin(&repo, &format!("#!/bin/sh\ntouch \"{FORMATTING_STARTED}\"\nsleep \"${{STUB_FORMAT_DELAY:-0}}\"\n"));
+            let path = stub_bin(
+                &repo,
+                &format!("#!/bin/sh\n[ \"$2\" = check ] && exit 0\ntouch \"{FORMATTING_STARTED}\"\nsleep \"${{STUB_FORMAT_DELAY:-0}}\"\n"),
+            );
             let hooked = Hooked { repo, path };
             hooked.place_hook();
             hooked
@@ -783,6 +786,94 @@ mod without_the_binary {
         let output = commit(&repo);
         assert!(output.status.success());
         assert!(stderr(&output).contains("post-commit: rusu is not on PATH, so drift is not checked."), "{}", stderr(&output));
+        assert_ne!(repo.head(), before);
+    }
+}
+
+#[test]
+fn check_passes_on_the_hooks_this_command_wrote_and_on_a_clone_without_hooks() {
+    let repo = Repo::new();
+    let _ = std::fs::remove_dir_all(hooks_dir(&repo));
+    assert_eq!(repo.run(&["hooks", "check"]), Ok(String::new()));
+    repo.run(&["hooks", "install"]).unwrap();
+    assert_eq!(repo.run(&["hooks", "check"]), Ok(String::new()));
+    plant(&repo, "pre-commit", &install::PRE_COMMIT.replace('\n', "\r\n"));
+    assert_eq!(repo.run(&["hooks", "check"]), Ok(String::new()));
+    assert_eq!(repo.run(&["hooks", "check", "extra"]), Err(Error::Usage(rusu::hooks::check::USAGE.to_string())));
+}
+
+#[test]
+fn check_names_a_hook_of_rusu_that_differs_from_the_one_this_command_carries() {
+    let repo = Repo::new();
+    repo.run(&["hooks", "install"]).unwrap();
+    plant(&repo, "post-commit", "#!/bin/sh\nhook_marker=\"rusu-post-commit-hook\"\nuv run run_coverage\n");
+    assert_eq!(
+        refusal(repo.run(&["hooks", "check"])),
+        "the post-commit hook of this clone is not the one this command carries: run `rusu hooks install`"
+    );
+    plant(&repo, "pre-commit", "#!/bin/sh\nhook_marker=\"rusu-pre-commit-hook\"\n");
+    assert_eq!(
+        refusal(repo.run(&["hooks", "check"])),
+        "the pre-commit and post-commit hooks of this clone are not the ones this command carries: run `rusu hooks install`"
+    );
+    repo.run(&["hooks", "install"]).unwrap();
+    assert_eq!(repo.run(&["hooks", "check"]), Ok(String::new()));
+}
+
+#[test]
+fn check_leaves_out_a_hook_that_is_not_of_rusu() {
+    let repo = Repo::new();
+    plant(&repo, "pre-commit", "#!/bin/sh\necho the project's own hook\n");
+    assert_eq!(repo.run(&["hooks", "check"]), Ok(String::new()));
+}
+
+#[cfg(unix)]
+mod with_a_stale_hook {
+    use std::os::unix::fs::PermissionsExt;
+    use std::path::Path;
+    use std::process::Command;
+
+    use rusu::hooks::install;
+
+    use super::support::{stderr, Repo};
+
+    fn place(repo: &Repo, name: &str, source: &str) {
+        let hooks = repo.path(".git/hooks");
+        std::fs::create_dir_all(&hooks).unwrap();
+        std::fs::write(hooks.join(name), source).unwrap();
+        std::fs::set_permissions(hooks.join(name), std::fs::Permissions::from_mode(0o755)).unwrap();
+    }
+
+    #[test]
+    fn a_commit_is_aborted_until_the_hooks_are_written_again() {
+        let repo = Repo::new();
+        place(&repo, "pre-commit", install::PRE_COMMIT);
+        place(&repo, "post-commit", "#!/bin/sh\nhook_marker=\"rusu-post-commit-hook\"\nexit 0\n");
+        repo.write("src/a.py", "a");
+        repo.git(&["add", "src/a.py"]);
+        let before = repo.head();
+        let binary_dir = Path::new(env!("CARGO_BIN_EXE_rusu")).parent().unwrap();
+        let path = format!("{}:{}", binary_dir.display(), std::env::var("PATH").unwrap());
+        let commit = || {
+            Command::new("git")
+                .args(["commit", "--quiet", "-m", "change"])
+                .current_dir(&repo.root)
+                .env("PATH", &path)
+                .env_remove("GIT_DIR")
+                .env_remove("GIT_WORK_TREE")
+                .env_remove("GIT_INDEX_FILE")
+                .output()
+                .unwrap()
+        };
+        let refused = commit();
+        assert!(!refused.status.success());
+        assert_eq!(
+            stderr(&refused),
+            "rusu: the post-commit hook of this clone is not the one this command carries: run `rusu hooks install`\n"
+        );
+        assert_eq!(repo.head(), before);
+        assert!(repo.binary("", &["hooks", "install"]).output().unwrap().status.success());
+        assert!(commit().status.success());
         assert_ne!(repo.head(), before);
     }
 }

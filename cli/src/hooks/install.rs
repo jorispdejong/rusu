@@ -65,7 +65,7 @@ pub fn install_one(hook: &Hook, destination: &Path) -> Result<String, Error> {
     Ok(format!("installed {} hook -> {}", hook.name, destination.display()))
 }
 
-fn hooks_dir(root: &Path) -> Result<PathBuf, Error> {
+pub fn hooks_dir(root: &Path) -> Result<PathBuf, Error> {
     let mut command = Command::new("git");
     command.args(["rev-parse", "--git-path", "hooks"]).current_dir(root);
     for variable in git::HOOK_PINNED_VARIABLES {
