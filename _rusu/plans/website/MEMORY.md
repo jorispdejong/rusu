@@ -43,3 +43,6 @@ The home page offers Install and Docs both in the hero and in the header. In the
 ## The footer is one row
 
 The footer is one row with the logo of the header, Install, Docs and a GitHub icon. **Why:** the user asked to remove the columns Commands and Library and the address `github.com/jorispdejong/rusu`, and wanted GitHub as "an icon somewhere". The user called an older logo in the footer "old". **Mistake it prevents:** adding columns of links to the footer, writing out the address of the repository, or placing a logo in the footer other than the one in the header.
+## The merged story hero grows in scale after its ladder
+
+After the last form of its ladder, the mark of the merged story grows by layers that zoom the view out, and this growth in scale is the strong part of its story. **Why:** the user asked for the growth in scale to be the strong part of the story. **Mistake it prevents:** shrinking the layered mark so it keeps one size on the page, or toning the growth down to a few layers behind the bloom.
