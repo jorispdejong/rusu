@@ -38,7 +38,7 @@ One agent adds a retry to the file upload. Another adds a size limit to it. They
 
 Without the plan, nobody would have checked whether the retry and the size limit work together. The conflict in the plan makes someone check. So a conflict in a plan file is normal, and it is never avoided by keeping agents out of each other's plan folders. Whoever merges resolves it, following [MERGE.md](MERGE.md).
 
-Two agents that stamp plans in one folder both write its `coverage.json`, and git reports a conflict on that file too. The file is generated. The scripts write it again after the merge, and nobody edits it by hand.
+Two agents that stamp plans in one folder both write its `coverage.json`, and git reports a conflict on that file too. The file is generated. The commands write it again after the merge, and nobody edits it by hand.
 
 ## The project's own flow
 
@@ -53,6 +53,5 @@ Which branch the work happens on, who merges it and when it is pushed are the pr
 
 These are local to a clone and are done once in each.
 
-- **Install the hooks.** Run `uv run install_hook` from `_rusu/_scripts/`. Until it runs, the clone has no staged-file rules and no drift detection. Run it again whenever the hook sources change, because nothing else updates an installed hook.
-- **Create the Python environments in this clone.** A `.venv` records the folder it was created in. One that arrived by copying a clone runs the source clone's interpreter. Delete every copied `.venv`, and `uv run` creates a fresh one on first use.
+- **Install the hooks.** Run `rusu hooks install`. Until it runs, the clone has no staged-file rules and no drift detection. The binary carries the hooks, so run it again after `rusu self update`. A commit is aborted and names this command while a hook of the clone differs from the one the binary carries. Nothing else updates an installed hook.
 - **Give the clone push access** to the remote, when the project has one.

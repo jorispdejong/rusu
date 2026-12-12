@@ -8,15 +8,15 @@ A request maps to a set of places, and the set usually has one member. A cross-c
 
 ## 1. Place
 
-**Search coverage for candidate plans.** Run this from `_rusu/_scripts/`.
+**Search coverage for candidate plans.**
 
 ```
-uv run find_plans <term...> [--under <folder>] [--limit N]
+rusu plans find <term...> [--under <folder>] [--limit N]
 ```
 
-It searches every `coverage.json` for plans whose covered files match the terms. It prints them ranked by overlap, each with its plan path and the matching files. Take the terms from the request, such as `find_plans upload cancel`. The command is read-only.
+It searches every `coverage.json` for plans whose covered files match the terms. It prints them ranked by overlap, each with its plan path and the matching files. Take the terms from the request, such as `rusu plans find upload cancel`. The command is read-only.
 
-**Search the plan prose too.** `find_plans` matches file paths only. A request is phrased in the language of the concern, and a plan often describes its concern in words its file names do not echo. A plan that is the work itself has no coverage at all. So also search the `.md` files under `_rusu/plans/` for the same terms. A term that matches neither paths nor prose signals that this part of the request may be new.
+**Search the plan prose too.** `rusu plans find` matches file paths only. A request is phrased in the language of the concern, and a plan often describes its concern in words its file names do not echo. A plan that is the work itself has no coverage at all. So also search the `.md` files under `_rusu/plans/` for the same terms. A term that matches neither paths nor prose signals that this part of the request may be new.
 
 **Confirm a candidate by reading concerns.** The candidates say where to look. For the top candidate, read its What & why, and walk up through its ancestors until you reach the lowest plan whose concern contains the request. That plan is a place. Walk one level down when a child fits more tightly. Concerns decide this and cursors do not, because a request can belong under a plan nobody is working.
 

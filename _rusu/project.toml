@@ -1,5 +1,5 @@
 [[staged]]
 name = "rustfmt (cli)"
 under = "cli"
-files = '\.rs$'
+files = '*.rs'
 run = ["rustfmt", "--edition", "2021", "--config-path", "cli/rustfmt.toml", "--"]

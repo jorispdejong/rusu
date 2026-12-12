@@ -24,7 +24,7 @@ The workspace also holds a diff for each side. A diff says what changed, and its
 - **The source's diff** runs from `old/` to `new/`. It is `source.diff`, and its commits are in `source-commits.txt`.
 - **The project's diff** runs from `old/` to `local/`. It is `project.diff`, and its commits are in `project-commits.txt`. They come in two groups. One holds the commits since the last upgrade of the project. The other holds the commits from before it, which say why the project made an edit it already carried then.
 
-The engine is the folders `_rusu/docs/` and `_rusu/_scripts/`, and the files at the root of the project that came with it. A root file is part of an upgrade only when the source changed it between the two versions. A hook file such as `.claude/settings.json` holds the project's own entries beside the engine's, so compared whole it always differs. The copies in the workspace hold only the root files the source changed. Every other root file stays as the project holds it.
+The engine is the folder `_rusu/docs/` and the files at the root of the project that came with it. An older version also holds scripts in `_rusu/_scripts/`. The commands of the `rusu` binary took their place. A merge into a version without that folder carries over no edit the project made to a script, and the upgrade removes the scripts. A root file is part of an upgrade only when the source changed it between the two versions. A hook file such as `.claude/settings.json` holds the project's own entries beside the engine's, so compared whole it always differs. The copies in the workspace hold only the root files the source changed. Every other root file stays as the project holds it.
 
 The project's copy of the engine is not written while an upgrade is open. The merge is made against `local/`, and a change to the copy after the upgrade opened is missing from it. You follow the copy as it is while you work. `rusu upgrade --finish` refuses when that copy changed after the upgrade opened. Then `rusu upgrade --abort` followed by `rusu upgrade` opens the upgrade again, against the changed copy. That drops what `merged/` holds, and whether to do it is your call.
 
@@ -38,7 +38,6 @@ The merged engine is the new version plus what the project carries. These hold f
 - **A clear preference of the user is kept.** An edit the project made on purpose says how its user wants to work. Its intent is kept, and its text is rewritten to fit the new version. The source wins only where the edit would break something the new version relies on. Whether an edit is such a preference is yours to judge.
 - **An edit lands everywhere it reaches.** A term the project renamed is renamed in every file of the new version that uses it, also in a file that is new.
 - **The merged text keeps no trace of the merge.** It reads as one engine. "Merged from the local copy" and "kept from 0.3.0" are history, and a manual states what is true.
-- **The tests of the merged scripts pass.** They run with `uv run pytest` from `_rusu/.upgrade/merged/_rusu/_scripts/`.
 
 How you go through the files, and in which order, is your call.
 
@@ -61,6 +60,7 @@ An answer in the user's own words is yours to interpret. The question is asked a
 
 - **`rusu upgrade --finish` ends the upgrade.** It swaps the merged engine into the project, writes the new version into `_rusu/rusu.toml`, and removes the workspace. A swap that stopped halfway is completed by running the command again.
 - **The swap and the record are one commit.** No command commits, so you make it after `rusu upgrade --finish`. Where the project's own rules say when a commit is made, those rules hold. The commit that changes `_rusu/rusu.toml` marks the point at which the project was upgraded. A later upgrade splits the project's commits at that point.
+- **The hooks of the clone are written again.** Run `rusu hooks install` after `rusu upgrade --finish`. An installed hook is a copy, and a hook from an older version calls scripts the upgrade removed, so every commit fails until it is replaced. Every other clone of the project runs the command once too.
 - **The user is told what was kept and what was replaced.** The account is plain and short, and it names an edit by what it does for the user and not by its file.
 - **A session that ends before the merge is done leaves the workspace as it is.** `merged/` holds the work so far. `rusu upgrade` then points the next agent at this file, and that agent goes on from `merged/`.
 - **`rusu upgrade --abort` drops the upgrade.** It removes the workspace and leaves the project's copy of the engine as it is. It is for a user who wants to stop. It refuses while a swap is under way.

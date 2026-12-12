@@ -191,7 +191,7 @@ A plan describes code, and code changes. The moment it does, the plan may be wro
 
 A flag is only as precise as the code is modular. A file that holds several concerns flags every plan that covers it, on every edit. When drift reveals such a file, split it.
 
-1. **`coverage.json` is generated and never hand-edited.** The scripts `add_to_coverage` and `remove_from_coverage` write it, and nothing else does.
+1. **`coverage.json` is generated and never hand-edited.** The commands `rusu coverage add` and `rusu coverage remove` write it, and nothing else does.
 2. **Coverage is stamped last, after the commit.** A stamp records the state at `HEAD`, so a file is committed before it is stamped.
 3. **A plan never lists its own files.** Which files realize a plan is coverage's job.
 4. **A fact lives in the plan whose coverage holds the code that carries it.** Other plans link to that plan instead of restating the fact.
@@ -212,7 +212,7 @@ At the very bottom are the code files. They are the raw implementation and the f
 
 Some plans describe no code. The plan `.md` file is then the artifact, such as the research, the design or the argued position. Nothing verifies it but its sources.
 
-It has no entry in a `coverage.json`, so it is never stamped and never appears in `DRIFT.md`. `find_plans` reads coverage and does not find it, so search the plan prose instead.
+It has no entry in a `coverage.json`, so it is never stamped and never appears in `DRIFT.md`. `rusu plans find` reads coverage and does not find it, so search the plan prose instead.
 
 - **Facts are sourced, inference is marked, and assumptions stay visible.** A reader never has to guess which one a sentence is.
 - **The plan's `_docs/` folder holds the sources it reasons from, and never its conclusions.** A plan that kept its conclusions there would cite itself as evidence.
@@ -270,7 +270,7 @@ Drift comes before the request, as [The `DRIFT.md`](#the-driftmd) states.
 
 The plans of the request are found before any work on it starts.
 
-- Run `uv run find_plans <term...>` from `_rusu/_scripts/`. It maps paths and terms to the plans whose coverage holds them. It is read-only and always safe to run first.
+- Run `rusu plans find <term...>`. It maps paths and terms to the plans whose coverage holds them. It is read-only and always safe to run first.
 - Search the prose of the plan `.md` files for the same terms, because a plan that is the work itself has no coverage.
 - When no plan holds the request, place it with [INTAKE.md](INTAKE.md).
 
