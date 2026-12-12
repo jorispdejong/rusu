@@ -6,7 +6,7 @@
     "cli/rustfmt.toml": "1313aa6fac0c2dc67781d908ef1aa738320d6269ca17dd83f2af2e44a1f1d29f",
     "cli/src/command.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/error.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/files.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
+    "cli/src/files.rs": "28ae20a5add614d36cbca3a08c8dcd1ee048730fba9cce02f1b6c1a9bf42a41d",
     "cli/src/hooks/mod.rs": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d",
     "cli/src/lib.rs": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d",
     "cli/src/main.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
@@ -23,6 +23,6 @@
   "self-update.md": {
     "cli/src/sha256.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a",
     "cli/src/update.rs": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579",
-    "cli/tests/update.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a"
+    "cli/tests/update.rs": "28ae20a5add614d36cbca3a08c8dcd1ee048730fba9cce02f1b6c1a9bf42a41d"
   }
 }

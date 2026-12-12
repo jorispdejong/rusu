@@ -38,12 +38,12 @@
     "engine/docs/plans/drift/MARKERS.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
   },
   "shared-code.md": {
-    "cli/src/plans/git.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/git.rs": "28ae20a5add614d36cbca3a08c8dcd1ee048730fba9cce02f1b6c1a9bf42a41d",
     "cli/src/plans/json.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/paths.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/plan_md.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/tree.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
     "cli/tests/plans_shared.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
-    "cli/tests/support/mod.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
+    "cli/tests/support/mod.rs": "28ae20a5add614d36cbca3a08c8dcd1ee048730fba9cce02f1b6c1a9bf42a41d"
   }
 }

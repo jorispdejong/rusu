@@ -2,11 +2,11 @@
   "first-install.md": {
     "cli/src/engine.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/init.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/init.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
+    "cli/tests/init.rs": "28ae20a5add614d36cbca3a08c8dcd1ee048730fba9cce02f1b6c1a9bf42a41d"
   },
   "upgrade.md": {
     "cli/src/upgrade.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/upgrade.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/upgrade.rs": "28ae20a5add614d36cbca3a08c8dcd1ee048730fba9cce02f1b6c1a9bf42a41d",
     "engine/docs/UPGRADE.md": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c"
   },
   "versions.md": {
@@ -14,6 +14,6 @@
     "cli/src/record.rs": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333",
     "cli/src/source.rs": "7523249744dedda80eefab7a5a306c112d2d3c58b8998ca9e1a0052c3f038335",
     "cli/src/version.rs": "162b0924f3e6e306afd1d13218b9a8d244ffad08f3f28433529b620ceadc33b3",
-    "cli/tests/check.rs": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579"
+    "cli/tests/check.rs": "28ae20a5add614d36cbca3a08c8dcd1ee048730fba9cce02f1b6c1a9bf42a41d"
   }
 }
