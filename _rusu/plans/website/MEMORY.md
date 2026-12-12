@@ -8,6 +8,10 @@ The home page reads as the site of a product. **Why:** the user rejected directi
 
 The figures and the structure of a home page carry it, and its text is short. A small note that does not fit the section it sits in, such as a line on session hooks for Claude and Codex, is left out. **Why:** the user liked the figures and structures of their favourite direction, but found a bit too much text in it and small notes that did not fit. **Mistake it prevents:** filling a home page with side paragraphs, subtitles, taglines and small notes on platforms or mechanisms.
 
+## The marks of the hero are drawn toward the pointer
+
+On a wide screen with a mouse, each mark of the hero moves toward the pointer along its own line, as though the pointer were a very heavy object. **Why:** the user asked that the marks behave as if the pointer were a very heavy object each of them moves towards, rather than all shifting together in one direction. **Mistake it prevents:** moving every mark by one shared offset from the position of the pointer, as a parallax, or pushing the marks away from it.
+
 ## Rusu is explained without a comparison
 
 A section that explains Rusu shows Rusu at work once. It holds no without and with, no before and after, no broken half beside a whole half and no faded version of anything. **Why:** the user rejected five designs of the problem and the idea because "they all have this notion of without/with rusu, whereas I simply want to explain rusu." **Mistake it prevents:** drawing the problem as a second picture beside the idea, such as the same scene once without Rusu and once with it.
