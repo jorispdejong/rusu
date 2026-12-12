@@ -18,4 +18,5 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 test_*.ts
+test_*.mjs
 tmp_*.json

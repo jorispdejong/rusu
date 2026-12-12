@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from 'react';
 
+import { type HeadingPosition, pickActiveHeading } from './active-heading';
+
 const TOP_OFFSET = 140;
+const PAGE_END_SLACK = 2;
 const ID_SEPARATOR = '|';
 
 export const useActiveHeading = (ids: string[]) => {
@@ -13,12 +16,14 @@ export const useActiveHeading = (ids: string[]) => {
     const watchedIds = joinedIds ? joinedIds.split(ID_SEPARATOR) : [];
 
     const handleScroll = () => {
-      let current: string | null = watchedIds[0] ?? null;
-      for (const id of watchedIds) {
+      const positions = watchedIds.flatMap((id): HeadingPosition[] => {
         const heading = document.getElementById(id);
-        if (heading && heading.getBoundingClientRect().top <= TOP_OFFSET) current = id;
-      }
-      setActiveId(current);
+        return heading ? [{ id, top: heading.getBoundingClientRect().top }] : [];
+      });
+      const page = document.documentElement;
+      const isScrollable = page.scrollHeight > window.innerHeight + PAGE_END_SLACK;
+      const isAtPageEnd = isScrollable && window.innerHeight + window.scrollY >= page.scrollHeight - PAGE_END_SLACK;
+      setActiveId(pickActiveHeading(positions, TOP_OFFSET, isAtPageEnd));
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

@@ -7,7 +7,9 @@
 .doc-prose ul,
 .doc-prose ol,
 .doc-prose pre,
-.doc-prose p + pre {
+.doc-prose pre + p,
+.doc-prose ul + p,
+.doc-prose ol + p {
   margin-top: 1.25rem;
 }
 

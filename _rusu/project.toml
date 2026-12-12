@@ -8,10 +8,10 @@ run = ["rustfmt", "--edition", "2021", "--config-path", "cli/rustfmt.toml", "--"
 name = "prettier (apps)"
 under = "apps"
 files = '*'
-run = ["bunx", "prettier", "--write", "--ignore-unknown", "--"]
+run = ["bunx", "prettier", "--write", "--ignore-unknown", "--log-level", "warn", "--"]
 
 [[staged]]
 name = "prettier (packages)"
 under = "packages"
 files = '*'
-run = ["bunx", "prettier", "--write", "--ignore-unknown", "--"]
+run = ["bunx", "prettier", "--write", "--ignore-unknown", "--log-level", "warn", "--"]
