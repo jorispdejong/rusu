@@ -1,7 +1,7 @@
 {
   "tokens.md": {
     "packages/brand/tokens/css.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
-    "packages/brand/tokens/tokens.json": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
+    "packages/brand/tokens/tokens.json": "f35e7d8ec2d302e1dc344c229820b772a1dbdb90311c91a807f98cfd84e56d72",
     "packages/brand/tokens/tokens.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
     "packages/brand/tokens/write.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb"
   }
