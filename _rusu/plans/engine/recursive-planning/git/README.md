@@ -22,6 +22,7 @@ No cursor yet.
 # Open threads
 
 - Whether the hook scripts run on Windows, where the tests that run a hook script are not built.
+- The pre-commit hook takes every staged file whose content on disk differs from its index entry as rewritten by a rule, and stages it again. So a commit that names no paths carries the unstaged edits of a file that is only partly staged. [hooks.md](hooks.md) states that only a file a rule rewrote is staged again.
 
 # Supporting docs
 
