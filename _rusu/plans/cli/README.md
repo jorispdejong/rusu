@@ -28,11 +28,12 @@ The cli is a surface. It owns what is particular to a command line: the crate, t
 - [x] [release.md](release.md) -> the workflow that builds the binary per platform and publishes a release
 - [~] [reaching-a-machine.md](reaching-a-machine.md) -> the install scripts that put the binary on a machine for the first time
 - [x] [self-update.md](self-update.md) -> the command that replaces the binary with its newest release
+- [~] [engine-commands.md](engine-commands.md) -> the move of the engine's commands from the Python scripts into the binary
 
 # Cursor
 
-[reaching-a-machine.md](reaching-a-machine.md) keeps one open step, the moment at which a machine without the binary fetches it. [command.md](command.md) waits on the order in which the engine's commands move in.
+[reaching-a-machine.md](reaching-a-machine.md) keeps one open step, the moment at which a machine without the binary fetches it. [engine-commands.md](engine-commands.md) is next, and the last step of [command.md](command.md) closes with it.
 
 # Open threads
 
-- The commands of the engine are Python scripts. Their move into the binary, one command at a time, has no order yet.
+No open threads yet.

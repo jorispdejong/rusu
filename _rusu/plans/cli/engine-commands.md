@@ -1,0 +1,96 @@
+# Engine commands in the binary
+
+## What & why
+
+The commands of the engine are Python scripts under `engine/scripts/`, and the binary is Rust. The two do not meet. A project needs `uv` and an interpreter for every commit, while the binary that serves the project sits beside them and carries none of the commands.
+
+A move one command at a time leaves the manuals, the hooks and the install pointing at two toolings at once. A move without a fixed shape gives every command its own way to read a file, call git and report.
+
+This plan holds the move alone. What a command does belongs to the plan of its concern under [engine/recursive-planning/](../engine/recursive-planning/README.md), and that plan covers the code of the command. This plan is removed when its steps are done.
+
+## Approach
+
+### The Python is the specification
+
+Each Python module is ported with its behaviour unchanged, apart from what this plan names. Each Python test has a Rust test that checks the same behaviour. The wording of a message may follow the new command names.
+
+### Dependencies
+
+The crate keeps its rule of [command.md](command.md) and uses the standard library alone. The scripts need three things the standard library lacks.
+
+- **JSON.** The crate holds its own reader and writer. The writer prints an indent of two spaces, the keys in the order given, characters outside ASCII as they are, and a line feed at the end.
+- **TOML.** The crate holds a reader for the part of TOML that `_rusu/project.toml` uses. That part is the array of tables, a string in double or single quotes, and an array of strings.
+- **The `files` of a staged-file rule is a glob.** A regular expression needs an engine the standard library lacks. Every rule in use selects by the ending of a file name.
+
+A glob without a slash is matched against the file name. A glob with a slash is matched against the path from the repository root. `*` matches any run of characters inside one path segment. `**` matches any run of characters, slashes included. `?` matches one character that is not a slash. Every other character matches itself.
+
+### Names
+
+A command of the engine takes a noun for its concern and then a verb, as [command.md](command.md) states.
+
+| Python script          | Command of the binary  |
+| ---------------------- | ---------------------- |
+| `add_to_coverage`      | `rusu coverage add`    |
+| `remove_from_coverage` | `rusu coverage remove` |
+| `set_boundary`         | `rusu boundary set`    |
+| `run_coverage`         | `rusu drift check`     |
+| `find_plans`           | `rusu plans find`      |
+| `cleanup_status`       | `rusu cleanup status`  |
+| `mark_cleaned`         | `rusu cleanup mark`    |
+| `doc_lint`             | `rusu cleanup lint`    |
+| `install_hook`         | `rusu hooks install`   |
+| `format_staged`        | `rusu hooks format`    |
+
+The arguments and flags of a command stay as the script has them. A message that names a script names the command instead.
+
+### Results
+
+A command returns the text it prints, or an error. Some commands complete and still report something to act on, such as drift or a broken link. Such a command returns its text as findings. The binary prints findings to standard output without a prefix and exits with one.
+
+A command that prints nothing prints no empty line.
+
+A command that fails prints `rusu: <message>` to standard error, where the script prints `error: <message>`.
+
+### The shape of the code
+
+The commands of the plan system are modules under `cli/src/plans/`, and the hook commands are modules under `cli/src/hooks/`. Each command is one module with a `run` function. The code several commands share sits beside them: git access, path resolution, the JSON reader and writer, the files of the plan tree, the plan argument and the history of a commit range.
+
+A command receives the folder it starts from as an argument and never reads the current directory of the process. So the tests of the crate run side by side in one process.
+
+A path is compared in its real form, with every symbolic link followed. The repository root that git names and a path argument both go through the same function. A path that exists nowhere takes the real form of its nearest folder that exists.
+
+The sources of the two git hooks sit beside the hook commands, and the binary carries them. `rusu hooks install` writes them from the binary. The hooks call `rusu`, and the `uv` cache probe of the post-commit hook goes with the call to `uv`.
+
+The tests sit in `cli/tests/`, one file per group of commands, and share one helper module that builds a git repository in a temporary folder. A test that runs a hook script is built on Unix alone.
+
+### The order
+
+The move is made beside the Python, and the switch is one change.
+
+1. **The foundation.** The shared code, the dispatch of every command, the usage and one whole command, `rusu plans find`. Every other command is a module that refuses with its usage.
+2. **The groups, side by side.** Each group is worked on a branch of its own, in a working tree of its own, and merged with a merge commit. A group writes its own modules and its own test file and nothing else. So two groups never write one file.
+    - Coverage: `rusu coverage add`, `rusu coverage remove`, `rusu boundary set`.
+    - Drift: the detector, the drift report and `rusu drift check`.
+    - Cleanup: the ledger, `rusu cleanup status`, `rusu cleanup mark`, `rusu cleanup lint`.
+    - Hooks: the staged-file rules, `rusu hooks format`, `rusu hooks install` and the two hook scripts.
+3. **The switch.** The manuals name the commands of the binary. The install places no scripts folder, and an upgrade removes the one a project holds. `engine/scripts/` is deleted.
+4. **The plans.** Each plan under `engine/recursive-planning/` that describes a script describes the Rust module, and its coverage points there. [scripts.md](../engine/recursive-planning/scripts.md) states the shared code of the commands as the crate holds it.
+
+Coverage is stamped once, on `main`, after the last merge. A branch of a group carries no stamp, because two branches that stamp one folder both write its `coverage.json`.
+
+The `_rusu/` folder of this repository is an installed copy. It runs the Python scripts until the engine is installed again, and its `_rusu/project.toml` keeps a regular expression in `files` until then.
+
+## Steps
+
+- [ ] The foundation
+- [ ] The coverage group
+- [ ] The drift group
+- [ ] The cleanup group
+- [ ] The hooks group
+- [ ] The switch of the manuals, the install and the upgrade, and the removal of `engine/scripts/`
+- [ ] The plans and their coverage brought to the Rust modules
+- [ ] The engine installed again in this repository, with `files` as a glob in `_rusu/project.toml`
+
+## Open threads
+
+- Whether the tests that run a hook script pass on Windows, where the release runs the tests of the crate.
