@@ -1,6 +1,6 @@
 import { formBetween, mix } from '@/heroes/morph/blend';
 import type { Form } from '@/heroes/morph/forms';
-import { LADDER } from '@/heroes/story/ladder';
+import { LADDER, LAYERS } from '@/heroes/story/ladder';
 import { CORAL, paint, themeOf } from '@/mark/colour';
 import { FULL_TURN, HOME, loopsOf, pointOn, reachOf } from '@/mark/geometry';
 import { paintLines, paintMark } from '@/mark/paint-mark';
@@ -12,6 +12,9 @@ const LEAVE_SECONDS = 1.5;
 const VISIT_SECONDS = ARRIVE_SECONDS + WORK_SECONDS + LEAVE_SECONDS;
 const RESHAPES_AFTER_SHARE = 0.3;
 const MORPH_SECONDS = 2.2;
+const SEED_SECONDS = 3.4;
+const SEED_SWELL = 0.3;
+const LAYER_STARTS_AT_SCALE = 0.72;
 const MAX_AGENTS = 3;
 const MOST_LOBES = 8;
 const TRAIL_LENGTH = 30;
@@ -74,6 +77,9 @@ const createStoryScene = (layout: Layout): Scene => {
   let from: Form = LADDER[0]!;
   let to: Form = LADDER[0]!;
   let morphStarted = -Infinity;
+  let layersStarted = LAYERS.map(() => Infinity);
+  let seedStarted = Infinity;
+  let busyUntil = 0;
   let agents: Agent[] = [];
   let ripples: Ripple[] = [];
   let nextArrival = 0.5;
@@ -81,12 +87,26 @@ const createStoryScene = (layout: Layout): Scene => {
   return {
     draw: ({ context, width, height, seconds, delta, note, isDark }) => {
       const theme = themeOf(isDark);
+      if (seconds - seedStarted >= SEED_SECONDS) {
+        reshapes = 0;
+        from = LADDER[0]!;
+        to = LADDER[0]!;
+        morphStarted = -Infinity;
+        layersStarted = LAYERS.map(() => Infinity);
+        seedStarted = Infinity;
+        busyUntil = seconds;
+      }
+      const seed = smooth(clamp((seconds - seedStarted) / SEED_SECONDS));
+      const grown = layersStarted.map(started => smooth(clamp((seconds - started) / MORPH_SECONDS)));
       const share = smooth(clamp((seconds - morphStarted) / MORPH_SECONDS));
       const current = formBetween(from, to, share, seconds);
       const { count } = current.member;
       const loops = loopsOf(current.member);
       const base = (Math.min(width, height) * layout.markShare) / reachOf(HOME.shape);
-      const reach = mix(reachOf(from.member.shape), reachOf(to.member.shape), share);
+      const reach = grown.reduce(
+        (within, amount, layer) => mix(within, reachOf(LAYERS[layer]!.form.member.shape), amount),
+        mix(reachOf(from.member.shape), reachOf(to.member.shape), share),
+      );
       const unit = (base * reachOf(HOME.shape)) / reach;
       const bob = Math.sin(seconds * BOB_PER_SECOND);
       const centre = { x: width / 2, y: height * layout.markHeightShare + bob * base * 0.05 };
@@ -150,15 +170,23 @@ const createStoryScene = (layout: Layout): Scene => {
             agent.hasArrived = true;
             note(`agent ${agent.name}  came in cold, read the manual`);
           }
-          if (!agent.hasReshaped && worked > RESHAPES_AFTER_SHARE && seconds - morphStarted > MORPH_SECONDS) {
+          if (!agent.hasReshaped && worked > RESHAPES_AFTER_SHARE && seconds > busyUntil && seedStarted === Infinity) {
             agent.hasReshaped = true;
             reshapes += 1;
-            from = to;
-            to = LADDER[reshapes % LADDER.length]!;
-            morphStarted = seconds;
-            note(
-              `agent ${agent.name}  ${to === LADDER[0] ? 'began the next project' : WORK_NOTES[reshapes % WORK_NOTES.length]}`,
-            );
+            busyUntil = seconds + MORPH_SECONDS;
+            const layer = reshapes - LADDER.length;
+            if (layer < 0) {
+              from = to;
+              to = LADDER[reshapes]!;
+              morphStarted = seconds;
+              note(`agent ${agent.name}  ${WORK_NOTES[reshapes % WORK_NOTES.length]}`);
+            } else if (layer < LAYERS.length) {
+              layersStarted[layer] = seconds;
+              note(`agent ${agent.name}  grew a new layer`);
+            } else {
+              seedStarted = seconds;
+              note(`agent ${agent.name}  seeded the next project`);
+            }
           }
           working[agent.lobe % count] = true;
           place = orbit(agent.lobe, agent.orbitStart + ORBIT_SWEEP * smooth(worked));
@@ -211,7 +239,22 @@ const createStoryScene = (layout: Layout): Scene => {
       context.save();
       context.translate(centre.x, centre.y);
       context.rotate(angle);
-      context.scale(unit, unit);
+
+      context.save();
+      context.globalAlpha = 1 - seed;
+      context.scale(unit * (1 + seed * SEED_SWELL), unit * (1 + seed * SEED_SWELL));
+      for (let layer = LAYERS.length - 1; layer >= 0; layer--) {
+        const amount = grown[layer]!;
+        if (amount <= 0) continue;
+        const { form, turn } = LAYERS[layer]!;
+        const scale = mix(LAYER_STARTS_AT_SCALE, 1, amount);
+        context.save();
+        context.rotate(turn);
+        context.scale(scale, scale);
+        paintMark(context, form.member, { tone: form.tone, opacity: amount * form.fill });
+        paintLines(context, form.member, { tone: form.tone, rings: amount * form.rings, echo: 0, width: LINE_WIDTH });
+        context.restore();
+      }
       paintMark(context, current.member, {
         tone: current.tone,
         opacity: current.fill,
@@ -224,6 +267,15 @@ const createStoryScene = (layout: Layout): Scene => {
         echo: current.echo,
         width: LINE_WIDTH,
       });
+      context.restore();
+
+      if (seed > 0) {
+        const first = LADDER[0]!;
+        const seedUnit = ((base * reachOf(HOME.shape)) / reachOf(first.member.shape)) * mix(0.12, 1, seed);
+        context.globalAlpha = seed;
+        context.scale(seedUnit, seedUnit);
+        paintLines(context, first.member, { tone: first.tone, rings: first.rings, echo: 0, width: LINE_WIDTH });
+      }
       context.restore();
 
       for (const ripple of ripples) {
