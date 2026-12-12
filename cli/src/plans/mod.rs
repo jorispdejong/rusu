@@ -30,7 +30,7 @@ pub const DRIFT_USAGE: &str = "usage: rusu drift <command>\n\ncommands:\n  check
 
 pub const PLANS_USAGE: &str = "usage: rusu plans <command>\n\ncommands:\n  find <term...>     print the plans whose covered files match the terms";
 
-pub const CLEANUP_USAGE: &str = "usage: rusu cleanup <command>\n\ncommands:\n  status             print the plan folders a cleanup run still has to visit\n  mark               record the verdict of a cleanup run on one plan folder\n  lint <folder>      print the broken links and the unknown code names of one plan folder";
+pub const CLEANUP_USAGE: &str = "usage: rusu cleanup <command>\n\ncommands:\n  status [--under <folder>] [--pick] [--verbose]\n                     print the cleanup state of every plan folder\n  mark <folder>      record the verdict of a cleanup run on one plan folder\n  lint <folder>      print the broken links and the unknown code names of one plan folder";
 
 pub fn coverage(start: &Path, args: &[String]) -> Result<String, Error> {
     let commands = [
