@@ -1,9 +1,5 @@
 # Memory
 
-## The header and the footer live on their own boards
-
-The navigation and the footer are drawn only on the boards "header" and "footer". The boards "home" and "install" hold neither. **Why:** the user asked to separate them into boards and remove them from the other boards, so that "there is a single place of truth for it". **Mistake it prevents:** drawing a navigation or a footer into a page board, or editing a copy of one there.
-
 ## The home page is a product site
 
 The home page reads as the site of a product. **Why:** the user rejected directions that read as an editorial, as an art monograph that is too simplistic and wants to be artsy, and as a brutalist manual. **Mistake it prevents:** styling the home page as a magazine, a gallery or a manual.

@@ -14,12 +14,12 @@ Where the site is hosted is TBD.
 
 # Plans
 
-- [~] [pages.md](pages.md) -> the header, the footer, the home page and the install page, on the page "website"
+- [~] [pages.md](pages.md) -> the header, the footer, the home page and the install page
 - [~] [app.md](app.md) -> the app that serves the pages, with its shell and its routes
 
 # Cursor
 
-The pages of [app.md](app.md) are built from their designs once the user has reviewed them. Next are the reviews by the user of the boards "header" and "footer" and of the page "website" in [pages.md](pages.md).
+The pages of [app.md](app.md) are built from their designs once the user has reviewed them. Next are the reviews by the user of the header, the footer, the home page and the install page in [pages.md](pages.md).
 
 # Open threads
 

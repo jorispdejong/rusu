@@ -2,17 +2,17 @@
 
 ## What & why
 
-The website and the docs are built in code, and each needs the colours, the gradients and the typefaces of the brand. A value copied by hand into each of them drifts from the brand. This plan holds the tokens, the brand as files that code builds from. What the palette, the gradients and the typefaces are for, and where the board "brand" uses them, belongs to [system.md](system.md). The mark is held by [logo/](logo/README.md).
+The website and the docs are built in code, and each needs the colours, the gradients and the typefaces of the brand. A value copied by hand into each of them drifts from the brand. This plan holds the tokens, the brand as files that code builds from. What the palette, the gradients and the typefaces are for belongs to [system.md](system.md). The mark is held by [logo/](logo/README.md).
 
 ## Approach
 
-`brand/tokens/tokens.json` is the single source of the values. Every other file that carries a colour, a gradient or a typeface of the brand reads it or is written from it. `npm run tokens`, run from `brand/`, writes `brand/tokens/tokens.css` from it. The stylesheet is committed beside the source, and a run writes it byte for byte the same.
+`packages/brand/tokens/tokens.json` is the single source of the values. Every other file that carries a colour, a gradient or a typeface of the brand reads it or is written from it. `bun run tokens`, run from `packages/brand/`, writes `packages/brand/tokens/tokens.css` from it. The stylesheet is committed beside the source, and a run writes it byte for byte the same.
 
 ### The values
 
 - **Colours.** Ground `#F5F8FB`, ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD` and coral `#FF6B4A`, in that order.
 - **The gradient of the brand.** Blue at 0, cyan at 50, mint at 85 and coral at 100. It is the thin rule of the footer of the website.
-- **The sea gradient.** Ink at 0, blue at 30, cyan at 62, mint at 88 and the ground at 100. It is the gradient under Colour on the board "brand".
+- **The sea gradient.** Ink at 0, blue at 30, cyan at 62, mint at 88 and the ground at 100. It is the gradient under Colour in the brand system.
 - **Typefaces.** Display is Sora at weight 600, with `system-ui, sans-serif` behind it. Text is Manrope at weights 400, 600 and 700, with `system-ui, sans-serif` behind it. Code is JetBrains Mono at weight 400, with `ui-monospace, monospace` behind it.
 
 A gradient names its colours from the palette and places each at a percentage. So a colour changes in one place and every gradient follows. The weights are the ones a page loads for each typeface.
@@ -23,7 +23,7 @@ The stylesheet holds one `:root` rule of custom properties, in the order of the 
 
 - `--color-<name>` holds each colour as its hex value.
 - `--gradient-<name>-stops` holds the stops of each gradient, each colour as its `--color-<name>` at its percentage.
-- `--gradient-<name>` holds a linear gradient of those stops from left to right, blended in oklab, as on the boards. A use that needs another direction builds its own gradient from the stops.
+- `--gradient-<name>` holds a linear gradient of those stops from left to right, blended in oklab, as in the designs. A use that needs another direction builds its own gradient from the stops.
 - `--font-<role>` holds the quoted family of each typeface, followed by its fallback.
 
 The names follow the theme of Tailwind 4, so a site built with it can take the properties as they are.
@@ -32,10 +32,10 @@ A run stops with an error and writes nothing when a gradient has fewer than two 
 
 ### The logo reads its palette from the tokens
 
-The kit of [logo/kit.md](logo/kit.md) takes ink, ground, blue, cyan, mint and coral from the tokens. A change to one of them changes the files of the kit at the next `npm run draw`.
+The kit of [logo/kit.md](logo/kit.md) takes ink, ground, blue, cyan, mint and coral from the tokens. A change to one of them changes the files of the kit at the next `bun run draw`.
 
 The scripts of the tokens run through Node like those of the logo, and share their type check, held by [drawing.md](logo/drawing.md).
 
 ## Open threads
 
-- The board "brand" names a type scale, namely body 19/30, small 15/23 and a label at 13 in capitals tracked +12%, and display tracked -4%. The tokens carry no sizes until code needs them.
+- The brand system names a type scale, namely body 19/30, small 15/23 and a label at 13 in capitals tracked +12%, and display tracked -4%. The tokens carry no sizes until code needs them.

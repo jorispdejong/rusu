@@ -8,11 +8,11 @@ The construction, the explorations and the kit draw the same mark in many ways, 
 
 ### The run
 
-`npm run draw`, run from `brand/`, runs `node logo/draw.ts`. The script runs from any directory and finds its folders from its own location. Node strips the types and runs the TypeScript directly, so a run needs no install. The imports name each module through the alias `#logo/`, which `brand/package.json` maps onto `brand/logo/`, and the [tokens](../tokens.md) through `#tokens/`.
+`bun run draw`, run from `packages/brand/`, runs `node logo/draw.ts`. The script runs from any directory and finds its folders from its own location. Node strips the types and runs the TypeScript directly, so a run needs no install. The imports name each module through the alias `#logo/`, which `packages/brand/package.json` maps onto `packages/brand/logo/`, and the [tokens](../tokens.md) through `#tokens/`.
 
-`brand/` holds `typescript` and `@types/node` as its only dependencies, for the type check. `npm run check` runs `tsc` over the scripts of the logo and of the tokens with the strict settings of `brand/tsconfig.json`, and writes nothing. A fresh clone runs `npm install` in `brand/` once before it.
+`packages/brand/` holds `typescript` and `@types/node` as its only dependencies, for the type check, at the versions of the catalog of the workspace. `bun run check-types` runs `tsc` over the scripts of the logo and of the tokens with the strict settings of `packages/brand/tsconfig.json`, and writes nothing. A fresh clone runs `bun install` at the root of the repository once before it.
 
-A run draws three sets, into `construction/`, `explorations/` and `kit/` under `brand/logo/files/`. Each set folder is removed and written again whole. So a file that no script draws leaves the folder, and a file edited by hand is overwritten. A run draws the same bytes every time, and the committed files are a run of the committed scripts.
+A run draws three sets, into `construction/`, `explorations/` and `kit/` under `packages/brand/logo/files/`. Each set folder is removed and written again whole. So a file that no script draws leaves the folder, and a file edited by hand is overwritten. A run draws the same bytes every time, and the committed files are a run of the committed scripts.
 
 ### A drawing
 

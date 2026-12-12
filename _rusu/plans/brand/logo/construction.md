@@ -2,7 +2,7 @@
 
 ## What & why
 
-The board "logo - reconstructions" shows how the mark is built and which versions of it exist. Its figures must be the mark itself and not a redrawing of it. This plan holds the files of that board, drawn from the settings of the mark. The rule that builds the mark belongs to [mark.md](mark.md), and the shading of the explorations and the kit to [drawing.md](drawing.md).
+The reconstruction of the logo, a design in Paper, shows how the mark is built and which versions of it exist. Its figures must be the mark itself and not a redrawing of it. This plan holds the files of that design, drawn from the settings of the mark. The rule that builds the mark belongs to [mark.md](mark.md), and the shading of the explorations and the kit to [drawing.md](drawing.md).
 
 ## Approach
 
