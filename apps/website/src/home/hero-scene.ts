@@ -34,12 +34,26 @@ const TURNS_PER_SECOND = 0.02;
 const BOB_PER_SECOND = 1.1;
 const LINE_WIDTH = 0.024;
 const NAME_SYMBOLS = '0123456789abcdef';
-const WORK_NOTES = [
-  'rewrote a plan',
-  'stamped coverage',
-  'fixed the drift',
-  'split a plan in two',
-  'updated the memory',
+const BUILD_NOTES = [
+  'scaffolded the repository',
+  'wrote the first plan',
+  'built the data model',
+  'shipped the first feature',
+  'added sign-in',
+  'wired up payments',
+  'covered it with tests',
+];
+const SCALE_NOTES = [
+  'split the app into services',
+  'opened a public API',
+  'added search',
+  'launched the mobile app',
+  'built the admin console',
+  'added billing for teams',
+  'moved to several regions',
+  'opened a plugin system',
+  'onboarded a second team',
+  'shipped version 2',
 ];
 
 interface Agent {
@@ -185,7 +199,7 @@ export const createHeroScene = (): Scene => {
           const worked = (age - ARRIVE_SECONDS) / WORK_SECONDS;
           if (!agent.hasArrived) {
             agent.hasArrived = true;
-            note(`agent ${agent.name}  came in cold, read the manual`);
+            note(`agent ${agent.name}  joined and read the plans`);
           }
           if (!agent.hasReshaped && worked > RESHAPES_AFTER_SHARE && seconds > busyUntil && seedStarted === Infinity) {
             agent.hasReshaped = true;
@@ -196,14 +210,14 @@ export const createHeroScene = (): Scene => {
               from = to;
               to = LADDER[reshapes]!;
               morphStarted = seconds;
-              note(`agent ${agent.name}  ${WORK_NOTES[reshapes % WORK_NOTES.length]}`);
+              note(`agent ${agent.name}  ${BUILD_NOTES[reshapes - 1]}`);
             } else if (layer < LAYER_TONES.length) {
               layersStarted[layer] = seconds;
               if (layer === LAYER_TONES.length - 1) busyUntil = seconds + PEAK_HOLD_SECONDS;
-              note(`agent ${agent.name}  grew layer ${layer + 2}, same shape, larger`);
+              note(`agent ${agent.name}  ${SCALE_NOTES[layer]}`);
             } else {
               seedStarted = seconds;
-              note(`agent ${agent.name}  seeded the next project`);
+              note(`agent ${agent.name}  started the next project`);
             }
           }
           working[agent.lobe % count] = true;
@@ -212,7 +226,7 @@ export const createHeroScene = (): Scene => {
           if (!agent.hasLeft) {
             agent.hasLeft = true;
             ripples.push({ at: undock, born: seconds });
-            note(`agent ${agent.name}  left it ready for the next`);
+            note(`agent ${agent.name}  handed over, ready for the next`);
           }
           const end = edge(agent.exit);
           const along = clamp((age - ARRIVE_SECONDS - WORK_SECONDS) / LEAVE_SECONDS) ** 2.4;

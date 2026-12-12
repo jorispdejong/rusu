@@ -47,3 +47,7 @@ The footer is one row with the logo of the header, Install, Docs and a GitHub ic
 ## The hero grows in scale after its ladder
 
 After the last form of its ladder, the mark of the hero grows by layers that zoom the view out, and this growth in scale is the strong part of its story. **Why:** the user asked for the growth in scale to be the strong part of the story. **Mistake it prevents:** shrinking the layered mark so it keeps one size on the page, or toning the growth down to a few layers behind the bloom.
+
+## The log of the hero reads as milestones of a project
+
+The lines of the log under the mark of the hero read as high-level milestones of a real software project that grows. **Why:** the user asked for the lines to read that way, not as small chores of Rusu. **Mistake it prevents:** writing the work of an agent in the log as a task of Rusu, such as rewriting a plan, stamping coverage or growing a layer.
