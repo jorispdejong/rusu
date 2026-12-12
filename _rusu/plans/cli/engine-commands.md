@@ -24,6 +24,8 @@ The crate keeps its rule of [command.md](command.md) and uses the standard libra
 
 A glob without a slash is matched against the file name. A glob with a slash is matched against the path from the repository root. `*` matches any run of characters inside one path segment. `**` matches any run of characters, slashes included. `?` matches one character that is not a slash. Every other character matches itself.
 
+A `files` that holds a backslash, starts with `^` or ends with `$` is a regular expression of a project that predates the glob. The rule is refused with its name, because read as a glob it selects nothing and the rule stops running without a sign.
+
 ### Names
 
 A command of the engine takes a noun for its concern and then a verb, as [command.md](command.md) states.
@@ -89,7 +91,7 @@ The `_rusu/` folder of this repository is an installed copy. It runs the Python 
 - [x] The coverage group
 - [x] The drift group
 - [ ] The cleanup group
-- [ ] The hooks group
+- [x] The hooks group
 - [x] The switch of the manuals
 - [x] The switch of the install and the upgrade
 - [ ] The removal of `engine/scripts/`

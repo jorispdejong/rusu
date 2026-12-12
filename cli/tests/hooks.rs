@@ -692,3 +692,16 @@ mod scripts {
         assert!(!record.exists());
     }
 }
+
+#[test]
+fn a_regular_expression_in_files_is_refused() {
+    let repo = Repo::new();
+    for files in [r"\.py$", r"^src/.*\.rs", "src/.*rs$"] {
+        let cause = refusal(staged(&repo, &rule("old rule", files, &["true"], None), &["src/a.py"]));
+        assert_eq!(
+            cause,
+            format!("_rusu/project.toml: [[staged]] entry 1 (old rule) has a regular expression in files ({files}); files is a glob such as *.py")
+        );
+    }
+    assert!(staged(&repo, &rule("glob", "(group)/*+*.py", &["true"], None), &["src/a.py"]).is_ok());
+}

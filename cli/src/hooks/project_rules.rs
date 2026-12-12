@@ -57,6 +57,9 @@ fn parse_rule(entry: &Table, position: usize) -> Result<StagedRule, Error> {
         Some(Value::String(under)) => Some(under.trim_matches('/').to_string()),
         Some(Value::Strings(_)) => return refuse(format!("({name}) has an under that is not a path")),
     };
+    if files.contains('\\') || files.starts_with('^') || files.ends_with('$') {
+        return refuse(format!("({name}) has a regular expression in files ({files}); files is a glob such as *.py"));
+    }
     Ok(StagedRule {
         name,
         files: Glob::new(files),
