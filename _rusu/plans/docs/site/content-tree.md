@@ -1,0 +1,50 @@
+# Content tree
+
+## What & why
+
+The site knows nothing about the docs until it reads them. From a folder of Markdown files it needs the pages, their order, the address of each, which page stands under which, and which comes before and after. Worked out in each component that needs it, these answers differ. This plan holds the one place that works them out. How a page is rendered is held by [page.md](page.md).
+
+## Approach
+
+### The files
+
+A page is a Markdown file under `content/`, at any depth. A file that does not end in `.md` is no page.
+
+- **The first line is the title,** as a level-one heading. The body is everything after it, without the space around it. The source is the file as written.
+- **`index.md` is the page of its folder.** The `index.md` at the top is the first page of the site, at `/`.
+- **A number and a dash before a name set its place,** such as `02-reference` or `01-install.md`. They are left out of the address.
+- **The address of a page is its path without the numbers and the extension.** `02-reference/01-init.md` is at `/reference/init`.
+
+### The tree
+
+Every page but the first has a parent, the page at the address one part shorter. The children of a page stand in the order of their names as written, numbers included. The reading order of the site is the tree walked depth first, a page before its children.
+
+Building the tree fails, with the path or the address in the message, in these cases.
+
+- A page has no title on its first line.
+- The folder holds no `index.md` at the top.
+- A page stands in a folder that has no `index.md`, so it has no parent.
+- Two files give one address, such as `01-install.md` and `02-install.md`.
+
+A failure stops the build of the site. So a page that would be unreachable or untitled never ships.
+
+### What the site asks
+
+The building of the tree takes the files as a list and touches no disk. A second module reads the folder from the disk into that list. So the rules above are tested on lists written in the test.
+
+The site asks the tree for these.
+
+- Every page, in reading order.
+- The page at a list of path parts, or nothing.
+- The outline of the whole tree, each entry a title, an address and its children.
+- The previous and the next page of a page, in reading order, each as a title and an address.
+
+The folder is read once per build of a page, however many components ask.
+
+## Steps
+
+- [x] Build the tree from the files, with its refusals and its tests.
+
+## Open threads
+
+No open threads yet.

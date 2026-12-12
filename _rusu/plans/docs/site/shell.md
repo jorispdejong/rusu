@@ -1,0 +1,35 @@
+# Shell
+
+## What & why
+
+A reader who lands on one page of the docs has to see what else the docs hold and where this page stands. A crawler has to learn which addresses are pages. This plan holds what surrounds every page. One page is held by [page.md](page.md).
+
+## Approach
+
+The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind and the theme of `@rusu/ui`. It compiles the packages of the workspace it imports. In development it listens on port 3001.
+
+### The layout
+
+The root layout sets the language to English, loads the fonts of `@rusu/ui`, and renders the header above a row that holds the tree of pages and the page. The row keeps one content edge of at most 1440 pixels.
+
+The header is the `SiteHeader` of `@rusu/ui`. Its logo leads to the first page. Its navigation holds Website and GitHub, and each opens a new tab.
+
+### The tree of pages
+
+The tree of pages is a navigation named "Pages". It lists the first page and then its children, each with its own children indented under it behind a hairline. The entry of the open page is marked in blue and announced as the current page.
+
+On a wide screen the tree stands in a column left of the page. The column stays in view while the page scrolls, and scrolls on its own when the tree is longer than the window. On a narrow screen the tree folds into a control named "Pages" above the page, closed until the reader opens it.
+
+### What a crawler reads
+
+- `/robots.txt` allows every crawler, keeps it out of the internal path that serves the Markdown, and names the sitemap.
+- `/sitemap.xml` lists every page of the tree under `https://docs.rusu.app`.
+- The address of a page with `.md` added, and `/index.md`, are rewritten to the route that serves the Markdown of [page.md](page.md).
+
+## Steps
+
+- [x] Stand up the app with its layout, its header, the tree of pages, the sitemap and the rewrites.
+
+## Open threads
+
+No open threads yet.
