@@ -58,6 +58,7 @@ The check of an area passes before a session that touched the area ends.
 
 Each line names the moment to read one convention.
 
+- When writing Rust, read [rust-best-practices.md](conventions/rust-best-practices.md).
 - When writing TypeScript, read [typescript-best-practices.md](conventions/typescript-best-practices.md).
 
 The conventions follow the stack of the project. Each change below is put to the user as one yes-or-no question through the question tool, and is made only on a yes.

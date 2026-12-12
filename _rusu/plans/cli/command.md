@@ -49,8 +49,6 @@ A command is named by what it acts on.
 
 A flag is a whole word behind two dashes, such as `--source`. Agents type the commands, so a short form buys nothing.
 
-Code is formatted with `cargo fmt` at a line width of 200, and `cargo clippy` passes with warnings as errors.
-
 ## Steps
 
 - [x] The crate, the dispatch and the version of the binary
