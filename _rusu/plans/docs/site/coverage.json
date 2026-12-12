@@ -30,12 +30,12 @@
     "apps/docs/package.json": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/postcss.config.mjs": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     "apps/docs/src/app/globals.css": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
-    "apps/docs/src/app/layout.tsx": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
+    "apps/docs/src/app/layout.tsx": "1672bdf45a2171e024b1c924ad4ad56d59ec7065b686ff61c67e02e520f61b25",
     "apps/docs/src/app/robots.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     "apps/docs/src/app/sitemap.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     "apps/docs/src/navigation/navigation.tsx": "fe00a9fdf8e592fc36fdbe01d95c40e96b9af511a919bdb95934b6f2ac6601cf",
     "apps/docs/src/navigation/page-tree.tsx": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
-    "apps/docs/src/shell/header.tsx": "fe00a9fdf8e592fc36fdbe01d95c40e96b9af511a919bdb95934b6f2ac6601cf",
+    "apps/docs/src/shell/header.tsx": "1672bdf45a2171e024b1c924ad4ad56d59ec7065b686ff61c67e02e520f61b25",
     "apps/docs/src/shell/site.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     "apps/docs/tsconfig.json": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e"
   }
