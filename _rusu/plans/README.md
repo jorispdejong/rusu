@@ -38,4 +38,4 @@ Inside [install/](install/README.md), the first install has its command and wait
 
 # Supporting docs
 
-- To see the parts of Rusu in a project, the reach of each part, and the agent as user and maintainer of the folder, open [index.html](_docs/index.html) in a browser.
+- To see how the repository is laid out and how a project receives Rusu, open [index.html](_docs/index.html) in a browser.
