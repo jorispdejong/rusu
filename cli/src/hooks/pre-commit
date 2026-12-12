@@ -19,6 +19,7 @@ intended_index="$tmpdir/intended"
 formatted_blobs="$tmpdir/formatted"
 present_lines="$tmpdir/present"
 now_blobs="$tmpdir/now"
+before_blobs="$tmpdir/before"
 
 : > "$formatted_blobs"
 
@@ -50,20 +51,10 @@ grep -xF -f "$tmpdir/regular" "$staged_lines" |
 project_rules="_rusu/project.toml"
 if [ -f "$project_rules" ] && [ -s "$present_lines" ]; then
 	command -v rusu >/dev/null 2>&1 || fail "  rusu is not on PATH, so the rules in $project_rules cannot run"
+	tr '\n' '\0' < "$present_lines" | xargs -0 git hash-object -- > "$before_blobs" || fail "  git hash-object"
 	rusu hooks format "$present_lines" || fail "  a project rule in $project_rules failed"
-fi
-
-if [ -s "$present_lines" ]; then
 	tr '\n' '\0' < "$present_lines" | xargs -0 git hash-object -- > "$now_blobs" || fail "  git hash-object"
-	awk -F'\t' -v nowfile="$now_blobs" -v pathfile="$present_lines" '
-		FILENAME == nowfile { now[++n] = $0; next }
-		FILENAME == pathfile { path[++m] = $0; next }
-		{ split($1, f, " "); was[$2] = f[2] }
-		END {
-			for (i = 1; i <= m; i++)
-				if (was[path[i]] != now[i]) print now[i] "\t" path[i]
-		}
-	' "$now_blobs" "$present_lines" "$entry_index" > "$formatted_blobs"
+	paste "$before_blobs" "$now_blobs" "$present_lines" | awk -F'\t' '$1 != $2 { print $2 "\t" substr($0, length($1) + length($2) + 3) }' > "$formatted_blobs"
 fi
 
 if [ -s "$formatted_blobs" ]; then

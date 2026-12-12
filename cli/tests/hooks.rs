@@ -877,3 +877,65 @@ mod with_a_stale_hook {
         assert_ne!(repo.head(), before);
     }
 }
+
+#[cfg(unix)]
+mod with_a_partly_staged_file {
+    use std::os::unix::fs::PermissionsExt;
+    use std::path::Path;
+    use std::process::Command;
+
+    use rusu::hooks::install;
+
+    use super::support::{stderr, Repo};
+
+    fn commit(repo: &Repo) {
+        let hooks = repo.path(".git/hooks");
+        std::fs::create_dir_all(&hooks).unwrap();
+        std::fs::write(hooks.join("pre-commit"), install::PRE_COMMIT).unwrap();
+        std::fs::set_permissions(hooks.join("pre-commit"), std::fs::Permissions::from_mode(0o755)).unwrap();
+        let binary_dir = Path::new(env!("CARGO_BIN_EXE_rusu")).parent().unwrap();
+        let output = Command::new("git")
+            .args(["commit", "--quiet", "-m", "change"])
+            .current_dir(&repo.root)
+            .env("PATH", format!("{}:{}", binary_dir.display(), std::env::var("PATH").unwrap()))
+            .env_remove("GIT_DIR")
+            .env_remove("GIT_WORK_TREE")
+            .env_remove("GIT_INDEX_FILE")
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{}", stderr(&output));
+    }
+
+    fn staged_then_edited(rules: &str) -> Repo {
+        let repo = Repo::new();
+        repo.write("_rusu/project.toml", rules);
+        repo.write("notes.txt", "base\n");
+        repo.commit("base");
+        repo.write("notes.txt", "base\nstaged\n");
+        repo.git(&["add", "notes.txt"]);
+        repo.write("notes.txt", "base\nstaged\nnot staged\n");
+        repo
+    }
+
+    #[test]
+    fn an_edit_that_is_not_staged_stays_out_of_the_commit_when_no_rule_rewrites_the_file() {
+        for rules in [
+            "",
+            "[[staged]]\nname = 'other files'\nfiles = '*.rs'\nrun = ['true']\n",
+            "[[staged]]\nname = 'leaves it'\nfiles = '*.txt'\nrun = ['true']\n",
+        ] {
+            let repo = staged_then_edited(rules);
+            commit(&repo);
+            assert_eq!(repo.git(&["show", "HEAD:notes.txt"]), "base\nstaged");
+            assert_eq!(repo.read("notes.txt").unwrap(), "base\nstaged\nnot staged\n");
+            assert_eq!(repo.git(&["diff", "--name-only"]), "notes.txt");
+        }
+    }
+
+    #[test]
+    fn a_file_a_rule_rewrites_is_staged_as_the_rule_left_it() {
+        let repo = staged_then_edited("[[staged]]\nname = 'append'\nfiles = '*.txt'\nrun = ['sh', '-c', 'for f; do echo formatted >> \"$f\"; done', '--']\n");
+        commit(&repo);
+        assert_eq!(repo.git(&["show", "HEAD:notes.txt"]), "base\nstaged\nnot staged\nformatted");
+    }
+}
