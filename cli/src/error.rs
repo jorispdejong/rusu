@@ -15,6 +15,8 @@ pub enum Error {
     OldBinary(String, String),
     Upgrade(String),
     Library(String),
+    Refused(String),
+    Findings(String),
 }
 
 impl fmt::Display for Error {
@@ -33,6 +35,8 @@ impl fmt::Display for Error {
             Error::OldBinary(binary, newest) => write!(f, "this command is {binary}, older than version {newest}: run `rusu self update`"),
             Error::Upgrade(cause) => write!(f, "{cause}"),
             Error::Library(cause) => write!(f, "{cause}"),
+            Error::Refused(cause) => write!(f, "{cause}"),
+            Error::Findings(text) => write!(f, "{text}"),
         }
     }
 }

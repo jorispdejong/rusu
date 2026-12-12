@@ -39,3 +39,16 @@ fn keeps_the_templates_under_library() {
     assert_eq!(run(&["library", "--help"]), Ok(rusu::library::USAGE.to_string()));
     assert_eq!(run(&["library", "show"]), Err(Error::Usage(rusu::library::USAGE.to_string())));
 }
+
+#[test]
+fn keeps_the_tooling_of_the_engine_under_a_noun() {
+    assert!(matches!(run(&["find"]), Err(Error::Usage(_))));
+    assert_eq!(run(&["coverage"]), Err(Error::Usage(rusu::plans::COVERAGE_USAGE.to_string())));
+    assert_eq!(run(&["coverage", "--help"]), Ok(rusu::plans::COVERAGE_USAGE.to_string()));
+    assert_eq!(run(&["coverage", "other"]), Err(Error::Usage(rusu::plans::COVERAGE_USAGE.to_string())));
+    assert_eq!(run(&["boundary"]), Err(Error::Usage(rusu::plans::BOUNDARY_USAGE.to_string())));
+    assert_eq!(run(&["drift", "--help"]), Ok(rusu::plans::DRIFT_USAGE.to_string()));
+    assert_eq!(run(&["plans", "find", "--help"]), Ok(rusu::plans::find::USAGE.to_string()));
+    assert_eq!(run(&["cleanup"]), Err(Error::Usage(rusu::plans::CLEANUP_USAGE.to_string())));
+    assert_eq!(run(&["hooks", "--help"]), Ok(rusu::hooks::USAGE.to_string()));
+}

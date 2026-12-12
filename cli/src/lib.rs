@@ -1,9 +1,12 @@
 pub mod check;
+pub mod command;
 pub mod engine;
 pub mod error;
 pub mod files;
+pub mod hooks;
 pub mod init;
 pub mod library;
+pub mod plans;
 pub mod record;
 pub mod sha256;
 pub mod source;
@@ -15,7 +18,7 @@ use error::Error;
 
 pub const HOME: &str = "https://github.com/jorispdejong/rusu";
 
-pub const USAGE: &str = "usage: rusu <command>\n\nthe project of the current folder:\n  init [--source <address>]\n                     place the newest version of Rusu in the project\n  upgrade            bring the project to the newest version of Rusu\n  upgrade --check [--source <address>]\n                     compare the version the project records with the newest version of the source\n  upgrade --finish   swap the merged engine in and record the new version\n  upgrade --abort    drop an open upgrade and leave the project as it is\n\nthe library:\n  library list       print each template of the library with the moment a project takes it\n  library show <name>\n                     print one template\n\nthis command:\n  self update        replace this command with its newest release\n  --version          print the version of this command\n  --help             print this text";
+pub const USAGE: &str = "usage: rusu <command>\n\nthe project of the current folder:\n  init [--source <address>]\n                     place the newest version of Rusu in the project\n  upgrade            bring the project to the newest version of Rusu\n  upgrade --check [--source <address>]\n                     compare the version the project records with the newest version of the source\n  upgrade --finish   swap the merged engine in and record the new version\n  upgrade --abort    drop an open upgrade and leave the project as it is\n\nthe plans of the project:\n  coverage add <plan.md> <path...>\n                     cover these files under this plan, stamped at HEAD\n  coverage remove <plan.md> [path...]\n                     drop these files from this plan\n  boundary set       add or drop the paths that bound the covered code\n  drift check [folder] [--verbose]\n                     compare every covered file with its stamp and refresh the drift report\n  plans find <term...>\n                     print the plans whose covered files match the terms\n  cleanup status     print the plan folders a cleanup run still has to visit\n  cleanup mark       record the verdict of a cleanup run on one plan folder\n  cleanup lint <folder>\n                     print the broken links and the unknown code names of one plan folder\n\nthe git hooks of the project:\n  hooks install      write the git hooks of Rusu into this clone\n  hooks format <paths-file>\n                     run the staged-file rules of the project over the listed paths\n\nthe library:\n  library list       print each template of the library with the moment a project takes it\n  library show <name>\n                     print one template\n\nthis command:\n  self update        replace this command with its newest release\n  --version          print the version of this command\n  --help             print this text";
 
 pub const SELF_USAGE: &str = "usage: rusu self <command>\n\ncommands:\n  update             replace this command with its newest release";
 
@@ -30,18 +33,15 @@ pub fn run(args: &[String]) -> Result<String, Error> {
     match command.as_str() {
         "--version" => Ok(format!("rusu {}", binary_version())),
         "help" | "--help" => Ok(USAGE.to_string()),
-        "upgrade" => {
-            let start = std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))?;
-            upgrade::run(&start, &args[1..])
-        }
-        "init" => {
-            let project = std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))?;
-            init::run(&project, &args[1..])
-        }
-        "library" => {
-            let start = std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))?;
-            library::run(&start, &args[1..])
-        }
+        "upgrade" => upgrade::run(&current_dir()?, &args[1..]),
+        "init" => init::run(&current_dir()?, &args[1..]),
+        "library" => library::run(&current_dir()?, &args[1..]),
+        "coverage" => plans::coverage(&current_dir()?, &args[1..]),
+        "boundary" => plans::boundary(&current_dir()?, &args[1..]),
+        "drift" => plans::drift(&current_dir()?, &args[1..]),
+        "plans" => plans::plans(&current_dir()?, &args[1..]),
+        "cleanup" => plans::cleanup(&current_dir()?, &args[1..]),
+        "hooks" => hooks::run(&current_dir()?, &args[1..]),
         "self" => match args.get(1).map(String::as_str) {
             Some("update") => update::run(&args[2..]),
             Some("--help") => Ok(SELF_USAGE.to_string()),
@@ -49,4 +49,8 @@ pub fn run(args: &[String]) -> Result<String, Error> {
         },
         other => Err(Error::Usage(format!("unknown command `{other}`\n\n{USAGE}"))),
     }
+}
+
+fn current_dir() -> Result<std::path::PathBuf, Error> {
+    std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))
 }

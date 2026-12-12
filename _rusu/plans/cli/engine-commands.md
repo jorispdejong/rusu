@@ -82,7 +82,7 @@ The `_rusu/` folder of this repository is an installed copy. It runs the Python 
 
 ## Steps
 
-- [ ] The foundation
+- [x] The foundation
 - [ ] The coverage group
 - [ ] The drift group
 - [ ] The cleanup group
