@@ -42,7 +42,7 @@ A command that writes a file prints the `git add` and `git commit` lines for it,
 
 Git is called as a process. A machine without git gets the refusal `git is not installed or not on PATH`, and a folder outside every repository gets `not inside a git repository`.
 
-Git discovery drops `GIT_DIR` and `GIT_WORK_TREE` from the environment. A hook exports them, and with them set git answers with the current directory as the repository root.
+Every call to git drops `GIT_DIR` and `GIT_WORK_TREE` from the environment. A hook exports them, and with them set git answers with the current directory as the repository root. So a command run from a hook reads the same repository as one run by hand.
 
 Paths are handed to git in chunks that stay inside the command length limit.
 
