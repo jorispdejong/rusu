@@ -43,7 +43,7 @@ The first version is not settled, so every release is `v0.1.0`. The tag is delet
 
 Rust runs through `cargo`, from `cli/`.
 
-The JavaScript side is one Bun workspace, run through Turborepo. `bun install` at the root fetches everything, and no other package manager is run. The workspace holds the apps in `apps/` and the packages in `packages/`.
+The JavaScript side is one Bun workspace, run through Turborepo. `bun install` at the root fetches everything, and no other package manager is run. A fresh clone runs it once before its first commit, because the commit hook formats staged files under `apps/` and `packages/` with the Prettier it installs, and fails without it. The workspace holds the apps in `apps/` and the packages in `packages/`.
 
 - `apps/website` is the public site, and `apps/docs` is the site at `docs.rusu.app`. Both are Next.js apps.
 - `packages/brand` holds the tokens and the logo. Its scripts run through `node`, which strips the types and runs a `.ts` file directly, with no build step.
