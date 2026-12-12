@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Logo } from '#logo/logo.tsx';
+import { Logo } from '#logo.tsx';
 
 interface SiteHeaderProps {
   homeHref: string;

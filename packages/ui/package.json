@@ -9,9 +9,9 @@
     "./styles/theme.css": "./src/styles/theme.css",
     "./class-names": "./src/class-names.ts",
     "./fonts": "./src/fonts.ts",
-    "./logo": "./src/logo/logo.tsx",
-    "./site-header": "./src/site-header/site-header.tsx",
-    "./external-link": "./src/external-link/external-link.tsx"
+    "./logo": "./src/logo.tsx",
+    "./site-header": "./src/site-header.tsx",
+    "./external-link": "./src/external-link.tsx"
   },
   "scripts": {
     "check-types": "tsc -p .",
