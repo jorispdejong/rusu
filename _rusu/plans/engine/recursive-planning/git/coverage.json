@@ -1,15 +1,12 @@
 {
   "hooks.md": {
-    "engine/scripts/hooks/__init__.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
-    "engine/scripts/hooks/install_hook.py": "f83c0c00705a2538d9aa6a0bded12cc86e67b26f6cf8f26eca04119e5a26cf90",
-    "engine/scripts/hooks/pre-commit": "f83c0c00705a2538d9aa6a0bded12cc86e67b26f6cf8f26eca04119e5a26cf90",
-    "engine/scripts/tests/hooks/__init__.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
-    "engine/scripts/tests/hooks/test_install_hook.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
-    "engine/scripts/tests/hooks/test_pre_commit_hook.py": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
+    "cli/src/hooks/install.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/hooks/pre-commit": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/hooks.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "rules.md": {
     "engine/docs/plans/git/FAMILY.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
-    "engine/docs/plans/git/MERGE.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
-    "engine/docs/plans/git/WORKFLOW.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
+    "engine/docs/plans/git/MERGE.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "engine/docs/plans/git/WORKFLOW.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   }
 }

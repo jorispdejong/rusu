@@ -1,59 +1,49 @@
 {
   "coverage.md": {
-    "engine/scripts/plans/add_to_coverage.py": "be72b0d88eb53b18724384dce76891cfc992e4e4cd06834b893048e3f9469436",
-    "engine/scripts/plans/remove_from_coverage.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/plans/set_boundary.py": "be72b0d88eb53b18724384dce76891cfc992e4e4cd06834b893048e3f9469436",
-    "engine/scripts/tests/plans/test_add_to_coverage.py": "be72b0d88eb53b18724384dce76891cfc992e4e4cd06834b893048e3f9469436",
-    "engine/scripts/tests/plans/test_remove_from_coverage.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/plans/test_set_boundary.py": "be72b0d88eb53b18724384dce76891cfc992e4e4cd06834b893048e3f9469436"
+    "cli/src/plans/boundary.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/coverage_add.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/coverage_remove.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/plans_coverage.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "drift.md": {
-    "engine/scripts/hooks/post-commit": "f83c0c00705a2538d9aa6a0bded12cc86e67b26f6cf8f26eca04119e5a26cf90",
-    "engine/scripts/plans/detector.py": "dc248b65ec9ea959faea109190f08966a707e20d382862ff202031e49f05b738",
-    "engine/scripts/plans/drift_file.py": "dc248b65ec9ea959faea109190f08966a707e20d382862ff202031e49f05b738",
-    "engine/scripts/plans/history.py": "dc248b65ec9ea959faea109190f08966a707e20d382862ff202031e49f05b738",
-    "engine/scripts/plans/history_reads.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/plans/run_coverage.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/hooks/test_post_commit_hook.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/plans/test_detector.py": "dc248b65ec9ea959faea109190f08966a707e20d382862ff202031e49f05b738",
-    "engine/scripts/tests/plans/test_run_coverage.py": "dc248b65ec9ea959faea109190f08966a707e20d382862ff202031e49f05b738"
+    "cli/src/hooks/post-commit": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/detector.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/drift_check.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/drift_file.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/history_reads.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/hooks.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/plans_drift.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/plans_history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "entering-and-leaving.md": {
-    "engine/docs/plans/CLOSE_OUT.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
-    "engine/docs/plans/INTAKE.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8"
+    "engine/docs/plans/CLOSE_OUT.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "engine/docs/plans/INTAKE.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "manuals.md": {
     "engine/docs/plans/CODE_BINDING.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/docs/plans/INSTRUCTIONS.md": "22a3ebc0ad77c44ba9999503d812de38983e3fbf0d2400f0cc085c67174d2ad5",
+    "engine/docs/plans/INSTRUCTIONS.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "engine/docs/plans/files/MEMORY.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
     "engine/docs/plans/files/QUESTIONS.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
     "engine/docs/plans/files/TEMPLATES.md": "2ed78bb00950bf1c05e8a0f124d323c1f69454208c147b323a66a635b87bf729"
   },
   "plan-search.md": {
-    "engine/scripts/plans/find_plans.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/plans/test_find_plans.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
+    "cli/src/plans/find.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/plans_find.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "reconciling.md": {
-    "engine/docs/plans/SYNC.md": "dc248b65ec9ea959faea109190f08966a707e20d382862ff202031e49f05b738",
-    "engine/docs/plans/drift/CODE.md": "dc248b65ec9ea959faea109190f08966a707e20d382862ff202031e49f05b738",
-    "engine/docs/plans/drift/LARGE.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
+    "engine/docs/plans/SYNC.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "engine/docs/plans/drift/CODE.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "engine/docs/plans/drift/LARGE.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "engine/docs/plans/drift/MARKERS.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
   },
-  "scripts.md": {
-    "engine/scripts/.python-version": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/plans/__init__.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/plans/errors.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/plans/git.py": "be72b0d88eb53b18724384dce76891cfc992e4e4cd06834b893048e3f9469436",
-    "engine/scripts/plans/paths.py": "be72b0d88eb53b18724384dce76891cfc992e4e4cd06834b893048e3f9469436",
-    "engine/scripts/plans/plan_md.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/plans/tree.py": "be72b0d88eb53b18724384dce76891cfc992e4e4cd06834b893048e3f9469436",
-    "engine/scripts/pyproject.toml": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/__init__.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/conftest.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/plans/__init__.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/plans/test_path_resolution.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/plans/test_repo_root_discovery.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/support.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/uv.lock": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
+  "shared-code.md": {
+    "cli/src/plans/git.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/json.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/paths.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/plan_md.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/tree.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/plans_shared.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/support/mod.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   }
 }

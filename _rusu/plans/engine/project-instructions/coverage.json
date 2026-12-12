@@ -9,10 +9,11 @@
     "starter-files/PROJECT.md": "35abe23fb655ce5ee24b13e8be9bfac2d049d4540936150eff86967848750db1"
   },
   "staged-file-rules.md": {
-    "engine/scripts/hooks/format_staged.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
-    "engine/scripts/hooks/pre-commit": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
-    "engine/scripts/hooks/project_rules.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
-    "engine/scripts/tests/hooks/test_format_staged.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76",
-    "engine/scripts/tests/hooks/test_pre_commit_hook.py": "ead985c1391ee8d6f48af0dd8ec1df94b061a2c66c096044cea72b7b3afa9b76"
+    "cli/src/hooks/format.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/hooks/glob.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/hooks/pre-commit": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/hooks/project_rules.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/hooks/toml.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/hooks.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   }
 }

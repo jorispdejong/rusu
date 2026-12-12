@@ -1,17 +1,17 @@
 {
   "ledger.md": {
-    "engine/scripts/plans/cleanup.py": "dc248b65ec9ea959faea109190f08966a707e20d382862ff202031e49f05b738",
-    "engine/scripts/plans/cleanup_status.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/plans/mark_cleaned.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/scripts/tests/plans/test_cleanup.py": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
+    "cli/src/plans/cleanup.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/cleanup_mark.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/cleanup_status.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/plans_cleanup.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "lint.md": {
-    "engine/scripts/plans/doc_lint.py": "dd74412d13e3899da5abfa3ff9563480a40d65483368e6202f99b3e19f5e9ca4",
-    "engine/scripts/tests/plans/test_doc_lint.py": "dd74412d13e3899da5abfa3ff9563480a40d65483368e6202f99b3e19f5e9ca4"
+    "cli/src/plans/doc_lint.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/plans_cleanup.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "passes.md": {
-    "engine/docs/plans/cleanup/CODE.md": "9f1424ea139b1af303e4df358a2411101dc09803bbc0982a6f1147c6595c28ea",
-    "engine/docs/plans/cleanup/RUN.md": "dd74412d13e3899da5abfa3ff9563480a40d65483368e6202f99b3e19f5e9ca4",
+    "engine/docs/plans/cleanup/CODE.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "engine/docs/plans/cleanup/RUN.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "engine/docs/plans/cleanup/plan/1_shape.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
     "engine/docs/plans/cleanup/plan/2_intent.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
     "engine/docs/plans/cleanup/plan/3_placement.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
