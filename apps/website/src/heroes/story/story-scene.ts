@@ -1,0 +1,258 @@
+import { formBetween, mix } from '@/heroes/morph/blend';
+import type { Form } from '@/heroes/morph/forms';
+import { LADDER } from '@/heroes/story/ladder';
+import { CORAL, paint, themeOf } from '@/mark/colour';
+import { FULL_TURN, HOME, loopsOf, pointOn, reachOf } from '@/mark/geometry';
+import { paintLines, paintMark } from '@/mark/paint-mark';
+import { type Point, type Scene, clamp, smooth } from '@/scene/scene';
+
+const ARRIVE_SECONDS = 1.5;
+const WORK_SECONDS = 4.6;
+const LEAVE_SECONDS = 1.5;
+const VISIT_SECONDS = ARRIVE_SECONDS + WORK_SECONDS + LEAVE_SECONDS;
+const RESHAPES_AFTER_SHARE = 0.3;
+const MORPH_SECONDS = 2.2;
+const MAX_AGENTS = 3;
+const MOST_LOBES = 8;
+const TRAIL_LENGTH = 30;
+const ORBIT_SCALE = 1.16;
+const ORBIT_SWEEP = FULL_TURN * 1.2;
+const SPREAD_PER_SECOND = 2.2;
+const SPREAD_DISTANCE = 0.07;
+const RIPPLE_SECONDS = 1.1;
+const TURNS_PER_SECOND = 0.02;
+const BOB_PER_SECOND = 1.1;
+const LINE_WIDTH = 0.024;
+const NAME_SYMBOLS = '0123456789abcdef';
+const WORK_NOTES = [
+  'rewrote a plan',
+  'stamped coverage',
+  'fixed the drift',
+  'split a plan in two',
+  'updated the memory',
+];
+
+interface Agent {
+  name: string;
+  lobe: number;
+  born: number;
+  entry: number;
+  exit: number;
+  orbitStart: number;
+  trail: Point[];
+  hasArrived: boolean;
+  hasReshaped: boolean;
+  hasLeft: boolean;
+}
+
+interface Ripple {
+  at: Point;
+  born: number;
+}
+
+const nameOf = (): string =>
+  Array.from({ length: 3 }, () => NAME_SYMBOLS[Math.floor(Math.random() * NAME_SYMBOLS.length)]).join('');
+
+const curve = (from: Point, bend: Point, to: Point, share: number): Point => ({
+  x: (1 - share) ** 2 * from.x + 2 * (1 - share) * share * bend.x + share ** 2 * to.x,
+  y: (1 - share) ** 2 * from.y + 2 * (1 - share) * share * bend.y + share ** 2 * to.y,
+});
+
+interface Layout {
+  markShare: number;
+  markHeightShare: number;
+  shadowHeightShare: number;
+  farShare: number;
+}
+
+const BESIDE: Layout = { markShare: 0.24, markHeightShare: 0.46, shadowHeightShare: 0.78, farShare: 0.52 };
+const CENTRED: Layout = { markShare: 0.16, markHeightShare: 0.5, shadowHeightShare: 0.715, farShare: 0.62 };
+
+const createStoryScene = (layout: Layout): Scene => {
+  const spread = Array.from({ length: MOST_LOBES }, () => 0);
+  let reshapes = 0;
+  let from: Form = LADDER[0]!;
+  let to: Form = LADDER[0]!;
+  let morphStarted = -Infinity;
+  let agents: Agent[] = [];
+  let ripples: Ripple[] = [];
+  let nextArrival = 0.5;
+
+  return {
+    draw: ({ context, width, height, seconds, delta, note, isDark }) => {
+      const theme = themeOf(isDark);
+      const share = smooth(clamp((seconds - morphStarted) / MORPH_SECONDS));
+      const current = formBetween(from, to, share, seconds);
+      const { count } = current.member;
+      const loops = loopsOf(current.member);
+      const base = (Math.min(width, height) * layout.markShare) / reachOf(HOME.shape);
+      const reach = mix(reachOf(from.member.shape), reachOf(to.member.shape), share);
+      const unit = (base * reachOf(HOME.shape)) / reach;
+      const bob = Math.sin(seconds * BOB_PER_SECOND);
+      const centre = { x: width / 2, y: height * layout.markHeightShare + bob * base * 0.05 };
+      const angle = seconds * TURNS_PER_SECOND * FULL_TURN;
+      const far = Math.max(width, height) * layout.farShare;
+      const edge = (direction: number): Point => ({
+        x: centre.x + far * Math.cos(direction),
+        y: centre.y + far * Math.sin(direction),
+      });
+      const pushOf = (lobe: number): Point => {
+        const loop = loops[lobe]!;
+        const length = Math.hypot(loop.x, loop.y) || 1;
+        const distance = spread[lobe]! * SPREAD_DISTANCE;
+
+        return { x: (loop.x / length) * distance, y: (loop.y / length) * distance };
+      };
+      const orbit = (lobe: number, along: number): Point => {
+        const point = pointOn(loops[lobe % count]!, along, ORBIT_SCALE);
+        const push = pushOf(lobe % count);
+        const x = point.x + push.x;
+        const y = point.y + push.y;
+
+        return {
+          x: centre.x + (x * Math.cos(angle) - y * Math.sin(angle)) * unit,
+          y: centre.y + (x * Math.sin(angle) + y * Math.cos(angle)) * unit,
+        };
+      };
+
+      if (seconds >= nextArrival && agents.length < MAX_AGENTS) {
+        const entry = Math.random() * FULL_TURN;
+        agents.push({
+          name: nameOf(),
+          lobe: Math.floor(Math.random() * MOST_LOBES),
+          born: seconds,
+          entry,
+          exit: entry + FULL_TURN * (0.3 + Math.random() * 0.4),
+          orbitStart: Math.random() * FULL_TURN,
+          trail: [],
+          hasArrived: false,
+          hasReshaped: false,
+          hasLeft: false,
+        });
+        nextArrival = seconds + 1.6 + Math.random() * 1.4;
+      }
+
+      const working = spread.map(() => false);
+      for (const agent of agents) {
+        const age = seconds - agent.born;
+        const dock = orbit(agent.lobe, agent.orbitStart);
+        const undock = orbit(agent.lobe, agent.orbitStart + ORBIT_SWEEP);
+        const fade = clamp(age / 0.5) * clamp((VISIT_SECONDS - age) / 0.5);
+        let place: Point;
+
+        if (age < ARRIVE_SECONDS) {
+          const start = edge(agent.entry);
+          const along = 1 - (1 - age / ARRIVE_SECONDS) ** 3;
+          place = curve(start, { x: (start.x + centre.x) / 2, y: dock.y + (start.y - centre.y) * 0.1 }, dock, along);
+        } else if (age < ARRIVE_SECONDS + WORK_SECONDS) {
+          const worked = (age - ARRIVE_SECONDS) / WORK_SECONDS;
+          if (!agent.hasArrived) {
+            agent.hasArrived = true;
+            note(`agent ${agent.name}  came in cold, read the manual`);
+          }
+          if (!agent.hasReshaped && worked > RESHAPES_AFTER_SHARE && seconds - morphStarted > MORPH_SECONDS) {
+            agent.hasReshaped = true;
+            reshapes += 1;
+            from = to;
+            to = LADDER[reshapes % LADDER.length]!;
+            morphStarted = seconds;
+            note(
+              `agent ${agent.name}  ${to === LADDER[0] ? 'began the next project' : WORK_NOTES[reshapes % WORK_NOTES.length]}`,
+            );
+          }
+          working[agent.lobe % count] = true;
+          place = orbit(agent.lobe, agent.orbitStart + ORBIT_SWEEP * smooth(worked));
+        } else {
+          if (!agent.hasLeft) {
+            agent.hasLeft = true;
+            ripples.push({ at: undock, born: seconds });
+            note(`agent ${agent.name}  left it ready for the next`);
+          }
+          const end = edge(agent.exit);
+          const along = clamp((age - ARRIVE_SECONDS - WORK_SECONDS) / LEAVE_SECONDS) ** 2.4;
+          place = curve(undock, { x: (end.x + centre.x) / 2, y: undock.y + (end.y - centre.y) * 0.1 }, end, along);
+        }
+
+        agent.trail.push(place);
+        if (agent.trail.length > TRAIL_LENGTH) agent.trail.shift();
+
+        context.lineCap = 'round';
+        agent.trail.forEach((point, index) => {
+          const previous = agent.trail[index - 1];
+          if (!previous) return;
+          const strength = index / agent.trail.length;
+          context.beginPath();
+          context.moveTo(previous.x, previous.y);
+          context.lineTo(point.x, point.y);
+          context.strokeStyle = paint(CORAL, strength * 0.7 * fade);
+          context.lineWidth = 1 + strength * 2.2;
+          context.stroke();
+        });
+      }
+      agents = agents.filter(agent => seconds - agent.born < VISIT_SECONDS);
+      ripples = ripples.filter(ripple => seconds - ripple.born < RIPPLE_SECONDS);
+      spread.forEach((value, lobe) => {
+        const goal = working[lobe] ? 1 : 0;
+        spread[lobe] = value + clamp((goal - value) * SPREAD_PER_SECOND * delta, -1, 1);
+      });
+
+      context.save();
+      context.translate(width / 2, height * layout.shadowHeightShare);
+      context.scale(base * (0.8 - bob * 0.06), base * 0.1);
+      const shadow = context.createRadialGradient(0, 0, 0, 0, 0, 1);
+      shadow.addColorStop(0, paint(theme.shadow, theme.shadowStrength * (1 - bob * 0.2)));
+      shadow.addColorStop(1, paint(theme.shadow, 0));
+      context.fillStyle = shadow;
+      context.beginPath();
+      context.arc(0, 0, 1, 0, FULL_TURN);
+      context.fill();
+      context.restore();
+
+      context.save();
+      context.translate(centre.x, centre.y);
+      context.rotate(angle);
+      context.scale(unit, unit);
+      paintMark(context, current.member, {
+        tone: current.tone,
+        opacity: current.fill,
+        placeOf: pushOf,
+        glowOf: lobe => 0.3 + spread[lobe]! * 0.35,
+      });
+      paintLines(context, current.member, {
+        tone: current.tone,
+        rings: current.rings,
+        echo: current.echo,
+        width: LINE_WIDTH,
+      });
+      context.restore();
+
+      for (const ripple of ripples) {
+        const grown = (seconds - ripple.born) / RIPPLE_SECONDS;
+        context.beginPath();
+        context.arc(ripple.at.x, ripple.at.y, 8 + grown * base * 0.5, 0, FULL_TURN);
+        context.strokeStyle = paint(CORAL, (1 - grown) * 0.6);
+        context.lineWidth = 2;
+        context.stroke();
+      }
+
+      for (const agent of agents) {
+        const head = agent.trail.at(-1);
+        if (!head) continue;
+        const age = seconds - agent.born;
+        const fade = clamp(age / 0.5) * clamp((VISIT_SECONDS - age) / 0.5);
+        context.beginPath();
+        context.arc(head.x, head.y, 12, 0, FULL_TURN);
+        context.fillStyle = paint(theme.surface, 0.85 * fade);
+        context.fill();
+        context.beginPath();
+        context.arc(head.x, head.y, 5.5, 0, FULL_TURN);
+        context.fillStyle = paint(CORAL, fade);
+        context.fill();
+      }
+    },
+  };
+};
+
+export const createBesideStoryScene = (): Scene => createStoryScene(BESIDE);
+
+export const createCentredStoryScene = (): Scene => createStoryScene(CENTRED);

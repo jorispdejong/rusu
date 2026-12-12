@@ -16,10 +16,11 @@ The address of the site is `https://rusu.app`. Where the site is hosted is TBD.
 
 - [~] [pages.md](pages.md) -> the header, the footer, the home page, the install page and the page not found
 - [x] [app.md](app.md) -> the app that serves the pages, with its shell and its routes
+- [~] [hero-proposals.md](hero-proposals.md) -> other heroes for the home page, shown side by side for the user to choose from
 
 # Cursor
 
-The header, the footer, the home page and the install page are built from their designs. Next are the reviews by the user in [pages.md](pages.md). The narrow widths have no design.
+The header, the footer, the home page and the install page are built from their designs. Next are the reviews by the user in [pages.md](pages.md) and the choice of a hero in [hero-proposals.md](hero-proposals.md). The narrow widths have no design.
 
 # Open threads
 

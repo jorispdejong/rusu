@@ -36,11 +36,12 @@ Most of a page changes with the values of the tokens alone. A few parts take the
 
 - `/` is the home page.
 - `/install` is the install page.
+- `/heroes` and `/heroes/<slug>` show the hero proposals of [hero-proposals.md](hero-proposals.md).
 - `/robots.txt` allows every crawler and names the sitemap.
 - `/sitemap.xml` lists both pages under `https://rusu.app`.
 - Any other address shows the page not found, which the sitemap leaves out.
 
-A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, `section/` for the parts a section is built from, and `motion/` for how a part moves.
+A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, `section/` for the parts a section is built from, and `motion/` for how a part moves. The hero proposals live in `heroes/`, and draw with `scene/`, the canvas they move on, and `mark/`, the marks drawn on it.
 
 ### The prompt and the button that copies
 
