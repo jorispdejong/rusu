@@ -39,20 +39,36 @@ A release is a version tag, pushed to `origin`. Pushing one publishes binaries.
 
 The first version is not settled, so every release is `v0.1.0`. The tag is deleted on `origin` and made again on the new commit, and the workflow replaces the release. No other version tag is made until the user says the first version is done.
 
-## Rust runs through `cargo` and TypeScript through `node`
+## The stack
 
 Rust runs through `cargo`, from `cli/`.
 
-TypeScript runs through `node`, which strips the types and runs a `.ts` file directly. The TypeScript of `brand/` has no build step. Its only dependencies are `typescript` and `@types/node`, for the type check, and `npm install` in `brand/` fetches them.
+The JavaScript side is one Bun workspace, run through Turborepo. `bun install` at the root fetches everything, and no other package manager is run. The workspace holds the apps in `apps/` and the packages in `packages/`.
+
+- `apps/website` is the public site, and `apps/docs` is the site at `docs.rusu.app`. Both are Next.js apps.
+- `packages/brand` holds the tokens and the logo. Its scripts run through `node`, which strips the types and runs a `.ts` file directly, with no build step.
+- `packages/config`, `packages/ui` and `packages/utils` hold what the apps share.
+
+Two rules of the workspace hold for every change in it.
+
+- **A change to a package is checked in everything that uses it.** A change in `packages/` can break an app it never opened, so the checks of the whole workspace run after it, never those of the one package.
+- **A colour or a typeface in an app is a brand token.** The tokens have one home, `packages/brand/tokens/tokens.json`. A raw colour value in an app is a second home for it.
+
+## What a person sees is designed before it is built
+
+A change to how a page of the website or the docs looks or behaves is designed in Paper before any code is written. A code change that leaves every page looking and behaving the same needs no design. The design step needs the Paper MCP. In a session without it the step is skipped, and the change goes straight to code.
+
+A plan never names a Paper file, a page or a board. A design changes without a commit, so nothing flags the reference when the design moves.
 
 ## Checks
 
-| Area            | Run from | Command                                                                                                    |
-| --------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| The binary      | `cli/`   | `cargo test`, then `cargo clippy --all-targets -- -D warnings`                                             |
-| The brand files | `brand/` | `npm run check`, then `npm run draw` and `npm run tokens`, then `git status --short brand` lists no change |
+| Area            | Run from          | Command                                                                                                                         |
+| --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| The binary      | `cli/`            | `cargo test`, then `cargo clippy --all-targets -- -D warnings`                                                                  |
+| The workspace   | the root          | `bun run check-types`, `bun run lint`, `bun run test` and `bun run build`                                                       |
+| The brand files | `packages/brand/` | `bun run check-types`, then `bun run draw` and `bun run tokens`, then `git status --short packages/brand` lists no change |
 
-The check of an area passes before a session that touched the area ends.
+The check of an area passes before a session that touched the area ends. A change anywhere in `apps/` or `packages/` touches the workspace. A change to how a page looks or behaves is also looked at in a browser, at a phone width and at the desktop width.
 
 ## Conventions
 
@@ -60,6 +76,14 @@ Each line names the moment to read one convention.
 
 - When writing Rust, read [rust-best-practices.md](conventions/rust-best-practices.md).
 - When writing TypeScript, read [typescript-best-practices.md](conventions/typescript-best-practices.md).
+- When changing anything in `apps/` or `packages/`, or a file at the root that sets them up, read [workspace.md](conventions/workspace.md).
+- When writing React or Next.js code, read [typescript-react.md](conventions/typescript-react.md).
+- When writing or changing a unit test in TypeScript, read [typescript-unit-tests.md](conventions/typescript-unit-tests.md).
+- When checking a page in a headless browser, read [playwright.md](conventions/playwright.md).
+- When changing how a page of the website or the docs looks or behaves, read [paper.md](conventions/paper.md).
+- When designing or changing a page of the website, read [website-ui.md](conventions/website-ui.md).
+- When designing or changing a page or a part of the docs, read [docs-ui.md](conventions/docs-ui.md).
+- When designing a part that respected products already solve well, read [ux-research.md](conventions/ux-research.md).
 
 The conventions follow the stack of the project. Each change below is put to the user as one yes-or-no question through the question tool, and is made only on a yes.
 
