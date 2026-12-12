@@ -1,6 +1,6 @@
 # TypeScript Best Practices
 
-These conventions apply to all TypeScript code in the project. Read and apply them before writing TypeScript. A project that uses React, Next.js or Zustand also follows [typescript-react.md](typescript-react.md), which builds on this file.
+These conventions apply to all TypeScript code in the project. Read and apply them before writing TypeScript.
 
 ## Core philosophy
 
