@@ -11,9 +11,9 @@
   "staged-file-rules.md": {
     "cli/src/hooks/format.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/hooks/glob.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/hooks/pre-commit": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
+    "cli/src/hooks/pre-commit": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d",
     "cli/src/hooks/project_rules.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
     "cli/src/hooks/toml.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/hooks.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c"
+    "cli/tests/hooks.rs": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d"
   }
 }
