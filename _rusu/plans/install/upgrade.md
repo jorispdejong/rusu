@@ -18,6 +18,8 @@ The binary knows where each part of the engine sits in a version. So a binary ol
 
 No command commits. The agent commits the swap and the record together, and the project's own rules on committing hold over that.
 
+No command installs the hooks either. An installed hook is a copy, so a hook of an older version calls what the upgrade removed, and every commit then fails. So the manual sends the agent to `rusu hooks install` after `rusu upgrade --finish`, and every other clone of the project runs it once too.
+
 ### What an upgrade covers
 
 The engine folders are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, and an upgrade covers them whole.

@@ -16,7 +16,7 @@ A hook carries a marker that names it as this system's. The installer replaces a
 
 The hooks are written in order, the pre-commit hook first. The command prints a line per hook it wrote, and only once both are written. So when the post-commit hook is refused, the pre-commit hook is written and its line is not printed.
 
-The hooks call `rusu`, so a clone needs the binary on its path. An update of the binary updates no installed hook, and the hooks are installed again after it.
+The hooks call `rusu`, so a clone needs the binary on its path. A hook that finds no binary says so, as [staged-file-rules.md](../../project-instructions/staged-file-rules.md) and [drift.md](../drift.md) state for each hook. An update of the binary updates no installed hook, and the hooks are installed again after it.
 
 ### The index guard
 

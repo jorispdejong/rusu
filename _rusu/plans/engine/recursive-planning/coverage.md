@@ -26,13 +26,13 @@ Two kinds of file are never inside the boundary, whatever it includes. The `_rus
 
 ### Adding
 
-`rusu coverage add <plan> <path...>` covers the named paths under the plan and stamps them at `HEAD`. A folder expands to the tracked files under it. The named files are merged into the plan's entry, and its other files are left alone. Running it again on a reviewed file moves that file's stamp, which is how a plan is reconciled.
+`rusu coverage add <plan> <path...>` covers the named paths under the plan and stamps them at `HEAD`. A folder expands to the tracked files under it, leaving out every file inside the `_rusu/` folder. So the repository root can be named, and a folder that holds only files inside `_rusu/` is refused as holding no file git knows about. The named files are merged into the plan's entry, and its other files are left alone. Running it again on a reviewed file moves that file's stamp, which is how a plan is reconciled.
 
 An add is all or nothing. Every refusal happens before anything is written. An add is refused when one of these holds.
 
 - A path resolves to nothing on disk, or holds no file git knows about.
 - A file is not tracked by git.
-- A file falls outside the boundary. The refusal prints the `rusu boundary set` command that widens it.
+- A file falls outside the boundary. The refusal prints the `rusu boundary set` command that widens it. It names an `--include` for each file outside every include, and a `--remove-exclude` for each exclude that holds one of the files.
 - A file has uncommitted changes. The stamp records `HEAD`, so a stamp taken before the commit reads as drift the moment the file is committed.
 - A path lies inside the `_rusu/` folder, because coverage points at the work of the project and never at its plans, manuals or conventions.
 - The `coverage.json` holds a key for a plan `.md` file that no longer exists. The refusal prints the command that drops it.
@@ -42,8 +42,3 @@ An add is all or nothing. Every refusal happens before anything is written. An a
 `rusu coverage remove <plan> <path...>` is the only way a file leaves a plan's coverage. A folder drops every covered file under it. An entry left empty is removed. A path that covers nothing under the plan is refused.
 
 A deleted plan's key is dropped whole, with no path arguments. It is the one command whose target does not exist on disk.
-
-## Open threads
-
-- A file refused only because an exclude covers it gets a `rusu boundary set` line without a flag, which widens nothing.
-- `rusu coverage add <plan.md> .` covers the files under `_rusu/` too, because only a path that itself sits inside `_rusu/` is refused.

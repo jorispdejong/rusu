@@ -12,7 +12,7 @@ The hook that runs the rules, its installer and its index guard belong to [git/h
 
 A project states its staged-file rules in `_rusu/project.toml`, as a list of `[[staged]]` entries. An entry has a `name`, a `files` glob, an optional `under` folder, and a `run` command as a list of words. A formatter and a check are the same kind of entry.
 
-An entry that lacks a part is refused with its position in the file. An empty `under` reads as no folder, and the slashes around an `under` are dropped.
+An entry that lacks a part is refused with its position in the file. A `run` whose first word is empty names no command, so it counts as a missing part. An empty `under` reads as no folder, and the slashes around an `under` are dropped.
 
 ### The glob
 
@@ -26,7 +26,7 @@ The binary uses the standard library alone, so it holds its own reader for the p
 
 ### Running the rules
 
-`rusu hooks format <paths-file>` runs the rules over the paths a file lists, one per line, from the repository root. The pre-commit hook calls it when the rules file exists and the commit holds a regular file. Each rule runs in the order the entries are written, from the repository root whatever the folder the command starts in. Its command receives the listed paths its entry selects, in chunks that stay inside the command length limit. A rule that selects nothing does not run.
+`rusu hooks format <paths-file>` runs the rules over the paths a file lists, one per line, from the repository root. The pre-commit hook calls it when the rules file exists and the commit holds a regular file. When `rusu` is not on the path then, the hook aborts the commit and says the rules cannot run. A project without a rules file commits without the binary. Each rule runs in the order the entries are written, from the repository root whatever the folder the command starts in. Its command receives the listed paths its entry selects, in chunks that stay inside the command length limit. A rule that selects nothing does not run.
 
 A command that fails stops the run, and the run fails with the name of the rule. So the commit is aborted. A command that cannot be found is reported with the rule's name. A repository with no rules file runs none, and a clean run prints nothing.
 

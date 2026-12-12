@@ -34,7 +34,7 @@ A file that is absent reads as an empty object. A file that is not JSON, or whos
 
 ### Writes
 
-`coverage.json` and `boundary.json` are written to a sibling temporary file and moved into place, so a crash leaves the old file whole. They are written with line feeds on every platform, with sorted keys.
+`coverage.json` and `boundary.json` are written with line feeds on every platform, with sorted keys. Every file of the plan tree a command writes goes to a sibling temporary file first and is moved into place, so a crash leaves the old file whole. The temporary file carries the id of the process in its name, so two commands that write one file at once never share it.
 
 A command that writes a file prints the `git add` and `git commit` lines for it, because a file git has never seen cannot be committed by path alone.
 
