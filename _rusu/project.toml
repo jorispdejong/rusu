@@ -1,16 +1,4 @@
 [[staged]]
-name = "ruff import order (engine/scripts)"
-under = "engine/scripts"
-files = '\.py$'
-run = ["uv", "run", "--project", "engine/scripts", "ruff", "check", "--select", "I", "--fix", "--"]
-
-[[staged]]
-name = "ruff format (engine/scripts)"
-under = "engine/scripts"
-files = '\.py$'
-run = ["uv", "run", "--project", "engine/scripts", "ruff", "format", "--"]
-
-[[staged]]
 name = "rustfmt (cli)"
 under = "cli"
 files = '\.rs$'

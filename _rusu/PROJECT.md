@@ -27,7 +27,7 @@ A plan with a `TBD` Approach starts with context gathering, research, brainstorm
 
 ## Edit the engine under `engine/`, never its installed copy
 
-`_rusu/docs/`, `_rusu/_scripts/` and the entry files at the repository root are an installed copy of `engine/`. An install replaces them whole, so an edit made there is lost. A fix to `_rusu/docs/plans/INSTRUCTIONS.md` is made in `engine/docs/plans/INSTRUCTIONS.md`, also when it is one word.
+`_rusu/docs/` and the entry files at the repository root are an installed copy of `engine/`. `_rusu/_scripts/` is installed by an older engine that held scripts. An install replaces or removes them, so an edit made there is lost. A fix to `_rusu/docs/plans/INSTRUCTIONS.md` is made in `engine/docs/plans/INSTRUCTIONS.md`, also when it is one word.
 
 The engine is installed only when the user asks for it.
 
@@ -49,13 +49,12 @@ TypeScript runs through `node`, which strips the types and runs a `.ts` file dir
 
 ## Checks
 
-| Area            | Run from          | Command                                                                                            |
-| --------------- | ----------------- | -------------------------------------------------------------------------------------------------- |
-| Engine scripts  | `engine/scripts/` | `uv run pytest`                                                                                    |
-| The binary      | `cli/`            | `cargo test`, then `cargo clippy --all-targets -- -D warnings`                                     |
-| The brand files | `brand/`          | `npm run check`, then `npm run draw` and `npm run tokens`, then `git status --short brand` lists no change |
+| Area            | Run from | Command                                                                                                    |
+| --------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| The binary      | `cli/`   | `cargo test`, then `cargo clippy --all-targets -- -D warnings`                                             |
+| The brand files | `brand/` | `npm run check`, then `npm run draw` and `npm run tokens`, then `git status --short brand` lists no change |
 
-The check of an area passes before a session that touched the area ends. The full run of the engine scripts takes several minutes, so a single test file is the faster check while working.
+The check of an area passes before a session that touched the area ends.
 
 ## Conventions
 
