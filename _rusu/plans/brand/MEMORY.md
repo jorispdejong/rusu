@@ -24,6 +24,10 @@ The boards of the brand and the website show only the light theme. No section, b
 
 The light neutrals stay close to white and the dark neutrals close to black, each with only a slight variation that works with the blue. The dark theme is not navy, and its blue and cyan are softened rather than bright. Blue, cyan, mint and coral carry the colour of the brand there. **Why:** the user found a navy dark theme too blue and amateurish, and asked for one more modern and professional, in the way of sites made for developers. The user also said that blue tends to make a dark theme feel neon, which they do not want. **Mistake it prevents:** tinting the dark ground or surface toward navy so it matches the navy ink of the light theme, or using a bright, saturated blue or cyan on the dark ground.
 
+## The light ground has no hint of pink
+
+The ground of the light theme leans toward cyan, with its green and blue above its red, and the large soft pools of light on it are mint and cyan. **Why:** the user saw a slight hint of pink in the background of the whole page in the light theme and does not want it. The ground was `#F5F8FB` and pools were blue then. **Mistake it prevents:** a light ground whose blue rises above its green, or a large pool of blue on the page, which tints the page toward pink.
+
 ## The brand has real colour
 
 The brand carries several real colours beside its ground and its ink, and uses them. **Why:** the user found a near black and white palette too colourless, and doubted that one blue beside white is enough. **Mistake it prevents:** reducing the palette to black, white and a single accent.

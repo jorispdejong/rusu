@@ -31,7 +31,7 @@ Every colour is a brand token, named by what it is.
 - `ink` carries headlines and text.
 - `blue` carries the small label above a headline and the part of a headline that is stressed.
 - `coral` is for actions, and is kept to a small warm touch. A page holds few coral things.
-- `mint`, `cyan` and `blue` make the large soft pools of light and the gradients behind a figure.
+- `mint` and `cyan` make the large soft pools of light. `mint`, `cyan` and `blue` make the gradients behind a figure.
 - `surface` lifts a box or a card off the page, such as the prompt or a terminal window.
 - `night` is the ground of a block of code and the colour of a shadow. It stays dark in both themes.
 - `white` carries text on a coral button, on `night` and on a card in the blue gradient, where ink would not hold its contrast. It stays white in both themes.

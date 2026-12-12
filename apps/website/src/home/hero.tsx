@@ -21,7 +21,7 @@ export const Hero = () => (
       className='pointer-events-none absolute top-[calc(50%+20px)] left-1/2 h-[960px] w-[1440px] -translate-1/2'
     >
       <Pool className='top-5 left-[300px] size-[840px] from-mint/70' />
-      <Pool className='-top-[120px] left-[1000px] size-[700px] from-blue/12' />
+      <Pool className='-top-[120px] left-[1000px] size-[700px] from-cyan/12' />
       <HeroField />
     </div>
     <div aria-hidden='true' className='pointer-events-none absolute inset-0 lg:hidden'>

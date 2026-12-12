@@ -144,7 +144,7 @@ export const ProjectHolds = () => (
       </p>
     </Reveal>
     <Reveal className='relative flex w-full max-w-[1376px] flex-col items-center gap-10 overflow-clip rounded-[28px] bg-linear-135 from-mint/40 via-cyan/14 via-45% to-blue/12 px-6 pt-8 pb-12 lg:rounded-[44px] xl:px-0 xl:pt-10 xl:pb-[72px]'>
-      <Pool className='top-[260px] left-[820px] size-[760px] from-blue/18' />
+      <Pool className='top-[260px] left-[820px] size-[760px] from-cyan/18' />
       <Pool className='top-[420px] -left-[200px] size-[760px] from-mint/95 to-68%' />
       <div className='relative flex w-full flex-col items-center gap-10 xl:block xl:h-[820px] xl:w-[1240px] xl:shrink-0 xl:[zoom:0.87] min-[90rem]:[zoom:1]'>
         <div

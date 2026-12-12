@@ -10,7 +10,7 @@ The website and the docs are built in code, and each needs the colours, the grad
 
 ### The values
 
-- **Colours.** Ground `#F5F8FB`, ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD`, coral `#FF6B4A`, white `#FFFFFF`, surface `#FFFFFF` and night `#0E1B4D`, in that order. Surface is the colour of a box that lifts off the page. Night is a ground that stays dark in both themes, for a block of code and a shadow. White stays white in both themes.
+- **Colours.** Ground `#F2F7F9`, ink `#0E1B4D`, blue `#2452E0`, cyan `#22C3D6`, mint `#B8F5DD`, coral `#FF6B4A`, white `#FFFFFF`, surface `#FFFFFF` and night `#0E1B4D`, in that order. Surface is the colour of a box that lifts off the page. Night is a ground that stays dark in both themes, for a block of code and a shadow. White stays white in both themes.
 - **The dark theme.** It changes the values of some colours and adds none: ground `#0B0C10`, ink `#ECEEF3`, blue `#869FEA`, cyan `#5DB6C6`, mint `#1A3A38`, surface `#16181E` and night `#050609`. Its ground, surface and night are near black and its ink near white, each with a slight cool tint toward the blue. Its blue and cyan are softer than in the light theme. Coral and white keep their values.
 - **The gradient of the brand.** Blue at 0, cyan at 50, mint at 85 and coral at 100. It is the thin rule of the footer of the website.
 - **The sea gradient.** Ink at 0, blue at 30, cyan at 62, mint at 88 and the ground at 100. It is the gradient under Colour in the brand system.

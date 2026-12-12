@@ -185,7 +185,7 @@ export const HowItWorks = () => (
       >
         <Pool className='top-[60px] -left-[120px] hidden size-[760px] from-mint/70 xl:block' />
         <Pool className='-top-5 left-[700px] hidden size-[720px] from-cyan/22 xl:block' />
-        <Pool className='top-[200px] left-[900px] hidden size-[620px] from-blue/14 xl:block' />
+        <Pool className='top-[200px] left-[900px] hidden size-[620px] from-cyan/14 xl:block' />
         <Threads />
         <Terminal />
         <div className='flex flex-wrap items-center justify-center gap-6 xl:contents'>

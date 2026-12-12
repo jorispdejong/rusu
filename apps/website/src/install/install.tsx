@@ -34,7 +34,7 @@ export const Install = () => (
       </div>
       <div className='w-full max-w-[1440px] animate-rise px-5 [animation-delay:150ms] lg:px-8'>
         <div className='relative flex flex-col items-center overflow-clip rounded-[28px] bg-linear-135 from-mint/40 via-cyan/14 via-45% to-blue/12 px-4 py-10 sm:px-8 lg:rounded-[44px] lg:px-[68px] lg:py-[72px]'>
-          <Pool className='-top-[120px] left-[880px] size-[700px] from-blue/18' />
+          <Pool className='-top-[120px] left-[880px] size-[700px] from-cyan/18' />
           <div className='relative flex w-full max-w-[920px] flex-col items-center gap-[22px] rounded-[28px] bg-surface/85 px-4 py-10 shadow-[0_12px_36px] shadow-night/8 sm:px-7'>
             <h2 className='font-display text-[22px] leading-7 font-semibold'>Tell your agent</h2>
             <div className='flex max-w-full items-center gap-5 rounded-[28px] bg-night py-[9px] pr-[9px] pl-6 text-white transition-shadow duration-500 has-data-[status=copied]:shadow-[0_14px_40px] has-data-[status=copied]:shadow-cyan/50 sm:rounded-full sm:pl-7'>
