@@ -1,18 +1,18 @@
 {
   "coverage.md": {
     "cli/src/plans/boundary.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/coverage_add.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/coverage_add.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
     "cli/src/plans/coverage_remove.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/plans_coverage.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
+    "cli/tests/plans_coverage.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c"
   },
   "drift.md": {
-    "cli/src/hooks/post-commit": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/hooks/post-commit": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
     "cli/src/plans/detector.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/drift_check.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/drift_file.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/history_reads.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/hooks.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/tests/hooks.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
     "cli/tests/plans_drift.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/tests/plans_history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
@@ -42,8 +42,8 @@
     "cli/src/plans/json.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/paths.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/plan_md.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/tree.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/plans_shared.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/tree.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
+    "cli/tests/plans_shared.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
     "cli/tests/support/mod.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   }
 }
