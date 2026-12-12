@@ -73,7 +73,10 @@ The move is made beside the Python, and the switch is one change.
     - Drift: the detector, the drift report and `rusu drift check`.
     - Cleanup: the ledger, `rusu cleanup status`, `rusu cleanup mark`, `rusu cleanup lint`.
     - Hooks: the staged-file rules, `rusu hooks format`, `rusu hooks install` and the two hook scripts.
-3. **The switch.** The manuals name the commands of the binary. The install places no scripts folder, and an upgrade removes the one a project holds. `engine/scripts/` is deleted.
+3. **The switch.** It has three parts, and no two of them write one file.
+    - The manuals. Every manual under `engine/docs/`, every prompt under `library/prompts/` and the `README.md` at the repository root name the commands of the binary. A command runs from any folder of the repository, so no manual sends an agent to the scripts folder. What a manual says about `uv`, a Python environment or the tests of the scripts goes. The manual that describes a staged-file rule describes `files` as a glob.
+    - The install and the upgrade. A version of the engine holds its manuals and may hold a scripts folder. The install places what the version holds. An upgrade to a version without a scripts folder removes the files of the one a project holds, and leaves what tools wrote there.
+    - The removal of `engine/scripts/`.
 4. **The plans.** Each plan under `engine/recursive-planning/` that describes a script describes the Rust module, and its coverage points there. [scripts.md](../engine/recursive-planning/scripts.md) states the shared code of the commands as the crate holds it.
 
 Coverage is stamped once, on `main`, after the last merge. A branch of a group carries no stamp, because two branches that stamp one folder both write its `coverage.json`.
@@ -87,7 +90,9 @@ The `_rusu/` folder of this repository is an installed copy. It runs the Python 
 - [ ] The drift group
 - [ ] The cleanup group
 - [ ] The hooks group
-- [ ] The switch of the manuals, the install and the upgrade, and the removal of `engine/scripts/`
+- [ ] The switch of the manuals
+- [ ] The switch of the install and the upgrade
+- [ ] The removal of `engine/scripts/`
 - [ ] The plans and their coverage brought to the Rust modules
 - [ ] The engine installed again in this repository, with `files` as a glob in `_rusu/project.toml`
 
