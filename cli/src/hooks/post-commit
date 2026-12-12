@@ -1,0 +1,12 @@
+#!/bin/sh
+hook_marker="rusu-post-commit-hook"
+
+unset GIT_DIR GIT_WORK_TREE
+
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+[ -d "$repo_root/_rusu/plans" ] || exit 0
+
+( cd "$repo_root" && rusu drift check ) </dev/null >/dev/null 2>&1 &
+disown 2>/dev/null || true
+
+exit 0
