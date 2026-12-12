@@ -103,6 +103,10 @@ It searches coverage for plans whose covered file paths contain a term, and rank
 
 It writes the two git hooks into the clone. [git/WORKFLOW.md](git/WORKFLOW.md) says when to run it.
 
+### `rusu hooks check`
+
+It compares the hooks of Rusu in the clone with the hooks the binary carries. A hook that differs is named, with `rusu hooks install` as the fix. The pre-commit hook runs it first, so a commit is aborted while a hook of the clone is stale.
+
 ## The detector
 
 The detector reads and reports. It writes only `DRIFT.md`. It applies the boundary as it stands at run time. For each file it asks whether the file exists at `HEAD` and whether it has commits after its stamp. It never reads a diff and never judges how large a change is. That judgement is the agent's.

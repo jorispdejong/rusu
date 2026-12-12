@@ -53,5 +53,5 @@ Which branch the work happens on, who merges it and when it is pushed are the pr
 
 These are local to a clone and are done once in each.
 
-- **Install the hooks.** Run `rusu hooks install`. Until it runs, the clone has no staged-file rules and no drift detection. The binary carries the hooks, so run it again after `rusu self update`, because nothing else updates an installed hook.
+- **Install the hooks.** Run `rusu hooks install`. Until it runs, the clone has no staged-file rules and no drift detection. The binary carries the hooks, so run it again after `rusu self update`. A commit is aborted and names this command while a hook of the clone differs from the one the binary carries. Nothing else updates an installed hook.
 - **Give the clone push access** to the remote, when the project has one.
