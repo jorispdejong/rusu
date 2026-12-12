@@ -1,19 +1,27 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
+import mark from '@rusu/brand/logo/mark.svg';
+import tokens from '@rusu/brand/tokens.json';
 import '@rusu/ui/fonts';
 import { WEBSITE_URL } from '@rusu/utils/site-links';
 
 import { Header } from '@/shell/header';
-import { SITE_DESCRIPTION, SITE_NAME } from '@/shell/site';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_SUMMARY } from '@/shell/site';
 
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
-  description: SITE_DESCRIPTION,
+  title: { default: `${SITE_NAME}, ${SITE_DESCRIPTION.toLowerCase()}`, template: `%s | ${SITE_NAME}` },
+  description: SITE_SUMMARY,
   metadataBase: new URL(WEBSITE_URL),
+  alternates: { canonical: '/' },
+  icons: { icon: { url: mark.src, type: 'image/svg+xml' } },
+  openGraph: { type: 'website', siteName: SITE_NAME, title: SITE_DESCRIPTION, description: SITE_SUMMARY, url: '/' },
+  twitter: { card: 'summary_large_image', title: SITE_DESCRIPTION, description: SITE_SUMMARY },
 };
+
+export const viewport: Viewport = { themeColor: tokens.colours.ground };
 
 interface RootLayoutProps {
   children: ReactNode;

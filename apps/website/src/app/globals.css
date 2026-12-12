@@ -1,2 +1,3 @@
 @import 'tailwindcss';
 @import '@rusu/ui/styles/theme.css';
+@import '../motion/motion.css';

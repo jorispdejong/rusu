@@ -9,8 +9,8 @@ export const AgentPrompt = () => (
         Tell your agent
       </p>
     </div>
-    <div className='flex items-center gap-[18px] self-stretch rounded-[30px] rounded-tl-none bg-white py-2 pr-2 pl-6 shadow-[0_12px_30px] shadow-ink/10'>
-      <code className='min-w-0 text-left text-[15px] leading-[22px] font-medium sm:whitespace-nowrap'>
+    <div className='group/prompt flex items-center gap-[18px] self-stretch rounded-[30px] rounded-tl-none bg-white py-2 pr-2 pl-6 shadow-[0_12px_30px] shadow-ink/10 transition-shadow duration-500 has-data-[status=copied]:shadow-[0_14px_40px] has-data-[status=copied]:shadow-cyan/45'>
+      <code className='min-w-0 text-left text-[15px] leading-[22px] font-medium transition-colors duration-300 select-all group-has-data-[status=copied]/prompt:text-blue sm:whitespace-nowrap'>
         {AGENT_INSTALL_PROMPT}
       </code>
       <CopyButton text={AGENT_INSTALL_PROMPT} subject='the prompt' className='px-[22px] py-3 text-[15px] leading-5' />

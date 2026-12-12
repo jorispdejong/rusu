@@ -1,15 +1,35 @@
 import { ExternalLink } from '@rusu/ui/external-link';
 import { SiteHeader } from '@rusu/ui/site-header';
-import { DOCS_URL } from '@rusu/utils/site-links';
+import { DOCS_URL, GITHUB_URL } from '@rusu/utils/site-links';
 
+import { BAR_LINK, MENU_LINK } from '@/shell/link-styles';
 import { NavLink } from '@/shell/nav-link';
 import { INSTALL_ROUTE } from '@/shell/site';
 import { ThemeIcon } from '@/shell/theme-icon';
 
+const Menu = () => (
+  <>
+    <NavLink href='/' className={MENU_LINK}>
+      Home
+    </NavLink>
+    <NavLink href={INSTALL_ROUTE} className={MENU_LINK}>
+      Install
+    </NavLink>
+    <ExternalLink href={DOCS_URL} className={MENU_LINK}>
+      Docs
+    </ExternalLink>
+    <ExternalLink href={GITHUB_URL} className={MENU_LINK}>
+      GitHub
+    </ExternalLink>
+  </>
+);
+
 export const Header = () => (
-  <SiteHeader homeHref='/'>
-    <NavLink href={INSTALL_ROUTE}>Install</NavLink>
-    <ExternalLink href={DOCS_URL} className='rounded-sm transition-colors hover:text-blue'>
+  <SiteHeader homeHref='/' menu={<Menu />}>
+    <NavLink href={INSTALL_ROUTE} className={BAR_LINK}>
+      Install
+    </NavLink>
+    <ExternalLink href={DOCS_URL} className={BAR_LINK}>
       Docs
     </ExternalLink>
     <ThemeIcon />

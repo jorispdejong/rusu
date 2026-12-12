@@ -9,7 +9,12 @@ interface ExternalLinkProps {
 }
 
 export const ExternalLink = ({ href, className, children }: ExternalLinkProps) => (
-  <a href={href} target='_blank' rel='noreferrer' className={cn('inline-flex items-center gap-[0.4em]', className)}>
+  <a
+    href={href}
+    target='_blank'
+    rel='noreferrer'
+    className={cn('group/external inline-flex items-center gap-[0.4em]', className)}
+  >
     {children}
     <svg
       aria-hidden='true'
@@ -19,7 +24,7 @@ export const ExternalLink = ({ href, className, children }: ExternalLinkProps) =
       strokeWidth='1.8'
       strokeLinecap='round'
       strokeLinejoin='round'
-      className='size-[0.8em] shrink-0'
+      className='size-[0.8em] shrink-0 transition-transform duration-200 group-hover/external:translate-x-0.5 group-hover/external:-translate-y-0.5 motion-reduce:transition-none'
     >
       <path d='M3.5 10.5L10.5 3.5M4.5 3.5H10.5V9.5' />
     </svg>

@@ -3,6 +3,8 @@ import Image from 'next/image';
 import markOpened from '@rusu/brand/logo/far-apart.svg';
 import { cn } from '@rusu/ui/class-names';
 
+import { Reveal } from '@/motion/reveal';
+import { RISE, after, staggered } from '@/motion/rise';
 import { SectionLabel } from '@/section/label';
 import { Pool } from '@/section/pool';
 import { Stress } from '@/section/stress';
@@ -42,9 +44,9 @@ const PARTS: Part[] = [
 ];
 
 const AGENT_PATHS = [
-  { id: 'agent-path-one', from: [990, 250], bend: [820, 290], to: [690, 378] },
-  { id: 'agent-path-two', from: [330, 600], bend: [480, 540], to: [600, 445] },
-  { id: 'agent-path-three', from: [650, 410], bend: [560, 330], to: [470, 270] },
+  { id: 'agent-path-one', from: [990, 250], bend: [820, 290], to: [690, 378], delaySeconds: 0 },
+  { id: 'agent-path-two', from: [330, 600], bend: [480, 540], to: [600, 445], delaySeconds: 3 },
+  { id: 'agent-path-three', from: [650, 410], bend: [560, 330], to: [470, 270], delaySeconds: 6 },
 ] as const;
 
 const LEADERS = [
@@ -53,6 +55,11 @@ const LEADERS = [
   { path: 'M 892 600 Q 890 520 880 470', end: [880, 470] },
   { path: 'M 300 630 Q 460 640 575 612', end: [575, 612] },
 ] as const;
+
+const LEADER_DELAY_MILLISECONDS = 500;
+
+const curveOf = (agent: (typeof AGENT_PATHS)[number]): string =>
+  `M ${agent.from[0]} ${agent.from[1]} Q ${agent.bend[0]} ${agent.bend[1]} ${agent.to[0]} ${agent.to[1]}`;
 
 const FigureLines = () => (
   <svg
@@ -78,21 +85,37 @@ const FigureLines = () => (
     </defs>
     {LEADERS.map(leader => (
       <g key={leader.path}>
-        <path d={leader.path} fill='none' stroke='var(--color-ink)' strokeOpacity='0.3' strokeWidth='1.25' />
-        <circle cx={leader.end[0]} cy={leader.end[1]} r='4' fill='var(--color-ink)' />
+        <path
+          d={leader.path}
+          pathLength='1'
+          fill='none'
+          stroke='var(--color-ink)'
+          strokeOpacity='0.3'
+          strokeWidth='1.25'
+          strokeDasharray='1'
+          className='transition-[stroke-dashoffset] duration-1000 ease-settle waiting:[stroke-dashoffset:1]'
+          style={after(LEADER_DELAY_MILLISECONDS)}
+        />
+        <circle
+          cx={leader.end[0]}
+          cy={leader.end[1]}
+          r='4'
+          fill='var(--color-ink)'
+          className='transition-opacity duration-500 waiting:opacity-0'
+          style={after(LEADER_DELAY_MILLISECONDS * 2)}
+        />
       </g>
     ))}
     {AGENT_PATHS.map(agent => (
       <g key={agent.id}>
-        <path
-          d={`M ${agent.from[0]} ${agent.from[1]} Q ${agent.bend[0]} ${agent.bend[1]} ${agent.to[0]} ${agent.to[1]}`}
-          fill='none'
-          stroke={`url(#${agent.id})`}
-          strokeWidth='2'
-          strokeLinecap='round'
-        />
-        <circle cx={agent.to[0]} cy={agent.to[1]} r='18' fill='var(--color-white)' fillOpacity='0.85' />
-        <circle cx={agent.to[0]} cy={agent.to[1]} r='7' fill='var(--color-coral)' />
+        <path d={curveOf(agent)} fill='none' stroke={`url(#${agent.id})`} strokeWidth='2' strokeLinecap='round' />
+        <g
+          className='animate-agent [offset-distance:100%] [offset-rotate:0deg]'
+          style={{ offsetPath: `path('${curveOf(agent)}')`, animationDelay: `${agent.delaySeconds}s` }}
+        >
+          <circle r='18' fill='var(--color-white)' fillOpacity='0.85' />
+          <circle r='7' fill='var(--color-coral)' />
+        </g>
       </g>
     ))}
   </svg>
@@ -100,18 +123,27 @@ const FigureLines = () => (
 
 export const ProjectHolds = () => (
   <section className='flex flex-col items-center gap-10 px-5 pt-20 pb-10 lg:gap-14 lg:px-8 lg:pt-32'>
-    <div className='flex max-w-[1200px] flex-col items-center gap-6 text-center'>
-      <SectionLabel>Inside a project</SectionLabel>
-      <h2 className='font-display text-[36px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[52px] lg:text-[68px] lg:leading-[76px]'>
+    <Reveal className='flex max-w-[1200px] flex-col items-center gap-6 text-center'>
+      <SectionLabel className={RISE}>Inside a project</SectionLabel>
+      <h2
+        style={staggered(1)}
+        className={cn(
+          RISE,
+          'font-display text-[36px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[52px] lg:text-[68px] lg:leading-[76px]',
+        )}
+      >
         Agents come and go.
         <br />
         <Stress>The project stays ready.</Stress>
       </h2>
-      <p className='max-w-[620px] text-[18px] leading-7 text-ink/80 lg:text-[20px] lg:leading-[30px]'>
+      <p
+        style={staggered(2)}
+        className={cn(RISE, 'max-w-[620px] text-[18px] leading-7 text-ink/80 lg:text-[20px] lg:leading-[30px]')}
+      >
         An agent starts every session cold. The project holds what it needs, and Rusu keeps it ready.
       </p>
-    </div>
-    <div className='relative flex w-full max-w-[1376px] flex-col items-center gap-10 overflow-clip rounded-[28px] bg-linear-135 from-mint/40 via-cyan/14 via-45% to-blue/12 px-6 pt-8 pb-12 lg:rounded-[44px] xl:px-0 xl:pt-10 xl:pb-[72px]'>
+    </Reveal>
+    <Reveal className='relative flex w-full max-w-[1376px] flex-col items-center gap-10 overflow-clip rounded-[28px] bg-linear-135 from-mint/40 via-cyan/14 via-45% to-blue/12 px-6 pt-8 pb-12 lg:rounded-[44px] xl:px-0 xl:pt-10 xl:pb-[72px]'>
       <Pool className='top-[260px] left-[820px] size-[760px] from-blue/18' />
       <Pool className='top-[420px] -left-[200px] size-[760px] from-mint/95 to-68%' />
       <div className='relative flex w-full flex-col items-center gap-10 xl:block xl:h-[820px] xl:w-[1240px] xl:shrink-0 xl:[zoom:0.87] min-[90rem]:[zoom:1]'>
@@ -132,11 +164,15 @@ export const ProjectHolds = () => (
           alt=''
           width={720}
           height={720}
-          className='relative h-auto w-full max-w-[440px] xl:absolute xl:top-[50px] xl:left-[280px] xl:size-[720px] xl:max-w-none'
+          className='relative h-auto w-full max-w-[440px] transition-[opacity,scale,rotate] duration-1000 ease-settle waiting:scale-75 waiting:-rotate-45 waiting:opacity-0 xl:absolute xl:top-[50px] xl:left-[280px] xl:size-[720px] xl:max-w-none'
         />
         <ul className='grid w-full gap-8 sm:grid-cols-2 xl:static xl:block'>
-          {PARTS.map(part => (
-            <li key={part.title} className={cn('flex flex-col gap-2.5 xl:absolute xl:w-[330px]', part.place)}>
+          {PARTS.map((part, order) => (
+            <li
+              key={part.title}
+              style={staggered(order + 3)}
+              className={cn(RISE, 'flex flex-col gap-2.5 xl:absolute xl:w-[330px]', part.place)}
+            >
               <SectionLabel>{part.owner}</SectionLabel>
               <h3 className='font-display text-[24px] leading-[30px] font-semibold tracking-[-0.02em] xl:text-[28px] xl:leading-[34px]'>
                 {part.title}
@@ -157,6 +193,6 @@ export const ProjectHolds = () => (
         Each one comes in cold, does its part, and leaves the project ready for the next.
         <br className='hidden sm:inline' /> One after another, or many at once.
       </p>
-    </div>
+    </Reveal>
   </section>
 );

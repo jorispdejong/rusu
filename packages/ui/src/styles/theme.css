@@ -19,6 +19,24 @@
 @source '..';
 
 @layer base {
+  :root {
+    --site-header-height: 4rem;
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --site-header-height: 5.875rem;
+    }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-cyan) 35%, transparent);
+  }
+
   body {
     background-color: var(--color-ground);
     color: var(--color-ink);
@@ -35,5 +53,47 @@
   :focus-visible {
     outline: 2px solid var(--color-blue);
     outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .site-menu[open] {
+    animation: site-menu-in 0.25s ease-out;
+  }
+
+  .site-menu[open] .site-menu-links > * {
+    animation: site-menu-link-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .site-menu[open] .site-menu-links > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  .site-menu[open] .site-menu-links > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .site-menu[open] .site-menu-links > :nth-child(n + 4) {
+    animation-delay: 0.18s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu[open],
+    .site-menu[open] .site-menu-links > * {
+      animation: none;
+    }
+  }
+}
+
+@keyframes site-menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes site-menu-link-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
   }
 }

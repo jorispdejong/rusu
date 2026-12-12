@@ -43,7 +43,7 @@ export const DocPage = ({ page }: DocPageProps) => {
         </div>
       </article>
 
-      <aside className='sticky top-0 hidden max-h-dvh w-[230px] shrink-0 self-start overflow-y-auto py-12 xl:block'>
+      <aside className='sticky top-(--site-header-height) hidden max-h-[calc(100dvh-var(--site-header-height))] w-[230px] shrink-0 self-start overflow-y-auto py-12 xl:block'>
         <TableOfContents headings={headings} />
       </aside>
     </div>

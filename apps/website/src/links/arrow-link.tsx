@@ -10,7 +10,7 @@ interface ArrowLinkProps {
 }
 
 export const ArrowLink = ({ href, className, children }: ArrowLinkProps) => (
-  <Link href={href} className={cn('inline-flex items-center gap-[0.4em]', className)}>
+  <Link href={href} className={cn('group/arrow inline-flex items-center gap-[0.4em]', className)}>
     {children}
     <svg
       aria-hidden='true'
@@ -20,7 +20,7 @@ export const ArrowLink = ({ href, className, children }: ArrowLinkProps) => (
       strokeWidth='1.8'
       strokeLinecap='round'
       strokeLinejoin='round'
-      className='size-[0.875em] shrink-0'
+      className='size-[0.875em] shrink-0 transition-transform duration-200 group-hover/arrow:translate-x-1'
     >
       <path d='M2 7H12M8 3L12 7L8 11' />
     </svg>
