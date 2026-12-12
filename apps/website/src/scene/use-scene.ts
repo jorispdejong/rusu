@@ -2,10 +2,9 @@
 
 import { useEffect, useRef } from 'react';
 
-import type { Frame, Point, Scene } from '@/scene/scene';
+import type { Frame, Scene } from '@/scene/scene';
 
 const PREFERS_STILLNESS = '(prefers-reduced-motion: reduce)';
-const INTERACTIVE = 'a, button, code, pre, input';
 const MAX_PIXEL_RATIO = 2;
 const MAX_DELTA_SECONDS = 0.05;
 const STILL_STEPS = 300;
@@ -26,13 +25,11 @@ export const useScene = (createScene: () => Scene, onNote?: (text: string) => vo
 
     const scene = createScene();
     const isStill = window.matchMedia(PREFERS_STILLNESS).matches;
-    const area = element.closest('section') ?? element;
     let width = 0;
     let height = 0;
     let seconds = 0;
     let lastTime = 0;
     let request = 0;
-    let pointer: Point | null = null;
 
     const frameOf = (delta: number): Frame => ({
       context,
@@ -40,8 +37,8 @@ export const useScene = (createScene: () => Scene, onNote?: (text: string) => vo
       height,
       seconds,
       delta,
-      pointer,
       isDark: document.documentElement.dataset.theme === 'dark',
+      isStill,
       note: text => latestOnNote.current?.(text),
     });
 
@@ -84,40 +81,17 @@ export const useScene = (createScene: () => Scene, onNote?: (text: string) => vo
       }
     };
 
-    const placeOf = (event: PointerEvent): Point => {
-      const box = element.getBoundingClientRect();
-
-      return { x: event.clientX - box.left, y: event.clientY - box.top };
-    };
-
-    const handlePointerMove = (event: Event) => {
-      pointer = placeOf(event as PointerEvent);
-    };
-    const handlePointerLeave = () => {
-      pointer = null;
-    };
-    const handlePointerDown = (event: Event) => {
-      if (event.target instanceof Element && event.target.closest(INTERACTIVE)) return;
-      scene.press?.(placeOf(event as PointerEvent), frameOf(0));
-    };
-
     const sizes = new ResizeObserver(resize);
     sizes.observe(element);
     const visibility = new IntersectionObserver(entries =>
       entries.some(entry => entry.isIntersecting) ? start() : stop(),
     );
     visibility.observe(element);
-    area.addEventListener('pointermove', handlePointerMove, { passive: true });
-    area.addEventListener('pointerleave', handlePointerLeave);
-    area.addEventListener('pointerdown', handlePointerDown);
 
     return () => {
       stop();
       sizes.disconnect();
       visibility.disconnect();
-      area.removeEventListener('pointermove', handlePointerMove);
-      area.removeEventListener('pointerleave', handlePointerLeave);
-      area.removeEventListener('pointerdown', handlePointerDown);
     };
   }, [createScene]);
 

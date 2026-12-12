@@ -58,7 +58,8 @@ The site has a light and a dark theme, and a switch in the header moves between 
 
 ## The mark
 
-- Every mark is a file drawn by the scripts of `packages/brand`, at its own proportions. The mark of Rusu is a file of the kit. A project's mark is a file of the kit or of the explorations of the logo.
+- Every still mark is a file drawn by the scripts of `packages/brand`, at its own proportions. The mark of Rusu is a file of the kit. A project's mark is a file of the kit or of the explorations of the logo.
+- A mark that changes form as it moves, as in the hero of the home page, is drawn by the site on a canvas from the geometry of the mark of Rusu.
 - Marks that stand around text draw less attention than the text, through their size and their line.
 - A project's mark may differ in shape, colour and line. The mark of Rusu itself does not.
 
@@ -116,7 +117,7 @@ Before a page of the website is done, check these.
 - Headlines are Sora SemiBold, text is Manrope, and what is typed or copied is JetBrains Mono.
 - No two sections in a row stand in a card.
 - The prompt is the main action, with Install and Docs beside it.
-- Every mark is a file drawn by the scripts of `packages/brand`, and the mark of Rusu is a file of the kit.
+- Every still mark is a file drawn by the scripts of `packages/brand`, and the mark of Rusu is a file of the kit.
 - Every claim is true to the repository.
 - A link that opens a new tab shows it and says so.
 - With reduced motion, every part of the page stands still in its place.

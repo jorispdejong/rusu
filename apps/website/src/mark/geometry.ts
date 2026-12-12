@@ -2,7 +2,6 @@ export const FULL_TURN = Math.PI * 2;
 
 const DEGREE = Math.PI / 180;
 const UPRIGHT_DEGREES = -90;
-const EDGE_SAMPLES = 360;
 
 export interface Shape {
   offset: number;
@@ -65,29 +64,4 @@ export const pointOn = (loop: Loop, angle: number, scale = 1): { x: number; y: n
     x: loop.x + along * Math.cos(loop.rotation) - across * Math.sin(loop.rotation),
     y: loop.y + along * Math.sin(loop.rotation) + across * Math.cos(loop.rotation),
   };
-};
-
-const holds = (loop: Loop, x: number, y: number): boolean => {
-  const fromCentreX = x - loop.x;
-  const fromCentreY = y - loop.y;
-  const along = fromCentreX * Math.cos(loop.rotation) + fromCentreY * Math.sin(loop.rotation);
-  const across = -fromCentreX * Math.sin(loop.rotation) + fromCentreY * Math.cos(loop.rotation);
-
-  return (along / loop.long) ** 2 + (across / loop.short) ** 2 <= 1 + 1e-9;
-};
-
-export const openCentreOf = (member: Member): number => {
-  const loops = loopsOf(member);
-  let nearest = Infinity;
-
-  for (const loop of loops) {
-    for (let sample = 0; sample < EDGE_SAMPLES; sample++) {
-      const point = pointOn(loop, (sample / EDGE_SAMPLES) * FULL_TURN);
-      if (loops.every(other => other === loop || holds(other, point.x, point.y))) {
-        nearest = Math.min(nearest, Math.hypot(point.x, point.y));
-      }
-    }
-  }
-
-  return nearest;
 };

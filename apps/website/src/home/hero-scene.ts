@@ -1,7 +1,7 @@
-import { formBetween, mix } from '@/heroes/morph/blend';
-import type { Form } from '@/heroes/morph/forms';
-import { LADDER, LAYER_TONES } from '@/heroes/story/ladder';
+import { FINISHED_MARK, LADDER, LAYER_TONES } from '@/home/hero-ladder';
+import { formBetween, mix } from '@/mark/blend';
 import { CORAL, paint, themeOf } from '@/mark/colour';
+import type { Form } from '@/mark/forms';
 import { FULL_TURN, HOME, loopsOf, pointOn, reachOf } from '@/mark/geometry';
 import { paintLines, paintMark } from '@/mark/paint-mark';
 import { type Point, type Scene, clamp, smooth } from '@/scene/scene';
@@ -68,17 +68,12 @@ const curve = (from: Point, bend: Point, to: Point, share: number): Point => ({
   y: (1 - share) ** 2 * from.y + 2 * (1 - share) * share * bend.y + share ** 2 * to.y,
 });
 
-interface Layout {
-  markShare: number;
-  markHeightShare: number;
-  shadowHeightShare: number;
-  farShare: number;
-}
+const MARK_SHARE = 0.24;
+const MARK_HEIGHT_SHARE = 0.46;
+const SHADOW_HEIGHT_SHARE = 0.78;
+const FAR_SHARE = 0.52;
 
-const BESIDE: Layout = { markShare: 0.24, markHeightShare: 0.46, shadowHeightShare: 0.78, farShare: 0.52 };
-const CENTRED: Layout = { markShare: 0.16, markHeightShare: 0.5, shadowHeightShare: 0.715, farShare: 0.62 };
-
-const createStoryScene = (layout: Layout): Scene => {
+export const createHeroScene = (): Scene => {
   const spread = Array.from({ length: MOST_LOBES }, () => 0);
   let reshapes = 0;
   let from: Form = LADDER[0]!;
@@ -92,8 +87,13 @@ const createStoryScene = (layout: Layout): Scene => {
   let nextArrival = 0.5;
 
   return {
-    draw: ({ context, width, height, seconds, delta, note, isDark }) => {
+    draw: ({ context, width, height, seconds, delta, note, isDark, isStill }) => {
       const theme = themeOf(isDark);
+      if (isStill) {
+        from = FINISHED_MARK;
+        to = FINISHED_MARK;
+        nextArrival = Infinity;
+      }
       if (seconds - seedStarted >= SEED_SECONDS) {
         reshapes = 0;
         from = LADDER[0]!;
@@ -111,7 +111,7 @@ const createStoryScene = (layout: Layout): Scene => {
       const current = formBetween(from, to, share, seconds);
       const { count } = current.member;
       const loops = loopsOf(current.member);
-      const base = (Math.min(width, height) * layout.markShare) / reachOf(HOME.shape);
+      const base = (Math.min(width, height) * MARK_SHARE) / reachOf(HOME.shape);
       const depth = grown.reduce((sum, amount) => sum + amount, 0);
       const layers = grown.filter(amount => amount > 0).length;
       const outerScale = LAYER_RATIO ** depth;
@@ -120,11 +120,11 @@ const createStoryScene = (layout: Layout): Scene => {
       const reach = mix(reachOf(from.member.shape), reachOf(to.member.shape), share) * outerScale;
       const unit = ((base * reachOf(HOME.shape)) / reach) * gain;
       const bob = Math.sin(seconds * BOB_PER_SECOND);
-      const centre = { x: width / 2, y: height * layout.markHeightShare + bob * base * 0.05 };
+      const centre = { x: width / 2, y: height * MARK_HEIGHT_SHARE + bob * base * 0.05 };
       const angle = seconds * TURNS_PER_SECOND * FULL_TURN;
       const outerAngle = angle + outerTurn;
       const outerUnit = unit * outerScale;
-      const far = Math.max(width, height) * layout.farShare;
+      const far = Math.max(width, height) * FAR_SHARE;
       const edge = (direction: number): Point => ({
         x: centre.x + far * Math.cos(direction),
         y: centre.y + far * Math.sin(direction),
@@ -243,7 +243,7 @@ const createStoryScene = (layout: Layout): Scene => {
       });
 
       context.save();
-      context.translate(width / 2, height * layout.shadowHeightShare);
+      context.translate(width / 2, height * SHADOW_HEIGHT_SHARE);
       context.scale(base * gain * (0.8 - bob * 0.06), base * 0.1);
       const shadow = context.createRadialGradient(0, 0, 0, 0, 0, 1);
       shadow.addColorStop(0, paint(theme.shadow, theme.shadowStrength * (1 - bob * 0.2)));
@@ -329,7 +329,3 @@ const createStoryScene = (layout: Layout): Scene => {
     },
   };
 };
-
-export const createBesideStoryScene = (): Scene => createStoryScene(BESIDE);
-
-export const createCentredStoryScene = (): Scene => createStoryScene(CENTRED);

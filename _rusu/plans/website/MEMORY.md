@@ -8,9 +8,9 @@ The home page reads as the site of a product. **Why:** the user rejected directi
 
 The figures and the structure of a home page carry it, and its text is short. A small note that does not fit the section it sits in, such as a line on session hooks for Claude and Codex, is left out. **Why:** the user liked the figures and structures of their favourite direction, but found a bit too much text in it and small notes that did not fit. **Mistake it prevents:** filling a home page with side paragraphs, subtitles, taglines and small notes on platforms or mechanisms.
 
-## The marks of the hero are drawn toward the pointer
+## The hero is one living mark that agents shape
 
-On a wide screen with a mouse, each mark of the hero moves toward the pointer along its own line, as though the pointer were a very heavy object. **Why:** the user asked that the marks behave as if the pointer were a very heavy object each of them moves towards, rather than all shifting together in one direction. **Mistake it prevents:** moving every mark by one shared offset from the position of the pointer, as a parallax, or pushing the marks away from it.
+The hero holds one large mark beside the headline, which agents come in to shape, step by step, and leave ready for the next. **Why:** the user chose it from five heroes built in code, over many marks of projects standing around the headline, the same mark changing form with no agents, the agents around a smaller mark centred between headline and prompt, a new mark growing for every `rusu init`, and an endless flight through the mark nested in itself. **Mistake it prevents:** bringing back the field of marks around the headline, or rebuilding the hero from the design of the home page.
 
 ## Rusu is explained without a comparison
 
@@ -43,6 +43,7 @@ The home page offers Install and Docs both in the hero and in the header. In the
 ## The footer is one row
 
 The footer is one row with the logo of the header, Install, Docs and a GitHub icon. **Why:** the user asked to remove the columns Commands and Library and the address `github.com/jorispdejong/rusu`, and wanted GitHub as "an icon somewhere". The user called an older logo in the footer "old". **Mistake it prevents:** adding columns of links to the footer, writing out the address of the repository, or placing a logo in the footer other than the one in the header.
-## The merged story hero grows in scale after its ladder
 
-After the last form of its ladder, the mark of the merged story grows by layers that zoom the view out, and this growth in scale is the strong part of its story. **Why:** the user asked for the growth in scale to be the strong part of the story. **Mistake it prevents:** shrinking the layered mark so it keeps one size on the page, or toning the growth down to a few layers behind the bloom.
+## The hero grows in scale after its ladder
+
+After the last form of its ladder, the mark of the hero grows by layers that zoom the view out, and this growth in scale is the strong part of its story. **Why:** the user asked for the growth in scale to be the strong part of the story. **Mistake it prevents:** shrinking the layered mark so it keeps one size on the page, or toning the growth down to a few layers behind the bloom.

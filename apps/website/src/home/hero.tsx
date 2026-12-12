@@ -1,60 +1,82 @@
-import { FloatingMark } from '@/home/floating-mark';
-import { HeroField } from '@/home/hero-field';
-import { NARROW_HERO_MARKS } from '@/home/hero-marks';
+'use client';
+
+import { useState } from 'react';
+
+import { cn } from '@rusu/ui/class-names';
+
+import { createHeroScene } from '@/home/hero-scene';
 import { PromptActions } from '@/prompt/prompt-actions';
+import { SceneCanvas } from '@/scene/scene-canvas';
 import { Pool } from '@/section/pool';
 import { Stress } from '@/section/stress';
 
-const HEADLINE_LINES = [
-  { text: 'The project', isStressed: false },
-  { text: 'engine', isStressed: false },
-  { text: 'for agents', isStressed: true },
-];
-
+const LOG_LENGTH = 3;
+const HEADLINE = ['The project', 'engine'];
 const LINE_STEP_MILLISECONDS = 90;
-const ACTIONS_DELAY_MILLISECONDS = 380;
 
-export const Hero = () => (
-  <section className='relative -mt-(--site-header-height) flex min-h-[max(100svh,640px)] items-center justify-center overflow-clip bg-linear-to-b from-ground via-cyan/5 via-60% to-ground py-(--site-header-height)'>
-    <div
-      aria-hidden='true'
-      className='pointer-events-none absolute top-[calc(50%+20px)] left-1/2 h-[960px] w-[1440px] -translate-1/2'
-    >
-      <Pool className='top-5 left-[300px] size-[840px] from-mint/70' />
-      <Pool className='-top-[120px] left-[1000px] size-[700px] from-cyan/12' />
-      <HeroField />
-    </div>
-    <div aria-hidden='true' className='pointer-events-none absolute inset-0 lg:hidden'>
-      {NARROW_HERO_MARKS.map((mark, order) => (
-        <FloatingMark
-          key={mark.name}
-          image={mark.image}
-          size={mark.size}
-          degrees={mark.degrees}
-          order={order}
-          isInkDrawing={mark.isInkDrawing}
-          className='absolute'
-          style={{ left: `${mark.leftPercent}%`, top: `${mark.topPercent}%` }}
-        />
-      ))}
-    </div>
-    <div className='relative flex w-full max-w-[800px] flex-col items-center gap-9 px-5 lg:gap-11'>
-      <h1 className='text-center font-display text-[46px] leading-[1] font-semibold tracking-[-0.045em] sm:text-[72px] lg:text-[100px]'>
-        {HEADLINE_LINES.map((line, order) => (
-          <span
-            key={line.text}
-            className='block animate-rise'
-            style={{ animationDelay: `${order * LINE_STEP_MILLISECONDS}ms` }}
+interface LogLine {
+  id: number;
+  text: string;
+}
+
+export const Hero = () => {
+  const [lines, setLines] = useState<LogLine[]>([]);
+
+  const handleNote = (text: string) => {
+    setLines(current => [...current, { id: (current.at(-1)?.id ?? 0) + 1, text }].slice(-LOG_LENGTH));
+  };
+
+  return (
+    <section className='relative -mt-(--site-header-height) flex min-h-[max(100svh,680px)] items-center overflow-clip bg-linear-to-b from-ground via-cyan/5 via-60% to-ground py-(--site-header-height)'>
+      <div className='mx-auto grid w-full max-w-[1440px] items-center gap-6 px-5 sm:px-10 lg:grid-cols-[1fr_1fr] lg:px-16'>
+        <div className='relative z-10 flex flex-col items-start gap-9 max-lg:items-center max-lg:text-center'>
+          <h1 className='font-display text-[46px] leading-[1] font-semibold tracking-[-0.045em] sm:text-[68px] xl:text-[92px]'>
+            {HEADLINE.map((line, order) => (
+              <span
+                key={line}
+                className='block animate-rise'
+                style={{ animationDelay: `${order * LINE_STEP_MILLISECONDS}ms` }}
+              >
+                {line}
+              </span>
+            ))}
+            <span
+              className='block animate-rise'
+              style={{ animationDelay: `${HEADLINE.length * LINE_STEP_MILLISECONDS}ms` }}
+            >
+              <Stress>for agents</Stress>
+            </span>
+          </h1>
+          <PromptActions
+            className='flex max-w-full animate-rise flex-col items-start gap-[22px] [animation-delay:380ms] max-lg:items-center'
+            linkClassName='rounded-sm font-bold transition-colors hover:text-blue'
+          />
+        </div>
+        <div className='relative mx-auto aspect-square w-full max-w-[640px] max-lg:order-first max-lg:max-w-[340px]'>
+          <Pool className='inset-[6%] from-mint/70' />
+          <SceneCanvas
+            createScene={createHeroScene}
+            onNote={handleNote}
+            className='absolute -inset-[18%] size-[136%] max-w-none'
+          />
+          <ul
+            aria-hidden='true'
+            className='absolute inset-x-0 bottom-0 flex h-[66px] flex-col items-center justify-end font-code text-[12px] leading-[22px] max-lg:hidden'
           >
-            {line.isStressed ? <Stress>{line.text}</Stress> : line.text}
-          </span>
-        ))}
-      </h1>
-      <PromptActions
-        className='flex max-w-full animate-rise flex-col items-center gap-[22px]'
-        style={{ animationDelay: `${ACTIONS_DELAY_MILLISECONDS}ms` }}
-        linkClassName='rounded-sm font-bold transition-colors hover:text-blue'
-      />
-    </div>
-  </section>
-);
+            {lines.map((line, order) => (
+              <li
+                key={line.id}
+                className={cn(
+                  'animate-rise whitespace-nowrap',
+                  order === lines.length - 1 ? 'text-ink/80' : 'text-ink/40',
+                )}
+              >
+                {line.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+};

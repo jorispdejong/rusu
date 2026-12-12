@@ -28,7 +28,7 @@ The kit reads the palette of the brand from the [tokens](../tokens.md), and name
 
 ### The project marks
 
-A project mark is a member of the family of the mark, in the figure "Every project its own" of the brand system and in the hero of the home page. Twenty of them are drawn from a seeded sequence of random numbers, the generator mulberry32 with seed 7, so they are the same on every run.
+A project mark is a member of the family of the mark, in the figure "Every project its own" of the brand system and in the figure of "How it works" on the home page. Twenty of them are drawn from a seeded sequence of random numbers, the generator mulberry32 with seed 7, so they are the same on every run.
 
 For each attempt, a number of loops is picked from 3, 4, 4, 5, 5, 6 and 7. Then the long radius between 0.5 and 0.72, the offset between 0.24 and 0.42, the swing between -15 and 15, the short radius between 0.62 and 0.92 of the long one, and the twist between -10 and 50 are drawn, in that order. The trim is 0.14 and each loop lies under the previous one. A shape is kept when it builds, when each lobe path is longer than 20 characters, the open centre longer than 20 and each outline longer than 10. A kept shape draws one more number and one per loop, which nothing reads. Attempts stop at twenty shapes or after 600 attempts. The view of a project mark reaches 1.1 times its offset plus its long radius.
 

@@ -36,12 +36,9 @@ const toneOf = (colours: Rgb[]): Tone => [0, 0.3, 0.65, 1].map((at, index) => ({
 
 export const SEA = toneOf([INK, BLUE, CYAN, PALE]);
 export const DEEP = toneOf([INK, mixRgb(INK, BLUE, 0.7), BLUE, mixRgb(CYAN, WHITE, 0.3)]);
-export const EMBER = toneOf([INK, mixRgb(INK, CORAL, 0.6), CORAL, mixRgb(CORAL, WHITE, 0.7)]);
 export const TIDE = toneOf([mixRgb(INK, BLUE, 0.5), CYAN, MINT, mixRgb(MINT, WHITE, 0.7)]);
 
-export const DUSK = toneOf([INK, mixRgb(BLUE, CORAL, 0.45), CORAL, mixRgb(CORAL, WHITE, 0.6)]);
 export const LAGOON = toneOf([mixRgb(INK, CYAN, 0.35), CYAN, MINT, mixRgb(MINT, WHITE, 0.8)]);
-export const SLATE = toneOf([INK, mixRgb(INK, WHITE, 0.25), mixRgb(INK, WHITE, 0.6), mixRgb(INK, WHITE, 0.9)]);
 
 export interface ThemeColours {
   ground: Rgb;
@@ -68,5 +65,3 @@ const DARK_THEME: ThemeColours = {
 };
 
 export const themeOf = (isDark: boolean): ThemeColours => (isDark ? DARK_THEME : LIGHT_THEME);
-
-export const CODE_FONT = `"${tokens.typefaces.code.family}", ${tokens.typefaces.code.fallback}`;

@@ -10,7 +10,7 @@ The pages of the website are designed, and a design reaches nobody. A person nee
 
 The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of the site, and holds nothing else. It compiles the packages of the workspace it imports.
 
-The values of a page, its sizes, colours and text, are taken from its design. The designs show the light theme, and the dark theme takes the dark values of the tokens. The designs show the desktop width. Below it, a page follows the properties under Responsive behavior in [website-ui.md](../../conventions/website-ui.md), with no design of its own.
+The values of a page, its sizes, colours and text, are taken from its design. The hero of the home page has no design, as [pages.md](pages.md) holds, and its values are held here. The designs show the light theme, and the dark theme takes the dark values of the tokens. The designs show the desktop width. Below it, a page follows the properties under Responsive behavior in [website-ui.md](../../conventions/website-ui.md), with no design of its own.
 
 ### The shell
 
@@ -28,7 +28,6 @@ The page title of the home page is "Rusu, the project engine for agents". Every 
 
 Most of a page changes with the values of the tokens alone. A few parts take the `dark:` variant.
 
-- The marks of the hero drawn in ink on the ground colour, contours, echo and rings, are inverted with their hues turned back, so they stay light on the dark ground and keep their colours.
 - The blue gradient of the card of the engine in "In the box" and of the card of the closing section is mixed toward surface, so each card is a dark surface with a low glow of blue and cyan rather than a blue panel. The label of the engine card is cyan, and a link of the closing card fades its white on hover in place of turning mint.
 - These two cards, the box of the prompt and the terminal of "How it works" take a faint ring of ink at 10%, because a shadow does not show on the dark ground.
 
@@ -36,12 +35,11 @@ Most of a page changes with the values of the tokens alone. A few parts take the
 
 - `/` is the home page.
 - `/install` is the install page.
-- `/heroes` and `/heroes/<slug>` show the hero proposals of [hero-proposals.md](hero-proposals.md).
 - `/robots.txt` allows every crawler and names the sitemap.
 - `/sitemap.xml` lists both pages under `https://rusu.app`.
 - Any other address shows the page not found, which the sitemap leaves out.
 
-A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, `section/` for the parts a section is built from, and `motion/` for how a part moves. The hero proposals live in `heroes/`, and draw with `scene/`, the canvas they move on, and `mark/`, the marks drawn on it.
+A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, `section/` for the parts a section is built from, and `motion/` for how a part moves. The hero draws with `scene/`, the canvas it moves on, and `mark/`, the mark drawn on it.
 
 ### The prompt and the button that copies
 
@@ -71,7 +69,7 @@ A link with an arrow moves its arrow the way it points on hover. A card that lif
 
 The home page renders the hero, "What the project holds", "How it works", "In the box" and the closing section, then the footer.
 
-- **The hero** fills the first screen and is at least 640 pixels tall. It starts behind the header, so its light runs under the bar, and its headline and prompt stand at the centre of the window. The lines of the headline rise in one after another, then the prompt with its links. From the width `lg` up, its marks of projects stand at fixed points of a frame 1440 pixels wide, centred on the hero. Below `lg`, six of them stand at points given as shares of the hero, near its top and its bottom edge. The marks are files of the kit and of the explorations of `@rusu/brand`. Each grows into place one after another, then drifts and turns a little in a slow loop of its own. On a wide screen with a mouse, the pointer acts as a heavy mass that each mark is drawn toward, along its own line from its place of rest to the pointer. The pull is 56 pixels at most, falls to half at 300 pixels from the pointer, and never carries a mark more than half way to it. The marks settle back once the pointer leaves the page. A mark the pointer comes within 70 pixels of turns a quarter turn, as the logo of the header does on hover, and turns back once the pointer moves away or leaves the page.
+- **The hero** fills the first screen and is at least 680 pixels tall. It starts behind the header, so its light runs under the bar, and its content stands at the middle of the window's height. From the width `lg` up, the headline and the prompt stand on the left and one large mark on the right. Below `lg`, the mark stands above them and they are centred. The headline breaks into "The project", "engine" and the stressed "for agents", which rise in one after another, then the prompt with its links. The mark hovers above a soft shadow and a pool of mint, bobs a little, breathes and turns slowly. Agents work on it, as [the mark of the hero](#the-mark-of-the-hero) holds.
 - **What the project holds** and **How it works** lay their figures out at fixed points from the width `xl` up, scaled to 0.87 below 1440 pixels. Below `xl`, the parts of a figure stack, and its connecting lines and threads are left out. The figure of "How it works" is one image for a screen reader, with a short description of what it shows.
 - **What the project holds** raises its label, headline and text in turn. In its figure the opened mark turns and grows into place, the leader lines draw themselves to their dots, and the four parts rise in turn. An agent, a dot in a ring of the surface colour, travels along each of the three paths into the mark and fades, in a loop of nine seconds, three seconds after the one before.
 - **How it works** plays its terminal as it comes into view: in each line the folder appears and `rusu init` is typed, then the thread of that project draws itself and its mark springs into place. The lines follow each other 450 milliseconds apart. The cursor of the last line blinks, and the marks drift.
@@ -79,6 +77,18 @@ The home page renders the hero, "What the project holds", "How it works", "In th
 - **The closing section** rises in with its card, its headline and its prompt. It shows the mark of Rusu, cropped by its card and slowly growing and shrinking, only from the width `xl` up.
 
 The gradient rule of the footer flows like the stress. Every mark and every line of a figure is hidden from assistive technology.
+
+### The mark of the hero
+
+The mark of the hero is drawn by the site on a canvas, hidden from assistive technology, from the geometry of the mark of Rusu: a ring of overlapping ellipses, each clipped under the one before it, filled with a sweep of a tone and a soft white glow. A form of the mark may also be drawn as rings, the outlines of its loops. The tones are mixed from the brand tokens and are the same in both themes. In the dark theme the shadow under the mark is a glow of cyan. The canvas draws only while it is in view, at a pixel ratio of at most two, and reads no pointer and no press.
+
+Agents, coral dots in a ring of the surface colour with a trail, fly in from the edge of the canvas, circle one lobe, and fly out again with a ripple. While an agent works, its lobe moves out and glows. Each agent takes the mark at most one step further, and only after the last step has finished. The steps first climb a fixed ladder of forms: two, three and four bare rings, the mark of Rusu, and filled marks of five, six, seven and eight lobes. A form with one lobe more starts the new lobe where the first lobe stands, and the lobes spread apart until they stand evenly.
+
+Ten layers then grow around the bloom of eight lobes one at a time. Each layer is the same bloom, filled, in a tone of its own, 1.3 times larger than the one inside it and turned a sixteenth of a turn further. As a layer grows the view zooms out, so the newest layer takes the place of the outermost on the page, the layers inside it shrink toward the centre, and one smaller than five pixels is no longer drawn. The mark and its shadow also grow on the page, by about a fifth across the ten layers. The agents work on the lobes of the outermost layer, and each layer lets one more agent come at once and makes them arrive sooner. After the last layer the mark holds for five seconds. The step after it seeds the next project: no agent arrives any more and those present fade, the layered mark swells and fades while two bare rings grow from its centre, and the ladder starts over from them.
+
+A short log under the mark names each agent by three hex symbols and what it does: it came in cold and read the manual, it did a piece of work, such as rewriting a plan or growing a layer, and it left the project ready for the next. The log shows the last three lines, is hidden from assistive technology, and is hidden below `lg`.
+
+For a reader who asked for reduced motion, no agent comes, the canvas shows the mark of Rusu, and the scene is advanced ten seconds and drawn, then holds still.
 
 ### The install page
 
@@ -96,6 +106,7 @@ The page not found fills the space under the header with a pool of mint, the tur
 - [x] Build the install page from its design.
 - [x] Keep the header in view with a menu at a phone width, let the hero fill the first screen, answer a copy with what to do next, and set the site in motion.
 - [x] Add the page not found.
+- [x] Build the hero of the home page around the mark that agents shape.
 
 ## Open threads
 
