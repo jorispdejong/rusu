@@ -14,7 +14,7 @@ The address of the site is `https://rusu.app`. Where the site is hosted is TBD.
 
 # Plans
 
-- [~] [pages.md](pages.md) -> the header, the footer, the home page and the install page
+- [~] [pages.md](pages.md) -> the header, the footer, the home page, the install page and the page not found
 - [x] [app.md](app.md) -> the app that serves the pages, with its shell and its routes
 
 # Cursor

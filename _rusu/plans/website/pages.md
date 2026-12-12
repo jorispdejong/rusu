@@ -12,7 +12,7 @@ The pages hold to the rules of the [brand system](../brand/system.md) and to eve
 
 ### The header
 
-The header crowns every page. It holds the logo, which leads to the home page, and the navigation: Install, Docs, which opens the docs in a new tab, and a theme icon. A person reaches the install page and the docs from anywhere on the site.
+The header crowns every page and stays at the top of the window while the page scrolls. It holds the logo, which leads to the home page, and the navigation: Install, Docs, which opens the docs in a new tab, and a theme icon. At a phone width the navigation folds into a menu that opens over the whole page. A person reaches the install page and the docs from anywhere on the site.
 
 ### The footer
 
@@ -22,7 +22,7 @@ The footer is one row below a thin rule in the gradient of the brand. It holds t
 
 The home page is lean. Its figures and its structure carry it, and its paragraphs are short. Its sections are the hero, "What the project holds", "How it works", "In the box" and the closing section.
 
-- **The hero** holds the headline "The project engine for agents", the prompt a person gives their agent with a button that copies it, and Install and Docs below the prompt. Many marks of projects stand around the text, smaller and lighter than it, and no two alike. They carry that every project is different while the engine stays the same, and that agents come and go while the project remains. No single big mark is the hero, because the user was not convinced by one.
+- **The hero** fills the first screen, centred in the window under the header. It holds the headline "The project engine for agents", the prompt a person gives their agent with a button that copies it, and Install and Docs below the prompt. Many marks of projects stand around the text, smaller and lighter than it, and no two alike. They carry that every project is different while the engine stays the same, and that agents come and go while the project remains. No single big mark is the hero, because the user was not convinced by one.
 - **What the project holds** explains what Rusu is. A project that runs on Rusu holds what an agent needs, and Rusu keeps it ready, so each agent comes in cold, does its part and leaves the project ready for the next, one after another or many at once. The figure is the mark opened up, with four named parts and agents arriving into it: how to work here, from the engine, what is true here and where the work stands, from the project, and how it is built, from the library. The section replaces a separate problem and idea, because in the words of the user "The problem and the idea are part of the same thing to convey".
 - **How it works** shows one `rusu` binary on a machine and the many projects that come from it, each one different, with `rusu init` as how a project comes to be. It has no numbered steps and does not explain installing, because the hero leads with the prompt and installing has a page of its own.
 - **In the box** names the three parts of Rusu that travel together: the engine, the same in every project, the `rusu` binary with its commands, and the library a project starts from.
@@ -31,6 +31,10 @@ The home page is lean. Its figures and its structure carry it, and its paragraph
 ### The install page
 
 The install page tells a person, with a light joke, to ask their agent, and holds the prompt with its button that copies it. Below it, for a person who really wants to install by hand, it holds the shell command and the PowerShell command, each with a button that copies it, and what `rusu init`, `rusu upgrade` and `rusu self update` do.
+
+### The page not found
+
+An address the site does not have shows a page that says so, with the headline "Nothing lives here. The project does." and a link back to the home page.
 
 ## Steps
 

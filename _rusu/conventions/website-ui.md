@@ -48,6 +48,7 @@ Every colour is a brand token, named by what it is.
 - **A page is a sequence of sections, each with one idea.** A section opens with its label and headline, and its figure carries the idea.
 - **Two sections that follow each other never both stand in a card.** A section in a rounded panel is followed by one on the open page.
 - **The header and the footer are each built once and shared.** A page holds only what stands between them.
+- **The header stays at the top of the window while a page scrolls.** At a phone width its links fold into a menu that opens over the whole page.
 - **One content edge runs down the page.** The header, the sections and the footer align to it.
 - **The main action of the site is the prompt a person gives their agent,** with a button that copies it. Install and Docs stand beside it as text links and never replace it.
 
@@ -61,11 +62,17 @@ Every colour is a brand token, named by what it is.
 
 - A link that stays in the site and leads onward carries an arrow pointing right.
 - A link that opens a new tab carries an arrow pointing up and to the right, and says so to a screen reader. Docs is such a link.
-- A button that copies says "Copy", and confirms in place once it has copied.
+- A button that copies says "Copy". Once it has copied, it confirms in place, and a short note beside it says where the text goes next, such as to the agent or the terminal.
 
 ## Motion
 
-Motion is not designed yet. Until it is, nothing loops, plays on its own or moves on scroll. A hover or a press may answer with a small change of colour. Every later motion has a still state for a reader who asked for reduced motion.
+The site moves. Motion makes a page feel alive and leads the eye through a section. It carries nothing that the still page lacks.
+
+- **A page arrives.** The opening of a page rises in as it loads. A section rises in once as it enters the window, its parts one after another, and stays put when the reader scrolls back.
+- **A figure may play out what it shows,** once, as it comes into view, such as a line drawn along its path or a command typed.
+- **What stands around the text moves slowly and on its own.** Marks drift, pools of light breathe, a mark turns and a gradient flows. It is slow enough to draw less attention than the text.
+- **A hover or a press answers.** An arrow moves the way it points, a card lifts, a link in the header or footer underlines, and a button presses in.
+- **Every motion has a still state.** For a reader who asked for reduced motion, every part stands in its place at once and nothing loops. A part that waits to rise in never stays hidden from a browser that runs no script.
 
 ## Responsive behavior
 
@@ -107,5 +114,6 @@ Before a page of the website is done, check these.
 - Every mark is a file drawn by the scripts of `packages/brand`, and the mark of Rusu is a file of the kit.
 - Every claim is true to the repository.
 - A link that opens a new tab shows it and says so.
+- With reduced motion, every part of the page stands still in its place.
 - The page holds at a phone width without scrolling sideways.
 - Headings descend in order, focus is visible, and decoration is hidden from assistive technology.

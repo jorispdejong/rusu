@@ -18,6 +18,10 @@ Both sites show the same brand: its colours, its typefaces, its mark and its hea
 - It tells Tailwind to read the source of this package for class names, so a class used only in a shared component reaches the stylesheet of the app.
 - It sets the body to the ground colour, the ink colour and the text typeface, and code elements to the code typeface.
 - It gives every element that has the focus of a keyboard a blue outline of 2 pixels, 3 pixels away from it.
+- It sets `--site-header-height`, the height of the header at rest: 4rem, and 5.875rem from the width `lg` up. A part that sits under the header or stays in view below it reads this value.
+- It tints a selection of text with cyan.
+- It stops the page from scrolling while a dialog is open.
+- It animates the menu of the header as it opens: the menu fades in, and its links rise in one after another. A reader who asked for reduced motion sees it open at once.
 
 A test reads the names of the colours and typefaces from the stylesheet of the tokens and from the theme, and fails when the two lists differ. So a token added to the brand cannot be forgotten in the theme.
 
@@ -27,15 +31,17 @@ A test reads the names of the colours and typefaces from the stylesheet of the t
 
 ### The components
 
-- **`Logo`** is the mark beside the wordmark "rusu", as one link. The mark is the shaded mark of the kit, at 38 pixels. The wordmark is set in the display typeface at 24 pixels, tight. The link is named "Rusu" for a screen reader, and the image of the mark carries no text of its own. A caller gives the address the logo leads to.
-- **`SiteHeader`** is the header of a site. It holds the logo at the left and a navigation named "Main" at the right, on one content edge of at most 1440 pixels, with no rule below it. A caller gives the address of the logo and the links of the navigation.
-- **`ExternalLink`** is a link that opens a new tab. It shows an arrow pointing up and to the right after its text, sized to the text, and tells a screen reader that it opens a new tab.
+- **`Logo`** is the mark beside the wordmark "rusu", as one link. The mark is the shaded mark of the kit, at 38 pixels. The wordmark is set in the display typeface at 24 pixels, tight. The link is named "Rusu" for a screen reader, and the image of the mark carries no text of its own. A caller gives the address the logo leads to. On hover the mark turns a quarter turn.
+- **`SiteHeader`** is the header of a site. It stays at the top of the window, `--site-header-height` tall, and holds the logo at the left and a navigation named "Main" at the right, on one content edge of at most 1440 pixels. At rest it has no ground and no rule. Once the page has scrolled 24 pixels, a ground of the page colour fades in behind it, blurred and slightly see-through, with a faint rule below, and from the width `lg` up the header shrinks to 68 pixels. Below the width `sm` the navigation is hidden, and a button with three lines, named "Open the menu", opens the menu in its place. A caller gives the address of the logo, the links of the navigation and the links of the menu.
+- **The menu of the header** is no export of its own, since only `SiteHeader` shows it. It is a modal dialog named "Menu" that covers the whole screen in the ground colour. It repeats the logo at the top with a button that closes it, named "Close the menu", and holds a navigation named "Menu" with the links the caller gives, set large in the display typeface. A click on a link, a change of page or the key Escape closes it.
+- **`ExternalLink`** is a link that opens a new tab. It shows an arrow pointing up and to the right after its text, sized to the text, and tells a screen reader that it opens a new tab. On hover the arrow moves a little up and to the right.
 
 `cn` in `class-names.ts` joins class names and lets a later Tailwind class win over an earlier one that sets the same property.
 
 ## Steps
 
 - [x] Build the theme, the fonts, the logo, the header and the external link.
+- [x] Keep the header in view, with a menu at a phone width.
 
 ## Open threads
 

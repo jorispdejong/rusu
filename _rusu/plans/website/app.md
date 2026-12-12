@@ -8,7 +8,7 @@ The pages of the website are designed, and a design reaches nobody. A person nee
 
 `apps/website` is a Next.js app with the App Router, the package `@rusu/website`. Every page is built ahead of time, since nothing on the site differs per reader. In development it listens on port 3000.
 
-The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind and the theme of `@rusu/ui`, and holds nothing else. It compiles the packages of the workspace it imports.
+The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of the site, and holds nothing else. It compiles the packages of the workspace it imports.
 
 The values of a page, its sizes, colours and text, are taken from its design. The designs show the desktop width. Below it, a page follows the properties under Responsive behavior in [website-ui.md](../../conventions/website-ui.md), with no design of its own.
 
@@ -16,11 +16,11 @@ The values of a page, its sizes, colours and text, are taken from its design. Th
 
 The root layout sets the language to English, loads the fonts of `@rusu/ui` and renders the header above the page. Each page renders its own `main`, and the body is at least as tall as the screen.
 
-The header is the `SiteHeader` of `@rusu/ui`. Its logo leads to the home page. Its navigation holds Install, a link inside the site, Docs, which opens `docs.rusu.app` in a new tab, and the theme icon. Install is marked as the current page while the install page is open. The theme icon is a drawn sun, hidden from assistive technology, and does nothing, because the site has no dark theme.
+The header is the `SiteHeader` of `@rusu/ui`, which stays at the top of the window. Its logo leads to the home page. Its navigation holds Install, a link inside the site, Docs, which opens `docs.rusu.app` in a new tab, and the theme icon. Install is marked as the current page while the install page is open. The theme icon is a drawn sun, hidden from assistive technology, and does nothing, because the site has no dark theme. At a phone width the navigation gives way to the menu of the header, which holds Home, Install, Docs and GitHub in large display type. Docs and GitHub open a new tab, and the link of the open page is blue.
 
-The footer is rendered by the home page, after its `main`. It holds the gradient rule of the brand, hidden from assistive technology, the logo beside the description of the site, and a navigation named "Footer" with Install, Docs and the GitHub icon. The GitHub icon opens the repository in a new tab and is named "GitHub (opens in a new tab)" for a screen reader. A link in the header or the footer turns blue on hover.
+The footer is rendered by the home page, after its `main`. It holds the gradient rule of the brand, hidden from assistive technology, the logo beside the description of the site, and a navigation named "Footer" with Install, Docs and the GitHub icon. The GitHub icon opens the repository in a new tab and is named "GitHub (opens in a new tab)" for a screen reader. A text link in the header or the footer turns blue on hover, and a blue line grows under it from the left. The line stays under the link of the open page.
 
-The title of a page is its own name, followed by "Rusu". The home page carries the name of the site alone. The description of the site is the headline, "The project engine for agents".
+The page title of the home page is "Rusu, the project engine for agents". Every other page is titled with its own name, followed by "| Rusu". The description of the site, "The project engine for agents", is the headline, and the footer shows it. The description a search engine and a shared link read is the summary of the site: Rusu keeps a project ready for agents, each comes in cold, does its part and leaves the project ready for the next. A shared link shows the description as its title and the summary below it. The home page and the install page each name their own address as canonical. The tab shows the mark of the kit, and the browser colours its bar in the ground colour.
 
 ### The routes
 
@@ -28,35 +28,54 @@ The title of a page is its own name, followed by "Rusu". The home page carries t
 - `/install` is the install page.
 - `/robots.txt` allows every crawler and names the sitemap.
 - `/sitemap.xml` lists both pages under `https://rusu.app`.
+- Any other address shows the page not found, which the sitemap leaves out.
 
-A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/` or `install/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, and `section/` for the parts a section is built from.
+A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, `section/` for the parts a section is built from, and `motion/` for how a part moves.
 
 ### The prompt and the button that copies
 
 The prompt is the prompt of `@rusu/utils`, in a white box with the label "Tell your agent" on a tab above its left end and a button that copies it at its right. The hero and the closing section show it with Install and Docs below it. Install carries an arrow pointing right, and Docs is an external link of `@rusu/ui`.
 
-The button that copies writes its text to the clipboard. It reads "Copy", then "Copied" or "Not copied" for two seconds, then "Copy" again, and a second press starts the two seconds over. Its name for a screen reader is its label followed by what it copies, such as "Copy the prompt". A status region beside it announces "Copied to the clipboard", or on a failure that the text could not be copied and is copied by hand. A failure is also written to the console.
+The button that copies writes its text to the clipboard. A copy holds for two seconds, and a second press starts the two seconds over. While it holds, the word "Copy" slides up out of the button, a check slides in and draws itself, and the button turns from coral to mint with ink. A dark bubble rises above the button with what to do next: "Copied. Paste it to your agent." for the prompt, "Copied. Paste it in your terminal." for a command of an install. On a failure the button keeps "Copy", the bubble reads "Could not copy. Select the text instead.", and the failure is written to the console. The bubble is the status region, so a screen reader announces it. The name of the button for a screen reader is "Copy" followed by what it copies, such as "Copy the prompt".
+
+The box around a copied text answers too. The box of the prompt glows cyan and its text turns blue, the dark box of the install page glows cyan, and a card of a command takes a cyan ring. A click on a prompt or a command selects all of it, so it can be copied by hand.
 
 ### The parts of a section
 
 - **The label** stands above a headline in small, widely spaced blue capitals.
-- **The stress** sets the stressed part of a headline in a gradient from blue to cyan.
-- **A pool** is a soft radial light behind a figure, hidden from assistive technology and from the pointer.
+- **The stress** sets the stressed part of a headline in a gradient from blue to cyan and back, which flows slowly along it.
+- **A pool** is a soft radial light behind a figure, hidden from assistive technology and from the pointer. It slowly grows and shrinks.
+
+### Motion
+
+`motion/motion.css` holds the easings and the animations of the site, and `motion/rise.ts` the classes and delays a part takes to rise in or to lift on hover.
+
+A part that rises in as it enters the window stands inside a `Reveal`. The `Reveal` marks itself shown once a fifth of it is in view, and never hides it again. Until then, the variant `waiting` holds its parts lowered and transparent, or a line undrawn, and each part moves to its place with its own delay. `waiting` applies only while scripts run and the reader has not asked for reduced motion, so without either the parts stand in place from the start. An opening that rises in on load, as the hero and the opening of the install page do, takes the animation `rise` instead.
+
+For a reader who asked for reduced motion, every animation and transition of the site ends at once, plays a single time and waits for nothing. The page keeps the height of the header free above a part it scrolls to.
+
+A link with an arrow moves its arrow the way it points on hover. A card that lifts on hover rises a little and casts a soft shadow.
 
 ### The home page
 
 The home page renders the hero, "What the project holds", "How it works", "In the box" and the closing section, then the footer.
 
-- **The hero** places its marks of projects at fixed points of a frame 1440 pixels wide, centred on the page. They are files of the kit and of the explorations of `@rusu/brand`, and show only from the width `lg` up.
+- **The hero** fills the first screen and is at least 640 pixels tall. It starts behind the header, so its light runs under the bar, and its headline and prompt stand at the centre of the window. The lines of the headline rise in one after another, then the prompt with its links. From the width `lg` up, its marks of projects stand at fixed points of a frame 1440 pixels wide, centred on the hero. Below `lg`, six of them stand at points given as shares of the hero, near its top and its bottom edge. The marks are files of the kit and of the explorations of `@rusu/brand`. Each grows into place one after another, then drifts and turns a little in a slow loop of its own. On a wide screen with a mouse, the marks shift away from the pointer, a larger mark further than a smaller one.
 - **What the project holds** and **How it works** lay their figures out at fixed points from the width `xl` up, scaled to 0.87 below 1440 pixels. Below `xl`, the parts of a figure stack, and its connecting lines and threads are left out. The figure of "How it works" is one image for a screen reader, with a short description of what it shows.
-- **In the box** shows the commands of the binary in a block of code that scrolls inside its frame.
-- **The closing section** shows the mark of Rusu, cropped by its card, only from the width `xl` up.
+- **What the project holds** raises its label, headline and text in turn. In its figure the opened mark turns and grows into place, the leader lines draw themselves to their dots, and the four parts rise in turn. An agent, a dot in a white ring, travels along each of the three paths into the mark and fades, in a loop of nine seconds, three seconds after the one before.
+- **How it works** plays its terminal as it comes into view: in each line the folder appears and `rusu init` is typed, then the thread of that project draws itself and its mark springs into place. The lines follow each other 450 milliseconds apart. The cursor of the last line blinks, and the marks drift.
+- **In the box** shows the commands of the binary in a block of code that scrolls inside its frame. Its three cards rise in turn and lift on hover, and the line marks in two of them turn once in three minutes.
+- **The closing section** rises in with its card, its headline and its prompt. It shows the mark of Rusu, cropped by its card and slowly growing and shrinking, only from the width `xl` up.
 
-Every mark and every line of a figure is hidden from assistive technology.
+The gradient rule of the footer flows like the stress. Every mark and every line of a figure is hidden from assistive technology.
 
 ### The install page
 
-The install page renders its opening, the prompt in its card, and the section "By hand", with no footer. Each command of an install is a card with a button that copies it. Its prompt sign, `$` or `>`, cannot be selected and is not copied, and a command too wide for its frame scrolls inside it. The three commands `rusu init`, `rusu upgrade` and `rusu self update` follow, side by side from the width `md` up.
+The install page renders its opening, the prompt in its card, and the section "By hand", with no footer. The opening and the card of the prompt rise in on load, and the parts of "By hand" rise in as they enter the window. Each command of an install is a card with a button that copies it. Its prompt sign, `$` or `>`, cannot be selected and is not copied. A command too wide for its frame scrolls inside it without a scroll bar and fades out at its right edge. The three commands `rusu init`, `rusu upgrade` and `rusu self update` follow, side by side from the width `md` up, as cards that lift on hover.
+
+### The page not found
+
+The page not found fills the space under the header with a pool of mint, the turning mark with its lobes far apart, the label "Page not found", the headline "Nothing lives here. The project does." and a link back to the home page. It has no footer.
 
 ## Steps
 
@@ -64,6 +83,8 @@ The install page renders its opening, the prompt in its card, and the section "B
 - [x] Build the header and the footer from their designs.
 - [x] Build the home page from its design.
 - [x] Build the install page from its design.
+- [x] Keep the header in view with a menu at a phone width, let the hero fill the first screen, answer a copy with what to do next, and set the site in motion.
+- [x] Add the page not found.
 
 ## Open threads
 

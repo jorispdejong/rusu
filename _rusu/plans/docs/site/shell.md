@@ -12,13 +12,13 @@ The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its 
 
 The root layout sets the language to English, loads the fonts of `@rusu/ui`, and renders the header above a row that holds the tree of pages and the page. The row keeps one content edge of at most 1440 pixels.
 
-The header is the `SiteHeader` of `@rusu/ui`. Its logo leads to the first page. Its navigation holds Website and GitHub, and each opens a new tab.
+The header is the `SiteHeader` of `@rusu/ui`, which stays at the top of the window. Its logo leads to the first page. Its navigation holds Website and GitHub, and each opens a new tab. At a phone width the same two links stand in the menu of the header.
 
 ### The tree of pages
 
 The tree of pages is a navigation named "Pages". It lists the first page and then its children, each with its own children indented under it behind a hairline. The entry of the open page is marked in blue and announced as the current page.
 
-On a wide screen the tree stands in a column left of the page. The column stays in view while the page scrolls, and scrolls on its own when the tree is longer than the window. On a narrow screen the tree folds into a control named "Pages" above the page, closed until the reader opens it.
+On a wide screen the tree stands in a column left of the page. The column stays in view below the header while the page scrolls, and scrolls on its own when the tree is longer than the window below the header. On a narrow screen the tree folds into a control named "Pages" above the page, closed until the reader opens it.
 
 ### What a crawler reads
 
