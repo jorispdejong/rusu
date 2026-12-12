@@ -63,7 +63,7 @@
     "apps/website/src/heroes/proposal-page.tsx": "516fd7aabf8579919a33d7eeccb39a6c9c0a68a54ad8ff9e0982e03a27ac2f70",
     "apps/website/src/heroes/proposal-switch.tsx": "516fd7aabf8579919a33d7eeccb39a6c9c0a68a54ad8ff9e0982e03a27ac2f70",
     "apps/website/src/heroes/proposals.ts": "516fd7aabf8579919a33d7eeccb39a6c9c0a68a54ad8ff9e0982e03a27ac2f70",
-    "apps/website/src/heroes/story/ladder.ts": "516fd7aabf8579919a33d7eeccb39a6c9c0a68a54ad8ff9e0982e03a27ac2f70",
+    "apps/website/src/heroes/story/ladder.ts": "7a5608b55c240f239cc9e745bb8881a4b5a7bc36521f52de8b1a0bb309eb69e4",
     "apps/website/src/heroes/story/story-hero.tsx": "516fd7aabf8579919a33d7eeccb39a6c9c0a68a54ad8ff9e0982e03a27ac2f70",
     "apps/website/src/heroes/story/story-scene.ts": "516fd7aabf8579919a33d7eeccb39a6c9c0a68a54ad8ff9e0982e03a27ac2f70",
     "apps/website/src/heroes/tunnel/tunnel-hero.tsx": "516fd7aabf8579919a33d7eeccb39a6c9c0a68a54ad8ff9e0982e03a27ac2f70",
