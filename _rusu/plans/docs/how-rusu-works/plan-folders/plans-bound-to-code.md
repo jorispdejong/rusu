@@ -10,7 +10,9 @@ The page shows how a plan is bound to its code so that a change to the code reac
 
 The history of the project first appears on this page, as a rail of commits under the project, labelled "history". A commit is drawn as a bead on the rail, named by a short hash, and the changed part of the project travels into it. A commit that changes covered code after its stamp is coral.
 
-The page has five figures, each under a heading of its own, each one step deeper. The figures hide their narrated line. They name nothing the pages A session and Git explain, such as the order of a session, a branch or a merge.
+The page has three figures, each under a heading of its own. The user asked for "the first figure to convey that plans and code are bound through coverage, which is tied to Git", and for the second to merge a plan going stale, coverage, drift and reconciling "into a single story of a figure". The third, A file no plan covers, stays only because it continues the second without breaking its flow: the user said "if it's not easily possible, or if it breaks the flow, it's better not to add it." It starts from the state in which the second figure ends, with the same scene and the same history, and adds one thing the second does not show, a file that no plan covers yet.
+
+The figures hide their narrated line. They name nothing the pages A session and Git explain, such as the order of a session, a branch or a merge.
 
 ### The scene every figure shares
 
@@ -24,29 +26,31 @@ A flagged file wears a dashed coral ring with the stale mark. The flag turns to 
 
 The commits keep their hashes from figure to figure, so the history grows along the page: `3e8a`, then `a0ac`, the stamp, then `c41d`, which moves refunds to store credit, then `7b2e`, an edit of `account.md`, then `e5f0`, the new stamp of `refunds.ts`, then `9d14`, which adds `fees.ts`, and `b3a7`, its stamp.
 
-### A plan goes stale
+### Bound through coverage
 
-`refunds.md` reads "refunds go to the card". `a7f2` changes the code of refunds to store credit, and the commit `c41d` lands on the history. The plan does not move, and it reads exactly as true as before, because nothing binds it to its code yet. The next agent, `3c9e`, reads it, trusts it, and builds on the card. Its work, `pay(card)`, is typed in and then struck, because the card no longer exists.
+`refunds.md` and the code of refunds stand side by side, with the history under them. `coverage.json` pops into `payments/` beside `refunds.md`. It ties the plan to its code files, `refunds.ts` and `rules.ts`, and a mint ping marks the plan and both files as the rows appear. Each row gets a stamp, `a0ac`, the commit at which plan and file last agreed, and a pointer runs from it to its bead on the history, which becomes a stamp. So the binding is held in git. Only a plan file is bound to code: an empty ring marks the `README.md` of `payments/`, and a check marks `refunds.md`. `a7f2` writes the file with `rusu coverage add`, never by hand.
 
-**New:** the history, a commit, a stale plan.
+**New:** the history, a commit, coverage, `coverage.json`, the stamp.
 
-### Coverage
+### A change reaches the plan
 
-`coverage.json` pops into `payments/` beside `refunds.md`. It ties the plan to its code files, `refunds.ts` and `rules.ts`, and a mint ping marks the plan and both files as the rows appear. Each row gets a stamp, `a0ac`, the commit at which plan and file last agreed, and a pointer runs from it to its bead, which becomes a stamp. Only a plan file is bound to code: an empty ring marks the `README.md` of `payments/`, and a check marks `refunds.md`. `a7f2` writes the file with `rusu coverage add`, never by hand.
+One story runs from a change of the code to a plan that holds again.
 
-**New:** coverage, `coverage.json`, the stamp.
+1. Plan and code agree, and both code files are stamped at `a0ac`.
+2. `a7f2` changes `refunds.ts`, so refunds go to store credit.
+3. It commits `c41d`. The plan does not move, and it reads exactly as true as before. It is stale.
+4. `DRIFT.md` pops in, and `refunds.md` takes the mark of what is out of date. The flag is certain, because it reads only the history: a dashed coral line runs from the stamp to the changed commit.
+5. Whether the plan is still right is left to an agent, so a call pings beside `DRIFT.md`.
+6. `3c9e` edits the text of `account.md`.
+7. It commits `7b2e`, and nothing is flagged, because editing a plan never causes drift. A coral flow from the line of `refunds.ts` to the line of `refunds.md` shows that drift runs only from the code to the plan.
+8. `a7f2` reads `refunds.md`, which still says the card.
+9. It reads `refunds.ts` beside it. The plan is wrong.
+10. It rewrites the plan to "refunds go to store credit".
+11. It commits `e5f0`, and the stamp of `refunds.ts` is rewritten to it, so its pointer moves to the newest commit. `rules.ts` keeps its stamp. `DRIFT.md` is gone, and the flag on the plan turns to a check.
 
-### Drift
+The case of a plan that was still right, which is only stamped again, is told by the prose of the page.
 
-`a7f2` changes `refunds.ts` and commits `c41d` after its stamp. `DRIFT.md` pops into the plan folders, and `refunds.md` takes the mark of what is out of date. The flag is certain, because it reads only the history: a dashed coral line runs from the stamp to the changed commit. Whether the plan is still right is left to an agent, so a call pings beside `DRIFT.md`. `3c9e` then edits the text of `account.md` and commits `7b2e`, and nothing is flagged, because editing a plan never causes drift. A coral flow from the line of `refunds.ts` to the line of `refunds.md` shows that drift runs only from the code to the plan.
-
-**New:** drift, `DRIFT.md`, a flag against a judgement.
-
-### Reconciling
-
-`a7f2` reads `refunds.md` and the code of refunds side by side. The plan is wrong, so the agent rewrites it to "refunds go to store credit". It commits `e5f0`, and the stamp of `refunds.ts` is rewritten to it, so its pointer moves to the newest commit. `rules.ts` keeps its stamp. `DRIFT.md` is gone, and the flag on the plan turns to a check. The case of a plan that was still right, which is only stamped again, is told by the prose of the page.
-
-**New:** reconciling, stamping again.
+**New:** a stale plan, drift, `DRIFT.md`, a flag against a judgement, reconciling, stamping again.
 
 ### A file no plan covers
 
@@ -54,12 +58,12 @@ The commits keep their hashes from figure to figure, so the history grows along 
 
 **New:** an uncovered file.
 
-At rest the code keeps changing, the flag keeps reaching the plan, and an agent keeps bringing it back to true. In Reconciling and A file no plan covers, agent after agent walks the route of the story in laps. Each arrival at the code flags the file again, and each arrival at the stamp turns the flag back to a check.
+At rest the code keeps changing, the flag keeps reaching the plan, and an agent keeps bringing it back to true. In A change reaches the plan and A file no plan covers, agent after agent walks the route of the story in laps. Each arrival at the code flags the file again, and each arrival at the stamp turns the flag back to a check.
 
 ## Steps
 
-- [x] Build the page and its figures.
-- [ ] Cover the figures with `rusu coverage add` once they are committed.
+- [x] Build the page as three figures: bound through coverage, a change reaches the plan, and a file no plan covers.
+- [ ] Cover the new figure and drop the removed ones from coverage, with `rusu coverage add` and `rusu coverage remove`, once they are committed.
 
 ## Open threads
 

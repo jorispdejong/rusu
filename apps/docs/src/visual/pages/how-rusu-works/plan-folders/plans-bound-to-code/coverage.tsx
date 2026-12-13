@@ -34,15 +34,15 @@ import {
 } from './scene';
 
 const LABEL =
-  'Coverage. The project holds payments with the code files refunds.ts and rules.ts, and the plan folders hold refunds.md, which describes them, with the history under both. coverage.json pops into the plan folder payments, beside refunds.md. It ties the plan refunds.md to its code files, refunds.ts and rules.ts. Each file carries a stamp, the commit a0ac at which plan and file last agreed, and a line runs from each stamp to that commit on the history. Only a plan file is bound to code: the README of payments covers none. Agent a7f2 writes coverage.json with the command rusu coverage add, never by hand.';
+  'Bound through coverage. The project holds payments with the code files refunds.ts and rules.ts, and the plan folders hold refunds.md, which describes them, with the history of commits under both. coverage.json pops into the plan folder payments, beside refunds.md. It ties the plan refunds.md to its code files, refunds.ts and rules.ts. Each file carries a stamp, the commit a0ac at which plan and file last agreed, and a line runs from each stamp to that commit on the history, so the binding is held in git. Only a plan file is bound to code: the README of payments covers none. Agent a7f2 writes coverage.json with the command rusu coverage add, never by hand.';
 
-const SUMMARY = 'coverage.json ties a plan to its code files, each stamped with the commit where they last agreed';
+const SUMMARY = 'coverage.json binds a plan to its code files, each stamped with a commit in the history';
 
 const STEPS: FigureStep[] = [
-  { text: 'the project, its plans and its history' },
+  { text: 'the project, its plans, and the history of commits under them' },
   { text: 'coverage.json pops into payments, beside refunds.md' },
   { text: 'it ties refunds.md to its code files: refunds.ts and rules.ts' },
-  { text: 'each with a stamp: the commit where plan and file last agreed' },
+  { text: 'each with a stamp: the commit in the history where plan and file last agreed' },
   { text: 'only a plan file is bound to code, and a README covers none' },
   { agent: 'a7f2', text: 'writes it with a command, never by hand' },
 ];
