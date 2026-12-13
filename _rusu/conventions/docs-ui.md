@@ -92,7 +92,7 @@ How Rusu Works lives at `/how-rusu-works` and Inside Rusu at `/inside`. Both are
 - **Every drawn thing has a name, or is left out.** In a figure about `_rusu/`, the folder is the bright, named centre, and its parts stand inside it.
 - **Everything stays inside the stage.** No path, tail or name tag is cut by its edge, and nothing covers the narrated line or the rail. A name tag or a route never lies over a label.
 - **A name is written as it is typed.** `PROJECT.md` reads `PROJECT.md`. A file, a folder or a command is never set in capitals by styling, because a name is case-sensitive.
-- **A form has depth.** It carries the gradients of the brand, a soft shadow and light on its surfaces, as the forms of the website do. A flat wireframe of thin lines is a fault.
+- **A form has depth.** It carries the gradients of the brand, a soft shadow and light on its surfaces, as the forms of the website do. A flat wireframe of thin lines is a fault. A block of How Rusu Works is flat instead, with no shadow and no bottom edge, as [how-rusu-works/](../plans/docs/how-rusu-works/README.md) holds.
 - **The light theme is judged first,** because a person's first look is light. Pools, glow and dimming have their own strength in each theme.
 
 ### Colour and form

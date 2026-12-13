@@ -2,7 +2,7 @@
 
 ## What & why
 
-A person who opens How Rusu Works knows nothing of Rusu yet. Before any part, they need the whole picture one level deep: what Rusu is in a project, how the project grows as agents work in it, and how it all stays true. The later pages go into detail on each part and each workflow this page shows. This plan holds the page at `/how-rusu-works`, from `content/80-how-rusu-works/index.md`. The manuals it explains are `engine/root/AGENTS.md`, `engine/docs/SELF_MAINTENANCE.md` and `engine/docs/plans/INSTRUCTIONS.md`. What lies deeper is held by the later pages of the storyline in the [README](README.md).
+A person who opens How Rusu Works knows nothing of Rusu yet. Before any part, they need the whole picture one level deep: what Rusu is in a project, how the project grows as agents work in it, and how it all stays true. This plan holds the page at `/how-rusu-works`, from `content/80-how-rusu-works/index.md`. The manuals it explains are `engine/root/AGENTS.md`, `engine/docs/SELF_MAINTENANCE.md` and `engine/docs/plans/INSTRUCTIONS.md`. What lies deeper is held by the pages below it in the tree of the [README](README.md).
 
 ## Approach
 
@@ -23,21 +23,17 @@ The figure is short enough to sit well within the height of a large screen. The 
 
 The phone composition is short as well, and its lines to the outside never loop around the project. The outside stands as a band above the project, so each line runs straight up from its block. Inside the project `_rusu/` comes first, with the stack of blocks above the plan folders. `AGENTS.md` and then the project's own work follow below the folder, and self-maintenance stands below the project. On the phone the outside tools and the manual are drawn as chips instead of file cards.
 
-Below the first figure the page shows four more parts of the same picture, each a figure under a heading of its own with a short account. Each figure takes one part out of the first figure, with the same names and the same blocks, plans and tools, so the page stays one story. Each part can later lead to a page of its own.
+The first figure is the only figure of the page. The user called it "refined and finalized". Below it stands the contents list of the pages one level deeper, under the heading In depth, one entry for each part of the figure: Plan folders, The instructions, The outside and Self-maintenance. Each entry links its page with a short line of what it covers, and a skeleton page is listed like any other, as the [README](README.md) holds.
 
-- **The instructions stack up.** The three layers of blocks, Rusu at the bottom, the project above it and the user on top, while an agent reads them from the bottom up.
-- **The plans mirror the project.** The project's own work on one side and the plan folders on the other, nested the same way. An agent works on one part after another, and each time the part and its plan light up together.
-- **Some instructions reach outside.** `design.md` leads to paper.design and `issues.md` to linear.app, and an agent reads each block and goes out to its tool.
-- **Self-maintenance keeps the instructions true.** A subagent leaves the box of self-maintenance with its manual and brings one block after another back to true. The plan folders stand apart and are never touched.
-
-These figures carry no step rail, and they hide their narrated line too.
+The plan tree and the parts of the example come from one module shared by every figure of the section, so the names, the nesting and the labels stay the same on every page.
 
 The parts and their relations follow the first figure of `4f7601e^:_rusu/plans/_docs/index.html`, read with `git show`.
 
 ## Steps
 
-- [~] Build the page and its figures.
+- [x] Build the first figure.
+- [x] Write the contents list of the pages one level deeper.
 
 ## Open threads
 
-- Before the page became one story, it also showed once, at the largest scale, that a plan is bound to the code it describes: a change to that code flags the plan, and an agent brings it back to true. The story does not place this. Whether it stays on the first page or waits for the page on plans bound to code is for the user to say.
+No open threads yet.

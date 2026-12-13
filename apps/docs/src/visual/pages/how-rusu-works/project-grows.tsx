@@ -8,7 +8,7 @@ import { FolderCard } from '@/figure/folder-card';
 import { OWNER_COLOUR } from '@/figure/owner';
 import { Part } from '@/figure/part';
 import { Place } from '@/figure/place';
-import { type Plan, PlanTree } from '@/figure/plan-tree';
+import { PlanTree } from '@/figure/plan-tree';
 import type { Point } from '@/figure/point';
 import { Pool, type PoolColour } from '@/figure/pool';
 import { ABSENT, type Route } from '@/figure/route';
@@ -16,9 +16,10 @@ import type { FigureStep } from '@/figure/step-rail';
 
 import { Added } from './added';
 import { Block } from './block';
+import { type ExamplePlanId, examplePlan } from './example';
 import { KeptMark } from './kept-mark';
 import { OwnerOutline } from './owner-outline';
-import { type Box, type Row, blockBox, capsuleBox, cardBox, chipBox, keeperRoute } from './parts';
+import { type Box, type Row, blockBox, capsuleBox, cardBox, chipBox, keeperRoute, markOf } from './parts';
 import { WorkChip, WorkGroup } from './work-group';
 
 const LABEL =
@@ -260,22 +261,13 @@ const keptBoxOf = (layout: Layout, part: KeptPart): Box => {
 };
 
 const treeOf = (layout: Layout) => {
-  const plan = (id: keyof Layout['tree'], label: string, parent?: string): Plan => ({
-    id,
-    label,
-    ...layout.tree[id],
-    state: 'open',
-    parent,
-  });
-  const root = plan('root', 'README');
-  const website = plan('website', 'website', 'root');
-  const payments = plan('payments', 'payments', 'root');
+  const plan = (id: ExamplePlanId) => examplePlan(id, layout.tree);
   return [
-    { steps: [PLANS_STEP], plans: [root] },
-    { steps: [SIGN_IN_STEP], plans: [root, website, plan('signIn', 'sign-in', 'website')] },
-    { steps: [PAYMENTS_STEP], plans: [root, payments] },
-    { steps: [DESIGN_STEP], plans: [website, plan('account', 'account', 'website')] },
-    { steps: [REFUNDS_STEP], plans: [payments, plan('refunds', 'refunds', 'payments')] },
+    { steps: [PLANS_STEP], plans: [plan('root')] },
+    { steps: [SIGN_IN_STEP], plans: [plan('root'), plan('website'), plan('signIn')] },
+    { steps: [PAYMENTS_STEP], plans: [plan('root'), plan('payments')] },
+    { steps: [DESIGN_STEP], plans: [plan('website'), plan('account')] },
+    { steps: [REFUNDS_STEP], plans: [plan('payments'), plan('refunds')] },
   ];
 };
 
@@ -411,7 +403,7 @@ const drawingOf = (layout: Layout) => {
               isLapStart={stop === 0}
               box={box}
               corner={10}
-              mark={{ x: box.x + box.width - 2, y: box.y + 2 }}
+              mark={markOf(box)}
             />
           );
         })}

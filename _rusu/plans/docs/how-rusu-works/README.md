@@ -8,40 +8,61 @@ A person who opens the docs to learn how Rusu works may never have thought about
 
 How Rusu Works is a part of the docs at `/how-rusu-works`, from `apps/docs/content/80-how-rusu-works/`. The tree of pages shows it as its own labelled group above Inside Rusu, and previous and next stay inside it, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold.
 
-A page of How Rusu Works is a visual page, as [visual-page.md](../inside/visual-page.md) holds. Its figures are built from [figure-kit.md](../inside/figure-kit.md) and are held to the bar of Inside Rusu. A page is true to the engine and draws open what the engine leaves open, as What a page says of [the pages of Inside Rusu](../inside/pages/README.md) holds. The pages of Inside Rusu are the examples a page draws from.
+A page of How Rusu Works is a visual page, as [visual-page.md](../inside/visual-page.md) holds. Its figures are built from [figure-kit.md](../inside/figure-kit.md) and are held to the bar of Inside Rusu. They live in `src/visual/pages/how-rusu-works/`, in a folder that follows the address of the page below `/how-rusu-works`, such as `plan-folders/session/`. Those of the first page stand at the top of that folder. A page is true to the engine and draws open what the engine leaves open, as What a page says of [the pages of Inside Rusu](../inside/pages/README.md) holds. The pages of Inside Rusu are the examples a page draws from.
 
 The figures carry a page, and the text under them is short. The user said the section "is for humans", that "users don't read any text", and that "Text is for agents, and structure, visualizations, and other aesthetically pleasing things are for humans". So whatever a page means to teach a person is shown in a figure, and the prose of a page is the account an agent reads.
 
-### The storyline
+### A tree of abstractions
 
-The section explains Rusu by progressive disclosure, as if teaching a student. The user asked for both.
+The section explains Rusu by progressive disclosure, to a reader who knows nothing about Rusu. The user wants it to work "quite similar to how the recursive planning system is essentially a tree of abstractions". So the pages form a tree, and each level of the tree goes one level deeper into Rusu.
 
-- **The first page gives the high-level overview.** It tells one story of a project, from the moment Rusu is added to an empty one, as it grows under agents and stays true. The later pages go into detail on each part and each workflow it shows.
-- **Each page assumes only the pages before it and adds one layer.** A thing is named only after the reader has seen why it is needed.
+- **A page shows one thing at one level, as one figure.** The first page shows the whole of Rusu in a project. A page below it shows one part of that figure, at the highest level of that part.
+- **A page points to its children with a contents list,** like a table of contents, one entry per child page. A part is never explained on its parent page by a figure of its own. The user asked for "a list [...] like a table of contents where we merely point to the in-depth pages", in place of figures that zoom in on each part.
+- **Each page assumes only the pages before it in reading order and adds one level.** A thing is named only after the reader has seen why it is needed.
 - **A term is introduced once, where it is first needed, and is used the same way after.**
 
-The arc of the section runs in this order.
+The tree has these pages.
 
-1. How Rusu works, the first page, held by [overview.md](overview.md).
-2. A plan up close, then plans inside plans: the tree, the markers and the cursor.
-3. Plans bound to code: coverage, the stamp, drift and reconciling.
-4. One session from start to finish, the pages before it in motion.
-5. The rules of a project: `PROJECT.md`, the conventions, and what is the engine's and what is the project's.
-6. Keeping the folder true: maintenance handed to a subagent, and how an instruction is written so it stays true.
-7. Working with git and with others.
-8. Getting Rusu and keeping it current.
+- `/how-rusu-works`, the first page, held by [overview.md](overview.md).
+  - `/how-rusu-works/plan-folders`, held by [plan-folders/](plan-folders/README.md), with Recursive planning, A session and Git below it.
+  - `/how-rusu-works/instructions`, held by [instructions.md](instructions.md).
+  - `/how-rusu-works/outside`, held by [outside.md](outside.md).
+  - `/how-rusu-works/self-maintenance`, held by [self-maintenance.md](self-maintenance.md).
 
-### One page at a time
+A page whose figure is not built yet is a skeleton page. It has its title and one or two sentences that say what it covers, and no figure. A skeleton page stands in the tree and in the contents list of its parent, so the tree can be built on.
 
-The section is built one page at a time, and the user steers the storyline after each page. A page that is not built is not listed or promised on a page that is. So a built page leads on only to a built page.
+### Every page
+
+The user asked for every page to follow how they steered the first figure. These hold for each page of the section.
+
+- **The reader knows nothing about Rusu.** A figure starts from what the reader already knows, a project, and adds one thing at a time.
+- **One figure tells one story that grows from empty.** It is never a set of standalone figures that each explain a part.
+- **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it. On the first page a design convention needs paper.design, and that is how the outside enters.
+- **The example is a real, nested project, and the same on every page.** It is `website/` with sign-in and account, and `payments/` with refunds, under the same names. A figure takes it from the module shared by every figure of the section, as [overview.md](overview.md) holds. The user wants to show "that Rusu is not for small dummy projects, but for any kind of real world large highly nested projects".
+- **No narrated sentence stands in or under a figure.** The prose of a page is short, and is there for an agent.
+- **Every concept gets a box of its own.** A group is marked by a dotted outline, with a colour and a label that says whose it is.
+- **A block is flat,** with no shadow and no bottom edge, as the user asked for "everything to be flat". Things that stack are drawn as building blocks, the base at the bottom.
+- **What is empty is drawn empty,** never left out.
+- **A thing that is added or changed pops,** so the reader sees what is new.
+- **A figure is compact.** It never takes nearly the whole height of a large screen, and empty space is used before height is.
+- **The names are the user's.** It is a "project", never a "repository", and "plan folders". A label that sounds strange is dropped, and a box may stand without one.
+- **Where the design of Rusu itself is not settled, the figure keeps it simple** and does not walk through it.
+
+### Built with the user
+
+The user steers in small steps, after seeing each result. So a page is built and shown before the next one is shaped, and the tree grows where the user takes it.
 
 # Plans
 
-- [~] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and how it stays true
+- [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
+- [~] [plan-folders/](plan-folders/README.md) -> the page Plan folders and its pages on recursive planning, a session and git
+- [~] [instructions.md](instructions.md) -> the page on the instructions
+- [~] [outside.md](outside.md) -> the page on the tools outside the project
+- [~] [self-maintenance.md](self-maintenance.md) -> the page on self-maintenance
 
 # Cursor
 
-[overview.md](overview.md) is being built. The next page waits for the user to steer after the first.
+Inside [plan-folders/](plan-folders/README.md), the figures of the pages below Plan folders are next. What the figures of [instructions.md](instructions.md), [outside.md](outside.md) and [self-maintenance.md](self-maintenance.md) show is TBD.
 
 # Open threads
 
