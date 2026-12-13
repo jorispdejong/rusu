@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { buildTree, outlineOf } from '@/content-tree/build-tree';
+import { buildTree, neighboursOf, outlineOf, outlinesOf } from '@/content-tree/build-tree';
 
 const FILES = [
   { path: '02-reference/index.md', source: '# Reference\n\nEvery command.\n' },
@@ -91,6 +91,15 @@ describe('buildTree', () => {
     expect(() => buildTree(files)).toThrow('/reference/init');
   });
 
+  test('refuses a page without a title in Inside Rusu too', () => {
+    const files = [
+      { path: 'index.md', source: '# Home\n' },
+      { path: '90-inside/index.md', source: 'Figures.\n' },
+    ];
+
+    expect(() => buildTree(files)).toThrow('90-inside/index.md');
+  });
+
   test('refuses two files that make one page', () => {
     const files = [
       { path: 'index.md', source: '# Home\n' },
@@ -99,5 +108,98 @@ describe('buildTree', () => {
     ];
 
     expect(() => buildTree(files)).toThrow('/install');
+  });
+});
+
+const PARTED_FILES = [
+  { path: 'index.md', source: '# Field guide\n' },
+  { path: '01-install.md', source: '# Install\n' },
+  { path: '02-reference/index.md', source: '# Reference\n' },
+  { path: '02-reference/01-init.md', source: '# Init\n' },
+  { path: '90-inside/index.md', source: '# Inside Rusu\n' },
+  { path: '90-inside/01-planning/index.md', source: '# Planning\n' },
+  { path: '90-inside/01-planning/01-session.md', source: '# Session\n' },
+  { path: '90-inside/02-install.md', source: '# The install\n' },
+];
+
+const routesOf = (refs: Array<{ route: string } | null>) => refs.map(ref => ref?.route ?? null);
+
+describe('the parts of the docs', () => {
+  test('puts the pages at /inside and under it in Inside Rusu, and every other page in the main part', () => {
+    const tree = buildTree(PARTED_FILES);
+
+    expect(tree.pages.map(page => [page.route, page.part])).toEqual([
+      ['/', 'main'],
+      ['/install', 'main'],
+      ['/reference', 'main'],
+      ['/reference/init', 'main'],
+      ['/inside', 'inside'],
+      ['/inside/planning', 'inside'],
+      ['/inside/planning/session', 'inside'],
+      ['/inside/install', 'inside'],
+    ]);
+  });
+
+  test('keeps a main page whose name only starts with inside in the main part', () => {
+    const tree = buildTree([
+      { path: 'index.md', source: '# Home\n' },
+      { path: '01-insider.md', source: '# Insider\n' },
+    ]);
+
+    expect(tree.byRoute.get('/insider')?.part).toBe('main');
+  });
+
+  test('never leads from the last main page into Inside Rusu', () => {
+    const tree = buildTree(PARTED_FILES);
+    const lastMain = tree.byRoute.get('/reference/init');
+    if (!lastMain) throw new Error('missing page');
+
+    expect(routesOf(Object.values(neighboursOf(tree, lastMain)))).toEqual(['/reference', null]);
+  });
+
+  test('never leads from the first page of Inside Rusu back to a main page', () => {
+    const tree = buildTree(PARTED_FILES);
+    const inside = tree.byRoute.get('/inside');
+    if (!inside) throw new Error('missing page');
+
+    expect(routesOf(Object.values(neighboursOf(tree, inside)))).toEqual([null, '/inside/planning']);
+  });
+
+  test('walks Inside Rusu depth first', () => {
+    const tree = buildTree(PARTED_FILES);
+    const session = tree.byRoute.get('/inside/planning/session');
+    if (!session) throw new Error('missing page');
+
+    expect(neighboursOf(tree, session)).toEqual({
+      previous: { title: 'Planning', route: '/inside/planning' },
+      next: { title: 'The install', route: '/inside/install' },
+    });
+  });
+
+  test('outlines each part as its top page followed by the children of that page', () => {
+    expect(outlinesOf(buildTree(PARTED_FILES))).toEqual({
+      main: [
+        { title: 'Field guide', route: '/', children: [] },
+        { title: 'Install', route: '/install', children: [] },
+        {
+          title: 'Reference',
+          route: '/reference',
+          children: [{ title: 'Init', route: '/reference/init', children: [] }],
+        },
+      ],
+      inside: [
+        { title: 'Inside Rusu', route: '/inside', children: [] },
+        {
+          title: 'Planning',
+          route: '/inside/planning',
+          children: [{ title: 'Session', route: '/inside/planning/session', children: [] }],
+        },
+        { title: 'The install', route: '/inside/install', children: [] },
+      ],
+    });
+  });
+
+  test('outlines no Inside Rusu while the docs hold no page at /inside', () => {
+    expect(outlinesOf(buildTree(FILES)).inside).toEqual([]);
   });
 });

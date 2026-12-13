@@ -1,0 +1,34 @@
+import type { ComponentType } from 'react';
+
+import type { FigureBinding } from './bind-figures';
+import { CONVENTIONS_FIGURES } from './pages/conventions/figures';
+import { GIT_FIGURES } from './pages/git/figures';
+import { HOW_TO_WRITE_INSTRUCTIONS_FIGURES } from './pages/how-to-write-instructions/figures';
+import { INSIDE_FIGURES } from './pages/inside/figures';
+import { INSTALL_FIGURES } from './pages/install/figures';
+import { PROJECT_INSTRUCTIONS_FIGURES } from './pages/project-instructions/figures';
+import { RECURSIVE_PLANNING_FIGURES } from './pages/recursive-planning/figures';
+import { SELF_MAINTENANCE_FIGURES } from './pages/self-maintenance/figures';
+import { SESSION_FIGURES } from './pages/session/figures';
+
+export type PageFigures = FigureBinding<ComponentType>[];
+
+const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
+  '/inside': INSIDE_FIGURES,
+  '/inside/install': INSTALL_FIGURES,
+  '/inside/recursive-planning': RECURSIVE_PLANNING_FIGURES,
+  '/inside/self-maintenance': SELF_MAINTENANCE_FIGURES,
+  '/inside/self-maintenance/how-to-write-instructions': HOW_TO_WRITE_INSTRUCTIONS_FIGURES,
+  '/inside/recursive-planning/session': SESSION_FIGURES,
+  '/inside/recursive-planning/git': GIT_FIGURES,
+  '/inside/project-instructions/conventions': CONVENTIONS_FIGURES,
+  '/inside/project-instructions': PROJECT_INSTRUCTIONS_FIGURES,
+};
+
+export function figuresOf(route: string): PageFigures | null {
+  return FIGURES_BY_ROUTE[route] ?? null;
+}
+
+export function visualRoutes(): string[] {
+  return Object.keys(FIGURES_BY_ROUTE);
+}

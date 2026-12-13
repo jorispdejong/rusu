@@ -7,9 +7,9 @@ import homeLabMark from '@rusu/brand/logo/var-04.svg';
 import billingApiMark from '@rusu/brand/logo/var-12.svg';
 import gameJamMark from '@rusu/brand/logo/var-20.svg';
 import { cn } from '@rusu/ui/class-names';
+import { Reveal } from '@rusu/ui/motion/reveal';
+import { RISE, after, staggered } from '@rusu/ui/motion/rise';
 
-import { Reveal } from '@/motion/reveal';
-import { RISE, after, staggered } from '@/motion/rise';
 import { SectionLabel } from '@/section/label';
 import { Pool } from '@/section/pool';
 import { Stress } from '@/section/stress';

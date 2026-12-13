@@ -3,9 +3,9 @@ import Image from 'next/image';
 import libraryLine from '@rusu/brand/logo/hair-blue.svg';
 import engineLine from '@rusu/brand/logo/line-paper.svg';
 import { cn } from '@rusu/ui/class-names';
+import { Reveal } from '@rusu/ui/motion/reveal';
+import { LIFT, RISE, staggered } from '@rusu/ui/motion/rise';
 
-import { Reveal } from '@/motion/reveal';
-import { LIFT, RISE, staggered } from '@/motion/rise';
 import { SectionLabel } from '@/section/label';
 
 const COMMANDS = ['rusu init', 'rusu upgrade', 'rusu self update'];

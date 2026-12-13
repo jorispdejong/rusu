@@ -26,8 +26,3 @@ Self-maintenance decides where each kind of fact about a project lives. What it 
 # Open threads
 
 No open threads yet.
-
-# Supporting docs
-
-- To see how an agent becomes aware that `_rusu/` needs an update and where it is routed, open [self-maintenance.html](_docs/self-maintenance.html) in a browser.
-- To see a manual drawn as a box with walls, open [how-to-write-instructions.html](_docs/how-to-write-instructions.html) in a browser.

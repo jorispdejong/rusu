@@ -20,7 +20,7 @@ The site shares the brand, the header and the toolchain with the website, throug
 
 # Cursor
 
-No step of the site is open. Its look beyond the brand waits for a design, with the approach of [the docs](../README.md).
+No step of the site is open. The look of the main pages beyond the brand waits for a design, with the approach of [the docs](../README.md).
 
 # Open threads
 

@@ -22,7 +22,3 @@ No cursor yet.
 # Open threads
 
 - Whether the hook scripts run on Windows, where the tests that run a hook script are not built.
-
-# Supporting docs
-
-- To see what recursive planning needs from git and what a project chooses, open [git.html](_docs/git.html) in a browser.

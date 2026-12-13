@@ -17,6 +17,8 @@ The body is the Markdown of the page, with tables, strikethrough and task lists.
 - A heading of the second, third or fourth level gets an id made from the text a reader sees, without the marks of a link, of emphasis or of code. The text is lowercased, stripped of punctuation, and its words are joined by single dashes. A heading whose text repeats an earlier one gets a number after its id, `-1` for the first repeat. A heading without a letter or a digit gets `section`. So every id on a page is its own.
 - A link that starts with `#` jumps inside the page. A link with a scheme, such as `https:` or `mailto:`, or with two leading slashes leads to another site and opens a new tab, as the `ExternalLink` of [ui.md](../../workspace/ui.md). Every other link, a path or a relative address, is a link inside the site. A link whose scheme could run code, such as `javascript:`, loses its address.
 - Code stands in a framed block that scrolls sideways inside itself, and so does a table.
+- The body takes figures keyed by the id of a heading, and renders each right after its heading. A page of the main part has none. How a page of Inside Rusu gets its figures is held by [visual-page.md](../inside/visual-page.md).
+- The styles of the prose stop at a figure. They reach no element inside one, so a figure is drawn by its own styles alone. Each element of the prose is at most 720 pixels wide, and a figure is not.
 
 The article ends with the previous and the next page in reading order, each as a card with its title. The first page has no previous card and the last no next.
 
@@ -36,7 +38,7 @@ A control beside the title holds two parts. "Copy page" copies the source to the
 
 ### The routes
 
-The first page is the route `/`. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. The title of a page is its own title followed by "Rusu Docs", and each page names its address under `https://docs.rusu.app` as canonical.
+The first page is the route `/`. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. Both routes render a page that has figures as the visual page of [visual-page.md](../inside/visual-page.md), and every other page as stated here. The title of a page is its own title followed by "Rusu Docs", and each page names its address under `https://docs.rusu.app` as canonical.
 
 ## Steps
 

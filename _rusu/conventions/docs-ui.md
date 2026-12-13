@@ -2,21 +2,21 @@
 
 This guide holds the character of `apps/docs`, the site at `docs.rusu.app`. It describes what makes a page of the docs right, so it stays true when a single part is redesigned. Read [paper.md](paper.md) for how a change is designed, and [workspace.md](workspace.md) for how colour and type reach the code.
 
-The docs have two readers. A person wants to understand how Rusu works. An agent wants text it can act on, and is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". A page that serves only one of them fails the other.
+The docs have two readers, and each has its own kind of page. The main pages are written mainly for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". They say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. Inside Rusu is a secondary part of the docs, written for a person. Its pages teach how Rusu works inside, through figures. An agent reads a figure poorly, so no main page depends on one.
 
-The docs share the brand, the tokens and the header with [the website](website-ui.md). They read as a reference and not as a pitch.
+The docs share the brand, the tokens and the header with [the website](website-ui.md). The main pages read as a reference and not as a pitch. Inside Rusu is held to the bar of the website, as [its section](#inside-rusu) states.
 
 ## What is settled and what is not
 
-The site is a skeleton. Its structure is settled and is stated below. Its look beyond the brand is not designed yet, and what the docs say is held by the plans under [docs/](../plans/docs/README.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
+The main pages are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what the docs say is held by the plans under [docs/](../plans/docs/README.md). Inside Rusu is held by the plans under [inside/](../plans/docs/inside/README.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
 
 ## Principles
 
 - **Reading comes first.** Every choice on a page serves a reader working through prose.
 - **The reader always knows where they are.** Their place in the whole body of pages is visible on every page.
-- **Structure lives in the content.** A page is a plain Markdown file. The site gives each Markdown form its look, and a page holds no layout of its own.
+- **Structure lives in the content.** A page is a plain Markdown file. The site gives each Markdown form its look, and a page holds no layout of its own. The figures of a page of Inside Rusu are the one addition, as [its section](#inside-rusu) states.
 - **Every page leaves the site as Markdown.** An agent reads the Markdown and never has to take a rendered page apart.
-- **Nothing decorates the reading path.** No figure, pool of light or mark stands between the reader and the prose.
+- **Nothing decorates the reading path of a main page.** No figure, pool of light or mark stands between the reader and the prose. A figure belongs in Inside Rusu.
 
 ## Content
 
@@ -30,10 +30,10 @@ The site is a skeleton. Its structure is settled and is stated below. Its look b
 
 A page answers three questions at all times: what the docs hold, where this page stands in them, and where the reader is inside the page.
 
-- The tree of pages stands beside the content, and marks the current page.
-- An outline of the page's sections follows the reader on a wide screen, and marks the section being read.
+- The tree of pages stands beside the content, and marks the current page. Inside Rusu stands in it as its own labelled group, below the main pages.
+- An outline of the page's sections follows the reader of a main page on a wide screen, and marks the section being read. A page of Inside Rusu has no outline, so its figures span the main area.
 - A page below the top names its parent above its title, as a link.
-- Every page ends with the previous and the next page in reading order.
+- Every page ends with the previous and the next page in reading order. They stay inside their part, so they never lead from a main page into Inside Rusu or back.
 - Each rail scrolls on its own, so a long tree never pushes the content away.
 
 ## Reading
@@ -54,7 +54,7 @@ A page answers three questions at all times: what the docs hold, where this page
 
 ## Colour and type
 
-The colours and typefaces are the brand tokens, used as [website-ui.md](website-ui.md) states them: `ground` for the page, `ink` for text, `blue` for links, for the current place and for the label above a title, Sora SemiBold for titles and headings, Manrope for prose and JetBrains Mono for code. `coral` marks an action and has no place in the prose. The docs have the light and the dark theme of the website, and the same switch in the header moves between them.
+The colours and typefaces are the brand tokens, used as [website-ui.md](website-ui.md) states them: `ground` for the page, `ink` for text, `blue` for links, for the current place and for the label above a title, Sora SemiBold for titles and headings, Manrope for prose and JetBrains Mono for code. `coral` marks an action and has no place in the prose. A figure of Inside Rusu gives the colours a meaning of their own, as [its section](#inside-rusu) states. The docs have the light and the dark theme of the website, and the same switch in the header moves between them.
 
 ## Responsive behavior
 
@@ -74,15 +74,74 @@ The colours and typefaces are the brand tokens, used as [website-ui.md](website-
 
 The docs speak plainly, to a reader who wants to act. A sentence states one fact. A page names the reader's next step and not the features of Rusu. An empty or failed state says what happened and what to try.
 
+## Inside Rusu
+
+Inside Rusu lives at `/inside`. It turns the designs of Rusu into pages that educate a person about how Rusu works inside. Its bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
+
+### The page
+
+- **A page of Inside Rusu is a Markdown file and figures in code.** The Markdown holds the title, one heading per figure and a short plain account of what the figure shows. It holds no markup for a figure. So an agent at the `.md` address gets text it can read.
+- **A figure stands between the heading it belongs to and the account under that heading.**
+- **A page of Inside Rusu keeps the header, the tree of pages, the parent link, the title, the controls that hand out the Markdown, and previous and next.** It has no outline beside it. Its prose keeps the narrow column, and a figure spans the full width of the main area.
+- **What a page says, and how the pages read as one section, is held by [the plans of the pages](../plans/docs/inside/pages/README.md).** Read it, and the plan of the page, before you work on a page.
+
+### The figure
+
+- **A figure teaches one idea, with a few large forms.** An idea of its own gets a figure of its own, under its own heading. A figure of thirty small parts says everything at once and teaches nothing.
+- **A figure stands on a stage.** The stage is a rounded, softly tinted panel with pools of light inside it, like the card of "What the project holds" on the home page of the website. It shares the left edge of the prose and runs wide to the right.
+- **Every drawn thing has a name, or is left out.** In a figure about `_rusu/`, the folder is the bright, named centre, and its parts stand inside it.
+- **Everything stays inside the stage.** No path, tail or name tag is cut by its edge, and nothing covers the narrated line or the rail. A name tag or a route never lies over a label.
+- **A name is written as it is typed.** `PROJECT.md` reads `PROJECT.md`. A file, a folder or a command is never set in capitals by styling, because a name is case-sensitive.
+- **A form has depth.** It carries the gradients of the brand, a soft shadow and light on its surfaces, as the forms of the website do. A flat wireframe of thin lines is a fault.
+- **The light theme is judged first,** because a person's first look is light. Pools, glow and dimming have their own strength in each theme.
+
+### Colour and form
+
+- **Colour is ownership.** `coral` is an agent, its path and whatever calls for an agent, such as drift, a conflict or an open question. `blue` is the engine. `cyan` is what the project owns, such as its plans, its `PROJECT.md` and its conventions. `mint` means "holds true", such as stamped, covered or checked, and never marks an owner. `ink` is structure and the user.
+- **What lies outside the project is drawn in dashed ink.**
+- **Form is state.** A wrong or removed thing is struck through and faded, in ink. No red stands in a figure.
+- **A figure shows Rusu at work once.** It holds no pair of a project without Rusu and with it, as the `MEMORY.md` of the website holds for the website. A contrast is drawn only where the manual being explained argues by it. A path of steps that ends at the first case nobody foresaw, beside a described world that does not, is the lesson of "a manual is a box". A squash that loses a stamped commit, or a copied fact that goes stale, is how a manual argues from what goes wrong.
+- **A recurring thing has one drawing.** An agent, a file, a plan tree and every other thing that recurs is drawn by the kit of [figure-kit.md](../plans/docs/inside/figure-kit.md). A figure never draws its own version.
+- **A figure uses the brand tokens only, and follows the theme switch.** No token is added for a figure.
+
+### Motion
+
+- **A figure plays its story once, as it enters the window.** It then rests in its finished state.
+- **A figure builds up from nothing.** A part appears at its step, and a part that has not appeared yet is absent, never a faint ghost. A slideshow of highlights over a drawing that stands from the start is a fault.
+- **The content does the work, not only the agent.** A line is typed in, a file travels from its source to its place, a diff shows its lines, a marker flips, a sentence is struck and rewritten. A figure in which only a dot moves over still cards is a fault.
+- **Outcomes that exclude each other are alternatives.** They show one at a time and are never lit together.
+- **The rest state shows the story finished.** What was stale is clean, and what was stamped shows its new stamp.
+- **A figure stays alive at rest, with a loop that repeats its lesson,** at the scale of the sections of the website. An agent keeps walking its route or circling, light flows along what was drawn, and the content acts again. A figure that goes still after its story is a fault, and so is an agent that only bobs a few pixels.
+- **An agent travels.** It is one actor that moves along its path from step to step, with its tail. A step is never only a change of opacity. A flow shows its direction.
+- **Structure keeps its place once it is drawn.** What moves at rest is an agent, the light, the content that repeats the lesson, and a mark of the brand that drifts as it does on the website.
+- **A figure plays only while it is in view,** and pauses when it leaves.
+- **The easings and durations are those of the website,** shared through `packages/ui` and never copied.
+- **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons.
+- **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too.
+- **The stage, the step rail and the narrated line are part of the kit** of [figure-kit.md](../plans/docs/inside/figure-kit.md), and a figure never builds its own.
+- **A page may open with one larger living moment,** at the bar of the hero of the website. Everything exact stays a figure in SVG.
+
+### Reading a figure
+
+- **A figure is SVG with live text, rendered on the server in its finished state.** It is read in full without a script.
+- **With reduced motion or without a script, the finished state stands,** and a step rail jumps between steps.
+- **A phone gets a composition of its own.** Below the width `xl` a figure is drawn a second time, tall. It is never the wide figure scaled down or scrolled sideways. Its text is never smaller than 12 pixels on a phone 390 pixels wide. On a phone, readable text wins over fitting the figure in the screen, so a figure may stand taller than the screen.
+- **A figure exposes one short description.** The steps of its rail are a list, and the narrated line is announced politely.
+
 ## Review list
 
 Before a page or a part of the docs is done, check these.
 
 - The prose holds its narrow column, and nothing competes with it.
-- The reader can tell where the page stands and which section they are in.
+- The reader can tell where the page stands and, on a main page, which section they are in.
 - The page ends with previous and next.
 - The Markdown of the page is served at its address with `.md`, and can be copied from the page.
 - A new page is a Markdown file with a title on its first line, in the right place in the order.
-- Every colour is a token, and no decoration stands in the reading path.
+- Every colour is a token, and no decoration stands in the reading path of a main page.
+- A figure of Inside Rusu meets the bar of the website, draws what recurs with the kit, and keeps colour for ownership and form for state.
+- A figure teaches one idea, stands on its stage with depth, and stays alive at rest, judged in the light theme first, playing and at rest, at 1440 and at 390 pixels wide.
+- A figure builds up from nothing, lets its content act, keeps everything inside the stage, and rests on its story finished with a loop that repeats its lesson. Its narrated line names the agent the drawing shows, when it arrives.
+- A page of Inside Rusu meets what [the plans of the pages](../plans/docs/inside/pages/README.md) hold of every page.
+- A figure reads in full in its finished state, with reduced motion and without a script.
 - The page holds at a phone width without scrolling sideways.
 - Landmarks, current markers, names of controls and focus hold up.

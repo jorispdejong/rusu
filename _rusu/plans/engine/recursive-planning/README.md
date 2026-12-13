@@ -45,8 +45,3 @@ No cursor yet.
 # Open threads
 
 No open threads yet.
-
-# Supporting docs
-
-- To see a plan tree, a plan folder and the binding between a plan and its code, open [recursive-planning.html](_docs/recursive-planning.html) in a browser.
-- To see a session from entering to leaving, open [session.html](_docs/session.html) in a browser.

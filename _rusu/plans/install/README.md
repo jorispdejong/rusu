@@ -34,7 +34,3 @@ An upgrade is built from blocks that each stand alone.
 # Open threads
 
 No open threads yet.
-
-# Supporting docs
-
-- To see the three places Rusu lives in, the first install, and the upgrade with its two situations, its steps, its workspace and its merge drawn as a box, open [install.html](_docs/install.html) in a browser.

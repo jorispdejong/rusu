@@ -10,14 +10,14 @@ The JavaScript side of the repository is one Bun workspace, run through Turborep
 
 A package is its TypeScript source, with no build step. An app compiles the packages it imports. So a change to a package shows in an app at once, and a package needs no output folder that can go stale.
 
-The packages build on each other in one direction. `packages/brand` holds the brand as files and is held by [brand/](../brand/README.md). `packages/config` holds the toolchain. `packages/ui` takes the brand and gives the apps a theme, the fonts and the shared components. `packages/utils` holds facts the apps share and do not show. The apps are held by [website/](../website/README.md) and [docs/](../docs/README.md).
+The packages build on each other in one direction. `packages/brand` holds the brand as files and is held by [brand/](../brand/README.md). `packages/config` holds the toolchain. `packages/ui` takes the brand and gives the apps a theme, the fonts, the shared components and the shared motion. `packages/utils` holds facts the apps share and do not show. The apps are held by [website/](../website/README.md) and [docs/](../docs/README.md).
 
 How an agent works in the workspace is stated in the convention [workspace.md](../../conventions/workspace.md).
 
 # Plans
 
 - [x] [setup.md](setup.md) -> the root of the workspace, its tasks, and the TypeScript, ESLint, PostCSS and Prettier setup every package shares
-- [x] [ui.md](ui.md) -> the theme over the brand tokens, the fonts and the components both sites show
+- [x] [ui.md](ui.md) -> the theme over the brand tokens, the fonts, the components and the motion both sites show
 - [x] [utils.md](utils.md) -> the addresses and the install texts both sites name
 
 # Cursor

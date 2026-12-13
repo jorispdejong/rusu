@@ -8,7 +8,7 @@ The pages of the website are designed, and a design reaches nobody. A person nee
 
 `apps/website` is a Next.js app with the App Router, the package `@rusu/website`. Every page is built ahead of time, since nothing on the site differs per reader. In development it listens on port 3000.
 
-The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of the site, and holds nothing else. It compiles the packages of the workspace it imports.
+The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of `@rusu/ui`, and holds nothing else. It compiles the packages of the workspace it imports.
 
 The values of a page, its sizes, colours and text, are taken from its design. The hero of the home page has no design, as [pages.md](pages.md) holds, and its values are held here. The designs show the light theme, and the dark theme takes the dark values of the tokens. The designs show the desktop width. Below it, a page follows the properties under Responsive behavior in [website-ui.md](../../conventions/website-ui.md), with no design of its own.
 
@@ -39,7 +39,7 @@ Most of a page changes with the values of the tokens alone. A few parts take the
 - `/sitemap.xml` lists both pages under `https://rusu.app`.
 - Any other address shows the page not found, which the sitemap leaves out.
 
-A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, `section/` for the parts a section is built from, and `motion/` for how a part moves. The hero draws with `scene/`, the canvas it moves on, and `mark/`, the mark drawn on it.
+A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, and `section/` for the parts a section is built from. The hero draws with `scene/`, the canvas it moves on, and `mark/`, the mark drawn on it.
 
 ### The prompt and the button that copies
 
@@ -57,11 +57,9 @@ The box around a copied text answers too. The box of the prompt glows cyan and i
 
 ### Motion
 
-`motion/motion.css` holds the easings and the animations of the site, and `motion/rise.ts` the classes and delays a part takes to rise in or to lift on hover.
+The site moves with the motion of `@rusu/ui`: its easings and animations, the `Reveal`, and the classes a part takes to rise in or to lift on hover. How each behaves, and what a reader who asked for reduced motion sees, is held by [ui.md](../workspace/ui.md).
 
-A part that rises in as it enters the window stands inside a `Reveal`. The `Reveal` marks itself shown once a fifth of it is in view, and never hides it again. Until then, the variant `waiting` holds its parts lowered and transparent, or a line undrawn, and each part moves to its place with its own delay. `waiting` applies only while scripts run and the reader has not asked for reduced motion, so without either the parts stand in place from the start. An opening that rises in on load, as the hero and the opening of the install page do, takes the animation `rise` instead.
-
-For a reader who asked for reduced motion, every animation and transition of the site ends at once, plays a single time and waits for nothing. The page keeps the height of the header free above a part it scrolls to.
+A part that rises in as it enters the window stands inside a `Reveal`. An opening that rises in on load, as the hero and the opening of the install page do, takes the animation `rise` instead.
 
 A link with an arrow moves its arrow the way it points on hover. A card that lifts on hover rises a little and casts a soft shadow.
 

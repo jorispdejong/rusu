@@ -25,18 +25,14 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [~] [install/](install/README.md) -> the way a project receives Rusu and keeps it current
 - [x] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
 - [~] [website/](website/README.md) -> a public face for Rusu
-- [~] [docs/](docs/README.md) -> the documentation of Rusu for a person and for an agent, at `docs.rusu.app`
+- [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, mainly for an agent, with Inside Rusu for a person
 - [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
 - [x] [workspace/](workspace/README.md) -> the one Bun workspace the sites and their shared packages live in
 
 # Cursor
 
-Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. Inside [docs/](docs/README.md), the site stands and what the docs say is not designed. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the rewrite of the templates is next.
+Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. Inside [docs/](docs/README.md), what the main pages of the docs say is not designed. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the rewrite of the templates is next.
 
 # Open threads
 
 - Which branches of this repository are protected and who merges, for its project manual to state.
-
-# Supporting docs
-
-- To see the parts of Rusu in a project, the reach of each part, and the agent as user and maintainer of the folder, open [index.html](_docs/index.html) in a browser.

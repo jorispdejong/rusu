@@ -8,7 +8,7 @@ The Rust crate in `cli/` and the folders `engine/` and `library/` are no part of
 
 - **`packages/config`** holds the setup every app and package shares: the TypeScript settings, the ESLint rules and the PostCSS setup. It is `@rusu/config`.
 - **`packages/brand`** holds the brand as files: the tokens and the logo. It is `@rusu/brand`. Its scripts write its files, and [brand/tokens.md](../plans/brand/tokens.md) holds how.
-- **`packages/ui`** holds what more than one app shows: the theme, the fonts and the shared components. It is `@rusu/ui`.
+- **`packages/ui`** holds what more than one app shows: the theme, the fonts, the shared components and the shared motion. It is `@rusu/ui`.
 - **`packages/utils`** holds what more than one app knows and does not show, such as the address of the docs. It is `@rusu/utils`.
 - **`apps/website`** and **`apps/docs`** are Next.js apps. Each is one site.
 

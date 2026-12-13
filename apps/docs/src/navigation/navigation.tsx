@@ -1,22 +1,21 @@
-import { getOutline } from '@/content-tree/tree';
+import { getOutlines } from '@/content-tree/tree';
 
-import { PageTree } from './page-tree';
+import { PageGroups } from './page-groups';
 
 export const Navigation = () => {
-  const outline = getOutline();
-  const entries = [{ title: outline.title, route: outline.route, children: [] }, ...outline.children];
+  const outlines = getOutlines();
 
   return (
     <>
       <details className='border-b border-ink/10 py-3 lg:hidden'>
         <summary className='cursor-pointer text-[14px] font-semibold'>Pages</summary>
         <nav aria-label='Pages' className='pt-3'>
-          <PageTree entries={entries} />
+          <PageGroups outlines={outlines} />
         </nav>
       </details>
       <aside className='sticky top-(--site-header-height) hidden max-h-[calc(100dvh-var(--site-header-height))] w-[270px] shrink-0 self-start overflow-y-auto py-12 pr-4 lg:block'>
         <nav aria-label='Pages'>
-          <PageTree entries={entries} />
+          <PageGroups outlines={outlines} />
         </nav>
       </aside>
     </>

@@ -1,9 +1,9 @@
 import { cn } from '@rusu/ui/class-names';
+import { Reveal } from '@rusu/ui/motion/reveal';
+import { LIFT, RISE, staggered } from '@rusu/ui/motion/rise';
 import { AGENT_INSTALL_PROMPT, POWERSHELL_INSTALL_COMMAND, SHELL_INSTALL_COMMAND } from '@rusu/utils/install';
 
 import { CommandCard } from '@/install/command-card';
-import { Reveal } from '@/motion/reveal';
-import { LIFT, RISE, staggered } from '@/motion/rise';
 import { CopyButton } from '@/prompt/copy-button';
 import { SectionLabel } from '@/section/label';
 import { Pool } from '@/section/pool';

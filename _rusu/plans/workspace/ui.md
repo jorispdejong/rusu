@@ -41,11 +41,30 @@ A test reads the names of the colours and typefaces from the stylesheet of the t
 
 `cn` in `class-names.ts` joins class names and lets a later Tailwind class win over an earlier one that sets the same property.
 
+### The motion
+
+Both sites move with the same easings and durations, because the figures of [Inside Rusu](../docs/inside/README.md) in the docs are held to the motion of the website. So the motion lives here, and neither site keeps a copy.
+
+`motion/motion.css` is the stylesheet of the motion, which an app imports after the theme.
+
+- It registers the easings `settle` and `spring` with Tailwind.
+- It registers the animations `rise`, `drift`, `breathe`, `turn`, `blink`, `flow` and `agent`. `rise` lifts a part 28 pixels into place as it fades in. `drift` moves a part back and forth, by an offset, a turn and a period a part may set through custom properties.
+- It adds the variant `waiting`, which applies inside a `Reveal` that is not shown yet, or inside any element that marks itself the way a `Reveal` does, as the player of a figure of the docs does. It applies only while scripts run and the reader has not asked for reduced motion, so without either a part stands in place from the start.
+- It keeps the height of the header free above a part the page scrolls to, and draws no highlight where a finger taps.
+- For a reader who asked for reduced motion, every animation and transition ends at once, plays a single time and waits for nothing.
+
+A part that rises in as it enters the window stands inside a `Reveal`, from `motion/reveal.tsx`. The `Reveal` marks itself shown once a fifth of it is in view, and never hides it again. Until then, `waiting` holds its parts where they start, such as lowered and transparent or a line undrawn, and each part moves to its place with its own delay.
+
+`motion/rise.ts` holds the classes and delays a part takes. `RISE` raises a part into place inside a `Reveal`. `LIFT` lifts a part a little on hover. `after` delays a part by a number of milliseconds, and `staggered` delays the parts of a row 90 milliseconds apart.
+
+The canvas scene of the hero of the website stays in the website, since no figure of the docs uses it.
+
 ## Steps
 
 - [x] Build the theme, the fonts, the logo, the header and the external link.
 - [x] Keep the header in view, with a menu at a phone width.
 - [x] Build the theme switch and the script that sets the theme before the page paints.
+- [x] Share the motion of the website with both sites.
 
 ## Open threads
 

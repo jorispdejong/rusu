@@ -2,9 +2,9 @@ import Image from 'next/image';
 
 import zoom from '@rusu/brand/logo/zoom.svg';
 import { cn } from '@rusu/ui/class-names';
+import { Reveal } from '@rusu/ui/motion/reveal';
+import { RISE, staggered } from '@rusu/ui/motion/rise';
 
-import { Reveal } from '@/motion/reveal';
-import { RISE, staggered } from '@/motion/rise';
 import { PromptActions } from '@/prompt/prompt-actions';
 
 export const Closing = () => (

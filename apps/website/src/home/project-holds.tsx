@@ -2,9 +2,9 @@ import Image from 'next/image';
 
 import markOpened from '@rusu/brand/logo/far-apart.svg';
 import { cn } from '@rusu/ui/class-names';
+import { Reveal } from '@rusu/ui/motion/reveal';
+import { RISE, after, staggered } from '@rusu/ui/motion/rise';
 
-import { Reveal } from '@/motion/reveal';
-import { RISE, after, staggered } from '@/motion/rise';
 import { SectionLabel } from '@/section/label';
 import { Pool } from '@/section/pool';
 import { Stress } from '@/section/stress';

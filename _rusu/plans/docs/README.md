@@ -6,23 +6,26 @@ The manuals inside `_rusu/` speak to an agent that works inside a project. They 
 
 A person who starts with Rusu has no address to hand to an agent. The agent has no `_rusu/` folder yet, so it has nothing to read.
 
-The documentation has two readers. A person wants to understand how Rusu works and what they need to know. An agent wants text it can act on. The two read differently, so one page serves neither well.
+The documentation has two readers. An agent wants text it can act on. A person wants to understand how Rusu works inside, and a figure teaches that better than prose. An agent reads a figure poorly, so one page serves neither well.
 
 ## Approach
 
-The site at `docs.rusu.app` is written so that an agent can do the whole installation for a person. The person says something like "Read docs.rusu.app and add Rusu to my project", and the agent does everything else. The hero and the install page of the [website](../website/README.md) lead with that prompt, as [MEMORY.md](../website/MEMORY.md) of the website holds.
+The site at `docs.rusu.app` is written mainly for an agent, so that an agent can do the whole installation for a person. The person says something like "Read docs.rusu.app and add Rusu to my project", and the agent does everything else. The hero and the install page of the [website](../website/README.md) lead with that prompt, as [MEMORY.md](../website/MEMORY.md) of the website holds. Its main pages say how to install Rusu, how it works and how to use it, as text.
 
-The site is a Next.js app in `apps/docs`, held by [site/](site/README.md). A page of the docs is a Markdown file, and the site serves each page to a person as a rendered page and to an agent as its Markdown. Its content holds a first page and an install page, enough to show the structure.
+Inside Rusu is a secondary part of the site, at `/inside`, held by [inside/](inside/README.md). It teaches a person how Rusu works inside, through figures that live in the layout of the docs.
 
-What the docs say, page by page, is TBD.
+The site is a Next.js app in `apps/docs`, held by [site/](site/README.md). A page of the docs is a Markdown file, and the site serves each page to a person as a rendered page and to an agent as its Markdown. Its main pages hold a first page and an install page with placeholder content, enough to show the structure.
+
+What the main pages say, page by page, is TBD.
 
 # Plans
 
 - [x] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
+- [x] [inside/](inside/README.md) -> Inside Rusu, the pages that show a person how Rusu works inside through living figures
 
 # Cursor
 
-The site stands. What the docs say waits for the user, who takes up the docs later.
+What the main pages say waits for the user, who takes up the docs later.
 
 # Open threads
 

@@ -6,7 +6,7 @@ A reader who lands on one page of the docs has to see what else the docs hold an
 
 ## Approach
 
-The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind and the theme of `@rusu/ui`. It compiles the packages of the workspace it imports. In development it listens on port 3001.
+The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of `@rusu/ui`. It compiles the packages of the workspace it imports. In development it listens on port 3001.
 
 ### The layout
 
@@ -16,7 +16,7 @@ The header is the `SiteHeader` of `@rusu/ui`, which stays at the top of the wind
 
 ### The tree of pages
 
-The tree of pages is a navigation named "Pages". It lists the first page and then its children, each with its own children indented under it behind a hairline. The entry of the open page is marked in blue and announced as the current page.
+The tree of pages is a navigation named "Pages". It lists the outline of the main pages of [content-tree.md](content-tree.md): the first page and then its children, each with its own children indented under it behind a hairline. Below them, after a rule, stands Inside Rusu as a group labelled "Inside Rusu" in small grey capitals, with the outline of its own part. The group is announced by its label, and it is left out while that outline is empty. The entry of the open page is marked in blue and announced as the current page.
 
 On a wide screen the tree stands in a column left of the page. The column stays in view below the header while the page scrolls, and scrolls on its own when the tree is longer than the window below the header. On a narrow screen the tree folds into a control named "Pages" above the page, closed until the reader opens it.
 
@@ -29,6 +29,7 @@ On a wide screen the tree stands in a column left of the page. The column stays 
 ## Steps
 
 - [x] Stand up the app with its layout, its header, the tree of pages, the sitemap and the rewrites.
+- [x] Show Inside Rusu as its own labelled group in the tree of pages.
 
 ## Open threads
 

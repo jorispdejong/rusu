@@ -13,6 +13,7 @@
     "apps/docs": {
       "name": "@rusu/docs",
       "dependencies": {
+        "@rusu/brand": "workspace:*",
         "@rusu/ui": "workspace:*",
         "@rusu/utils": "workspace:*",
         "mdast-util-to-string": "4.0.0",

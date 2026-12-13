@@ -1,0 +1,324 @@
+:root {
+  --figure-shadow: 0.13;
+  --figure-pool: 0.85;
+  --figure-glow: 0.9;
+  --figure-past: 0.8;
+}
+
+:root[data-theme='dark'] {
+  --figure-shadow: 0.55;
+  --figure-pool: 0.55;
+  --figure-glow: 0.5;
+  --figure-past: 0.72;
+}
+
+[data-part] {
+  transition:
+    opacity 650ms var(--ease-settle),
+    translate 650ms var(--ease-settle);
+}
+
+[data-part='past'] {
+  opacity: var(--figure-past);
+}
+
+@media (scripting: enabled) {
+  [data-part='ahead'] {
+    opacity: 0;
+    translate: 0 8px;
+    pointer-events: none;
+  }
+
+  [data-part='gone'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+[data-paused] *,
+[data-phase='waiting'] [data-alive] {
+  animation-play-state: paused !important;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-shown]) [data-act] {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes figure-key {
+  from {
+    fill-opacity: 0;
+  }
+
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes figure-caret-walk {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: var(--caret-reach) 0;
+  }
+}
+
+@keyframes figure-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes figure-gone {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes figure-enter {
+  from {
+    opacity: 0;
+    translate: var(--enter-x, 0) var(--enter-y, 6px);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes figure-leave {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+@keyframes figure-grow {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes figure-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes figure-flip-out {
+  from {
+    scale: 1 1;
+  }
+
+  to {
+    scale: 0 1;
+  }
+}
+
+@keyframes figure-flip-in {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes figure-travel-x {
+  from {
+    translate: var(--travel-dx) 0;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes figure-travel-y {
+  0% {
+    opacity: 0;
+    translate: 0 var(--travel-dy);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  50% {
+    translate: 0 var(--travel-mid);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes figure-land {
+  0% {
+    scale: 1;
+  }
+
+  40% {
+    scale: 1.06;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes figure-converge {
+  0% {
+    opacity: 1;
+    translate: var(--merge-from);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+@keyframes figure-comet {
+  from {
+    stroke-dashoffset: 0.16;
+  }
+
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes figure-step-fill {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes figure-sweep {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 0 var(--sweep-distance);
+  }
+}
+
+@keyframes figure-flash {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes figure-pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  60% {
+    opacity: 1;
+    scale: 1.15;
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes figure-toast {
+  0% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+
+  12%,
+  78% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+@keyframes figure-ping {
+  0% {
+    opacity: 0.7;
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-alive] {
+    animation: none !important;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-still] {
+    display: none;
+  }
+}
