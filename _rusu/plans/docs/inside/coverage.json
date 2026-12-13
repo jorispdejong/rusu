@@ -69,7 +69,7 @@
   },
   "visual-page.md": {
     "apps/docs/src/visual/bind-figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
-    "apps/docs/src/visual/registry.ts": "94b0b871cba0c2938d86f052504e0f9dfcd02214f2b184783b8615a44b07853f",
+    "apps/docs/src/visual/registry.ts": "4b8815f22bb688d4e4e032377b8869d4a1e37c17284fa2632c4164fe5b1ddbc0",
     "apps/docs/src/visual/routed-page.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
     "apps/docs/src/visual/visual-page.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
     "apps/docs/tests/visual/bind-figures.test.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
