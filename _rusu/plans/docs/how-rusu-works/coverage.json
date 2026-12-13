@@ -1,9 +1,11 @@
 {
   "overview.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/added.tsx": "ffc8cb94233d8a3699b808b423736dece61c8bcb6de5753d29ad978f08d8523e",
-    "apps/docs/src/visual/pages/how-rusu-works/block.tsx": "ffc8cb94233d8a3699b808b423736dece61c8bcb6de5753d29ad978f08d8523e",
-    "apps/docs/src/visual/pages/how-rusu-works/figures.ts": "ffc8cb94233d8a3699b808b423736dece61c8bcb6de5753d29ad978f08d8523e",
-    "apps/docs/src/visual/pages/how-rusu-works/owner-outline.tsx": "ffc8cb94233d8a3699b808b423736dece61c8bcb6de5753d29ad978f08d8523e",
-    "apps/docs/src/visual/pages/how-rusu-works/project-grows.tsx": "ffc8cb94233d8a3699b808b423736dece61c8bcb6de5753d29ad978f08d8523e"
+    "apps/docs/src/visual/pages/how-rusu-works/added.tsx": "cbda676e3919fd29987ae42d30d5cfdad4652969785389aed1feddb927f7a291",
+    "apps/docs/src/visual/pages/how-rusu-works/block.tsx": "cbda676e3919fd29987ae42d30d5cfdad4652969785389aed1feddb927f7a291",
+    "apps/docs/src/visual/pages/how-rusu-works/figures.ts": "cbda676e3919fd29987ae42d30d5cfdad4652969785389aed1feddb927f7a291",
+    "apps/docs/src/visual/pages/how-rusu-works/kept-mark.tsx": "cbda676e3919fd29987ae42d30d5cfdad4652969785389aed1feddb927f7a291",
+    "apps/docs/src/visual/pages/how-rusu-works/owner-outline.tsx": "cbda676e3919fd29987ae42d30d5cfdad4652969785389aed1feddb927f7a291",
+    "apps/docs/src/visual/pages/how-rusu-works/project-grows.tsx": "cbda676e3919fd29987ae42d30d5cfdad4652969785389aed1feddb927f7a291",
+    "apps/docs/src/visual/pages/how-rusu-works/work-group.tsx": "cbda676e3919fd29987ae42d30d5cfdad4652969785389aed1feddb927f7a291"
   }
 }
