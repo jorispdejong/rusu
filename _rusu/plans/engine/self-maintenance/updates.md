@@ -14,7 +14,7 @@ Self-maintenance is about how to work in a project, and never about the project 
 
 Maintenance of how to work is always delegated. The agent that becomes aware that it needs an update never makes the update itself. It spawns a subagent the moment it becomes aware, tells the subagent what it saw, and goes on with its own task. The subagent never saw the session. Understanding a problem can mean following what an agent did, so the manual tells its reader that the sessions of an agent are usually recorded on the local machine, and points above all at the session that led to the change. The manual names no path, because where a session is recorded belongs to the agent tool and changes with it. The agent does not diagnose, because it is the one that was corrected. So maintenance never clutters the task at hand, and no agent weighs whether an update is worth its attention.
 
-The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. The manual states how `_rusu/` is maintained, whoever reads it and however that reader came to it. It treats `_rusu/` as a designed system, so every edit to it is system design. It sends its reader to the manual on how to write instructions, and its objective is a coherent `_rusu/` system.
+The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. The manual splits `_rusu/` into two kinds of knowledge. The plan folders say what the project is. The instructions say how to work in it, and the manual is about keeping those true, whoever reads it and however that reader came to it. It treats the instructions as one designed system, so every edit to them is system design. It sends its reader to the manual on how to write instructions.
 
 An agent becomes aware in these ways.
 
