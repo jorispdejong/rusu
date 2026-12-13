@@ -55,12 +55,11 @@ export const WorkChip = ({ x, y, name, owner = 'project', delay = 0, steps }: Wo
 
 interface WorkGroupProps extends Box {
   name: string;
-  nameAt?: { x: number; y: number };
   delay?: number;
   steps?: number[];
 }
 
-export const WorkGroup = ({ x, y, width, height, name, nameAt, delay = 0, steps }: WorkGroupProps) => (
+export const WorkGroup = ({ x, y, width, height, name, delay = 0, steps }: WorkGroupProps) => (
   <Part steps={steps}>
     <g className={APPEAR} style={at(delay)}>
       <rect
@@ -76,8 +75,8 @@ export const WorkGroup = ({ x, y, width, height, name, nameAt, delay = 0, steps 
         strokeOpacity='0.4'
       />
       <text
-        x={nameAt?.x ?? x + GROUP_NAME_INSET}
-        y={nameAt?.y ?? y + height / 2 + 4.5}
+        x={x + GROUP_NAME_INSET}
+        y={y + height / 2 + 4.5}
         className='fill-ink/75 font-code text-[12.5px] font-semibold'
       >
         {name}/
