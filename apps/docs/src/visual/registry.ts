@@ -4,10 +4,13 @@ import type { FigureBinding } from './bind-figures';
 import { CONVENTIONS_FIGURES } from './pages/conventions/figures';
 import { GIT_FIGURES } from './pages/git/figures';
 import { HOW_RUSU_WORKS_FIGURES } from './pages/how-rusu-works/figures';
+import { A_PLAN_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/a-plan/figures';
 import { PLAN_FOLDERS_FIGURES } from './pages/how-rusu-works/plan-folders/figures';
 import { GIT_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/git/figures';
-import { RECURSIVE_PLANNING_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/recursive-planning/figures';
+import { MEMORY_AND_QUESTIONS_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/memory-and-questions/figures';
+import { PLANS_BOUND_TO_CODE_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/plans-bound-to-code/figures';
 import { SESSION_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/session/figures';
+import { WHAT_IS_TRUE_NOW_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/what-is-true-now/figures';
 import { HOW_TO_WRITE_INSTRUCTIONS_FIGURES } from './pages/how-to-write-instructions/figures';
 import { INSIDE_FIGURES } from './pages/inside/figures';
 import { INSTALL_FIGURES } from './pages/install/figures';
@@ -21,7 +24,10 @@ export type PageFigures = FigureBinding<ComponentType>[];
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/how-rusu-works': HOW_RUSU_WORKS_FIGURES,
   '/how-rusu-works/plan-folders': PLAN_FOLDERS_FIGURES,
-  '/how-rusu-works/plan-folders/recursive-planning': RECURSIVE_PLANNING_PAGE_FIGURES,
+  '/how-rusu-works/plan-folders/a-plan': A_PLAN_PAGE_FIGURES,
+  '/how-rusu-works/plan-folders/what-is-true-now': WHAT_IS_TRUE_NOW_PAGE_FIGURES,
+  '/how-rusu-works/plan-folders/memory-and-questions': MEMORY_AND_QUESTIONS_PAGE_FIGURES,
+  '/how-rusu-works/plan-folders/plans-bound-to-code': PLANS_BOUND_TO_CODE_PAGE_FIGURES,
   '/how-rusu-works/plan-folders/session': SESSION_PAGE_FIGURES,
   '/how-rusu-works/plan-folders/git': GIT_PAGE_FIGURES,
   '/inside': INSIDE_FIGURES,

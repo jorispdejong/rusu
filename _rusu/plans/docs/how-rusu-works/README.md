@@ -16,27 +16,27 @@ The figures carry a page, and the text under them is short. The user said the se
 
 The section explains Rusu by progressive disclosure, to a reader who knows nothing about Rusu. The user wants it to work "quite similar to how the recursive planning system is essentially a tree of abstractions". So the pages form a tree, and each level of the tree goes one level deeper into Rusu.
 
-- **A page shows one thing at one level, as one figure.** The first page shows the whole of Rusu in a project. A page below it shows one part of that figure, at the highest level of that part.
-- **A page points to its children with a contents list,** like a table of contents, one entry per child page. A part is never explained on its parent page by a figure of its own. The user asked for "a list [...] like a table of contents where we merely point to the in-depth pages", in place of figures that zoom in on each part.
+- **A page shows one subject, in as many figures as that subject needs.** The first page shows the whole of Rusu in a project. A page below it shows one part of that figure, starting at the highest level of that part. Each figure of a page goes one step deeper into the page's own subject. The user said "progressive disclosure does not limit to one figure. It just means that the abstraction is progressively getting more detailed."
+- **A page points to its children with a contents list,** like a table of contents, one entry per child page. A figure never goes into the subject of a page below its own. The user asked for "a list [...] like a table of contents where we merely point to the in-depth pages", in place of figures that zoom in on each part.
 - **Each page assumes only the pages before it in reading order and adds one level.** A thing is named only after the reader has seen why it is needed.
 - **A term is introduced once, where it is first needed, and is used the same way after.**
 
 The tree has these pages.
 
 - `/how-rusu-works`, the first page, held by [overview.md](overview.md).
-  - `/how-rusu-works/plan-folders`, held by [plan-folders/](plan-folders/README.md), with Recursive planning, A session and Git below it.
+  - `/how-rusu-works/plan-folders`, held by [plan-folders/](plan-folders/README.md), which shows recursive planning whole, with A plan, What is true now, Memory and questions, Plans bound to code, A session and Git below it.
   - `/how-rusu-works/instructions`, held by [instructions.md](instructions.md).
   - `/how-rusu-works/outside`, held by [outside.md](outside.md).
   - `/how-rusu-works/self-maintenance`, held by [self-maintenance.md](self-maintenance.md).
 
-A page whose figure is not built yet is a skeleton page. It has its title and one or two sentences that say what it covers, and no figure. A skeleton page stands in the tree and in the contents list of its parent, so the tree can be built on.
+A page whose figures are not built yet is a skeleton page. It has its title and one or two sentences that say what it covers, and no figure. A skeleton page stands in the tree and in the contents list of its parent, so the tree can be built on.
 
 ### Every page
 
 The user asked for every page to follow how they steered the first figure. These hold for each page of the section.
 
 - **The reader knows nothing about Rusu.** A figure starts from what the reader already knows, a project, and adds one thing at a time.
-- **One figure tells one story that grows from empty.** It is never a set of standalone figures that each explain a part.
+- **A figure tells one story.** The figures of a page form one storyline, each a step deeper than the one before it. They are never a set of standalone figures that each explain a part.
 - **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it. On the first page a design convention needs paper.design, and that is how the outside enters.
 - **The example is a real, nested project, and the same on every page.** It is `website/` with sign-in and account, and `payments/` with refunds, under the same names. A figure takes it from the module shared by every figure of the section, as [overview.md](overview.md) holds. The user wants to show "that Rusu is not for small dummy projects, but for any kind of real world large highly nested projects".
 - **No narrated sentence stands in or under a figure.** The prose of a page is short, and is there for an agent.
@@ -55,14 +55,14 @@ The user steers in small steps, after seeing each result. So a page is built and
 # Plans
 
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
-- [x] [plan-folders/](plan-folders/README.md) -> the page Plan folders and its pages on recursive planning, a session and git
+- [~] [plan-folders/](plan-folders/README.md) -> the page Plan folders, which shows recursive planning whole, and its pages on the parts of recursive planning, a session and git
 - [~] [instructions.md](instructions.md) -> the page on the instructions
 - [~] [outside.md](outside.md) -> the page on the tools outside the project
 - [~] [self-maintenance.md](self-maintenance.md) -> the page on self-maintenance
 
 # Cursor
 
-What the figures of [instructions.md](instructions.md), [outside.md](outside.md) and [self-maintenance.md](self-maintenance.md) show is TBD.
+The pages of [plan-folders/](plan-folders/README.md) are built anew from their plans. What the figures of [instructions.md](instructions.md), [outside.md](outside.md) and [self-maintenance.md](self-maintenance.md) show is TBD.
 
 # Open threads
 

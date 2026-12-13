@@ -31,7 +31,7 @@ const COMET_SPACING = 700;
 
 const widthOf = (plan: Plan): number => Math.round(monoWidth(plan.label, NAME_SIZE) + SIDE_ROOM);
 
-const edgeOf = (parent: Plan, child: Plan): string => {
+export const edgeOf = (parent: Plan, child: Plan): string => {
   const top = parent.y + HEIGHT;
   const middle = (top + child.y) / 2;
   return `M ${parent.x} ${top} C ${parent.x} ${middle}, ${child.x} ${middle}, ${child.x} ${child.y}`;

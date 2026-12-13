@@ -7,10 +7,6 @@
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/figures.ts": "4b8815f22bb688d4e4e032377b8869d4a1e37c17284fa2632c4164fe5b1ddbc0",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-mirror-the-project.tsx": "4b8815f22bb688d4e4e032377b8869d4a1e37c17284fa2632c4164fe5b1ddbc0"
   },
-  "recursive-planning.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/recursive-planning/figures.ts": "6336bcbc848352a5d81f3b979b435e1adcf4240010cfa3442bd47a7a0ab1de41",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/recursive-planning/plan-up-close.tsx": "6336bcbc848352a5d81f3b979b435e1adcf4240010cfa3442bd47a7a0ab1de41"
-  },
   "session.md": {
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/figures.ts": "6336bcbc848352a5d81f3b979b435e1adcf4240010cfa3442bd47a7a0ab1de41",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/one-session.tsx": "6336bcbc848352a5d81f3b979b435e1adcf4240010cfa3442bd47a7a0ab1de41"
