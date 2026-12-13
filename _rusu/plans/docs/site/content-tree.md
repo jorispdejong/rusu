@@ -19,7 +19,7 @@ A page is a Markdown file under `content/`, at any depth. A file that does not e
 
 Every page but the first has a parent, the page at the address one part shorter. The children of a page stand in the order of their names as written. A number in a name counts as a number, so `10-` comes after `2-`. The reading order of the site is the tree walked depth first, a page before its children.
 
-The pages at `/inside` and under it are Inside Rusu, a part of the docs of their own, held by [inside/](../inside/README.md). Every other page is a main page, among them one whose address only starts with the letters `inside`, such as `/insider`. Each page knows its part. The previous and the next page of a page are its neighbours in reading order among the pages of its own part, so they never lead from a main page into Inside Rusu or back.
+The docs have three parts. The pages at `/how-rusu-works` and under it are How Rusu Works, held by [how-rusu-works/](../how-rusu-works/README.md). The pages at `/inside` and under it are Inside Rusu, held by [inside/](../inside/README.md). Every other page is a main page, among them one whose address only starts with the letters of a part, such as `/insider`. Each page knows its part. The previous and the next page of a page are its neighbours in reading order among the pages of its own part, so they never lead from one part into another.
 
 Building the tree fails, with the path or the address in the message, in these cases.
 
@@ -38,7 +38,7 @@ The site asks the tree for these.
 
 - Every page, in reading order.
 - The page at a list of path parts, or nothing.
-- The outline of each part, each entry a title, an address and its children. A part is outlined as its top page without children, followed by the children of that page in its part. The top page of the main pages is the first page, and that of Inside Rusu is the page at `/inside`. While the docs hold no page at `/inside`, the outline of Inside Rusu is empty.
+- The outline of each part, each entry a title, an address and its children. A part is outlined as its top page without children, followed by the children of that page in its part. The top page of the main pages is the first page, under its own title. The top page of How Rusu Works is the page at `/how-rusu-works`, and that of Inside Rusu the page at `/inside`. Each of the two stands in its outline as "Overview", so the label of its group never stands above an entry with the same words. While the docs hold no page at the top address of a part, the outline of that part is empty.
 - The previous and the next page of a page, within its part, each as a title and an address.
 
 The folder is read once per build of a page, however many components ask.
@@ -46,7 +46,8 @@ The folder is read once per build of a page, however many components ask.
 ## Steps
 
 - [x] Build the tree from the files, with its refusals and its tests.
-- [x] Keep previous and next inside the part of a page, the main pages or Inside Rusu, and outline each part on its own.
+- [x] Keep previous and next inside the part of a page, and outline each part on its own.
+- [~] Add How Rusu Works as a part, and outline the top page of a part other than the main pages as "Overview".
 
 ## Open threads
 

@@ -2,7 +2,7 @@
 
 ## What & why
 
-A page of Inside Rusu shows figures, and a page of the docs is a Markdown file that renders no raw HTML. A figure written into the Markdown would reach an agent at the `.md` address as markup it cannot read. A figure placed by hand in the code of one page drifts from the headings of that page. This plan holds how a page gets its figures. One page of the docs is held by [page.md](../site/page.md), and the drawings a figure is built from by [figure-kit.md](figure-kit.md).
+A page of How Rusu Works or of Inside Rusu shows figures, and a page of the docs is a Markdown file that renders no raw HTML. A figure written into the Markdown would reach an agent at the `.md` address as markup it cannot read. A figure placed by hand in the code of one page drifts from the headings of that page. This plan holds how a page gets its figures. One page of the docs is held by [page.md](../site/page.md), and the drawings a figure is built from by [figure-kit.md](figure-kit.md).
 
 ## Approach
 
@@ -15,7 +15,7 @@ A visual page is a Markdown file plus figures in code. The Markdown holds the ti
 - **A figure stands between its heading and the account under that heading.**
 - **A binding that does not match its page fails the build,** with the address of the page and the id in the message. A figure that names a heading its page lacks fails, so a renamed heading never leaves a figure silently dropped. Two figures bound to one heading fail too.
 - **A registry entry for a page the docs lack fails the build,** with the address in the message. The check runs while the paths of the docs are listed. So a page that is renamed or removed never leaves its figures behind unseen.
-- **A visual page keeps the header, the body and the neighbours of a page of the docs.** It has the parent link, the title, the control that hands out the Markdown, and previous and next, beside the tree of pages.
+- **A visual page keeps the header, the body and the neighbours of a page of the docs.** It has the parent link, the title, and previous and next, beside the tree of pages. It has no control that hands out the Markdown, as [page.md](../site/page.md) holds.
 - **A visual page has no outline beside it.** A figure then spans the whole width of the main area, while each element of the prose keeps the column of at most 720 pixels. The styles of the prose stop at a figure, as [page.md](../site/page.md) holds.
 
 ## Steps

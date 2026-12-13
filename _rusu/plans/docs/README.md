@@ -12,7 +12,7 @@ The documentation has two readers. An agent wants text it can act on. A person w
 
 The site at `docs.rusu.app` is written mainly for an agent, so that an agent can do the whole installation for a person. The person says something like "Read docs.rusu.app and add Rusu to my project", and the agent does everything else. The hero and the install page of the [website](../website/README.md) lead with that prompt, as [MEMORY.md](../website/MEMORY.md) of the website holds. Its main pages say how to install Rusu, how it works and how to use it, as text.
 
-Inside Rusu is a secondary part of the site, at `/inside`, held by [inside/](inside/README.md). It teaches a person how Rusu works inside, through figures that live in the layout of the docs.
+Two secondary parts of the site teach a person through figures that live in the layout of the docs. How Rusu Works, at `/how-rusu-works` and held by [how-rusu-works/](how-rusu-works/README.md), teaches a person who knows nothing, from the whole picture down. Inside Rusu, at `/inside` and held by [inside/](inside/README.md), shows how each part of Rusu works inside. A page of either part offers no control that copies or opens its Markdown, because the user said these pages are "only for users to understand how Rusu works under the hood".
 
 The site is a Next.js app in `apps/docs`, held by [site/](site/README.md). A page of the docs is a Markdown file, and the site serves each page to a person as a rendered page and to an agent as its Markdown. Its main pages hold a first page and an install page with placeholder content, enough to show the structure.
 
@@ -20,12 +20,13 @@ What the main pages say, page by page, is TBD.
 
 # Plans
 
-- [x] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
+- [~] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
+- [~] [how-rusu-works/](how-rusu-works/README.md) -> How Rusu Works, the pages that teach a person who knows nothing how Rusu works, one layer at a time
 - [x] [inside/](inside/README.md) -> Inside Rusu, the pages that show a person how Rusu works inside through living figures
 
 # Cursor
 
-What the main pages say waits for the user, who takes up the docs later.
+The first page of [how-rusu-works/](how-rusu-works/README.md) is next. What the main pages say waits for the user, who takes up the docs later.
 
 # Open threads
 

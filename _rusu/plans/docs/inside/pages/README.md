@@ -45,5 +45,5 @@ No step of a page is open. The open threads below remain.
 
 # Open threads
 
-- The tree of pages shows the group label "Inside Rusu" directly above the page titled "Inside Rusu".
 - The website has no way into Inside Rusu.
+- Most figures of Inside Rusu still draw the whole route of their actor as a track, such as `inside/finding-the-way.tsx` and `session/enter-work-leave.tsx`, which [docs-ui.md](../../../../conventions/docs-ui.md) now forbids. The user asked for this for every figure going forward, and Inside Rusu stays as it is, so whether these figures change is for the user to say.

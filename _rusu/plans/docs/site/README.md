@@ -14,13 +14,13 @@ The site shares the brand, the header and the toolchain with the website, throug
 
 # Plans
 
-- [x] [content-tree.md](content-tree.md) -> the tree of pages built from the Markdown files, with their order, addresses, parents and neighbours
-- [x] [page.md](page.md) -> one page, from its Markdown to the article, its outline, its Markdown address and its neighbours
-- [x] [shell.md](shell.md) -> the app around the pages: the header, the tree of pages beside the content, and what a crawler reads
+- [~] [content-tree.md](content-tree.md) -> the tree of pages built from the Markdown files, with their order, addresses, parents and neighbours
+- [~] [page.md](page.md) -> one page, from its Markdown to the article, its outline, its Markdown address and its neighbours
+- [~] [shell.md](shell.md) -> the app around the pages: the header, the tree of pages beside the content, and what a crawler reads
 
 # Cursor
 
-No step of the site is open. The look of the main pages beyond the brand waits for a design, with the approach of [the docs](../README.md).
+How Rusu Works is being added as a part of its own, in [content-tree.md](content-tree.md), [shell.md](shell.md) and [page.md](page.md). The look of the main pages beyond the brand waits for a design, with the approach of [the docs](../README.md).
 
 # Open threads
 

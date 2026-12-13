@@ -6,9 +6,9 @@ The designs of Rusu are drawn as figures that help a person see how Rusu works i
 
 ## Approach
 
-Inside Rusu is a secondary part of the docs, at `/inside`. Its pages are Markdown files in the one content tree, in `content/90-inside/`. So the tree, the addresses, the sitemap and the `.md` addresses work for them unchanged. The tree of pages shows Inside Rusu as its own labelled group below the main pages, and previous and next stay inside it, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold. The first page of the docs links to it.
+Inside Rusu is a secondary part of the docs, at `/inside`. Its pages are Markdown files in the one content tree, in `content/90-inside/`. So the tree, the addresses, the sitemap and the `.md` addresses work for them unchanged. The tree of pages shows Inside Rusu as its own labelled group below How Rusu Works, and previous and next stay inside it, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold. The first page of the docs links to it.
 
-A page of Inside Rusu is a visual page. Its Markdown holds the text an agent gets, and its figures live in code, bound to its headings. [visual-page.md](visual-page.md) holds how a figure reaches its page. [figure-kit.md](figure-kit.md) holds the parts every figure is built from. [pages/](pages/README.md) holds the pages, what each teaches and the source each is drawn from.
+A page of Inside Rusu is a visual page. Its Markdown holds the text an agent gets, and its figures live in code, bound to its headings. [visual-page.md](visual-page.md) holds how a figure reaches its page. [figure-kit.md](figure-kit.md) holds the parts every figure is built from. The pages of [How Rusu Works](../how-rusu-works/README.md) are visual pages too, built on the same two. [pages/](pages/README.md) holds the pages, what each teaches and the source each is drawn from.
 
 A figure moves with the easings and durations of the website. They live in `packages/ui` and both sites take them from there, as [ui.md](../../workspace/ui.md) holds.
 

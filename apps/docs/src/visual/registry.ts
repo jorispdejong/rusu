@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import type { FigureBinding } from './bind-figures';
 import { CONVENTIONS_FIGURES } from './pages/conventions/figures';
 import { GIT_FIGURES } from './pages/git/figures';
+import { HOW_RUSU_WORKS_FIGURES } from './pages/how-rusu-works/figures';
 import { HOW_TO_WRITE_INSTRUCTIONS_FIGURES } from './pages/how-to-write-instructions/figures';
 import { INSIDE_FIGURES } from './pages/inside/figures';
 import { INSTALL_FIGURES } from './pages/install/figures';
@@ -14,6 +15,7 @@ import { SESSION_FIGURES } from './pages/session/figures';
 export type PageFigures = FigureBinding<ComponentType>[];
 
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
+  '/how-rusu-works': HOW_RUSU_WORKS_FIGURES,
   '/inside': INSIDE_FIGURES,
   '/inside/install': INSTALL_FIGURES,
   '/inside/recursive-planning': RECURSIVE_PLANNING_FIGURES,
