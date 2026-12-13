@@ -15,13 +15,13 @@ The pages carry on the example of the first page. The plan tree is the one the f
 # Plans
 
 - [x] [overview.md](overview.md) -> the page Plan folders, which shows the plan folders at their highest level and lists the three pages below it
-- [~] [recursive-planning.md](recursive-planning.md) -> the tree of plans, what a plan holds, and how a plan stays bound to its code
-- [~] [session.md](session.md) -> how one agent enters, finds its plans, works and leaves the tree true
-- [~] [git.md](git.md) -> how several agents share one working tree and one history without losing each other's work
+- [x] [recursive-planning.md](recursive-planning.md) -> the tree of plans, what a plan holds, and how a plan stays bound to its code
+- [x] [session.md](session.md) -> how one agent enters, finds its plans, works and leaves the tree true
+- [x] [git.md](git.md) -> how several agents share one working tree and one history without losing each other's work
 
 # Cursor
 
-The figures of [recursive-planning.md](recursive-planning.md), [session.md](session.md) and [git.md](git.md) are next, and can be built beside each other.
+Every page below Plan folders has its figure. What the user steers next is open.
 
 # Open threads
 

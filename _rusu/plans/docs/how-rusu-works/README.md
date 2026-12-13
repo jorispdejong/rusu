@@ -55,14 +55,14 @@ The user steers in small steps, after seeing each result. So a page is built and
 # Plans
 
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
-- [~] [plan-folders/](plan-folders/README.md) -> the page Plan folders and its pages on recursive planning, a session and git
+- [x] [plan-folders/](plan-folders/README.md) -> the page Plan folders and its pages on recursive planning, a session and git
 - [~] [instructions.md](instructions.md) -> the page on the instructions
 - [~] [outside.md](outside.md) -> the page on the tools outside the project
 - [~] [self-maintenance.md](self-maintenance.md) -> the page on self-maintenance
 
 # Cursor
 
-Inside [plan-folders/](plan-folders/README.md), the figures of the pages below Plan folders are next. What the figures of [instructions.md](instructions.md), [outside.md](outside.md) and [self-maintenance.md](self-maintenance.md) show is TBD.
+What the figures of [instructions.md](instructions.md), [outside.md](outside.md) and [self-maintenance.md](self-maintenance.md) show is TBD.
 
 # Open threads
 

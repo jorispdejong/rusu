@@ -26,7 +26,7 @@ What the main pages say, page by page, is TBD.
 
 # Cursor
 
-Inside [how-rusu-works/](how-rusu-works/README.md), the figures of the pages below Plan folders are next. What the main pages say waits for the user, who takes up the docs later.
+Inside [how-rusu-works/](how-rusu-works/README.md), what the figures of the instructions, the outside and self-maintenance show is TBD. What the main pages say waits for the user, who takes up the docs later.
 
 # Open threads
 

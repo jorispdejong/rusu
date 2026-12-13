@@ -13,12 +13,23 @@ The page shows the tree of plans of the example up close. Its figure covers thes
 - A plan is written in the timeless present. It states what is true now.
 - A plan that describes code is bound to it. A change to that code flags the plan as drift, and an agent brings the plan back to true.
 
-How the figure tells this is the builder's call, within what the [README](../README.md) of the section holds of every page. Where the page holds too much for one figure, it gets pages of its own below it, as the tree of the section allows.
+One figure holds all of it, so the page is a leaf of the tree of the section. The figure stands under the heading One plan up close, and its story runs in this order.
+
+- **The plan folders as the page before leaves them.** The tree of plans of the example stands in its dotted outline, beside the project with its website and payments.
+- **One plan folder up close.** `payments/` opens as a folder beside the tree, and the capsule of payments pops with it. The folder holds `README.md`, with the sections Plans and Cursor still empty, and `MEMORY.md`.
+- **A plan with no parts of its own is one file.** `refunds.md` appears in the folder as its child plan, and the capsule of refunds pops with it.
+- **The README marks each child.** Plans reads `[~] refunds.md`, and the tree fills in. Sign-in, account and the website are done, and refunds, payments and the root are started.
+- **The cursor points at what is next.** Cursor reads `refunds.md` in coral, and the cursor ring of the kit marks refunds in the tree.
+- **A plan states what is true now, bound to its code.** `refunds.md` reads "refunds go to the card", and a flow binds it to refunds in the project.
+- **The code changes.** An agent works on refunds in the project, and `refunds.md` is flagged as out of date.
+- **The agent brings the plan back to true.** It comes to `refunds.md`, strikes the old sentence and types "refunds go to store credit", and the flag turns to a check.
+
+At rest agent after agent walks the same two stops. Each lap the sentence is rewritten the other way, so the plan always reads what the code last became. Drift is drawn as the flag and the check alone, so coverage, the stamp and `DRIFT.md` stay for a deeper page. The wide composition sets the tree, the folder and the project side by side, the project on the right. The phone composition stacks the tree, the folder and the project in that order, so the flow from `refunds.md` to its code stays short.
 
 ## Steps
 
 - [x] Write the skeleton page.
-- [ ] Build the figure of the page.
+- [x] Build the figure of the page.
 
 ## Open threads
 

@@ -5,6 +5,9 @@ import { CONVENTIONS_FIGURES } from './pages/conventions/figures';
 import { GIT_FIGURES } from './pages/git/figures';
 import { HOW_RUSU_WORKS_FIGURES } from './pages/how-rusu-works/figures';
 import { PLAN_FOLDERS_FIGURES } from './pages/how-rusu-works/plan-folders/figures';
+import { GIT_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/git/figures';
+import { RECURSIVE_PLANNING_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/recursive-planning/figures';
+import { SESSION_PAGE_FIGURES } from './pages/how-rusu-works/plan-folders/session/figures';
 import { HOW_TO_WRITE_INSTRUCTIONS_FIGURES } from './pages/how-to-write-instructions/figures';
 import { INSIDE_FIGURES } from './pages/inside/figures';
 import { INSTALL_FIGURES } from './pages/install/figures';
@@ -18,6 +21,9 @@ export type PageFigures = FigureBinding<ComponentType>[];
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/how-rusu-works': HOW_RUSU_WORKS_FIGURES,
   '/how-rusu-works/plan-folders': PLAN_FOLDERS_FIGURES,
+  '/how-rusu-works/plan-folders/recursive-planning': RECURSIVE_PLANNING_PAGE_FIGURES,
+  '/how-rusu-works/plan-folders/session': SESSION_PAGE_FIGURES,
+  '/how-rusu-works/plan-folders/git': GIT_PAGE_FIGURES,
   '/inside': INSIDE_FIGURES,
   '/inside/install': INSTALL_FIGURES,
   '/inside/recursive-planning': RECURSIVE_PLANNING_FIGURES,
