@@ -33,13 +33,11 @@
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/scene.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
   },
   "plans-bound-to-code.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-file-no-plan-covers.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-plan-goes-stale.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/coverage.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/drift.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/figures.ts": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/reconciling.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/scene.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-change-reaches-the-plan.tsx": "c5094210cd004ebe8a11cf17287ee6b969993725e16ccbc3980533bd7af68c72",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-file-no-plan-covers.tsx": "c5094210cd004ebe8a11cf17287ee6b969993725e16ccbc3980533bd7af68c72",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/coverage.tsx": "c5094210cd004ebe8a11cf17287ee6b969993725e16ccbc3980533bd7af68c72",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/figures.ts": "c5094210cd004ebe8a11cf17287ee6b969993725e16ccbc3980533bd7af68c72",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/scene.tsx": "c5094210cd004ebe8a11cf17287ee6b969993725e16ccbc3980533bd7af68c72"
   },
   "session.md": {
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/a-request-no-plan-holds.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
