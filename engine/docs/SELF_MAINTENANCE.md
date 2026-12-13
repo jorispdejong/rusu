@@ -63,6 +63,7 @@ Understanding a problem can mean following what an agent actually did. The sessi
 
 Here are a few more things to keep in mind:
 - **To change or not to change.** Assess whether this is something worth fixing. Ask whether the next agent would make the same mistake and how warranted it is to fix it.
+- **What is written down becomes permanent.** Much of what a user says is meant for now. A no to a question is often a not right now. A user who says no again, and is tired of being asked, means it to last. You judge which of the two it is. When in doubt, write nothing.
 - **You make the change, without the user's help.** The user may not know how Rusu works, so a question about Rusu is one they cannot answer. Never ask them where a rule should live or how to write it. Ask them only when you cannot tell what they want.
 - **Rewrite, never append.** When a new rule meets an old one, change the old one so that one rule remains. A note at the bottom of a file, or a new notes file, is read by nobody.
 - **Write what the user said, not what you think they meant.** A guess reads like a rule the user gave.

@@ -13,7 +13,7 @@ The engine is the fixed part of Rusu. It comes the same to every project. A proj
 - **The entry files** put every agent into the system at the start of a session, whichever agent tool it runs in.
 - **Recursive planning** stores what a project knows as a tree of plans, binds each plan to the code it describes, and flags a plan when that code changes. It also states how a session enters the tree and how it leaves.
 - **The project instructions** give a project one place for its own rules and one way for an agent to find them.
-- **Self-maintenance** keeps the `_rusu/` folder true as the project changes, and holds the manual on writing an instruction well.
+- **Self-maintenance** keeps the instructions of a project true as the project changes, and holds the manual on writing an instruction well.
 
 The entry file sends an agent to each of the other parts. So an agent reaches the whole engine from the one file its tool loads.
 
@@ -28,12 +28,12 @@ A link or a path inside the engine is written for the installed position.
 - [x] [entry-files.md](entry-files.md) -> the entry file and the hooks that put an agent into the system
 - [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
 - [~] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
-- [~] [self-maintenance/](self-maintenance/README.md) -> how the `_rusu/` folder stays true, and the manual on writing an instruction
+- [x] [self-maintenance/](self-maintenance/README.md) -> how the instructions of a project stay true, and the manual on writing an instruction
 - [ ] [user-instructions.md](user-instructions.md) -> what holds for one user only, kept out of git
 
 # Cursor
 
-Inside [project-instructions/](project-instructions/README.md), the setup of a new project is next, with its setup manual. Inside [self-maintenance/](self-maintenance/README.md), the design of `SELF_MAINTENANCE.md` is next, and the manual on writing instructions waits on a moment at which an agent is sent to it. That work ties in with the setup of a new project. [user-instructions.md](user-instructions.md) waits on a design.
+Inside [project-instructions/](project-instructions/README.md), the setup of a new project is next, with its setup manual. [user-instructions.md](user-instructions.md) waits on a design.
 
 # Open threads
 

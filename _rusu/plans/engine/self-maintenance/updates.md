@@ -2,9 +2,9 @@
 
 ## What & why
 
-An agent learns that `_rusu/` needs an update while it works on something else. The update competes with its task for attention, and what the agent knows of the need is gone when the session ends.
+An agent learns that the instructions of a project need an update while it works on something else. The update competes with its task for attention, and what the agent knows of the need is gone when the session ends.
 
-How a plan stays true to the code it describes belongs to [recursive planning](../recursive-planning/README.md).
+How a plan stays true to the project it describes belongs to [recursive planning](../recursive-planning/README.md).
 
 ## Approach
 
@@ -20,10 +20,10 @@ An agent becomes aware in these ways.
 
 - **Told directly.** The user says to remember something.
 - **Told indirectly.** The user says something a later agent would make the user say again, such as "Don't ask me again" or a correction.
-- **Caused.** The agent's own work makes a statement in the folder false.
-- **Found.** The agent reads a statement in the folder that is already false.
+- **Caused.** The agent's own work makes a statement in the instructions false.
+- **Found.** The agent reads a statement in the instructions that is already false.
 
-Remembering has no store of its own. An update is an edit to a file the folder already holds, and the home follows the reader. An agent never saves anything to the memory its own tool keeps, because that memory sits on one machine and the next agent never sees it. The entry file and the manual both state it, so the agent that is told to remember and the subagent that writes each read it. The settings the engine installs also switch that memory off where the tool offers it by default, and [entry-files.md](../entry-files.md) owns them.
+Remembering has no store of its own. An update is an edit to an instruction the project already holds, and the home follows the reader. An agent never saves anything to the memory its own tool keeps, because that memory sits on one machine and the next agent never sees it. The entry file and the manual both state it, so the agent that is told to remember and the subagent that writes each read it. The settings the engine installs also switch that memory off where the tool offers it by default, and [entry-files.md](../entry-files.md) owns them.
 
 - What holds in every session lives in the project manual.
 - What holds for one kind of work lives in a convention.
@@ -31,9 +31,11 @@ Remembering has no store of its own. An update is an edit to a file the folder a
 
 The manuals of the engine hold how Rusu itself works, and never a fact about one project. An edit to them improves the engine. It is made when a manual is wrong, unclear or silent. A project may rewrite its copy of the engine.
 
-The manual has this order. It opens on why Rusu exists and on what an agent is. Then it states what Rusu is in a project, as a designed system with the engine at its base. Then it states how that system holds together, what a good system looks like, and last how it is changed.
+The manual has this order. It opens on why Rusu exists and on what an agent is. Then it states what Rusu is in a project, as two kinds of knowledge with the engine at the base of the instructions. Then it states how the instructions lead an agent from file to file, what a good system looks like, and last how it is changed.
 
 An update starts with understanding the problem. That is where it happens, what causes it and what its place is in the system. The subagent reads the files the problem touches and the files that send an agent to them. Writing nothing is a valid end, and the test is whether the next agent would make the same mistake. In doubt the small change is made, because a small change that is wrong is easy to fix later.
+
+What is written down becomes permanent, and much of what a user says is meant for now. A no to a question is often a not right now, so a no is written nowhere by default. A user who says no again and is tired of being asked means it to last. The subagent judges which of the two a statement is, and in doubt it writes nothing.
 
 The system never contradicts itself. Two statements contradict when an agent cannot follow both, or cannot tell which one wins.
 
@@ -45,13 +47,7 @@ The manual names no subagent and no spawning agent. It speaks to whoever makes t
 
 - [x] The rule in the entry file
 - [x] `SELF_MAINTENANCE.md`
-- [ ] A self-maintenance run in a real project
 
 ## Open threads
 
-- A fact that holds for one user only has no home in the manual until [user-instructions.md](../user-instructions.md) is designed.
-- Where a project's own value for one kind of work lives, such as the command that runs a script, a test account or the tracing settings. The templates of the library send such a value to the project manual, which settles its home before the project has one.
-- A no to a convention writes nothing, so the question returns in the next session. How a no holds beyond one session is not stated.
-- An agent asks about a convention whose part of the stack is gone only when it comes across one. Nothing sends an agent to look.
-- How a convention that holds for one area of a project states its scope.
-- What a convention brings beyond its text, such as a staged-file rule, a check or access to an outside tool, and who sets that up.
+No open threads yet.

@@ -18,14 +18,14 @@ The manual has one section per part of that design, and each section ends with a
 - **Staying true** means the manual holds only what its writer knows, does not age, and is checked by tooling where tooling can.
 - **The prose** states facts, opens a section on its problem and holds its terms fixed.
 
+An agent reaches the manual at the moment it writes an instruction. Every manual of the engine that has its reader write one sends that reader here first. Those are the manual on self-maintenance, the manuals on writing the project manual and on creating a convention, and the manual on upgrading the engine.
+
 ## Steps
 
 - [x] `HOW_TO_WRITE_INSTRUCTIONS.md`
-- [ ] A moment at which an agent is sent to the manual
-- [ ] A tie from the manual to the other parts of `_rusu/` that write instructions, such as the setup of a new project and the writing of a convention
-- [ ] A way to test whether the manual works
+- [x] The manuals of the engine that send an agent to it
+- [+] A way to test whether the manual works
 
 ## Open threads
 
-- Whether the entry file or the agent manual names the manual, and at which moment.
-- What else belongs to self-improvement beyond this manual.
+No open threads yet.
