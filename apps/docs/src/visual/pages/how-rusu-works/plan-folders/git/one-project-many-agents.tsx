@@ -398,7 +398,7 @@ const drawingOf = (layout: Layout) => {
           main
         </FigureText>
       </Part>
-      <Part steps={[KEPT_STEP]}>
+      <Part steps={[KEPT_STEP]} until={SECOND_STEP}>
         <StruckCommand at={layout.restore} command='git restore' />
       </Part>
       <Rail d={layout.branch} comets={1} periodMs={6000} delay={100} steps={[BRANCH_STEP]} />

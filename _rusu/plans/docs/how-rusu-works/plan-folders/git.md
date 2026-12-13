@@ -18,7 +18,7 @@ The figure stands under the heading One project, many agents. It starts from the
 - **The project, its plans and their history.** The rail `main` stands empty below the project and the plan folders.
 - **Two agents work at once.** `a7f2` stands at account and `3c9e` at refunds. A coral dot marks the part of the project and the plan each one is changing.
 - **`a7f2` commits only the paths it names.** Account and the plan of account travel down into a commit on `main`, labelled account. The dots of `3c9e` stay.
-- **No agent restores the project.** The command `git restore` appears in the project, faded and struck through, while refunds keeps its dots.
+- **No agent restores the project.** The command `git restore` appears in the project, faded and struck through, while refunds keeps its dots. It is gone from the next step on, so it never lies under the agents that walk the project.
 - **`3c9e` commits the same way.** Refunds and its plan travel into the next commit on `main`.
 - **A branch.** A branch leaves `main` before both commits and carries a commit of refunds and a stamp, both made by `e41b`.
 - **The plan conflicts.** `e41b` goes to the plan of refunds, which takes a dashed coral ring and the mark of what is out of date.
