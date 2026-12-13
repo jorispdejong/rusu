@@ -8,7 +8,7 @@ A person who opens How Rusu Works knows nothing of Rusu yet. Before any part, th
 
 The page goes one level deep and no further. It names every part of the structure and says what each is for, and explains none of them in depth. It names nothing inside a part that a later page explains, such as the cursor, the markers, coverage, the stamp or the hook.
 
-The prose opens on the problem in two sentences: agents do most of the work, and every agent starts a session knowing nothing. Then the page tells one story, of a project that grows over time, and not a row of separate figures. The figure takes the point of view of an empty project to which Rusu is added. The story runs in this order.
+The prose opens on the problem in one sentence: every agent starts a session knowing nothing about the project. The next sentence says what Rusu adds. Then the page tells one story, of a project that grows over time. The first figure tells the whole story. The figure takes the point of view of an empty project to which Rusu is added. The story runs in this order.
 
 - **A new, empty project.** The figure opens on it, with an empty box for the project's own work. The box carries no label, because the user said to "remove the label "The project's own work" and simply keep that empty". The page calls it a project, never a repository, as the user asked.
 - **Rusu is added.** `_rusu/` appears inside the project, with `AGENTS.md` below it on the left as the door. The folder holds two kinds of thing, named in plain words before their file names: the plans, which say what each part of the project is and why, and the instructions, which say how work is done here. The plan folders are shown from the start, inside a dotted line of their own labelled "plan folders", and what is empty is drawn empty.
@@ -20,6 +20,17 @@ The prose opens on the problem in two sentences: agents do most of the work, and
 At rest the story keeps living. Agents keep arriving through `AGENTS.md`, read the folder, work on payments and leave, while the subagent of self-maintenance walks its rounds. The figure hides its narrated line, as [docs-ui.md](../../../conventions/docs-ui.md) holds.
 
 The figure is short enough to sit well within the height of a large screen. The user found it took up "almost the entirety of the height of my screen", with "a lot of empty space here and there", and asked for it to be structured differently. So the wide composition leaves little empty space. The project's own work runs as a band across the top of the project, with its groups side by side. Inside `_rusu/` the plan folders and the stack of blocks stand side by side, and the agents and `AGENTS.md` wait below the folder. The outside tools and self-maintenance stand in one column to the right of the project, the outside above.
+
+The phone composition is short as well, and its lines to the outside never loop around the project. The outside stands as a band above the project, so each line runs straight up from its block. Inside the project `_rusu/` comes first, with the stack of blocks above the plan folders. `AGENTS.md` and then the project's own work follow below the folder, and self-maintenance stands below the project. On the phone the outside tools and the manual are drawn as chips instead of file cards.
+
+Below the first figure the page shows four more parts of the same picture, each a figure under a heading of its own with a short account. Each figure takes one part out of the first figure, with the same names and the same blocks, plans and tools, so the page stays one story. Each part can later lead to a page of its own.
+
+- **The instructions stack up.** The three layers of blocks, Rusu at the bottom, the project above it and the user on top, while an agent reads them from the bottom up.
+- **The plans mirror the project.** The project's own work on one side and the plan folders on the other, nested the same way. An agent works on one part after another, and each time the part and its plan light up together.
+- **Some instructions reach outside.** `design.md` leads to paper.design and `issues.md` to linear.app, and an agent reads each block and goes out to its tool.
+- **Self-maintenance keeps the instructions true.** A subagent leaves the box of self-maintenance with its manual and brings one block after another back to true. The plan folders stand apart and are never touched.
+
+These figures carry no step rail, and they hide their narrated line too.
 
 The parts and their relations follow the first figure of `4f7601e^:_rusu/plans/_docs/index.html`, read with `git show`.
 

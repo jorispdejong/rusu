@@ -10,6 +10,8 @@ How Rusu Works is a part of the docs at `/how-rusu-works`, from `apps/docs/conte
 
 A page of How Rusu Works is a visual page, as [visual-page.md](../inside/visual-page.md) holds. Its figures are built from [figure-kit.md](../inside/figure-kit.md) and are held to the bar of Inside Rusu. A page is true to the engine and draws open what the engine leaves open, as What a page says of [the pages of Inside Rusu](../inside/pages/README.md) holds. The pages of Inside Rusu are the examples a page draws from.
 
+The figures carry a page, and the text under them is short. The user said the section "is for humans", that "users don't read any text", and that "Text is for agents, and structure, visualizations, and other aesthetically pleasing things are for humans". So whatever a page means to teach a person is shown in a figure, and the prose of a page is the account an agent reads.
+
 ### The storyline
 
 The section explains Rusu by progressive disclosure, as if teaching a student. The user asked for both.

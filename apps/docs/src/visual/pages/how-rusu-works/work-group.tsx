@@ -1,5 +1,5 @@
 import { APPEAR, at } from '@/figure/motion';
-import { OWNER_COLOUR } from '@/figure/owner';
+import { OUTSIDE_DASH, OWNER_COLOUR, isOutside } from '@/figure/owner';
 import { Part } from '@/figure/part';
 
 export const CHIP_HEIGHT = 30;
@@ -16,12 +16,14 @@ interface WorkChipProps {
   x: number;
   y: number;
   name: string;
+  owner?: 'project' | 'engine' | 'outside';
   delay?: number;
   steps?: number[];
 }
 
-export const WorkChip = ({ x, y, name, delay = 0, steps }: WorkChipProps) => {
+export const WorkChip = ({ x, y, name, owner = 'project', delay = 0, steps }: WorkChipProps) => {
   const width = chipWidth(name);
+  const isAway = isOutside(owner);
 
   return (
     <Part steps={steps}>
@@ -33,10 +35,17 @@ export const WorkChip = ({ x, y, name, delay = 0, steps }: WorkChipProps) => {
           height={CHIP_HEIGHT}
           rx='9'
           strokeWidth='1'
-          className='fill-surface stroke-ink/12'
+          strokeDasharray={isAway ? OUTSIDE_DASH : undefined}
+          className={isAway ? 'fill-surface/60 stroke-ink/40' : 'fill-surface stroke-ink/12'}
         />
-        <rect x={x + SPINE_INSET} y={y + 8} width='3' height={CHIP_HEIGHT - 16} rx='1.5' fill={OWNER_COLOUR.project} />
-        <text x={x + SPINE_INSET + 10} y={y + 19.5} className='fill-ink font-code text-[12.5px] font-medium'>
+        {!isAway && (
+          <rect x={x + SPINE_INSET} y={y + 8} width='3' height={CHIP_HEIGHT - 16} rx='1.5' fill={OWNER_COLOUR[owner]} />
+        )}
+        <text
+          x={isAway ? x + CHIP_ROOM / 2 : x + SPINE_INSET + 10}
+          y={y + 19.5}
+          className='fill-ink font-code text-[12.5px] font-medium'
+        >
           {name}
         </text>
       </g>

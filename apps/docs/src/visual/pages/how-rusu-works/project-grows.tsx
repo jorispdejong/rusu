@@ -2,7 +2,7 @@ import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
-import { FileCard, fileWidth } from '@/figure/file-card';
+import { FileCard } from '@/figure/file-card';
 import { Flow } from '@/figure/flow';
 import { FolderCard } from '@/figure/folder-card';
 import { OWNER_COLOUR } from '@/figure/owner';
@@ -13,13 +13,13 @@ import type { Point } from '@/figure/point';
 import { Pool, type PoolColour } from '@/figure/pool';
 import { ABSENT, type Route } from '@/figure/route';
 import type { FigureStep } from '@/figure/step-rail';
-import { monoWidth } from '@/figure/text-width';
 
 import { Added } from './added';
-import { BLOCK_HEIGHT, Block } from './block';
+import { Block } from './block';
 import { KeptMark } from './kept-mark';
 import { OwnerOutline } from './owner-outline';
-import { CHIP_HEIGHT, WorkChip, WorkGroup, chipWidth } from './work-group';
+import { type Box, type Row, blockBox, capsuleBox, cardBox, chipBox, keeperRoute } from './parts';
+import { WorkChip, WorkGroup } from './work-group';
 
 const LABEL =
   'A project that grows. It starts as a new, empty project, with an empty box for its own work. Rusu is added: the _rusu folder appears inside it, with AGENTS.md below it as the door. Inside the folder the instructions stand as flat building blocks, each inside a dotted line that says whose it is. The block of Rusu, the manuals of the engine, is at the bottom. PROJECT.md, the first block of this project, stands on top of it. Above that is room for the blocks of the user, still empty. Beside them, inside a dotted line of their own, stand the plan folders, one root plan with nothing under it. Then agents come in one after another. Each arrives knowing nothing, enters through AGENTS.md and reads the folder. One adds a website with sign-in in it, and their plans join the tree, one inside the other. The next adds payments, with its plan and a testing block for the project. The next adds an account page to the website, and design.md to the user instructions, which requires paper.design, a tool outside the project. The next adds refunds inside payments, and an issues block for the project that uses linear.app. Beside it all stands self-maintenance, with its manual SELF_MAINTENANCE.md. It keeps the instructions true, and leaves the plan folders alone. While the next agent works on payments, an instruction block falls behind and is marked out of date. A subagent leaves the self-maintenance box with the manual, goes into _rusu, and brings the block back to true, and its mark turns to a check. It goes home, reads the manual again, and does the same for other blocks in turn, again and again as the project grows.';
@@ -77,21 +77,13 @@ const VISITOR = 'visitor';
 
 const VISITOR_NAMES = ['c2d7', '51fa', '0e8c', 'd36a', '7a31', 'b4e9'];
 
-const CARD_HEIGHT = 44;
-const CAPSULE_HEIGHT = 30;
-const CAPSULE_NAME = 14;
-const CAPSULE_ROOM = 30;
-
-type Box = { x: number; y: number; width: number; height: number };
-
-type Row = { x: number; y: number; width: number };
-
 type Bend = { from: Point; to: Point; via: Point };
 
 type KeptPart = 'design' | 'testing' | 'issues' | 'project';
 
 type Layout = {
   width: number;
+  isCompact: boolean;
   height: number;
   project: Box;
   agents: Point;
@@ -117,6 +109,7 @@ type Layout = {
 
 const WIDE: Layout = {
   width: 940,
+  isCompact: false,
   height: 500,
   project: { x: 14, y: 14, width: 660, height: 470 },
   agents: { x: 34, y: 424 },
@@ -181,65 +174,66 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   width: 360,
-  height: 1070,
-  project: { x: 6, y: 6, width: 348, height: 782 },
-  agents: { x: 16, y: 728 },
+  height: 912,
+  isCompact: true,
+  project: { x: 6, y: 80, width: 348, height: 718 },
+  agents: { x: 16, y: 612 },
   work: {
-    box: { x: 16, y: 54, width: 328, height: 140 },
-    website: { x: 26, y: 70, width: 308, height: 44 },
-    payments: { x: 26, y: 126, width: 308, height: 44 },
-    signIn: { x: 118, y: 77 },
-    account: { x: 205, y: 77 },
-    refunds: { x: 118, y: 133 },
+    box: { x: 16, y: 670, width: 328, height: 114 },
+    website: { x: 26, y: 680, width: 308, height: 44 },
+    payments: { x: 26, y: 730, width: 308, height: 44 },
+    signIn: { x: 118, y: 687 },
+    account: { x: 205, y: 687 },
+    refunds: { x: 118, y: 737 },
   },
-  folder: { x: 16, y: 210, width: 328, height: 506 },
-  user: { outline: { x: 28, y: 260, width: 304, height: 56 }, design: { x: 36, y: 270, width: 144 } },
+  folder: { x: 16, y: 130, width: 328, height: 470 },
+  user: { outline: { x: 28, y: 180, width: 304, height: 56 }, design: { x: 36, y: 190, width: 144 } },
   ours: {
-    outline: { x: 28, y: 330, width: 304, height: 100 },
-    issues: { x: 36, y: 340, width: 140 },
-    testing: { x: 184, y: 340, width: 140 },
-    project: { x: 36, y: 384, width: 288 },
+    outline: { x: 28, y: 250, width: 304, height: 100 },
+    testing: { x: 36, y: 260, width: 140 },
+    issues: { x: 184, y: 260, width: 140 },
+    project: { x: 36, y: 304, width: 288 },
   },
-  engine: { outline: { x: 28, y: 444, width: 304, height: 56 }, manuals: { x: 36, y: 454, width: 288 } },
-  plans: { outline: { x: 28, y: 516, width: 304, height: 184 } },
+  engine: { outline: { x: 28, y: 364, width: 304, height: 56 }, manuals: { x: 36, y: 374, width: 288 } },
+  plans: { outline: { x: 28, y: 436, width: 304, height: 148 } },
   tree: {
-    root: { x: 180, y: 530 },
-    website: { x: 130, y: 588 },
-    payments: { x: 274, y: 588 },
-    signIn: { x: 82, y: 650 },
-    account: { x: 178, y: 650 },
-    refunds: { x: 274, y: 650 },
+    root: { x: 180, y: 448 },
+    website: { x: 130, y: 496 },
+    payments: { x: 274, y: 496 },
+    signIn: { x: 82, y: 544 },
+    account: { x: 178, y: 544 },
+    refunds: { x: 274, y: 544 },
   },
-  outside: { x: 6, y: 804, width: 348, height: 110 },
+  outside: { x: 6, y: 6, width: 348, height: 60 },
   paper: {
-    at: { x: 176, y: 852 },
-    flow: { from: { x: 180, y: 288 }, to: { x: 326, y: 874 }, via: { x: 440, y: 300 } },
+    at: { x: 116, y: 21 },
+    flow: { from: { x: 170, y: 190 }, to: { x: 174, y: 51 }, via: { x: 172, y: 120 } },
   },
   linear: {
-    at: { x: 26, y: 852 },
-    flow: { from: { x: 36, y: 358 }, to: { x: 26, y: 874 }, via: { x: -20, y: 620 } },
+    at: { x: 240, y: 21 },
+    flow: { from: { x: 318, y: 260 }, to: { x: 290, y: 51 }, via: { x: 352, y: 150 } },
   },
   upkeep: {
-    box: { x: 6, y: 930, width: 348, height: 130 },
-    manual: { x: 24, y: 984 },
-    home: { x: 290, y: 1006 },
-    kept: ['testing', 'design', 'project'],
+    box: { x: 6, y: 812, width: 348, height: 90 },
+    manual: { x: 24, y: 858 },
+    home: { x: 240, y: 873 },
+    kept: ['issues', 'design', 'project'],
   },
-  read: { x: 20, y: 250, width: 320, height: 456 },
-  door: { x: 170, y: 750 },
-  readAt: { x: 300, y: 238 },
-  entry: { from: { x: -40, y: 860 }, via: { x: 40, y: 820 }, readVia: { x: 346, y: 500 } },
+  read: { x: 20, y: 172, width: 320, height: 420 },
+  door: { x: 170, y: 634 },
+  readAt: { x: 300, y: 160 },
+  entry: { from: { x: -40, y: 700 }, via: { x: 40, y: 680 }, readVia: { x: 346, y: 400 } },
   spots: {
-    signIn: { x: 310, y: 92 },
-    payments: { x: 310, y: 148 },
-    design: { x: 200, y: 288 },
-    refunds: { x: 310, y: 148 },
+    signIn: { x: 300, y: 702 },
+    payments: { x: 300, y: 752 },
+    design: { x: 200, y: 208 },
+    refunds: { x: 300, y: 752 },
   },
-  visitor: { exit: { x: 420, y: 60 } },
+  visitor: { exit: { x: 420, y: 760 } },
   pools: [
-    { at: { x: 180, y: 450 }, r: 300, colour: 'mint' },
-    { at: { x: 180, y: 860 }, r: 160, colour: 'cyan' },
-    { at: { x: 180, y: 1015 }, r: 160, colour: 'blue' },
+    { at: { x: 180, y: 380 }, r: 300, colour: 'mint' },
+    { at: { x: 180, y: 36 }, r: 160, colour: 'cyan' },
+    { at: { x: 180, y: 856 }, r: 160, colour: 'blue' },
   ],
 };
 
@@ -258,24 +252,12 @@ const visitorRoute = (layout: Layout): Route => ({
   exit: layout.visitor.exit,
 });
 
-const KEEP_GAP = 14;
-
 const keptBoxOf = (layout: Layout, part: KeptPart): Box => {
   if (part === 'design') return blockBox(layout.user.design);
   if (part === 'testing') return blockBox(layout.ours.testing);
   if (part === 'issues') return blockBox(layout.ours.issues);
   return blockBox(layout.ours.project);
 };
-
-const standBy = (box: Box): Point => ({ x: box.x + box.width + KEEP_GAP, y: box.y + box.height / 2 });
-
-const keeperRoute = (layout: Layout): Route => ({
-  from: layout.upkeep.home,
-  legs: layout.upkeep.kept.flatMap(part => [
-    { to: standBy(keptBoxOf(layout, part)), tag: 'right' as const },
-    { to: layout.upkeep.home },
-  ]),
-});
 
 const treeOf = (layout: Layout) => {
   const plan = (id: keyof Layout['tree'], label: string, parent?: string): Plan => ({
@@ -297,19 +279,24 @@ const treeOf = (layout: Layout) => {
   ];
 };
 
-const cardBox = (at: Point, name: string): Box => ({ ...at, width: fileWidth(name), height: CARD_HEIGHT });
+interface ItemProps {
+  at: Point;
+  name: string;
+  owner: 'engine' | 'outside';
+  isCompact: boolean;
+}
 
-const chipBox = (at: Point, name: string): Box => ({ ...at, width: chipWidth(name), height: CHIP_HEIGHT });
-
-const blockBox = (row: Row): Box => ({ ...row, height: BLOCK_HEIGHT });
-
-const capsuleBox = (plan: Plan): Box => {
-  const width = Math.round(monoWidth(plan.label, CAPSULE_NAME) + CAPSULE_ROOM);
-  return { x: plan.x - width / 2, y: plan.y, width, height: CAPSULE_HEIGHT };
-};
+const Item = ({ at, name, owner, isCompact }: ItemProps) =>
+  isCompact ? (
+    <WorkChip {...at} name={name} owner={owner} delay={300} />
+  ) : (
+    <FileCard {...at} name={name} owner={owner} delay={300} />
+  );
 
 const drawingOf = (layout: Layout) => {
   const { ours, user, engine, upkeep, work } = layout;
+  const itemBox = (at: Point, name: string): Box => (layout.isCompact ? chipBox(at, name) : cardBox(at, name));
+  const itemCorner = layout.isCompact ? 9 : 14;
   const workBoxes: Record<Worker['spot'], Box> = {
     signIn: chipBox(work.signIn, 'sign-in'),
     payments: work.payments,
@@ -387,14 +374,14 @@ const drawingOf = (layout: Layout) => {
         <Place {...layout.outside} name='outside' isOutside delay={100} steps={[DESIGN_STEP]} />
       </Added>
       <Part steps={[DESIGN_STEP]}>
-        <Added step={DESIGN_STEP} box={cardBox(layout.paper.at, 'paper.design')}>
-          <FileCard {...layout.paper.at} name='paper.design' owner='outside' delay={300} />
+        <Added step={DESIGN_STEP} box={itemBox(layout.paper.at, 'paper.design')} corner={itemCorner}>
+          <Item at={layout.paper.at} name='paper.design' owner='outside' isCompact={layout.isCompact} />
         </Added>
         <Flow {...layout.paper.flow} owner='user' delay={600} />
       </Part>
       <Part steps={[REFUNDS_STEP]}>
-        <Added step={REFUNDS_STEP} box={cardBox(layout.linear.at, 'linear.app')}>
-          <FileCard {...layout.linear.at} name='linear.app' owner='outside' delay={300} />
+        <Added step={REFUNDS_STEP} box={itemBox(layout.linear.at, 'linear.app')} corner={itemCorner}>
+          <Item at={layout.linear.at} name='linear.app' owner='outside' isCompact={layout.isCompact} />
         </Added>
         <Flow {...layout.linear.flow} owner='project' delay={600} />
       </Part>
@@ -402,7 +389,7 @@ const drawingOf = (layout: Layout) => {
         <Place {...upkeep.box} name='self-maintenance' delay={100} steps={[UPKEEP_STEP]} />
       </Added>
       <Part steps={[UPKEEP_STEP]}>
-        <FileCard {...upkeep.manual} name='SELF_MAINTENANCE.md' owner='engine' delay={300} />
+        <Item at={upkeep.manual} name='SELF_MAINTENANCE.md' owner='engine' isCompact={layout.isCompact} />
         <circle
           cx={upkeep.home.x}
           cy={upkeep.home.y}
@@ -431,12 +418,15 @@ const drawingOf = (layout: Layout) => {
       </Part>
       {upkeep.kept.map((_, index) => (
         <OnArrival key={index} actor={KEEPER} stop={index * 2 + 1}>
-          <ReadSweep {...cardBox(upkeep.manual, 'SELF_MAINTENANCE.md')} />
+          <ReadSweep {...itemBox(upkeep.manual, 'SELF_MAINTENANCE.md')} corner={itemCorner} />
         </OnArrival>
       ))}
       <Actor
         id={KEEPER}
-        route={keeperRoute(layout)}
+        route={keeperRoute(
+          upkeep.home,
+          upkeep.kept.map(part => keptBoxOf(layout, part)),
+        )}
         stepStops={stopsOf({ [UPKEEP_STEP]: 0 })}
         names={KEEPER_NAMES}
         size='subagent'
