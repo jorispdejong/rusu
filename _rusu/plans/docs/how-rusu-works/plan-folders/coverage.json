@@ -1,7 +1,7 @@
 {
   "git.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/figures.ts": "6336bcbc848352a5d81f3b979b435e1adcf4240010cfa3442bd47a7a0ab1de41",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/one-project-many-agents.tsx": "6336bcbc848352a5d81f3b979b435e1adcf4240010cfa3442bd47a7a0ab1de41"
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/figures.ts": "d98355b588ba241904ef2b30c70934b5686eb16665ab552455b387cc93f8be7b",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/one-project-many-agents.tsx": "d98355b588ba241904ef2b30c70934b5686eb16665ab552455b387cc93f8be7b"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/figures.ts": "4b8815f22bb688d4e4e032377b8869d4a1e37c17284fa2632c4164fe5b1ddbc0",
