@@ -1,0 +1,49 @@
+import { APPEAR, at } from '@/figure/motion';
+import { OWNER_COLOUR, type Owner } from '@/figure/owner';
+import { Part } from '@/figure/part';
+
+export const BLOCK_HEIGHT = 36;
+const BASELINE = 23;
+
+const NAME_LOOK = {
+  file: 'font-code text-[14.5px] font-medium',
+  thing: 'font-text text-[15px] font-semibold',
+} as const;
+
+interface BlockProps {
+  x: number;
+  y: number;
+  width: number;
+  name: string;
+  owner: Owner;
+  nameKind?: keyof typeof NAME_LOOK;
+  delay?: number;
+  steps?: number[];
+}
+
+export const Block = ({ x, y, width, name, owner, nameKind = 'file', delay = 0, steps }: BlockProps) => {
+  const colour = OWNER_COLOUR[owner];
+
+  return (
+    <Part steps={steps}>
+      <g className={APPEAR} style={at(delay)}>
+        <rect x={x} y={y} width={width} height={BLOCK_HEIGHT} rx='10' className='fill-surface' />
+        <rect
+          x={x}
+          y={y}
+          width={width}
+          height={BLOCK_HEIGHT}
+          rx='10'
+          fill={colour}
+          fillOpacity='0.16'
+          stroke={colour}
+          strokeOpacity='0.5'
+          strokeWidth='1.2'
+        />
+        <text x={x + width / 2} y={y + BASELINE} textAnchor='middle' className={`fill-ink ${NAME_LOOK[nameKind]}`}>
+          {name}
+        </text>
+      </g>
+    </Part>
+  );
+};
