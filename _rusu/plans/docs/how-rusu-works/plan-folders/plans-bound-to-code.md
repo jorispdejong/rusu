@@ -16,7 +16,7 @@ The figures hide their narrated line. They name nothing the pages A session and 
 
 ### The scene every figure shares
 
-Every figure sets the project and the plan folders side by side, the project on the left, with the history below both. The phone composition stacks the project, the plan folders and the history. The wide composition is 940 by 410 units, and the tall one 360 by 724.
+The second and the third figure share one scene, and the first draws a close view of the same project. Every figure sets the project and the plan folders side by side, the project on the left, with the history below both. The phone composition stacks the project, the plan folders and the history. The wide composition is 940 by 410 units, and the tall one 360 by 724.
 
 - **The project** holds `website/` with sign-in and account, and `payments/` open on its code files, `refunds.ts` and `rules.ts`. A line of `refunds.ts` stands under it, `to: 'card'` or `to: 'credit'`.
 - **The plan folders** hold the root `README.md`, `website/` with `sign-in.md` and `account.md`, and `payments/` open on its `README.md` and `refunds.md`. The line of `refunds.md` stands under them, "refunds go to the card" or "refunds go to store credit". `DRIFT.md` appears beside the root `README.md`.
@@ -28,7 +28,9 @@ The commits keep their hashes from figure to figure, so the history grows along 
 
 ### Bound through coverage
 
-`refunds.md` and the code of refunds stand side by side, with the history under them. `coverage.json` pops into `payments/` beside `refunds.md`. It ties the plan to its code files, `refunds.ts` and `rules.ts`, and a mint ping marks the plan and both files as the rows appear. Each row gets a stamp, `a0ac`, the commit at which plan and file last agreed, and a pointer runs from it to its bead on the history, which becomes a stamp. So the binding is held in git. Only a plan file is bound to code: an empty ring marks the `README.md` of `payments/`, and a check marks `refunds.md`. `a7f2` writes the file with `rusu coverage add`, never by hand.
+The focus of this figure is coverage itself. The user said "the coverage part is just a small piece of the entire figure, and we need the focus of the figure to be on the coverage." So this figure leaves the shared scene. It draws only what coverage binds: the code files of payments in the project on the left, `coverage.json` large at the centre of the plan folders, `refunds.md` and the `README.md` of `payments/` beside it, and the history under both. The website and the plan lines are left to the figures after it. The wide composition is 940 by 404 units, and the tall one 360 by 600.
+
+`coverage.json` is drawn open, as a sheet with its name, the plan it serves, `refunds.md`, and one row per covered code file. It pops into `payments/`, and a flow ties its key to `refunds.md`. Its rows appear, `refunds.ts` and `rules.ts`, and a flow runs from the sheet to each code file, which a mint ping marks. Each row gets a stamp, `a0ac`, the commit at which plan and file last agreed, and a pointer runs from it to its bead on the history, which becomes a stamp. So the binding is held in git. Only a plan file is bound to code: an empty ring marks the `README.md` of `payments/`, and a check marks `refunds.md`. `a7f2` writes the file with `rusu coverage add`, never by hand.
 
 **New:** the history, a commit, coverage, `coverage.json`, the stamp.
 
@@ -63,8 +65,7 @@ At rest the code keeps changing, the flag keeps reaching the plan, and an agent 
 ## Steps
 
 - [x] Build the page as three figures: bound through coverage, a change reaches the plan, and a file no plan covers.
-- [ ] Cover the new figure and drop the removed ones from coverage, with `rusu coverage add` and `rusu coverage remove`, once they are committed.
-
+- [x] Focus the figure Bound through coverage on `coverage.json`.
 ## Open threads
 
 - The figures have no board in Paper. Whether they get one before the user reviews them is open.
