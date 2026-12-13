@@ -14,16 +14,22 @@ An agent is an expert without context. It's incredibly capable, but it starts ev
 
 Rusu is one folder at the root of a project, called `_rusu/`. An agent gets in through `AGENTS.md`, which sits next to it.
 
-The folder has four parts.
+The folder holds two kinds of knowledge.
 
-- **The engine** is the same in every project. It is the manuals on how to work, and the scripts they use.
+**What the project is.** The plan folders say what each part of the project is, and why. They pertain to the content of the project.
+
+**How to work in it.** These are the instructions on how to work with the content of the project, and this manual is about keeping them true.
+
+- **The engine** is the same in every project.
+    - The manuals in `_rusu/docs/` say how to work.
+    - The `rusu` commands do the mechanical work.
+    - The hooks run a command at the right moment.
 - **The project instructions** say how this project wants its work done. `PROJECT.md` is read in every session. A convention covers one kind of work, and `PROJECT.md` says when to read it.
-- **The plan folders** say what each part of the project is, and why.
 - **The user instructions** are TBD.
 
-A project starts with the engine alone. Then it adds its own preferences and conventions, the way the engine says to. After a while `_rusu/` is a large set of instructions that fits one project, with the engine still underneath.
+A project starts with the engine alone. Then it adds its own preferences and conventions, the way the engine says to. After a while the instructions are a large set that fits one project, with the engine still underneath.
 
-All these instructions work as one system. So changing `_rusu/` is system design. A change is good when the whole works better afterwards.
+All these instructions work as one system. So changing them is system design. A change is good when the whole works better afterwards.
 
 ## How it works
 
@@ -33,7 +39,6 @@ So where a statement lives decides who reads it.2
 
 - In `PROJECT.md`, every agent reads it, in every session.
 - In a convention, an agent doing that kind of work reads it.
-- In a plan, an agent working on that part reads it.
 - In the engine, agents in every project read it.
 
 Put a statement where the agent who needs it is already reading. Put it there once.
@@ -44,25 +49,25 @@ An agent believes what it reads, and copies it. It cannot tell a stale statement
 
 - **The system flows.** Rusu is a crafted flow of instructions. Each file leads an agent to the next at the moment it needs it, and the agent arrives knowing what it needs to go on. A true statement that the flow never reaches, or reaches too late, helps nobody.
 - **What the system says is true.**
-- **The system never contradicts itself.**
+- **The system never contradicts itself.** Two statements contradict when an agent cannot follow both, or cannot tell which one wins.
 
 The rest is judgement. A system is better when an agent finds what it needs quickly, and reads little that it does not need.
 
 ## Changing it
 
-Something happens first. The user says something that should last, the work changes the project, or a statement turns out to be wrong.
+Something happens first. The user says something that should last, the work changes how work is done here, or a statement turns out to be wrong.
 
 The first and most important step is to understand the problem. Understand where it happens, what causes it, and what its place is in the rest of the system. The sections on Rusu in a project and on how it works give the high-level idea of that system, and no more. So read the files the problem touches, and the files that send an agent to them. Once the problem is understood, how to change it becomes easy.
 
+Understanding a problem can mean following what an agent actually did. The sessions of an agent are usually recorded on the local machine. Read one when it helps.
+
 Here are a few more things to keep in mind:
 - **To change or not to change.** Assess whether this is something worth fixing. Ask whether the next agent would make the same mistake and how warranted it is to fix it.
-- **You decide how the system is organized, and the user decides what they want.** Never ask the user where a rule should live. Ask them when you cannot tell what they want.
+- **You make the change, without the user's help.** The user may not know how Rusu works, so a question about Rusu is one they cannot answer. Never ask them where a rule should live or how to write it. Ask them only when you cannot tell what they want.
 - **Rewrite, never append.** When a new rule meets an old one, change the old one so that one rule remains. A note at the bottom of a file, or a new notes file, is read by nobody.
 - **Write what the user said, not what you think they meant.** A guess reads like a rule the user gave.
 - **Prefer the small change.** When in doubt, don't overshoot. Make a small change. A small change that is wrong is easy to fix later.
 - **Keep nothing outside `_rusu/`.** The memory of your own tool stays on one machine, and the next agent never sees it.
-- **Some files are written by scripts.** `coverage.json`, `DRIFT.md` and `cleanup.json` are overwritten, so they are never edited by hand.
-- **Never restore the working tree.** `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` undo the uncommitted work of other agents.
 
 ## How to make a change
 
@@ -70,4 +75,5 @@ Everything in `_rusu/` is an instruction that a later agent follows. Writing one
 
 - Before you write a statement anywhere, read [HOW_TO_WRITE_INSTRUCTIONS.md](HOW_TO_WRITE_INSTRUCTIONS.md).
 - Before you edit `PROJECT.md`, read [HOW_TO_WRITE_PROJECT_MD.md](HOW_TO_WRITE_PROJECT_MD.md).
-- Before you edit a plan, read [the manual of the plan folders](plans/INSTRUCTIONS.md).
+
+A change is committed the way every change in the project is. The git rules are in [the manual of the plan folders](plans/INSTRUCTIONS.md), under Working with git. Other agents work in the same tree, so never restore it. `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` undo their uncommitted work.

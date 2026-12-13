@@ -13,13 +13,15 @@ Skip only if undoubtedly irrelevant.
 
 ## Maintaining it
 
-Maintenance of `_rusu/` is always delegated. Spawn a subagent to follow [_rusu/docs/SELF_MAINTENANCE.md](_rusu/docs/SELF_MAINTENANCE.md) the moment one of these happens.
+`_rusu/` holds two things. The plan folders say what the project is, and you keep them true yourself, as their manual says. Everything else says how to work here, and its maintenance is always delegated. Spawn a subagent to follow [_rusu/docs/SELF_MAINTENANCE.md](_rusu/docs/SELF_MAINTENANCE.md) the moment one of these happens.
 
-- The user tells you something that holds beyond this session.
-- Your work changes what `_rusu/` describes.
-- You read something false in `_rusu/`.
+- The user tells you something about how to work here that holds beyond this session.
+- Your work changes how work is done here.
+- You read something false about how to work here.
 
 Tell the subagent what you saw, and go on with your task.
+
+Save nothing to the memory of your own tool. It stays on one machine, and the next agent never sees it.
 
 ## Spawning a subagent
 

@@ -10,7 +10,7 @@ An agent starts a session knowing nothing of Rusu, and it reads only what its ow
 
 - **It opens on what Rusu is to that agent.** The agent is both the user of `_rusu/` and its maintainer.
 - **Using it** sends every session to the project manual and to the agent manual.
-- **Maintaining it** states that maintenance of `_rusu/` is always delegated, and names the moments at which the agent spawns a subagent for it. [self-maintenance](self-maintenance/README.md) owns that rule.
+- **Maintaining it** splits `_rusu/` in two. The agent keeps the plan folders true itself. Everything else says how to work in the project, and its maintenance is always delegated. The section names the moments at which the agent spawns a subagent for it. It also states that nothing is saved to the memory of the agent's own tool. [self-maintenance](self-maintenance/README.md) owns both rules.
 - **The rules an agent on any work can break** are stated in full. They are how a subagent is briefed and that a code file holds only code.
 
 A session-start hook copies `AGENTS.md` over `CLAUDE.md`. One of the agent tools reads `AGENTS.md` only when no `CLAUDE.md` exists. So `AGENTS.md` is the source, and the copy is never edited. `CLAUDE.md` is committed. When `AGENTS.md` is missing, the hook says so and names the file to fix.
@@ -18,5 +18,7 @@ A session-start hook copies `AGENTS.md` over `CLAUDE.md`. One of the agent tools
 A prompt hook tells the agent, before it writes code, to read the project manual and to follow its rules and conventions.
 
 Both hooks are stated once per agent tool, in `.claude/settings.json` and in `.codex/hooks.json`.
+
+`.claude/settings.json` also sets `autoMemoryEnabled` to false. That tool offers its own memory to the agent in every session, and the setting takes the offer away. The other tool keeps its memory off unless a user turns it on, so its files hold no such setting.
 
 The source of these files is the folder of the engine that mirrors the root of a project.
