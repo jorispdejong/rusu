@@ -1,0 +1,96 @@
+{
+  "conventions.md": {
+    "apps/docs/src/visual/pages/conventions/a-living-set.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/answer.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/arrival-or.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/finding-a-convention.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/moment-note.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/stack-gone.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/trigger-row.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/when-no-line.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/conventions/where-it-comes-from.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  },
+  "git.md": {
+    "apps/docs/src/visual/pages/git/conflict.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/flows.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/history-kept.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/hooks.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/named-paths.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/plan-conflict.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/project-decides.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/reconciling.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/git/replaced.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  },
+  "how-to-write-instructions.md": {
+    "apps/docs/src/visual/pages/how-to-write-instructions/designing-the-box.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/home-of-a-fact.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/manual-is-a-box.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/manual-row.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/staying-true.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/the-reader.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/the-rule.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/who-decides.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/how-to-write-instructions/world-object.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  },
+  "inside.md": {
+    "apps/docs/src/visual/pages/inside/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/inside/finding-the-way.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/inside/loop-over-sessions.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/inside/rest-beat.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/inside/three-layers.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/inside/what-rusu-holds.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/inside/work-goes-on.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/inside/working-and-maintaining.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  },
+  "install.md": {
+    "apps/docs/src/visual/pages/install/carried-row.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/diff-badge.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/first-install.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/merge-walls.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/record-and-check.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/the-merge.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/three-places.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/two-diffs.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/two-situations.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/install/upgrade-workspace.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  },
+  "project-instructions.md": {
+    "apps/docs/src/visual/pages/project-instructions/chip.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/project-instructions/every-session-reads.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/project-instructions/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/project-instructions/what-project-md-holds.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/project-instructions/where-a-fact-lives.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  },
+  "recursive-planning.md": {
+    "apps/docs/src/visual/pages/recursive-planning/bound-to-code.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/recursive-planning/cleanup-run.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/recursive-planning/detector.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/recursive-planning/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/recursive-planning/one-place.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/recursive-planning/plan-folder.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/recursive-planning/step-phases.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/recursive-planning/timeless-present.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/recursive-planning/tree-of-plans.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  },
+  "self-maintenance.md": {
+    "apps/docs/src/visual/pages/self-maintenance/at-rest.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/self-maintenance/becoming-aware.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/self-maintenance/changing-it.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/self-maintenance/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/self-maintenance/mess-compounds.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/self-maintenance/what-good-looks-like.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  },
+  "session.md": {
+    "apps/docs/src/visual/pages/session/drift-comes-first.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/session/enter-work-leave.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/session/figures.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/session/finding-the-plans.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/session/leaving-the-tree-true.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/session/request-no-plan-holds.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/visual/pages/session/stamp-comes-last.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190"
+  }
+}
