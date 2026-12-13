@@ -13,7 +13,6 @@
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/merge-commits.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/named-paths.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/never-restore.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/one-project-many-agents.tsx": "d98355b588ba241904ef2b30c70934b5686eb16665ab552455b387cc93f8be7b",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/plan-conflict.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/scene.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
   },
@@ -30,7 +29,6 @@
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/agent-reads-down.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/code-follows-the-split.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/figures.ts": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-mirror-the-project.tsx": "4b8815f22bb688d4e4e032377b8869d4a1e37c17284fa2632c4164fe5b1ddbc0",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/project-down-to-code.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/scene.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
   },
@@ -49,7 +47,6 @@
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/figures.ts": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/finding-the-plans.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/leaving-the-tree-true.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/one-session.tsx": "6336bcbc848352a5d81f3b979b435e1adcf4240010cfa3442bd47a7a0ab1de41",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/scene.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/the-work.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
   },
