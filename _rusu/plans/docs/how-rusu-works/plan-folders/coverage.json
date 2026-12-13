@@ -33,11 +33,11 @@
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/scene.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
   },
   "plans-bound-to-code.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-change-reaches-the-plan.tsx": "3a9d612ab94104a1d9d43756f583fa7d3fe2c0ca5395ed333d993e81caa630a6",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-file-no-plan-covers.tsx": "3a9d612ab94104a1d9d43756f583fa7d3fe2c0ca5395ed333d993e81caa630a6",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/coverage.tsx": "3a9d612ab94104a1d9d43756f583fa7d3fe2c0ca5395ed333d993e81caa630a6",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/figures.ts": "3a9d612ab94104a1d9d43756f583fa7d3fe2c0ca5395ed333d993e81caa630a6",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/scene.tsx": "3a9d612ab94104a1d9d43756f583fa7d3fe2c0ca5395ed333d993e81caa630a6"
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-change-reaches-the-plan.tsx": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-file-no-plan-covers.tsx": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/coverage.tsx": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/figures.ts": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3",
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/scene.tsx": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3"
   },
   "session.md": {
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/a-request-no-plan-holds.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
