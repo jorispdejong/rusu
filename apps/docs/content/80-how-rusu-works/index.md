@@ -15,8 +15,8 @@ The instructions stand as building blocks, one on top of the other. A dotted lin
 - **The user** stands on top of those. A new project has no blocks of the user yet.
 - **The plan folders** stand beside the instructions as a tree. A new project has only the root plan.
 
-Then agents come in, one after another. Each arrives knowing nothing, enters through `AGENTS.md` and reads the folder. Then it does its work. Each part it adds to the project gets a plan in the tree. When a kind of work needs rules of its own, a convention joins the blocks of the project.
+Then agents come in, one after another. Each arrives knowing nothing, enters through `AGENTS.md` and reads the folder. Then it does its work. Each part it adds to the project gets a plan in the tree, and the tree nests the way the project does: sign-in sits inside the website, and refunds inside payments. When a kind of work needs rules of its own, a convention joins the blocks of the project.
 
 An instruction can reach outside the project. `design.md` joins the blocks of the user and requires paper.design, so the project now works with a tool outside it. An issues convention brings in linear.app the same way.
 
-Nobody else keeps the folder. Self-maintenance is the manual of the engine that keeps it true. While an agent works, it hands the upkeep of `_rusu/` to a subagent, which follows that manual. So the folder grows with the project and stays true.
+Nobody else keeps the instructions. Self-maintenance is the manual of the engine that keeps them true. While an agent works, it hands their upkeep to a subagent, which follows that manual. It reaches everything in `_rusu/` except the plan folders, which the manual of the plan folders covers. So the instructions grow with the project and stay true.

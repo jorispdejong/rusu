@@ -47,7 +47,7 @@ The folder is read once per build of a page, however many components ask.
 
 - [x] Build the tree from the files, with its refusals and its tests.
 - [x] Keep previous and next inside the part of a page, and outline each part on its own.
-- [~] Add How Rusu Works as a part, and outline the top page of a part other than the main pages as "Overview".
+- [x] Add How Rusu Works as a part, and outline the top page of a part other than the main pages as "Overview".
 
 ## Open threads
 

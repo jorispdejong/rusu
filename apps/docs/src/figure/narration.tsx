@@ -15,9 +15,10 @@ type Line = { id: number; step: CurrentStep };
 interface NarrationProps {
   steps: FigureStep[];
   summary: string;
+  isShown?: boolean;
 }
 
-export const Narration = ({ steps, summary }: NarrationProps) => {
+export const Narration = ({ steps, summary, isShown = true }: NarrationProps) => {
   const { step } = useContext(PlayContext);
   const [lines, setLines] = useState<Line[]>([{ id: 0, step: null }]);
   const latest = lines.at(-1);
@@ -30,6 +31,13 @@ export const Narration = ({ steps, summary }: NarrationProps) => {
   const textOf = (shown: CurrentStep): FigureStep =>
     shown === null ? { text: summary } : (steps[shown - 1] ?? { text: summary });
   const current = textOf(step);
+
+  if (!isShown)
+    return (
+      <p aria-live='polite' className='sr-only'>
+        {current.agent ? `agent ${current.agent} ${current.text}` : current.text}
+      </p>
+    );
 
   return (
     <div className='mt-3 xl:mt-4'>

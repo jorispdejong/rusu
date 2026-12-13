@@ -43,7 +43,7 @@ The first page is the route `/`. Every other page is served by one route that ta
 ## Steps
 
 - [x] Render a page with its header, its body, its outline, its neighbours and its Markdown address.
-- [~] Show the control that hands out the Markdown on a main page only.
+- [x] Show the control that hands out the Markdown on a main page only.
 
 ## Open threads
 

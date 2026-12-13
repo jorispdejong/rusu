@@ -44,9 +44,10 @@ interface FigureProps {
   steps?: FigureStep[];
   wide: Composition;
   tall: Composition;
+  isNarrated?: boolean;
 }
 
-export const Figure = ({ label, summary, steps = [], wide, tall }: FigureProps) => {
+export const Figure = ({ label, summary, steps = [], wide, tall, isNarrated = true }: FigureProps) => {
   if (steps.length > MOST_STEPS) throw new Error(`A figure has at most ${MOST_STEPS} steps: ${label}`);
 
   return (
@@ -58,7 +59,7 @@ export const Figure = ({ label, summary, steps = [], wide, tall }: FigureProps) 
           composition={tall}
           className='mx-auto block min-h-(--drawing-floor) max-w-[440px] shrink xl:hidden'
         />
-        <Narration steps={steps} summary={summary} />
+        <Narration steps={steps} summary={summary} isShown={isNarrated} />
         {steps.length > 0 && <StepRail steps={steps} />}
       </Stage>
     </FigurePlayer>

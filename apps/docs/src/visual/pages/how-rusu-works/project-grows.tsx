@@ -1,9 +1,7 @@
 import { Actor } from '@/figure/actor';
-import { Agent } from '@/figure/agent';
 import { OnArrival } from '@/figure/arrivals';
-import { Flash, ReadSweep, WriteMark } from '@/figure/effects';
+import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
 import { FileCard, fileWidth } from '@/figure/file-card';
 import { Flow } from '@/figure/flow';
 import { FolderCard } from '@/figure/folder-card';
@@ -15,15 +13,16 @@ import type { Point } from '@/figure/point';
 import { Pool, type PoolColour } from '@/figure/pool';
 import { ABSENT, type Route } from '@/figure/route';
 import type { FigureStep } from '@/figure/step-rail';
-import { Subagent } from '@/figure/subagent';
 import { monoWidth } from '@/figure/text-width';
 
 import { Added } from './added';
 import { BLOCK_HEIGHT, Block } from './block';
+import { KeptMark } from './kept-mark';
 import { OwnerOutline } from './owner-outline';
+import { CHIP_HEIGHT, WorkChip, WorkGroup, chipWidth } from './work-group';
 
 const LABEL =
-  'A project that grows. It starts as a new, empty project, with a box for its own work that holds nothing yet. Rusu is added: the _rusu folder appears inside it, with AGENTS.md below it as the door. Inside the folder the instructions stand as flat building blocks, each inside a dotted line that says whose it is. The block of Rusu, the manuals of the engine, is at the bottom. PROJECT.md, the first block of this project, stands on top of it. Above that is room for the blocks of the user, still empty. Beside them, inside a dotted line of their own, stand the plan folders, one root plan with nothing under it. Then agents come in one after another. Each arrives knowing nothing, enters through AGENTS.md and reads the folder. One adds sign-in to the own work of the project, and its plan joins the tree. The next adds payments, with its plan and a testing block for the project. The next adds design.md to the user instructions, and it requires paper.design, a tool outside the project. The next adds refunds and an issues block for the project that uses linear.app. Beside it all stands self-maintenance: an agent at work hands the upkeep of _rusu to a subagent, which keeps the folder true while the project grows.';
+  'A project that grows. It starts as a new, empty project, with an empty box for its own work. Rusu is added: the _rusu folder appears inside it, with AGENTS.md below it as the door. Inside the folder the instructions stand as flat building blocks, each inside a dotted line that says whose it is. The block of Rusu, the manuals of the engine, is at the bottom. PROJECT.md, the first block of this project, stands on top of it. Above that is room for the blocks of the user, still empty. Beside them, inside a dotted line of their own, stand the plan folders, one root plan with nothing under it. Then agents come in one after another. Each arrives knowing nothing, enters through AGENTS.md and reads the folder. One adds a website with sign-in in it, and their plans join the tree, one inside the other. The next adds payments, with its plan and a testing block for the project. The next adds an account page to the website, and design.md to the user instructions, which requires paper.design, a tool outside the project. The next adds refunds inside payments, and an issues block for the project that uses linear.app. Beside it all stands self-maintenance, with its manual SELF_MAINTENANCE.md. It keeps the instructions true, and leaves the plan folders alone. While the next agent works on payments, an instruction block falls behind and is marked out of date. A subagent leaves the self-maintenance box with the manual, goes into _rusu, and brings the block back to true, and its mark turns to a check. It goes home, reads the manual again, and does the same for other blocks in turn, again and again as the project grows.';
 
 const SUMMARY = 'a project grows as agents work in it, and _rusu/ grows with it and stays true';
 
@@ -35,11 +34,11 @@ const STEPS: FigureStep[] = [
   { text: 'above it, room for the blocks of the user, still empty' },
   { text: 'the plan folders: one root plan, with nothing under it yet' },
   { agent: 'a7f2', text: 'arrived knowing nothing, entered by AGENTS.md, read _rusu/' },
-  { agent: 'a7f2', text: 'added sign-in, and its plan joined the tree' },
+  { agent: 'a7f2', text: 'added a website with sign-in, and their plans joined the tree' },
   { agent: '3c9e', text: 'added payments, with its plan and a testing block' },
-  { agent: 'e41b', text: 'added design.md for the user; it requires paper.design' },
-  { agent: '9b05', text: 'added refunds, and an issues block that uses linear.app' },
-  { agent: '5d10', text: 'follows self-maintenance and keeps _rusu/ true as it grows' },
+  { agent: 'e41b', text: 'added an account page, and design.md for the user, which requires paper.design' },
+  { agent: '9b05', text: 'added refunds inside payments, and an issues block that uses linear.app' },
+  { agent: '5d10', text: 'works on payments while a subagent brings what fell behind back to true' },
 ];
 
 const PROJECT_STEP = 1;
@@ -57,7 +56,6 @@ const UPKEEP_STEP = 12;
 
 const READ_STOP = 1;
 const WORK_STOP = 2;
-const WRITE_STOP = 3;
 
 const stopsOf = (atSteps: Record<number, number>): number[] => STEPS.map((_, index) => atSteps[index + 1] ?? ABSENT);
 
@@ -68,7 +66,12 @@ const WORKERS: Worker[] = [
   { id: 'second', name: '3c9e', stops: stopsOf({ [PAYMENTS_STEP]: WORK_STOP }), spot: 'payments' },
   { id: 'third', name: 'e41b', stops: stopsOf({ [DESIGN_STEP]: WORK_STOP }), spot: 'design' },
   { id: 'fourth', name: '9b05', stops: stopsOf({ [REFUNDS_STEP]: WORK_STOP }), spot: 'refunds' },
+  { id: 'fifth', name: '5d10', stops: stopsOf({ [UPKEEP_STEP]: WORK_STOP }), spot: 'payments' },
 ];
+
+const KEEPER = 'keeper';
+
+const KEEPER_NAMES = ['8c21', '4fa0', 'e7b3'];
 
 const VISITOR = 'visitor';
 
@@ -85,37 +88,30 @@ type Row = { x: number; y: number; width: number };
 
 type Bend = { from: Point; to: Point; via: Point };
 
+type KeptPart = 'design' | 'testing' | 'issues' | 'project';
+
 type Layout = {
   width: number;
   height: number;
   project: Box;
   agents: Point;
-  rest: { box: Box; caps: Array<Point & { text: string }>; empty: Point };
-  cards: { signIn: Point; payments: Point; refunds: Point };
+  work: { box: Box; website: Box; payments: Box; signIn: Point; account: Point; refunds: Point };
   folder: Box;
   engine: { outline: Box; manuals: Row };
   ours: { outline: Box; project: Row; testing: Row; issues: Row };
   user: { outline: Box; design: Row };
-  plans: { outline: Box; box: Box };
-  tree: { root: Point; signIn: Point; payments: Point; refunds: Point };
+  plans: { outline: Box };
+  tree: { root: Point; website: Point; signIn: Point; account: Point; payments: Point; refunds: Point };
   outside: Box;
   paper: { at: Point; flow: Bend };
   linear: { at: Point; flow: Bend };
-  upkeep: {
-    box: Box;
-    note: Point;
-    worker: Point;
-    workerNote: Point;
-    helper: Point;
-    helperNote: Point;
-    flow: Bend | null;
-  };
+  upkeep: { box: Box; manual: Point; home: Point; kept: KeptPart[] };
   read: Box;
   door: Point;
   readAt: Point;
   entry: { from: Point; via: Point; readVia: Point };
   spots: Record<Worker['spot'], Point>;
-  visitor: { write: Point; exit: Point };
+  visitor: { exit: Point };
   pools: Array<{ at: Point; r: number; colour: PoolColour }>;
 };
 
@@ -124,63 +120,58 @@ const WIDE: Layout = {
   height: 500,
   project: { x: 14, y: 14, width: 660, height: 470 },
   agents: { x: 34, y: 424 },
-  rest: {
+  work: {
     box: { x: 126, y: 22, width: 528, height: 64 },
-    caps: [
-      { x: 142, y: 50, text: 'the project’s' },
-      { x: 142, y: 68, text: 'own work' },
-    ],
-    empty: { x: 290, y: 59 },
+    website: { x: 140, y: 32, width: 258, height: 44 },
+    payments: { x: 410, y: 32, width: 179, height: 44 },
+    signIn: { x: 222, y: 39 },
+    account: { x: 309, y: 39 },
+    refunds: { x: 500, y: 39 },
   },
-  cards: { signIn: { x: 290, y: 32 }, payments: { x: 405, y: 32 }, refunds: { x: 529, y: 32 } },
   folder: { x: 34, y: 106, width: 620, height: 306 },
-  user: { outline: { x: 298, y: 156, width: 340, height: 56 }, design: { x: 306, y: 166, width: 158 } },
+  user: { outline: { x: 362, y: 156, width: 278, height: 56 }, design: { x: 370, y: 166, width: 128 } },
   ours: {
-    outline: { x: 298, y: 226, width: 340, height: 100 },
-    testing: { x: 306, y: 236, width: 158 },
-    issues: { x: 472, y: 236, width: 158 },
-    project: { x: 306, y: 280, width: 324 },
+    outline: { x: 362, y: 226, width: 278, height: 100 },
+    testing: { x: 370, y: 236, width: 128 },
+    issues: { x: 504, y: 236, width: 128 },
+    project: { x: 370, y: 280, width: 262 },
   },
-  engine: { outline: { x: 298, y: 340, width: 340, height: 56 }, manuals: { x: 306, y: 350, width: 324 } },
-  plans: {
-    outline: { x: 48, y: 156, width: 236, height: 240 },
-    box: { x: 50, y: 164, width: 232, height: 224 },
-  },
+  engine: { outline: { x: 362, y: 340, width: 278, height: 56 }, manuals: { x: 370, y: 350, width: 262 } },
+  plans: { outline: { x: 48, y: 156, width: 300, height: 240 } },
   tree: {
-    root: { x: 166, y: 178 },
-    signIn: { x: 106, y: 244 },
-    payments: { x: 226, y: 244 },
-    refunds: { x: 226, y: 310 },
+    root: { x: 198, y: 176 },
+    website: { x: 148, y: 240 },
+    payments: { x: 292, y: 240 },
+    signIn: { x: 100, y: 306 },
+    account: { x: 196, y: 306 },
+    refunds: { x: 292, y: 306 },
   },
-  outside: { x: 690, y: 14, width: 236, height: 214 },
+  outside: { x: 690, y: 14, width: 236, height: 256 },
   paper: {
     at: { x: 708, y: 74 },
-    flow: { from: { x: 464, y: 184 }, to: { x: 708, y: 96 }, via: { x: 600, y: 112 } },
+    flow: { from: { x: 498, y: 184 }, to: { x: 708, y: 96 }, via: { x: 620, y: 112 } },
   },
   linear: {
     at: { x: 708, y: 144 },
-    flow: { from: { x: 630, y: 254 }, to: { x: 708, y: 166 }, via: { x: 676, y: 244 } },
+    flow: { from: { x: 632, y: 254 }, to: { x: 708, y: 166 }, via: { x: 676, y: 244 } },
   },
   upkeep: {
-    box: { x: 690, y: 244, width: 236, height: 240 },
-    note: { x: 712, y: 300 },
-    worker: { x: 732, y: 346 },
-    workerNote: { x: 758, y: 351 },
-    helper: { x: 732, y: 424 },
-    helperNote: { x: 752, y: 429 },
-    flow: { from: { x: 690, y: 450 }, to: { x: 654, y: 390 }, via: { x: 672, y: 450 } },
+    box: { x: 690, y: 290, width: 236, height: 194 },
+    manual: { x: 704, y: 344 },
+    home: { x: 808, y: 434 },
+    kept: ['project', 'design', 'issues'],
   },
   read: { x: 40, y: 148, width: 604, height: 256 },
   door: { x: 180, y: 446 },
-  readAt: { x: 291, y: 132 },
-  entry: { from: { x: -40, y: 540 }, via: { x: 80, y: 520 }, readVia: { x: 291, y: 420 } },
+  readAt: { x: 355, y: 132 },
+  entry: { from: { x: -40, y: 540 }, via: { x: 80, y: 520 }, readVia: { x: 355, y: 420 } },
   spots: {
-    signIn: { x: 343, y: 94 },
-    payments: { x: 463, y: 94 },
-    design: { x: 482, y: 184 },
-    refunds: { x: 582, y: 94 },
+    signIn: { x: 261, y: 92 },
+    payments: { x: 450, y: 92 },
+    design: { x: 516, y: 184 },
+    refunds: { x: 540, y: 92 },
   },
-  visitor: { write: { x: 291, y: 300 }, exit: { x: -40, y: 300 } },
+  visitor: { exit: { x: 420, y: -40 } },
   pools: [
     { at: { x: 330, y: 260 }, r: 280, colour: 'mint' },
     { at: { x: 808, y: 120 }, r: 150, colour: 'cyan' },
@@ -190,15 +181,17 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   width: 360,
-  height: 1110,
+  height: 1070,
   project: { x: 6, y: 6, width: 348, height: 782 },
   agents: { x: 16, y: 728 },
-  rest: {
+  work: {
     box: { x: 16, y: 54, width: 328, height: 140 },
-    caps: [{ x: 30, y: 80, text: 'the project’s own work' }],
-    empty: { x: 30, y: 118 },
+    website: { x: 26, y: 70, width: 308, height: 44 },
+    payments: { x: 26, y: 126, width: 308, height: 44 },
+    signIn: { x: 118, y: 77 },
+    account: { x: 205, y: 77 },
+    refunds: { x: 118, y: 133 },
   },
-  cards: { signIn: { x: 30, y: 92 }, payments: { x: 145, y: 92 }, refunds: { x: 145, y: 142 } },
   folder: { x: 16, y: 210, width: 328, height: 506 },
   user: { outline: { x: 28, y: 260, width: 304, height: 56 }, design: { x: 36, y: 270, width: 144 } },
   ours: {
@@ -208,15 +201,14 @@ const TALL: Layout = {
     project: { x: 36, y: 384, width: 288 },
   },
   engine: { outline: { x: 28, y: 444, width: 304, height: 56 }, manuals: { x: 36, y: 454, width: 288 } },
-  plans: {
-    outline: { x: 28, y: 516, width: 304, height: 184 },
-    box: { x: 30, y: 524, width: 300, height: 170 },
-  },
+  plans: { outline: { x: 28, y: 516, width: 304, height: 184 } },
   tree: {
-    root: { x: 180, y: 534 },
-    signIn: { x: 110, y: 594 },
-    payments: { x: 250, y: 594 },
-    refunds: { x: 250, y: 654 },
+    root: { x: 180, y: 530 },
+    website: { x: 130, y: 588 },
+    payments: { x: 274, y: 588 },
+    signIn: { x: 82, y: 650 },
+    account: { x: 178, y: 650 },
+    refunds: { x: 274, y: 650 },
   },
   outside: { x: 6, y: 804, width: 348, height: 110 },
   paper: {
@@ -228,25 +220,22 @@ const TALL: Layout = {
     flow: { from: { x: 36, y: 358 }, to: { x: 26, y: 874 }, via: { x: -20, y: 620 } },
   },
   upkeep: {
-    box: { x: 6, y: 930, width: 348, height: 170 },
-    note: { x: 30, y: 988 },
-    worker: { x: 48, y: 1022 },
-    workerNote: { x: 74, y: 1027 },
-    helper: { x: 48, y: 1068 },
-    helperNote: { x: 68, y: 1073 },
-    flow: null,
+    box: { x: 6, y: 930, width: 348, height: 130 },
+    manual: { x: 24, y: 984 },
+    home: { x: 290, y: 1006 },
+    kept: ['testing', 'design', 'project'],
   },
   read: { x: 20, y: 250, width: 320, height: 456 },
   door: { x: 170, y: 750 },
   readAt: { x: 300, y: 238 },
   entry: { from: { x: -40, y: 860 }, via: { x: 40, y: 820 }, readVia: { x: 346, y: 500 } },
   spots: {
-    signIn: { x: 83, y: 150 },
-    payments: { x: 290, y: 114 },
+    signIn: { x: 310, y: 92 },
+    payments: { x: 310, y: 148 },
     design: { x: 200, y: 288 },
-    refunds: { x: 290, y: 164 },
+    refunds: { x: 310, y: 148 },
   },
-  visitor: { write: { x: 300, y: 600 }, exit: { x: 420, y: 640 } },
+  visitor: { exit: { x: 420, y: 60 } },
   pools: [
     { at: { x: 180, y: 450 }, r: 300, colour: 'mint' },
     { at: { x: 180, y: 860 }, r: 160, colour: 'cyan' },
@@ -265,8 +254,27 @@ const routeTo = (layout: Layout, work: Point, tail: Route['legs'] = []): Route =
 });
 
 const visitorRoute = (layout: Layout): Route => ({
-  ...routeTo(layout, layout.spots.payments, [{ to: layout.visitor.write }]),
+  ...routeTo(layout, layout.spots.payments),
   exit: layout.visitor.exit,
+});
+
+const KEEP_GAP = 14;
+
+const keptBoxOf = (layout: Layout, part: KeptPart): Box => {
+  if (part === 'design') return blockBox(layout.user.design);
+  if (part === 'testing') return blockBox(layout.ours.testing);
+  if (part === 'issues') return blockBox(layout.ours.issues);
+  return blockBox(layout.ours.project);
+};
+
+const standBy = (box: Box): Point => ({ x: box.x + box.width + KEEP_GAP, y: box.y + box.height / 2 });
+
+const keeperRoute = (layout: Layout): Route => ({
+  from: layout.upkeep.home,
+  legs: layout.upkeep.kept.flatMap(part => [
+    { to: standBy(keptBoxOf(layout, part)), tag: 'right' as const },
+    { to: layout.upkeep.home },
+  ]),
 });
 
 const treeOf = (layout: Layout) => {
@@ -278,16 +286,20 @@ const treeOf = (layout: Layout) => {
     parent,
   });
   const root = plan('root', 'README');
+  const website = plan('website', 'website', 'root');
   const payments = plan('payments', 'payments', 'root');
   return [
     { steps: [PLANS_STEP], plans: [root] },
-    { steps: [SIGN_IN_STEP], plans: [root, plan('signIn', 'sign-in', 'root')] },
+    { steps: [SIGN_IN_STEP], plans: [root, website, plan('signIn', 'sign-in', 'website')] },
     { steps: [PAYMENTS_STEP], plans: [root, payments] },
+    { steps: [DESIGN_STEP], plans: [website, plan('account', 'account', 'website')] },
     { steps: [REFUNDS_STEP], plans: [payments, plan('refunds', 'refunds', 'payments')] },
   ];
 };
 
 const cardBox = (at: Point, name: string): Box => ({ ...at, width: fileWidth(name), height: CARD_HEIGHT });
+
+const chipBox = (at: Point, name: string): Box => ({ ...at, width: chipWidth(name), height: CHIP_HEIGHT });
 
 const blockBox = (row: Row): Box => ({ ...row, height: BLOCK_HEIGHT });
 
@@ -297,12 +309,12 @@ const capsuleBox = (plan: Plan): Box => {
 };
 
 const drawingOf = (layout: Layout) => {
-  const { ours, user, engine, upkeep } = layout;
+  const { ours, user, engine, upkeep, work } = layout;
   const workBoxes: Record<Worker['spot'], Box> = {
-    signIn: cardBox(layout.cards.signIn, 'sign-in'),
-    payments: cardBox(layout.cards.payments, 'payments'),
+    signIn: chipBox(work.signIn, 'sign-in'),
+    payments: work.payments,
     design: blockBox(user.design),
-    refunds: cardBox(layout.cards.refunds, 'refunds'),
+    refunds: chipBox(work.refunds, 'refunds'),
   };
 
   return (
@@ -312,35 +324,29 @@ const drawingOf = (layout: Layout) => {
       ))}
       <Place {...layout.project} name='project' delay={100} steps={[PROJECT_STEP]} />
       <Part steps={[PROJECT_STEP]}>
-        <rect {...layout.rest.box} rx='18' className='fill-surface' />
+        <rect {...work.box} rx='18' className='fill-surface' />
         <rect
-          {...layout.rest.box}
+          {...work.box}
           rx='18'
           fill={OWNER_COLOUR.project}
-          fillOpacity='0.07'
+          fillOpacity='0.05'
           stroke={OWNER_COLOUR.project}
-          strokeOpacity='0.45'
+          strokeOpacity='0.4'
           strokeWidth='1.2'
         />
-        {layout.rest.caps.map(line => (
-          <FigureText key={line.text} x={line.x} y={line.y} kind='caps' delay={200}>
-            {line.text}
-          </FigureText>
-        ))}
       </Part>
-      <Part steps={[PROJECT_STEP]} until={SIGN_IN_STEP}>
-        <FigureText x={layout.rest.empty.x} y={layout.rest.empty.y} kind='note' delay={300}>
-          nothing yet
-        </FigureText>
-      </Part>
-      <Added step={SIGN_IN_STEP} box={workBoxes.signIn}>
-        <FileCard {...layout.cards.signIn} name='sign-in' owner='project' delay={200} steps={[SIGN_IN_STEP]} />
+      <Added step={SIGN_IN_STEP} box={work.website} corner={12}>
+        <WorkGroup {...work.website} name='website' delay={200} steps={[SIGN_IN_STEP]} />
       </Added>
-      <Added step={PAYMENTS_STEP} box={workBoxes.payments}>
-        <FileCard {...layout.cards.payments} name='payments' owner='project' delay={200} steps={[PAYMENTS_STEP]} />
+      <Added step={PAYMENTS_STEP} box={work.payments} corner={12}>
+        <WorkGroup {...work.payments} name='payments' delay={200} steps={[PAYMENTS_STEP]} />
       </Added>
-      <Added step={REFUNDS_STEP} box={workBoxes.refunds}>
-        <FileCard {...layout.cards.refunds} name='refunds' owner='project' delay={200} steps={[REFUNDS_STEP]} />
+      <WorkChip {...work.signIn} name='sign-in' delay={350} steps={[SIGN_IN_STEP]} />
+      <Added step={DESIGN_STEP} box={chipBox(work.account, 'account')} corner={9}>
+        <WorkChip {...work.account} name='account' delay={250} steps={[DESIGN_STEP]} />
+      </Added>
+      <Added step={REFUNDS_STEP} box={workBoxes.refunds} corner={9}>
+        <WorkChip {...work.refunds} name='refunds' delay={250} steps={[REFUNDS_STEP]} />
       </Added>
       <FolderCard {...layout.folder} name='_rusu/' delay={200} steps={[FOLDER_STEP]}>
         <OwnerOutline {...engine.outline} owner='engine' label='Rusu' delay={200} steps={[ENGINE_STEP]} />
@@ -396,19 +402,45 @@ const drawingOf = (layout: Layout) => {
         <Place {...upkeep.box} name='self-maintenance' delay={100} steps={[UPKEEP_STEP]} />
       </Added>
       <Part steps={[UPKEEP_STEP]}>
-        <FigureText x={upkeep.note.x} y={upkeep.note.y} kind='note' delay={200}>
-          a manual of the engine
-        </FigureText>
-        <Agent {...upkeep.worker} delay={300} />
-        <FigureText x={upkeep.workerNote.x} y={upkeep.workerNote.y} kind='note' delay={400}>
-          an agent at work
-        </FigureText>
-        <Subagent {...upkeep.helper} spawnedBy={upkeep.worker} delay={600} />
-        <FigureText x={upkeep.helperNote.x} y={upkeep.helperNote.y} kind='note' delay={900}>
-          keeps _rusu/ true
-        </FigureText>
-        {upkeep.flow && <Flow {...upkeep.flow} owner='agent' delay={1100} />}
+        <FileCard {...upkeep.manual} name='SELF_MAINTENANCE.md' owner='engine' delay={300} />
+        <circle
+          cx={upkeep.home.x}
+          cy={upkeep.home.y}
+          r='13'
+          fill='none'
+          strokeWidth='1.4'
+          strokeDasharray='3 4'
+          className='stroke-coral/50'
+        />
+        {upkeep.kept.map((part, index) => {
+          const box = keptBoxOf(layout, part);
+          const stop = index * 2;
+          return (
+            <KeptMark
+              key={part}
+              actor={KEEPER}
+              stop={stop}
+              behindAt={stop === 0 ? upkeep.kept.length * 2 - 1 : stop - 1}
+              isLapStart={stop === 0}
+              box={box}
+              corner={10}
+              mark={{ x: box.x + box.width - 2, y: box.y + 2 }}
+            />
+          );
+        })}
       </Part>
+      {upkeep.kept.map((_, index) => (
+        <OnArrival key={index} actor={KEEPER} stop={index * 2 + 1}>
+          <ReadSweep {...cardBox(upkeep.manual, 'SELF_MAINTENANCE.md')} />
+        </OnArrival>
+      ))}
+      <Actor
+        id={KEEPER}
+        route={keeperRoute(layout)}
+        stepStops={stopsOf({ [UPKEEP_STEP]: 0 })}
+        names={KEEPER_NAMES}
+        size='subagent'
+      />
       {WORKERS.map(worker => (
         <g key={worker.id}>
           <OnArrival actor={worker.id} stop={READ_STOP}>
@@ -430,12 +462,6 @@ const drawingOf = (layout: Layout) => {
       <OnArrival actor={VISITOR} stop={WORK_STOP}>
         <Flash {...workBoxes.payments} />
       </OnArrival>
-      <OnArrival actor={VISITOR} stop={WRITE_STOP}>
-        <WriteMark
-          {...layout.plans.box}
-          check={{ x: layout.plans.box.x + layout.plans.box.width - 16, y: layout.plans.box.y + 16 }}
-        />
-      </OnArrival>
       <Actor id={VISITOR} route={visitorRoute(layout)} stepStops={stopsOf({})} names={VISITOR_NAMES} />
     </>
   );
@@ -448,5 +474,6 @@ export const ProjectGrows = () => (
     steps={STEPS}
     wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
     tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
   />
 );

@@ -105,7 +105,7 @@ A moving thing, an actor, a track or a spark, fades to nothing over the outer 22
 
 ### The narrated line
 
-The narrated line stands directly under the drawing, inside the stage, centred and set in JetBrains Mono. It reads the shown step, with the agent that takes it in coral. With no step chosen it reads the summary. From `xl` up it never wraps, and the line before it stays faded above it. Below `xl` a stage whose drawing is held at its floor keeps room for three lines of it and the rail, so a narrated line of four lines there pushes the rail past the edge of the stage. It is announced politely to a screen reader.
+The narrated line stands directly under the drawing, inside the stage, centred and set in JetBrains Mono. It reads the shown step, with the agent that takes it in coral. With no step chosen it reads the summary. From `xl` up it never wraps, and the line before it stays faded above it. Below `xl` a stage whose drawing is held at its floor keeps room for three lines of it and the rail, so a narrated line of four lines there pushes the rail past the edge of the stage. It is announced politely to a screen reader. A figure may hide the line, and a screen reader still hears it. Which figure hides it is held by [docs-ui.md](../../../conventions/docs-ui.md).
 
 ### The step rail
 

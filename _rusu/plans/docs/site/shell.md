@@ -30,7 +30,7 @@ On a wide screen the tree stands in a column left of the page. The column stays 
 
 - [x] Stand up the app with its layout, its header, the tree of pages, the sitemap and the rewrites.
 - [x] Show Inside Rusu as its own labelled group in the tree of pages.
-- [~] Show How Rusu Works as its own labelled group, above Inside Rusu.
+- [x] Show How Rusu Works as its own labelled group, above Inside Rusu.
 
 ## Open threads
 

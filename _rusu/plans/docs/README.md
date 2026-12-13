@@ -20,7 +20,7 @@ What the main pages say, page by page, is TBD.
 
 # Plans
 
-- [~] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
+- [x] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
 - [~] [how-rusu-works/](how-rusu-works/README.md) -> How Rusu Works, the pages that teach a person who knows nothing how Rusu works, one layer at a time
 - [x] [inside/](inside/README.md) -> Inside Rusu, the pages that show a person how Rusu works inside through living figures
 

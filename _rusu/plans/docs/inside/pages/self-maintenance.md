@@ -20,3 +20,4 @@ The page teaches `SELF_MAINTENANCE.md` as it stands, and the section of `AGENTS.
 ## Open threads
 
 - [updates.md](../../../engine/self-maintenance/updates.md) states more than the manual it describes, such as the change measured by its reach and the report a subagent ends on. The page follows the manual.
+- The page and its figures say that the subagent keeps `_rusu/` true. `SELF_MAINTENANCE.md` and the section Maintaining it of `AGENTS.md` keep only the instructions on how to work in the project, and leave the plan folders to the agent that works them.
