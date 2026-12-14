@@ -1,7 +1,7 @@
 {
   "a-session.md": {
     "apps/docs/src/visual/pages/how-rusu-works/a-session/a-request-no-plan-holds.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/drift-first.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/drift-first.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
     "apps/docs/src/visual/pages/how-rusu-works/a-session/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
     "apps/docs/src/visual/pages/how-rusu-works/a-session/finding-the-plans.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
     "apps/docs/src/visual/pages/how-rusu-works/a-session/leaving-the-tree-true.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
@@ -9,12 +9,12 @@
     "apps/docs/src/visual/pages/how-rusu-works/a-session/the-work.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7"
   },
   "installation.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/installation/a-newer-version.tsx": "f6a5ec88bf0b7b4984a09f5ead2a0e18922813aeb69f33684bc95bdde6e853d4",
-    "apps/docs/src/visual/pages/how-rusu-works/installation/an-edited-engine.tsx": "f6a5ec88bf0b7b4984a09f5ead2a0e18922813aeb69f33684bc95bdde6e853d4",
+    "apps/docs/src/visual/pages/how-rusu-works/installation/a-newer-version.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
+    "apps/docs/src/visual/pages/how-rusu-works/installation/an-edited-engine.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
     "apps/docs/src/visual/pages/how-rusu-works/installation/figures.ts": "f6a5ec88bf0b7b4984a09f5ead2a0e18922813aeb69f33684bc95bdde6e853d4",
     "apps/docs/src/visual/pages/how-rusu-works/installation/in-the-workspace.tsx": "f6a5ec88bf0b7b4984a09f5ead2a0e18922813aeb69f33684bc95bdde6e853d4",
-    "apps/docs/src/visual/pages/how-rusu-works/installation/rusu-comes-in.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7",
-    "apps/docs/src/visual/pages/how-rusu-works/installation/scene.tsx": "f6a5ec88bf0b7b4984a09f5ead2a0e18922813aeb69f33684bc95bdde6e853d4"
+    "apps/docs/src/visual/pages/how-rusu-works/installation/rusu-comes-in.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
+    "apps/docs/src/visual/pages/how-rusu-works/installation/scene.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb"
   },
   "library.md": {
     "apps/docs/src/visual/pages/how-rusu-works/library/figures.ts": "06cf64ec8c8d617b7a60a9243fb4aeb9508f8a529d18fb9e5e8724146f3f3d7f",
