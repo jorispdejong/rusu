@@ -5,11 +5,11 @@
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/the-command-does-the-work.tsx": "1e1db224e405e2da0f9b80b4c9f3ef5c6a0e4ae2628c490dcdf7f96633675ecf"
   },
   "hooks.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/commit-hooks.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/commit-scene.ts": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/figures.ts": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/session-hooks.tsx": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/session-scene.ts": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f"
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/commit-hooks.tsx": "e5fd3a9f9aabdcbedb0e2e01d4c43b0f22a5839a399761fd6b0d3a5a0c9442a4",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/commit-scene.ts": "e5fd3a9f9aabdcbedb0e2e01d4c43b0f22a5839a399761fd6b0d3a5a0c9442a4",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/figures.ts": "e5fd3a9f9aabdcbedb0e2e01d4c43b0f22a5839a399761fd6b0d3a5a0c9442a4",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/session-hooks.tsx": "e5fd3a9f9aabdcbedb0e2e01d4c43b0f22a5839a399761fd6b0d3a5a0c9442a4",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/session-scene.ts": "e5fd3a9f9aabdcbedb0e2e01d4c43b0f22a5839a399761fd6b0d3a5a0c9442a4"
   },
   "manuals.md": {
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/manuals/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
