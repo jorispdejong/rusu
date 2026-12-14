@@ -25,7 +25,7 @@ import { type Box, type Row, blockBox, cardBox } from '@/visual/pages/how-rusu-w
 import { type Scene, TALL, WIDE } from './session-scene';
 
 const LABEL =
-  'The hooks of a session. A project holds the front door, AGENTS.md, and _rusu/ with PROJECT.md inside it. The engine places two hooks at the root of the project, each tied to a moment of a session: one at the start of a session, and one at every request. A session starts, and the first hook runs cp AGENTS.md CLAUDE.md. CLAUDE.md is the file one agent tool loads, so the front door is loaded before the agent reads anything. Agent a7f2 arrives and reads the front door. A request comes in, and the second hook tells the agent to read PROJECT.md before it writes code. Agent a7f2 reads PROJECT.md. No agent decides to run either hook.';
+  'The hooks of a session. A project holds the front door, AGENTS.md, and _rusu/ with PROJECT.md inside it. The engine places two hooks at the root of the project, each tied to a moment of a session: one at the start of a session, and one at every request. Each agent tool looks for its hooks in a file of its own, so the two hooks are stated once per tool, in .claude/settings.json and in .codex/hooks.json. Codex loads AGENTS.md, and Claude Code loads CLAUDE.md. A session starts, and the first hook runs cp AGENTS.md CLAUDE.md, so the front door is loaded whichever tool the agent runs in. Agent a7f2 arrives and reads the front door. A request comes in, and the second hook tells the agent to read PROJECT.md before it writes code. Agent a7f2 reads PROJECT.md. No agent decides to run either hook.';
 
 const SUMMARY = 'a hook runs at a set moment of a session, without an agent deciding to';
 
@@ -51,6 +51,10 @@ const READER_STOPS = [ABSENT, ABSENT, ABSENT, AT_DOOR, AT_DOOR, AT_RULES];
 
 const DOOR_NAME = 'AGENTS.md';
 const COPY_NAME = 'CLAUDE.md';
+const DOOR_READER = 'Codex loads it';
+const COPY_READER = 'Claude Code loads it';
+const CLAUDE_HOOKS = '.claude/settings.json';
+const CODEX_HOOKS = '.codex/hooks.json';
 const RULES_NAME = 'PROJECT.md';
 const COPY_COMMAND = 'cp AGENTS.md CLAUDE.md';
 const REMINDER = 'echo "read PROJECT.md"';
@@ -93,7 +97,7 @@ const HookFires = ({ block, moment }: HookFiresProps) => (
 );
 
 const drawingOf = (scene: Scene) => {
-  const { door, hooks, session } = scene;
+  const { door, hooks, tools, session } = scene;
   const startBlock = blockBox(hooks.start);
   const requestBlock = blockBox(hooks.request);
 
@@ -102,7 +106,14 @@ const drawingOf = (scene: Scene) => {
       <Pool cx={scene.width / 2} cy={scene.height / 2} r={scene.height / 1.6} colour='blue' />
       <Place {...scene.project} name='project' delay={100} steps={[PROJECT_STEP]} />
       <OwnerOutline {...door.outline} owner='engine' label='front door' delay={300} steps={[PROJECT_STEP]} />
-      <FileCard {...door.source} name={DOOR_NAME} owner='engine' delay={450} steps={[PROJECT_STEP]} />
+      <FileCard
+        {...door.source}
+        name={DOOR_NAME}
+        note={DOOR_READER}
+        owner='engine'
+        delay={450}
+        steps={[PROJECT_STEP]}
+      />
       <FolderCard {...scene.folder} name='_rusu/' delay={200} steps={[PROJECT_STEP]}>
         <FolderRow {...scene.rules} name={RULES_NAME} owner='project' delay={500} steps={[PROJECT_STEP]} />
       </FolderCard>
@@ -117,6 +128,15 @@ const drawingOf = (scene: Scene) => {
           delay={300}
           steps={[HOOKS_STEP]}
         />
+        <Part steps={[HOOKS_STEP]}>
+          {tools.note.map(line => (
+            <FigureText key={line.text} {...line.at} kind='note' delay={450}>
+              {line.text}
+            </FigureText>
+          ))}
+        </Part>
+        <FileCard {...tools.settings} name={CLAUDE_HOOKS} owner='engine' delay={450} steps={[HOOKS_STEP]} />
+        <FileCard {...tools.codex} name={CODEX_HOOKS} owner='engine' delay={550} steps={[HOOKS_STEP]} />
       </Added>
       <Part steps={[HOOKS_STEP]}>
         <FigureText {...session.caption} kind='caps' anchor='middle' delay={300}>
@@ -131,7 +151,7 @@ const drawingOf = (scene: Scene) => {
       <Part steps={[START_STEP]}>
         <TypedLine {...door.command} text={COPY_COMMAND} delay={300} />
         <Travel from={door.source} to={door.copy} delay={900}>
-          <FileCard {...door.copy} name={COPY_NAME} owner='engine' />
+          <FileCard {...door.copy} name={COPY_NAME} note={COPY_READER} owner='engine' />
         </Travel>
       </Part>
       <OnStep at={[START_STEP]}>

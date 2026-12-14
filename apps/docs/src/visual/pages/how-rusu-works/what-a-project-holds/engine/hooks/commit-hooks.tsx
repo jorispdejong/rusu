@@ -23,10 +23,10 @@ import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import { type Box, type Row, blockBox, cardBox, markOf } from '@/visual/pages/how-rusu-works/parts';
 
-import { type Scene, TALL, WIDE } from './commit-scene';
+import { type Line, type Scene, TALL, WIDE } from './commit-scene';
 
 const LABEL =
-  'The hooks of a commit. A project holds the code files refunds.ts and rules.ts, and _rusu/ with project.toml, which holds the project’s own rules, and the plan folders. The rusu program stands outside the project and carries two git hooks. The command rusu hooks install writes them into the clone, one before a commit and one after it. Agent a7f2 commits refunds.ts. Before the commit lands, the first hook runs rusu hooks format, which runs the rules of project.toml over the file, such as a formatter. The commit lands, and a7f2 goes on to rules.ts. After the commit, the second hook runs rusu drift check in the background, and the plans are checked against the code that changed. No agent decides to run either hook.';
+  'The hooks of a commit. A project holds the code files refunds.ts and rules.ts, and _rusu/ with project.toml, which holds the project’s own rules, and the plan folders. The rusu program stands outside the project and carries two git hooks. The command rusu hooks install writes them into the clone, one before a commit and one after it. A git hook is not committed, so each clone installs it. Agent a7f2 commits refunds.ts. Before the commit lands, the first hook runs rusu hooks format, which runs the rules of project.toml over the file, such as a formatter. It stops the commit if another agent changes the staging while it runs. The commit lands, and a7f2 goes on to rules.ts. After the commit, the second hook runs rusu drift check in the background, and the plans are checked against the code that changed. It never holds the commit up. No agent decides to run either hook.';
 
 const SUMMARY = 'a git hook runs before and after every commit, whoever makes it';
 
@@ -113,6 +113,23 @@ const AfterCommit = ({ scene }: AfterCommitProps) => (
   </>
 );
 
+interface NotesProps {
+  lines: Line[];
+  anchor: 'start' | 'middle';
+  delay: number;
+  step: number;
+}
+
+const Notes = ({ lines, anchor, delay, step }: NotesProps) => (
+  <Part steps={[step]}>
+    {lines.map(line => (
+      <FigureText key={line.text} {...line.at} kind='note' anchor={anchor} delay={delay}>
+        {line.text}
+      </FigureText>
+    ))}
+  </Part>
+);
+
 const drawingOf = (scene: Scene) => {
   const { hooks, program, commit } = scene;
   const installed = [hooks.before, hooks.after];
@@ -167,8 +184,11 @@ const drawingOf = (scene: Scene) => {
       {commit.toHooks.map((bend, index) => (
         <Flow key={index} {...bend} owner='outside' delay={1500 + index * 150} steps={[INSTALL_STEP]} />
       ))}
+      <Notes lines={program.installNote} anchor='start' delay={600} step={INSTALL_STEP} />
       <CommandChip {...program.format} command={FORMAT} delay={200} steps={[COMMIT_STEP]} />
+      <Notes lines={hooks.beforeNote} anchor='middle' delay={700} step={COMMIT_STEP} />
       <CommandChip {...program.drift} command={DRIFT} delay={200} steps={[AFTER_STEP]} />
+      <Notes lines={hooks.afterNote} anchor='middle' delay={700} step={AFTER_STEP} />
       <StepGate from={COMMIT_STEP}>
         <OnArrival
           actor={COMMITTER}

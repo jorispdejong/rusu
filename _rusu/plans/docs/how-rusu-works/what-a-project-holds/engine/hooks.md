@@ -12,11 +12,13 @@ Both figures share one shape. The hooks stand as blocks in a dotted outline of t
 
 ### The hooks of a session
 
-The project holds the front door `AGENTS.md` in its outline, and `_rusu/` with `PROJECT.md`. The hooks stand below them as session start and every request, over a line named "a session" with the moments start, request 1 and request 2.
+The project holds the front door `AGENTS.md` in its outline, noted "Codex loads it", and `_rusu/` with `PROJECT.md`. The hooks stand below them as session start and every request, over a line named "a session" with the moments start, request 1 and request 2. Under the two hooks, in the same outline, stand `.claude/settings.json` and `.codex/hooks.json`, noted "stated once per tool", because each agent tool looks for its hooks in a file of its own.
 
-The story builds in this order: the project, the hooks with the session, the session-start hook typing `cp AGENTS.md CLAUDE.md` while a copy of the door travels to become `CLAUDE.md`, `a7f2` arriving at the door, the every-request hook typing `echo "read PROJECT.md"` above `PROJECT.md`, and `a7f2` reading `PROJECT.md`. At rest agent after agent takes the same way, and each hook flashes as its agent arrives.
+The story builds in this order: the project, the hooks with the session, the session-start hook typing `cp AGENTS.md CLAUDE.md` while a copy of the door travels to become `CLAUDE.md`, noted "Claude Code loads it", `a7f2` arriving at the door, the every-request hook typing `echo "read PROJECT.md"` above `PROJECT.md`, and `a7f2` reading `PROJECT.md`. At rest agent after agent takes the same way, and each hook flashes as its agent arrives.
 
-The real hook prints a longer reminder. The figure shortens it to fit one line on a phone. That each agent tool states the hooks in a file of its own is said in the text and not drawn.
+So the notes under the two files of the door say why the copy is made: each tool loads one of them, and after the copy both hold the door.
+
+The real hook prints a longer reminder. The figure shortens it to fit one line on a phone. In the wide composition the lines of the moments run up between the two files to their hooks. In the tall composition the files stand one under the other, and the lines end at the outline of the hooks.
 
 ### The hooks of a commit
 
@@ -24,7 +26,7 @@ The project holds `refunds.ts` and `rules.ts`, and `_rusu/` with `project.toml`,
 
 The story builds in this order: the project and the program with its hooks, `rusu hooks install` with the hooks travelling into the outline git hooks, `a7f2` committing `refunds.ts` while the first hook runs `rusu hooks format` and the file is rewritten and checked, and `a7f2` going on to `rules.ts` while the second hook runs `rusu drift check` over the plan folders. What drift is stays for the page that explains it.
 
-The guard of the index against another agent's staging is said in the text and not drawn.
+Three notes carry what the motion cannot. Under `rusu hooks install` stands "a git hook is not committed, so each clone installs it", from the step of the install. Under the hook before a commit stands "stops if another agent changes the staging", from the step of the commit. Under the hook after a commit stands "in the background, never holds it up", from the step after it. The lines of the moments end under the notes, at the outline of the git hooks.
 
 ## Steps
 
