@@ -71,6 +71,7 @@
   :not(pre) > code {
     border-radius: 6px;
     padding: 0.1em 0.35em;
+    overflow-wrap: anywhere;
     background: color-mix(in oklab, var(--color-ink) 6%, transparent);
   }
 
