@@ -98,10 +98,11 @@ The user steers in small steps, after seeing each result. So a page is built and
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
 - [~] [library.md](library.md) -> the conventions a project can take
 - [~] [installation.md](installation.md) -> how Rusu comes into a project, and how a newer version of the engine does
+- [ ] [in-depth.md](in-depth.md) -> the design of the In depth section, which is all a person gets on a page that only leads to the pages below it
 
 # Cursor
 
-Every page has its figures, and no skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root. The page [library.md](library.md) is a first proposal whose structure the user has not settled.
+Every page has its figures, and no skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root. The page [library.md](library.md) is a first proposal whose structure the user has not settled. The design of the In depth section, in [in-depth.md](in-depth.md), waits until the user takes it up.
 
 # Open threads
 
@@ -122,4 +123,3 @@ Every page has its figures, and no skeleton page is left. The figures of the pag
     - A session: the plans of a request are found by a search of coverage and of the text of the plans. Why new work never starts on a stale plan. Why the order of leaving is fixed.
     - The library: the prompts the library keeps. The index names the templates a template adds to. A project keeps no record of a template it took.
     - Installation: `rusu init` refuses a project that has a record, and completes an install that stopped halfway. A session that ends mid-merge leaves the workspace for the next agent. The agent reads both diffs whole before its first edit, and an edit that holds beside the new version is merged without asking.
-- The pages What a project holds, Using it, Maintaining it and Keeping the plans true have prose and a contents list and no figure, so under the rule that the figures carry everything they convey nothing to a person.
