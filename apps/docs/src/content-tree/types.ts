@@ -1,4 +1,4 @@
-export const PARTS = ['main', 'works', 'inside'] as const;
+export const PARTS = ['main', 'works', 'surface'] as const;
 
 export type Part = (typeof PARTS)[number];
 

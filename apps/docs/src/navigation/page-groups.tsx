@@ -31,6 +31,6 @@ export const PageGroups = ({ outlines }: PageGroupsProps) => (
   <>
     <PageTree entries={outlines.main} />
     <PageGroup label='How Rusu Works' entries={outlines.works} />
-    <PageGroup label='Inside Rusu' entries={outlines.inside} />
+    <PageGroup label='The Surface' entries={outlines.surface} />
   </>
 );

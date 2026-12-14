@@ -91,13 +91,13 @@ describe('buildTree', () => {
     expect(() => buildTree(files)).toThrow('/reference/init');
   });
 
-  test('refuses a page without a title in Inside Rusu too', () => {
+  test('refuses a page without a title in How Rusu Works too', () => {
     const files = [
       { path: 'index.md', source: '# Home\n' },
-      { path: '90-inside/index.md', source: 'Figures.\n' },
+      { path: '80-how-rusu-works/index.md', source: 'Figures.\n' },
     ];
 
-    expect(() => buildTree(files)).toThrow('90-inside/index.md');
+    expect(() => buildTree(files)).toThrow('80-how-rusu-works/index.md');
   });
 
   test('refuses two files that make one page', () => {
@@ -117,17 +117,16 @@ const PARTED_FILES = [
   { path: '02-reference/index.md', source: '# Reference\n' },
   { path: '02-reference/01-init.md', source: '# Init\n' },
   { path: '80-how-rusu-works/index.md', source: '# How Rusu works\n' },
-  { path: '80-how-rusu-works/01-a-plan.md', source: '# A plan\n' },
-  { path: '90-inside/index.md', source: '# Inside Rusu\n' },
-  { path: '90-inside/01-planning/index.md', source: '# Planning\n' },
-  { path: '90-inside/01-planning/01-session.md', source: '# Session\n' },
-  { path: '90-inside/02-install.md', source: '# The install\n' },
+  { path: '80-how-rusu-works/01-planning/index.md', source: '# Planning\n' },
+  { path: '80-how-rusu-works/01-planning/01-session.md', source: '# Session\n' },
+  { path: '80-how-rusu-works/02-installation.md', source: '# Installation\n' },
+  { path: '90-changelog.md', source: '# Changelog\n' },
 ];
 
 const routesOf = (refs: Array<{ route: string } | null>) => refs.map(ref => ref?.route ?? null);
 
 describe('the parts of the docs', () => {
-  test('puts the pages at /inside and under it in Inside Rusu, and every other page in the main part', () => {
+  test('puts the pages at /how-rusu-works and under it in How Rusu Works, and every other page in the main part', () => {
     const tree = buildTree(PARTED_FILES);
 
     expect(tree.pages.map(page => [page.route, page.part])).toEqual([
@@ -136,48 +135,57 @@ describe('the parts of the docs', () => {
       ['/reference', 'main'],
       ['/reference/init', 'main'],
       ['/how-rusu-works', 'works'],
-      ['/how-rusu-works/a-plan', 'works'],
-      ['/inside', 'inside'],
-      ['/inside/planning', 'inside'],
-      ['/inside/planning/session', 'inside'],
-      ['/inside/install', 'inside'],
+      ['/how-rusu-works/planning', 'works'],
+      ['/how-rusu-works/planning/session', 'works'],
+      ['/how-rusu-works/installation', 'works'],
+      ['/changelog', 'main'],
     ]);
   });
 
-  test('keeps a main page whose name only starts with inside in the main part', () => {
+  test('keeps a main page whose name only starts with the name of a part in the main part', () => {
     const tree = buildTree([
       { path: 'index.md', source: '# Home\n' },
-      { path: '01-insider.md', source: '# Insider\n' },
+      { path: '01-how-rusu-workshop.md', source: '# Workshop\n' },
     ]);
 
-    expect(tree.byRoute.get('/insider')?.part).toBe('main');
+    expect(tree.byRoute.get('/how-rusu-workshop')?.part).toBe('main');
   });
 
-  test('never leads from the last main page into Inside Rusu', () => {
+  test('never leads from a main page into How Rusu Works', () => {
     const tree = buildTree(PARTED_FILES);
-    const lastMain = tree.byRoute.get('/reference/init');
-    if (!lastMain) throw new Error('missing page');
+    const lastBefore = tree.byRoute.get('/reference/init');
+    const firstAfter = tree.byRoute.get('/changelog');
+    if (!lastBefore || !firstAfter) throw new Error('missing page');
 
-    expect(routesOf(Object.values(neighboursOf(tree, lastMain)))).toEqual(['/reference', null]);
+    expect(routesOf(Object.values(neighboursOf(tree, lastBefore)))).toEqual(['/reference', '/changelog']);
+    expect(routesOf(Object.values(neighboursOf(tree, firstAfter)))).toEqual(['/reference/init', null]);
   });
 
-  test('never leads from the first page of Inside Rusu back to a main page', () => {
+  test('never leads from the first page of How Rusu Works back to a main page', () => {
     const tree = buildTree(PARTED_FILES);
-    const inside = tree.byRoute.get('/inside');
-    if (!inside) throw new Error('missing page');
+    const top = tree.byRoute.get('/how-rusu-works');
+    if (!top) throw new Error('missing page');
 
-    expect(routesOf(Object.values(neighboursOf(tree, inside)))).toEqual([null, '/inside/planning']);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/how-rusu-works/planning']);
   });
 
-  test('walks Inside Rusu depth first', () => {
+  test('walks How Rusu Works depth first', () => {
     const tree = buildTree(PARTED_FILES);
-    const session = tree.byRoute.get('/inside/planning/session');
+    const session = tree.byRoute.get('/how-rusu-works/planning/session');
     if (!session) throw new Error('missing page');
 
     expect(neighboursOf(tree, session)).toEqual({
-      previous: { title: 'Planning', route: '/inside/planning' },
-      next: { title: 'The install', route: '/inside/install' },
+      previous: { title: 'Planning', route: '/how-rusu-works/planning' },
+      next: { title: 'Installation', route: '/how-rusu-works/installation' },
     });
+  });
+
+  test('never leads from the last page of How Rusu Works on to a main page', () => {
+    const tree = buildTree(PARTED_FILES);
+    const last = tree.byRoute.get('/how-rusu-works/installation');
+    if (!last) throw new Error('missing page');
+
+    expect(routesOf(Object.values(neighboursOf(tree, last)))).toEqual(['/how-rusu-works/planning/session', null]);
   });
 
   test('outlines each part as its top page followed by the children of that page', () => {
@@ -190,36 +198,39 @@ describe('the parts of the docs', () => {
           route: '/reference',
           children: [{ title: 'Init', route: '/reference/init', children: [] }],
         },
+        { title: 'Changelog', route: '/changelog', children: [] },
       ],
       works: [
         { title: 'Overview', route: '/how-rusu-works', children: [] },
-        { title: 'A plan', route: '/how-rusu-works/a-plan', children: [] },
-      ],
-      inside: [
-        { title: 'Overview', route: '/inside', children: [] },
         {
           title: 'Planning',
-          route: '/inside/planning',
-          children: [{ title: 'Session', route: '/inside/planning/session', children: [] }],
+          route: '/how-rusu-works/planning',
+          children: [{ title: 'Session', route: '/how-rusu-works/planning/session', children: [] }],
         },
-        { title: 'The install', route: '/inside/install', children: [] },
+        { title: 'Installation', route: '/how-rusu-works/installation', children: [] },
       ],
+      surface: [],
     });
   });
 
-  test('outlines no Inside Rusu while the docs hold no page at /inside', () => {
-    expect(outlinesOf(buildTree(FILES)).inside).toEqual([]);
+  test('puts the pages at /the-surface and under it in The Surface, outlined on their own', () => {
+    const tree = buildTree([
+      ...PARTED_FILES,
+      { path: '85-the-surface/index.md', source: '# The Surface\n' },
+      { path: '85-the-surface/01-items.md', source: '# Items\n' },
+    ]);
+    const top = tree.byRoute.get('/the-surface');
+    if (!top) throw new Error('missing page');
+
+    expect(tree.byRoute.get('/the-surface/items')?.part).toBe('surface');
+    expect(outlinesOf(tree).surface).toEqual([
+      { title: 'Overview', route: '/the-surface', children: [] },
+      { title: 'Items', route: '/the-surface/items', children: [] },
+    ]);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/the-surface/items']);
   });
 
   test('outlines no How Rusu Works while the docs hold no page at /how-rusu-works', () => {
     expect(outlinesOf(buildTree(FILES)).works).toEqual([]);
-  });
-
-  test('keeps previous and next of How Rusu Works inside it', () => {
-    const tree = buildTree(PARTED_FILES);
-    const last = tree.byRoute.get('/how-rusu-works/a-plan');
-    if (!last) throw new Error('missing page');
-
-    expect(routesOf(Object.values(neighboursOf(tree, last)))).toEqual(['/how-rusu-works', null]);
   });
 });

@@ -2,13 +2,13 @@
 
 This guide holds the character of `apps/docs`, the site at `docs.rusu.app`. It describes what makes a page of the docs right, so it stays true when a single part is redesigned. Read [paper.md](paper.md) for how a change is designed, and [workspace.md](workspace.md) for how colour and type reach the code.
 
-The docs have two readers, and each has its own kind of page. The main pages are written mainly for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". They say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. Two secondary parts of the docs are written for a person, and teach through figures. How Rusu Works teaches a person who knows nothing, from the whole picture down. Inside Rusu shows how each part of Rusu works inside. An agent reads a figure poorly, so no main page depends on one.
+The docs have two readers, and each has its own kind of page. The main pages are written mainly for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". They say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. Two secondary parts of the docs are written for a person, through figures. How Rusu Works teaches a person who knows nothing, from the whole picture down. The Surface is where the user works out an idea that is not part of Rusu yet. An agent reads a figure poorly, so no main page depends on one.
 
 The docs share the brand, the tokens and the header with [the website](website-ui.md). The main pages read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
 
 ## What is settled and what is not
 
-The main pages are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what the docs say is held by the plans under [docs/](../plans/docs/README.md). How Rusu Works is held by the plans under [how-rusu-works/](../plans/docs/how-rusu-works/README.md), and Inside Rusu by those under [inside/](../plans/docs/inside/README.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
+The main pages are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what the docs say is held by the plans under [docs/](../plans/docs/README.md). How Rusu Works is held by the plans under [how-rusu-works/](../plans/docs/how-rusu-works/README.md), and The Surface by [the-surface.md](../plans/docs/the-surface.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
 
 ## Principles
 
@@ -30,10 +30,10 @@ The main pages are a skeleton with placeholder content. Their structure is settl
 
 A page answers three questions at all times: what the docs hold, where this page stands in them, and where the reader is inside the page.
 
-- The tree of pages stands beside the content, and marks the current page. Below the main pages, How Rusu Works and then Inside Rusu each stand in it as a labelled group. The first page of a group is listed as "Overview", so the label of the group never stands above an entry with the same words.
+- The tree of pages stands beside the content, and marks the current page. Below the main pages, How Rusu Works and then The Surface each stand in it as a labelled group. The first page of a group is listed as "Overview", so the label of the group never stands above an entry with the same words.
 - An outline of the page's sections follows the reader of a main page on a wide screen, and marks the section being read. A page for a person has no outline, so its figures span the main area.
 - A page below the top names its parent above its title, as a link.
-- Every page ends with the previous and the next page in reading order. They stay inside their part, so they never lead from the main pages, How Rusu Works or Inside Rusu into another of the three.
+- Every page ends with the previous and the next page in reading order. They stay inside their part, so they never lead from the main pages, How Rusu Works or The Surface into another of the three.
 - Each rail scrolls on its own, so a long tree never pushes the content away.
 
 ## Reading
@@ -76,14 +76,14 @@ The docs speak plainly, to a reader who wants to act. A sentence states one fact
 
 ## The pages for a person
 
-How Rusu Works lives at `/how-rusu-works` and Inside Rusu at `/inside`. Both are made of pages that educate a person about how Rusu works. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
+How Rusu Works lives at `/how-rusu-works` and The Surface at `/the-surface`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
 
 ### The page
 
 - **A page for a person is a Markdown file and figures in code.** The Markdown holds the title, one heading per figure and a short plain account of what the figure shows. It holds no markup for a figure. So an agent at the `.md` address gets text it can read.
 - **A figure stands between the heading it belongs to and the account under that heading.**
 - **A page for a person keeps the header, the tree of pages, the parent link, the title, and previous and next.** It has no outline beside it, and no control that hands out the Markdown. Its prose keeps the narrow column, and a figure spans the full width of the main area.
-- **What a page says, and how the pages read as one section, is held by the plans of its section,** [how-rusu-works/](../plans/docs/how-rusu-works/README.md) or [the pages of Inside Rusu](../plans/docs/inside/pages/README.md). Read it, and the plan of the page, before you work on a page.
+- **What a page says, and how the pages read as one section, is held by the plans of its section,** [how-rusu-works/](../plans/docs/how-rusu-works/README.md) or [the-surface.md](../plans/docs/the-surface.md). Read it, and the plan of the page, before you work on a page.
 
 ### The figure
 
@@ -101,7 +101,7 @@ How Rusu Works lives at `/how-rusu-works` and Inside Rusu at `/inside`. Both are
 - **What lies outside the project is drawn in dashed ink.**
 - **Form is state.** A wrong or removed thing is struck through and faded, in ink. No red stands in a figure.
 - **A figure shows Rusu at work once.** It holds no pair of a project without Rusu and with it, as the `MEMORY.md` of the website holds for the website. A contrast is drawn only where the manual being explained argues by it. A path of steps that ends at the first case nobody foresaw, beside a described world that does not, is the lesson of "a manual is a box". A squash that loses a stamped commit, or a copied fact that goes stale, is how a manual argues from what goes wrong.
-- **A recurring thing has one drawing.** An agent, a file, a plan tree and every other thing that recurs is drawn by the kit of [figure-kit.md](../plans/docs/inside/figure-kit.md). A figure never draws its own version.
+- **A recurring thing has one drawing.** An agent, a file, a plan tree and every other thing that recurs is drawn by the kit of [figure-kit.md](../plans/docs/site/figure-kit.md). A figure never draws its own version.
 - **A figure uses the brand tokens only, and follows the theme switch.** No token is added for a figure.
 
 ### Motion
@@ -117,9 +117,9 @@ How Rusu Works lives at `/how-rusu-works` and Inside Rusu at `/inside`. Both are
 - **Structure keeps its place once it is drawn.** What moves at rest is an agent, the light, the content that repeats the lesson, and a mark of the brand that drifts as it does on the website.
 - **A figure plays only while it is in view,** and pauses when it leaves.
 - **The easings and durations are those of the website,** shared through `packages/ui` and never copied.
-- **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons. Figures in turns and figures in a story have no rail under them, because their turn or their timeline takes its place, as [figure-kit.md](../plans/docs/inside/figure-kit.md) holds.
-- **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too. A figure may hide its narrated line, and a screen reader still hears it. The figures of How Rusu Works hide it, because the user said "in all this time I have not looked at a single sentence. And a user will not either".
-- **The stage, the step rail and the narrated line are part of the kit** of [figure-kit.md](../plans/docs/inside/figure-kit.md), and a figure never builds its own.
+- **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons. Figures in turns and figures in a story have no rail under them, because their turn or their timeline takes its place, as [figure-kit.md](../plans/docs/site/figure-kit.md) holds.
+- **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too. A figure may hide its narrated line, and a screen reader still hears it. The figures of How Rusu Works and of The Surface hide it, because the user said "in all this time I have not looked at a single sentence. And a user will not either".
+- **The stage, the step rail and the narrated line are part of the kit** of [figure-kit.md](../plans/docs/site/figure-kit.md), and a figure never builds its own.
 - **A page may open with one larger living moment,** at the bar of the hero of the website. Everything exact stays a figure in SVG.
 
 ### Reading a figure

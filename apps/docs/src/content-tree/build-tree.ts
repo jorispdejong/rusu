@@ -7,7 +7,7 @@ const TITLE_LINE = /^# (.+)(?:\n|$)/;
 const ROOT_ROUTE = '/';
 const PART_BY_TOP_SLUG = new Map<string, Part>([
   ['how-rusu-works', 'works'],
-  ['inside', 'inside'],
+  ['the-surface', 'surface'],
 ]);
 const GROUP_TOP_TITLE = 'Overview';
 const BYTE_ORDER_MARK = /^\uFEFF/;
@@ -92,7 +92,7 @@ export function outlinesOf(tree: DocTree): PartOutlines {
   return {
     main: partOutline(tree.root, 'main', tree.root.title),
     works: groupOutline(tree, 'works'),
-    inside: groupOutline(tree, 'inside'),
+    surface: groupOutline(tree, 'surface'),
   };
 }
 

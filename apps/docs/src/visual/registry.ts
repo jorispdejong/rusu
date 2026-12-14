@@ -24,6 +24,7 @@ import { PLAN_FOLDERS_FIGURES } from './pages/how-rusu-works/what-a-project-hold
 import { CONVENTIONS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/figures';
 import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/project-instructions/figures';
 import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/user-instructions/figures';
+import { THE_SURFACE_FIGURES } from './pages/the-surface/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -55,6 +56,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/how-rusu-works/a-session': SESSION_PAGE_FIGURES,
   '/how-rusu-works/library': LIBRARY_PAGE_FIGURES,
   '/how-rusu-works/installation': INSTALLATION_PAGE_FIGURES,
+  '/the-surface': THE_SURFACE_FIGURES,
 };
 
 export function figuresOf(route: string): PageFigures | null {
