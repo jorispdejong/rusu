@@ -1,12 +1,12 @@
-# Git
+# Sharing the project
 
 ## What & why
 
-The page A session follows one agent. In a real project several agents work at once, in one working tree and one history, and one agent can lose the work of another or break the stamps the plans rely on. This plan holds the page at `/how-rusu-works/plan-folders/git`, from `content/80-how-rusu-works/01-plan-folders/06-git.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md` under Working with git, with `git/WORKFLOW.md` and `git/MERGE.md`. A single session is held by [session.md](session.md), and the stamp by [plans-bound-to-code.md](plans-bound-to-code.md). The page of Inside Rusu held by [git.md](../../inside/pages/git.md) is an example to draw from.
+The pages before this one show one agent at work at a time. In a real project several agents work at once, in one working tree and one history, and one agent can lose the work of another or break the stamps the plans rely on. This plan holds the page at `/how-rusu-works/maintaining-it/sharing-the-project`, from `content/80-how-rusu-works/03-maintaining-it/04-sharing-the-project.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md` under Working with git, with `git/WORKFLOW.md` and `git/MERGE.md`. The stamp is held by [when-the-code-changes.md](keeping-the-plans-true/when-the-code-changes.md), and a single session by [a-session.md](../a-session.md). The page of Inside Rusu held by [git.md](../../inside/pages/git.md) is an example to draw from.
 
 ## Approach
 
-The page shows several agents working on the example at once. Its reader knows the terms of the pages before it: a plan, the tree, a plan folder, a plan file, the root `README.md`, the code that follows the split, the sections of a README, the markers, the cursor, the timeless present, a memory entry, a question, the history and a commit, coverage, the stamp, drift, `DRIFT.md`, reconciling, and a session that ends with a commit and the stamp last. The rules on stamps are drawn as following from the stamp, which the reader met on the page Plans bound to code.
+The page shows several agents working on the example at once. Its reader knows the terms of the pages before it: a plan, the tree, a plan folder, a plan file, the root `README.md`, the code that follows the split, the sections of a README, the markers, the cursor, the timeless present, a memory entry, a question, the history and a commit, coverage, the stamp, drift, `DRIFT.md` and reconciling. The rules on stamps are drawn as following from the stamp, which the reader met on the page When the code changes.
 
 The page has four figures, each under a heading of its own, each one step deeper. Every figure sets the project and the plan folders side by side, the project on the left, with the history across the full width below them as a rail labelled `main`. The phone composition stacks the three.
 

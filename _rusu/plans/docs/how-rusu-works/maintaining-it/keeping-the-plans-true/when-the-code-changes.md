@@ -1,8 +1,8 @@
-# Plans bound to code
+# When the code changes
 
 ## What & why
 
-The pages before this one show what a plan holds and that it states what is true now. A plan that describes code goes wrong the moment its code changes, and a wrong plan reads exactly like a right one. The engine calls this the central danger of the whole system. This plan holds the page at `/how-rusu-works/plan-folders/plans-bound-to-code`, from `content/80-how-rusu-works/01-plan-folders/04-plans-bound-to-code.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `coverage.json` and The `DRIFT.md`, with `CODE_BINDING.md`, `SYNC.md` and `drift/CODE.md`. What a session does with drift is held by [session.md](session.md), and the rules of git by [git.md](git.md). The page of Inside Rusu held by [recursive-planning.md](../../inside/pages/recursive-planning.md) is an example to draw from.
+The pages before this one show what a plan holds and that it states what is true now. A plan that describes code goes wrong the moment its code changes, and a wrong plan reads exactly like a right one. The engine calls this the central danger of the whole system. This plan holds the page at `/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes`, from `content/80-how-rusu-works/03-maintaining-it/01-keeping-the-plans-true/03-when-the-code-changes.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `coverage.json` and The `DRIFT.md`, with `CODE_BINDING.md`, `SYNC.md` and `drift/CODE.md`. What a session does with drift is held by [a-session.md](../../a-session.md), and the rules of git by [sharing-the-project.md](../sharing-the-project.md). The page of Inside Rusu held by [recursive-planning.md](../../../inside/pages/recursive-planning.md) is an example to draw from.
 
 ## Approach
 
@@ -12,7 +12,7 @@ The history of the project first appears on this page, as a rail of commits unde
 
 The page has three figures, each under a heading of its own. The user asked for "the first figure to convey that plans and code are bound through coverage, which is tied to Git", and for the second to merge a plan going stale, coverage, drift and reconciling "into a single story of a figure". The third, A file no plan covers, stays only because it continues the second without breaking its flow: the user said "if it's not easily possible, or if it breaks the flow, it's better not to add it." It starts from the state in which the second figure ends, with the same scene and the same history, and adds one thing the second does not show, a file that no plan covers yet.
 
-The figures hide their narrated line. They name nothing the pages A session and Git explain, such as the order of a session, a branch or a merge.
+The figures hide their narrated line. They name nothing the pages Sharing the project and A session explain, such as the order of a session, a branch or a merge.
 
 ### The scene every figure shares
 
@@ -75,6 +75,7 @@ At rest the code keeps changing, the flag keeps reaching the plan, and an agent 
 
 - [x] Build the page as three figures: bound through coverage, a change reaches the plan, and a file no plan covers.
 - [x] Draw the figure Bound through coverage as the links from plan files to code files.
+
 ## Open threads
 
-- The figures have no board in Paper. Whether they get one before the user reviews them is open.
+No open threads yet.

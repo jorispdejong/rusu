@@ -2,7 +2,7 @@
 
 ## What & why
 
-A person who opens How Rusu Works knows nothing of Rusu yet. Before any part, they need the whole picture one level deep: what Rusu is in a project, how the project grows as agents work in it, and how it all stays true. This plan holds the page at `/how-rusu-works`, from `content/80-how-rusu-works/index.md`. The manuals it explains are `engine/root/AGENTS.md`, `engine/docs/SELF_MAINTENANCE.md` and `engine/docs/plans/INSTRUCTIONS.md`. What lies deeper is held by the pages below it in the tree of the [README](README.md).
+A person who opens How Rusu Works knows nothing of Rusu yet. Before any part, they need the whole picture one level deep: what Rusu is in a project, how the project grows as agents work in it, and how it all stays true. This plan holds the page at `/how-rusu-works`, from `content/80-how-rusu-works/index.md`, with its figures at the top of `src/visual/pages/how-rusu-works/`. The manuals it explains are `engine/root/AGENTS.md`, `engine/docs/SELF_MAINTENANCE.md` and `engine/docs/plans/INSTRUCTIONS.md`. What lies deeper is held by the pages below it in the tree of the [README](README.md).
 
 ## Approach
 
@@ -23,7 +23,7 @@ The figure is short enough to sit well within the height of a large screen. The 
 
 The phone composition is short as well, and its lines to the outside never loop around the project. The outside stands as a band above the project, so each line runs straight up from its block. Inside the project `_rusu/` comes first, with the stack of blocks above the plan folders. `AGENTS.md` and then the project's own work follow below the folder, and self-maintenance stands below the project. On the phone the outside tools and the manual are drawn as chips instead of file cards.
 
-The first figure is the only figure of the page. The user called it "refined and finalized". Below it stands the contents list of the pages one level deeper, under the heading In depth, one entry for each part of the figure: Plan folders, The instructions, The outside and Self-maintenance. Each entry links its page with a short line of what it covers, and a skeleton page is listed like any other, as the [README](README.md) holds.
+The first figure is the only figure of the page. The user called it "refined and finalized". Below it stands the contents list of the pages one level deeper, under the heading In depth, in the order of the tree of the [README](README.md): What a project holds, Using it, Maintaining it, A session, The library and Installation. Each entry links its page with a short line of what it covers, and a skeleton page is listed like any other.
 
 The plan tree and the parts of the example come from one module shared by every figure of the section, so the names, the nesting and the labels stay the same on every page.
 

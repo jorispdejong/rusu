@@ -10,7 +10,7 @@ How Rusu Works is also where the user, who maintains Rusu, brainstorms and draws
 
 How Rusu Works is a part of the docs at `/how-rusu-works`, from `apps/docs/content/80-how-rusu-works/`. The tree of pages shows it as its own labelled group above Inside Rusu, and previous and next stay inside it, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold.
 
-A page of How Rusu Works is a visual page, as [visual-page.md](../inside/visual-page.md) holds. Its figures are built from [figure-kit.md](../inside/figure-kit.md) and are held to the bar of Inside Rusu. They live in `src/visual/pages/how-rusu-works/`, in a folder that follows the address of the page below `/how-rusu-works`, such as `plan-folders/session/`. Those of the first page stand at the top of that folder. A page is a design of Rusu. Generally the designs are ahead, and the engine follows immediately behind. Where a page and the engine say different things, either may be brought in line or neither, because the two "will not be far apart anyway", as the user said. The pages of Inside Rusu are the examples a page draws from.
+A page of How Rusu Works is a visual page, as [visual-page.md](../inside/visual-page.md) holds. Its figures are built from [figure-kit.md](../inside/figure-kit.md) and are held to the bar of Inside Rusu. They live in `src/visual/pages/how-rusu-works/`, in a folder that follows the address of the page below `/how-rusu-works`, such as `using-it/where-to-start/`. Those of the first page stand at the top of that folder. A figure is designed directly in its code in `apps/docs`, and never in Paper, not even as a first board. The user said "the system design UI should NOT go through paper, ever! It should always be done directly in docs/ because it's mainly system design, not UI design." A page is a design of Rusu. Generally the designs are ahead, and the engine follows immediately behind. Where a page and the engine say different things, either may be brought in line or neither, because the two "will not be far apart anyway", as the user said. The pages of Inside Rusu are the examples a page draws from.
 
 The figures carry a page, and the text under them is short. The user said the section "is for humans", that "users don't read any text", and that "Text is for agents, and structure, visualizations, and other aesthetically pleasing things are for humans". So whatever a page means to teach a person is shown in a figure, and the prose of a page is the account an agent reads.
 
@@ -23,13 +23,45 @@ The section explains Rusu by progressive disclosure, to a reader who knows nothi
 - **Each page assumes only the pages before it in reading order and adds one level.** A thing is named only after the reader has seen why it is needed.
 - **A term is introduced once, where it is first needed, and is used the same way after.**
 
-The tree has these pages.
+### The two roles of an agent
 
-- `/how-rusu-works`, the first page, held by [overview.md](overview.md).
-  - `/how-rusu-works/plan-folders`, held by [plan-folders/](plan-folders/README.md), which shows recursive planning whole, with A plan, What is true now, Memory and questions, Plans bound to code, A session and Git below it.
-  - `/how-rusu-works/instructions`, held by [instructions.md](instructions.md).
-  - `/how-rusu-works/outside`, held by [outside.md](outside.md).
-  - `/how-rusu-works/self-maintenance`, held by [self-maintenance.md](self-maintenance.md).
+The tree is cut by the two roles of an agent. The front door tells every agent that it is both the user of `_rusu/` and its maintainer. So the section first names what a project holds, then shows an agent using it, then shows an agent maintaining it. The user chose this cut over a cut by parts, by the life of a project and by what Rusu guarantees, and said of it "This looks a little bit better already."
+
+- **What a project holds** names the components. The user said "we could add all the components so that means the engine (manuals, hooks, commands), the project instructions, the user instructions, the plan folders, and optionally conventions." A page of a component is a still picture: what the component is, what it holds and who it is for.
+- **Using it** shows what an agent reads. Its pages are flows across components the reader already knows. The user named them "Where to start", "Where to work" and "How to work". The user said a flow such as "the flow of instructions going through the front door, the engine, and the project and user instructions" was hard to fit under any one component.
+- **Maintaining it** shows what an agent writes, and how it stays true.
+- **A session** stands at the root of the section, as one run in which an agent does both. The user said the page "should be a root page".
+- **The library** stands at the root. The user said "the library should get its own main page", and "it's definitely something that lives outside of all the other pages". How it is structured is not settled.
+- **Installation** stands at the root. The user said "installing and upgrading Rusu should get its own page", and named it Installation.
+
+Memory and Questions are two pages. The user said "the memory is just to write down landmines of things for the subsequent agents to avoid", and that questions are "the boundary between the agent and the user outside the chat", "a way for the agents to continue their work without being blocked by anything", "an asynchronous channel". So Memory stands under Keeping the plans true, and Questions stands directly under Maintaining it.
+
+The tools outside a project have no page of their own. A tool that a convention requires is told on Conventions, and a tool that one user has on The user instructions.
+
+The tree has these pages, each under `/how-rusu-works`. A folder of `content/80-how-rusu-works/` carries the last part of the address of its page behind a number, such as `01-what-a-project-holds/`.
+
+- `/`, the first page, held by [overview.md](overview.md).
+- `/what-a-project-holds`, held by [what-a-project-holds/](what-a-project-holds/README.md).
+  - `/engine`, with `/manuals`, `/hooks` and `/commands` below it, held by [engine/](what-a-project-holds/engine/README.md).
+  - `/plan-folders`, with `/a-plan` below it, held by [plan-folders/](what-a-project-holds/plan-folders/README.md).
+  - `/project-instructions`, with `/conventions` below it, held by [project-instructions/](what-a-project-holds/project-instructions/README.md).
+  - `/user-instructions`, held by [user-instructions.md](what-a-project-holds/user-instructions.md).
+- `/using-it`, held by [using-it/](using-it/README.md).
+  - `/where-to-start`, held by [where-to-start.md](using-it/where-to-start.md).
+  - `/where-to-work`, held by [where-to-work.md](using-it/where-to-work.md).
+  - `/how-to-work`, held by [how-to-work.md](using-it/how-to-work.md).
+- `/maintaining-it`, held by [maintaining-it/](maintaining-it/README.md).
+  - `/keeping-the-plans-true`, with `/what-is-true-now`, `/memory` and `/when-the-code-changes` below it, held by [keeping-the-plans-true/](maintaining-it/keeping-the-plans-true/README.md).
+  - `/keeping-the-instructions-true`, with `/how-to-write-instructions` below it, held by [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md).
+  - `/questions`, held by [questions.md](maintaining-it/questions.md).
+  - `/sharing-the-project`, held by [sharing-the-project.md](maintaining-it/sharing-the-project.md).
+- `/a-session`, held by [a-session.md](a-session.md).
+- `/library`, held by [library.md](library.md).
+- `/installation`, held by [installation.md](installation.md).
+
+A page that only leads to the pages below it, such as What a project holds, is held by the README of its plan folder. A page with figures of its own that also has pages below it is held by the `overview.md` of its plan folder.
+
+Every page has a list of figures of its own in the folder of its address, empty while the page has none, and each list is entered in `src/visual/registry.ts`. So a page gains a figure without a change outside its own folder.
 
 A page whose figures are not built yet is a skeleton page. It has its title and one or two sentences that say what it covers, and no figure. A skeleton page stands in the tree and in the contents list of its parent, so the tree can be built on.
 
@@ -41,6 +73,8 @@ The user asked for every page to follow how they steered the first figure. These
 - **A figure tells one story.** The figures of a page form one storyline, each a step deeper than the one before it. They are never a set of standalone figures that each explain a part.
 - **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it. On the first page a design convention needs paper.design, and that is how the outside enters.
 - **The example is a real, nested project, and the same on every page.** It is `website/` with sign-in and account, and `payments/` with refunds, under the same names. A figure takes it from the module shared by every figure of the section, as [overview.md](overview.md) holds. The user wants to show "that Rusu is not for small dummy projects, but for any kind of real world large highly nested projects".
+- **The agents keep their names from page to page.** The working agent is `a7f2`, a second agent at the same time is `3c9e`, and a later agent is `e41b`.
+- **The history is a rail of commits under the project.** It first appears on When the code changes, and the pages after it start from it.
 - **No narrated sentence stands in or under a figure.** The prose of a page is short, and is there for an agent.
 - **Every concept gets a box of its own.** A group is marked by a dotted outline, with a colour and a label that says whose it is.
 - **A block is flat,** with no shadow and no bottom edge, as the user asked for "everything to be flat". Things that stack are drawn as building blocks, the base at the bottom.
@@ -57,15 +91,17 @@ The user steers in small steps, after seeing each result. So a page is built and
 # Plans
 
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
-- [~] [plan-folders/](plan-folders/README.md) -> the page Plan folders, which shows recursive planning whole, and its pages on the parts of recursive planning, a session and git
-- [~] [instructions.md](instructions.md) -> the page on the instructions
-- [~] [outside.md](outside.md) -> the page on the tools outside the project
-- [~] [self-maintenance.md](self-maintenance.md) -> the page on self-maintenance
+- [~] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions
+- [~] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work
+- [~] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, questions, and sharing the project
+- [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
+- [~] [library.md](library.md) -> the conventions a project can take
+- [~] [installation.md](installation.md) -> how Rusu comes into a project, and how a newer version of the engine does
 
 # Cursor
 
-The pages of [plan-folders/](plan-folders/README.md) are built anew from their plans. What the figures of [instructions.md](instructions.md), [outside.md](outside.md) and [self-maintenance.md](self-maintenance.md) show is TBD.
+The figures of [engine/](what-a-project-holds/engine/README.md), [user-instructions.md](what-a-project-holds/user-instructions.md) and [where-to-start.md](using-it/where-to-start.md) wait for the user's review. The skeleton pages need their figures next, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root.
 
 # Open threads
 
-No open threads yet.
+- The user said "the plan folders live inside the project". The figures of A plan, of the pages under Keeping the plans true, of Questions and of Sharing the project draw them as a box beside the project, outside it.

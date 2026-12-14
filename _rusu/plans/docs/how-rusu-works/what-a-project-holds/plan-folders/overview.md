@@ -2,19 +2,18 @@
 
 ## What & why
 
-A reader who comes from the first page has seen the plan folders as a tree that grows beside the project. They do not yet know why the plans form a tree, how the tree relates to the code, or how an agent uses it. This plan holds the page at `/how-rusu-works/plan-folders`, from `content/80-how-rusu-works/01-plan-folders/index.md`, which shows recursive planning whole. The manual it explains is `engine/docs/plans/INSTRUCTIONS.md`, at its highest level, under What a plan is, Information at different altitudes and Navigation. Each part in depth is held by the plan of its own page, listed in the [README](README.md).
+A reader who comes from the first page has seen the plan folders as a tree that grows beside the project. They do not yet know why the plans form a tree, or how the tree relates to the code. This plan holds the page at `/how-rusu-works/what-a-project-holds/plan-folders`, from `content/80-how-rusu-works/01-what-a-project-holds/02-plan-folders/index.md`. The manual it explains is `engine/docs/plans/INSTRUCTIONS.md`, at its highest level, under What a plan is and Information at different altitudes. One plan close up is held by [a-plan.md](a-plan.md), and how an agent reads down the tree by [where-to-work.md](../../using-it/where-to-work.md).
 
 ## Approach
 
-The page tells why the plan folders exist, what they are, what they give an agent and what follows from them. Its reader knows only the first page: a project, `_rusu/`, the plan folders as a tree beside the project, and agents that arrive knowing nothing. Its prose opens on the problem in one sentence: an agent arrives knowing nothing about the part of the project it is asked to work on.
+The page tells why the plan folders exist, what they are and what follows from them. Its reader knows the pages before it: a project, `_rusu/`, the plan folders as a tree beside the project, the engine, and agents that arrive knowing nothing. Its prose opens on the problem in one sentence: an agent arrives knowing nothing about the part of the project it is asked to work on.
 
-The page has five headings, in this order.
+The page has four headings, in this order.
 
 1. **Why plan folders exist.** The needs, as four small figures that play in turns.
 2. **What the plan folders are.** The thing, as one overview figure. The user asked for it: "now they know why the plan folders are necessary, and here is what it is."
-3. **One path down.** What the plan folders give an agent, on the same picture as the overview.
-4. **The code and the split shape each other.** A consequence of the plan folders, which the user added: they force the agents "to think about the structure of the both the project and the code", so the code is written in modules, and the code structure follows the plan folders structure.
-5. **In depth.** The pages below, grouped under the four needs.
+3. **The code and the split shape each other.** A consequence of the plan folders, which the user added: they force the agents "to think about the structure of the both the project and the code", so the code is written in modules, and the code structure follows the plan folders structure.
+4. **In depth.** The page below, and where the plan folders are shown at work.
 
 Every figure after the first four draws one project that holds everything: its own work and, beside it, the plan folders. The user said "the plan folders live inside the project", and asked to "put the plan folders next to those parts of the project, all inside a project". In these figures a plan is named by its file, so the tree reads `README.md`, `website/` with `sign-in.md` and `account.md`, and `payments/` with `refunds.md`.
 
@@ -22,7 +21,7 @@ A plan and the part of the project it holds light up together, as a ring in `cya
 
 ### Why plan folders exist
 
-The plan folders are explained through their needs. The user asked for the transformation they went through to be shown, so that "the plan folders overview will be explained through its need", and then asked to "split the figure into 4 subfigures and place them in a 2x2 grid", each taking "a part of the whole idea". So four separate figures stand under this heading, in the figures in turns of [figure-kit.md](../../inside/figure-kit.md). Each is composed for its one message alone, not as a slice of a shared scene, because the user asked that each "convey their own message clearly". The four are these, in the user's order.
+The plan folders are explained through their needs. The user asked for the transformation they went through to be shown, so that "the plan folders overview will be explained through its need", and then asked to "split the figure into 4 subfigures and place them in a 2x2 grid", each taking "a part of the whole idea". So four separate figures stand under this heading, in the figures in turns of [figure-kit.md](../../../inside/figure-kit.md). Each is composed for its one message alone, not as a slice of a shared scene, because the user asked that each "convey their own message clearly". The four are these, in the user's order.
 
 - **A place to plan.** Every agent needs a place to think a problem through, one that outlives its session. Agent `a7f2` works inside a dotted coral box named one session. A note with no title hangs beside it, joined by a trail of coral dots that grow toward the note. In the note a question, How do users sign in?, is followed by ideas. Two are tried and struck, and the third, sign-in first, then account, holds. The session ends: the agent leaves and the note is gone, leaving an empty dotted outline that reads gone with the session. Then the same thinking stands written down in a plan named `sign-in`, and the plan stays after the agent has left. The user named it "a place to plan".
 - **A cold agent continues.** A stranger needs the plan to say what and why, the approach and where the work stands, written as what is true now. Agent `3c9e` arrives knowing nothing at the plan `sign-in`, which holds loose notes in the past tense: what was tried, what might come later and what was done today. A coral question mark rises beside it. The notes take a frame: What & why, Approach and Where it stands, each with one line in the present tense. `3c9e` reads where the work stands, and that line lights up.
@@ -37,7 +36,7 @@ Each of the four is drawn on one canvas 400 units wide, which serves both the wi
 
 ### The picture of the project
 
-The figures under What the plan folders are and One path down share one picture of the project. One project box holds two columns. At the left the plan folders, a dotted box, hold the tree as a file tree, each plan one row lower and indented under its folder: `README.md`, `website/`, `sign-in.md`, `account.md`, `payments/` and `refunds.md`. At the right the project's own work, named code on the row of `README.md`, holds `website/` with sign-in and account, and `payments/` with refunds. Each plan stands on the row of the part it holds: a folder level with the name of its group, a plan file level with its piece. So the line from a plan file to its code runs straight across, and no two lines cross.
+The figure under What the plan folders are, and the figure One path down of [where-to-work.md](../../using-it/where-to-work.md), share one picture of the project. The page Plan folders holds it, and the figures of [a-session.md](../../a-session.md) draw from it too. One project box holds two columns. At the left the plan folders, a dotted box, hold the tree as a file tree, each plan one row lower and indented under its folder: `README.md`, `website/`, `sign-in.md`, `account.md`, `payments/` and `refunds.md`. At the right the project's own work, named code on the row of `README.md`, holds `website/` with sign-in and account, and `payments/` with refunds. Each plan stands on the row of the part it holds: a folder level with the name of its group, a plan file level with its piece. So the line from a plan file to its code runs straight across, and no two lines cross.
 
 The overview adds an open plan, `sign-in.md`, which One path down leaves out, because it has no role on the path. On the wide composition the open plan stands at the left of the tree, inside the plan folders, with room between them. No line joins it to `sign-in.md`, because such a line would run through the tree's own lines: the card and `sign-in.md` light up together instead. On the phone the open plan stands above the two columns, across the width of the project. One path down, without it, draws the same two columns in a narrower project.
 
@@ -50,11 +49,7 @@ The figure shows the plan folders whole, inside a real nested project. Every par
 - **Several agents need structure.** The rest of the tree pops in: the root `README.md`, the folder `website/` with `account.md` beside `sign-in.md`, and the folder `payments/` with `refunds.md`.
 - **Kept in sync with the code.** A line runs from each plan file to its code, with light running along it.
 
-At rest each plan and the part it holds light up together in turn: `README.md` with the whole of the project's own work, each folder with its group and each plan file with its piece. The rest is the complete picture that the pages below zoom into.
-
-### One path down
-
-On the same picture an agent shows what the plan folders give it. Agent `a7f2` is asked about refunds and knows nothing. It reads the root `README.md`, and the whole of the project's own work lights up with it. It reads `payments/`, and only `payments/` lights up. It reads `refunds.md`, and only refunds lights up. Then it walks the line to the code of refunds. Each level is narrower and more precise, and the plans off the path fade from the second level on, left unread. At rest the four levels light up in turn. How a session starts and ends is left to the page A session.
+At rest each plan and the part it holds light up together in turn: `README.md` with the whole of the project's own work, each folder with its group and each plan file with its piece. The rest is the complete picture that later pages zoom into.
 
 ### The code and the split shape each other
 
@@ -69,19 +64,14 @@ At rest each plan and its part light up together in turn, and the two columns ha
 
 ### In depth
 
-Below the figures stands the contents list under the heading In depth, as on the first page. Its pages are grouped under the four needs, each group under the name of its need, and each page with a short line of what it covers and a link to its address as the [README](README.md) gives it.
+Below the figures stands the contents list under the heading In depth, as on the first page. It lists A plan, with a short line of what it covers and a link to its address as the [README](README.md) gives it. A sentence under it points to Where to work, for how an agent finds its way in the plan folders, and to Keeping the plans true, for how the plans stay true.
 
-- **A place to plan:** A plan.
-- **A cold agent continues:** What is true now, and Memory and questions.
-- **Several agents need structure:** A session, and Git.
-- **Kept in sync with the code:** Plans bound to code.
-
-Beyond what the figures of the needs draw, the figures name nothing a page below explains, such as the markers, the cursor, memory, questions, commits, coverage, the stamp or drift.
+Beyond what the figures of the needs draw, the figures name nothing a later page explains, such as the markers, the cursor, memory, questions, commits, coverage, the stamp or drift.
 
 ## Steps
 
 - [x] Build the page, the four figures of its needs and its contents list.
-- [x] Build the figures What the plan folders are, One path down, and The code and the split shape each other, and group the contents list under the needs.
+- [x] Build the figures What the plan folders are and The code and the split shape each other.
 
 ## Open threads
 
