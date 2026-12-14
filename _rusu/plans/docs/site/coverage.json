@@ -77,7 +77,7 @@
     "apps/docs/src/page/link-kind.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/page/markdown.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
     "apps/docs/src/page/page-neighbours.tsx": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
-    "apps/docs/src/page/prose.css": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
+    "apps/docs/src/page/prose.css": "189752e1d6d1ea1fe63110a33793ccfe09ae31872c01d60eab840d402ae004eb",
     "apps/docs/src/page/table-of-contents.tsx": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/page/use-active-heading.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/tests/page/active-heading.test.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
