@@ -2,9 +2,9 @@
 
 A manual is any text an agent reads cold to know how to act, such as a manual of the engine, a convention, a skill or a prompt. Self-maintenance keeps the manuals of `_rusu/` true, and the engine holds one manual on how to write them, `docs/HOW_TO_WRITE_INSTRUCTIONS.md`. This page shows what it says. The examples follow one made-up project, whose manuals `UPLOADS.md` and `TRASH.md` describe how files are uploaded and deleted.
 
-## A manual is a box
+## Give the agent a box, not a path
 
-A list of steps is a path, and a path ends at the first case its writer did not foresee. An agent with no limits cannot be trusted either. So a manual describes a world. It names the objects, their states and what always holds. Its rules are the walls, and inside them the agent moves freely. When the agent meets a case nobody foresaw, such as a folder upload that stops halfway, it reasons from what holds in the world and stays inside the walls.
+A list of steps is a path. It works for the case its writer foresaw, and a slight variation trips the agent, such as a folder upload that stops halfway. An agent with no limits cannot be trusted either. So a manual is a box. It describes a world, with the objects, their states and what always holds. Its rules are the walls, and inside them the agent moves freely. When the agent meets the variation, it reasons from what holds in the world and stays inside the walls.
 
 ## Designing the box
 
