@@ -195,6 +195,23 @@ export const Link = ({ columns, row, inset = 0, delay = 0, steps }: LinkProps) =
   />
 );
 
+interface OutgrownProps {
+  box: Box;
+  corner: number;
+  delay: number;
+}
+
+export const Outgrown = ({ box, corner, delay }: OutgrownProps) => (
+  <rect
+    {...box}
+    rx={corner}
+    strokeWidth='1.8'
+    strokeDasharray='5 4'
+    className={`fill-coral/[0.06] stroke-coral ${FADE}`}
+    style={at(delay)}
+  />
+);
+
 interface ChipProps {
   columns: Columns;
   row: TreeRow;

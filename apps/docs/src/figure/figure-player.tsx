@@ -245,6 +245,12 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
     replay,
   };
 
+  const reportPlay = useEffectEvent(() => turn?.onPlay?.(play));
+
+  useEffect(() => {
+    reportPlay();
+  }, [step, target, phase, request, story, isStill]);
+
   return (
     <PlayContext value={play}>
       <SettlingContext value={settling}>

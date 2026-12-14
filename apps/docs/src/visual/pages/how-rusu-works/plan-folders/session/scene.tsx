@@ -1,352 +1,463 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { Flash, Ping, PopCheck } from '@/figure/effects';
-import { Commit, Landing, Rail } from '@/figure/history';
-import type { TagSide } from '@/figure/name-tag';
+import { FileCard, fileWidth } from '@/figure/file-card';
+import { Mark } from '@/figure/flip';
+import { Commit, type CommitKind, type LabelSide, Rail } from '@/figure/history';
 import { Part } from '@/figure/part';
-import { Place } from '@/figure/place';
 import { type Plan, type PlanState, PlanTree } from '@/figure/plan-tree';
 import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
 import { ABSENT, type Leg, type Route } from '@/figure/route';
-import { Added } from '@/visual/pages/how-rusu-works/added';
-import { type ExampleLeaf, type ExamplePlanId, exampleLabel, examplePlan } from '@/visual/pages/how-rusu-works/example';
+import { sheetHeight } from '@/figure/sheet-layout';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
-import { type Box, capsuleBox, chipBox, openPlan } from '@/visual/pages/how-rusu-works/parts';
-import { WorkChip, WorkGroup } from '@/visual/pages/how-rusu-works/work-group';
+import { type Box, markOf, standBy } from '@/visual/pages/how-rusu-works/parts';
+import {
+  CodeGroup,
+  type Columns,
+  type Frame,
+  FrameGround,
+  Link,
+  TreeEdges,
+  type TreeRow,
+  capsuleOfRow,
+  chipOfRow,
+  groupOfRows,
+} from '@/visual/pages/how-rusu-works/plan-folders/project-picture';
+import { ScopeRing, grow } from '@/visual/pages/how-rusu-works/plan-folders/scene';
+import { WorkChip } from '@/visual/pages/how-rusu-works/work-group';
 
-export type GrownPlanId = 'ledger' | 'store' | 'view';
+export type PlanId = 'root' | 'website' | 'signIn' | 'account' | 'payments' | 'refunds' | 'ledger' | 'store' | 'view';
 
-export type PlanId = ExamplePlanId | GrownPlanId;
+export type CodeId = 'signIn' | 'account' | 'refunds' | 'ledger' | 'store' | 'view';
 
-export type CodeId = ExampleLeaf | 'ledger';
+export type Bead = 'lastCommit' | 'lastStamp' | 'changed' | 'fixCommit' | 'fixStamp' | 'commit' | 'stamp';
 
-export type Stand = { at: Point; tag: TagSide };
+const PLAN_ORDER: PlanId[] = ['root', 'website', 'signIn', 'account', 'payments', 'refunds', 'ledger', 'store', 'view'];
 
-export type Layout = {
-  width: number;
-  height: number;
-  project: Box;
-  groups: { website: Box; payments: Box };
-  chips: Record<CodeId, Point>;
-  plans: Box;
-  tree: Record<PlanId, Point>;
-  drift: Point;
-  folderFiles: { readme: Point; memory: Point; width: number };
+const LABELS: Record<PlanId, string> = {
+  root: 'README.md',
+  website: 'website/',
+  signIn: 'sign-in.md',
+  account: 'account.md',
+  payments: 'payments/',
+  refunds: 'refunds.md',
+  ledger: 'ledger.md',
+  store: 'store.md',
+  view: 'view.md',
+};
+
+export const LEDGER_FOLDER = 'ledger/';
+
+const CODE_NAMES: Record<CodeId, string> = {
+  signIn: 'sign-in',
+  account: 'account',
+  refunds: 'refunds',
+  ledger: 'ledger',
+  store: 'store',
+  view: 'view',
+};
+
+const LEVELS: Record<PlanId, number> = {
+  root: 0,
+  website: 1,
+  signIn: 2,
+  account: 2,
+  payments: 1,
+  refunds: 2,
+  ledger: 2,
+  store: 3,
+  view: 3,
+};
+
+const PARENTS: Partial<Record<PlanId, PlanId>> = {
+  website: 'root',
+  signIn: 'website',
+  account: 'website',
+  payments: 'root',
+  refunds: 'payments',
+  ledger: 'payments',
+  store: 'ledger',
+  view: 'ledger',
+};
+
+const GROUP_GAP = 10;
+const FIRST_OF_PAYMENTS = 4;
+
+export const INNER = 24;
+
+export const REQUEST = 'a history of refunds';
+
+export const LEDGER_LINES = [
+  { text: 'What & why', kind: 'name' as const },
+  { text: 'a history of refunds', kind: 'note' as const },
+  { text: 'Approach', kind: 'name' as const },
+];
+
+export const DRIFT_LINES = [
+  { text: 'sign-in.md', kind: 'mono' as const },
+  { text: 'code changed after its stamp', kind: 'note' as const },
+];
+
+export type Layout = Frame & {
+  rows: Record<PlanId, TreeRow>;
+  groups: { website: Box; payments: Box; grown: Box; ledger: Box };
+  request: Point;
+  cards: { x: number; y: number; width: number };
+  folderFiles: { readme: Point; memory: Point; width: number; caption: Point };
+  ledgerCard: Point;
   history: Box;
   rail: { from: number; to: number; y: number };
   earlier: number[];
-  lastCommit: number;
-  lastStamp: number;
-  changed: number;
-  commit: number;
-  stamp: number;
-  planStands: Record<PlanId, Stand>;
-  codeStands: Record<CodeId, Stand>;
-  entry: Stand;
-  searchStand: Stand;
-  driftStand: Stand;
+  beads: Record<Bead, number>;
+  cardStand: (box: Box) => Point;
+  commitSide: LabelSide;
   from: Point;
   exit: Point;
-  pools: { cyan: Point; mint: Point; cyanR: number; mintR: number };
 };
 
-export const WIDE: Layout = {
+type LayoutSpec = Omit<Layout, 'rows' | 'groups' | 'codeNameY' | 'ledgerCard'> & {
+  top: number;
+  row: number;
+  ledgerCardAt: (rows: Record<PlanId, TreeRow>, height: number) => Point;
+};
+
+const rowsAt = (top: number, row: number): Record<PlanId, TreeRow> =>
+  Object.fromEntries(
+    PLAN_ORDER.map((id, order) => [
+      id,
+      {
+        id,
+        label: LABELS[id],
+        level: LEVELS[id],
+        y: top + order * row + (order >= FIRST_OF_PAYMENTS ? GROUP_GAP : 0),
+        parent: PARENTS[id],
+      },
+    ]),
+  ) as Record<PlanId, TreeRow>;
+
+export const ledgerCardHeight = (width: number): number =>
+  sheetHeight({ x: 0, y: 0, width }, [...LEDGER_LINES, { text: 'TBD', kind: 'mono' }]);
+
+const layoutOf = ({ top, row, ledgerCardAt, ...spec }: LayoutSpec): Layout => {
+  const rows = rowsAt(top, row);
+  const right = spec.work.x + spec.work.width - 12;
+  return {
+    ...spec,
+    rows,
+    codeNameY: rows.root.y,
+    groups: {
+      website: groupOfRows(spec.columns, rows.website, rows.account, right),
+      payments: groupOfRows(spec.columns, rows.payments, rows.refunds, right),
+      grown: groupOfRows(spec.columns, rows.payments, rows.view, right),
+      ledger: groupOfRows(spec.columns, rows.ledger, rows.view, right - 8, INNER),
+    },
+    ledgerCard: ledgerCardAt(rows, ledgerCardHeight(spec.cards.width)),
+  };
+};
+
+const WIDE_COLUMNS: Columns = { treeX: 300, indent: 18, chipX: 590 };
+
+export const WIDE = layoutOf({
   width: 940,
-  height: 392,
-  project: { x: 20, y: 30, width: 380, height: 230 },
-  groups: {
-    website: { x: 36, y: 104, width: 348, height: 44 },
-    payments: { x: 36, y: 176, width: 348, height: 44 },
-  },
-  chips: {
-    signIn: { x: 118, y: 111 },
-    account: { x: 205, y: 111 },
-    refunds: { x: 126, y: 183 },
-    ledger: { x: 215, y: 183 },
-  },
-  plans: { x: 440, y: 30, width: 480, height: 230 },
-  tree: {
-    root: { x: 680, y: 46 },
-    website: { x: 570, y: 100 },
-    payments: { x: 795, y: 100 },
-    signIn: { x: 520, y: 154 },
-    account: { x: 620, y: 154 },
-    refunds: { x: 735, y: 154 },
-    ledger: { x: 855, y: 154 },
-    store: { x: 790, y: 208 },
-    view: { x: 868, y: 208 },
-  },
-  drift: { x: 782, y: 40 },
-  folderFiles: { readme: { x: 672, y: 208 }, memory: { x: 796, y: 208 }, width: 116 },
-  history: { x: 20, y: 282, width: 900, height: 96 },
-  rail: { from: 50, to: 890, y: 318 },
-  earlier: [120, 210, 300],
-  lastCommit: 390,
-  lastStamp: 480,
-  changed: 620,
-  commit: 620,
-  stamp: 740,
-  planStands: {
-    root: { at: { x: 734, y: 61 }, tag: 'right' },
-    website: { at: { x: 628, y: 115 }, tag: 'right' },
-    payments: { at: { x: 858, y: 115 }, tag: 'right' },
-    signIn: { at: { x: 460, y: 169 }, tag: 'below' },
-    account: { at: { x: 678, y: 169 }, tag: 'above' },
-    refunds: { at: { x: 678, y: 169 }, tag: 'above' },
-    ledger: { at: { x: 909, y: 169 }, tag: 'above' },
-    store: { at: { x: 740, y: 223 }, tag: 'left' },
-    view: { at: { x: 914, y: 223 }, tag: 'above' },
-  },
-  codeStands: {
-    signIn: { at: { x: 157, y: 96 }, tag: 'right' },
-    account: { at: { x: 244, y: 96 }, tag: 'right' },
-    refunds: { at: { x: 165, y: 166 }, tag: 'right' },
-    ledger: { at: { x: 250, y: 166 }, tag: 'right' },
-  },
-  entry: { at: { x: 420, y: 40 }, tag: 'above' },
-  searchStand: { at: { x: 466, y: 66 }, tag: 'right' },
-  driftStand: { at: { x: 768, y: 62 }, tag: 'left' },
-  from: { x: 680, y: -40 },
-  exit: { x: 980, y: 330 },
-  pools: { cyan: { x: 210, y: 160 }, mint: { x: 680, y: 160 }, cyanR: 200, mintR: 240 },
-};
+  height: 620,
+  project: { x: 16, y: 16, width: 908, height: 494 },
+  outline: { x: 36, y: 86, width: 484, height: 404 },
+  work: { x: 552, y: 104, width: 352, height: 382 },
+  columns: WIDE_COLUMNS,
+  top: 112,
+  row: 40,
+  request: { x: 904 - fileWidth(REQUEST), y: 28 },
+  cards: { x: 56, y: 112, width: 214 },
+  folderFiles: { readme: { x: 56, y: 270 }, memory: { x: 56, y: 322 }, width: 214, caption: { x: 60, y: 258 } },
+  ledgerCardAt: (rows, height) => ({ x: 56, y: rows.view.y + 30 - height }),
+  history: { x: 16, y: 526, width: 908, height: 84 },
+  rail: { from: 50, to: 890, y: 568 },
+  earlier: [110, 190],
+  beads: { lastCommit: 270, lastStamp: 350, changed: 450, fixCommit: 530, fixStamp: 610, commit: 720, stamp: 810 },
+  cardStand: box => ({ x: box.x + box.width + 14, y: box.y + 22 }),
+  commitSide: 'below',
+  from: { x: 980, y: 60 },
+  exit: { x: 980, y: 580 },
+  pools: [
+    { at: { x: 290, y: 290 }, r: 280, colour: 'mint' },
+    { at: { x: 720, y: 290 }, r: 260, colour: 'cyan' },
+  ],
+});
 
-export const TALL: Layout = {
+export const TALL = layoutOf({
   width: 360,
-  height: 632,
-  project: { x: 6, y: 6, width: 348, height: 170 },
-  groups: {
-    website: { x: 16, y: 54, width: 328, height: 44 },
-    payments: { x: 16, y: 110, width: 328, height: 44 },
-  },
-  chips: {
-    signIn: { x: 108, y: 61 },
-    account: { x: 195, y: 61 },
-    refunds: { x: 116, y: 117 },
-    ledger: { x: 205, y: 117 },
-  },
-  plans: { x: 6, y: 200, width: 348, height: 296 },
-  tree: {
-    root: { x: 150, y: 222 },
-    website: { x: 96, y: 278 },
-    payments: { x: 262, y: 278 },
-    signIn: { x: 56, y: 334 },
-    account: { x: 158, y: 334 },
-    refunds: { x: 214, y: 390 },
-    ledger: { x: 306, y: 390 },
-    store: { x: 236, y: 446 },
-    view: { x: 312, y: 446 },
-  },
-  drift: { x: 230, y: 210 },
-  folderFiles: { readme: { x: 112, y: 440 }, memory: { x: 232, y: 440 }, width: 112 },
-  history: { x: 6, y: 518, width: 348, height: 104 },
-  rail: { from: 20, to: 340, y: 556 },
-  earlier: [36, 84],
-  lastCommit: 132,
-  lastStamp: 188,
-  changed: 262,
-  commit: 248,
-  stamp: 312,
-  planStands: {
-    root: { at: { x: 204, y: 237 }, tag: 'right' },
-    website: { at: { x: 154, y: 293 }, tag: 'right' },
-    payments: { at: { x: 325, y: 293 }, tag: 'above' },
-    signIn: { at: { x: 56, y: 380 }, tag: 'below' },
-    account: { at: { x: 158, y: 380 }, tag: 'below' },
-    refunds: { at: { x: 156, y: 405 }, tag: 'left' },
-    ledger: { at: { x: 342, y: 364 }, tag: 'above' },
-    store: { at: { x: 186, y: 461 }, tag: 'left' },
-    view: { at: { x: 312, y: 488 }, tag: 'left' },
-  },
-  codeStands: {
-    signIn: { at: { x: 147, y: 47 }, tag: 'right' },
-    account: { at: { x: 234, y: 47 }, tag: 'right' },
-    refunds: { at: { x: 155, y: 103 }, tag: 'right' },
-    ledger: { at: { x: 240, y: 103 }, tag: 'right' },
-  },
-  entry: { at: { x: 330, y: 188 }, tag: 'left' },
-  searchStand: { at: { x: 28, y: 240 }, tag: 'right' },
-  driftStand: { at: { x: 210, y: 232 }, tag: 'below' },
-  from: { x: 400, y: 190 },
-  exit: { x: 400, y: 600 },
-  pools: { cyan: { x: 180, y: 90 }, mint: { x: 180, y: 350 }, cyanR: 180, mintR: 210 },
-};
+  height: 730,
+  project: { x: 4, y: 4, width: 352, height: 640 },
+  outline: { x: 10, y: 244, width: 182, height: 386 },
+  work: { x: 200, y: 262, width: 148, height: 366 },
+  columns: { treeX: 20, indent: 16, chipX: 228 },
+  top: 270,
+  row: 38,
+  request: { x: 344 - fileWidth(REQUEST), y: 16 },
+  cards: { x: 16, y: 72, width: 328 },
+  folderFiles: { readme: { x: 16, y: 96 }, memory: { x: 184, y: 96 }, width: 160, caption: { x: 20, y: 84 } },
+  ledgerCardAt: () => ({ x: 16, y: 72 }),
+  history: { x: 4, y: 654, width: 352, height: 70 },
+  rail: { from: 18, to: 342, y: 690 },
+  earlier: [],
+  beads: { lastCommit: 26, lastStamp: 80, changed: 132, fixCommit: 180, fixStamp: 232, commit: 282, stamp: 328 },
+  cardStand: box => ({ x: box.x + box.width - 26, y: box.y + box.height + 12 }),
+  commitSide: 'above',
+  from: { x: 400, y: 120 },
+  exit: { x: 400, y: 700 },
+  pools: [
+    { at: { x: 180, y: 160 }, r: 200, colour: 'mint' },
+    { at: { x: 180, y: 480 }, r: 230, colour: 'cyan' },
+  ],
+});
 
 export const BASE_STEP = 1;
 
-const GROWN: Record<GrownPlanId, { label: string; parent: PlanId }> = {
-  ledger: { label: 'ledger', parent: 'payments' },
-  store: { label: 'store', parent: 'ledger' },
-  view: { label: 'view', parent: 'ledger' },
-};
+export const STORY = 'session';
 
-const isGrown = (id: PlanId): id is GrownPlanId => id in GROWN;
+export const FIRST_TREE: Marked[] = [
+  { id: 'root', state: 'started' },
+  { id: 'website', state: 'started' },
+  { id: 'signIn', state: 'done' },
+  { id: 'account', state: 'started', isCursor: true },
+  { id: 'payments', state: 'done' },
+  { id: 'refunds', state: 'done' },
+];
 
-export const labelOf = (id: PlanId): string => (isGrown(id) ? GROWN[id].label : exampleLabel(id));
+export const FIRST_EDGES: PlanId[] = ['website', 'signIn', 'account', 'payments', 'refunds'];
 
-export const planOf = (layout: Layout, id: PlanId, state: PlanState, isCursor = false): Plan => {
-  const plan = isGrown(id)
-    ? openPlan(id, GROWN[id].label, layout.tree[id], GROWN[id].parent)
-    : examplePlan(id, layout.tree);
-  return { ...plan, state, isCursor };
-};
+export const FIRST_CODE: CodeId[] = ['signIn', 'account', 'refunds'];
 
-export const capsuleOf = (layout: Layout, id: PlanId): Box => capsuleBox({ ...layout.tree[id], label: labelOf(id) });
-
-export const chipOf = (layout: Layout, id: CodeId): Box => chipBox(layout.chips[id], id === 'signIn' ? 'sign-in' : id);
-
-export const beadAt = (layout: Layout, x: number): Point => ({ x, y: layout.rail.y });
-
-export const standBefore = (layout: Layout, x: number): Point => ({ x: x - 30, y: layout.rail.y - 30 });
-
-export const planLeg = (layout: Layout, id: PlanId): Leg => ({
-  to: layout.planStands[id].at,
-  tag: layout.planStands[id].tag,
+export const driftBox = (layout: Layout): Box => ({
+  ...layout.cards,
+  height: sheetHeight(layout.cards, DRIFT_LINES),
 });
 
-export const codeLeg = (layout: Layout, id: CodeId): Leg => ({
-  to: layout.codeStands[id].at,
-  tag: layout.codeStands[id].tag,
+export const ledgerBox = (layout: Layout): Box => ({
+  ...layout.ledgerCard,
+  width: layout.cards.width,
+  height: ledgerCardHeight(layout.cards.width),
 });
 
-export const beadLeg = (layout: Layout, x: number): Leg => ({ to: standBefore(layout, x), tag: 'above' });
-
-export const standLeg = (stand: Stand): Leg => ({ to: stand.at, tag: stand.tag });
-
-export const unionOf = (boxes: Box[]): Box => {
-  const left = Math.min(...boxes.map(box => box.x));
-  const top = Math.min(...boxes.map(box => box.y));
-  const right = Math.max(...boxes.map(box => box.x + box.width));
-  const bottom = Math.max(...boxes.map(box => box.y + box.height));
-  return { x: left, y: top, width: right - left, height: bottom - top };
+export const rowOf = (layout: Layout, id: PlanId, label?: string): TreeRow => {
+  const row = layout.rows[id];
+  return label ? { ...row, label } : row;
 };
 
-const CAPSULE_CORNER = 15;
+export const capsuleOf = (layout: Layout, id: PlanId, label?: string): Box =>
+  capsuleOfRow(layout.columns, rowOf(layout, id, label));
 
-interface ChangeProps {
-  step: number;
-  until?: number;
-  box: Box;
-  plans: Plan[];
-}
+const CODE_INSET: Record<CodeId, number> = {
+  signIn: 0,
+  account: 0,
+  refunds: 0,
+  ledger: 0,
+  store: INNER,
+  view: INNER,
+};
 
-export const Change = ({ step, until, box, plans }: ChangeProps) => (
-  <Part steps={[step]} until={until}>
-    <Added step={step} box={box} corner={CAPSULE_CORNER}>
-      <PlanTree plans={plans} />
-    </Added>
-  </Part>
-);
+export const chipOf = (layout: Layout, id: CodeId): Box =>
+  chipOfRow(layout.columns, layout.rows[id], CODE_NAMES[id], CODE_INSET[id]);
 
-interface CursorProps {
+export type Marked = { id: PlanId; state: PlanState; label?: string; isCursor?: boolean };
+
+export const planOf = (layout: Layout, { id, state, label, isCursor = false }: Marked): Plan => {
+  const box = capsuleOf(layout, id, label);
+  return { id, label: label ?? LABELS[id], x: box.x + box.width / 2, y: box.y, state, isCursor };
+};
+
+interface PlansProps {
   layout: Layout;
-  plan: { id: PlanId; state: PlanState };
-  from: number;
+  plans: Marked[];
+  delay?: number;
+  steps?: number[];
   until?: number;
 }
 
-export const Cursor = ({ layout, plan, from, until }: CursorProps) => (
-  <Part steps={[from]} until={until}>
-    <PlanTree plans={[planOf(layout, plan.id, plan.state, true)]} delay={500} />
+export const Plans = ({ layout, plans, delay = 0, steps, until }: PlansProps) => (
+  <Part steps={steps} until={until}>
+    <PlanTree plans={plans.map(plan => planOf(layout, plan))} delay={delay} />
   </Part>
 );
+
+interface EdgesProps {
+  layout: Layout;
+  ids: PlanId[];
+  delay?: number;
+}
+
+export const Edges = ({ layout, ids, delay = 0 }: EdgesProps) => (
+  <TreeEdges
+    rows={ids.map(id => layout.rows[id])}
+    all={PLAN_ORDER.map(id => layout.rows[id])}
+    columns={layout.columns}
+    delay={delay}
+  />
+);
+
+interface LinksProps {
+  layout: Layout;
+  ids: CodeId[];
+  delay?: number;
+}
+
+export const Links = ({ layout, ids, delay = 0 }: LinksProps) => (
+  <>
+    {ids.map((id, index) => (
+      <Link
+        key={id}
+        columns={layout.columns}
+        row={layout.rows[id]}
+        inset={CODE_INSET[id]}
+        delay={delay + index * 150}
+      />
+    ))}
+  </>
+);
+
+interface ChipsProps {
+  layout: Layout;
+  ids: CodeId[];
+  delay?: number;
+}
+
+export const Chips = ({ layout, ids, delay = 0 }: ChipsProps) => (
+  <>
+    {ids.map((id, index) => {
+      const box = chipOf(layout, id);
+      return <WorkChip key={id} x={box.x} y={box.y} name={CODE_NAMES[id]} delay={delay + index * 100} />;
+    })}
+  </>
+);
+
+interface CodeGroupsProps {
+  layout: Layout;
+  isGrown?: boolean;
+}
+
+export const CodeGroups = ({ layout, isGrown = false }: CodeGroupsProps) => (
+  <>
+    <CodeGroup box={layout.groups.website} name='website' nameY={layout.rows.website.y} delay={200} />
+    <PaymentsGroup layout={layout} isGrown={isGrown} />
+  </>
+);
+
+export const PaymentsGroup = ({ layout, isGrown = false }: CodeGroupsProps) => (
+  <CodeGroup
+    box={isGrown ? layout.groups.grown : layout.groups.payments}
+    name='payments'
+    nameY={layout.rows.payments.y}
+    delay={300}
+  />
+);
+
+export const LedgerGroup = ({ layout, delay = 0 }: { layout: Layout; delay?: number }) => (
+  <CodeGroup box={layout.groups.ledger} name='ledger' nameY={layout.rows.ledger.y} delay={delay} />
+);
+
+interface GroundProps {
+  layout: Layout;
+  beads: { at: Bead; kind?: CommitKind }[];
+}
+
+export const Ground = ({ layout, beads }: GroundProps) => (
+  <>
+    <FrameGround frame={layout} steps={[BASE_STEP]} />
+    <OwnerOutline {...layout.history} owner='project' label='history' delay={150} steps={[BASE_STEP]} />
+    <Rail d={`M ${layout.rail.from} ${layout.rail.y} H ${layout.rail.to}`} comets={1} delay={300} steps={[BASE_STEP]} />
+    {layout.earlier.map((x, index) => (
+      <Commit key={x} x={x} y={layout.rail.y} delay={400 + index * 90} steps={[BASE_STEP]} />
+    ))}
+    {beads.map(({ at, kind }, index) => (
+      <Commit
+        key={at}
+        x={layout.beads[at]}
+        y={layout.rail.y}
+        kind={kind ?? (at.endsWith('tamp') ? 'stamp' : 'work')}
+        delay={600 + index * 90}
+        steps={[BASE_STEP]}
+      />
+    ))}
+  </>
+);
+
+export const beadAt = (layout: Layout, at: Bead): Point => ({ x: layout.beads[at], y: layout.rail.y });
+
+export const Request = ({ layout, steps }: { layout: Layout; steps?: number[] }) => (
+  <FileCard {...layout.request} name={REQUEST} owner='outside' delay={200} steps={steps} />
+);
+
+export const planLeg = (layout: Layout, id: PlanId, label?: string): Leg => ({
+  to: standBy(capsuleOf(layout, id, label)),
+  tag: 'right',
+});
+
+export const codeLeg = (layout: Layout, id: CodeId): Leg => ({ to: standBy(chipOf(layout, id)), tag: 'above' });
+
+export const cardLeg = (layout: Layout, box: Box): Leg => ({ to: layout.cardStand(box), tag: 'above' });
+
+export const beadLeg = (layout: Layout, at: Bead): Leg => ({
+  to: { x: layout.beads[at] - 26, y: layout.rail.y - 28 },
+  tag: 'above',
+});
 
 export const pingOn = (box: Box) => <Ping x={box.x + box.width / 2} y={box.y + box.height / 2} r={box.width / 2 + 6} />;
 
 export const checkOn = (box: Box) => <PopCheck x={box.x + box.width - 4} y={box.y + 2} />;
 
-interface GroundProps {
-  layout: Layout;
-  hasLastSession?: boolean;
-}
+const STALE_GAP = 4;
 
-export const Ground = ({ layout, hasLastSession = true }: GroundProps) => (
+export const StaleRing = ({ box }: { box: Box }) => (
   <>
-    <Pool cx={layout.pools.cyan.x} cy={layout.pools.cyan.y} r={layout.pools.cyanR} colour='cyan' />
-    <Pool cx={layout.pools.mint.x} cy={layout.pools.mint.y} r={layout.pools.mintR} colour='mint' />
-    <Place {...layout.project} name='project' delay={100} steps={[BASE_STEP]} />
-    <WorkGroup {...layout.groups.website} name='website' delay={250} steps={[BASE_STEP]} />
-    <WorkGroup {...layout.groups.payments} name='payments' delay={350} steps={[BASE_STEP]} />
-    <WorkChip {...layout.chips.signIn} name='sign-in' delay={450} steps={[BASE_STEP]} />
-    <WorkChip {...layout.chips.account} name='account' delay={550} steps={[BASE_STEP]} />
-    <WorkChip {...layout.chips.refunds} name='refunds' delay={650} steps={[BASE_STEP]} />
-    <OwnerOutline {...layout.plans} owner='plans' label='plan folders' delay={150} steps={[BASE_STEP]} />
-    <OwnerOutline {...layout.history} owner='project' label='history' delay={150} steps={[BASE_STEP]} />
-    <Rail d={`M ${layout.rail.from} ${layout.rail.y} H ${layout.rail.to}`} comets={1} delay={300} steps={[BASE_STEP]} />
-    {layout.earlier.map((x, index) => (
-      <Commit key={x} {...beadAt(layout, x)} delay={500 + index * 100} steps={[BASE_STEP]} />
-    ))}
-    {hasLastSession && (
-      <>
-        <Commit {...beadAt(layout, layout.lastCommit)} delay={800} steps={[BASE_STEP]} />
-        <Commit {...beadAt(layout, layout.lastStamp)} kind='stamp' delay={900} steps={[BASE_STEP]} />
-      </>
-    )}
+    <rect
+      x={box.x - STALE_GAP}
+      y={box.y - STALE_GAP}
+      width={box.width + STALE_GAP * 2}
+      height={box.height + STALE_GAP * 2}
+      rx={box.height / 2 + STALE_GAP}
+      fill='none'
+      strokeWidth='1.6'
+      strokeDasharray='4 5'
+      className='stroke-coral'
+    />
+    <Mark {...markOf(box)} kind='stale' />
   </>
 );
 
-export const NEXT = 'next';
+export const PlaceRing = ({ box }: { box: Box }) => <ScopeRing box={grow(box, 5)} corner={box.height / 2 + 5} />;
 
+export const flashOn = (box: Box) => <Flash {...box} corner={10} />;
+
+const NEXT = 'next';
 const NEXT_NAMES = ['3c9e', 'e41b', '9b05', '5d10'];
-
-const NEXT_ROOT_STOP = 0;
-const NEXT_PAYMENTS_STOP = 1;
-const NEXT_PLAN_STOP = 2;
-const NEXT_CODE_STOP = 3;
-const NEXT_COMMIT_STOP = 4;
-const NEXT_STAMP_STOP = 5;
-
-const nextRoute = (layout: Layout, beads: { commit: number; stamp: number }): Route => ({
-  from: layout.from,
-  legs: [
-    planLeg(layout, 'root'),
-    planLeg(layout, 'payments'),
-    planLeg(layout, 'refunds'),
-    codeLeg(layout, 'refunds'),
-    beadLeg(layout, beads.commit),
-    beadLeg(layout, beads.stamp),
-  ],
-  exit: layout.exit,
-});
 
 interface NextAgentsProps {
   layout: Layout;
   stepCount: number;
-  beads: { commit: number; stamp: number };
+  path: PlanId[];
+  code?: CodeId;
+  labels?: Partial<Record<PlanId, string>>;
 }
 
-export const NextAgents = ({ layout, stepCount, beads }: NextAgentsProps) => {
-  const refunds = capsuleOf(layout, 'refunds');
-
+export const NextAgents = ({ layout, stepCount, path, code, labels = {} }: NextAgentsProps) => {
+  const route: Route = {
+    from: layout.from,
+    legs: [...path.map(id => planLeg(layout, id, labels[id])), ...(code ? [codeLeg(layout, code)] : [])],
+    exit: layout.exit,
+  };
   return (
     <>
-      <OnArrival actor={NEXT} stop={NEXT_ROOT_STOP}>
-        {pingOn(capsuleOf(layout, 'root'))}
-      </OnArrival>
-      <OnArrival actor={NEXT} stop={NEXT_PAYMENTS_STOP}>
-        {pingOn(capsuleOf(layout, 'payments'))}
-      </OnArrival>
-      <OnArrival actor={NEXT} stop={NEXT_PLAN_STOP}>
-        {checkOn(refunds)}
-      </OnArrival>
-      <OnArrival actor={NEXT} stop={NEXT_CODE_STOP}>
-        <Flash {...chipOf(layout, 'refunds')} corner={9} />
-      </OnArrival>
-      <OnArrival actor={NEXT} stop={NEXT_COMMIT_STOP}>
-        <Landing from={standBefore(layout, beads.commit)} to={beadAt(layout, beads.commit)} />
-      </OnArrival>
-      <OnArrival actor={NEXT} stop={NEXT_STAMP_STOP}>
-        <Landing from={standBefore(layout, beads.stamp)} to={beadAt(layout, beads.stamp)} isStamp />
-      </OnArrival>
-      <Actor
-        id={NEXT}
-        route={nextRoute(layout, beads)}
-        stepStops={Array.from({ length: stepCount }, () => ABSENT)}
-        names={NEXT_NAMES}
-      />
+      {path.map((id, stop) => (
+        <OnArrival key={id} actor={NEXT} stop={stop}>
+          {pingOn(capsuleOf(layout, id, labels[id]))}
+        </OnArrival>
+      ))}
+      {code && (
+        <OnArrival actor={NEXT} stop={path.length}>
+          {flashOn(chipOf(layout, code))}
+        </OnArrival>
+      )}
+      <Actor id={NEXT} route={route} stepStops={Array.from({ length: stepCount }, () => ABSENT)} names={NEXT_NAMES} />
     </>
   );
 };
-
-export const lastSession = (layout: Layout) => ({ commit: layout.lastCommit, stamp: layout.lastStamp });

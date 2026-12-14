@@ -2,127 +2,110 @@ import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { Ping, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
-import { FileCard, fileWidth } from '@/figure/file-card';
+import { StoryStop } from '@/figure/figure-story';
 import { Mark } from '@/figure/flip';
 import { Commit } from '@/figure/history';
 import { Part } from '@/figure/part';
-import { type PlanState, PlanTree } from '@/figure/plan-tree';
 import { ABSENT, type Route } from '@/figure/route';
+import { Sheet } from '@/figure/sheet';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
-import { type Box, markOf } from '@/visual/pages/how-rusu-works/parts';
+import { markOf } from '@/visual/pages/how-rusu-works/parts';
 
 import {
   BASE_STEP,
+  Chips,
+  CodeGroups,
+  DRIFT_LINES,
+  Edges,
+  FIRST_CODE,
+  FIRST_EDGES,
+  FIRST_TREE,
   Ground,
   type Layout,
+  Links,
   NextAgents,
-  type PlanId,
+  Plans,
+  Request,
+  STORY,
+  StaleRing,
   TALL,
   WIDE,
   beadAt,
+  beadLeg,
   capsuleOf,
+  cardLeg,
   checkOn,
   chipOf,
   codeLeg,
-  lastSession,
+  driftBox,
   planLeg,
-  planOf,
-  standLeg,
 } from './scene';
 
+const NAME = 'Drift first';
+
 const LABEL =
-  'The start of a session. The project holds a website with sign-in and account, and payments with refunds, and its plan folders hold the same tree, with the cursor on account. The code of sign-in changes in a commit after its plan was last stamped, and DRIFT.md appears in the plan folders, while the plan of sign-in is marked out of date. Agent a7f2 arrives with a request, and goes to DRIFT.md before anything else. It reads the code of sign-in and brings its plan back to true. DRIFT.md is struck and gone, and only then can the request start. Agent after agent then walks down the tree, to the code and its plan, and out through a commit and a stamp.';
+  'Drift first. One project holds its plan folders at the left and its code at the right, with the history of commits under it, ending on the commit and the stamp of the session before. The plan folders hold README.md, website/ with sign-in.md and account.md, and payments/ with refunds.md, with the cursor on account.md. A commit changes the code of sign-in after its stamp, a coral bead on the history. DRIFT.md appears beside the tree, naming sign-in.md, and the plan of sign-in is marked out of date. Agent a7f2 arrives with its request, a history of refunds, which waits, and reads DRIFT.md first. It reads the code of sign-in and brings its plan back to true. It commits and stamps sign-in again, and DRIFT.md is gone.';
 
 const SUMMARY = 'a session starts with drift: it is reconciled before the request';
 
 const STEPS: FigureStep[] = [
-  { text: 'the code of sign-in changes after its plan was stamped' },
-  { text: 'DRIFT.md flags the plan of sign-in' },
-  { agent: 'a7f2', text: 'arrives with a request, and goes to DRIFT.md first' },
+  { text: 'a commit changes the code of sign-in after its stamp' },
+  { text: 'DRIFT.md names the plan of sign-in, now out of date' },
+  { agent: 'a7f2', text: 'arrives with a request, and reads DRIFT.md first' },
   { agent: 'a7f2', text: 'reads the code of sign-in' },
   { agent: 'a7f2', text: 'brings the plan of sign-in back to true' },
-  { agent: 'a7f2', text: 'DRIFT.md is gone, and the request can start' },
+  { agent: 'a7f2', text: 'commits and stamps it again, and DRIFT.md is gone' },
 ];
 
 const FLAGGED_STEP = 2;
+const ARRIVED_STEP = 3;
 const TRUE_STEP = 5;
 const GONE_STEP = 6;
-const AFTER_STEPS = STEPS.length + 1;
 
 const AGENT = 'agent';
 
 const DRIFT_STOP = 0;
 const CODE_STOP = 1;
 const PLAN_STOP = 2;
-const GONE_STOP = 3;
+const STAMP_STOP = 4;
 
-const STEP_STOPS = [ABSENT, ABSENT, DRIFT_STOP, CODE_STOP, PLAN_STOP, GONE_STOP];
+const STEP_STOPS = [ABSENT, ABSENT, DRIFT_STOP, CODE_STOP, PLAN_STOP, STAMP_STOP];
 
-const DRIFT_FILE = 'DRIFT.md';
-const DRIFT_CORNER = 13;
-const STALE_GAP = 4;
-const GONE_AFTER_MS = 900;
 const CHANGED_MS = 1300;
-
-const driftBox = (layout: Layout): Box => ({ ...layout.drift, width: fileWidth(DRIFT_FILE), height: 44 });
+const FIX_COMMIT_MS = 900;
+const FIX_STAMP_MS = 2000;
+const GONE_MS = 2300;
 
 const agentRoute = (layout: Layout): Route => ({
   from: layout.from,
   legs: [
-    standLeg(layout.driftStand),
+    cardLeg(layout, driftBox(layout)),
     codeLeg(layout, 'signIn'),
     planLeg(layout, 'signIn'),
-    standLeg(layout.driftStand),
+    beadLeg(layout, 'fixCommit'),
+    beadLeg(layout, 'fixStamp'),
   ],
   exit: layout.exit,
 });
 
-const StaleRing = ({ box }: { box: Box }) => (
-  <>
-    <rect
-      x={box.x - STALE_GAP}
-      y={box.y - STALE_GAP}
-      width={box.width + STALE_GAP * 2}
-      height={box.height + STALE_GAP * 2}
-      rx={box.height / 2 + STALE_GAP}
-      fill='none'
-      strokeWidth='1.6'
-      strokeDasharray='4 5'
-      className='stroke-coral'
-    />
-    <Mark {...markOf(box)} kind='stale' />
-  </>
-);
-
 const drawingOf = (layout: Layout) => {
-  const plan = (id: PlanId, state: PlanState, isCursor = false) => planOf(layout, id, state, isCursor);
   const signIn = capsuleOf(layout, 'signIn');
   const signInChip = chipOf(layout, 'signIn');
   const drift = driftBox(layout);
+  const changed = beadAt(layout, 'changed');
 
   return (
     <>
-      <Ground layout={layout} />
-      <PlanTree
-        plans={[
-          plan('root', 'started'),
-          plan('website', 'started'),
-          plan('payments', 'done'),
-          plan('signIn', 'done'),
-          plan('account', 'started', true),
-          plan('refunds', 'done'),
-        ]}
-        delay={300}
-        steps={[BASE_STEP]}
-      />
-      <Commit
-        {...beadAt(layout, layout.changed)}
-        kind='changed'
-        label='sign-in'
-        delay={CHANGED_MS}
-        steps={[BASE_STEP]}
-      />
+      <Ground layout={layout} beads={[{ at: 'lastCommit' }, { at: 'lastStamp' }]} />
+      <Part steps={[BASE_STEP]}>
+        <CodeGroups layout={layout} />
+        <Chips layout={layout} ids={FIRST_CODE} delay={400} />
+        <Edges layout={layout} ids={FIRST_EDGES} delay={300} />
+        <Links layout={layout} ids={FIRST_CODE} delay={900} />
+      </Part>
+      <Plans layout={layout} plans={FIRST_TREE} delay={350} steps={[BASE_STEP]} />
+      <Commit {...changed} kind='changed' label='sign-in' delay={CHANGED_MS} steps={[BASE_STEP]} />
       <Part steps={[BASE_STEP]} until={FLAGGED_STEP}>
         <Ping
           x={signInChip.x + signInChip.width / 2}
@@ -133,20 +116,24 @@ const drawingOf = (layout: Layout) => {
       </Part>
       <Part steps={[FLAGGED_STEP]} until={TRUE_STEP}>
         <StaleRing box={signIn} />
-        <Added step={FLAGGED_STEP} box={drift} corner={DRIFT_CORNER}>
-          <FileCard {...layout.drift} name={DRIFT_FILE} owner='agent' />
+      </Part>
+      <Part steps={[FLAGGED_STEP]} until={GONE_STEP}>
+        <Added step={FLAGGED_STEP} box={drift} corner={20}>
+          <Sheet {...drift} owner='engine' name='DRIFT.md' lines={DRIFT_LINES} />
         </Added>
       </Part>
-      <Part steps={[TRUE_STEP]} until={GONE_STEP}>
-        <FileCard {...layout.drift} name={DRIFT_FILE} owner='agent' />
-      </Part>
-      <Part steps={[GONE_STEP]} until={AFTER_STEPS}>
-        <g data-act='' style={{ animation: `figure-gone 700ms ease-in ${GONE_AFTER_MS}ms both` }}>
-          <FileCard {...layout.drift} name={DRIFT_FILE} owner='agent' state='struck' />
+      <Part steps={[GONE_STEP]} until={GONE_STEP + 1}>
+        <g data-act='' style={{ animation: `figure-gone 700ms ease-in ${GONE_MS}ms both` }}>
+          <Sheet {...drift} owner='engine' name='DRIFT.md' lines={DRIFT_LINES} />
         </g>
       </Part>
+      <Request layout={layout} steps={[ARRIVED_STEP]} />
+      <Part steps={[GONE_STEP]}>
+        <Commit {...beadAt(layout, 'fixCommit')} delay={FIX_COMMIT_MS} />
+        <Commit {...beadAt(layout, 'fixStamp')} kind='stamp' delay={FIX_STAMP_MS} />
+      </Part>
       <OnArrival actor={AGENT} stop={DRIFT_STOP}>
-        <ReadSweep {...drift} corner={DRIFT_CORNER} />
+        <ReadSweep {...drift} corner={20} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={CODE_STOP}>
         <ReadSweep {...signInChip} corner={9} />
@@ -170,18 +157,20 @@ const drawingOf = (layout: Layout) => {
         restStop={ABSENT}
         names={['a7f2']}
       />
-      <NextAgents layout={layout} stepCount={STEPS.length} beads={lastSession(layout)} />
+      <NextAgents layout={layout} stepCount={STEPS.length} path={['root', 'payments', 'refunds']} code='refunds' />
     </>
   );
 };
 
 export const DriftFirst = () => (
-  <Figure
-    label={LABEL}
-    summary={SUMMARY}
-    steps={STEPS}
-    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
-    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
-    isNarrated={false}
-  />
+  <StoryStop story={STORY} index={0} name={NAME} steps={STEPS}>
+    <Figure
+      label={LABEL}
+      summary={SUMMARY}
+      steps={STEPS}
+      wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
+      tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+      isNarrated={false}
+    />
+  </StoryStop>
 );

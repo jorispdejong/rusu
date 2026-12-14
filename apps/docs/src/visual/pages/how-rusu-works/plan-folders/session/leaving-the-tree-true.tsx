@@ -2,152 +2,193 @@ import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { PopCheck } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
-import { Mark } from '@/figure/flip';
-import { Commit, type CommitKind, HoldsRing, Landing } from '@/figure/history';
+import { StoryStop } from '@/figure/figure-story';
+import { FigureText } from '@/figure/figure-text';
+import { Commit } from '@/figure/history';
 import { Part } from '@/figure/part';
-import { type PlanState, PlanTree } from '@/figure/plan-tree';
-import { ABSENT, type Route } from '@/figure/route';
+import { ABSENT, type Leg, type Route } from '@/figure/route';
 import type { FigureStep } from '@/figure/step-rail';
-import { WorkChip } from '@/visual/pages/how-rusu-works/work-group';
+import { Added } from '@/visual/pages/how-rusu-works/added';
+import type { Box } from '@/visual/pages/how-rusu-works/parts';
 
 import {
   BASE_STEP,
-  Change,
-  Cursor,
+  Chips,
+  CodeGroups,
+  Edges,
+  FIRST_CODE,
+  FIRST_EDGES,
   Ground,
+  LEDGER_FOLDER,
   type Layout,
+  LedgerGroup,
+  Links,
+  type Marked,
   NextAgents,
-  type PlanId,
+  Plans,
+  Request,
+  STORY,
   TALL,
   WIDE,
   beadAt,
   beadLeg,
   capsuleOf,
+  checkOn,
+  driftBox,
   pingOn,
   planLeg,
-  planOf,
-  standBefore,
-  standLeg,
 } from './scene';
 
-const LABEL =
-  'Leaving the tree true. The project holds a website with sign-in and account, and payments with refunds and a ledger, and its plan folders hold the same tree, with the ledger a folder of store and view, all in progress, and the cursor on the ledger. Agent a7f2 has done its work. It sets the markers on what it worked: store, view and the ledger are done. It carries the change up the tree: payments is done again, and the cursor moves on to account. It commits the code and the plans, a commit at the end of the history. It stamps coverage last, a second commit with a mint ring. A last check finds no drift. Agent after agent then walks down the tree, to the code and its plan, and out through a commit and a stamp.';
+const NAME = 'Leaving the tree true';
 
-const SUMMARY = 'a session ends in a fixed order: the markers, a commit, and the stamp last';
+const LABEL =
+  'Leaving the tree true. The same project, with the ledger a folder of store.md and view.md, all in progress, and the cursor on ledger/. Agent a7f2 has done its work. It sets the markers on what it worked: store.md, view.md and ledger/ are done. It carries the change up the tree: payments/ is done again, and the cursor moves back to account.md. It commits the code and the plans, a commit on the history. It stamps coverage last, a stamp after the commit. A last check finds no drift, a mint check where DRIFT.md stood.';
+
+const SUMMARY = 'a session ends in a fixed order: the markers, a commit, the stamp last, and a check';
 
 const STEPS: FigureStep[] = [
-  { agent: 'a7f2', text: 'has done its work on the ledger and its parts' },
-  { agent: 'a7f2', text: 'sets the markers on what it worked' },
-  { agent: 'a7f2', text: 'carries them up the tree, and moves the cursor' },
+  { agent: 'a7f2', text: 'sets the markers: store.md, view.md, then ledger/ are done' },
+  { agent: 'a7f2', text: 'carries it up: payments/ is done, the cursor moves on' },
   { agent: 'a7f2', text: 'commits the code and the plans' },
   { agent: 'a7f2', text: 'stamps coverage last' },
   { agent: 'a7f2', text: 'a last check finds no drift' },
 ];
 
-const MARKERS_STEP = 2;
-const CARRIED_STEP = 3;
-const CHECKED_STEP = 6;
+const CARRIED_STEP = 2;
+const COMMIT_STEP = 3;
+const STAMP_STEP = 4;
+const CHECK_STEP = 5;
 
 const AGENT = 'agent';
 
-const PARTS_STOP = 0;
-const LEDGER_STOP = 1;
-const PAYMENTS_STOP = 2;
-const COMMIT_STOP = 3;
-const STAMP_STOP = 4;
-const CHECK_STOP = 5;
+const FOLDER_STOP = 0;
+const PAYMENTS_STOP = 1;
+const COMMIT_STOP = 2;
+const STAMP_STOP = 3;
+const CHECK_STOP = 4;
 
-const STEP_STOPS = [PARTS_STOP, LEDGER_STOP, PAYMENTS_STOP, COMMIT_STOP, STAMP_STOP, CHECK_STOP];
+const STEP_STOPS = [FOLDER_STOP, PAYMENTS_STOP, COMMIT_STOP, STAMP_STOP, CHECK_STOP];
 
-const CHECK_INSET = { x: 58, y: 22 };
+const MARK_MS = 500;
+const LANDING_MS = 900;
+const NO_DRIFT_LIFT = 8;
+
+const STEADY: Marked[] = [
+  { id: 'root', state: 'started' },
+  { id: 'website', state: 'started' },
+  { id: 'signIn', state: 'done' },
+  { id: 'refunds', state: 'done' },
+];
+
+const NO_DRIFT_ROOM = 150;
+
+const noDriftLeg = (box: Box): Leg => ({
+  to: { x: box.x + NO_DRIFT_ROOM, y: box.y + NO_DRIFT_LIFT + 14 },
+  tag: 'right',
+});
 
 const agentRoute = (layout: Layout): Route => ({
   from: layout.from,
   legs: [
-    planLeg(layout, 'view'),
-    planLeg(layout, 'ledger'),
+    planLeg(layout, 'ledger', LEDGER_FOLDER),
     planLeg(layout, 'payments'),
-    beadLeg(layout, layout.commit),
-    beadLeg(layout, layout.stamp),
-    standLeg(layout.driftStand),
+    beadLeg(layout, 'commit'),
+    beadLeg(layout, 'stamp'),
+    noDriftLeg(driftBox(layout)),
   ],
   exit: layout.exit,
 });
 
-interface NewCommitProps {
-  layout: Layout;
-  stop: number;
-  at: number;
-  kind: CommitKind;
-  label: string;
-}
-
-const NewCommit = ({ layout, stop, at, kind, label }: NewCommitProps) => {
-  const commit = <Commit {...beadAt(layout, at)} kind={kind} label={label} />;
-  return (
-    <OnArrival actor={AGENT} stop={stop} still={commit}>
-      {commit}
-      <Landing from={standBefore(layout, at)} to={beadAt(layout, at)} isStamp={kind === 'stamp'} />
-    </OnArrival>
-  );
-};
+const NoDrift = ({ box }: { box: Box }) => (
+  <g>
+    <PopCheck x={box.x + 22} y={box.y + NO_DRIFT_LIFT + 14} />
+    <FigureText x={box.x + 44} y={box.y + NO_DRIFT_LIFT + 19} kind='mono' className='fill-ink/75' delay={300}>
+      no drift
+    </FigureText>
+  </g>
+);
 
 const drawingOf = (layout: Layout) => {
-  const plan = (id: PlanId, state: PlanState, isCursor = false) => planOf(layout, id, state, isCursor);
-  const check = { x: layout.drift.x + CHECK_INSET.x, y: layout.drift.y + CHECK_INSET.y };
+  const folder = capsuleOf(layout, 'ledger', LEDGER_FOLDER);
+  const payments = capsuleOf(layout, 'payments');
+  const account = capsuleOf(layout, 'account');
+  const drift = driftBox(layout);
 
   return (
     <>
-      <Ground layout={layout} />
-      <WorkChip {...layout.chips.ledger} name='ledger' delay={750} steps={[BASE_STEP]} />
-      <PlanTree
+      <Ground
+        layout={layout}
+        beads={[{ at: 'lastCommit' }, { at: 'lastStamp' }, { at: 'changed' }, { at: 'fixCommit' }, { at: 'fixStamp' }]}
+      />
+      <Part steps={[BASE_STEP]}>
+        <CodeGroups layout={layout} isGrown />
+        <LedgerGroup layout={layout} delay={400} />
+        <Chips layout={layout} ids={[...FIRST_CODE, 'store', 'view']} delay={400} />
+        <Edges layout={layout} ids={[...FIRST_EDGES, 'ledger', 'store', 'view']} delay={300} />
+        <Links layout={layout} ids={[...FIRST_CODE, 'store', 'view']} delay={900} />
+        <Request layout={layout} />
+      </Part>
+      <Plans layout={layout} plans={STEADY} delay={350} steps={[BASE_STEP]} />
+      <Plans
+        layout={layout}
         plans={[
-          plan('root', 'started'),
-          plan('website', 'started'),
-          plan('payments', 'started'),
-          plan('signIn', 'done'),
-          plan('account', 'started'),
-          plan('refunds', 'done'),
-          plan('ledger', 'started'),
-          plan('store', 'started'),
-          plan('view', 'started'),
+          { id: 'store', state: 'done' },
+          { id: 'view', state: 'done' },
         ]}
-        delay={300}
+        delay={MARK_MS}
         steps={[BASE_STEP]}
       />
-      <Cursor layout={layout} plan={{ id: 'ledger', state: 'started' }} from={BASE_STEP} until={MARKERS_STEP} />
-      <Change step={MARKERS_STEP} box={capsuleOf(layout, 'store')} plans={[plan('store', 'done')]} />
-      <Change step={MARKERS_STEP} box={capsuleOf(layout, 'view')} plans={[plan('view', 'done')]} />
-      <Change
-        step={MARKERS_STEP}
+      <Plans
+        layout={layout}
+        plans={[{ id: 'ledger', label: LEDGER_FOLDER, state: 'done', isCursor: true }]}
+        delay={MARK_MS + 400}
+        steps={[BASE_STEP]}
         until={CARRIED_STEP}
-        box={capsuleOf(layout, 'ledger')}
-        plans={[plan('ledger', 'done', true)]}
       />
-      <Part steps={[CARRIED_STEP]}>
-        <PlanTree plans={[plan('ledger', 'done')]} />
+      <Plans
+        layout={layout}
+        plans={[
+          { id: 'payments', state: 'started' },
+          { id: 'account', state: 'started' },
+        ]}
+        delay={350}
+        steps={[BASE_STEP]}
+        until={CARRIED_STEP}
+      />
+      <Part steps={[BASE_STEP]}>
+        {checkOn(capsuleOf(layout, 'store'))}
+        {checkOn(capsuleOf(layout, 'view'))}
       </Part>
-      <Change step={CARRIED_STEP} box={capsuleOf(layout, 'payments')} plans={[plan('payments', 'done')]} />
-      <Cursor layout={layout} plan={{ id: 'account', state: 'started' }} from={CARRIED_STEP} />
-      <OnArrival actor={AGENT} stop={LEDGER_STOP}>
-        {pingOn(capsuleOf(layout, 'ledger'))}
+      <Part steps={[CARRIED_STEP]}>
+        <Added step={CARRIED_STEP} box={payments} corner={15}>
+          <Plans
+            layout={layout}
+            plans={[
+              { id: 'payments', state: 'done' },
+              { id: 'ledger', label: LEDGER_FOLDER, state: 'done' },
+            ]}
+          />
+        </Added>
+        <Added step={CARRIED_STEP} box={account} corner={15}>
+          <Plans layout={layout} plans={[{ id: 'account', state: 'started', isCursor: true }]} delay={500} />
+        </Added>
+      </Part>
+      <Commit
+        {...beadAt(layout, 'commit')}
+        label='commit'
+        side={layout.commitSide}
+        delay={LANDING_MS}
+        steps={[COMMIT_STEP]}
+      />
+      <Commit {...beadAt(layout, 'stamp')} kind='stamp' label='stamp' delay={LANDING_MS} steps={[STAMP_STEP]} />
+      <Part steps={[CHECK_STEP]}>
+        <NoDrift box={drift} />
+      </Part>
+      <OnArrival actor={AGENT} stop={FOLDER_STOP}>
+        {pingOn(folder)}
       </OnArrival>
       <OnArrival actor={AGENT} stop={PAYMENTS_STOP}>
-        {pingOn(capsuleOf(layout, 'payments'))}
-      </OnArrival>
-      <NewCommit layout={layout} stop={COMMIT_STOP} at={layout.commit} kind='work' label='commit' />
-      <NewCommit layout={layout} stop={STAMP_STOP} at={layout.stamp} kind='stamp' label='stamp' />
-      <HoldsRing {...beadAt(layout, layout.stamp)} delay={300} steps={[CHECKED_STEP]} />
-      <OnArrival
-        actor={AGENT}
-        stop={CHECK_STOP}
-        still={
-          <Part steps={[CHECKED_STEP]}>
-            <Mark {...check} kind='holds' />
-          </Part>
-        }
-      >
-        <PopCheck {...check} />
+        {pingOn(payments)}
       </OnArrival>
       <Actor
         id={AGENT}
@@ -157,18 +198,26 @@ const drawingOf = (layout: Layout) => {
         restStop={ABSENT}
         names={['a7f2']}
       />
-      <NextAgents layout={layout} stepCount={STEPS.length} beads={{ commit: layout.commit, stamp: layout.stamp }} />
+      <NextAgents
+        layout={layout}
+        stepCount={STEPS.length}
+        path={['root', 'payments', 'ledger', 'store']}
+        code='store'
+        labels={{ ledger: LEDGER_FOLDER }}
+      />
     </>
   );
 };
 
 export const LeavingTheTreeTrue = () => (
-  <Figure
-    label={LABEL}
-    summary={SUMMARY}
-    steps={STEPS}
-    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
-    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
-    isNarrated={false}
-  />
+  <StoryStop story={STORY} index={4} name={NAME} steps={STEPS}>
+    <Figure
+      label={LABEL}
+      summary={SUMMARY}
+      steps={STEPS}
+      wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
+      tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+      isNarrated={false}
+    />
+  </StoryStop>
 );

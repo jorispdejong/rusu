@@ -1,121 +1,190 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
-import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
+import { StoryStop } from '@/figure/figure-story';
 import { Part } from '@/figure/part';
-import { type PlanState, PlanTree } from '@/figure/plan-tree';
 import { ABSENT, type Route } from '@/figure/route';
+import { Sheet } from '@/figure/sheet';
+import { OnStep } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
-import { WorkChip } from '@/visual/pages/how-rusu-works/work-group';
+import { Outgrown } from '@/visual/pages/how-rusu-works/plan-folders/project-picture';
+import { grow } from '@/visual/pages/how-rusu-works/plan-folders/scene';
 
 import {
   BASE_STEP,
-  Change,
-  Cursor,
+  Chips,
+  CodeGroups,
+  Edges,
+  FIRST_CODE,
+  FIRST_EDGES,
   Ground,
+  LEDGER_FOLDER,
+  LEDGER_LINES,
   type Layout,
+  LedgerGroup,
+  Links,
+  type Marked,
   NextAgents,
-  type PlanId,
+  Plans,
+  Request,
+  STORY,
   TALL,
   WIDE,
   capsuleOf,
   chipOf,
   codeLeg,
-  lastSession,
+  flashOn,
+  ledgerBox,
   planLeg,
-  planOf,
-  unionOf,
 } from './scene';
 
-const LABEL =
-  'The work, and the tree reshaped. The project holds a website with sign-in and account, and payments with refunds, and its plan folders hold the same tree, with a framed plan for the ledger under payments and the cursor on it. Agent a7f2 starts from the plan of the ledger. It works on the code of the ledger, which appears in payments, and on its plan, which is now in progress. The ledger grows parts of its own, store and view, so its plan file becomes a folder with a plan for each part. The agent works on each part, code and plan together. The tree now has the shape the agent would carve today, and reads as though it was always so. Agent after agent then walks down the tree, to the code and its plan, and out through a commit and a stamp.';
+const NAME = 'The work, and the tree reshaped';
 
-const SUMMARY = 'the code and its plan are worked together, and the tree takes the shape the work reveals';
+const LABEL =
+  'The work, and the tree reshaped. The same project, with ledger.md framed under payments/ and the cursor on it. Agent a7f2 writes the code of the ledger, which appears in payments/, linked to ledger.md. It works on the plan with it: ledger.md turns in progress, and its Approach TBD is written. The code of the ledger grows two parts, store and view, and outgrows its one plan, ringed in coral. So ledger.md becomes the folder ledger/ with store.md and view.md, each linked to its piece. The agent works on each part, code and plan together, and the tree reads as though it was always this shape.';
+
+const SUMMARY = 'the code and its plan are worked together, and the tree takes the shape the work needs';
 
 const STEPS: FigureStep[] = [
-  { agent: 'a7f2', text: 'starts from the plan of the ledger' },
-  { agent: 'a7f2', text: 'works on the code of the ledger' },
-  { agent: 'a7f2', text: 'and on its plan, together' },
-  { agent: 'a7f2', text: 'the ledger grows parts: its plan becomes a folder' },
+  { agent: 'a7f2', text: 'writes the code of the ledger' },
+  { agent: 'a7f2', text: 'and its plan, which turns in progress' },
+  { agent: 'a7f2', text: 'the code of the ledger grows two parts, store and view' },
+  { agent: 'a7f2', text: 'so ledger.md becomes ledger/ with store.md and view.md' },
   { agent: 'a7f2', text: 'works on each part, code and plan together' },
 ];
 
-const CODE_STEP = 2;
-const PLAN_STEP = 3;
-const GROWN_STEP = 4;
+const PLAN_STEP = 2;
+const GROWN_STEP = 3;
+const SPLIT_STEP = 4;
 const PARTS_STEP = 5;
 
 const AGENT = 'agent';
 
-const READ_STOP = 0;
-const CODE_STOP = 1;
-const PLAN_STOP = 2;
-const PARTS_STOP = 3;
-const PARTS_CODE_STOP = 4;
+const CODE_STOP = 0;
+const PLAN_STOP = 1;
+const GROWN_STOP = 2;
+const FOLDER_STOP = 3;
+const VIEW_STOP = 5;
 
-const STEP_STOPS = [READ_STOP, CODE_STOP, PLAN_STOP, PARTS_STOP, PARTS_CODE_STOP];
+const STEP_STOPS = [CODE_STOP, PLAN_STOP, GROWN_STOP, FOLDER_STOP, VIEW_STOP];
 
-const CHIP_CORNER = 9;
+const WRITE_MS = 1300;
+
+const TREE: Marked[] = [
+  { id: 'root', state: 'started' },
+  { id: 'website', state: 'started' },
+  { id: 'signIn', state: 'done' },
+  { id: 'account', state: 'started' },
+  { id: 'payments', state: 'started' },
+  { id: 'refunds', state: 'done' },
+];
 
 const agentRoute = (layout: Layout): Route => ({
   from: layout.from,
   legs: [
-    planLeg(layout, 'ledger'),
     codeLeg(layout, 'ledger'),
     planLeg(layout, 'ledger'),
-    planLeg(layout, 'store'),
     codeLeg(layout, 'ledger'),
+    planLeg(layout, 'ledger', LEDGER_FOLDER),
+    codeLeg(layout, 'store'),
+    codeLeg(layout, 'view'),
   ],
   exit: layout.exit,
 });
 
 const drawingOf = (layout: Layout) => {
-  const plan = (id: PlanId, state: PlanState, isCursor = false) => planOf(layout, id, state, isCursor);
   const ledger = capsuleOf(layout, 'ledger');
-  const store = capsuleOf(layout, 'store');
-  const view = capsuleOf(layout, 'view');
-  const ledgerChip = chipOf(layout, 'ledger');
+  const folder = capsuleOf(layout, 'ledger', LEDGER_FOLDER);
+  const card = ledgerBox(layout);
 
   return (
     <>
-      <Ground layout={layout} />
-      <PlanTree
-        plans={[
-          plan('root', 'started'),
-          plan('website', 'started'),
-          plan('payments', 'started'),
-          plan('signIn', 'done'),
-          plan('account', 'started'),
-          plan('refunds', 'done'),
-          plan('ledger', 'open'),
-        ]}
-        delay={300}
-        steps={[BASE_STEP]}
+      <Ground
+        layout={layout}
+        beads={[{ at: 'lastCommit' }, { at: 'lastStamp' }, { at: 'changed' }, { at: 'fixCommit' }, { at: 'fixStamp' }]}
       />
-      <Part steps={[CODE_STEP]}>
-        <Added step={CODE_STEP} box={ledgerChip} corner={CHIP_CORNER}>
-          <WorkChip {...layout.chips.ledger} name='ledger' />
+      <Part steps={[BASE_STEP]}>
+        <CodeGroups layout={layout} isGrown />
+        <Chips layout={layout} ids={FIRST_CODE} delay={400} />
+        <Edges layout={layout} ids={[...FIRST_EDGES, 'ledger']} delay={300} />
+        <Links layout={layout} ids={FIRST_CODE} delay={900} />
+        <Request layout={layout} />
+      </Part>
+      <Plans layout={layout} plans={TREE} delay={350} steps={[BASE_STEP]} />
+      <Part steps={[BASE_STEP]} until={GROWN_STEP}>
+        <Chips layout={layout} ids={['ledger']} delay={WRITE_MS} />
+        <Links layout={layout} ids={['ledger']} delay={WRITE_MS + 300} />
+      </Part>
+      <Plans
+        layout={layout}
+        plans={[{ id: 'ledger', state: 'open', isCursor: true }]}
+        delay={350}
+        steps={[BASE_STEP]}
+        until={PLAN_STEP}
+      />
+      <Part steps={[PLAN_STEP]} until={SPLIT_STEP}>
+        <Added step={PLAN_STEP} box={ledger} corner={15}>
+          <Plans layout={layout} plans={[{ id: 'ledger', state: 'started', isCursor: true }]} />
         </Added>
       </Part>
-      <Change step={PLAN_STEP} box={ledger} plans={[plan('ledger', 'started')]} />
-      <Change
-        step={GROWN_STEP}
-        box={unionOf([ledger, store, view])}
-        plans={[plan('ledger', 'started'), plan('store', 'open'), plan('view', 'open')]}
+      <Part steps={[BASE_STEP]} until={SPLIT_STEP}>
+        <Sheet
+          {...card}
+          owner='project'
+          name='ledger.md'
+          note='plan'
+          lines={[
+            ...LEDGER_LINES,
+            {
+              text: 'a store, then a view',
+              kind: 'note',
+              change: { step: PLAN_STEP, before: { text: 'TBD', kind: 'mono' } },
+            },
+          ]}
+          delay={300}
+        />
+      </Part>
+      <Part steps={[GROWN_STEP]}>
+        <LedgerGroup layout={layout} delay={200} />
+        <Chips layout={layout} ids={['store', 'view']} delay={500} />
+      </Part>
+      <Part steps={[GROWN_STEP]} until={SPLIT_STEP}>
+        <Outgrown box={grow(layout.groups.ledger, 4)} corner={16} delay={900} />
+        <Outgrown box={grow(ledger, 5)} corner={20} delay={1200} />
+      </Part>
+      <Part steps={[SPLIT_STEP]}>
+        <Added step={SPLIT_STEP} box={folder} corner={15}>
+          <Plans layout={layout} plans={[{ id: 'ledger', label: LEDGER_FOLDER, state: 'started', isCursor: true }]} />
+        </Added>
+        <Edges layout={layout} ids={['store', 'view']} delay={300} />
+        <Links layout={layout} ids={['store', 'view']} delay={900} />
+      </Part>
+      <Plans
+        layout={layout}
+        plans={[
+          { id: 'store', state: 'open' },
+          { id: 'view', state: 'open' },
+        ]}
+        delay={400}
+        steps={[SPLIT_STEP]}
+        until={PARTS_STEP}
       />
-      <Change step={PARTS_STEP} box={store} plans={[plan('store', 'started')]} />
-      <Change step={PARTS_STEP} box={view} plans={[plan('view', 'started')]} />
-      <Cursor layout={layout} plan={{ id: 'ledger', state: 'open' }} from={BASE_STEP} until={PLAN_STEP} />
-      <Cursor layout={layout} plan={{ id: 'ledger', state: 'started' }} from={PLAN_STEP} />
-      <OnArrival actor={AGENT} stop={READ_STOP}>
-        <ReadSweep {...ledger} corner={ledger.height / 2} />
-      </OnArrival>
+      <Part steps={[PARTS_STEP]}>
+        <Plans
+          layout={layout}
+          plans={[
+            { id: 'store', state: 'started' },
+            { id: 'view', state: 'started' },
+          ]}
+        />
+      </Part>
       <OnArrival actor={AGENT} stop={CODE_STOP}>
-        <Flash {...ledgerChip} corner={CHIP_CORNER} />
+        {flashOn(chipOf(layout, 'ledger'))}
       </OnArrival>
-      <OnArrival actor={AGENT} stop={PARTS_CODE_STOP}>
-        <Flash {...ledgerChip} corner={CHIP_CORNER} />
+      <OnStep at={[PARTS_STEP]}>{flashOn(chipOf(layout, 'store'))}</OnStep>
+      <OnArrival actor={AGENT} stop={VIEW_STOP}>
+        {flashOn(chipOf(layout, 'view'))}
       </OnArrival>
       <Actor
         id={AGENT}
@@ -125,18 +194,26 @@ const drawingOf = (layout: Layout) => {
         restStop={ABSENT}
         names={['a7f2']}
       />
-      <NextAgents layout={layout} stepCount={STEPS.length} beads={lastSession(layout)} />
+      <NextAgents
+        layout={layout}
+        stepCount={STEPS.length}
+        path={['root', 'payments', 'ledger', 'store']}
+        code='store'
+        labels={{ ledger: LEDGER_FOLDER }}
+      />
     </>
   );
 };
 
 export const TheWorkAndTheTreeReshaped = () => (
-  <Figure
-    label={LABEL}
-    summary={SUMMARY}
-    steps={STEPS}
-    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
-    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
-    isNarrated={false}
-  />
+  <StoryStop story={STORY} index={3} name={NAME} steps={STEPS}>
+    <Figure
+      label={LABEL}
+      summary={SUMMARY}
+      steps={STEPS}
+      wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
+      tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+      isNarrated={false}
+    />
+  </StoryStop>
 );

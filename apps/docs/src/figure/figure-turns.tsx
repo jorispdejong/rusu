@@ -4,6 +4,7 @@ import { type ReactNode, createContext, useEffect, useRef, useState, useSyncExte
 
 import { cn } from '@rusu/ui/class-names';
 
+import type { FigurePlay } from './player-context';
 import { prefersReducedMotion, watchReducedMotion } from './reduced-motion';
 import { isInViewEnough } from './view-share';
 
@@ -11,7 +12,11 @@ const STORY_SHARE = 0.4;
 const STORY_LEAD_MS = 1500;
 const THRESHOLDS = Array.from({ length: 21 }, (_, index) => index / 20);
 
-export type TurnSlot = { join: (start: () => void) => () => void; onRest: () => void };
+export type TurnSlot = {
+  join: (start: () => void) => () => void;
+  onRest: () => void;
+  onPlay?: (play: FigurePlay) => void;
+};
 
 export const TurnContext = createContext<TurnSlot | null>(null);
 

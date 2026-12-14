@@ -2,7 +2,6 @@ import { Actor } from '@/figure/actor';
 import { Flash } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
-import { FADE, at } from '@/figure/motion';
 import { Part } from '@/figure/part';
 import { RestCycle } from '@/figure/rest-loop';
 import { ABSENT } from '@/figure/route';
@@ -17,6 +16,7 @@ import {
   type Frame,
   FrameGround,
   Link,
+  Outgrown,
   TreeCapsules,
   TreeEdges,
   type TreeRow,
@@ -88,23 +88,6 @@ const TALL: Layout = {
     { at: { x: 280, y: 200 }, r: 190, colour: 'cyan' },
   ],
 };
-
-interface OutgrownProps {
-  box: Box;
-  corner: number;
-  delay: number;
-}
-
-const Outgrown = ({ box, corner, delay }: OutgrownProps) => (
-  <rect
-    {...box}
-    rx={corner}
-    strokeWidth='1.8'
-    strokeDasharray='5 4'
-    className={`fill-coral/[0.06] stroke-coral ${FADE}`}
-    style={at(delay)}
-  />
-);
 
 const drawingOf = (layout: Layout) => {
   const rows = rowsOf(layout);

@@ -54,7 +54,7 @@ The plan folders are kept true by the agent that works them, as `INSTRUCTIONS.md
 - [x] [what-is-true-now.md](what-is-true-now.md) -> the timeless present and the writing rules that follow from it
 - [x] [memory-and-questions.md](memory-and-questions.md) -> open threads, memory and questions for the user
 - [~] [plans-bound-to-code.md](plans-bound-to-code.md) -> coverage, the stamp, drift and reconciling
-- [x] [session.md](session.md) -> how one agent enters, finds its plans, works and leaves the tree true
+- [x] [session.md](session.md) -> how one agent enters, finds its plans, works and leaves the tree true, told as one story beside a timeline
 - [x] [git.md](git.md) -> how several agents share one project and one history without losing each other's work
 
 # Cursor
@@ -62,4 +62,4 @@ The plan folders are kept true by the agent that works them, as `INSTRUCTIONS.md
 Every page is built anew from its plan, each beside the others.
 # Open threads
 
-- The user said "the plan folders live inside the project". The figures of the pages below Plan folders draw them as a box beside the project, outside it.
+- The user said "the plan folders live inside the project". The figures of the pages below Plan folders, except A session, draw them as a box beside the project, outside it.
