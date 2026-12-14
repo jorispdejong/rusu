@@ -9,6 +9,7 @@ import { Pool } from '@/figure/pool';
 import type { Route } from '@/figure/route';
 import { Sheet, type SheetLine } from '@/figure/sheet';
 import { type LineBox, lineBoxes, sheetHeight } from '@/figure/sheet-layout';
+import { StepDim } from '@/figure/step-dim';
 import { StepGate } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
@@ -18,7 +19,6 @@ import { type Row, blockBox, chipBox } from '@/visual/pages/how-rusu-works/parts
 import { WorkChip, WorkGroup } from '@/visual/pages/how-rusu-works/work-group';
 
 import { RULES_SCENES, type RulesScene } from './rules-scene';
-import { Unread } from './unread';
 
 const LABEL =
   'The rules this work needs. Agent a7f2 has found its part of the project, refunds in payments/, and is to write a test for it. It reads PROJECT.md, as every session does. Each line of PROJECT.md names the moment to read one convention: writing a test leads to testing.md, filing issues to issues.md, and releasing to release.md. The agent finds the one line its work fits, writing a test, and follows it to testing.md. issues.md and release.md fade, left unread.';
@@ -147,7 +147,7 @@ const drawingOf = (scene: RulesScene) => {
             <StepGate from={MOMENT_STEP}>
               <rect {...box} rx={LINE_CORNER} className='fill-surface' opacity='0.7' />
             </StepGate>
-            <Unread from={READ_STEP}>{convention}</Unread>
+            <StepDim from={READ_STEP}>{convention}</StepDim>
           </g>
         );
       })}

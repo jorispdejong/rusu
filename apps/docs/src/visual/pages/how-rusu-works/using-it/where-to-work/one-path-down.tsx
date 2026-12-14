@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { ReadSweep } from '@/figure/effects';
@@ -7,7 +5,7 @@ import { Figure } from '@/figure/figure';
 import { Part } from '@/figure/part';
 import { RestCycle } from '@/figure/rest-loop';
 import { ABSENT, type Leg } from '@/figure/route';
-import { StepGate } from '@/figure/step-gate';
+import { StepDim } from '@/figure/step-dim';
 import type { FigureStep } from '@/figure/step-rail';
 import type { ExamplePlanId } from '@/visual/pages/how-rusu-works/example';
 import { type Box, standBy } from '@/visual/pages/how-rusu-works/parts';
@@ -62,16 +60,6 @@ const legsOf = (layout: ExampleLayout): Leg[] => [
   { to: standBy(chipOf(layout, 'refunds')), tag: 'above' as const },
 ];
 
-interface FadedProps {
-  children: ReactNode;
-}
-
-const Unread = ({ children }: FadedProps) => (
-  <StepGate from={FADED_FROM} otherwise={children}>
-    <g opacity='0.3'>{children}</g>
-  </StepGate>
-);
-
 const drawingOf = (layout: ExampleLayout) => {
   const rows = PLAN_ORDER.map(id => layout.rows[id]);
   const isOff = (id: string) => OFF_PATH.some(off => off === id);
@@ -87,13 +75,13 @@ const drawingOf = (layout: ExampleLayout) => {
       <TreeEdges rows={onPath.filter(row => row.parent)} all={rows} columns={layout.columns} />
       <TreeCapsules rows={onPath} columns={layout.columns} />
       <Link columns={layout.columns} row={layout.rows.refunds} />
-      <Unread>
+      <StepDim from={FADED_FROM}>
         <TreeEdges rows={offPath} all={rows} columns={layout.columns} />
         <TreeCapsules rows={offPath} columns={layout.columns} />
         {LEAVES.filter(isOff).map(leaf => (
           <Link key={leaf} columns={layout.columns} row={layout.rows[leaf]} />
         ))}
-      </Unread>
+      </StepDim>
       {PATH.map((id, index) => (
         <OnArrival key={id} actor={READER} stop={index}>
           <ReadSweep {...capsuleOf(layout, id)} corner={15} />
