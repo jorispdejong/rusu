@@ -1,6 +1,10 @@
-# When the code changes
+# Drift
 
 A plan that describes code goes wrong the moment its code changes. A wrong plan reads exactly like a right one. So each plan is bound to its code, and a change to the code reaches the plan.
+
+## Every change is flagged
+
+Bringing a plan in line with its code is cheap. An agent reads the two side by side and rewrites the plan. Noticing that a plan needs it is the hard part. So one thing has to hold, that no change to the code passes unflagged. A boundary takes in all the code of the project. Every file inside it is bound to a plan. A change to a file is flagged at its plan, and an agent brings the plan in line.
 
 ## Bound through coverage
 

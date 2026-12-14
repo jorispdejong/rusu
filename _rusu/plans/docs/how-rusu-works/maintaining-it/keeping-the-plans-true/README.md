@@ -14,13 +14,13 @@ These are the pages, in reading order. The figures of each live in the folder of
 
 - `/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now`, from `01-what-is-true-now.md`, held by [what-is-true-now.md](what-is-true-now.md).
 - `/for-humans/maintaining-it/keeping-the-plans-true/memory`, from `02-memory.md`, held by [the-memory.md](the-memory.md).
-- `/for-humans/maintaining-it/keeping-the-plans-true/when-the-code-changes`, from `03-when-the-code-changes.md`, held by [when-the-code-changes.md](when-the-code-changes.md).
+- `/for-humans/maintaining-it/keeping-the-plans-true/drift`, from `03-drift.md`, held by [drift.md](drift.md).
 
 # Plans
 
 - [x] [what-is-true-now.md](what-is-true-now.md) -> the timeless present and the writing rules that follow from it
 - [x] [the-memory.md](the-memory.md) -> the memory keeps only what would trip up the next agent, never a history
-- [x] [when-the-code-changes.md](when-the-code-changes.md) -> coverage, the stamp, drift and reconciling
+- [x] [drift.md](drift.md) -> coverage, the stamp, drift and reconciling
 
 # Cursor
 

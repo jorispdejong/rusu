@@ -2,11 +2,11 @@
 
 ## What & why
 
-The pages before this one show one agent at work at a time. In a real project several agents work at once, in one working tree and one history, and one agent can lose the work of another or break the stamps the plans rely on. This plan holds the page at `/for-humans/maintaining-it/sharing-the-project`, from `content/80-for-humans/03-maintaining-it/04-sharing-the-project.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md` under Working with git, with `git/WORKFLOW.md` and `git/MERGE.md`. The stamp is held by [when-the-code-changes.md](keeping-the-plans-true/when-the-code-changes.md), and a single session by [a-session.md](../a-session.md).
+The pages before this one show one agent at work at a time. In a real project several agents work at once, in one working tree and one history, and one agent can lose the work of another or break the stamps the plans rely on. This plan holds the page at `/for-humans/maintaining-it/sharing-the-project`, from `content/80-for-humans/03-maintaining-it/04-sharing-the-project.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md` under Working with git, with `git/WORKFLOW.md` and `git/MERGE.md`. The stamp is held by [drift.md](keeping-the-plans-true/drift.md), and a single session by [a-session.md](../a-session.md).
 
 ## Approach
 
-The page shows several agents working on the example at once. Its reader knows the terms of the pages before it: a plan, the tree, a plan folder, a plan file, the root `README.md`, the code that follows the split, the sections of a README, the markers, the cursor, the timeless present, a memory entry, a question, the history and a commit, coverage, the stamp, drift, `DRIFT.md` and reconciling. The rules on stamps are drawn as following from the stamp, which the reader met on the page When the code changes.
+The page shows several agents working on the example at once. Its reader knows the terms of the pages before it: a plan, the tree, a plan folder, a plan file, the root `README.md`, the code that follows the split, the sections of a README, the markers, the cursor, the timeless present, a memory entry, a question, the history and a commit, coverage, the stamp, drift, `DRIFT.md` and reconciling. The rules on stamps are drawn as following from the stamp, which the reader met on the page Drift.
 
 The page has four figures, each under a heading of its own, each one step deeper. Every figure sets the project and the plan folders side by side, the project on the left, with the history across the full width below them as a rail labelled `main`. The phone composition stacks the three.
 

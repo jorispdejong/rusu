@@ -470,13 +470,14 @@ export const Carry = ({ from, to, name, delay = 0 }: CarryProps) => {
 
 interface StaleRingProps {
   box: Box;
+  delay?: number;
 }
 
-export const StaleRing = ({ box }: StaleRingProps) => (
+export const StaleRing = ({ box, delay = 0 }: StaleRingProps) => (
   <g
     data-act=''
     className='origin-center [transform-box:fill-box]'
-    style={{ animation: 'figure-pop 600ms var(--ease-spring) both' }}
+    style={{ animation: `figure-pop 600ms var(--ease-spring) ${delay}ms both` }}
   >
     <rect
       x={box.x - STALE_GAP}

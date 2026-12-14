@@ -5,5 +5,5 @@ An agent believes every sentence of a plan. So the agent that works a plan leave
 ## In depth
 
 - [What is true now](/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now): why a plan states what is, and the writing rules that follow from it.
-- [Memory](/for-humans/maintaining-it/keeping-the-plans-true/memory): landmines written down for the next agent.
-- [When the code changes](/for-humans/maintaining-it/keeping-the-plans-true/when-the-code-changes): how a plan is tied to its code, so a plan that falls behind is found.
+- [Memory](/for-humans/maintaining-it/keeping-the-plans-true/memory): only what would trip up the next agent is kept.
+- [Drift](/for-humans/maintaining-it/keeping-the-plans-true/drift): how a plan is tied to its code, so a plan that falls behind is found.

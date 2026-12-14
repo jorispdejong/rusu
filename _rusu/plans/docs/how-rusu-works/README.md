@@ -51,7 +51,7 @@ The tree has these pages, each under `/for-humans`. A folder of `content/80-for-
   - `/where-to-work`, held by [where-to-work.md](using-it/where-to-work.md).
   - `/how-to-work`, held by [how-to-work.md](using-it/how-to-work.md).
 - `/maintaining-it`, held by [maintaining-it/](maintaining-it/README.md).
-  - `/keeping-the-plans-true`, with `/what-is-true-now`, `/memory` and `/when-the-code-changes` below it, held by [keeping-the-plans-true/](maintaining-it/keeping-the-plans-true/README.md).
+  - `/keeping-the-plans-true`, with `/what-is-true-now`, `/memory` and `/drift` below it, held by [keeping-the-plans-true/](maintaining-it/keeping-the-plans-true/README.md).
   - `/keeping-the-instructions-true`, with `/how-to-write-instructions` below it, held by [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md).
   - `/questions`, held by [questions.md](maintaining-it/questions.md).
   - `/sharing-the-project`, held by [sharing-the-project.md](maintaining-it/sharing-the-project.md).
@@ -74,8 +74,9 @@ The user asked for every page to follow how they steered the first figure. These
 - **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it. On the first page a design convention needs paper.design, and that is how the outside enters.
 - **The example is a real, nested project, and the same on every page.** It is `website/` with sign-in and account, and `payments/` with refunds, under the same names. A figure takes it from the module shared by every figure of the section, as [overview.md](overview.md) holds. The user wants to show "that Rusu is not for small dummy projects, but for any kind of real world large highly nested projects".
 - **The agents keep their names from page to page.** The working agent is `a7f2`, a second agent at the same time is `3c9e`, and a later agent is `e41b`.
-- **The history is a rail of commits under the project.** It first appears on When the code changes, and the pages after it start from it.
-- **No narrated sentence stands in or under a figure.** The prose of a page is short, and is there for an agent.
+- **The history is a rail of commits under the project.** It first appears on Drift, and the pages after it start from it.
+- **The figures carry everything a page has to say.** The user said "for-humans/ in docs is for humans and humans don't read prose. Humans look at visualizations". The user also said "The prose is for additional information, not part of the information to convey. Everything important needs to be conveyed in the visualization". So a page is judged with its prose covered, and a point that only the prose makes is drawn into a figure.
+- **No narrated sentence stands in or under a figure.** The prose of a page is short. It adds to the figures, and is what an agent reads.
 - **Every concept gets a box of its own.** A group is marked by a dotted outline, with a colour and a label that says whose it is.
 - **A block is flat,** with no shadow and no bottom edge, as the user asked for "everything to be flat". Things that stack are drawn as building blocks, the base at the bottom.
 - **What is empty is drawn empty,** never left out.

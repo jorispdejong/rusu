@@ -7,9 +7,9 @@ import { INSTALLATION_PAGE_FIGURES } from './pages/how-rusu-works/installation/f
 import { LIBRARY_PAGE_FIGURES } from './pages/how-rusu-works/library/figures';
 import { KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/figures';
 import { HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures';
+import { DRIFT_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/figures';
 import { MEMORY_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/figures';
 import { WHAT_IS_TRUE_NOW_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/figures';
-import { PLANS_BOUND_TO_CODE_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes/figures';
 import { QUESTIONS_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/questions/figures';
 import { GIT_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/sharing-the-project/figures';
 import { HOW_TO_WORK_PAGE_FIGURES } from './pages/how-rusu-works/using-it/how-to-work/figures';
@@ -48,7 +48,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${USING}/how-to-work`]: HOW_TO_WORK_PAGE_FIGURES,
   [`${MAINTAINING}/keeping-the-plans-true/what-is-true-now`]: WHAT_IS_TRUE_NOW_PAGE_FIGURES,
   [`${MAINTAINING}/keeping-the-plans-true/memory`]: MEMORY_PAGE_FIGURES,
-  [`${MAINTAINING}/keeping-the-plans-true/when-the-code-changes`]: PLANS_BOUND_TO_CODE_PAGE_FIGURES,
+  [`${MAINTAINING}/keeping-the-plans-true/drift`]: DRIFT_PAGE_FIGURES,
   [`${MAINTAINING}/keeping-the-instructions-true`]: KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES,
   [`${MAINTAINING}/keeping-the-instructions-true/how-to-write-instructions`]: HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES,
   [`${MAINTAINING}/questions`]: QUESTIONS_PAGE_FIGURES,

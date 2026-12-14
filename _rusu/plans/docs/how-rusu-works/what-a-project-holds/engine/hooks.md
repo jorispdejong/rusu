@@ -8,7 +8,7 @@ The page The engine names the hooks as one of its parts. A reader does not yet s
 
 The engine brings hooks of two kinds, and the page shows both. The agent tool runs two hooks in a session, and git runs two at a commit. The page has two figures, each under a heading of its own, The hooks of a session and The hooks of a commit. They form one storyline, from the start of a session to a commit. Its figures live in `src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/`.
 
-Both figures share one shape. The hooks stand as blocks in a dotted outline of the engine, named by their moment. Under the project runs a line of moments, and a dashed line runs from each moment up to the hook it fires. That line is not the history of commits, which first appears on [When the code changes](../../maintaining-it/keeping-the-plans-true/when-the-code-changes.md). What a hook does is shown at the thing it acts on, so the content acts and not only the agent.
+Both figures share one shape. The hooks stand as blocks in a dotted outline of the engine, named by their moment. Under the project runs a line of moments, and a dashed line runs from each moment up to the hook it fires. That line is not the history of commits, which first appears on [Drift](../../maintaining-it/keeping-the-plans-true/drift.md). What a hook does is shown at the thing it acts on, so the content acts and not only the agent.
 
 ### The hooks of a session
 
