@@ -1,21 +1,21 @@
 {
   "how-to-write-instructions.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/designing-the-box.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures.ts": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/home-of-a-fact.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/manual-is-a-box.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/manual-row.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/staying-true.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-reader.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-rule.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/who-decides.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/world-object.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc"
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/designing-the-box.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures.ts": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/home-of-a-fact.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/manual-is-a-box.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/manual-row.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/staying-true.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-reader.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-rule.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/who-decides.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/world-object.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/at-rest.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/figures.ts": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/mess-compounds.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/self-maintenance-at-work.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/what-good-looks-like.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc"
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/at-rest.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/figures.ts": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/mess-compounds.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/self-maintenance-at-work.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/what-good-looks-like.tsx": "f2b323b5c5b4d81d9f88107ba91fb935acbfbfe0a99f85649cabc06b19f605d4"
   }
 }
