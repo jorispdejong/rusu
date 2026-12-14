@@ -20,16 +20,16 @@ import type { FigureStep } from '@/figure/step-rail';
 import { User } from '@/figure/user';
 
 const LABEL =
-  'Self-maintenance at work. The user tells agent a7f2 "Use bun, never npm.", which holds beyond the session. a7f2 spawns subagent 5d10, hands it a brief of what it saw, and goes on with its own task. The subagent follows SELF_MAINTENANCE.md, a manual of the engine. It reads PROJECT.md, which leads an agent to conventions/tooling.md, where the rule lives. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains. One line of _rusu changed.';
+  'Self-maintenance at work. The user tells agent a7f2 "Use bun, never npm.", which holds beyond the session. a7f2 spawns subagent 3c9e, hands it a brief of what it saw, and goes on with its own task. The subagent follows SELF_MAINTENANCE.md, a manual of the engine. It reads PROJECT.md, which leads an agent to conventions/tooling.md, where the rule lives. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains. One line of _rusu changed.';
 
 const SUMMARY = 'the user says “Use bun, never npm.”, and a subagent rewrites the rule in _rusu/';
 
 const STEPS: FigureStep[] = [
   { text: 'the user said “Use bun, never npm.”, which holds beyond this session' },
   { agent: 'a7f2', text: 'told a subagent what it saw, and went on with its own task' },
-  { agent: '5d10', text: 'followed SELF_MAINTENANCE.md, the manual of the engine' },
-  { agent: '5d10', text: 'read PROJECT.md, which leads to tooling.md, where the rule lives' },
-  { agent: '5d10', text: 'rewrote npm install to bun install in place, so one rule remains' },
+  { agent: '3c9e', text: 'followed SELF_MAINTENANCE.md, the manual of the engine' },
+  { agent: '3c9e', text: 'read PROJECT.md, which leads to tooling.md, where the rule lives' },
+  { agent: '3c9e', text: 'rewrote npm install to bun install in place, so one rule remains' },
 ];
 
 const HAND_OFF_AT = 2;
@@ -54,7 +54,7 @@ const WORKER_STOPS = [0, 0, 0, 0, 0];
 
 const HELPER_STOPS = [ABSENT, BRIEF_STOP, MANUAL_STOP, POINTER_STOP, RULE_STOP];
 
-const HELPER_NAMES = ['5d10', 'b871', '2f4c', 'e09a', '73bd'];
+const HELPER_NAMES = ['3c9e', 'e41b', '9b05', '5d10'];
 
 const QUOTE = '“Use bun, never npm.”';
 
@@ -328,5 +328,6 @@ export const SelfMaintenanceAtWork = () => (
     steps={STEPS}
     wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
     tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
   />
 );

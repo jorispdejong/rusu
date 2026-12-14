@@ -32,7 +32,7 @@ const STEPS: FigureStep[] = [
 
 const READER_STOPS = [0, 1, 2, 3, 3];
 
-const READER_NAMES = ['a7f2', '3c9e', 'e41b', '5f1a'];
+const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 
 const FLOWS_FROM = 2;
 
@@ -341,5 +341,6 @@ export const WhatGoodLooksLike = () => (
     steps={STEPS}
     wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
     tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
   />
 );

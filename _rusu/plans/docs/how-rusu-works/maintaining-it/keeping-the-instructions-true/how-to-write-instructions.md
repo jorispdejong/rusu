@@ -6,15 +6,15 @@ An instruction is read by an agent that knows nothing and wants to keep moving. 
 
 ## Approach
 
-The page follows the manual heading by heading, with one figure under each heading. The examples follow one made-up project, whose manuals `UPLOADS.md` and `TRASH.md` describe how files are uploaded and deleted. The figures live in `src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/`. Each has steps, a narrated line and a step rail. The working agent is `a7f2`.
+The page follows the manual heading by heading, with one figure under each heading. The examples follow one made-up project, whose manuals `UPLOADS.md` and `TRASH.md` describe how files are uploaded and deleted. The figures live in `src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/`. They follow the list Every page of the [README](../../README.md) of the section. Each has steps and a step rail and hides its narrated line. The working agent is `a7f2`, a second agent at the same time is `3c9e`, and a later agent is `e41b`.
 
-- **A manual is a box** draws the contrast that is the lesson of the manual. On the left a path of steps ends at the first case its writer did not foresee, a folder upload that stops halfway, and `c2d7` stops there. On the right a manual is a box whose rules are the walls. Inside is the world, its objects with their states and what always holds. `a7f2` arrives cold through the door, reasons from what holds, and handles the same case inside the walls.
-- **Designing the box** draws writing a manual as a stack of plates built from the bottom. Six large plates are the system design: the reader, the world, the home of a fact, who decides, the rule and staying true. One small plate on top is the prose. `a7f2` climbs the stack plate by plate.
+- **A manual is a box** draws the contrast that is the lesson of the manual. On the left a path of steps ends at the first case its writer did not foresee, a folder upload that stops halfway, and `3c9e` stops there. On the right a manual is a box whose rules are the walls. Inside is the world, its objects with their states and what always holds. `a7f2` arrives cold through the door, reasons from what holds, and handles the same case inside the walls.
+- **Designing the box** draws writing a manual as a stack of flat building blocks, built from the bottom. Six wide blocks are the system design: the reader, the world, the home of a fact, who decides, the rule and staying true. One small block on top is the prose. A bracket beside the stack names the system design while its blocks land, and another names the wording. `a7f2` climbs the stack block by block.
 - **The reader** shows a cold agent that reads only `UPLOADS.md`, the one file it was pointed at, beside the files and the discussion it never reads. Every rule it needs stands in that file in full, and its last line is a link that names the moment to open `TRASH.md`.
 - **The home of a fact** shows two copies of a fact in `UPLOADS.md` and `TRASH.md` that have come apart. The copy in `UPLOADS.md` is deleted and becomes a link to the one home, which stays true.
-- **Who decides** shows the field where the agent takes its own calls, the boundary, and the user beyond it. A choice whose right outcome the work cannot show is parked in `QUESTIONS.md` on the boundary, and a later agent resumes from the answer.
+- **Who decides** shows the field where the agent takes its own calls, the boundary, and the user beyond it. A choice whose right outcome the work cannot show is parked in `QUESTIONS.md` on the boundary, and `e41b` resumes from the answer.
 - **The rule** draws a rule as a wall of six courses, each closing one way a rule fails. The least willing reader slips through each gap with its excuse, the part that closes it lands, and the example rule is written out beside the wall as the parts land.
-- **Staying true** shows a sentence of `UPLOADS.md` tied to `src/upload.ts` by a record of the commit at which the two last agreed. The code moves on, the record flags the sentence as stale, and an agent rewrites it and records the new commit, so the manual holds again.
+- **Staying true** shows a sentence of `UPLOADS.md` tied to `src/upload.ts` by a record of the commit at which the two last agreed. The commits stand on a rail of commits under them. The code moves on at a new commit, the record flags the sentence as stale, and an agent rewrites it and records the new commit, so the manual holds again.
 
 ## Steps
 
@@ -24,4 +24,4 @@ The page follows the manual heading by heading, with one figure under each headi
 
 ## Open threads
 
-- The figures show their narrated line and step rail, their drawings have depth, and the first figure names `c2d7`. The list Every page of the [README](../../README.md) holds that no narrated sentence stands in or under a figure, that a block is flat, and names the agents `a7f2`, `3c9e` and `e41b`.
+- The figures take their examples from one made-up project of uploads and a trash. The list Every page of the [README](../../README.md) holds the same example on every page, `website/` with sign-in and account and `payments/` with refunds.

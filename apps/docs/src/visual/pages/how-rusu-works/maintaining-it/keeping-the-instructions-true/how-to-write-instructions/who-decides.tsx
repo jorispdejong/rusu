@@ -7,13 +7,13 @@ import { Flash, PopCheck, ReadSweep, Toast } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
 import { FileCard, fileWidth } from '@/figure/file-card';
-import { Flow, Track } from '@/figure/flow';
+import { Flow } from '@/figure/flow';
 import { HoldsCheck } from '@/figure/folder-row';
 import { DRAW, FADE, at, drawable } from '@/figure/motion';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
-import { ABSENT, type Route, legPaths } from '@/figure/route';
+import { ABSENT, type Route } from '@/figure/route';
 import { OnStep, StepGate } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 import { User } from '@/figure/user';
@@ -30,8 +30,8 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'met a choice whose right outcome the work cannot show' },
   { agent: 'a7f2', text: 'parked the question in QUESTIONS.md, and the work waits' },
   { text: 'the user answered the question in QUESTIONS.md' },
-  { agent: 'b871', text: 'read the answer in QUESTIONS.md' },
-  { agent: 'b871', text: 'resumed the work from the answer, at the choice' },
+  { agent: 'e41b', text: 'read the answer in QUESTIONS.md' },
+  { agent: 'e41b', text: 'resumed the work from the answer, at the choice' },
 ];
 
 const WORKER_STOPS = [0, 1, 2, 3, ABSENT, ABSENT, ABSENT];
@@ -359,16 +359,8 @@ const drawingOf = (layout: Layout) => {
           the user&apos;s call
         </Toast>
       </OnArrival>
-      <Track
-        d={legPaths(layout.worker).slice(1).join(' ')}
-        owner='agent'
-        comets={2}
-        periodMs={10000}
-        isDashed
-        delay={1000}
-      />
       <Actor id='worker' route={layout.worker} stepStops={WORKER_STOPS} names={['a7f2']} />
-      <Actor id='later' route={layout.later} stepStops={LATER_STOPS} restStop={ABSENT} rest='stay' names={['b871']} />
+      <Actor id='later' route={layout.later} stepStops={LATER_STOPS} restStop={ABSENT} rest='stay' names={['e41b']} />
     </>
   );
 };
@@ -380,5 +372,6 @@ export const WhoDecides = () => (
     steps={STEPS}
     wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
     tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
   />
 );

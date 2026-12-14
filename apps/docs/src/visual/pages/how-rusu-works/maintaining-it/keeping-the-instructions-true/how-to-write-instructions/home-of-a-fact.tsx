@@ -4,12 +4,12 @@ import { Flash, Ping, PopCheck, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
 import { FlipMark } from '@/figure/flip';
-import { Flow, Track } from '@/figure/flow';
+import { Flow } from '@/figure/flow';
 import { HoldsCheck } from '@/figure/folder-row';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
-import { type Leg, type Route, routeLine } from '@/figure/route';
+import type { Leg, Route } from '@/figure/route';
 import { Sheet } from '@/figure/sheet';
 import { type LineBox, SHEET_HEAD, type SheetSpot } from '@/figure/sheet-layout';
 import { OnStep, StepGate } from '@/figure/step-gate';
@@ -242,7 +242,6 @@ const drawingOf = (layout: Layout) => {
       <OnArrival actor='keeper' stop={2}>
         <ReadSweep {...copy} corner={11} />
       </OnArrival>
-      <Track d={routeLine(route)} owner='agent' comets={2} periodMs={9000} isDashed delay={1000} />
       <Actor id='keeper' route={route} stepStops={STEP_STOPS} names={['a7f2']} />
     </>
   );
@@ -255,5 +254,6 @@ export const HomeOfAFact = () => (
     steps={STEPS}
     wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
     tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
   />
 );

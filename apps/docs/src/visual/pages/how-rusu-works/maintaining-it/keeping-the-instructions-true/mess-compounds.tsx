@@ -41,7 +41,7 @@ const CAREFUL_FROM = 5;
 
 const WRITER_STOPS = [ABSENT, 1, 2, 2, 0, 2];
 
-const WRITER_NAMES = ['a7f2', '3c9e', 'e41b', '5f1a'];
+const WRITER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 
 type ProjectFile = { name: string; careless: string; careful: string; parent: number; generation: number };
 
@@ -392,5 +392,6 @@ export const MessCompounds = () => (
     steps={STEPS}
     wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
     tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
   />
 );

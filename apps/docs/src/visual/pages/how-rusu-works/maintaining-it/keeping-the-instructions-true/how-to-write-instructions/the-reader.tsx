@@ -4,12 +4,12 @@ import { ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
 import { FileCard, fileWidth } from '@/figure/file-card';
-import { Flow, Track } from '@/figure/flow';
+import { Flow } from '@/figure/flow';
 import type { Owner } from '@/figure/owner';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
-import { type Leg, type Route, legPaths } from '@/figure/route';
+import type { Leg, Route } from '@/figure/route';
 import { Sheet, type SheetLine } from '@/figure/sheet';
 import { type LineBox, type SheetSpot, lineBoxes, sheetHeight } from '@/figure/sheet-layout';
 import { StepGate } from '@/figure/step-gate';
@@ -217,7 +217,6 @@ const drawingOf = (layout: Layout) => {
       <OnArrival actor='reader' stop={4}>
         <ReadSweep x={layout.trash.x} y={layout.trash.y} width={trashWidth} height={CARD_HEIGHT} />
       </OnArrival>
-      <Track d={legPaths(route).slice(1).join(' ')} owner='agent' comets={2} periodMs={10000} isDashed delay={1000} />
       <Actor id='reader' route={route} stepStops={STEP_STOPS} names={['a7f2']} />
     </>
   );
@@ -230,5 +229,6 @@ export const TheReader = () => (
     steps={STEPS}
     wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
     tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
   />
 );

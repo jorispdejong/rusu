@@ -10,7 +10,7 @@ The page teaches `SELF_MAINTENANCE.md` as it stands, and the section of `AGENTS.
 
 Self-maintenance never touches the plan folders, because the user said "Self-maintenance only pertains to everything aside from the plan folders within _rusu/". The prose of the page says so, and leaves the plan folders to the agent that works a plan.
 
-The page has three figures, each under a heading of its own. They live in `src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/`. Each has steps, a narrated line and a step rail. The working agent is `a7f2`, and a later agent takes the next name of `3c9e`, `e41b` and `5f1a`.
+The page has three figures, each under a heading of its own. They live in `src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/`. They follow the list Every page of the [README](../../README.md) of the section. Each has steps and a step rail and hides its narrated line. The working agent is `a7f2`, and a later agent takes the next name of `3c9e`, `e41b` and `9b05`.
 
 ### Why we need Rusu
 
@@ -22,7 +22,7 @@ The three things that hold: the system flows, what it says is true, and it never
 
 ### Self-maintenance at work
 
-The user tells `a7f2` "Use bun, never npm.", which holds beyond the session. `a7f2` spawns the subagent `5d10`, hands it a brief of what it saw, only what no file holds, and goes on with its own task. The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. It reads `PROJECT.md`, which leads an agent to `conventions/tooling.md`, where the rule lives. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains, and a toast reads "1 line changed". At rest `a7f2` stays at its task, and a new subagent under the next name of `b871`, `2f4c`, `e09a` and `73bd` does the same again.
+The user tells `a7f2` "Use bun, never npm.", which holds beyond the session. `a7f2` spawns the subagent `3c9e`, hands it a brief of what it saw, only what no file holds, and goes on with its own task. The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. It reads `PROJECT.md`, which leads an agent to `conventions/tooling.md`, where the rule lives. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains, and a toast reads "1 line changed". At rest `a7f2` stays at its task, and a new subagent under the next name of `e41b`, `9b05` and `5d10` does the same again.
 
 The wide composition sets the user and the task on the left, the brief and the manual in the middle, and `_rusu/` with `PROJECT.md` and `tooling.md` on the right. The phone composition stacks them.
 
@@ -36,5 +36,5 @@ The prose of the page names the three moments of `AGENTS.md` to spawn a subagent
 
 ## Open threads
 
-- The figures show their narrated line and step rail, their drawings have depth, and the subagent is `5d10`. The list Every page of the [README](../../README.md) holds that no narrated sentence stands in or under a figure, that a block is flat, and names the agents `a7f2`, `3c9e` and `e41b`.
+- The figures take their examples from the manual they explain, such as `users.ts`, `testing.md` and `tooling.md`. The list Every page of the [README](../../README.md) holds the same example on every page, `website/` with sign-in and account and `payments/` with refunds.
 - [updates.md](../../../../engine/self-maintenance/updates.md) states more than the manual it describes, such as the change measured by its reach and the report a subagent ends on. The page follows the manual.

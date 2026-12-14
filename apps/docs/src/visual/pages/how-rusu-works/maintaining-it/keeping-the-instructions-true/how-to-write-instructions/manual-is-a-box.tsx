@@ -1,32 +1,28 @@
-import { useId } from 'react';
-
 import { cn } from '@rusu/ui/class-names';
 
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { Call } from '@/figure/call';
-import { SoftShadow } from '@/figure/depth';
 import { Ping, PopCheck, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
-import { Track } from '@/figure/flow';
 import { APPEAR, DRAW, FADE, at, drawable } from '@/figure/motion';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
-import { ABSENT, type Route, routeLine } from '@/figure/route';
+import { ABSENT, type Route } from '@/figure/route';
 import type { FigureStep } from '@/figure/step-rail';
 
 import { WorldObject } from './world-object';
 
 const LABEL =
-  'Two ways to write a manual, side by side. On the left, a path of steps: read the upload handler, add the size check, run the tests. Agent c2d7 follows it, and meets a folder upload that stops halfway. The path has no step for that case, so it ends there. On the right, a manual drawn as a box. Its rules are the walls, with a door where the reader comes in. Inside is the world: the objects upload, trash and search, each with its state, and what always holds, that a file in the trash never appears in search. Agent a7f2 arrives cold through the door, reads the world, moves freely up to the walls, and meets the same case. It reasons from what holds and handles the case inside the walls.';
+  'Two ways to write a manual, side by side. On the left, a path of steps: read the upload handler, add the size check, run the tests. Agent 3c9e follows it, and meets a folder upload that stops halfway. The path has no step for that case, so it ends there. On the right, a manual drawn as a box. Its rules are the walls, with a door where the reader comes in. Inside is the world: the objects upload, trash and search, each with its state, and what always holds, that a file in the trash never appears in search. Agent a7f2 arrives cold through the door, reads the world, moves freely up to the walls, and meets the same case. It reasons from what holds and handles the case inside the walls.';
 
 const SUMMARY = 'a path ends at the first case nobody foresaw; a world with walls does not';
 
 const STEPS: FigureStep[] = [
-  { agent: 'c2d7', text: 'followed a path of steps: read, add, run' },
-  { agent: 'c2d7', text: 'met a folder upload that stops halfway; the path has no step for it' },
+  { agent: '3c9e', text: 'followed a path of steps: read, add, run' },
+  { agent: '3c9e', text: 'met a folder upload that stops halfway; the path has no step for it' },
   { agent: 'a7f2', text: 'arrived cold, holding a manual that describes a world' },
   { agent: 'a7f2', text: 'read what exists in the world and what always holds' },
   { agent: 'a7f2', text: 'moved freely, as far as the walls allow' },
@@ -91,29 +87,18 @@ interface WallsProps {
 }
 
 const Walls = ({ box, door }: WallsProps) => {
-  const shadowId = useId();
-  const floorId = useId();
   const d = wallPath(box, door);
   const bottom = box.y + box.height;
 
   return (
     <Part steps={[3]}>
-      <defs>
-        <SoftShadow id={shadowId} lift={18} blur={22} />
-        <linearGradient id={floorId} x1='0' y1='0' x2='1' y2='1'>
-          <stop offset='0' stopColor='var(--color-surface)' stopOpacity='0.85' />
-          <stop offset='1' stopColor='var(--color-surface)' stopOpacity='0.4' />
-        </linearGradient>
-      </defs>
       <rect
         x={box.x}
         y={box.y}
         width={box.width}
         height={box.height}
         rx={box.corner}
-        fill={`url(#${floorId})`}
-        filter={`url(#${shadowId})`}
-        className={FADE}
+        className={cn('fill-surface/60', FADE)}
         style={at(100)}
       />
       <path
@@ -408,16 +393,7 @@ const drawingOf = (layout: Layout) => {
       <OnArrival actor='reader' stop={3}>
         <PopCheck x={layout.case.x + 38} y={layout.case.y} delay={300} />
       </OnArrival>
-      <Track
-        d={routeLine(layout.worldRoute)}
-        owner='agent'
-        comets={2}
-        periodMs={10000}
-        isDashed
-        delay={900}
-        steps={[3]}
-      />
-      <Actor id='follower' route={layout.pathRoute} stepStops={PATH_STOPS} names={['c2d7']} tag='left' />
+      <Actor id='follower' route={layout.pathRoute} stepStops={PATH_STOPS} names={['3c9e']} tag='left' />
       <Actor id='reader' route={layout.worldRoute} stepStops={WORLD_STOPS} names={['a7f2']} />
     </>
   );
@@ -430,5 +406,6 @@ export const ManualIsABox = () => (
     steps={STEPS}
     wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
     tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
   />
 );
