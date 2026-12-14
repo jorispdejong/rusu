@@ -1,8 +1,9 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
-import { ReadSweep } from '@/figure/effects';
+import { PopCheck, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
+import { Mark } from '@/figure/flip';
 import { Flow } from '@/figure/flow';
 import { Part } from '@/figure/part';
 import { Pool } from '@/figure/pool';
@@ -12,15 +13,15 @@ import { User } from '@/figure/user';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
-import { blockBox } from '@/visual/pages/how-rusu-works/parts';
+import { type Row, blockBox, markOf } from '@/visual/pages/how-rusu-works/parts';
 
 import { KINDS_SCENES, type KindsScene, type Note, type UserScene } from './kinds-scene';
 
 const LABEL =
-  'Three kinds of instructions. At the base stands the Rusu engine, with recursive planning and self-maintenance. It is the same in every project. On it stand the project instructions, PROJECT.md and the conventions. They are committed, and hold for every user of the project. On top stand the user instructions of two users, user A and user B. Each has a USER.md of their own, ignored by git. A convention of the project states that it needs a test user. The USER.md of user A holds the test user of user A, and the USER.md of user B holds the test user of user B. Agent a7f2 works for user A and reads the engine, the project instructions and the user instructions of user A. Agent e41b works for user B and reads the same engine and the same project instructions, and the user instructions of user B.';
+  'Three kinds of instructions. At the base stands the Rusu engine, with recursive planning and self-maintenance. It is the same in every project. On it stand the project instructions, PROJECT.md and the conventions. They are committed, and hold for every user of the project. On top stand the user instructions of two users, user A and user B. Each has a USER.md of their own, ignored by git. A convention of the project states that it needs a test user. The USER.md of user A holds the test user of user A, and the USER.md of user B holds the test user of user B. The project designs in Paper, and user B designs in code. Where the two disagree, the user instruction holds for user B, and the project instruction stays as it is. Agent a7f2 works for user A and reads the engine, the project instructions and the user instructions of user A, so it designs in Paper. Agent e41b works for user B and reads the same engine and the same project instructions, and the user instructions of user B, so it designs in code.';
 
 const SUMMARY =
-  'the engine is the same in every project, the project instructions hold for every user, and each user has their own user instructions';
+  'the engine is the same in every project, the project instructions hold for every user, and each user has their own user instructions, which hold for that user';
 
 const STEPS: FigureStep[] = [
   { text: 'the Rusu engine is the base, the same in every project' },
@@ -28,11 +29,12 @@ const STEPS: FigureStep[] = [
   { text: 'two users work on the project, each with their own user instructions, ignored by git' },
   { text: 'a convention of the project states what it needs from a user, a test user' },
   { text: 'the user instructions of each user hold that user’s answer' },
-  { agent: 'a7f2', text: 'works for user A, and reads the engine, the project instructions and what holds for user A' },
+  { text: 'the project designs in Paper and user B designs in code, so for user B the user instruction holds' },
   {
-    agent: 'e41b',
-    text: 'works for user B, and reads the same engine and project instructions, and what holds for user B',
+    agent: 'a7f2',
+    text: 'works for user A, reads the engine, the project instructions and user A’s, and designs in Paper',
   },
+  { agent: 'e41b', text: 'works for user B, reads the same two and user B’s, and designs in code' },
 ];
 
 const ENGINE_STEP = 1;
@@ -40,18 +42,22 @@ const PROJECT_STEP = 2;
 const USERS_STEP = 3;
 const NEED_STEP = 4;
 const ANSWER_STEP = 5;
+const HOLDS_STEP = 6;
 
 const ANA_AGENT = 'agent-of-user-a';
 const BEN_AGENT = 'agent-of-user-b';
 const AT_USER = 0;
 
-const ANA_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_USER, AT_USER];
-const BEN_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_USER];
+const ANA_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_USER, AT_USER];
+const BEN_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_USER];
 
 const OUTLINE_CORNER = 14;
 const BLOCK_CORNER = 10;
+const FOLLOWS_AFTER_READ = 1800;
 
 const routeOf = (user: UserScene): Route => ({ from: user.agent.from, legs: [user.agent.stand] });
+
+const followed = (row: Row) => markOf(blockBox(row));
 
 interface ScopeNoteProps {
   note: Note;
@@ -88,6 +94,17 @@ const UserLayer = ({ user, name, answer }: UserLayerProps) => (
       <Block {...user.answer} name={answer} owner='user' steps={[ANSWER_STEP]} />
     </Added>
   </>
+);
+
+interface FollowsProps {
+  actor: string;
+  row: Row;
+}
+
+const Follows = ({ actor, row }: FollowsProps) => (
+  <OnArrival actor={actor} stop={AT_USER} still={<Mark {...followed(row)} kind='holds' />}>
+    <PopCheck {...followed(row)} delay={FOLLOWS_AFTER_READ} />
+  </OnArrival>
 );
 
 const drawingOf = (scene: KindsScene) => {
@@ -141,6 +158,13 @@ const drawingOf = (scene: KindsScene) => {
       </Added>
       <UserLayer user={ana} name='A' answer='test user: a' />
       <UserLayer user={ben} name='B' answer='test user: b' />
+      <Added step={HOLDS_STEP} box={blockBox(project.design)} corner={BLOCK_CORNER}>
+        <Block {...project.design} name='designs in Paper' nameKind='thing' owner='project' steps={[HOLDS_STEP]} />
+      </Added>
+      <Added step={HOLDS_STEP} box={blockBox(ben.design)} corner={BLOCK_CORNER}>
+        <Block {...ben.design} name='designs in code' nameKind='thing' owner='user' delay={400} steps={[HOLDS_STEP]} />
+      </Added>
+      <Flow {...ben.holds} owner='user' delay={900} steps={[HOLDS_STEP]} />
       <OnArrival actor={ANA_AGENT} stop={AT_USER}>
         <ReadSweep {...engine.outline} corner={OUTLINE_CORNER} />
         <ReadSweep {...project.outline} corner={OUTLINE_CORNER} delay={300} />
@@ -151,6 +175,8 @@ const drawingOf = (scene: KindsScene) => {
         <ReadSweep {...project.outline} corner={OUTLINE_CORNER} delay={300} />
         <ReadSweep {...ben.outline} corner={OUTLINE_CORNER} delay={600} />
       </OnArrival>
+      <Follows actor={ANA_AGENT} row={project.design} />
+      <Follows actor={BEN_AGENT} row={ben.design} />
       <Actor
         id={ANA_AGENT}
         route={routeOf(ana)}

@@ -12,4 +12,4 @@ The instructions are of three kinds, and they differ in who they hold for.
 
 The project states what it needs from a user, and the user instructions hold that user's answer. A convention says that a real flow is tested with a test user. Which test user it is belongs to each user.
 
-So two agents in one project read the same engine and the same project instructions, and each reads the user instructions of its own user. Where a project instruction and a user instruction disagree, the user instruction holds, for that user.
+So two agents in one project read the same engine and the same project instructions, and each reads the user instructions of its own user. Where a project instruction and a user instruction disagree, the user instruction holds, for that user. The project designs in Paper, and user B designs in code. So the agent of user B designs in code, and the project instruction stays as it is, because it is still true for user A.
