@@ -16,6 +16,7 @@ The product is these folders.
     - [`library/conventions/`](library/conventions/) holds templates. A template is a quick way to start one convention of a project.
     - [`library/prompts/`](library/prompts/) keeps reusable prompts. A user sends one by naming its file.
 - [`starter-files/`](starter-files/) holds the files a new project starts with, such as its project manual.
+- [`apps/docs/`](apps/docs/) is the documentation of Rusu, the site at `docs.rusu.app`. Its main pages are text for an agent, so a developer only tells their agent to read the docs and add Rusu to the project. Its pages for a person teach how Rusu works through figures. Those same pages are where the system of Rusu is designed, as [Designing Rusu](#designing-rusu) states.
 
 The project is these folders.
 
@@ -47,6 +48,10 @@ irm https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.ps1 | i
 ## Putting Rusu in a project
 
 In the top folder of a project's git repository, `rusu init` places the newest version of the engine and the prompts of the library, and records the version. `rusu library list` prints the templates of the library, and `rusu library show <name>` prints one. `rusu upgrade` brings the project to a newer version later. Where the project edited its copy of the engine, an agent merges the two, following the manual the command writes.
+
+## Designing Rusu
+
+Any system design of Rusu is done in [`apps/docs/`](apps/docs/), in the pages for a person. A design is brainstormed and drawn there as figures, and the page that comes out of it is the page other developers read. Generally the designs are ahead, and the engine follows immediately behind.
 
 ## Changing the engine
 
