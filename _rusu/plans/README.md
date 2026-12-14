@@ -25,7 +25,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [~] [install/](install/README.md) -> the way a project receives Rusu and keeps it current
 - [x] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
 - [~] [website/](website/README.md) -> a public face for Rusu
-- [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, mainly for an agent, with How Rusu Works and Inside Rusu for a person, and where the user designs Rusu
+- [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, mainly for an agent, with How Rusu Works for a person, and where the user designs Rusu
 - [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
 - [x] [workspace/](workspace/README.md) -> the one Bun workspace the sites and their shared packages live in
 

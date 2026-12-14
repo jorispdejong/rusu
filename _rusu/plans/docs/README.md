@@ -14,7 +14,7 @@ The user maintains Rusu and designs the whole system of Rusu. That design needs 
 
 The site at `docs.rusu.app` is written mainly for an agent, so that an agent can do everything for a person, from the installation to setting up the project and more. The person says something like "Read docs.rusu.app and add Rusu to my project", and the agent does everything else. The hero and the install page of the [website](../website/README.md) lead with that prompt, as [MEMORY.md](../website/MEMORY.md) of the website holds. Its main pages say how to install Rusu, how it works and how to use it, as text.
 
-Two secondary parts of the site teach a person through figures that live in the layout of the docs. How Rusu Works, at `/how-rusu-works` and held by [how-rusu-works/](how-rusu-works/README.md), teaches a person who knows nothing, from the whole picture down. How Rusu Works is also where the user designs the whole system of Rusu, as [how-rusu-works/](how-rusu-works/README.md) holds. Inside Rusu, at `/inside` and held by [inside/](inside/README.md), shows how each part of Rusu works inside, and stays only until How Rusu Works covers it. A page of either part offers no control that copies or opens its Markdown, because the user said these pages are "only for users to understand how Rusu works under the hood".
+Two secondary parts of the site are for a person, through figures that live in the layout of the docs. How Rusu Works, at `/how-rusu-works` and held by [how-rusu-works/](how-rusu-works/README.md), teaches a person who knows nothing, from the whole picture down. How Rusu Works is also where the user designs the whole system of Rusu, as [how-rusu-works/](how-rusu-works/README.md) holds. The Surface, at `/the-surface` and held by [the-surface.md](the-surface.md), is where the user works out in figures an idea that is not part of Rusu yet. A page of either part offers no control that copies or opens its Markdown, because the user said these pages are "only for users to understand how Rusu works under the hood".
 
 The site is a Next.js app in `apps/docs`, held by [site/](site/README.md). A page of the docs is a Markdown file, and the site serves each page to a person as a rendered page and to an agent as its Markdown. Its main pages hold a first page and an install page with placeholder content, enough to show the structure. The site is not online yet. The user puts it online once its parts are settled.
 
@@ -24,11 +24,11 @@ What the main pages say, page by page, is TBD.
 
 - [x] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
 - [~] [how-rusu-works/](how-rusu-works/README.md) -> How Rusu Works, the pages that teach a person who knows nothing how Rusu works, one level at a time
-- [x] [inside/](inside/README.md) -> Inside Rusu, the pages that show a person how Rusu works inside through living figures
+- [~] [the-surface.md](the-surface.md) -> The Surface, the pages on which the user works out one place for every agent to reach them
 
 # Cursor
 
-Inside [how-rusu-works/](how-rusu-works/README.md), some figures wait for the user's review, and the skeleton pages need their figures next. What the main pages say waits for the user, who takes up the docs later.
+Inside [how-rusu-works/](how-rusu-works/README.md), some figures wait for the user's review, and the skeleton pages need their figures next. The first page of [The Surface](the-surface.md) waits for the user's review of its two figures. What the main pages say waits for the user, who takes up the docs later.
 
 # Open threads
 

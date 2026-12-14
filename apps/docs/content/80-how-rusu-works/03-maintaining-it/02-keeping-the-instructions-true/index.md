@@ -1,19 +1,29 @@
 # Keeping the instructions true
 
-The way of working in a project changes, and the instructions in `_rusu/` go stale with it. Self-maintenance keeps everything in `_rusu/` true except the plan folders. An agent hands that upkeep to a subagent that follows `_rusu/docs/SELF_MAINTENANCE.md`, and goes on with its task.
+In a project that runs on Rusu, the project explains itself to every agent, and every agent keeps that explanation true. What a user says in a session is gone when the session ends. What `_rusu/` states goes stale when the project changes, and a stale statement reads exactly like a true one. So the agents keep the folder true themselves. This upkeep is self-maintenance. It covers everything in `_rusu/` except the plan folders, which the agent that works a plan keeps true itself.
 
-## Handed to a subagent
+## Why we need Rusu
 
-An agent spawns a subagent the moment the user says something about how to work that holds beyond the session. It does the same when its work changes how work is done, and when it reads something false about how to work. It tells the subagent what it saw and goes on with its task. The subagent follows the manual of self-maintenance and makes the change. The plan folders are not part of it, because the agent that works a plan keeps it true itself.
+Every file is written next to existing files, and copies them: their shape, their naming and their level of care. So the files already in a project are the precedent that every next change is measured against.
 
-## Where a change lands
+A careless line is copied into the next file, and that copy is copied again. Mess is not a cost paid once. It compounds, because it authors the next mess. Care compounds in the same way, which is why the precedent is kept true.
 
-Where a statement lives decides who reads it. `PROJECT.md` is read by every agent in every session. A convention is read by an agent doing that kind of work. `USER.md` is read by the agents of one user. The engine is read by agents in every project. A statement is put where the agent who needs it already reads, and it is put there once.
+## What good looks like
 
-## Changing it
+An agent is led to what it reads. `AGENTS.md` sends it to `PROJECT.md` and to the manual of the plan folders, and from there each file says when to open the next. A file that nothing points to is never read. So where a statement lives decides who reads it.
 
-The subagent first understands the problem. It reads the files the problem touches and the files that send an agent to them. When a new rule meets an old one, it rewrites the old one, so one rule remains. What is written down becomes permanent, and much of what a user says is meant for now. A no to a question is often a not right now, so in doubt the subagent writes nothing. It makes the change without the user's help, and asks only when it cannot tell what the user wants.
+An agent believes what it reads, and copies it. It cannot tell a stale statement from a true one, and it cannot ask which of two instructions was meant. So three things hold. The system flows, and each file leads an agent to the next at the moment it needs it. What the system says is true. The system never contradicts itself, so one question has one rule.
+
+## Self-maintenance at work
+
+An agent learns that `_rusu/` needs a change while it works on something else. `AGENTS.md` names three moments. The user says something that holds beyond the session. The agent's work changes what `_rusu/` describes. The agent reads something false in `_rusu/`.
+
+At that moment the agent spawns a subagent and goes on with its own task. It tells the subagent what it saw, in a few neutral sentences. The brief adds only what no file holds, and points to the rest. The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine.
+
+The subagent first understands the problem. It reads the files the problem touches, and the files that send an agent to them. Then it judges whether the change is worth making, by asking whether the next agent would make the same mistake.
+
+A new rule that meets an old one rewrites the old one, so one rule remains. When the user says "Use bun, never npm.", the rule that says `npm install` is rewritten to say `bun install`, and no second rule is added beside it. A note added at the bottom of a file is read by nobody. In doubt, the subagent makes the small change, because a small change that is wrong is easy to fix later. How `_rusu/` is organized is the subagent's call, and it never asks the user where a rule should live. What the user wants is the user's call.
 
 ## In depth
 
-- [How to write instructions](/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions): what makes an instruction one that an agent follows.
+- [How to write instructions](/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions): every change is an instruction that a later agent follows, and this is how one is written.

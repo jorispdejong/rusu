@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useContext, useState } from 'react';
+import { type ReactNode, useContext } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
@@ -26,22 +26,6 @@ export const OnArrival = ({ actor, stop, still, children }: OnArrivalProps) => {
       {count > 0 && <g key={count}>{children}</g>}
     </>
   );
-};
-
-interface OnLapProps {
-  actor: string;
-  stop: number;
-  laps: number;
-  lap: number;
-  children: ReactNode;
-}
-
-export const OnLap = ({ actor, stop, laps, lap, children }: OnLapProps) => {
-  const count = countOf(useContext(ArrivalsContext), actor, stop);
-
-  if (count === 0 || (count - 1) % laps !== lap) return null;
-
-  return <g key={count}>{children}</g>;
 };
 
 interface ByArrivalsProps {
@@ -72,36 +56,4 @@ export const ByArrivals = ({ actor, stop, start = 0, shift = 0, items }: ByArriv
       ))}
     </>
   );
-};
-
-interface ArrivalNoteProps {
-  actor: string;
-  stop: number;
-  items: string[];
-}
-
-export const ArrivalNote = ({ actor, stop, items }: ArrivalNoteProps) => {
-  const count = countOf(useContext(ArrivalsContext), actor, stop);
-
-  return <>{items[Math.max(count - 1, 0) % items.length]}</>;
-};
-
-type Latest = { counts: number[]; stop: number | null };
-
-interface ByLatestArrivalProps {
-  actor: string;
-  items: ReactNode[];
-}
-
-export const ByLatestArrival = ({ actor, items }: ByLatestArrivalProps) => {
-  const arrivals = useContext(ArrivalsContext);
-  const counts = items.map((_, stop) => countOf(arrivals, actor, stop));
-  const [latest, setLatest] = useState<Latest>({ counts, stop: null });
-
-  const risen = counts.findLastIndex((count, stop) => count > (latest.counts[stop] ?? 0));
-  if (risen !== -1) setLatest({ counts, stop: risen });
-
-  if (latest.stop === null) return null;
-
-  return <g key={`${latest.stop}-${latest.counts[latest.stop]}`}>{items[latest.stop]}</g>;
 };

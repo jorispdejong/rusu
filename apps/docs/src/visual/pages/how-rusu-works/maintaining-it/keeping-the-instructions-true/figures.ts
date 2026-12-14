@@ -1,11 +1,11 @@
 import type { PageFigures } from '@/visual/registry';
 
-import { ChangingIt } from './changing-it';
-import { HandedToASubagent } from './handed-to-a-subagent';
-import { WhereAChangeLands } from './where-a-change-lands';
+import { MessCompounds } from './mess-compounds';
+import { SelfMaintenanceAtWork } from './self-maintenance-at-work';
+import { WhatGoodLooksLike } from './what-good-looks-like';
 
 export const KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES: PageFigures = [
-  { heading: 'handed-to-a-subagent', figure: HandedToASubagent },
-  { heading: 'where-a-change-lands', figure: WhereAChangeLands },
-  { heading: 'changing-it', figure: ChangingIt },
+  { heading: 'why-we-need-rusu', figure: MessCompounds },
+  { heading: 'what-good-looks-like', figure: WhatGoodLooksLike },
+  { heading: 'self-maintenance-at-work', figure: SelfMaintenanceAtWork },
 ];

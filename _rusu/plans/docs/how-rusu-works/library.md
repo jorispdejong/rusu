@@ -2,7 +2,7 @@
 
 ## What & why
 
-A project needs conventions for the kinds of work it does, and writing each from nothing is slow. The library lives outside all the other pages, because it belongs to no one project. This plan holds the page at `/how-rusu-works/library`, from `content/80-how-rusu-works/05-library.md`. The manual it explains is the Conventions section of the project manual a project starts with, with the plans of [library/](../../library/README.md). What a convention is, and how `PROJECT.md` sends an agent to one, is held by [conventions.md](what-a-project-holds/project-instructions/conventions.md). How an install places the prompts is held by [installation.md](installation.md). The page of Inside Rusu held by [conventions.md](../inside/pages/conventions.md) is an example to draw from.
+A project needs conventions for the kinds of work it does, and writing each from nothing is slow. The library lives outside all the other pages, because it belongs to no one project. This plan holds the page at `/how-rusu-works/library`, from `content/80-how-rusu-works/05-library.md`. The manual it explains is the Conventions section of the project manual a project starts with, with the plans of [library/](../../library/README.md). What a convention is, and how `PROJECT.md` sends an agent to one, is held by [conventions.md](what-a-project-holds/project-instructions/conventions.md). How an install places the prompts is held by [installation.md](installation.md).
 
 ## Approach
 

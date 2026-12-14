@@ -10,6 +10,8 @@ The docs are pages of prose, and their number grows with Rusu. A site that needs
 
 Every page is built ahead of time. The site serves each page twice: as a rendered page for a person, and as its Markdown for an agent.
 
+A page written for a person, such as a page of [How Rusu Works](../how-rusu-works/README.md), shows figures. Such a page is a visual page, whose figures live in code and are bound to its headings. Every figure is built from one kit. A figure moves with the easings and durations of the website, which live in `packages/ui` for both sites, as [ui.md](../../workspace/ui.md) holds.
+
 The site shares the brand, the header and the toolchain with the website, through [workspace/](../../workspace/README.md). How a page of the docs looks and behaves is stated in the convention [docs-ui.md](../../../conventions/docs-ui.md).
 
 # Plans
@@ -17,6 +19,8 @@ The site shares the brand, the header and the toolchain with the website, throug
 - [x] [content-tree.md](content-tree.md) -> the tree of pages built from the Markdown files, with their order, addresses, parents and neighbours
 - [x] [page.md](page.md) -> one page, from its Markdown to the article, its outline, its Markdown address and its neighbours
 - [x] [shell.md](shell.md) -> the app around the pages: the header, the tree of pages beside the content, and what a crawler reads
+- [x] [visual-page.md](visual-page.md) -> the page that renders a Markdown file with its figures, each bound to a heading
+- [x] [figure-kit.md](figure-kit.md) -> the stage and player of a figure, the step rail, and the shared drawings of an agent that travels, a file, the `_rusu/` folder, a plan tree and the other things every figure shows
 
 # Cursor
 

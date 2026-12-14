@@ -2,7 +2,7 @@
 
 ## What & why
 
-The figures of Inside Rusu show the same things again and again: an agent, the user, a file, a plan tree. Drawn anew in each figure, an agent looks different on every page, and a reader can no longer tell that it is the same thing. A figure also needs a stage, a story it plays and a way to step through it, and one built per figure behaves differently on every page. This plan holds the kit, the one drawing of each thing that recurs, the frame every figure stands in, the player that tells its story and the step rail. How a figure is bound to its page is held by [visual-page.md](visual-page.md), and the colours, motion and reading of a figure by [docs-ui.md](../../../conventions/docs-ui.md).
+The figures of the docs show the same things again and again: an agent, the user, a file, a plan tree. Drawn anew in each figure, an agent looks different on every page, and a reader can no longer tell that it is the same thing. A figure also needs a stage, a story it plays and a way to step through it, and one built per figure behaves differently on every page. This plan holds the kit, the one drawing of each thing that recurs, the frame every figure stands in, the player that tells its story and the step rail. How a figure is bound to its page is held by [visual-page.md](visual-page.md), and the colours, motion and reading of a figure by [docs-ui.md](../../../conventions/docs-ui.md).
 
 ## Approach
 
@@ -55,13 +55,12 @@ A form has depth. It casts a soft shadow in `night`, and its surfaces carry the 
 
 ### The drawings
 
-- **An agent** is a coral dot with a highlight, in a halo of the surface colour that casts a soft shadow, inside a coral glow. A subagent is the same at a smaller size. An agent that stands still fades in at its place. A subagent that stands still is tied to its spawner by a thin coral thread, which draws first, and the subagent appears at its end.
+- **An agent** is a coral dot with a highlight, in a halo of the surface colour that casts a soft shadow, inside a coral glow. A subagent is the same at a smaller size.
 - **An actor** is an agent that travels. It walks a route, which starts at a point and runs through stops along soft curves, and may end in an exit. Each step names the stop where the actor stands, or that it is absent. An actor with stops for the steps is absent until the first step, and enters then. Between steps it walks the legs in between, with a coral tail that fades behind it and a ripple where it lands. A step back walks the last leg back. A step further back makes it leave and enter again from the start. At rest it either walks its route in laps, leaving by the exit and coming back under the next name of its list, or stays at its rest stop. At a stop with an orbit it circles the centre of that orbit, and at any other stop it bobs. It may carry a name tag in JetBrains Mono, and a thread to the point that spawned it. The tag stands to the right, the left, above or below, set per actor or per stop, and moves to the other side rather than leave the canvas. The tag is drawn outside the fade at the edge of the canvas, and fades with the position of its agent, so a tag near the edge is never cut while its agent shows. Each actor has an id that is unique within its figure.
-- **An arrival** is an actor landing at a stop. A drawing hung on an arrival plays again at each one, swaps what it shows by the number of arrivals, shows something on one lap of every few, or cycles a note that shows its first item before any arrival. A drawing hung on an arrival may carry a still drawing, which stands in its place without a script or with reduced motion. What an agent does to the figure is shown this way.
-- **A read** is a band of cyan light sweeping down over a thing, once or in a loop. **A write** is a coral flash around a thing, after which a mint check pops in. The flash, a ping and the check that pops in are also parts of their own. **A toast** is a mint check with a line in JetBrains Mono that rises and fades. A still toast stands without fading.
+- **An arrival** is an actor landing at a stop. A drawing hung on an arrival plays again at each one, or swaps what it shows by the number of arrivals. A drawing hung on an arrival may carry a still drawing, which stands in its place without a script or with reduced motion. What an agent does to the figure is shown this way.
+- **A read** is a band of cyan light sweeping down over a thing, once or in a loop. **A write** is a coral flash around a thing, after which a mint check pops in. The flash, a ping and the check that pops in are also parts of their own. **A toast** is a mint check with a line in JetBrains Mono that rises and fades.
 - **The user** is a still disc in ink, with its label under it.
 - **A choice** is a pill of yes and no, for the answer the user gives.
-- **A gate** is a round plate with a coral rim and lines of text inside it, for a manual or a rule that something passes through.
 - **A command** is a chip with a command in JetBrains Mono.
 - **A call** is a coral ring with a coral dot that pings, for whatever calls for an agent.
 - **A file** is a card in the surface colour with a soft shadow, a spine in a gradient of its owner colour and its name in JetBrains Mono. A file that holds true carries a mint disc with a check at its right end. A struck file is faded and without shadow, its name crossed out in ink. A file outside the project has a dashed border and no spine. A note may stand under it.
@@ -78,8 +77,6 @@ A form has depth. It casts a soft shadow in `night`, and its surfaces carry the 
 - **A wall** is a narrow grey band with a line drawn down it, and an optional label under it.
 - **A timeline** is a line with its moments on it. A moment that has passed is a filled dot, and one still ahead is an empty one. A moment that holds true is ringed in mint. A moment has a label under the line and an optional note above it.
 - **A pool** is a soft radial light in mint, cyan or blue that slowly grows and shrinks, hidden from assistive technology. Cyan has a third of the strength of mint and blue a sixth, and no pool is wider than 300 units in radius.
-- **A project mark** is a mark of the brand, drawn from its file, drifting and turning slowly above a soft shadow. A figure never redraws a mark of the brand.
-
 ### The content at work
 
 What a figure is about acts, not only the agent. These drawings let it act.

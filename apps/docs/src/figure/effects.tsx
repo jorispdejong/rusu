@@ -143,9 +143,3 @@ export const Toast = (props: ToastProps) => (
     <ToastLine {...props} />
   </g>
 );
-
-export const StillToast = (props: ToastProps) => (
-  <g aria-hidden='true'>
-    <ToastLine {...props} />
-  </g>
-);

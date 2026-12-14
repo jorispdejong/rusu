@@ -6,11 +6,11 @@ Rusu is a repository layout for projects built mostly by AI agents. An agent sta
 
 Read [Install](/install) to put Rusu in a project.
 
-## Inside Rusu
+## How Rusu works
 
-To see how Rusu works inside, read [Inside Rusu](/inside). It is written for a person, and shows Rusu through figures.
+To see how Rusu works, read [How Rusu works](/how-rusu-works). It is written for a person, and shows Rusu through figures.
 
-- [Recursive planning](/inside/recursive-planning) shows the tree of plans, and [A session](/inside/recursive-planning/session) how one session enters it and leaves it true.
-- [Project instructions](/inside/project-instructions) shows the rules a project sets for its own work.
-- [Self-maintenance](/inside/self-maintenance) shows how the agents keep `_rusu/` true.
-- [How Rusu is installed](/inside/install) shows how Rusu reaches a project and is upgraded.
+- [What a project holds](/how-rusu-works/what-a-project-holds) shows the components: the engine, the plan folders, the project instructions and the user instructions.
+- [Using it](/how-rusu-works/using-it) shows what an agent reads, and [Maintaining it](/how-rusu-works/maintaining-it) what an agent writes and how it stays true.
+- [A session](/how-rusu-works/a-session) shows one agent doing both in one run.
+- [Installation](/how-rusu-works/installation) shows how Rusu reaches a project and is upgraded.
