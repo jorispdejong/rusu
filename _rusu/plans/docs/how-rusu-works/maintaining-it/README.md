@@ -6,7 +6,7 @@ An agent is also the maintainer of `_rusu/`. The next agent gets the folder as t
 
 ## Approach
 
-The page is at `/how-rusu-works/maintaining-it`, from `content/80-how-rusu-works/03-maintaining-it/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that an agent is also the maintainer of `_rusu/`, and its contents list under In depth names each page below with a short line. Its list of figures stays empty, in `src/visual/pages/how-rusu-works/maintaining-it/`.
+The page is at `/how-rusu-works/maintaining-it`, from `content/80-how-rusu-works/03-maintaining-it/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that an agent is also the maintainer of `_rusu/`, and its contents list under In depth names each page below with a short line. It has no figure and no list of figures.
 
 The plan folders and the instructions are kept true in two different ways, so each has a page of its own. Questions stands directly under this page, apart from Memory, as the [README](../README.md) of the section holds. These are the pages, in reading order.
 

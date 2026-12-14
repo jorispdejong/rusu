@@ -6,7 +6,7 @@ The first page shows a project that runs on Rusu, and names its parts only. A re
 
 ## Approach
 
-The page is at `/how-rusu-works/what-a-project-holds`, from `content/80-how-rusu-works/01-what-a-project-holds/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that a project holds four components, and its contents list under In depth names each with a short line. Its list of figures stays empty, in `src/visual/pages/how-rusu-works/what-a-project-holds/`.
+The page is at `/how-rusu-works/what-a-project-holds`, from `content/80-how-rusu-works/01-what-a-project-holds/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that a project holds four components, and its contents list under In depth names each with a short line. It has no figure and no list of figures.
 
 A page of a component is a still picture: what the component is, what it holds and who it is for. How an agent moves across the components is shown under [Using it](../using-it/README.md), and how they stay true under [Maintaining it](../maintaining-it/README.md).
 

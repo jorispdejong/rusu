@@ -61,7 +61,7 @@ The tree has these pages, each under `/how-rusu-works`. A folder of `content/80-
 
 A page that only leads to the pages below it, such as What a project holds, is held by the README of its plan folder. A page with figures of its own that also has pages below it is held by the `overview.md` of its plan folder.
 
-Every page has a list of figures of its own in the folder of its address, empty while the page has none, and each list is entered in `src/visual/registry.ts`. So a page gains a figure without a change outside its own folder.
+Every page held by a plan file has a list of figures of its own in the folder of its address, empty while the page has none, and each list is entered in `src/visual/registry.ts`. So such a page gains a figure without a change outside its own folder. A page held by a README only leads to the pages below it, and has no list, because a README covers no code.
 
 A page whose figures are not built yet is a skeleton page. It has its title and one or two sentences that say what it covers, and no figure. A skeleton page stands in the tree and in the contents list of its parent, so the tree can be built on.
 

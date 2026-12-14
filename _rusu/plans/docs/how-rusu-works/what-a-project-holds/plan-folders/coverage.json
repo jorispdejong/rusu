@@ -5,24 +5,13 @@
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/a-plan/scene.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/a-plan/the-life-of-a-plan.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/a-plan/the-readme.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/a-plan/what-a-plan-folder-holds.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
-  },
-  "git.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/figures.ts": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/marks.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/merge-commits.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/named-paths.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/never-restore.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/plan-conflict.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/git/scene.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
-  },
-  "memory-and-questions.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/memory-and-questions/figures.ts": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/memory-and-questions/memory.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/memory-and-questions/note-parts.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/memory-and-questions/plans-beside.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/memory-and-questions/questions.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/memory-and-questions/three-notes.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/a-plan/what-a-plan-folder-holds.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/a-status-travels-up.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/scene.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/the-life-of-a-plan.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/the-readme.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/what-a-plan-folder-holds.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/example-picture.tsx": "05f6e29bac9233041da1e73543bcac34fc8592e2ea8dd7cec5cedb47f45f4c85",
@@ -32,30 +21,13 @@
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/scene.tsx": "2a101424c3bd26e6b33f2968d7d1354e75b914c2c00a7719bd19a9fbd55f5e18",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/split-and-code.tsx": "52067b43d30d2db99089bd14fe9b30cef5dfba87e153073cba13949817c50a3b",
     "apps/docs/src/visual/pages/how-rusu-works/plan-folders/what-plan-folders-are.tsx": "05f6e29bac9233041da1e73543bcac34fc8592e2ea8dd7cec5cedb47f45f4c85",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/why-plan-folders.tsx": "2d8d2618ecb8d38d8904fe0b0e44196bcd8534f3c1e2bb2923505ff2719f0d2d"
-  },
-  "plans-bound-to-code.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-change-reaches-the-plan.tsx": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/a-file-no-plan-covers.tsx": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/coverage.tsx": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/figures.ts": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/plans-bound-to-code/scene.tsx": "fb13dbe755168e5df0715922fdff52ec0a5f7aab42a03b98444a8817d25dbfc3"
-  },
-  "session.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/a-request-no-plan-holds.tsx": "52067b43d30d2db99089bd14fe9b30cef5dfba87e153073cba13949817c50a3b",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/drift-first.tsx": "52067b43d30d2db99089bd14fe9b30cef5dfba87e153073cba13949817c50a3b",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/figures.ts": "52067b43d30d2db99089bd14fe9b30cef5dfba87e153073cba13949817c50a3b",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/finding-the-plans.tsx": "52067b43d30d2db99089bd14fe9b30cef5dfba87e153073cba13949817c50a3b",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/leaving-the-tree-true.tsx": "52067b43d30d2db99089bd14fe9b30cef5dfba87e153073cba13949817c50a3b",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/scene.tsx": "52067b43d30d2db99089bd14fe9b30cef5dfba87e153073cba13949817c50a3b",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/session/the-work.tsx": "52067b43d30d2db99089bd14fe9b30cef5dfba87e153073cba13949817c50a3b"
-  },
-  "what-is-true-now.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/what-is-true-now/figures.ts": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/what-is-true-now/plan-folders-tree.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/what-is-true-now/plan-line-layout.ts": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/what-is-true-now/plan-lines.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/what-is-true-now/true-now.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069",
-    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/what-is-true-now/what-follows.tsx": "f7e0e7829ddeb8e148397cd11a41ef6ff5e1315c0efe5f491658826d27905069"
+    "apps/docs/src/visual/pages/how-rusu-works/plan-folders/why-plan-folders.tsx": "2d8d2618ecb8d38d8904fe0b0e44196bcd8534f3c1e2bb2923505ff2719f0d2d",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/example-picture.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/project-picture.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/scene.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/split-and-code.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/what-plan-folders-are.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/why-plan-folders.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
   }
 }
