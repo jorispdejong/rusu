@@ -31,7 +31,7 @@ type Scene = {
 };
 
 const LABEL =
-  'What the engine holds. A project holds the folder _rusu/. The Rusu engine has four parts. The front door, AGENTS.md, stands at the root of the project. The manuals stand inside _rusu/, and say how to work: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention and upgrading. The rusu commands stand outside the project, and do the mechanical work a manual names. The hooks stand at the root of the project and run at a set moment, at the start of a session and at every request. Agent a7f2 arrives. The hook at the start of the session makes sure it enters by the front door. It opens the manual its work needs, and runs the command that manual names.';
+  'What the engine holds. A project holds the folder _rusu/. The Rusu engine has four parts. The front door, AGENTS.md, stands at the root of the project. The manuals stand inside _rusu/, and say how to work: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention and upgrading. The rusu commands stand outside the project, and do the mechanical work a manual names. The hooks run at a set moment. Two stand at the root of the project and run at the start of a session and at every request. Two more run before and after a commit. Agent a7f2 arrives. The hook at the start of the session makes sure it enters by the front door. It opens the manual its work needs, and runs the command that manual names.';
 
 const SUMMARY = 'the engine is the front door, the manuals, the rusu commands and the hooks';
 
@@ -39,7 +39,9 @@ const STEPS: FigureStep[] = [
   { text: 'a project, with _rusu/ inside it and the front door, AGENTS.md, beside it' },
   { text: 'the manuals stand inside _rusu/, and say how to work' },
   { text: 'the rusu commands stand outside the project, and do the mechanical work a manual names' },
-  { text: 'the hooks run at a set moment, so that every agent enters by the front door' },
+  {
+    text: 'the hooks run at a set moment: two in a session lead every agent to the front door, and two run at a commit',
+  },
   { agent: 'a7f2', text: 'arrives, and the hook at the start of its session leads it to the front door' },
   { agent: 'a7f2', text: 'opens the manual its work needs' },
   { agent: 'a7f2', text: 'runs the command that the manual names' },
@@ -66,7 +68,7 @@ const MANUALS = [
   'a new convention',
   'upgrading',
 ];
-const HOOKS = ['session start', 'every request'];
+const HOOKS = ['session start', 'every request', 'before a commit', 'after a commit'];
 const COMMANDS = ['rusu coverage', 'rusu drift', 'rusu upgrade'];
 
 const OUTLINE_CORNER = 14;
@@ -78,14 +80,16 @@ const WIDE: Scene = {
   width: 940,
   height: 400,
   project: { x: 20, y: 14, width: 640, height: 372 },
-  door: { outline: { x: 40, y: 120, width: 148, height: 68 }, card: { x: 52, y: 132 } },
+  door: { outline: { x: 40, y: 70, width: 148, height: 68 }, card: { x: 52, y: 82 } },
   hooks: {
-    outline: { x: 40, y: 262, width: 170, height: 100 },
+    outline: { x: 40, y: 180, width: 170, height: 188 },
     rows: [
-      { x: 48, y: 274, width: 154 },
-      { x: 48, y: 318, width: 154 },
+      { x: 48, y: 192, width: 154 },
+      { x: 48, y: 236, width: 154 },
+      { x: 48, y: 280, width: 154 },
+      { x: 48, y: 324, width: 154 },
     ],
-    toDoor: { from: { x: 150, y: 262 }, to: { x: 150, y: 188 }, via: { x: 150, y: 225 } },
+    toDoor: { from: { x: 150, y: 180 }, to: { x: 150, y: 138 }, via: { x: 150, y: 159 } },
   },
   folder: { x: 230, y: 70, width: 410, height: 270 },
   manuals: {
@@ -109,8 +113,8 @@ const WIDE: Scene = {
     ],
   },
   reader: {
-    from: { x: -40, y: 224 },
-    door: { to: { x: 100, y: 224 }, tag: 'right' },
+    from: { x: -40, y: 159 },
+    door: { to: { x: 100, y: 159 }, tag: 'right' },
     manual: { to: { x: 330, y: 132 }, tag: 'right' },
     command: { to: { x: 805, y: 300 }, tag: 'right' },
     exit: { x: 990, y: 360 },
@@ -119,44 +123,46 @@ const WIDE: Scene = {
 
 const TALL: Scene = {
   width: 360,
-  height: 748,
-  project: { x: 6, y: 6, width: 348, height: 528 },
+  height: 840,
+  project: { x: 6, y: 6, width: 348, height: 620 },
   door: { outline: { x: 20, y: 60, width: 148, height: 68 }, card: { x: 32, y: 72 } },
   hooks: {
-    outline: { x: 206, y: 60, width: 140, height: 100 },
+    outline: { x: 196, y: 60, width: 150, height: 188 },
     rows: [
-      { x: 214, y: 72, width: 124 },
-      { x: 214, y: 116, width: 124 },
+      { x: 204, y: 72, width: 134 },
+      { x: 204, y: 116, width: 134 },
+      { x: 204, y: 160, width: 134 },
+      { x: 204, y: 204, width: 134 },
     ],
-    toDoor: { from: { x: 206, y: 94 }, to: { x: 168, y: 94 }, via: { x: 187, y: 94 } },
+    toDoor: { from: { x: 196, y: 94 }, to: { x: 168, y: 94 }, via: { x: 182, y: 94 } },
   },
-  folder: { x: 14, y: 170, width: 332, height: 350 },
+  folder: { x: 14, y: 262, width: 332, height: 350 },
   manuals: {
-    outline: { x: 26, y: 232, width: 308, height: 274 },
+    outline: { x: 26, y: 324, width: 308, height: 274 },
     rows: [
-      { x: 34, y: 246, width: 292 },
-      { x: 34, y: 288, width: 292 },
-      { x: 34, y: 330, width: 292 },
-      { x: 34, y: 372, width: 292 },
-      { x: 34, y: 414, width: 292 },
-      { x: 34, y: 456, width: 292 },
+      { x: 34, y: 338, width: 292 },
+      { x: 34, y: 380, width: 292 },
+      { x: 34, y: 422, width: 292 },
+      { x: 34, y: 464, width: 292 },
+      { x: 34, y: 506, width: 292 },
+      { x: 34, y: 548, width: 292 },
     ],
-    toCommands: { from: { x: 180, y: 506 }, to: { x: 180, y: 546 }, via: { x: 180, y: 526 } },
+    toCommands: { from: { x: 180, y: 598 }, to: { x: 180, y: 638 }, via: { x: 180, y: 618 } },
   },
   commands: {
-    place: { x: 6, y: 546, width: 348, height: 192 },
+    place: { x: 6, y: 638, width: 348, height: 192 },
     chips: [
-      { x: 24, y: 592 },
-      { x: 24, y: 638 },
       { x: 24, y: 684 },
+      { x: 24, y: 730 },
+      { x: 24, y: 776 },
     ],
   },
   reader: {
     from: { x: -40, y: 146 },
     door: { to: { x: 60, y: 146 }, tag: 'right' },
-    manual: { to: { x: 180, y: 214 }, tag: 'right' },
-    command: { to: { x: 270, y: 612 }, tag: 'right' },
-    exit: { x: 400, y: 730 },
+    manual: { to: { x: 180, y: 306 }, tag: 'right' },
+    command: { to: { x: 270, y: 704 }, tag: 'right' },
+    exit: { x: 400, y: 822 },
   },
 };
 

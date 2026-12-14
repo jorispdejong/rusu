@@ -1,3 +1,4 @@
+import { Flash } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
 import { Flow } from '@/figure/flow';
@@ -5,6 +6,7 @@ import { Part } from '@/figure/part';
 import { Place } from '@/figure/place';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
+import { OnStep } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
@@ -16,7 +18,7 @@ type Bend = { from: Point; to: Point; via: Point };
 type ProjectScene = {
   place: Box;
   own: { outline: Box; rows: Row[] };
-  engine: { outline: Box; rows: Row[]; version: Point };
+  engine: { outline: Box; rows: Row[]; version: Point; edited?: Point };
   arrives: Bend;
 };
 
@@ -28,34 +30,43 @@ type Scene = {
   release: Row;
 };
 
-type ProjectTale = { name: string; own: string[]; appears: number };
+type ProjectTale = { name: string; own: string[]; appears: number; edits?: number };
 
 const LABEL =
-  'The same in every project. One project holds the Rusu engine: the front door, the manuals and the hooks. Another project holds the same engine. Each project adds its own instructions on top, and those differ. The first holds PROJECT.md with conventions on design and testing. The second holds PROJECT.md with conventions on data and releases. A new version of the engine comes out. Each project takes it in, and the engine of both is the new version. The instructions each project wrote itself stay as they are.';
+  'The same in every project. One project holds the Rusu engine: the front door, the manuals and the hooks. Another project holds the same engine. Each project adds its own instructions on top, and those differ. The first holds PROJECT.md with conventions on design and testing. The second holds PROJECT.md with conventions on data and releases. The second project edits its copy of the manuals. A new version of the engine comes out. Each project takes it in, and the engine of both is the new version. The instructions each project wrote itself stay as they are, and so do the edited manuals.';
 
 const SUMMARY =
-  'every project holds the same engine, adds its own instructions on top, and takes in a new version of the engine without losing them';
+  'every project holds the same engine, adds its own instructions on top, may edit its copy of the engine, and takes in a new version without losing either';
 
 const STEPS: FigureStep[] = [
   { text: 'a project holds the Rusu engine' },
   { text: 'another project holds the same engine' },
   { text: 'each project adds its own instructions on top, and those differ' },
+  { text: 'a project may also edit its copy of the engine, here the manuals' },
   { text: 'a new version of the engine comes out' },
-  { text: 'each project takes it in, and its own instructions stay as they are' },
+  { text: 'each project takes it in, and its own instructions and its edit stay as they are' },
 ];
 
 const FIRST_STEP = 1;
 const SECOND_STEP = 2;
 const OWN_STEP = 3;
-const RELEASE_STEP = 4;
-const UPGRADE_STEP = 5;
+const EDIT_STEP = 4;
+const RELEASE_STEP = 5;
+const UPGRADE_STEP = 6;
 
 const ENGINE_PARTS = ['front door', 'manuals', 'hooks'];
 const OLD_VERSION = 'version 1';
 const NEW_VERSION = 'version 2';
+const EDITED = 'edited';
+const MANUALS = 1;
 
 const FIRST: ProjectTale = { name: 'a project', own: ['PROJECT.md', 'design', 'testing'], appears: FIRST_STEP };
-const SECOND: ProjectTale = { name: 'another project', own: ['PROJECT.md', 'data', 'releases'], appears: SECOND_STEP };
+const SECOND: ProjectTale = {
+  name: 'another project',
+  own: ['PROJECT.md', 'data', 'releases'],
+  appears: SECOND_STEP,
+  edits: MANUALS,
+};
 
 const OUTLINE_CORNER = 14;
 const BLOCK_CORNER = 10;
@@ -102,6 +113,7 @@ const WIDE: Scene = {
         { x: 770, y: 224, width: 120 },
       ],
       version: { x: 892, y: 204 },
+      edited: { x: 700, y: 204 },
     },
     arrives: { from: { x: 540, y: 326 }, to: { x: 700, y: 270 }, via: { x: 670, y: 326 } },
   },
@@ -150,6 +162,7 @@ const TALL: Scene = {
         { x: 30, y: 714, width: 145 },
       ],
       version: { x: 330, y: 738 },
+      edited: { x: 257, y: 650 },
     },
     arrives: { from: { x: 180, y: 408 }, to: { x: 180, y: 444 }, via: { x: 180, y: 426 } },
   },
@@ -160,6 +173,26 @@ interface ProjectProps {
   scene: ProjectScene;
   tale: ProjectTale;
 }
+
+interface EditProps {
+  row: Row;
+  name: string;
+  note: Point;
+}
+
+const Edit = ({ row, name, note }: EditProps) => (
+  <Part steps={[EDIT_STEP]}>
+    <Added step={EDIT_STEP} box={blockBox(row)} corner={BLOCK_CORNER}>
+      <Block {...row} name={name} nameKind='thing' owner='project' />
+      <FigureText {...note} kind='note' anchor='middle' delay={300}>
+        {EDITED}
+      </FigureText>
+    </Added>
+    <OnStep at={[UPGRADE_STEP]}>
+      <Flash {...blockBox(row)} corner={BLOCK_CORNER} />
+    </OnStep>
+  </Part>
+);
 
 const Project = ({ scene, tale }: ProjectProps) => (
   <>
@@ -179,6 +212,9 @@ const Project = ({ scene, tale }: ProjectProps) => (
         />
       ))}
     </Added>
+    {tale.edits !== undefined && scene.engine.edited && (
+      <Edit row={scene.engine.rows[tale.edits]!} name={ENGINE_PARTS[tale.edits]!} note={scene.engine.edited} />
+    )}
     <Part steps={[tale.appears]} until={UPGRADE_STEP}>
       <FigureText {...scene.engine.version} kind='note' anchor='end' delay={500}>
         {OLD_VERSION}
