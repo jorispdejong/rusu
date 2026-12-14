@@ -53,19 +53,29 @@ const STEP_STOPS = STEPS.map(() => ABSENT);
 
 const ENTRY = '[~] refunds.md';
 
-const MARKERS: Array<{ label: string; state: PlanState; isExtra?: boolean }> = [
-  { label: '[ ]', state: 'open' },
-  { label: '[~]', state: 'started' },
-  { label: '[x]', state: 'done' },
-  { label: '[!]', state: 'blocked' },
-  { label: '[+]', state: 'open', isExtra: true },
+const MARKERS: Array<{ label: string; meaning: string; state: PlanState; isExtra?: boolean }> = [
+  { label: '[ ]', meaning: 'not started', state: 'open' },
+  { label: '[~]', meaning: 'in progress', state: 'started' },
+  { label: '[x]', meaning: 'done', state: 'done' },
+  { label: '[!]', meaning: 'blocked', state: 'blocked' },
+  { label: '[+]', meaning: 'optional extra', state: 'open', isExtra: true },
 ];
 
 const SECTION_INSET = 26;
 const ENTRY_INSET = 40;
 const ROW_CORNER = 12;
-const LEGEND_DROP = 192;
-const LEGEND_SPACING: Record<'wide' | 'tall', number> = { wide: 60, tall: 66 };
+type LegendColumns = { first: number; second: number };
+
+const LEGEND_DROP = 182;
+const LEGEND_ROW = 36;
+const LEGEND_COLUMNS = 2;
+const LEGEND_COLUMN_AT: Record<'wide' | 'tall', LegendColumns> = {
+  wide: { first: 34, second: 176 },
+  tall: { first: 40, second: 196 },
+};
+const MEANING_GAP = 10;
+const MEANING_DROP = 20;
+const OUTLINE_WITH_LEGEND = 300;
 
 type Sections = {
   whatWhy: number;
@@ -97,7 +107,7 @@ type Layout = {
   width: number;
   height: number;
   scene: Scene;
-  legendSpacing: number;
+  legendColumns: LegendColumns;
   folder: Box;
   sheet: Box;
   memory: Box;
@@ -110,8 +120,8 @@ const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, heig
 const WIDE: Layout = {
   width: 940,
   height: 380,
-  scene: sceneOf('wide', { x: 14, y: 72 }, { x: 640, y: 104 }, 240),
-  legendSpacing: LEGEND_SPACING.wide,
+  scene: sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 104 }, OUTLINE_WITH_LEGEND),
+  legendColumns: LEGEND_COLUMN_AT.wide,
   folder: { x: 350, y: 14, width: 276, height: 352 },
   sheet: { x: 364, y: 60, width: 248, height: SHEET_HEIGHT },
   memory: rowAt(364, 318, 120),
@@ -128,38 +138,38 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   width: 360,
-  height: 812,
-  scene: sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 642 }, 240),
-  legendSpacing: LEGEND_SPACING.tall,
-  folder: { x: 6, y: 276, width: 348, height: 352 },
-  sheet: { x: 22, y: 322, width: 300, height: SHEET_HEIGHT },
-  memory: rowAt(22, 580, 146),
-  child: rowAt(176, 580, 146),
+  height: 872,
+  scene: sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 702 }, OUTLINE_WITH_LEGEND),
+  legendColumns: LEGEND_COLUMN_AT.tall,
+  folder: { x: 6, y: 336, width: 348, height: 352 },
+  sheet: { x: 22, y: 382, width: 300, height: SHEET_HEIGHT },
+  memory: rowAt(22, 640, 146),
+  child: rowAt(176, 640, 146),
   route: {
-    from: { x: 400, y: 300 },
+    from: { x: 400, y: 360 },
     legs: [
-      { to: { x: 338, y: 446 }, via: { x: 380, y: 360 }, tag: 'above' },
-      { to: { x: 338, y: 600 }, via: { x: 352, y: 520 }, tag: 'below' },
+      { to: { x: 338, y: 506 }, via: { x: 380, y: 420 }, tag: 'above' },
+      { to: { x: 338, y: 660 }, via: { x: 352, y: 580 }, tag: 'below' },
     ],
-    exit: { x: 400, y: 700 },
+    exit: { x: 400, y: 760 },
   },
 };
 
 const legendOf = (layout: Layout) => {
   const { outline } = layout.scene;
-  const centre = outline.x + outline.width / 2;
-  const y = outline.y + LEGEND_DROP;
 
-  return MARKERS.map((marker, index) => ({
-    ...marker,
-    plan: {
-      id: `marker-${index}`,
-      label: marker.label,
-      x: centre + (index - (MARKERS.length - 1) / 2) * layout.legendSpacing,
-      y,
-      state: marker.state,
-    },
-  }));
+  return MARKERS.map((marker, index) => {
+    const column = index % LEGEND_COLUMNS === 0 ? layout.legendColumns.first : layout.legendColumns.second;
+    const left = outline.x + column;
+    const y = outline.y + LEGEND_DROP + Math.floor(index / LEGEND_COLUMNS) * LEGEND_ROW;
+    const half = capsuleBox({ x: 0, y, label: marker.label }).width / 2;
+
+    return {
+      ...marker,
+      plan: { id: `marker-${index}`, label: marker.label, x: left + half, y, state: marker.state },
+      meaningAt: { x: left + half * 2 + MEANING_GAP, y: y + MEANING_DROP },
+    };
+  });
 };
 
 interface ReadmeSectionsProps {
@@ -244,11 +254,16 @@ const drawingOf = (layout: Layout) => {
         </Added>
       ))}
       <PlanTree plans={treeOf(scene, ['refunds'], MARKED, 'refunds')} steps={fromCursor} />
-      {legendOf(layout).map(({ plan, isExtra }) => (
+      {legendOf(layout).map(({ plan, meaning, meaningAt, isExtra }) => (
         <Added key={plan.id} step={MARKERS_STEP} box={capsuleBox(plan)} corner={15}>
           <g opacity={isExtra ? 0.55 : 1}>
             <PlanTree plans={[plan]} steps={[MARKERS_STEP]} />
           </g>
+          <Part steps={[MARKERS_STEP]}>
+            <FigureText x={meaningAt.x} y={meaningAt.y} kind='note'>
+              {meaning}
+            </FigureText>
+          </Part>
         </Added>
       ))}
       <FolderCard {...layout.folder} name='payments/' delay={100} steps={ALL_STEPS}>

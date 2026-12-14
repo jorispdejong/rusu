@@ -8,6 +8,7 @@ import { FigureText } from '@/figure/figure-text';
 import { Flip } from '@/figure/flip';
 import { FolderCard } from '@/figure/folder-card';
 import { FolderRow, ROW_HEIGHT } from '@/figure/folder-row';
+import { Part } from '@/figure/part';
 import { PlanTree } from '@/figure/plan-tree';
 import { ABSENT, type Route } from '@/figure/route';
 import { Sheet } from '@/figure/sheet';
@@ -34,6 +35,7 @@ const STEPS: FigureStep[] = [
 
 const REFUNDS_STEP = 2;
 const PAYMENTS_STEP = 3;
+const READ_STEP = 5;
 
 const ALL_STEPS = STEPS.map((_, index) => index + 1);
 
@@ -56,6 +58,10 @@ const SECTION_INSET = 26;
 const ENTRY_INSET = 40;
 const MARKER_SIZE = 14;
 const MARKER_WIDTH = 26;
+const OUTLINE_WITH_NOTE = 226;
+const NOTE_INSET = 18;
+const NOTE_DROP = 214;
+const READ_NOTE = 'goes down only into what is open';
 
 type Layout = {
   width: number;
@@ -71,11 +77,11 @@ type Layout = {
 
 const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, height: ROW_HEIGHT });
 
-const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 46 });
+const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 46 }, OUTLINE_WITH_NOTE);
 
 const WIDE: Layout = {
   width: 940,
-  height: 262,
+  height: 286,
   scene: WIDE_SCENE,
   folder: { x: 350, y: 14, width: 276, height: 234 },
   sheet: { x: 364, y: 60, width: 248, height: 122 },
@@ -102,20 +108,20 @@ const WIDE: Layout = {
   },
 };
 
-const TALL_SCENE = sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 486 });
+const TALL_SCENE = sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 520 }, OUTLINE_WITH_NOTE);
 
 const TALL: Layout = {
   width: 360,
-  height: 658,
+  height: 692,
   scene: TALL_SCENE,
-  folder: { x: 6, y: 232, width: 348, height: 236 },
-  sheet: { x: 22, y: 278, width: 316, height: 122 },
-  memory: rowAt(22, 410, 154),
-  child: rowAt(184, 410, 154),
+  folder: { x: 6, y: 266, width: 348, height: 236 },
+  sheet: { x: 22, y: 312, width: 316, height: 122 },
+  memory: rowAt(22, 444, 154),
+  child: rowAt(184, 444, 154),
   keeper: {
-    from: { x: 400, y: 380 },
+    from: { x: 400, y: 414 },
     legs: [
-      { to: { x: 346, y: 384 }, via: { x: 380, y: 390 }, tag: 'above' },
+      { to: { x: 346, y: 418 }, via: { x: 380, y: 424 }, tag: 'above' },
       { to: { x: 326, y: 115 }, via: { x: 372, y: 250 }, tag: 'below' },
       { to: { x: 234, y: 55 }, via: { x: 300, y: 70 }, tag: 'right' },
     ],
@@ -194,6 +200,11 @@ const drawingOf = (layout: Layout) => {
           steps={ALL_STEPS.filter(step => step >= PAYMENTS_STEP)}
         />
       </Added>
+      <Part steps={[READ_STEP]}>
+        <FigureText x={scene.outline.x + NOTE_INSET} y={scene.outline.y + NOTE_DROP} kind='note'>
+          {READ_NOTE}
+        </FigureText>
+      </Part>
       <FolderCard {...layout.folder} name='payments/' delay={100} steps={ALL_STEPS}>
         <Sheet {...sheet} name='README.md' owner='project' delay={200}>
           <Entry sheet={sheet} />

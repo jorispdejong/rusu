@@ -14,12 +14,12 @@ import { ABSENT, type Route } from '@/figure/route';
 import { Sheet } from '@/figure/sheet';
 import { StepGate } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
-import { monoWidth } from '@/figure/text-width';
+import { monoWidth, textWidth } from '@/figure/text-width';
 import { TypedLine } from '@/figure/typed-line';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { EXAMPLE_GROUPS, EXAMPLE_LEAVES, type ExamplePlanId } from '@/visual/pages/how-rusu-works/example';
 import { type Box, chipBox } from '@/visual/pages/how-rusu-works/parts';
-import { CHIP_HEIGHT, CHIP_TEXT_SIZE, WorkChip, WorkGroup } from '@/visual/pages/how-rusu-works/work-group';
+import { CHIP_HEIGHT, CHIP_TEXT_SIZE, WorkChip, WorkGroup, chipWidth } from '@/visual/pages/how-rusu-works/work-group';
 
 import { MARKED, type Scene, SceneBase, TREE_ORDER, capsuleOf, sceneOf, treeOf } from './scene';
 
@@ -84,6 +84,19 @@ const SECTIONS = {
 const SHEET_HEIGHT = 246;
 const EMPTY_HEIGHT = 46;
 
+const STATES = [
+  { name: 'framed', step: FRAMED_STEP, steps: [FRAMED_STEP], until: FLIGHT_STEP },
+  { name: 'in progress', step: FLIGHT_STEP, steps: [FLIGHT_STEP], until: FINISHED_STEP },
+  { name: 'finished', step: FINISHED_STEP, steps: FROM_FINISHED },
+];
+
+const STATE_BASELINE = 31;
+const STATE_SIZE = 14;
+const NOTE_GAP = 10;
+const NOTE_DROP = 20;
+const VANISHED = 'vanished';
+const WRITTEN = 'written again from the plan';
+
 type Layout = {
   width: number;
   height: number;
@@ -93,6 +106,7 @@ type Layout = {
   memory: Box;
   sheet: Box;
   rewrite: { from: Point; via: Point; to: Point };
+  writtenNote: Point & { anchor: 'start' | 'end' };
   route: Route;
 };
 
@@ -115,6 +129,7 @@ const WIDE: Layout = {
     via: { x: 740, y: 350 },
     to: { x: WIDE_CHIP.x + 40, y: WIDE_CHIP.y + CHIP_HEIGHT + 2 },
   },
+  writtenNote: { x: 680, y: 354, anchor: 'start' },
   route: {
     from: { x: 636, y: -40 },
     legs: [
@@ -125,13 +140,13 @@ const WIDE: Layout = {
   },
 };
 
-const TALL_SCENE = sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 608 });
+const TALL_SCENE = sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 632 });
 
 const TALL_CHIP = TALL_SCENE.work.chips.refunds;
 
 const TALL: Layout = {
   width: 360,
-  height: 780,
+  height: 804,
   scene: TALL_SCENE,
   folder: { x: 6, y: 232, width: 348, height: 360 },
   readme: rowAt(22, 278, 154),
@@ -139,16 +154,17 @@ const TALL: Layout = {
   sheet: { x: 22, y: 328, width: 316, height: SHEET_HEIGHT },
   rewrite: {
     from: { x: 300, y: 574 },
-    via: { x: 280, y: 720 },
+    via: { x: 280, y: 744 },
     to: { x: TALL_CHIP.x + 80, y: TALL_CHIP.y + 15 },
   },
+  writtenNote: { x: 282, y: 617, anchor: 'end' },
   route: {
     from: { x: 400, y: 380 },
     legs: [
       { to: { x: 346, y: 451 }, via: { x: 380, y: 420 }, tag: 'above' },
-      { to: { x: TALL_CHIP.x + 92, y: TALL_CHIP.y + 15 }, via: { x: 330, y: 700 }, tag: 'right' },
+      { to: { x: TALL_CHIP.x + 92, y: TALL_CHIP.y + 15 }, via: { x: 330, y: 724 }, tag: 'right' },
     ],
-    exit: { x: 400, y: 820 },
+    exit: { x: 400, y: 844 },
   },
 };
 
@@ -279,9 +295,38 @@ const ProjectWork = ({ scene }: ProjectWorkProps) => {
   );
 };
 
+interface PlanStateTagProps {
+  sheet: Box;
+}
+
+const PlanStateTag = ({ sheet }: PlanStateTagProps) => {
+  const right = sheet.x + sheet.width - SECTION_INSET;
+  const baseline = sheet.y + STATE_BASELINE;
+
+  return (
+    <>
+      {STATES.map(state => {
+        const width = textWidth(state.name, STATE_SIZE);
+        const box = { x: right - width - 6, y: baseline - 17, width: width + 12, height: 24 };
+
+        return (
+          <Part key={state.name} steps={state.steps} until={state.until}>
+            <Added step={state.step} box={box} corner={8}>
+              <FigureText x={right} y={baseline} kind='note' anchor='end'>
+                {state.name}
+              </FigureText>
+            </Added>
+          </Part>
+        );
+      })}
+    </>
+  );
+};
+
 const drawingOf = (layout: Layout) => {
-  const { scene, sheet } = layout;
+  const { scene, sheet, writtenNote } = layout;
   const growing = ['payments', 'refunds'] as const;
+  const refunds = scene.work.chips.refunds;
 
   return (
     <>
@@ -305,9 +350,20 @@ const drawingOf = (layout: Layout) => {
         <FolderRow {...layout.memory} name='MEMORY.md' owner='project' delay={300} />
         <Sheet {...sheet} name='refunds.md' owner='project' delay={350}>
           <PlanSections sheet={sheet} />
+          <PlanStateTag sheet={sheet} />
         </Sheet>
       </FolderCard>
       <Flow {...layout.rewrite} owner='project' delay={200} steps={[WRITTEN_STEP]} />
+      <Part steps={[VANISHED_STEP]} until={WRITTEN_STEP}>
+        <FigureText x={refunds.x + chipWidth('refunds') + NOTE_GAP} y={refunds.y + NOTE_DROP} kind='note'>
+          {VANISHED}
+        </FigureText>
+      </Part>
+      <Part steps={[WRITTEN_STEP]}>
+        <FigureText {...writtenNote} kind='note' delay={400}>
+          {WRITTEN}
+        </FigureText>
+      </Part>
       <OnArrival actor={AGENT} stop={PLAN_STOP}>
         <ReadSweep {...sheet} corner={20} />
       </OnArrival>
