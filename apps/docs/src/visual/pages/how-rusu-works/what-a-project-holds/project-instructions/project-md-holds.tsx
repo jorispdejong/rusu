@@ -1,0 +1,258 @@
+import { Actor } from '@/figure/actor';
+import { OnArrival } from '@/figure/arrivals';
+import { ReadSweep } from '@/figure/effects';
+import { Figure } from '@/figure/figure';
+import { FigureText } from '@/figure/figure-text';
+import { Flow } from '@/figure/flow';
+import { Part } from '@/figure/part';
+import { PlanTree } from '@/figure/plan-tree';
+import type { Point } from '@/figure/point';
+import { Pool, type PoolColour } from '@/figure/pool';
+import { ABSENT, type Leg, type Route } from '@/figure/route';
+import { Sheet, type SheetLine } from '@/figure/sheet';
+import { type LineBox, lineBoxes, sheetHeight } from '@/figure/sheet-layout';
+import type { FigureStep } from '@/figure/step-rail';
+import { Added } from '@/visual/pages/how-rusu-works/added';
+import { Block } from '@/visual/pages/how-rusu-works/block';
+import { exampleLabel } from '@/visual/pages/how-rusu-works/example';
+import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
+import { type Box, type Row, capsuleBox, openPlan } from '@/visual/pages/how-rusu-works/parts';
+
+const LABEL =
+  'What PROJECT.md holds. PROJECT.md opens with one sentence that says what the project is, a shop with a website and payments, and a link to the root plan, plans/README.md, which stands in the plan folders. Then come sections the project chooses for itself, such as Git, where work is committed on main. Two sections are named by the engine. Checks holds how the project checks its work. Conventions holds one line per convention, and each line names the moment to read one file in the folder of conventions: when testing a flow, read testing.md, and when tracking work, read issues.md. Agent a7f2 arrives and reads PROJECT.md from top to bottom, as every session does, and after it agent after agent does the same.';
+
+const SUMMARY = 'PROJECT.md says what the project is, how it works, how it is checked and when to read each convention';
+
+const STEPS: FigureStep[] = [
+  { text: 'PROJECT.md opens with what the project is, and a link to its root plan' },
+  { text: 'then come sections of the project’s own, such as how it uses git' },
+  { text: 'Checks, a section the engine names: how the project checks its work' },
+  { text: 'Conventions, a section the engine names: one line per convention, naming the moment to read it' },
+  { agent: 'a7f2', text: 'arrives and reads PROJECT.md from top to bottom, as every session does' },
+];
+
+const OPENING_STEP = 1;
+const OWN_STEP = 2;
+const CHECKS_STEP = 3;
+const CONVENTIONS_STEP = 4;
+
+const READER = 'reader';
+const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
+const AT_SHEET = 0;
+const READER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, AT_SHEET];
+
+const LINES: SheetLine[] = [
+  { kind: 'quote', text: 'A shop, with a website and payments.', steps: [OPENING_STEP] },
+  { kind: 'link', text: 'plans/README.md', steps: [OPENING_STEP] },
+  { kind: 'name', text: 'Git', steps: [OWN_STEP] },
+  { text: 'work is committed on main', steps: [OWN_STEP] },
+  { kind: 'name', text: 'Checks', steps: [CHECKS_STEP] },
+  { text: 'bun run test, then bun run build', steps: [CHECKS_STEP] },
+  { kind: 'name', text: 'Conventions', steps: [CONVENTIONS_STEP] },
+  { kind: 'link', text: 'when testing a flow, read testing.md', steps: [CONVENTIONS_STEP] },
+  { kind: 'link', text: 'when tracking work, read issues.md', steps: [CONVENTIONS_STEP] },
+];
+
+const ROOT_LINK = 1;
+const OWN_HEADING = 2;
+const CHECKS_HEADING = 4;
+const CONVENTIONS_HEADING = 6;
+const CONVENTION_LINES = [7, 8];
+const CONVENTIONS = ['testing.md', 'issues.md'];
+
+const OUTLINE_CORNER = 14;
+const SHEET_CORNER = 20;
+const HEADING_NOTE_INSET = 30;
+const HEADING_BASELINE = 16;
+
+type Bend = { from: Point; to: Point; via: Point };
+
+type Scene = {
+  width: number;
+  height: number;
+  sheet: { x: number; y: number; width: number };
+  plans: { outline: Box; root: Point; link: Bend };
+  conventions: { outline: Box; rows: Row[]; links: Bend[] };
+  reader: { from: Point; stand: Leg; exit: Point };
+  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+};
+
+const rootPlanAt = (at: Point) => openPlan('root', exampleLabel('root'), at);
+
+const boxesOf = (scene: Scene): LineBox[] => lineBoxes(scene.sheet, LINES);
+
+const sheetBoxOf = (scene: Scene): Box => ({ ...scene.sheet, height: sheetHeight(scene.sheet, LINES) });
+
+const middleOf = (box: LineBox): number => box.y + box.height / 2;
+
+const wideScene = (): Scene => {
+  const sheet = { x: 70, y: 20, width: 480 };
+  const boxes = lineBoxes(sheet, LINES);
+  const link = boxes[ROOT_LINK]!;
+  const conventionBoxes = CONVENTION_LINES.map(index => boxes[index]!);
+  const root = { x: 770, y: 74 };
+  const rootLeft = capsuleBox(rootPlanAt(root)).x;
+  const rowX = 650;
+  const rows = conventionBoxes.map(box => ({ x: rowX, y: middleOf(box) - 18, width: 240 }));
+  return {
+    width: 940,
+    height: sheetHeight(sheet, LINES) + 44,
+    sheet,
+    plans: {
+      outline: { x: 630, y: 44, width: 280, height: 80 },
+      root,
+      link: {
+        from: { x: link.x + link.width, y: middleOf(link) },
+        to: { x: rootLeft, y: root.y + 15 },
+        via: { x: 640, y: middleOf(link) },
+      },
+    },
+    conventions: {
+      outline: { x: 630, y: (rows[0]?.y ?? 0) - 22, width: 280, height: 124 },
+      rows,
+      links: conventionBoxes.map((box, index) => ({
+        from: { x: box.x + box.width, y: middleOf(box) },
+        to: { x: rowX, y: middleOf(box) },
+        via: { x: (box.x + box.width + rowX) / 2, y: middleOf(box) + (index === 0 ? -1 : 1) },
+      })),
+    },
+    reader: { from: { x: -40, y: 260 }, stand: { to: { x: 40, y: 64 }, tag: 'below' }, exit: { x: -40, y: 420 } },
+    pools: [
+      { at: { x: 310, y: 210 }, r: 280, colour: 'cyan' },
+      { at: { x: 770, y: 250 }, r: 220, colour: 'mint' },
+    ],
+  };
+};
+
+const tallScene = (): Scene => {
+  const sheet = { x: 12, y: 136, width: 336 };
+  const sheetBottom = sheet.y + sheetHeight(sheet, LINES);
+  const outlineTop = sheetBottom + 34;
+  const root = { x: 180, y: 32 };
+  return {
+    width: 360,
+    height: outlineTop + 124 + 16,
+    sheet,
+    plans: {
+      outline: { x: 12, y: 14, width: 336, height: 66 },
+      root,
+      link: { from: { x: 180, y: sheet.y }, to: { x: 180, y: 62 }, via: { x: 180, y: 99 } },
+    },
+    conventions: {
+      outline: { x: 12, y: outlineTop, width: 336, height: 124 },
+      rows: [
+        { x: 24, y: outlineTop + 22, width: 312 },
+        { x: 24, y: outlineTop + 68, width: 312 },
+      ],
+      links: [{ from: { x: 180, y: sheetBottom }, to: { x: 180, y: outlineTop + 22 }, via: { x: 180, y: outlineTop } }],
+    },
+    reader: { from: { x: 400, y: 60 }, stand: { to: { x: 316, y: 108 }, tag: 'left' }, exit: { x: 400, y: 260 } },
+    pools: [
+      { at: { x: 180, y: 300 }, r: 280, colour: 'cyan' },
+      { at: { x: 180, y: 600 }, r: 200, colour: 'mint' },
+    ],
+  };
+};
+
+const readerRoute = (scene: Scene): Route => ({
+  from: scene.reader.from,
+  legs: [scene.reader.stand],
+  exit: scene.reader.exit,
+});
+
+interface HeadingNoteProps {
+  scene: Scene;
+  box: LineBox | undefined;
+  isEngine?: boolean;
+  children: string;
+}
+
+const HeadingNote = ({ scene, box, isEngine = false, children }: HeadingNoteProps) =>
+  box ? (
+    <FigureText
+      x={scene.sheet.x + scene.sheet.width - HEADING_NOTE_INSET}
+      y={box.y + HEADING_BASELINE}
+      kind='note'
+      anchor='end'
+      className={isEngine ? 'fill-blue' : undefined}
+      delay={300}
+    >
+      {children}
+    </FigureText>
+  ) : null;
+
+const drawingOf = (scene: Scene) => {
+  const { plans, conventions } = scene;
+  const boxes = boxesOf(scene);
+  const rootPlan = rootPlanAt(plans.root);
+
+  return (
+    <>
+      {scene.pools.map(pool => (
+        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
+      ))}
+      <Sheet {...scene.sheet} name='PROJECT.md' owner='project' note='every session' lines={LINES} hasGlow />
+      <Part steps={[OWN_STEP]}>
+        <HeadingNote scene={scene} box={boxes[OWN_HEADING]}>
+          the project’s own
+        </HeadingNote>
+      </Part>
+      <Part steps={[CHECKS_STEP]}>
+        <HeadingNote scene={scene} box={boxes[CHECKS_HEADING]} isEngine>
+          named by the engine
+        </HeadingNote>
+      </Part>
+      <Part steps={[CONVENTIONS_STEP]}>
+        <HeadingNote scene={scene} box={boxes[CONVENTIONS_HEADING]} isEngine>
+          named by the engine
+        </HeadingNote>
+      </Part>
+      <Added step={OPENING_STEP} box={plans.outline} corner={OUTLINE_CORNER}>
+        <OwnerOutline {...plans.outline} owner='plans' label='plan folders' delay={200} steps={[OPENING_STEP]} />
+        <PlanTree plans={[rootPlan]} delay={350} steps={[OPENING_STEP]} />
+      </Added>
+      <Flow {...plans.link} owner='project' delay={700} steps={[OPENING_STEP]} />
+      <Added step={CONVENTIONS_STEP} box={conventions.outline} corner={OUTLINE_CORNER}>
+        <OwnerOutline
+          {...conventions.outline}
+          owner='project'
+          label='conventions'
+          delay={300}
+          steps={[CONVENTIONS_STEP]}
+        />
+        {CONVENTIONS.map((name, index) => (
+          <Block
+            key={name}
+            {...conventions.rows[index]!}
+            name={name}
+            owner='project'
+            delay={500 + index * 200}
+            steps={[CONVENTIONS_STEP]}
+          />
+        ))}
+      </Added>
+      {conventions.links.map((link, index) => (
+        <Flow key={index} {...link} owner='project' width={1.6} delay={900 + index * 200} steps={[CONVENTIONS_STEP]} />
+      ))}
+      <OnArrival actor={READER} stop={AT_SHEET}>
+        <ReadSweep {...sheetBoxOf(scene)} corner={SHEET_CORNER} />
+      </OnArrival>
+      <Actor id={READER} route={readerRoute(scene)} stepStops={READER_STOPS} names={READER_NAMES} />
+    </>
+  );
+};
+
+const WIDE = wideScene();
+
+const TALL = tallScene();
+
+export const ProjectMdHolds = () => (
+  <Figure
+    label={LABEL}
+    summary={SUMMARY}
+    steps={STEPS}
+    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
+    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
+  />
+);
