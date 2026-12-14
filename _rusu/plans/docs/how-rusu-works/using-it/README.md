@@ -24,7 +24,7 @@ The figures of a page live in `src/visual/pages/how-rusu-works/using-it/` in the
 
 # Cursor
 
-The figure of [where-to-start.md](where-to-start.md) waits for the user's review. The figures of [how-to-work.md](how-to-work.md) are next.
+The figures of [where-to-start.md](where-to-start.md) and [how-to-work.md](how-to-work.md) wait for the user's review.
 
 # Open threads
 
