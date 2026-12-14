@@ -83,8 +83,9 @@ How Rusu Works lives at `/for-humans` and The Surface at `/surface`. Both are ma
 
 ### The page
 
-- **A page for a person is a Markdown file and figures in code.** The Markdown holds the title, one heading per figure and a short plain account of what the figure shows. It holds no markup for a figure. So an agent at the `.md` address gets text it can read.
-- **A figure stands between the heading it belongs to and the account under that heading.**
+- **A page for a person is a Markdown file and figures in code.** The Markdown holds the title, one heading per figure and short prose under each heading. It holds no markup for a figure. So an agent at the `.md` address gets text it can read.
+- **On a page of How Rusu Works the figures carry everything the page has to say.** The prose only adds to them, and a point that only the prose makes is a fault of the figure, as [how-rusu-works/](../plans/docs/how-rusu-works/README.md) holds.
+- **A figure stands between the heading it belongs to and the prose under that heading.**
 - **A page for a person keeps the header, the tree of pages, the parent link, the title, and previous and next.** It has no outline beside it, and no control that hands out the Markdown. Its prose keeps the narrow column, and a figure spans the full width of the main area.
 - **What a page says, and how the pages read as one section, is held by the plans of its section,** [how-rusu-works/](../plans/docs/how-rusu-works/README.md) or [the-surface.md](../plans/docs/the-surface.md). Read it, and the plan of the page, before you work on a page.
 
