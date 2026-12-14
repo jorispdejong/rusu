@@ -5,6 +5,7 @@ import { Flash, Ping, ReadSweep, WriteMark } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
 import { FileCard } from '@/figure/file-card';
+import { Mark } from '@/figure/flip';
 import { Flow } from '@/figure/flow';
 import { FolderCard } from '@/figure/folder-card';
 import { FolderRow, ROW_HEIGHT } from '@/figure/folder-row';
@@ -13,6 +14,7 @@ import { Place } from '@/figure/place';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
 import { ABSENT, type Route } from '@/figure/route';
+import { StepGate } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 import { type Moment, Timeline } from '@/figure/timeline';
 import { Travel } from '@/figure/travel';
@@ -167,9 +169,15 @@ const drawingOf = (scene: Scene) => {
       ))}
       <CommandChip {...program.format} command={FORMAT} delay={200} steps={[COMMIT_STEP]} />
       <CommandChip {...program.drift} command={DRIFT} delay={200} steps={[AFTER_STEP]} />
-      <OnArrival actor={COMMITTER} stop={AT_COMMIT}>
-        <BeforeCommit scene={scene} />
-      </OnArrival>
+      <StepGate from={COMMIT_STEP}>
+        <OnArrival
+          actor={COMMITTER}
+          stop={AT_COMMIT}
+          still={<Mark {...markOf(cardBox(scene.code.refunds, REFUNDS))} kind='holds' />}
+        >
+          <BeforeCommit scene={scene} />
+        </OnArrival>
+      </StepGate>
       <OnArrival actor={COMMITTER} stop={ONWARD}>
         <AfterCommit scene={scene} />
       </OnArrival>

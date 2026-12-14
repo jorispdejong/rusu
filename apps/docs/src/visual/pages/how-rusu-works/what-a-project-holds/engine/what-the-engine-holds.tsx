@@ -154,7 +154,7 @@ const TALL: Scene = {
   reader: {
     from: { x: -40, y: 166 },
     door: { to: { x: 60, y: 166 }, tag: 'right' },
-    manual: { to: { x: 60, y: 240 }, tag: 'right' },
+    manual: { to: { x: 180, y: 240 }, tag: 'right' },
     command: { to: { x: 270, y: 676 }, tag: 'right' },
     exit: { x: 400, y: 790 },
   },

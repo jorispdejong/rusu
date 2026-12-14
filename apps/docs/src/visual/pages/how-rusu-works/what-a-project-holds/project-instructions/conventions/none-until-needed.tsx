@@ -21,8 +21,7 @@ import { User } from '@/figure/user';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
-import { type Box, type Row, blockBox, chipBox } from '@/visual/pages/how-rusu-works/parts';
-import { WorkChip } from '@/visual/pages/how-rusu-works/work-group';
+import { type Box, type Row, blockBox } from '@/visual/pages/how-rusu-works/parts';
 
 const LABEL =
   'A project has no convention until it needs one. A new project has none: the Conventions section of PROJECT.md says none yet, and the folder of conventions is empty. Agent a7f2 is about to write the first test, and no line of PROJECT.md names testing. It looks in the library of Rusu, outside the project, and a template for testing fits. It asks the user whether to take it, and the user says yes. It writes testing.md into the project, with the line when testing a flow, read testing.md. Later agent 3c9e is about to track work in linear.app, and no line names it. It looks in the library, and no template fits. It asks the user whether to research one, and the user says yes. It reads up on linear.app online, and writes issues.md into the project, with the line when tracking work, read issues.md. On a no, nothing is written.';
@@ -85,7 +84,7 @@ const TEMPLATES = ['testing.md', 'python.md', 'react.md'];
 const FITTING = 0;
 const NONE_NOTE = 'none for linear.app';
 const DOCS = 'linear.app docs';
-const DOCS_CHIP = 'linear.app';
+const TOOL = 'linear.app';
 
 const OUTLINE_CORNER = 14;
 const BLOCK_CORNER = 10;
@@ -95,13 +94,12 @@ type Bend = { from: Point; to: Point; via: Point };
 type Scene = {
   width: number;
   height: number;
-  isCompact: boolean;
   moment: { x: number; y: number; width: number };
   manual: { x: number; y: number; width: number };
   library: Box & { rows: Row[]; none: Point };
   user: Point;
   choice: Point;
-  online: Box & { docs: Point };
+  online: Box & { docs: Point & { name: string; width: number } };
   outline: Box;
   testing: Row;
   issues: Row;
@@ -121,7 +119,6 @@ const WIDE_STAND = {
 const WIDE: Scene = {
   width: 940,
   height: 416,
-  isCompact: false,
   moment: { x: 64, y: 16, width: 290 },
   manual: { x: 30, y: 104, width: 330 },
   library: {
@@ -134,7 +131,7 @@ const WIDE: Scene = {
   },
   user: { x: 665, y: 226 },
   choice: { x: 619, y: 262 },
-  online: { x: 700, y: 16, width: 220, height: 150, docs: { x: 722, y: 80 } },
+  online: { x: 700, y: 16, width: 220, height: 150, docs: { x: 722, y: 80, name: DOCS, width: fileWidth(DOCS) } },
   outline: { x: 400, y: 316, width: 520, height: 78 },
   testing: { x: 420, y: 337, width: 170 },
   issues: { x: 730, y: 337, width: 170 },
@@ -169,8 +166,7 @@ const TALL_STAND = {
 
 const TALL: Scene = {
   width: 360,
-  height: 640,
-  isCompact: true,
+  height: 656,
   moment: { x: 60, y: 12, width: 288 },
   manual: { x: 12, y: 94, width: 336 },
   library: {
@@ -183,15 +179,15 @@ const TALL: Scene = {
   },
   user: { x: 284, y: 330 },
   choice: { x: 238, y: 364 },
-  online: { x: 222, y: 410, width: 126, height: 80, docs: { x: 234, y: 450 } },
+  online: { x: 212, y: 404, width: 136, height: 96, docs: { x: 220, y: 448, name: TOOL, width: 122 } },
   outline: { x: 12, y: 514, width: 336, height: 76 },
   testing: { x: 28, y: 534, width: 148 },
   issues: { x: 184, y: 534, width: 148 },
   fromTemplate: { from: { x: 106, y: 490 }, to: { x: 102, y: 534 }, via: { x: 104, y: 512 } },
-  fromDocs: { from: { x: 285, y: 490 }, to: { x: 258, y: 534 }, via: { x: 272, y: 512 } },
+  fromDocs: { from: { x: 281, y: 500 }, to: { x: 258, y: 534 }, via: { x: 270, y: 517 } },
   tester: {
     from: { x: -40, y: 45 },
-    legs: [TALL_STAND.moment, TALL_STAND.library, TALL_STAND.user, { to: { x: 102, y: 612 }, tag: 'right' }],
+    legs: [TALL_STAND.moment, TALL_STAND.library, TALL_STAND.user, { to: { x: 102, y: 624 }, tag: 'right' }],
   },
   tracker: {
     from: { x: -40, y: 45 },
@@ -199,8 +195,8 @@ const TALL: Scene = {
       TALL_STAND.moment,
       TALL_STAND.library,
       TALL_STAND.user,
-      { to: { x: 211, y: 470 }, tag: 'below' },
-      { to: { x: 258, y: 612 }, tag: 'right' },
+      { to: { x: 206, y: 470 }, tag: 'below' },
+      { to: { x: 258, y: 624 }, tag: 'right' },
     ],
   },
   pools: [
@@ -223,10 +219,7 @@ const rowsBox = (rows: Row[]): Box => {
   return { x: first.x, y: first.y, width: first.width, height: last.y + ROW_HEIGHT - first.y };
 };
 
-const docsBox = (scene: Scene): Box =>
-  scene.isCompact
-    ? chipBox(scene.online.docs, DOCS_CHIP)
-    : { ...scene.online.docs, width: fileWidth(DOCS), height: 44 };
+const docsBox = ({ online: { docs } }: Scene): Box => ({ x: docs.x, y: docs.y, width: docs.width, height: 44 });
 
 const routeOf = (walk: Scene['tester']): Route => ({ from: walk.from, legs: walk.legs });
 
@@ -263,11 +256,7 @@ const Library = ({ scene }: { scene: Scene }) => {
 const Online = ({ scene }: { scene: Scene }) => (
   <>
     <Place {...scene.online} name='online' isOutside delay={100} steps={[RESEARCH_STEP]} />
-    {scene.isCompact ? (
-      <WorkChip {...scene.online.docs} name={DOCS_CHIP} owner='outside' delay={300} steps={[RESEARCH_STEP]} />
-    ) : (
-      <FileCard {...scene.online.docs} name={DOCS} owner='outside' delay={300} steps={[RESEARCH_STEP]} />
-    )}
+    <FileCard {...scene.online.docs} owner='outside' delay={300} steps={[RESEARCH_STEP]} />
   </>
 );
 

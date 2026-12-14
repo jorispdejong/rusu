@@ -96,7 +96,7 @@ export const TALL: Scene = {
   },
   committer: {
     from: { x: 400, y: 300 },
-    commit: { to: { x: 172, y: 346 }, tag: 'above' },
+    commit: { to: { x: 186, y: 346 }, tag: 'above' },
     onward: { to: { x: 340, y: 346 }, tag: 'above' },
     exit: { x: 400, y: 420 },
   },

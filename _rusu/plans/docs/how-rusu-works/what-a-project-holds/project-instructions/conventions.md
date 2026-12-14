@@ -31,7 +31,7 @@ The figure shows how a project comes to have a convention, as the engine's plan 
 
 At rest both agents stay by what they wrote. The figure leaves out a no, the command that lists the library and the manual `CREATE_NEW_CONVENTIONS.md`. The text of the page says that on a no nothing is written, and that a convention whose kind of work has left the project is removed with its line on a yes. The library template carries the same name as the file the project writes from it.
 
-In the wide composition the note and `PROJECT.md` stand left, the library and the online place stand along the top, the user stands between them, and the outline runs along the bottom under both, so each flow runs straight down. In the tall composition the note and `PROJECT.md` stand on top, the library at the left with the user and the online place at the right, and the outline below them. The online place holds linear.app as a chip there.
+In the wide composition the note and `PROJECT.md` stand left, the library and the online place stand along the top, the user stands between them, and the outline runs along the bottom under both, so each flow runs straight down. In the tall composition the note and `PROJECT.md` stand on top, the library at the left with the user and the online place at the right, and the outline below them. The library there holds two of its templates, and the online place holds linear.app as a dashed file, so every name keeps the size of text on a phone.
 
 ## Steps
 
