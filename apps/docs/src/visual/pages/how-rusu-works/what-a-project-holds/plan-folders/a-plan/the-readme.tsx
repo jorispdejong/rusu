@@ -110,7 +110,7 @@ const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, heig
 const WIDE: Layout = {
   width: 940,
   height: 380,
-  scene: sceneOf('wide', { x: 14, y: 72 }, { x: 646, y: 104 }, 240),
+  scene: sceneOf('wide', { x: 14, y: 72 }, { x: 640, y: 104 }, 240),
   legendSpacing: LEGEND_SPACING.wide,
   folder: { x: 350, y: 14, width: 276, height: 352 },
   sheet: { x: 364, y: 60, width: 248, height: SHEET_HEIGHT },

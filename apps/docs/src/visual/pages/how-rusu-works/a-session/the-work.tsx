@@ -83,12 +83,12 @@ const TREE: Marked[] = [
 const agentRoute = (layout: Layout): Route => ({
   from: layout.from,
   legs: [
-    codeLeg(layout, 'ledger'),
+    codeLeg(layout, 'ledger', 'below'),
     planLeg(layout, 'ledger'),
     codeLeg(layout, 'ledger'),
     planLeg(layout, 'ledger', LEDGER_FOLDER),
     codeLeg(layout, 'store'),
-    codeLeg(layout, 'view'),
+    codeLeg(layout, 'view', 'below'),
   ],
   exit: layout.exit,
 });

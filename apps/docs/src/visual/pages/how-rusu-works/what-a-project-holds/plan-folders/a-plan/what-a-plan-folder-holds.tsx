@@ -65,7 +65,7 @@ const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, heig
 
 const WIDE_FOLDER: Box = { x: 350, y: 14, width: 276, height: 236 };
 
-const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 646, y: 46 });
+const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 46 });
 
 const WIDE: Layout = {
   width: 940,

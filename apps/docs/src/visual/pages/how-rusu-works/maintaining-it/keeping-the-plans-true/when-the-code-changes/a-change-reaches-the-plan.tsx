@@ -106,10 +106,10 @@ type Story = Layout & { keeper: Route; editor: Route };
 const keeperOf = (layout: Layout, from: { x: number; y: number }, exit: { x: number; y: number }): Route => ({
   from,
   legs: [
-    { to: beside(layout.codeLine), tag: 'right' },
+    { to: beside(layout.codeLine), tag: 'below' },
     { to: overBead(layout, CHANGED), tag: 'right' },
     { to: underPlanLine(layout), tag: 'below' },
-    { to: beside(layout.codeLine, 22), tag: 'right' },
+    { to: beside(layout.codeLine, 22), tag: 'below' },
     { to: underPlanLine(layout, -24), tag: 'below' },
     { to: overBead(layout, RESTAMPED), tag: 'right' },
   ],
@@ -122,7 +122,7 @@ const WIDE: Story = {
   editor: {
     from: { x: 980, y: 60 },
     legs: [
-      { to: { x: 740, y: 110 }, tag: 'right' },
+      { to: { x: 752, y: 110 }, tag: 'right' },
       { to: overBead(WIDE_BASE, EDITED), tag: 'right', via: { x: 400, y: 280 } },
     ],
     exit: { x: 980, y: 390 },

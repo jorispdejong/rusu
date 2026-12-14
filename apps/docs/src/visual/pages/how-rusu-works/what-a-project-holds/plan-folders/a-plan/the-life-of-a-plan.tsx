@@ -19,7 +19,7 @@ import { TypedLine } from '@/figure/typed-line';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { EXAMPLE_GROUPS, EXAMPLE_LEAVES, type ExamplePlanId } from '@/visual/pages/how-rusu-works/example';
 import { type Box, chipBox } from '@/visual/pages/how-rusu-works/parts';
-import { CHIP_HEIGHT, WorkChip, WorkGroup } from '@/visual/pages/how-rusu-works/work-group';
+import { CHIP_HEIGHT, CHIP_TEXT_SIZE, WorkChip, WorkGroup } from '@/visual/pages/how-rusu-works/work-group';
 
 import { MARKED, type Scene, SceneBase, TREE_ORDER, capsuleOf, sceneOf, treeOf } from './scene';
 
@@ -68,7 +68,7 @@ const SECTION_INSET = 26;
 const LINE_INSET = 40;
 const LINE_SIZE = 14;
 const CHIP_NAME_INSET = 18;
-const CHIP_STRIKE_DROP = 15;
+const CHIP_STRIKE_DROP = 15.5;
 
 const SECTIONS = {
   whatWhy: 78,
@@ -98,7 +98,7 @@ type Layout = {
 
 const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, height: ROW_HEIGHT });
 
-const WIDE_SCENE = sceneOf('wide', { x: 14, y: 92 }, { x: 646, y: 104 });
+const WIDE_SCENE = sceneOf('wide', { x: 14, y: 92 }, { x: 640, y: 104 });
 
 const WIDE_CHIP = WIDE_SCENE.work.chips.refunds;
 
@@ -241,7 +241,7 @@ const StruckChip = ({ at, name }: StruckChipProps) => (
     <WorkChip {...at} name={name} />
     <line
       x1={at.x + CHIP_NAME_INSET - 2}
-      x2={at.x + CHIP_NAME_INSET + monoWidth(name, 12.5) + 2}
+      x2={at.x + CHIP_NAME_INSET + monoWidth(name, CHIP_TEXT_SIZE) + 2}
       y1={at.y + CHIP_STRIKE_DROP}
       y2={at.y + CHIP_STRIKE_DROP}
       strokeWidth='1.5'

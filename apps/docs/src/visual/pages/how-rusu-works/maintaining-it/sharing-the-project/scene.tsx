@@ -40,7 +40,7 @@ export const WIDE_SCENE: Scene = {
       website: { x: 36, y: 80, width: 348, height: 44 },
       payments: { x: 36, y: 136, width: 348, height: 44 },
     },
-    chips: { signIn: { x: 118, y: 87 }, account: { x: 205, y: 87 }, refunds: { x: 126, y: 143 } },
+    chips: { signIn: { x: 123, y: 87 }, account: { x: 214, y: 87 }, refunds: { x: 131, y: 143 } },
   },
   outline: { x: 440, y: 30, width: 480, height: 180 },
   tree: {
@@ -67,7 +67,7 @@ export const TALL_SCENE: Scene = {
       website: { x: 16, y: 54, width: 328, height: 44 },
       payments: { x: 16, y: 110, width: 328, height: 44 },
     },
-    chips: { signIn: { x: 108, y: 61 }, account: { x: 195, y: 61 }, refunds: { x: 116, y: 117 } },
+    chips: { signIn: { x: 108, y: 61 }, account: { x: 199, y: 61 }, refunds: { x: 116, y: 117 } },
   },
   outline: { x: 16, y: 200, width: 328, height: 196 },
   tree: {

@@ -1,6 +1,6 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
-import { CommandChip } from '@/figure/command-chip';
+import { CommandChip, commandChipBox } from '@/figure/command-chip';
 import { Flash } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
@@ -14,7 +14,7 @@ import { ABSENT, type Leg, type Route } from '@/figure/route';
 import { OnStep } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 import { Block } from '@/visual/pages/how-rusu-works/block';
-import { type Box, type Row, chipBox } from '@/visual/pages/how-rusu-works/parts';
+import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
 
 type Bend = { from: Point; to: Point; via: Point };
 
@@ -138,7 +138,7 @@ const TALL: Scene = {
 
 const routeOf = (visitor: Visitor): Route => ({ from: visitor.from, legs: [visitor.chip], exit: visitor.exit });
 
-const chipOf = (scene: Scene, group: number): Box => chipBox(scene.groups[group]!.chip, GROUPS[group]!.command);
+const chipOf = (scene: Scene, group: number): Box => commandChipBox(scene.groups[group]!.chip, GROUPS[group]!.command);
 
 interface ProjectProps {
   project: ProjectScene;

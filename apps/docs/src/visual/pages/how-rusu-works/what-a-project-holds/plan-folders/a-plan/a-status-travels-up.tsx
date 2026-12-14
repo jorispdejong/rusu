@@ -71,7 +71,7 @@ type Layout = {
 
 const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, height: ROW_HEIGHT });
 
-const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 646, y: 46 });
+const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 46 });
 
 const WIDE: Layout = {
   width: 940,

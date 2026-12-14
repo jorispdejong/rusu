@@ -114,7 +114,7 @@ export const CodeGroup = ({ box, name, nameY, delay = 0 }: CodeGroupProps) => (
     <text
       x={box.x + GROUP_NAME_INSET}
       y={nameY + TEXT_DROP}
-      className='fill-ink/75 font-code text-[12.5px] font-semibold'
+      className='fill-ink/75 font-code text-[13.5px] font-semibold'
     >
       {name}
     </text>

@@ -1,6 +1,6 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
-import { CommandChip } from '@/figure/command-chip';
+import { CommandChip, commandChipBox } from '@/figure/command-chip';
 import { Flash, Ping, ReadSweep, WriteMark } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
@@ -21,7 +21,7 @@ import { Travel } from '@/figure/travel';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
-import { type Box, type Row, blockBox, cardBox, chipBox, markOf } from '@/visual/pages/how-rusu-works/parts';
+import { type Box, type Row, blockBox, cardBox, markOf } from '@/visual/pages/how-rusu-works/parts';
 
 import { type Scene, TALL, WIDE } from './commit-scene';
 
@@ -92,7 +92,7 @@ const BeforeCommit = ({ scene }: BeforeCommitProps) => {
     <>
       <Ping {...momentPoint(scene, PRE_MOMENT)} r={MOMENT_RING} />
       <Flash {...blockBox(scene.hooks.before)} corner={BLOCK_CORNER} />
-      <Flash {...chipBox(scene.program.format, FORMAT)} corner={CHIP_CORNER} />
+      <Flash {...commandChipBox(scene.program.format, FORMAT)} corner={CHIP_CORNER} />
       <ReadSweep {...rowBox(scene.projectRules)} corner={ROW_CORNER} delay={300} />
       <WriteMark {...refunds} check={markOf(refunds)} />
     </>
@@ -108,7 +108,7 @@ const AfterCommit = ({ scene }: AfterCommitProps) => (
     <Ping {...momentPoint(scene, LAND_MOMENT)} r={MOMENT_RING} />
     <Ping {...momentPoint(scene, POST_MOMENT)} r={MOMENT_RING} delay={400} />
     <Flash {...blockBox(scene.hooks.after)} corner={BLOCK_CORNER} />
-    <Flash {...chipBox(scene.program.drift, DRIFT)} corner={CHIP_CORNER} />
+    <Flash {...commandChipBox(scene.program.drift, DRIFT)} corner={CHIP_CORNER} />
     <ReadSweep {...rowBox(scene.plans)} corner={ROW_CORNER} delay={300} />
   </>
 );

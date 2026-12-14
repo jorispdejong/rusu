@@ -3,6 +3,7 @@ import { useId } from 'react';
 import { SoftShadow } from './depth';
 import { APPEAR, at } from './motion';
 import { Part } from './part';
+import type { Point } from './point';
 import { monoWidth } from './text-width';
 
 const HEIGHT = 40;
@@ -13,6 +14,8 @@ const CARET_ROOM = 16;
 
 export const chipWidth = (command: string): number =>
   Math.round(monoWidth(PROMPT + command, TEXT_SIZE) + INSET * 2 + CARET_ROOM);
+
+export const commandChipBox = (at: Point, command: string) => ({ ...at, width: chipWidth(command), height: HEIGHT });
 
 interface CommandChipProps {
   x: number;

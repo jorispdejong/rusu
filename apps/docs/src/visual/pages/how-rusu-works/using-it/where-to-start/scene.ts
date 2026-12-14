@@ -29,10 +29,10 @@ const WIDE: Scene = {
   work: {
     box: { x: 392, y: 24, width: 512, height: 64 },
     groups: {
-      website: { x: 402, y: 34, width: 258, height: 44 },
-      payments: { x: 672, y: 34, width: 179, height: 44 },
+      website: { x: 402, y: 34, width: 271, height: 44 },
+      payments: { x: 685, y: 34, width: 188, height: 44 },
     },
-    chips: { signIn: { x: 484, y: 41 }, account: { x: 571, y: 41 }, refunds: { x: 762, y: 41 } },
+    chips: { signIn: { x: 489, y: 41 }, account: { x: 580, y: 41 }, refunds: { x: 780, y: 41 } },
   },
   door: { outline: { x: 36, y: 262, width: 148, height: 68 }, card: { x: 48, y: 274 } },
   folder: { x: 216, y: 104, width: 688, height: 350 },
@@ -91,7 +91,7 @@ const TALL: Scene = {
       website: { x: 26, y: 696, width: 308, height: 44 },
       payments: { x: 26, y: 748, width: 308, height: 44 },
     },
-    chips: { signIn: { x: 108, y: 703 }, account: { x: 195, y: 703 }, refunds: { x: 108, y: 755 } },
+    chips: { signIn: { x: 122, y: 703 }, account: { x: 213, y: 703 }, refunds: { x: 122, y: 755 } },
   },
   door: { outline: { x: 106, y: 56, width: 148, height: 68 }, card: { x: 118, y: 68 } },
   folder: { x: 14, y: 140, width: 332, height: 524 },

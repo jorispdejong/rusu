@@ -392,7 +392,10 @@ export const planLeg = (layout: Layout, id: PlanId, label?: string): Leg => ({
   tag: 'right',
 });
 
-export const codeLeg = (layout: Layout, id: CodeId): Leg => ({ to: standBy(chipOf(layout, id)), tag: 'above' });
+export const codeLeg = (layout: Layout, id: CodeId, tag: Leg['tag'] = 'above'): Leg => ({
+  to: standBy(chipOf(layout, id)),
+  tag,
+});
 
 export const cardLeg = (layout: Layout, box: Box): Leg => ({ to: layout.cardStand(box), tag: 'above' });
 

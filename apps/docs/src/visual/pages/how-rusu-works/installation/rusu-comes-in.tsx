@@ -95,7 +95,7 @@ const WIDE: Layout = {
       website: { x: 330, y: 62, width: 300, height: 44 },
       payments: { x: 650, y: 62, width: 250, height: 44 },
     },
-    chips: { signIn: { x: 432, y: 69 }, account: { x: 522, y: 69 }, refunds: { x: 782, y: 69 } },
+    chips: { signIn: { x: 432, y: 69 }, account: { x: 524, y: 69 }, refunds: { x: 782, y: 69 } },
   },
   engine: {
     band: { x: 330, y: 142, width: 370, height: 58 },
@@ -137,7 +137,7 @@ const TALL: Layout = {
       website: { x: 20, y: 248, width: 320, height: 44 },
       payments: { x: 20, y: 300, width: 320, height: 44 },
     },
-    chips: { signIn: { x: 150, y: 255 }, account: { x: 240, y: 255 }, refunds: { x: 150, y: 307 } },
+    chips: { signIn: { x: 150, y: 255 }, account: { x: 242, y: 255 }, refunds: { x: 150, y: 307 } },
   },
   engine: {
     band: { x: 20, y: 364, width: 320, height: 58 },

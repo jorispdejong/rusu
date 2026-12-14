@@ -51,7 +51,7 @@ const WIDE: Scene = {
     website: { x: 46, y: 180, width: 328, height: 82 },
     payments: { x: 46, y: 272, width: 328, height: 44 },
   },
-  chips: { signIn: { x: 287, y: 187 }, account: { x: 287, y: 225 }, refunds: { x: 287, y: 279 } },
+  chips: { signIn: { x: 283, y: 187 }, account: { x: 283, y: 225 }, refunds: { x: 283, y: 279 } },
   outline: { x: 440, y: 18, width: 480, height: 196 },
   tree: {
     root: { x: 680, y: 40 },
@@ -77,7 +77,7 @@ const TALL: Scene = {
     website: { x: 24, y: 58, width: 288, height: 82 },
     payments: { x: 24, y: 150, width: 288, height: 44 },
   },
-  chips: { signIn: { x: 225, y: 65 }, account: { x: 225, y: 103 }, refunds: { x: 225, y: 157 } },
+  chips: { signIn: { x: 221, y: 65 }, account: { x: 221, y: 103 }, refunds: { x: 221, y: 157 } },
   outline: { x: 6, y: 226, width: 348, height: 222 },
   tree: {
     root: { x: 196, y: 248 },

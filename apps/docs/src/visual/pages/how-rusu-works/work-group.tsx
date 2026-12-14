@@ -3,12 +3,12 @@ import { OUTSIDE_DASH, OWNER_COLOUR, isOutside } from '@/figure/owner';
 import { Part } from '@/figure/part';
 
 export const CHIP_HEIGHT = 30;
-const CHIP_SIZE = 12.5;
+export const CHIP_TEXT_SIZE = 13.5;
 const CHIP_ROOM = 26;
 const SPINE_INSET = 8;
 const GROUP_NAME_INSET = 12;
 
-export const chipWidth = (name: string): number => Math.round(name.length * CHIP_SIZE * 0.6 + CHIP_ROOM);
+export const chipWidth = (name: string): number => Math.round(name.length * CHIP_TEXT_SIZE * 0.6 + CHIP_ROOM);
 
 type Box = { x: number; y: number; width: number; height: number };
 
@@ -43,8 +43,8 @@ export const WorkChip = ({ x, y, name, owner = 'project', delay = 0, steps }: Wo
         )}
         <text
           x={isAway ? x + CHIP_ROOM / 2 : x + SPINE_INSET + 10}
-          y={y + 19.5}
-          className='fill-ink font-code text-[12.5px] font-medium'
+          y={y + 20}
+          className='fill-ink font-code text-[13.5px] font-medium'
         >
           {name}
         </text>
@@ -76,8 +76,8 @@ export const WorkGroup = ({ x, y, width, height, name, delay = 0, steps }: WorkG
       />
       <text
         x={x + GROUP_NAME_INSET}
-        y={y + height / 2 + 4.5}
-        className='fill-ink/75 font-code text-[12.5px] font-semibold'
+        y={y + height / 2 + 5}
+        className='fill-ink/75 font-code text-[13.5px] font-semibold'
       >
         {name}/
       </text>

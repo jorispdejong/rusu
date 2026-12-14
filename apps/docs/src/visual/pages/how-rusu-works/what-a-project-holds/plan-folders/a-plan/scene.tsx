@@ -56,15 +56,15 @@ const TREE_AT: Record<Composition, Record<ExamplePlanId, Point>> = {
 };
 
 const PROJECT_SIZE: Record<Composition, { width: number; height: number }> = {
-  wide: { width: 280, height: 172 },
+  wide: { width: 286, height: 172 },
   tall: { width: 348, height: 162 },
 };
 
-const GROUP_WIDTH: Record<Composition, number> = { wide: 252, tall: 328 };
+const GROUP_WIDTH: Record<Composition, number> = { wide: 266, tall: 328 };
 
 const GROUP_HEIGHT = 44;
 
-const GROUP_INSET: Record<Composition, number> = { wide: 14, tall: 10 };
+const GROUP_INSET: Record<Composition, number> = { wide: 10, tall: 10 };
 
 const GROUP_TOPS: Record<Composition, { website: number; payments: number }> = {
   wide: { website: 50, payments: 106 },
@@ -72,8 +72,8 @@ const GROUP_TOPS: Record<Composition, { website: number; payments: number }> = {
 };
 
 const CHIP_AT: Record<Composition, { signIn: Point; account: Point; refunds: Point }> = {
-  wide: { signIn: { x: 92, y: 7 }, account: { x: 177, y: 7 }, refunds: { x: 100, y: 7 } },
-  tall: { signIn: { x: 102, y: 7 }, account: { x: 189, y: 7 }, refunds: { x: 110, y: 7 } },
+  wide: { signIn: { x: 95, y: 7 }, account: { x: 185, y: 7 }, refunds: { x: 103, y: 7 } },
+  tall: { signIn: { x: 102, y: 7 }, account: { x: 193, y: 7 }, refunds: { x: 110, y: 7 } },
 };
 
 const shift = (point: Point, by: Point): Point => ({ x: point.x + by.x, y: point.y + by.y });
