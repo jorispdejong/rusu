@@ -17,7 +17,7 @@ The design of self-maintenance in the engine is held by [self-maintenance/](../.
 
 # Cursor
 
-The figures of [overview.md](overview.md) are next, then those of [how-to-write-instructions.md](how-to-write-instructions.md).
+The figures of [overview.md](overview.md) and [how-to-write-instructions.md](how-to-write-instructions.md) wait for the user's review.
 
 # Open threads
 

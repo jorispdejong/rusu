@@ -26,7 +26,7 @@ The figures of a page live in `src/visual/pages/how-rusu-works/maintaining-it/` 
 
 # Cursor
 
-The figures of [keeping-the-instructions-true/](keeping-the-instructions-true/README.md) are next.
+The figures of [keeping-the-instructions-true/](keeping-the-instructions-true/README.md) wait for the user's review.
 
 # Open threads
 

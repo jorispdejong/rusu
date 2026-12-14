@@ -100,7 +100,7 @@ The user steers in small steps, after seeing each result. So a page is built and
 
 # Cursor
 
-The figures of [engine/](what-a-project-holds/engine/README.md), [user-instructions.md](what-a-project-holds/user-instructions.md) and [where-to-start.md](using-it/where-to-start.md) wait for the user's review. The skeleton pages need their figures next, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root.
+Every page has its figures, and no skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root. The page [library.md](library.md) is a first proposal whose structure the user has not settled.
 
 # Open threads
 
