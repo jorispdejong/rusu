@@ -1,15 +1,15 @@
-import { Fragment } from 'react';
+import { Fragment, useId } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
+import { SoftShadow } from '@/figure/depth';
 import { Ping, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
 import { HoldsCheck } from '@/figure/folder-row';
 import { APPEAR, FADE, at } from '@/figure/motion';
-import { OWNER_COLOUR } from '@/figure/owner';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
@@ -72,8 +72,6 @@ const HIDDEN_IN_STORY = STEP_STOPS.map(() => ABSENT);
 const ACTORS = ['skipper', 'prober'];
 
 const GAP_REACH = 0.45;
-
-const COURSE_COLOUR = OWNER_COLOUR.project;
 
 type Layout = {
   width: number;
@@ -153,6 +151,8 @@ interface CourseProps {
 }
 
 const Course = ({ layout, index }: CourseProps) => {
+  const shadowId = useId();
+  const faceId = useId();
   const part = PARTS[index];
   if (!part) return null;
   const { x, width, course } = layout.wall;
@@ -176,19 +176,24 @@ const Course = ({ layout, index }: CourseProps) => {
       </StepGate>
       <Part steps={[index + 1]}>
         <g className={APPEAR} style={at(150)}>
-          <rect x={x} y={y} width={width} height={course} rx='12' className='fill-surface' />
+          <defs>
+            <SoftShadow id={shadowId} lift={10} blur={12} />
+            <linearGradient id={faceId} x1='0' y1='0' x2='1' y2='1'>
+              <stop offset='0' stopColor='var(--color-cyan)' stopOpacity='0.1' />
+              <stop offset='1' stopColor='var(--color-cyan)' stopOpacity='0.32' />
+            </linearGradient>
+          </defs>
           <rect
             x={x}
             y={y}
             width={width}
             height={course}
             rx='12'
-            fill={COURSE_COLOUR}
-            fillOpacity='0.16'
-            stroke={COURSE_COLOUR}
-            strokeOpacity='0.5'
-            strokeWidth='1.2'
+            filter={`url(#${shadowId})`}
+            className='fill-surface stroke-ink/6 dark:stroke-ink/12'
           />
+          <rect x={x} y={y} width={width} height={course} rx='12' fill={`url(#${faceId})`} />
+          <rect x={x} y={y + course - 5} width={width} height='5' rx='2.5' className='fill-cyan/35' />
           {layout.hasNumbers && (
             <text x={x + 16} y={middle + 5} className='fill-ink/45 font-code text-[13.5px] font-semibold'>
               {index + 1}
