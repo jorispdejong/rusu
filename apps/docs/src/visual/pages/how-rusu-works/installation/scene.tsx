@@ -24,6 +24,22 @@ export type HistoryLayout = { outline: Box; rail: { from: number; to: number; y:
 
 export type Bead = { x: number; label?: string; step: number; delay?: number };
 
+export type WorkspaceRow = 'old' | 'new' | 'local' | 'merged';
+
+export const WORKSPACE_NAME = '_rusu/.upgrade/';
+
+export const WORKSPACE_ROWS: {
+  id: WorkspaceRow;
+  name: string;
+  owner: 'engine' | 'project' | 'agent';
+  note: string;
+}[] = [
+  { id: 'old', name: 'old/', owner: 'engine', note: 'version 2' },
+  { id: 'new', name: 'new/', owner: 'engine', note: 'version 3' },
+  { id: 'local', name: 'local/', owner: 'project', note: 'edited' },
+  { id: 'merged', name: 'merged/', owner: 'agent', note: 'a copy of new/' },
+];
+
 export const RECORD_NAME = '_rusu/rusu.toml';
 export const RECORD_BOX_HEIGHT = 44;
 

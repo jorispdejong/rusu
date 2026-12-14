@@ -16,10 +16,14 @@ A project with a record already holds Rusu, so `rusu init` refuses it. An instal
 
 ## An edited engine
 
-A project may edit its copy of the engine. Overwriting the copy would lose the edit, and keeping it would lose the new version. So `rusu upgrade` leaves the copy as it is and opens a workspace, `_rusu/.upgrade/`. It holds the old version in `old/`, the new version in `new/`, the project's copy in `local/`, and `merged/`, which starts as a copy of `new/`.
+A project may edit its copy of the engine. Overwriting the copy would lose the edit, and keeping it would lose the new version. So `rusu upgrade` leaves the copy as it is and opens a workspace, `_rusu/.upgrade/`. The agent builds the merged engine there: the new version, with the edit kept.
+
+`rusu upgrade --finish` puts the merged engine in place of the copy, writes the new version into the record and removes the workspace. The agent commits the two together. A session that ends mid-merge leaves the workspace as it is, and the next agent goes on from `merged/`.
+
+## In the workspace
+
+The workspace holds the old version in `old/`, the new version in `new/`, the project's copy in `local/`, and `merged/`, which starts as a copy of `new/`.
 
 Both diffs start at the old version. The source's diff runs to the new version, and the project's diff runs to the project's copy. Each comes with its commits, split at the point of the last upgrade. The agent reads both whole before its first edit, because an edit in one manual can bear on a file that neither side touched.
 
 The agent builds the merged engine in `merged/`. It is the new version, with each edit the project made on purpose kept. An edit that holds beside the new version is merged without asking. An edit that does not is a conflict, and the agent asks the user one question about all of them: resolve them automatically, or review each one.
-
-`rusu upgrade --finish` puts the merged engine in place of the copy, writes the new version into the record and removes the workspace. The agent commits the two together. A session that ends mid-merge leaves the workspace as it is, and the next agent goes on from `merged/`.
