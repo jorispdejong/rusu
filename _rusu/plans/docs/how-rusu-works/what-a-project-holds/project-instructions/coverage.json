@@ -1,8 +1,12 @@
 {
   "conventions.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/figures.ts": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/one-kind-of-work.tsx": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/every-line.tsx": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/figures.ts": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/project-md-holds.tsx": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d"
   }
 }
