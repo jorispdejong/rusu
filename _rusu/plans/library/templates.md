@@ -23,12 +23,16 @@ A template holds only what is true of any project that uses its language, framew
 - A template is for a choice a project makes, such as a language, a framework or a tool. A rule every project starts with is a section of the project manual a new project receives, which belongs to [engine/project-instructions/project-setup.md](../engine/project-instructions/project-setup.md).
 - The best practices template and the test scripts template of each language hold the rule against comments. The one docstring a template requires is that of a tool a model reads in order to call it.
 - A review is a reading of the best practices template, so the library holds no separate review template.
+- A kind of tool that many products offer has one template for what holds whatever the product is, and one template per product that adds to it. The issue tracker is such a kind. `issues` holds the line between a tracker and the plan folders, and `linear` holds how that is done in Linear.
 
 ## Steps
 
-- [ ] Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker
+- [~] Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker
 - [ ] Refine and rewrite the templates, so each holds only what is true of any project that uses its part of the stack
 
 ## Open threads
 
 - Whether a developer keeps a set of templates they always take.
+- Whether an issue names its plan or a plan names its issue. `issues` holds the first.
+- Whether Ready is one status, or a status an agent sets and a second one the user sets as the word to build.
+- How an idea is taken in is stated in `issues`. It holds for a request from any source, so its home may be the intake manual of the engine.

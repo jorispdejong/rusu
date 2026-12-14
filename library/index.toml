@@ -37,3 +37,10 @@ when = "The project traces its agent runs to LangSmith."
 
 [conventions.playwright]
 when = "The project uses Playwright to verify UI behavior in a real browser."
+
+[conventions.issues]
+when = "The project writes down and steers its work in an issue tracker."
+
+[conventions.linear]
+when = "The issue tracker of the project is Linear."
+needs = ["issues"]
