@@ -7,6 +7,7 @@ import { Flow } from '@/figure/flow';
 import { FolderCard } from '@/figure/folder-card';
 import { FolderRow, ROW_HEIGHT } from '@/figure/folder-row';
 import { FADE, at } from '@/figure/motion';
+import type { TagSide } from '@/figure/name-tag';
 import { Part } from '@/figure/part';
 import { Place } from '@/figure/place';
 import type { Point } from '@/figure/point';
@@ -59,7 +60,7 @@ type Layout = {
   question: { x: number; y: number; width: number };
   history: HistoryLayout;
   beads: { earlier: number[]; install: number; upgrade: number; work: number[]; edit: number; next: number };
-  agent: { from: Point; atDiffs: Point; atMerged: Point; atUser: Point; exit: Point };
+  agent: { from: Point; atDiffs: Point; diffsTag: TagSide; atMerged: Point; atUser: Point; exit: Point };
 };
 
 const LABEL =
@@ -183,6 +184,7 @@ const WIDE: Layout = {
   agent: {
     from: { x: -40, y: 288 },
     atDiffs: { x: 444, y: 262 },
+    diffsTag: 'left',
     atMerged: { x: 900, y: 316 },
     atUser: { x: 210, y: 348 },
     exit: { x: 990, y: 500 },
@@ -194,11 +196,11 @@ const TALL: Layout = {
   height: 972,
   source: {
     place: { x: 6, y: 6, width: 348, height: 126 },
-    outline: { x: 20, y: 50, width: 320, height: 70 },
+    outline: { x: 20, y: 56, width: 320, height: 66 },
     rows: {
-      1: { x: 30, y: 67, width: 96 },
-      2: { x: 132, y: 67, width: 96 },
-      3: { x: 234, y: 67, width: 96 },
+      1: { x: 30, y: 71, width: 96 },
+      2: { x: 132, y: 71, width: 96 },
+      3: { x: 234, y: 71, width: 96 },
     },
   },
   chip: { x: 6, y: 146 },
@@ -222,7 +224,7 @@ const TALL: Layout = {
       local: { x: 160, y: 526, width: 168 },
       merged: { x: 36, y: 576, width: 250 },
     },
-    noteInsets: { old: 106, new: 96, local: 96, merged: 106 },
+    noteInsets: { old: 190, new: 96, local: 96, merged: 106 },
     sourceDiff: {
       from: { x: 144, y: 470 },
       via: { x: 144, y: 500 },
@@ -244,7 +246,8 @@ const TALL: Layout = {
   beads: { earlier: [], install: 44, upgrade: 116, work: [164], edit: 212, next: 290 },
   agent: {
     from: { x: -40, y: 166 },
-    atDiffs: { x: 118, y: 472 },
+    atDiffs: { x: 140, y: 476 },
+    diffsTag: 'right',
     atMerged: { x: 306, y: 596 },
     atUser: { x: 200, y: 790 },
     exit: { x: 400, y: 900 },
@@ -257,7 +260,7 @@ const agentRoute = (layout: Layout): Route => ({
   from: layout.agent.from,
   legs: [
     { to: besideChip(layout.chip, UPGRADE), tag: 'right' },
-    { to: layout.agent.atDiffs, tag: 'left' },
+    { to: layout.agent.atDiffs, tag: layout.agent.diffsTag },
     { to: layout.agent.atMerged, tag: 'above' },
     { to: layout.agent.atUser, tag: 'right' },
     { to: layout.agent.atMerged, tag: 'above' },

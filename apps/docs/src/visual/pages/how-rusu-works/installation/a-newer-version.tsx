@@ -107,11 +107,11 @@ const TALL: Layout = {
   height: 512,
   source: {
     place: { x: 6, y: 6, width: 348, height: 126 },
-    outline: { x: 20, y: 50, width: 320, height: 70 },
+    outline: { x: 20, y: 56, width: 320, height: 66 },
     rows: {
-      1: { x: 30, y: 67, width: 96 },
-      2: { x: 132, y: 67, width: 96 },
-      3: { x: 234, y: 67, width: 96 },
+      1: { x: 30, y: 71, width: 96 },
+      2: { x: 132, y: 71, width: 96 },
+      3: { x: 234, y: 71, width: 96 },
     },
   },
   chip: { x: 6, y: 146 },
@@ -129,7 +129,7 @@ const TALL: Layout = {
   record: { card: { x: 20, y: 326 }, versionAt: { x: 212, y: 353 } },
   history: { outline: { x: 6, y: 410, width: 348, height: 92 }, rail: { from: 20, to: 340, y: 442 } },
   beads: { earlier: [34], install: 80, work: [140, 190], upgrade: 270 },
-  agent: { from: { x: -40, y: 166 }, atRecord: { x: 310, y: 332 }, exit: { x: 400, y: 480 } },
+  agent: { from: { x: -40, y: 166 }, atRecord: { x: 310, y: 350 }, exit: { x: 400, y: 480 } },
 };
 
 const agentRoute = (layout: Layout): Route => ({

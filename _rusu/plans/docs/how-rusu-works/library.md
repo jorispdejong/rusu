@@ -8,7 +8,7 @@ A project needs conventions for the kinds of work it does, and writing each from
 
 The structure of this page is a first proposal of an agent, and the user has not reviewed it. The user settled only that the library gets a page of its own at the root of the section, because it lives outside all the other pages. Everything below that sentence is the proposal: the three headings, what each figure shows, its steps and its layout, and the prose.
 
-The page tells one story in three figures, each a step deeper into the library. The first shows what the library is, the second how a project takes a template from it, and the third what the project holds once it took one. Its figures live in `src/visual/pages/how-rusu-works/library/`. The first two share one layout, so a part keeps its place from one figure to the next. The project stands at the left with the example's `website/` and `payments/` on top and `_rusu/` below them, and the library stands at the right as a dashed place outside it. On a phone the project stands above the library. The library is drawn in dashed ink because it lies outside the project, and its templates are dashed chips inside a dotted outline labelled templates.
+The page tells one story in three figures, each a step deeper into the library. The first shows what the library is, the second how a project takes a template from it, and the third what the project holds once it took one. Its figures live in `src/visual/pages/how-rusu-works/library/`. The first two share one layout, so a part keeps its place from one figure to the next. The project stands at the left with the example's `website/` and `payments/` on top and `_rusu/` below them, and the library stands at the right as a dashed place outside it. On a phone the project stands above the library, with the agent and the user between them. There `index.toml` stands beside the name of the library, and the command chip stands under it, above the templates, where the first figure has the note of the index. The library is drawn in dashed ink because it lies outside the project, and its templates are dashed chips inside a dotted outline labelled templates.
 
 ### Outside every project
 
@@ -39,4 +39,4 @@ The prose under each heading says in a few sentences what the figure shows, for 
 - Whether the page shows the prompts in a figure, or leaves them to Installation.
 - Whether the first figure shows more than one project, to show that the library belongs to none of them.
 - How the page divides its subject with the page Conventions, whose figures are not built yet. Both may show an agent taking a template.
-- The tall composition of the first two figures is about 900 units tall, more than the usual 550 to 770.
+- The tall composition of the first two figures is 824 units tall, more than the usual 550 to 770. The project, the row of the agent and the user, and the eight templates leave no room to go lower in this layout.

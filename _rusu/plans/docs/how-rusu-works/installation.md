@@ -41,4 +41,5 @@ A conflict is drawn in every run of the figure, although an upgrade asks the que
 
 ## Open threads
 
+- The tall composition of An edited engine is 972 units tall, more than the usual 550 to 770. The workspace inside the project and the question with the user under the history are what make it tall, and a lower figure needs a new layout for the phone.
 - Whether the page shows how the `rusu` binary reaches a machine. The figures leave it out, and the main page Install says how to install it.

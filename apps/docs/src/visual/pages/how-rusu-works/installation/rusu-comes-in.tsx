@@ -123,11 +123,11 @@ const TALL: Layout = {
   height: 612,
   source: {
     place: { x: 6, y: 6, width: 348, height: 126 },
-    outline: { x: 20, y: 50, width: 320, height: 70 },
+    outline: { x: 20, y: 56, width: 320, height: 66 },
     rows: {
-      1: { x: 30, y: 67, width: 96 },
-      2: { x: 132, y: 67, width: 96 },
-      3: { x: 234, y: 67, width: 96 },
+      1: { x: 30, y: 71, width: 96 },
+      2: { x: 132, y: 71, width: 96 },
+      3: { x: 234, y: 71, width: 96 },
     },
   },
   chip: { x: 6, y: 146 },
@@ -154,7 +154,7 @@ const TALL: Layout = {
   beads: { earlier: [40, 90, 140], install: 230 },
   agent: {
     from: { x: -40, y: 166 },
-    atRecord: { x: 300, y: 438 },
+    atRecord: { x: 300, y: 456 },
     atCommit: { x: 252, y: 520 },
     exit: { x: 400, y: 590 },
   },
