@@ -2,7 +2,7 @@
   "commands.md": {
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/figures.ts": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/one-program.tsx": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/the-command-does-the-work.tsx": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d"
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/the-command-does-the-work.tsx": "f377c016c1756c7ad595464afca2674f844c70adcc18e291d6d620852cc506bc"
   },
   "hooks.md": {
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/commit-hooks.tsx": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
@@ -18,6 +18,6 @@
   "overview.md": {
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/the-same-in-every-project.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/what-the-engine-holds.tsx": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f"
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/what-the-engine-holds.tsx": "f377c016c1756c7ad595464afca2674f844c70adcc18e291d6d620852cc506bc"
   }
 }
