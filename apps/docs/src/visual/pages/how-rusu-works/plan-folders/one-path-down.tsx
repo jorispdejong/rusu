@@ -1,0 +1,135 @@
+import type { ReactNode } from 'react';
+
+import { Actor } from '@/figure/actor';
+import { OnArrival } from '@/figure/arrivals';
+import { ReadSweep } from '@/figure/effects';
+import { Figure } from '@/figure/figure';
+import { Part } from '@/figure/part';
+import { RestCycle } from '@/figure/rest-loop';
+import { ABSENT, type Leg } from '@/figure/route';
+import { StepGate } from '@/figure/step-gate';
+import type { FigureStep } from '@/figure/step-rail';
+import type { ExamplePlanId } from '@/visual/pages/how-rusu-works/example';
+import { type Box, standBy } from '@/visual/pages/how-rusu-works/parts';
+
+import {
+  ExampleCode,
+  type ExampleLayout,
+  LEAVES,
+  OpenPlan,
+  PLAN_ORDER,
+  PairRing,
+  TALL,
+  WIDE,
+  capsuleOf,
+  chipOf,
+  partCorner,
+  partOf,
+} from './example-picture';
+import { FrameGround, Link, TreeCapsules, TreeEdges, rowCentre } from './project-picture';
+
+const LABEL =
+  'One path down. The same project holds its code and, beside it, the plan folders with the open plan sign-in.md. Agent a7f2 is asked about refunds and knows nothing. It reads the root README.md, and the whole of the code lights up with it. It reads payments/, and only payments/ lights up, while the plans off the path fade, left unread: website/, sign-in.md, account.md and the open plan. It reads refunds.md, and only refunds lights up. Then it follows the line to the code of refunds. Each level is narrower and more precise.';
+
+const SUMMARY = 'an agent reads one path down to the code it needs, each level narrower, and leaves the rest unread';
+
+const STEPS: FigureStep[] = [
+  { agent: 'a7f2', text: 'is asked about refunds, knows nothing, and reads the root: the whole project' },
+  { agent: 'a7f2', text: 'reads payments/: one area, and leaves the rest unread' },
+  { agent: 'a7f2', text: 'reads refunds.md: one piece' },
+  { agent: 'a7f2', text: 'follows the line to the code of refunds' },
+];
+
+const PATH: ExamplePlanId[] = ['root', 'payments', 'refunds'];
+const OFF_PATH: ExamplePlanId[] = ['website', 'signIn', 'account'];
+const FADED_FROM = 2;
+const REST_TURN_MS = 2400;
+const READER = 'reader';
+
+type Level = { step: number; plan?: ExamplePlanId; part: Box; corner: number };
+
+const levelsOf = (layout: ExampleLayout): Level[] => [
+  ...PATH.map((id, index) => ({ step: index + 1, plan: id, part: partOf(layout, id), corner: partCorner(id) })),
+  { step: PATH.length + 1, part: chipOf(layout, 'refunds'), corner: partCorner('refunds') },
+];
+
+const legsOf = (layout: ExampleLayout): Leg[] => [
+  ...PATH.map(id => ({ to: standBy(capsuleOf(layout, id)), tag: 'above' as const })),
+  { to: standBy(chipOf(layout, 'refunds')), tag: 'above' as const },
+];
+
+interface FadedProps {
+  children: ReactNode;
+}
+
+const Unread = ({ children }: FadedProps) => (
+  <StepGate from={FADED_FROM} otherwise={children}>
+    <g opacity='0.3'>{children}</g>
+  </StepGate>
+);
+
+const drawingOf = (layout: ExampleLayout) => {
+  const rows = PLAN_ORDER.map(id => layout.rows[id]);
+  const isOff = (id: string) => OFF_PATH.some(off => off === id);
+  const onPath = rows.filter(row => !isOff(row.id));
+  const offPath = rows.filter(row => isOff(row.id));
+  const levels = levelsOf(layout);
+  const legs = legsOf(layout);
+
+  return (
+    <>
+      <FrameGround frame={layout} />
+      <ExampleCode layout={layout} />
+      <TreeEdges rows={onPath.filter(row => row.parent)} all={rows} columns={layout.columns} />
+      <TreeCapsules rows={onPath} columns={layout.columns} />
+      <Link columns={layout.columns} row={layout.rows.refunds} />
+      <Unread>
+        <TreeEdges rows={offPath} all={rows} columns={layout.columns} />
+        <TreeCapsules rows={offPath} columns={layout.columns} />
+        {LEAVES.filter(isOff).map(leaf => (
+          <Link key={leaf} columns={layout.columns} row={layout.rows[leaf]} />
+        ))}
+        <OpenPlan layout={layout} />
+      </Unread>
+      {PATH.map((id, index) => (
+        <OnArrival key={id} actor={READER} stop={index}>
+          <ReadSweep {...capsuleOf(layout, id)} corner={15} />
+        </OnArrival>
+      ))}
+      {levels.map(level => (
+        <Part key={level.step} steps={[level.step]} until={level.step + 1}>
+          <PairRing layout={layout} plan={level.plan} part={level.part} corner={level.corner} />
+        </Part>
+      ))}
+      <RestCycle
+        everyMs={REST_TURN_MS}
+        items={levels.map(level => (
+          <PairRing key={level.step} layout={layout} plan={level.plan} part={level.part} corner={level.corner} />
+        ))}
+      />
+      <Actor
+        id={READER}
+        route={{
+          from: { x: -30, y: rowCentre(layout.rows.root) },
+          legs,
+          exit: { x: layout.width + 30, y: rowCentre(layout.rows.refunds) },
+        }}
+        stepStops={[0, 1, 2, 3]}
+        rest='stay'
+        restStop={ABSENT}
+        names={['a7f2']}
+      />
+    </>
+  );
+};
+
+export const OnePathDown = () => (
+  <Figure
+    label={LABEL}
+    summary={SUMMARY}
+    steps={STEPS}
+    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
+    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
+  />
+);

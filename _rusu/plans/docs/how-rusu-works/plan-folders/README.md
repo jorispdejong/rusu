@@ -18,7 +18,14 @@ The message has three layers, each a level of detail.
 - **Content.** What one plan holds and how it says it.
 - **Kept true.** A wrong plan reads exactly like a right one. So plans are bound to their code, and every session starts and ends in a fixed way.
 
-The page Plan folders opens on why the plan folders exist, explained through their need as the transformation they went through. One agent's thinking gets a place of its own, a frame lets a cold agent pick it up, a split lets several agents work at once, and the plans end up with the shape of the project. The rest of the page shows the shape and the promise. The pages below it unpack the content and the keeping true. These are the pages, in reading order, each held by its own plan.
+The page Plan folders tells its story in four steps.
+
+1. **Why plan folders exist.** The needs: a place to plan, a cold agent continues, several agents need structure, and kept in sync with the code.
+2. **What the plan folders are.** The thing: the plan folders whole, inside one project, each part the answer to one need.
+3. **One path down.** What they give an agent: it reads down one path to the code it needs, and leaves the rest unread.
+4. **The code and the split shape each other.** What follows from them: the plans make the code modular, and the code pushes the plans to split.
+
+The pages below it unpack the content and the keeping true, each under the need it answers. These are the pages, in reading order, each held by its own plan.
 
 - `/how-rusu-works/plan-folders`, from `content/80-how-rusu-works/01-plan-folders/index.md`, held by [overview.md](overview.md).
 - `/how-rusu-works/plan-folders/a-plan`, from `01-a-plan.md`, held by [a-plan.md](a-plan.md).
@@ -42,7 +49,7 @@ The plan folders are kept true by the agent that works them, as `INSTRUCTIONS.md
 
 # Plans
 
-- [x] [overview.md](overview.md) -> the page Plan folders, which shows recursive planning whole and lists the pages below it
+- [x] [overview.md](overview.md) -> the page Plan folders: why the plan folders exist, what they are, one path down, how the code and the split shape each other, and the pages below it
 - [x] [a-plan.md](a-plan.md) -> what a plan folder holds, its README, how a status travels up and the life of a plan
 - [x] [what-is-true-now.md](what-is-true-now.md) -> the timeless present and the writing rules that follow from it
 - [x] [memory-and-questions.md](memory-and-questions.md) -> open threads, memory and questions for the user
@@ -55,4 +62,4 @@ The plan folders are kept true by the agent that works them, as `INSTRUCTIONS.md
 Every page is built anew from its plan, each beside the others.
 # Open threads
 
-- The user said "the plan folders live inside the project". The three figures of the page Plan folders after its first heading draw them as a box beside the project, outside it.
+- The user said "the plan folders live inside the project". The figures of the pages below Plan folders draw them as a box beside the project, outside it.

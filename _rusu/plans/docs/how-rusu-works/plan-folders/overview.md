@@ -6,13 +6,19 @@ A reader who comes from the first page has seen the plan folders as a tree that 
 
 ## Approach
 
-The page shows the shape of the plans and the promise they make. Its reader knows only the first page: a project, `_rusu/`, the plan folders as a tree beside the project, and agents that arrive knowing nothing. Its prose opens on the problem in one sentence: an agent arrives knowing nothing about the part of the project it is asked to work on.
+The page tells why the plan folders exist, what they are, what they give an agent and what follows from them. Its reader knows only the first page: a project, `_rusu/`, the plan folders as a tree beside the project, and agents that arrive knowing nothing. Its prose opens on the problem in one sentence: an agent arrives knowing nothing about the part of the project it is asked to work on.
 
-The page has a heading for each of its figures. Under the first heading stand four small figures, which play in turns and together say why the plan folders exist. Each heading after it has one figure, which goes one step deeper than the one before. Each of those starts from the plan folders and the project as the first page leaves them, with the same names. It sets them side by side, the project on the left, and its phone composition sets the plan folders below the project. After the first figure a plan is named by its file, so the tree reads `README.md`, `website/` with `sign-in.md` and `account.md`, and `payments/` with `refunds.md`.
+The page has five headings, in this order.
 
-The last three figures share one scene. Inside the project's own work, `website/` holds sign-in above account, and `payments/` below it holds refunds, each piece at the right of its group. On the wide composition the plan folders stand at the top right and the project lower at the left, so the code of each plan file sits below the plan file. A line from a plan file to its code then runs down and across without crossing another line. On the phone the leaves `sign-in.md` and `account.md` share a row, and `refunds.md` stands one row lower under `payments/`, because three leaves do not fit side by side. A line there runs down under the tree, up the right side and into its code, the line of refunds innermost.
+1. **Why plan folders exist.** The needs, as four small figures that play in turns.
+2. **What the plan folders are.** The thing, as one overview figure. The user asked for it: "now they know why the plan folders are necessary, and here is what it is."
+3. **One path down.** What the plan folders give an agent, on the same picture as the overview.
+4. **The code and the split shape each other.** A consequence of the plan folders, which the user added: they force the agents "to think about the structure of the both the project and the code", so the code is written in modules, and the code structure follows the plan folders structure.
+5. **In depth.** The pages below, grouped under the four needs.
 
-A plan and the part of the project it holds light up together, as a ring in `cyan` around each. A part that is added pops in `mint`.
+Every figure after the first four draws one project that holds everything: its own work and, beside it, the plan folders. The user said "the plan folders live inside the project", and asked to "put the plan folders next to those parts of the project, all inside a project". In these figures a plan is named by its file, so the tree reads `README.md`, `website/` with `sign-in.md` and `account.md`, and `payments/` with `refunds.md`.
+
+A plan and the part of the project it holds light up together, as a ring in `cyan` around each. A part that is added pops in `mint`. The figures hide their narrated line.
 
 ### Why plan folders exist
 
@@ -27,29 +33,55 @@ Before its turn a figure shows only its background, so nothing draws the eye fro
 
 The user's history has a need between several agents and keeping in sync: that no agent should wait on another, so the parts are cut until each stands alone. The figures leave it out. The engine's manual names no step that removes a wait between parts. It has the modular split and a fact that lives in one plan while other plans link to it, and a link is still a dependency, so the need cannot be drawn plainly and truly.
 
-Each of the four is drawn on one canvas 400 units wide, which serves both the wide and the phone width. On the wide screen two stand side by side, and on the phone they stand one under the other. None draws the project around the plan folders, because each says one thing, and the project is not part of it. The user once asked that "the plan folders live inside the project", and then that each figure convey its own message, which leaves the project out of these four.
+Each of the four is drawn on one canvas 400 units wide, which serves both the wide and the phone width. On the wide screen two stand side by side, and on the phone they stand one under the other. None draws the project around the plan folders, because each says one thing, and the project is not part of it.
 
-### The code follows the split
+### The picture of the project
 
-Each plan file is one modular piece of work. As each is built, its code lands in the project in a place of its own, so the project's own work takes the shape of the tree. sign-in, account and refunds are built in turn, and `website/` and `payments/` appear in the project with their first piece. The lines between each plan file and its code appear only at the end, as the result, and at rest light runs along them. The resemblance is shown as what follows from the split, never as a rule, as the [MEMORY](MEMORY.md) holds.
+The figures under What the plan folders are and One path down share one picture of the project. One project box holds two columns. At the left the plan folders, a dotted box, hold the tree as a file tree, each plan one row lower and indented under its folder: `README.md`, `website/`, `sign-in.md`, `account.md`, `payments/` and `refunds.md`. At the right the project's own work holds `website/` with sign-in and account, and `payments/` with refunds. Each plan stands on the row of the part it holds: a folder level with the name of its group, a plan file level with its piece. So the line from a plan file to its code runs straight across, and no two lines cross.
 
-### From the project down to the code
+On the wide composition an open plan stands at the left of the tree, inside the plan folders, joined to `sign-in.md` by a dotted line. On the phone the two columns are narrower and the open plan stands above them, across the width of the project, named by its file and with no line.
 
-One path runs through the tree: the root `README.md`, then `payments/`, then `refunds.md`, then the code of refunds. Each level is narrower and more precise. The root holds the whole project, a folder one area, a plan file the intent and design of one piece, and the code the raw implementation. The plan holds the why, which the code cannot show, and the code is the final truth of what the project does.
+### What the plan folders are
 
-At each level the plan and the part it holds light up, and the light on the project narrows: the whole of the project's own work, then `payments/`, then refunds. The edges of the path light up as it is walked. The code of refunds is a small card of code lines that pops beside refunds, with the line from `refunds.md` to it. At rest the four levels light up in turn.
+The figure shows the plan folders whole, inside a real nested project. Every part of it answers one of the four needs, and it builds in the order of the grid above it.
 
-### An agent reads down the tree
+- **A place to plan.** The project appears with its own work, and the plan folders appear beside it with one plan file, `sign-in.md`.
+- **A cold agent continues.** `sign-in.md` opens into a card that shows the frame every plan has: What & why, with users sign in by email; Approach, with one form, then links; Where it stands, with the form done, links next. A dotted line joins the card to `sign-in.md`.
+- **Several agents need structure.** The rest of the tree pops in: the root `README.md`, the folder `website/` with `account.md` beside `sign-in.md`, and the folder `payments/` with `refunds.md`.
+- **Kept in sync with the code.** A line runs from each plan file to its code, with light running along it.
 
-An agent arrives with a request about refunds and knows nothing. It reads down the tree to `refunds.md`, works on refunds in the project, and comes back to leave the plan true, and a check pops on it. The next agent, `3c9e`, arrives and reads down to what it left. At rest agent after agent walks the same path, each under a name of its own.
+At rest each plan and the part it holds light up together in turn: `README.md` with the whole of the project's own work, each folder with its group and each plan file with its piece. The rest is the complete picture that the pages below zoom into.
 
-The figures hide their narrated line. Beyond what the first figure draws at its highest level, they name nothing a page below explains, such as the markers, the cursor, memory, questions, commits, coverage, the stamp or drift.
+### One path down
 
-Below the figures stands the contents list under the heading In depth, as on the first page. It lists A plan, What is true now, Memory and questions, Plans bound to code, A session and Git in that order, each with a short line of what it covers and a link to its address as the [README](README.md) gives it.
+On the same picture an agent shows what the plan folders give it. Agent `a7f2` is asked about refunds and knows nothing. It reads the root `README.md`, and the whole of the project's own work lights up with it. It reads `payments/`, and only `payments/` lights up. It reads `refunds.md`, and only refunds lights up. Then it walks the line to the code of refunds. Each level is narrower and more precise, and the plans off the path fade from the second level on, left unread, the open plan among them. At rest the four levels light up in turn. How a session starts and ends is left to the page A session.
+
+### The code and the split shape each other
+
+The figure shows the user's consequence: the plan folders make an agent think about the structure of the project and of its code, so the code is written in modules, and each shapes the other. It zooms into `payments/` in the same two columns inside one project: the plan folders at the left, the project's own work at the right, each plan level with its part.
+
+- **A plan comes first.** Agent `a7f2` is asked to add disputes. Before it writes code, it decides where the plan goes, and `disputes.md` pops in under `payments/`.
+- **The code follows the plan.** The plan stands alone, so the code of disputes is written as a module of its own, `disputes`, under `payments/` in the work, and a line links the two.
+- **The code pushes back.** The code of refunds grows into two concerns, cards and bank, and its box flashes coral: one plan file no longer holds it plainly.
+- **The plan follows the code.** `refunds.md` becomes the folder `refunds/` with `cards.md` and `bank.md`, each linked to its piece.
+
+At rest each plan and its part light up together in turn, and the two columns have one shape. The shape is shown as what follows from the split and from the code pushing back, never as a rule, as the [MEMORY](MEMORY.md) holds.
+
+### In depth
+
+Below the figures stands the contents list under the heading In depth, as on the first page. Its pages are grouped under the four needs, each group under the name of its need, and each page with a short line of what it covers and a link to its address as the [README](README.md) gives it.
+
+- **A place to plan:** A plan.
+- **A cold agent continues:** What is true now, and Memory and questions.
+- **Several agents need structure:** A session, and Git.
+- **Kept in sync with the code:** Plans bound to code.
+
+Beyond what the figures of the needs draw, the figures name nothing a page below explains, such as the markers, the cursor, memory, questions, commits, coverage, the stamp or drift.
 
 ## Steps
 
-- [x] Build the page, its four figures and its contents list.
+- [x] Build the page, the four figures of its needs and its contents list.
+- [x] Build the figures What the plan folders are, One path down, and The code and the split shape each other, and group the contents list under the needs.
 
 ## Open threads
 

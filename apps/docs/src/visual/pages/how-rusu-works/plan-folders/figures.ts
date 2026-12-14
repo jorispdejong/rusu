@@ -1,13 +1,13 @@
 import type { PageFigures } from '@/visual/registry';
 
-import { AgentReadsDown } from './agent-reads-down';
-import { CodeFollowsTheSplit } from './code-follows-the-split';
-import { ProjectDownToCode } from './project-down-to-code';
+import { OnePathDown } from './one-path-down';
+import { SplitAndCode } from './split-and-code';
+import { WhatPlanFoldersAre } from './what-plan-folders-are';
 import { WhyPlanFolders } from './why-plan-folders';
 
 export const PLAN_FOLDERS_FIGURES: PageFigures = [
   { heading: 'why-plan-folders-exist', figure: WhyPlanFolders },
-  { heading: 'the-code-follows-the-split', figure: CodeFollowsTheSplit },
-  { heading: 'from-the-project-down-to-the-code', figure: ProjectDownToCode },
-  { heading: 'an-agent-reads-down-the-tree', figure: AgentReadsDown },
+  { heading: 'what-the-plan-folders-are', figure: WhatPlanFoldersAre },
+  { heading: 'one-path-down', figure: OnePathDown },
+  { heading: 'the-code-and-the-split-shape-each-other', figure: SplitAndCode },
 ];

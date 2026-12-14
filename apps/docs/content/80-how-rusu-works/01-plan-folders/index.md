@@ -11,23 +11,39 @@ The plan folders took their shape need by need.
 - **Several agents need structure.** Agents on one plan get in each other's way and write the same fact two ways. So the plan comes apart by module, one agent on each, and each fact lives in one plan while others point to it. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
 - **Kept in sync with the code.** Each plan file is linked to the code it describes. When the code changes, the plan linked to it is flagged, and an agent brings it back in line.
 
-## The code follows the split
+## What the plan folders are
 
-Each plan file is one modular piece of work. As each is built, its code lands in the project in a place of its own. So the project's own work takes the shape of the tree, as a result of the split.
+The plan folders live inside the project, beside its code, and each part of them answers one of the needs.
 
-## From the project down to the code
+- **A plan** is a place to plan, one file in the plan folders.
+- **The frame** every plan has, What & why, Approach and where the work stands, lets a cold agent continue.
+- **The tree** gives several agents structure. A plan folder such as `website/` holds the plans of its parts, `sign-in.md` and `account.md`, and the root `README.md` holds the whole project. Each plan stands beside the part of the project it holds.
+- **The link** from each plan file to its code keeps the two in sync.
 
-One path runs through the tree: the root `README.md`, then `payments/`, then `refunds.md`, then the code of refunds. Each level is narrower and more precise. The root holds the whole project, a folder one area, and a plan file the intent and design of one piece. The code is the raw implementation. The plan holds the why, which the code cannot show, and the code is the final truth of what the project does.
+## One path down
 
-## An agent reads down the tree
+An agent asked about refunds reads the root `README.md`, then `payments/`, then `refunds.md`, then the code of refunds. Each level is narrower and more precise, and every plan off the path is left unread.
 
-An agent asked to work on refunds reads down the tree to `refunds.md`. It works on refunds in the project, and comes back to leave the plan true. The next agent arrives and reads what it left.
+## The code and the split shape each other
+
+The plan folders make an agent think about the structure of the project before it writes code. A new piece of work first gets a plan of its own, so its code is written as a module of its own. And when the code of one plan grows into two concerns, its plan splits the same way. So the code and the plans come to share one shape.
 
 ## In depth
 
+A place to plan:
+
 - [A plan](/how-rusu-works/plan-folders/a-plan): what a plan folder holds, its README, how a status travels up and the life of a plan.
+
+A cold agent continues:
+
 - [What is true now](/how-rusu-works/plan-folders/what-is-true-now): why a plan states what is, and the writing rules that follow from it.
 - [Memory and questions](/how-rusu-works/plan-folders/memory-and-questions): notes for later, landmines for the next agent, and questions for the user.
-- [Plans bound to code](/how-rusu-works/plan-folders/plans-bound-to-code): how a plan is tied to its code, so a plan that falls behind is found.
+
+Several agents need structure:
+
 - [A session](/how-rusu-works/plan-folders/session): how one agent enters, finds its plans, works and leaves the tree true.
 - [Git](/how-rusu-works/plan-folders/git): how several agents share one project and one history without losing each other's work.
+
+Kept in sync with the code:
+
+- [Plans bound to code](/how-rusu-works/plan-folders/plans-bound-to-code): how a plan is tied to its code, so a plan that falls behind is found.
