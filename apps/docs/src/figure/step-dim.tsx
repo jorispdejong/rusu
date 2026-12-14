@@ -1,13 +1,12 @@
 'use client';
 
-import { type ReactNode, useContext, useSyncExternalStore } from 'react';
+import { type ReactNode, useContext } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
+import { useIsHydrated } from './hydration';
 import { PlayContext, isBeforeStory } from './player-context';
 import { isGateOpen } from './step-sequence';
-
-const watchNothing = () => () => {};
 
 interface StepDimProps {
   from?: number;
@@ -18,11 +17,7 @@ interface StepDimProps {
 
 export const StepDim = ({ from, until, at, children }: StepDimProps) => {
   const play = useContext(PlayContext);
-  const isHydrated = useSyncExternalStore(
-    watchNothing,
-    () => true,
-    () => false,
-  );
+  const isHydrated = useIsHydrated();
   const step = isHydrated && isBeforeStory(play) ? 0 : play.step;
   const isDim = step !== 0 && isGateOpen(step, { from, until, at });
 

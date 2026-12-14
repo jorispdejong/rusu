@@ -1,9 +1,10 @@
 'use client';
 
-import { type ReactNode, useContext, useSyncExternalStore } from 'react';
+import { type ReactNode, useContext } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
+import { useIsHydrated } from './hydration';
 import { PlayContext, isBeforeStory } from './player-context';
 import { isGateOpen } from './step-sequence';
 
@@ -17,15 +18,9 @@ interface StepGateProps {
   children: ReactNode;
 }
 
-const watchNothing = () => () => {};
-
 export const StepGate = ({ from, until, at, otherwise, children }: StepGateProps) => {
   const play = useContext(PlayContext);
-  const isHydrated = useSyncExternalStore(
-    watchNothing,
-    () => true,
-    () => false,
-  );
+  const isHydrated = useIsHydrated();
   const step = isHydrated && isBeforeStory(play) ? 0 : play.step;
   const isOpen = isGateOpen(step, { from, until, at });
 
