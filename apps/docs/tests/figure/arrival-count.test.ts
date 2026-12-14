@@ -1,6 +1,33 @@
 import { describe, expect, test } from 'bun:test';
 
-import { type ArrivalEvent, NO_ARRIVALS, countArrivals } from '@/figure/arrival-count';
+import {
+  type ArrivalEvent,
+  NO_ARRIVALS,
+  NO_STANDING,
+  countArrivals,
+  flatArrivals,
+  standArrivals,
+} from '@/figure/arrival-count';
+
+describe('standing arrivals', () => {
+  test('replaces what an actor stood on and keeps the others', () => {
+    const first = standArrivals(NO_STANDING, { actor: 'agent', counts: new Map([[1, 1]]) });
+    const second = standArrivals(first, { actor: 'keeper', counts: new Map([[0, 2]]) });
+    const third = standArrivals(second, { actor: 'agent', counts: new Map([[2, 1]]) });
+
+    expect([...flatArrivals(third)]).toEqual([
+      ['agent:2', 1],
+      ['keeper:0', 2],
+    ]);
+  });
+
+  test('keeps the same standing when nothing changed, so a render settles', () => {
+    const first = standArrivals(NO_STANDING, { actor: 'agent', counts: new Map([[1, 1]]) });
+
+    expect(standArrivals(first, { actor: 'agent', counts: new Map([[1, 1]]) })).toBe(first);
+    expect(standArrivals(NO_STANDING, { actor: 'agent', counts: new Map() })).toBe(NO_STANDING);
+  });
+});
 
 const play = (events: ArrivalEvent[]) => events.reduce(countArrivals, NO_ARRIVALS);
 

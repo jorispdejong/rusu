@@ -1,5 +1,6 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
+import { commandChipBox } from '@/figure/command-chip';
 import { Flash, Ping } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FolderCard } from '@/figure/folder-card';
@@ -32,7 +33,6 @@ import {
   WORKSPACE_ROWS,
   type WorkspaceRow,
   besideChip,
-  chipBox,
 } from './scene';
 
 type Layout = {
@@ -263,13 +263,13 @@ const drawingOf = (layout: Layout) => {
         </g>
       </Part>
       <OnArrival actor={AGENT} stop={AT_UPGRADE}>
-        <Flash {...chipBox(layout.chip, UPGRADE)} corner={20} />
+        <Flash {...commandChipBox(layout.chip, UPGRADE)} corner={20} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_MERGED}>
         <Flash {...rowBox(layout.workspace.rows.merged)} corner={12} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_FINISH}>
-        <Flash {...chipBox(layout.chip, FINISH)} corner={20} />
+        <Flash {...commandChipBox(layout.chip, FINISH)} corner={20} />
       </OnArrival>
       <RestCycle everyMs={REST_EVERY_MS} items={[<KeptEdit key='kept' layout={layout} />]} />
       <Actor

@@ -1,6 +1,6 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
-import { CommandChip } from '@/figure/command-chip';
+import { CommandChip, commandChipBox } from '@/figure/command-chip';
 import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FileCard, fileWidth } from '@/figure/file-card';
@@ -17,7 +17,7 @@ import type { FigureStep } from '@/figure/step-rail';
 import { Travel } from '@/figure/travel';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
-import { type Box, type Row, blockBox, cardBox, chipBox } from '@/visual/pages/how-rusu-works/parts';
+import { type Box, type Row, blockBox, cardBox } from '@/visual/pages/how-rusu-works/parts';
 
 type Bend = { from: Point; to: Point; via: Point };
 
@@ -176,7 +176,7 @@ const drawingOf = (scene: Scene) => {
         <ReadSweep {...blockBox(scene.manual)} corner={BLOCK_CORNER} />
       </OnArrival>
       <OnArrival actor={WORKER} stop={AT_CHIP}>
-        <Flash {...chipBox(program.cover, COVER)} corner={CHIP_CORNER} />
+        <Flash {...commandChipBox(program.cover, COVER)} corner={CHIP_CORNER} />
       </OnArrival>
       <OnStep at={[WRITE_STEP]}>
         <Flash {...writtenBox(scene)} corner={CARD_CORNER} />

@@ -1,4 +1,5 @@
 import { ABSENT } from './route';
+import type { CurrentStep } from './step-sequence';
 
 export type Move =
   { kind: 'leg'; leg: number; isReverse: boolean } | { kind: 'exit' } | { kind: 'enter' } | { kind: 'vanish' };
@@ -23,6 +24,34 @@ export const restMovesAfter = (stop: number, lastStop: number, hasExit: boolean)
   if (stop < lastStop) return movesBetween(stop, stop + 1);
   return hasExit ? [{ kind: 'exit' }, { kind: 'vanish' }] : [{ kind: 'vanish' }];
 };
+
+export type Walker = { stepStops?: number[]; standing: number; lastStop: number; rest: 'walk' | 'stay' };
+
+const storyMoves = (stepStops: number[], standing: number, through: number): { moves: Move[]; at: number } =>
+  Array.from({ length: through }, (_, index) => stepStops[index] ?? standing).reduce(
+    ({ moves, at }, target, index) => ({
+      moves: [...moves, ...(index === 0 ? freshMovesTo(target) : movesBetween(at, target))],
+      at: target,
+    }),
+    { moves: [] as Move[], at: ABSENT },
+  );
+
+const walkedMoves = ({ stepStops, standing, lastStop, rest }: Walker, step: CurrentStep): Move[] => {
+  if (!stepStops) return rest === 'walk' ? movesBetween(ABSENT, lastStop) : [];
+  if (step !== null) return storyMoves(stepStops, standing, step).moves;
+  const story = storyMoves(stepStops, standing, stepStops.length);
+  return [...story.moves, ...movesBetween(story.at, rest === 'walk' ? lastStop : standing)];
+};
+
+const landingsOf = (move: Move): number[] => {
+  if (move.kind !== 'leg') return [];
+  return [move.isReverse ? move.leg - 1 : move.leg];
+};
+
+export const standingArrivals = (walker: Walker, step: CurrentStep): ReadonlyMap<number, number> =>
+  walkedMoves(walker, step)
+    .flatMap(landingsOf)
+    .reduce((counts, stop) => counts.set(stop, (counts.get(stop) ?? 0) + 1), new Map<number, number>());
 
 const SLOWEST_MS = 2000;
 const QUICKEST_MS = 650;

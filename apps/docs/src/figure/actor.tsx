@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useEffect, useId, useRef } from 'react';
+import { useContext, useEffect, useId, useLayoutEffect, useRef } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
@@ -9,10 +9,25 @@ import { edgeFade } from './canvas-edge';
 import { InCanvas } from './in-canvas';
 import { FADE, at } from './motion';
 import { type TagSide, tagPlace } from './name-tag';
-import { ArriveContext, CanvasContext, type FigurePlay, PlayContext, SettlingContext } from './player-context';
+import {
+  ArriveContext,
+  CanvasContext,
+  type FigurePlay,
+  PlayContext,
+  SettlingContext,
+  StandContext,
+} from './player-context';
 import type { Point } from './point';
 import { ABSENT, type Route, exitPath, legPaths, orbitPath, stopPoint } from './route';
-import { type Move, easeInOut, freshMovesTo, movesBetween, restMovesAfter, travelMs } from './route-walk';
+import {
+  type Move,
+  easeInOut,
+  freshMovesTo,
+  movesBetween,
+  restMovesAfter,
+  standingArrivals,
+  travelMs,
+} from './route-walk';
 
 const TRAIL_LENGTH = 28;
 const FADE_MS = 320;
@@ -77,6 +92,7 @@ export const Actor = ({
   const play = useContext(PlayContext);
   const arrive = useContext(ArriveContext);
   const settling = useContext(SettlingContext);
+  const stand = useContext(StandContext);
   const canvas = useContext(CanvasContext) ?? { width: Infinity, height: Infinity };
   const { tag: tagOffset } = AGENT_SIZES[size];
   const lastStop = route.legs.length - 1;
@@ -352,6 +368,13 @@ export const Actor = ({
     state.trail = [];
     paint(0);
   });
+
+  const stillStep = play.isStill ? play.step : null;
+
+  useLayoutEffect(() => {
+    if (!play.isStill) return;
+    stand({ actor: id, counts: standingArrivals({ stepStops, standing, lastStop, rest }, stillStep) });
+  }, [play.isStill, stillStep, id, stepStops, standing, lastStop, rest, stand]);
 
   const firstTag = tagPlace(home, sideAt(standing), tagOffset, names?.[0] ?? '', canvas);
 

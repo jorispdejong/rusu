@@ -1,6 +1,6 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
-import { CommandChip, chipWidth } from '@/figure/command-chip';
+import { CommandChip, commandChipBox } from '@/figure/command-chip';
 import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FileCard } from '@/figure/file-card';
@@ -68,11 +68,11 @@ const MANUALS = [
 ];
 const HOOKS = ['session start', 'every request'];
 const COMMANDS = ['rusu coverage', 'rusu drift', 'rusu upgrade'];
-const CHIP_HEIGHT = 40;
 
 const OUTLINE_CORNER = 14;
 const CARD_CORNER = 13;
 const BLOCK_CORNER = 10;
+const CHIP_CORNER = 20;
 
 const WIDE: Scene = {
   width: 940,
@@ -160,8 +160,6 @@ const TALL: Scene = {
   },
 };
 
-const chipBox = (at: Point, command: string): Box => ({ ...at, width: chipWidth(command), height: CHIP_HEIGHT });
-
 const readerRoute = (scene: Scene): Route => ({
   from: scene.reader.from,
   legs: [scene.reader.door, scene.reader.manual, scene.reader.command],
@@ -229,7 +227,7 @@ const drawingOf = (scene: Scene) => {
         <ReadSweep {...blockBox(manuals.rows[0]!)} corner={BLOCK_CORNER} />
       </OnArrival>
       <OnArrival actor={READER} stop={AT_COMMAND}>
-        <Flash {...chipBox(commands.chips[0]!, COMMANDS[0]!)} corner={CHIP_HEIGHT / 2} />
+        <Flash {...commandChipBox(commands.chips[0]!, COMMANDS[0]!)} corner={CHIP_CORNER} />
       </OnArrival>
       <Actor id={READER} route={readerRoute(scene)} stepStops={READER_STOPS} names={READER_NAMES} />
     </>

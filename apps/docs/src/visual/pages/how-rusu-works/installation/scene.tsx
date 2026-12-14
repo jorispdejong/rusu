@@ -1,4 +1,4 @@
-import { CommandChip, chipWidth } from '@/figure/command-chip';
+import { CommandChip, commandChipBox } from '@/figure/command-chip';
 import { FileCard, fileWidth } from '@/figure/file-card';
 import { Commit, Rail } from '@/figure/history';
 import { Part } from '@/figure/part';
@@ -46,7 +46,6 @@ export const RECORD_BOX_HEIGHT = 44;
 const ENGINE_PARTS = ['front door', 'manuals', 'hooks'];
 const MANUALS = 1;
 export const BLOCK_CORNER = 10;
-const CHIP_HEIGHT = 40;
 const STAND_GAP = 18;
 const NOTE_SIZE = 14;
 const NOTE_LOOK = 'fill-ink/65';
@@ -60,12 +59,10 @@ export const recordBox = (record: RecordLayout): Box => ({
   height: RECORD_BOX_HEIGHT,
 });
 
-export const chipBox = (at: Point, command: string): Box => ({ ...at, width: chipWidth(command), height: CHIP_HEIGHT });
-
-export const besideChip = (at: Point, command: string): Point => ({
-  x: at.x + chipWidth(command) + STAND_GAP,
-  y: at.y + CHIP_HEIGHT / 2,
-});
+export const besideChip = (at: Point, command: string): Point => {
+  const chip = commandChipBox(at, command);
+  return { x: chip.x + chip.width + STAND_GAP, y: chip.y + chip.height / 2 };
+};
 
 interface SourceProps {
   layout: SourceLayout;
@@ -102,13 +99,17 @@ interface CommandProps {
   until?: number;
 }
 
-export const Command = ({ at, command, step, until }: CommandProps) => (
-  <Part steps={[step]} until={until}>
-    <Added step={step} box={chipBox(at, command)} corner={CHIP_HEIGHT / 2}>
-      <CommandChip {...at} command={command} delay={150} />
-    </Added>
-  </Part>
-);
+export const Command = ({ at, command, step, until }: CommandProps) => {
+  const chip = commandChipBox(at, command);
+
+  return (
+    <Part steps={[step]} until={until}>
+      <Added step={step} box={chip} corner={chip.height / 2}>
+        <CommandChip {...at} command={command} delay={150} />
+      </Added>
+    </Part>
+  );
+};
 
 interface ChangingNoteProps {
   at: Point;

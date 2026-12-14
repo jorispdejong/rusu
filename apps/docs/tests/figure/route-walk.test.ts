@@ -1,9 +1,70 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ABSENT } from '@/figure/route';
-import { type Move, easeInOut, freshMovesTo, movesBetween, restMovesAfter, travelMs } from '@/figure/route-walk';
+import {
+  type Move,
+  easeInOut,
+  freshMovesTo,
+  movesBetween,
+  restMovesAfter,
+  standingArrivals,
+  travelMs,
+} from '@/figure/route-walk';
 
 const forward = (leg: number): Move => ({ kind: 'leg', leg, isReverse: false });
+
+describe('the arrivals an actor stands on without motion', () => {
+  const stepped = { stepStops: [ABSENT, 1, 3], standing: 3, lastStop: 4, rest: 'stay' as const };
+
+  test('counts nothing before the step that brings the actor', () => {
+    expect([...standingArrivals(stepped, 1)]).toEqual([]);
+  });
+
+  test('counts every stop the story has walked through by the shown step', () => {
+    expect([...standingArrivals(stepped, 2)]).toEqual([
+      [0, 1],
+      [1, 1],
+    ]);
+    expect([...standingArrivals(stepped, 3)]).toEqual([
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [3, 1],
+    ]);
+  });
+
+  test('keeps an arrival of an earlier step after the actor walks back', () => {
+    const back = { stepStops: [2, 1], standing: 1, lastStop: 2, rest: 'stay' as const };
+
+    expect([...standingArrivals(back, 2)]).toEqual([
+      [0, 1],
+      [1, 2],
+      [2, 1],
+    ]);
+  });
+
+  test('counts the whole story at rest, and the walk to its rest stop', () => {
+    expect([...standingArrivals({ ...stepped, standing: 4 }, null)]).toEqual([
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [3, 1],
+      [4, 1],
+    ]);
+  });
+
+  test('counts every stop at rest for an actor that walks laps', () => {
+    expect([...standingArrivals({ ...stepped, rest: 'walk' }, null).keys()]).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  test('counts one lap at every step for an actor without stops for the steps', () => {
+    const walking = { standing: 2, lastStop: 2, rest: 'walk' as const };
+
+    expect([...standingArrivals(walking, 1).keys()]).toEqual([0, 1, 2]);
+    expect([...standingArrivals(walking, null).keys()]).toEqual([0, 1, 2]);
+    expect([...standingArrivals({ ...walking, rest: 'stay' }, null)]).toEqual([]);
+  });
+});
 
 describe('moving between stops', () => {
   test('does nothing when it is already there', () => {

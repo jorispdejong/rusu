@@ -138,15 +138,7 @@ const drawingOf = (layout: Layout) => {
       <OnArrival actor={AGENT} stop={CODE_STOP}>
         <ReadSweep {...signInChip} corner={9} />
       </OnArrival>
-      <OnArrival
-        actor={AGENT}
-        stop={PLAN_STOP}
-        still={
-          <Part steps={[TRUE_STEP]}>
-            <Mark {...markOf(signIn)} kind='holds' />
-          </Part>
-        }
-      >
+      <OnArrival actor={AGENT} stop={PLAN_STOP} still={<Mark {...markOf(signIn)} kind='holds' />}>
         {checkOn(signIn)}
       </OnArrival>
       <Actor

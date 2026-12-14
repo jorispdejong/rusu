@@ -1,5 +1,6 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
+import { commandChipBox } from '@/figure/command-chip';
 import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { Place } from '@/figure/place';
@@ -26,7 +27,6 @@ import {
   Source,
   type SourceLayout,
   besideChip,
-  chipBox,
   recordBox,
 } from './scene';
 
@@ -185,11 +185,11 @@ const drawingOf = (layout: Layout) => (
       version={{ before: 1, after: 2, changeAt: RECORD_STEP }}
     />
     <OnArrival actor={AGENT} stop={AT_CHECK}>
-      <Flash {...chipBox(layout.chip, CHECK)} corner={20} />
+      <Flash {...commandChipBox(layout.chip, CHECK)} corner={20} />
       <TheCheck layout={layout} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_UPGRADE}>
-      <Flash {...chipBox(layout.chip, UPGRADE)} corner={20} />
+      <Flash {...commandChipBox(layout.chip, UPGRADE)} corner={20} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_RECORD}>
       <Flash {...recordBox(layout.record)} corner={13} />

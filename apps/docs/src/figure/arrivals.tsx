@@ -1,14 +1,31 @@
 'use client';
 
-import { type ReactNode, useContext } from 'react';
+import { type ReactNode, useContext, useReducer } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
-import { arrivalKey } from './arrival-count';
-import { ArrivalsContext } from './player-context';
+import { NO_STANDING, arrivalKey, flatArrivals, standArrivals } from './arrival-count';
+import { useIsHydrated } from './hydration';
+import { ArrivalsContext, PlayContext, StandContext } from './player-context';
 
 const countOf = (arrivals: ReadonlyMap<string, number>, actor: string, stop: number): number =>
   arrivals.get(arrivalKey({ actor, stop })) ?? 0;
+
+interface StillArrivalsProps {
+  children: ReactNode;
+}
+
+export const StillArrivals = ({ children }: StillArrivalsProps) => {
+  const { isStill } = useContext(PlayContext);
+  const played = useContext(ArrivalsContext);
+  const [standing, stand] = useReducer(standArrivals, NO_STANDING);
+
+  return (
+    <StandContext value={stand}>
+      <ArrivalsContext value={isStill ? flatArrivals(standing) : played}>{children}</ArrivalsContext>
+    </StandContext>
+  );
+};
 
 interface OnArrivalProps {
   actor: string;
@@ -18,12 +35,15 @@ interface OnArrivalProps {
 }
 
 export const OnArrival = ({ actor, stop, still, children }: OnArrivalProps) => {
+  const { isStill } = useContext(PlayContext);
+  const isHydrated = useIsHydrated();
   const count = countOf(useContext(ArrivalsContext), actor, stop);
+  const standsStill = !isHydrated || (isStill && count > 0);
 
   return (
     <>
-      {still && <g data-still=''>{still}</g>}
-      {count > 0 && <g key={count}>{children}</g>}
+      {standsStill && <g data-still=''>{still ?? children}</g>}
+      {!isStill && count > 0 && <g key={count}>{children}</g>}
     </>
   );
 };

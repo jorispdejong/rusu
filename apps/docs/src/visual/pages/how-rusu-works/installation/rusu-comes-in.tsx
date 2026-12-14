@@ -1,5 +1,6 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
+import { commandChipBox } from '@/figure/command-chip';
 import { Flash } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { Place } from '@/figure/place';
@@ -27,7 +28,6 @@ import {
   Source,
   type SourceLayout,
   besideChip,
-  chipBox,
   recordBox,
   versionName,
 } from './scene';
@@ -202,7 +202,7 @@ const drawingOf = (layout: Layout) => (
     <Engine layout={layout.engine} step={COPY_STEP} delay={COPY_LANDS_MS} version={{ before: 1 }} />
     <Record layout={layout.record} step={RECORD_STEP} delay={200} version={{ before: 1 }} isAdded />
     <OnArrival actor={AGENT} stop={AT_CHIP}>
-      <Flash {...chipBox(layout.chip, INIT)} corner={20} />
+      <Flash {...commandChipBox(layout.chip, INIT)} corner={20} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_RECORD}>
       <Flash {...recordBox(layout.record)} corner={13} />

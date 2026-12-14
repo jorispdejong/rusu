@@ -322,3 +322,9 @@
     display: none;
   }
 }
+
+[data-still] * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+}

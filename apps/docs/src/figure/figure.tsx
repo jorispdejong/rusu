@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
+import { StillArrivals } from './arrivals';
 import { CanvasBounds } from './canvas-bounds';
 import { FigurePlayer } from './figure-player';
 import './figure.css';
@@ -32,9 +33,11 @@ const Drawing = ({ label, composition, className }: DrawingProps) => (
     viewBox={`0 0 ${composition.width} ${composition.height}`}
     className={cn('h-auto w-full overflow-visible', className)}
   >
-    <CanvasBounds width={composition.width} height={composition.height}>
-      {composition.drawing}
-    </CanvasBounds>
+    <StillArrivals>
+      <CanvasBounds width={composition.width} height={composition.height}>
+        {composition.drawing}
+      </CanvasBounds>
+    </StillArrivals>
   </svg>
 );
 

@@ -2,7 +2,7 @@
 
 import { createContext } from 'react';
 
-import type { Arrival } from './arrival-count';
+import type { Arrival, Standing } from './arrival-count';
 import type { CurrentStep } from './step-sequence';
 
 export type FigurePhase = 'waiting' | 'story' | 'chosen' | 'rest';
@@ -36,6 +36,8 @@ export const PlayContext = createContext<FigurePlay>(STILL_PLAY);
 export const ArrivalsContext = createContext<ReadonlyMap<string, number>>(new Map());
 
 export const ArriveContext = createContext<(arrival: Arrival) => void>(() => {});
+
+export const StandContext = createContext<(standing: Standing) => void>(() => {});
 
 export type Settling = {
   join: (walker: string) => () => void;

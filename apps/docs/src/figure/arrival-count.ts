@@ -17,3 +17,22 @@ export const countArrivals = (count: ArrivalCount, event: ArrivalEvent): Arrival
   counts.set(key, (counts.get(key) ?? 0) + 1);
   return { story: count.story, counts };
 };
+
+export type StandingArrivals = ReadonlyMap<string, ReadonlyMap<number, number>>;
+
+export type Standing = { actor: string; counts: ReadonlyMap<number, number> };
+
+export const NO_STANDING: StandingArrivals = new Map();
+
+const isSameCount = (one: ReadonlyMap<number, number>, other: ReadonlyMap<number, number>): boolean =>
+  one.size === other.size && [...one].every(([stop, count]) => other.get(stop) === count);
+
+export const standArrivals = (standing: StandingArrivals, { actor, counts }: Standing): StandingArrivals =>
+  isSameCount(standing.get(actor) ?? new Map(), counts) ? standing : new Map(standing).set(actor, counts);
+
+export const flatArrivals = (standing: StandingArrivals): ReadonlyMap<string, number> =>
+  new Map(
+    [...standing].flatMap(([actor, counts]) =>
+      [...counts].map(([stop, count]) => [arrivalKey({ actor, stop }), count] as const),
+    ),
+  );
