@@ -31,6 +31,7 @@ export type Frame = {
   outline: Box;
   work: Box;
   columns: Columns;
+  codeNameY?: number;
   pools: Array<{ at: Point; r: number; colour: PoolColour }>;
 };
 
@@ -79,7 +80,12 @@ export const FrameGround = ({ frame, steps }: FrameGroundProps) => (
         strokeOpacity='0.4'
         strokeWidth='1.2'
       />
-      <FigureText x={frame.work.x + 16} y={frame.work.y - 10} kind='caps' className='fill-ink/55'>
+      <FigureText
+        x={frame.work.x + 16}
+        y={frame.codeNameY === undefined ? frame.work.y - 10 : frame.codeNameY + TEXT_DROP}
+        kind='caps'
+        className='fill-ink/55'
+      >
         code
       </FigureText>
     </Part>

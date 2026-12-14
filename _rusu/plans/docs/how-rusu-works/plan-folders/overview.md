@@ -37,16 +37,16 @@ Each of the four is drawn on one canvas 400 units wide, which serves both the wi
 
 ### The picture of the project
 
-The figures under What the plan folders are and One path down share one picture of the project. One project box holds two columns. At the left the plan folders, a dotted box, hold the tree as a file tree, each plan one row lower and indented under its folder: `README.md`, `website/`, `sign-in.md`, `account.md`, `payments/` and `refunds.md`. At the right the project's own work holds `website/` with sign-in and account, and `payments/` with refunds. Each plan stands on the row of the part it holds: a folder level with the name of its group, a plan file level with its piece. So the line from a plan file to its code runs straight across, and no two lines cross.
+The figures under What the plan folders are and One path down share one picture of the project. One project box holds two columns. At the left the plan folders, a dotted box, hold the tree as a file tree, each plan one row lower and indented under its folder: `README.md`, `website/`, `sign-in.md`, `account.md`, `payments/` and `refunds.md`. At the right the project's own work, named code on the row of `README.md`, holds `website/` with sign-in and account, and `payments/` with refunds. Each plan stands on the row of the part it holds: a folder level with the name of its group, a plan file level with its piece. So the line from a plan file to its code runs straight across, and no two lines cross.
 
-On the wide composition an open plan stands at the left of the tree, inside the plan folders, joined to `sign-in.md` by a dotted line. On the phone the two columns are narrower and the open plan stands above them, across the width of the project, named by its file and with no line.
+The overview adds an open plan, `sign-in.md`, which One path down leaves out, because it has no role on the path. On the wide composition the open plan stands at the left of the tree, inside the plan folders, with room between them. No line joins it to `sign-in.md`, because such a line would run through the tree's own lines: the card and `sign-in.md` light up together instead. On the phone the open plan stands above the two columns, across the width of the project. One path down, without it, draws the same two columns in a narrower project.
 
 ### What the plan folders are
 
 The figure shows the plan folders whole, inside a real nested project. Every part of it answers one of the four needs, and it builds in the order of the grid above it.
 
 - **A place to plan.** The project appears with its own work, and the plan folders appear beside it with one plan file, `sign-in.md`.
-- **A cold agent continues.** `sign-in.md` opens into a card that shows the frame every plan has: What & why, with users sign in by email; Approach, with one form, then links; Where it stands, with the form done, links next. A dotted line joins the card to `sign-in.md`.
+- **A cold agent continues.** `sign-in.md` opens into a card that shows the frame every plan has: What & why, with users sign in by email; Approach, with one form, then links; Where it stands, with the form done, links next. As the card appears, it and `sign-in.md` light up together, and they take a turn of their own among the pairs at rest.
 - **Several agents need structure.** The rest of the tree pops in: the root `README.md`, the folder `website/` with `account.md` beside `sign-in.md`, and the folder `payments/` with `refunds.md`.
 - **Kept in sync with the code.** A line runs from each plan file to its code, with light running along it.
 
@@ -54,7 +54,7 @@ At rest each plan and the part it holds light up together in turn: `README.md` w
 
 ### One path down
 
-On the same picture an agent shows what the plan folders give it. Agent `a7f2` is asked about refunds and knows nothing. It reads the root `README.md`, and the whole of the project's own work lights up with it. It reads `payments/`, and only `payments/` lights up. It reads `refunds.md`, and only refunds lights up. Then it walks the line to the code of refunds. Each level is narrower and more precise, and the plans off the path fade from the second level on, left unread, the open plan among them. At rest the four levels light up in turn. How a session starts and ends is left to the page A session.
+On the same picture an agent shows what the plan folders give it. Agent `a7f2` is asked about refunds and knows nothing. It reads the root `README.md`, and the whole of the project's own work lights up with it. It reads `payments/`, and only `payments/` lights up. It reads `refunds.md`, and only refunds lights up. Then it walks the line to the code of refunds. Each level is narrower and more precise, and the plans off the path fade from the second level on, left unread. At rest the four levels light up in turn. How a session starts and ends is left to the page A session.
 
 ### The code and the split shape each other
 
@@ -62,7 +62,7 @@ The figure shows the user's consequence: the plan folders make an agent think ab
 
 - **A plan comes first.** Agent `a7f2` is asked to add disputes. Before it writes code, it decides where the plan goes, and `disputes.md` pops in under `payments/`.
 - **The code follows the plan.** The plan stands alone, so the code of disputes is written as a module of its own, `disputes`, under `payments/` in the work, and a line links the two.
-- **The code pushes back.** The code of refunds grows into two concerns, cards and bank, and its box flashes coral: one plan file no longer holds it plainly.
+- **The code pushes back.** The code of refunds grows into two concerns, cards and bank. It has outgrown its plan, and the figure says so: the grown code and `refunds.md` are both ringed in coral, the one line from `refunds.md` now reaches a box of two pieces, and on the wide composition the box reads two concerns, one plan. So the split that follows has a cause.
 - **The plan follows the code.** `refunds.md` becomes the folder `refunds/` with `cards.md` and `bank.md`, each linked to its piece.
 
 At rest each plan and its part light up together in turn, and the two columns have one shape. The shape is shown as what follows from the split and from the code pushing back, never as a rule, as the [MEMORY](MEMORY.md) holds.

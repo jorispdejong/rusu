@@ -5,10 +5,11 @@ import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 
 import {
+  CardRing,
   ExampleCode,
-  type ExampleLayout,
   LEAVES,
   OpenPlan,
+  type OverviewLayout,
   PLAN_ORDER,
   PairRing,
   TALL,
@@ -19,7 +20,7 @@ import {
 import { FrameGround, Link, TreeCapsules, TreeEdges } from './project-picture';
 
 const LABEL =
-  'What the plan folders are. One project holds everything: at the right its code, website/ with sign-in and account, and payments/ with refunds; at the left, beside it, the plan folders. Each part answers one need. A place to plan: the plan folders hold one plan file, sign-in.md. A cold agent continues: sign-in.md opens into the frame every plan has, What & why, users sign in by email; Approach, one form, then links; Where it stands, form done, links next. Several agents need structure: the rest of the tree appears, the root README.md, the folder website/ with sign-in.md and account.md, and the folder payments/ with refunds.md, each plan on the row of the part of the project it holds. Kept in sync with the code: a line links each plan file to its code.';
+  'What the plan folders are. One project holds everything: at the right its code, website/ with sign-in and account, and payments/ with refunds; at the left, beside it, the plan folders. Each part answers one need. A place to plan: the plan folders hold one plan file, sign-in.md. A cold agent continues: sign-in.md opens into a card at the left of the tree, and the two light up together; the card shows the frame every plan has, What & why, users sign in by email; Approach, one form, then links; Where it stands, form done, links next. Several agents need structure: the rest of the tree appears, the root README.md, the folder website/ with sign-in.md and account.md, and the folder payments/ with refunds.md, each plan on the row of the part of the project it holds. Kept in sync with the code: a line links each plan file to its code.';
 
 const SUMMARY = 'the plan folders inside the project, each plan beside the part it holds and linked to its code';
 
@@ -36,7 +37,7 @@ const TREE = 3;
 const LINKS = 4;
 const REST_TURN_MS = 2400;
 
-const drawingOf = (layout: ExampleLayout) => {
+const drawingOf = (layout: OverviewLayout) => {
   const rows = PLAN_ORDER.map(id => layout.rows[id]);
   const others = rows.filter(row => row.id !== 'signIn');
   const children = rows.filter(row => row.parent);
@@ -58,6 +59,9 @@ const drawingOf = (layout: ExampleLayout) => {
           <OpenPlan layout={layout} />
         </Added>
       </Part>
+      <Part steps={[FRAME]} until={TREE}>
+        <CardRing layout={layout} />
+      </Part>
       <Part steps={[TREE]}>
         <TreeCapsules rows={others} columns={layout.columns} delay={300} />
       </Part>
@@ -66,9 +70,12 @@ const drawingOf = (layout: ExampleLayout) => {
       ))}
       <RestCycle
         everyMs={REST_TURN_MS}
-        items={PLAN_ORDER.map(id => (
-          <PairRing key={id} layout={layout} plan={id} part={partOf(layout, id)} corner={partCorner(id)} />
-        ))}
+        items={[
+          ...PLAN_ORDER.map(id => (
+            <PairRing key={id} layout={layout} plan={id} part={partOf(layout, id)} corner={partCorner(id)} />
+          )),
+          <CardRing key='card' layout={layout} />,
+        ]}
       />
     </>
   );

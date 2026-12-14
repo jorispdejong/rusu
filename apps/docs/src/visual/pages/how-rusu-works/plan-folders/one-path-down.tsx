@@ -16,11 +16,10 @@ import {
   ExampleCode,
   type ExampleLayout,
   LEAVES,
-  OpenPlan,
+  PATH_TALL,
+  PATH_WIDE,
   PLAN_ORDER,
   PairRing,
-  TALL,
-  WIDE,
   capsuleOf,
   chipOf,
   partCorner,
@@ -29,7 +28,7 @@ import {
 import { FrameGround, Link, TreeCapsules, TreeEdges, rowCentre } from './project-picture';
 
 const LABEL =
-  'One path down. The same project holds its code and, beside it, the plan folders with the open plan sign-in.md. Agent a7f2 is asked about refunds and knows nothing. It reads the root README.md, and the whole of the code lights up with it. It reads payments/, and only payments/ lights up, while the plans off the path fade, left unread: website/, sign-in.md, account.md and the open plan. It reads refunds.md, and only refunds lights up. Then it follows the line to the code of refunds. Each level is narrower and more precise.';
+  'One path down. The same project holds its code and, beside it, the plan folders. Agent a7f2 is asked about refunds and knows nothing. It reads the root README.md, and the whole of the code lights up with it. It reads payments/, and only payments/ lights up, while the plans off the path fade, left unread: website/, sign-in.md and account.md. It reads refunds.md, and only refunds lights up. Then it follows the line to the code of refunds. Each level is narrower and more precise.';
 
 const SUMMARY = 'an agent reads one path down to the code it needs, each level narrower, and leaves the rest unread';
 
@@ -89,7 +88,6 @@ const drawingOf = (layout: ExampleLayout) => {
         {LEAVES.filter(isOff).map(leaf => (
           <Link key={leaf} columns={layout.columns} row={layout.rows[leaf]} />
         ))}
-        <OpenPlan layout={layout} />
       </Unread>
       {PATH.map((id, index) => (
         <OnArrival key={id} actor={READER} stop={index}>
@@ -128,8 +126,8 @@ export const OnePathDown = () => (
     label={LABEL}
     summary={SUMMARY}
     steps={STEPS}
-    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
-    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    wide={{ width: PATH_WIDE.width, height: PATH_WIDE.height, drawing: drawingOf(PATH_WIDE) }}
+    tall={{ width: PATH_TALL.width, height: PATH_TALL.height, drawing: drawingOf(PATH_TALL) }}
     isNarrated={false}
   />
 );

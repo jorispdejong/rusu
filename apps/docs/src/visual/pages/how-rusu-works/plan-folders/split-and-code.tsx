@@ -1,6 +1,8 @@
 import { Actor } from '@/figure/actor';
 import { Flash } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
+import { FigureText } from '@/figure/figure-text';
+import { FADE, at } from '@/figure/motion';
 import { Part } from '@/figure/part';
 import { RestCycle } from '@/figure/rest-loop';
 import { ABSENT } from '@/figure/route';
@@ -25,14 +27,14 @@ import {
 import { ScopeRing, grow } from './scene';
 
 const LABEL =
-  'The code and the split shape each other. One project holds payments/ in its code and, beside it, the plan folders with payments/ and refunds.md, linked to the code of refunds. Agent a7f2 is asked to add disputes. Before it writes code, it decides where the plan goes, and disputes.md appears under payments/. The plan stands alone, so the code of disputes is written as a module of its own under payments/, and a line links the two. Then the code of refunds grows into two concerns, cards and bank, and flashes: one plan file no longer holds it plainly. So refunds.md becomes the folder refunds/ with cards.md and bank.md, each linked to its piece. The plans and the code have one shape.';
+  'The code and the split shape each other. One project holds payments/ in its code and, beside it, the plan folders with payments/ and refunds.md, linked to the code of refunds. Agent a7f2 is asked to add disputes. Before it writes code, it decides where the plan goes, and disputes.md appears under payments/. The plan stands alone, so the code of disputes is written as a module of its own under payments/, and a line links the two. Then the code of refunds grows into two concerns, cards and bank, and outgrows its plan: the grown code and refunds.md are both ringed in coral, and the code reads two concerns, one plan. So refunds.md becomes the folder refunds/ with cards.md and bank.md, each linked to its piece. The plans and the code have one shape.';
 
 const SUMMARY = 'the plans make the code modular, and the code pushes the plans to split, so both take one shape';
 
 const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'is asked to add disputes, and first decides where its plan goes' },
   { agent: 'a7f2', text: 'writes the code of disputes as a module of its own, beside its plan' },
-  { text: 'the code of refunds grows into two concerns, too much for one plan' },
+  { text: 'the code of refunds grows into two concerns, and outgrows its one plan' },
   { agent: 'a7f2', text: 'splits refunds.md the same way, into a folder with two plans' },
 ];
 
@@ -42,6 +44,7 @@ const CODE_GROWS = 3;
 const PLAN_FOLLOWS = 4;
 const REST_TURN_MS = 2400;
 const INNER = 24;
+const CAPTION_ROOM = 240;
 const CAPSULE_CORNER = 15;
 
 type RowId = 'payments' | 'disputes' | 'refunds' | 'cards' | 'bank';
@@ -85,6 +88,23 @@ const TALL: Layout = {
     { at: { x: 280, y: 200 }, r: 190, colour: 'cyan' },
   ],
 };
+
+interface OutgrownProps {
+  box: Box;
+  corner: number;
+  delay: number;
+}
+
+const Outgrown = ({ box, corner, delay }: OutgrownProps) => (
+  <rect
+    {...box}
+    rx={corner}
+    strokeWidth='1.8'
+    strokeDasharray='5 4'
+    className={`fill-coral/[0.06] stroke-coral ${FADE}`}
+    style={at(delay)}
+  />
+);
 
 const drawingOf = (layout: Layout) => {
   const rows = rowsOf(layout);
@@ -140,6 +160,22 @@ const drawingOf = (layout: Layout) => {
       <OnStep at={[CODE_GROWS]}>
         <Flash {...refunds} corner={12} />
       </OnStep>
+      <Part steps={[CODE_GROWS]} until={PLAN_FOLLOWS}>
+        <Outgrown box={grow(refunds, 4)} corner={16} delay={700} />
+        <Outgrown box={grow(plan('refunds'), 5)} corner={CAPSULE_CORNER + 5} delay={1100} />
+        {refunds.width >= CAPTION_ROOM && (
+          <FigureText
+            x={refunds.x + refunds.width - 14}
+            y={rows.refunds.y + 19.5}
+            kind='note'
+            anchor='end'
+            className='fill-coral'
+            delay={1500}
+          >
+            two concerns, one plan
+          </FigureText>
+        )}
+      </Part>
       <Part steps={[PLAN_FOLLOWS]}>
         <Added step={PLAN_FOLLOWS} box={folder} corner={CAPSULE_CORNER}>
           <TreeCapsules rows={[{ ...rows.refunds, label: 'refunds/' }]} columns={layout.columns} />

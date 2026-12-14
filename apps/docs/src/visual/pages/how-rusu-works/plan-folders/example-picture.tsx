@@ -4,17 +4,8 @@ import { sheetHeight } from '@/figure/sheet-layout';
 import type { ExampleGroup, ExampleLeaf, ExamplePlanId } from '@/visual/pages/how-rusu-works/example';
 import { type Box, chipBox } from '@/visual/pages/how-rusu-works/parts';
 
-import {
-  Chip,
-  CodeGroup,
-  type Columns,
-  type Frame,
-  type TreeRow,
-  capsuleOfRow,
-  groupOfRows,
-  rowCentre,
-} from './project-picture';
-import { ScopeRing, elbowPath, grow } from './scene';
+import { Chip, CodeGroup, type Columns, type Frame, type TreeRow, capsuleOfRow, groupOfRows } from './project-picture';
+import { ScopeRing, grow } from './scene';
 
 const ROW_OFFSETS: Record<ExamplePlanId, number> = {
   root: 0,
@@ -70,9 +61,9 @@ export const FRAME_LINES: SheetLine[] = [
 export type ExampleLayout = Frame & {
   rows: Record<ExamplePlanId, TreeRow>;
   groups: Record<ExampleGroup, Box>;
-  card: Box;
-  cardLink: Point[];
 };
+
+export type OverviewLayout = ExampleLayout & { card: Box };
 
 const rowsAt = (top: number): Record<ExamplePlanId, TreeRow> => {
   const rowOf = (id: ExamplePlanId): TreeRow => ({
@@ -95,65 +86,88 @@ const rowsAt = (top: number): Record<ExamplePlanId, TreeRow> => {
 type LayoutSpec = Omit<Frame, 'columns'> & {
   columns: Columns;
   top: number;
-  cardAt: Point;
-  cardWidth: number;
-  cardLinkOf: (card: Box, signIn: Box, rows: Record<ExamplePlanId, TreeRow>) => Point[];
 };
 
 const layoutOf = (spec: LayoutSpec): ExampleLayout => {
   const rows = rowsAt(spec.top);
   const right = spec.work.x + spec.work.width - 12;
-  const card = {
-    ...spec.cardAt,
-    width: spec.cardWidth,
-    height: sheetHeight({ ...spec.cardAt, width: spec.cardWidth }, FRAME_LINES),
-  };
   return {
     ...spec,
     rows,
+    codeNameY: rows.root.y,
     groups: {
       website: groupOfRows(spec.columns, rows.website, rows.account, right),
       payments: groupOfRows(spec.columns, rows.payments, rows.refunds, right),
     },
-    card,
-    cardLink: spec.cardLinkOf(card, capsuleOfRow(spec.columns, rows.signIn), rows),
   };
 };
 
-export const WIDE = layoutOf({
+const withCard = (layout: ExampleLayout, at: Point, width: number): OverviewLayout => ({
+  ...layout,
+  card: { ...at, width, height: sheetHeight({ ...at, width }, FRAME_LINES) },
+});
+
+export const WIDE = withCard(
+  layoutOf({
+    width: 940,
+    height: 412,
+    project: { x: 16, y: 16, width: 908, height: 384 },
+    outline: { x: 36, y: 78, width: 484, height: 306 },
+    work: { x: 552, y: 96, width: 352, height: 280 },
+    columns: { treeX: 300, indent: 18, chipX: 590 },
+    top: 104,
+    pools: [
+      { at: { x: 300, y: 220 }, r: 260, colour: 'mint' },
+      { at: { x: 720, y: 220 }, r: 240, colour: 'cyan' },
+    ],
+  }),
+  { x: 56, y: 104 },
+  196,
+);
+
+export const TALL = withCard(
+  layoutOf({
+    width: 360,
+    height: 624,
+    project: { x: 4, y: 4, width: 352, height: 614 },
+    outline: { x: 10, y: 292, width: 182, height: 306 },
+    work: { x: 200, y: 310, width: 148, height: 280 },
+    columns: { treeX: 20, indent: 16, chipX: 228 },
+    top: 318,
+    pools: [
+      { at: { x: 180, y: 160 }, r: 200, colour: 'mint' },
+      { at: { x: 180, y: 440 }, r: 220, colour: 'cyan' },
+    ],
+  }),
+  { x: 16, y: 52 },
+  328,
+);
+
+export const PATH_WIDE = layoutOf({
   width: 940,
   height: 412,
-  project: { x: 16, y: 16, width: 908, height: 384 },
-  outline: { x: 36, y: 78, width: 484, height: 306 },
-  work: { x: 552, y: 96, width: 352, height: 280 },
-  columns: { treeX: 290, indent: 18, chipX: 590 },
+  project: { x: 110, y: 16, width: 720, height: 384 },
+  outline: { x: 130, y: 78, width: 340, height: 306 },
+  work: { x: 500, y: 96, width: 310, height: 280 },
+  columns: { treeX: 190, indent: 18, chipX: 538 },
   top: 104,
-  cardAt: { x: 52, y: 104 },
-  cardWidth: 212,
-  cardLinkOf: (card, signIn, rows) => [
-    { x: card.x + card.width, y: rowCentre(rows.signIn) },
-    { x: signIn.x, y: rowCentre(rows.signIn) },
-  ],
   pools: [
-    { at: { x: 300, y: 220 }, r: 260, colour: 'mint' },
-    { at: { x: 720, y: 220 }, r: 240, colour: 'cyan' },
+    { at: { x: 300, y: 220 }, r: 250, colour: 'mint' },
+    { at: { x: 660, y: 220 }, r: 230, colour: 'cyan' },
   ],
 });
 
-export const TALL = layoutOf({
+export const PATH_TALL = layoutOf({
   width: 360,
-  height: 624,
-  project: { x: 4, y: 4, width: 352, height: 614 },
-  outline: { x: 10, y: 292, width: 182, height: 306 },
-  work: { x: 200, y: 310, width: 148, height: 280 },
+  height: 396,
+  project: { x: 4, y: 4, width: 352, height: 386 },
+  outline: { x: 10, y: 70, width: 182, height: 306 },
+  work: { x: 200, y: 84, width: 148, height: 280 },
   columns: { treeX: 20, indent: 16, chipX: 228 },
-  top: 318,
-  cardAt: { x: 16, y: 52 },
-  cardWidth: 328,
-  cardLinkOf: () => [],
+  top: 96,
   pools: [
-    { at: { x: 180, y: 160 }, r: 200, colour: 'mint' },
-    { at: { x: 180, y: 440 }, r: 220, colour: 'cyan' },
+    { at: { x: 100, y: 220 }, r: 210, colour: 'mint' },
+    { at: { x: 280, y: 220 }, r: 200, colour: 'cyan' },
   ],
 });
 
@@ -221,18 +235,17 @@ export const ExampleCode = ({ layout }: LayoutProps) => (
   </>
 );
 
-export const OpenPlan = ({ layout }: LayoutProps) => (
-  <>
-    {layout.cardLink.length > 0 && (
-      <path
-        d={elbowPath(layout.cardLink, 8)}
-        fill='none'
-        strokeWidth='1.5'
-        strokeDasharray='3 5'
-        strokeLinecap='round'
-        className='stroke-ink/35'
-      />
-    )}
-    <Sheet {...layout.card} owner='project' name='sign-in.md' note='plan' lines={FRAME_LINES} delay={150} />
-  </>
+interface OverviewProps {
+  layout: OverviewLayout;
+}
+
+export const OpenPlan = ({ layout }: OverviewProps) => (
+  <Sheet {...layout.card} owner='project' name='sign-in.md' note='plan' lines={FRAME_LINES} delay={150} />
+);
+
+export const CardRing = ({ layout }: OverviewProps) => (
+  <g>
+    <ScopeRing box={grow(capsuleOf(layout, 'signIn'), RING_ROOM)} corner={CAPSULE_CORNER + RING_ROOM} />
+    <ScopeRing box={grow(layout.card, 4)} corner={24} />
+  </g>
 );
