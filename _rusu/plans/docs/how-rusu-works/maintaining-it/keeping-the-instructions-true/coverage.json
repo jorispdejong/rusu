@@ -1,8 +1,14 @@
 {
   "how-to-write-instructions.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/a-box-not-a-path.tsx": "7e3bb5f3a1532dd8229909b9dd322be8aef7e9ebde9bd8393dcd6ea925ff28fc",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures.ts": "7e3bb5f3a1532dd8229909b9dd322be8aef7e9ebde9bd8393dcd6ea925ff28fc",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/written-for-a-cold-reader.tsx": "7e3bb5f3a1532dd8229909b9dd322be8aef7e9ebde9bd8393dcd6ea925ff28fc"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/changing-it.tsx": "7e3bb5f3a1532dd8229909b9dd322be8aef7e9ebde9bd8393dcd6ea925ff28fc",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/figures.ts": "7e3bb5f3a1532dd8229909b9dd322be8aef7e9ebde9bd8393dcd6ea925ff28fc",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/handed-to-a-subagent.tsx": "7e3bb5f3a1532dd8229909b9dd322be8aef7e9ebde9bd8393dcd6ea925ff28fc",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/rule-row.tsx": "7e3bb5f3a1532dd8229909b9dd322be8aef7e9ebde9bd8393dcd6ea925ff28fc",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/where-a-change-lands.tsx": "7e3bb5f3a1532dd8229909b9dd322be8aef7e9ebde9bd8393dcd6ea925ff28fc"
   }
 }
