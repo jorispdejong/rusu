@@ -9,7 +9,7 @@ The engine has four parts.
 - **The front door**, `AGENTS.md`, stands at the root of the project. Every agent enters by it.
 - **The manuals** stand inside `_rusu/`. They say how to work: recursive planning, self-maintenance, writing an instruction, writing `PROJECT.md`, a new convention and upgrading.
 - **The `rusu` commands** stand outside the project. They do the mechanical work that a manual names.
-- **The hooks** stand at the root of the project. Each runs at a set moment, at the start of a session and at every request, so that every agent enters by the front door.
+- **The hooks** each run a command at a set moment, without an agent deciding to. Two stand at the root of the project and run at the start of a session and at every request. Two more run at a commit.
 
 ## The same in every project
 

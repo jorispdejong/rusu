@@ -21,7 +21,7 @@ The figures are a first proposal, drawn from what the engine's own plans and man
 
 # Cursor
 
-The figures of [overview.md](overview.md) and [manuals.md](manuals.md) wait for the user's review. The figures of [hooks.md](hooks.md) and [commands.md](commands.md) are next.
+The figures of [overview.md](overview.md), [manuals.md](manuals.md), [hooks.md](hooks.md) and [commands.md](commands.md) wait for the user's review.
 
 # Open threads
 

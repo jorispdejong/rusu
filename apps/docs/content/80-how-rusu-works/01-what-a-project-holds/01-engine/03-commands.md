@@ -1,3 +1,17 @@
 # The commands
 
 The `rusu` commands do the mechanical work that a manual names. They belong to one program that stands outside every project.
+
+## One program outside every project
+
+The `rusu` program is installed once on a machine. Every project on it calls the same program, and holds no copy of it. Its commands are grouped by what they work on.
+
+- **The project.** `rusu init` places Rusu in a project, and `rusu upgrade` brings it to a newer version.
+- **The plans.** `rusu coverage`, `rusu boundary`, `rusu drift`, `rusu plans` and `rusu cleanup` tie the plans to the code and check them.
+- **The git hooks.** `rusu hooks` writes the git hooks into a clone and runs the project's rules at a commit.
+- **The library.** `rusu library` lists the templates a project can take, and prints one.
+- **The program itself.** `rusu self update` replaces the program with its newest release, for every project at once.
+
+## A manual says when, a command does the work
+
+A manual says when a command is run, and the agent decides to run it. The command then does the work the same way every time. A file that a command writes, such as `coverage.json`, is never edited by hand. A hook runs a command too, and then no agent decides at all.

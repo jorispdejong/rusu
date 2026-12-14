@@ -17,7 +17,7 @@ The figure names the four parts of the engine and where each stands. The manual 
 - **The front door**, `AGENTS.md`, stands in the project beside `_rusu/`.
 - **The manuals** stand inside `_rusu/`, as six blocks in one outline. They are named by what they are for and not by their file names: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention and upgrading.
 - **The `rusu` commands** stand in a dashed place outside the project, as three command chips. A line runs from the manuals to them, because a manual names the command.
-- **The hooks** stand in the project beside the door, as two blocks named by their moment, session start and every request. A line runs from them to the door.
+- **The hooks** stand in the project beside the door, as two blocks named by their moment, session start and every request. A line runs from them to the door. The two hooks of a commit are told in the prose only, and drawn on [hooks.md](hooks.md).
 
 The story builds in this order: the project with `_rusu/` and the door, the manuals, the commands, the hooks, and then one agent that enters by the door, opens a manual and runs a command.
 

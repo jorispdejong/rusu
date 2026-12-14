@@ -21,7 +21,7 @@ The figures of a page below live in a folder under `src/visual/pages/how-rusu-wo
 
 # Cursor
 
-The figures of [engine/](engine/README.md) and of [user-instructions.md](user-instructions.md) wait for the user's review. The figures of [project-instructions/](project-instructions/README.md) are next.
+The figures of [engine/](engine/README.md), of [project-instructions/](project-instructions/README.md) and of [user-instructions.md](user-instructions.md) wait for the user's review.
 
 # Open threads
 
