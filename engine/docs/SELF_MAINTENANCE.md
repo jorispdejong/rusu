@@ -24,12 +24,24 @@ The folder holds two kinds of knowledge.
     - The manuals in `_rusu/docs/` say how to work.
     - The `rusu` commands do the mechanical work.
     - The hooks run a command at the right moment.
-- **The project instructions** say how this project wants its work done. `PROJECT.md` is read in every session. A convention covers one kind of work, and `PROJECT.md` says when to read it.
-- **The user instructions** are TBD.
+- **The project instructions** say how this project wants its work done, for every user of the project. They are committed. `PROJECT.md` is read in every session. A convention covers one kind of work, and `PROJECT.md` says when to read it.
+- **The user instructions** say what is true for one user of this project, such as how that user wants an answer written or what is set up on their machine. `USER.md` holds them. They are ignored by git, so each user has their own, and the agents of another user never read them.
 
 A project starts with the engine alone. Then it adds its own preferences and conventions, the way the engine says to. After a while the instructions are a large set that fits one project, with the engine still underneath.
 
 All these instructions work as one system. So changing them is system design. A change is good when the whole works better afterwards.
+
+## The project and the user
+
+A project often has more than one person working on it. Therefore, the project instructions and the user instructions are kept apart, and these always hold.
+
+- **A project instruction is true for every user of the project.** A value that differs per user, such as a test account or communication preferences, is never written into one.
+- **A user instruction is true for one user only.** The user instructions are not a second set of project rules.
+- **The project instructions state what it needs from a user, and the user instructions hold that user's answer.** A convention says that a real flow is tested with a test user. Which test user it is belongs to the user.
+- **Where the two disagree, the user instruction holds, for that user.** The project instruction stays as it is, because it is still true for every other user.
+- **A project instruction changes only when the project changes.** One user who works differently is not the project changing. "The user designs in another tool, so the design convention is rewritten" writes the way of one user into what every user reads.
+
+Whether a statement of the user belongs to the project or to that user is a judgement call. The test is whether it is true for another developer who clones the project.
 
 ## How it works
 
@@ -39,6 +51,7 @@ So where a statement lives decides who reads it.2
 
 - In `PROJECT.md`, every agent reads it, in every session.
 - In a convention, an agent doing that kind of work reads it.
+- In the user instructions, the agents of one user read it.
 - In the engine, agents in every project read it.
 
 Put a statement where the agent who needs it is already reading. Put it there once.

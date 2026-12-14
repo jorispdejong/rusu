@@ -10,7 +10,7 @@ How a plan stays true to the project it describes belongs to [recursive planning
 
 Rusu is a context management system that maintains itself. An agent in a project is both the user of `_rusu/` and its maintainer. The entry file, `AGENTS.md`, says so, because every session reads it. [entry-files.md](../entry-files.md) owns that file.
 
-Self-maintenance is about how to work in a project, and never about the project itself. It covers the engine, the project manual and the conventions. The plan folders say what the project is, and the agent that works a plan keeps it true itself, as the manual on recursive planning states.
+Self-maintenance is about how to work in a project, and never about the project itself. It covers the engine, the project manual, the conventions and the user instructions. The plan folders say what the project is, and the agent that works a plan keeps it true itself, as the manual on recursive planning states.
 
 Maintenance of how to work is always delegated. The agent that becomes aware that it needs an update never makes the update itself. It spawns a subagent the moment it becomes aware, tells the subagent what it saw, and goes on with its own task. The subagent never saw the session. Understanding a problem can mean following what an agent did, so the manual tells its reader that the sessions of an agent are usually recorded on the local machine, and points above all at the session that led to the change. The manual names no path, because where a session is recorded belongs to the agent tool and changes with it. The agent does not diagnose, because it is the one that was corrected. So maintenance never clutters the task at hand, and no agent weighs whether an update is worth its attention.
 
@@ -31,7 +31,7 @@ Remembering has no store of its own. An update is an edit to an instruction the 
 
 The manuals of the engine hold how Rusu itself works, and never a fact about one project. An edit to them improves the engine. It is made when a manual is wrong, unclear or silent. A project may rewrite its copy of the engine.
 
-The manual has this order. It opens on why Rusu exists and on what an agent is. Then it states what Rusu is in a project, as two kinds of knowledge with the engine at the base of the instructions. Then it states how the instructions lead an agent from file to file, what a good system looks like, and last how it is changed.
+The manual has this order. It opens on why Rusu exists and on what an agent is. Then it states what Rusu is in a project, as two kinds of knowledge with the engine at the base of the instructions. Then it states how the project instructions and the user instructions relate, as what always holds between them, with the test for a statement that could belong to either. The reader works out from that which side a statement belongs to, and the manual gives no procedure for it. Then it states how the instructions lead an agent from file to file, what a good system looks like, and last how it is changed.
 
 An update starts with understanding the problem. That is where it happens, what causes it and what its place is in the system. The subagent reads the files the problem touches and the files that send an agent to them. Writing nothing is a valid end, and the test is whether the next agent would make the same mistake. In doubt the small change is made, because a small change that is wrong is easy to fix later.
 
