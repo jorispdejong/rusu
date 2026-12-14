@@ -1,8 +1,18 @@
 'use client';
 
-import { type ReactNode, useEffect, useEffectEvent, useReducer, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  type ReactNode,
+  useContext,
+  useEffect,
+  useEffectEvent,
+  useReducer,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 import { NO_ARRIVALS, countArrivals } from './arrival-count';
+import { TurnContext } from './figure-turns';
 import {
   ArrivalsContext,
   ArriveContext,
@@ -12,6 +22,7 @@ import {
   type Settling,
   SettlingContext,
 } from './player-context';
+import { prefersReducedMotion, watchReducedMotion } from './reduced-motion';
 import { type CurrentStep, SETTLE_MOST_MS, type Schedule, type Settle, playSteps } from './step-sequence';
 import { isInViewEnough } from './view-share';
 
@@ -19,20 +30,11 @@ const SHOWN_SHARE = 0.2;
 const STORY_SHARE = 0.4;
 const STORY_LEAD_MS = 1500;
 const THRESHOLDS = Array.from({ length: 21 }, (_, index) => index / 20);
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 const browserSchedule: Schedule = (callback, delayMs) => {
   const timer = window.setTimeout(callback, delayMs);
   return () => window.clearTimeout(timer);
 };
-
-const watchReducedMotion = (onChange: () => void) => {
-  const query = window.matchMedia(REDUCED_MOTION);
-  query.addEventListener('change', onChange);
-  return () => query.removeEventListener('change', onChange);
-};
-
-const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
 
 type Waiting = { request: number; onSettled: () => void };
 
@@ -59,6 +61,10 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
   const [isShown, setIsShown] = useState(false);
   const isStill = useSyncExternalStore(watchReducedMotion, prefersReducedMotion, () => false);
   const [arrivals, countArrival] = useReducer(countArrivals, NO_ARRIVALS);
+  const turn = useContext(TurnContext);
+  const isInTurns = turn !== null;
+  const joinTurns = turn?.join;
+  const lastPhase = useRef<FigurePhase>('waiting');
 
   const finishWaiting = () => {
     const current = waiting.current;
@@ -170,7 +176,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
         if (!hasBegun && isInViewEnough(view, STORY_SHARE)) {
           hasBegun = true;
           setIsShown(true);
-          startTimer = window.setTimeout(begin, STORY_LEAD_MS);
+          if (!isInTurns) startTimer = window.setTimeout(begin, STORY_LEAD_MS);
         }
       },
       { threshold: THRESHOLDS },
@@ -182,7 +188,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
       window.clearTimeout(startTimer);
       stopStory.current();
     };
-  }, [isStill]);
+  }, [isStill, isInTurns]);
 
   useEffect(() => {
     if (isInView === null) return;
@@ -213,6 +219,17 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
     beginStory();
     tellStory(1);
   };
+
+  const startTurn = useEffectEvent(() => replay());
+
+  useEffect(() => joinTurns?.(() => startTurn()), [joinTurns]);
+
+  const finishTurn = useEffectEvent(() => turn?.onRest());
+
+  useEffect(() => {
+    if (lastPhase.current === 'story' && phase === 'rest') finishTurn();
+    lastPhase.current = phase;
+  }, [phase]);
 
   const shownPhase = isStill && phase !== 'chosen' ? 'rest' : phase;
   const isPaused = !isStill && isInView === false;

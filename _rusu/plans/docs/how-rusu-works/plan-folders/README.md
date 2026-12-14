@@ -55,4 +55,4 @@ The plan folders are kept true by the agent that works them, as `INSTRUCTIONS.md
 Every page is built anew from its plan, each beside the others.
 # Open threads
 
-No open threads yet.
+- The user said "the plan folders live inside the project". The three figures of the page Plan folders after its first heading draw them as a box beside the project, outside it.

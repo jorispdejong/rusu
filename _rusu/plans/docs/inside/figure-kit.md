@@ -103,6 +103,17 @@ At rest a figure repeats its lesson. A drawing may play again at a fixed interva
 
 A moving thing, an actor, a track or a spark, fades to nothing over the outer 22 units of the canvas on every side, so the edge of the stage never cuts it. Other paths are drawn inside the canvas.
 
+### Figures in turns
+
+Several figures may stand under one heading as one idea told in parts. They stand in a grid, two to a row from `xl` up and one under the other below it, each figure a whole figure with its own stage and story. A short name in caps stands over each figure and names its part of the idea.
+
+- **One figure is in focus at a time.** The figures in turns wait until two fifths of the grid are in view, and 1.5 seconds later the first plays its story. When a figure reaches rest, the next plays its story. The figures out of focus fade, and when the last reaches rest none is faded.
+- **A click on a figure brings it into focus and plays its story from the start.** The turns then go on from it. Each figure is a button for this, named after its part, so Tab reaches it and Enter or Space play it again.
+- **A figure in turns has no step rail.** Its steps are few, and its turn takes the rail's place. Its narrated line is hidden, and a screen reader still hears it.
+- **With reduced motion no figure is in focus.** Each stands at rest, none fades, and none is a button.
+
+While a figure is out of view its story pauses, as in any figure, so on a phone a turn waits for the reader to scroll to it.
+
 ### The narrated line
 
 The narrated line stands directly under the drawing, inside the stage, centred and set in JetBrains Mono. It reads the shown step, with the agent that takes it in coral. With no step chosen it reads the summary. From `xl` up it never wraps, and the line before it stays faded above it. Below `xl` a stage whose drawing is held at its floor keeps room for three lines of it and the rail, so a narrated line of four lines there pushes the rail past the edge of the stage. It is announced politely to a screen reader. A figure may hide the line, and a screen reader still hears it. Which figure hides it is held by [docs-ui.md](../../../conventions/docs-ui.md).

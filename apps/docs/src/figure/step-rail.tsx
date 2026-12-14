@@ -4,6 +4,7 @@ import { type KeyboardEvent, type ReactNode, useContext } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
+import { TurnContext } from './figure-turns';
 import { PlayContext } from './player-context';
 import { railFitFor } from './rail-fit';
 import { STEP_MS, nextStep, previousStep, stepForKey } from './step-sequence';
@@ -73,7 +74,10 @@ interface StepRailProps {
 
 export const StepRail = ({ steps }: StepRailProps) => {
   const { target: step, step: shown, phase, request, choose, replay } = useContext(PlayContext);
+  const turn = useContext(TurnContext);
   const count = steps.length;
+
+  if (turn !== null) return null;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const target = stepForKey(event.key, step, count);

@@ -6,10 +6,10 @@ An agent arrives knowing nothing about the part of the project it is asked to wo
 
 The plan folders took their shape need by need.
 
-- **A place to think.** An agent on a large task thinks as it works. Its thinking gets a place of its own, a plan in the plan folders, where ideas are written down and tried.
-- **Another agent continues.** A plan has a frame, What & why and Approach, and states only what is true now. So an agent that arrives knowing nothing picks up where the last one left.
-- **Several agents at once.** A plan comes apart into the plans of its parts, one agent on each. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
-- **The shape of the project.** The work in the project comes apart the same way, so the plans end up with the shape of the project, as a result of the split.
+- **A place to plan.** An agent thinks a problem through as it works: a question, ideas tried and dropped, a solution taking shape. Inside one session all of it is gone when the session ends. Written down in a plan, it stays.
+- **A cold agent continues.** An agent that arrives knowing nothing cannot follow loose notes. A plan has a frame, What & why, Approach and where the work stands, and states only what is true now. So a stranger picks up where the last agent left.
+- **Several agents need structure.** Agents on one plan get in each other's way and write the same fact two ways. So the plan comes apart by module, one agent on each, and each fact lives in one plan while others point to it. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
+- **Kept in sync with the code.** Each plan file is linked to the code it describes. When the code changes, the plan linked to it is flagged, and an agent brings it back in line.
 
 ## The code follows the split
 
