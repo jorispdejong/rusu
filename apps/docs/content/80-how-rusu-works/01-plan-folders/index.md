@@ -4,11 +4,13 @@ An agent arrives knowing nothing about the part of the project it is asked to wo
 
 ## Why plan folders exist
 
-A task too large for one session needs a place to be worked. The plan folders give it a plan, the root `README.md`, where an agent writes down what the problem is and why, and an approach it tries out. A plan says what to capture and how to write it, so an agent that arrives knowing nothing reads on from where the last one left.
+The plan folders took their shape need by need.
 
-A plan splits into the plans of its parts, so several agents work at once, one on each. Parts that lean on each other hold each other up. So each part is split until it stands on its own, with each fact in one place. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
-
-The code follows the split. When the code changes, the plan it describes is flagged as out of sync, and an agent brings it back in line.
+- **A place to work.** A task too large for one session gets a plan, the root `README.md`. An agent writes ideas down there and tries them, until a solution emerges.
+- **Cold agents.** A plan has a frame, What & why and Approach, and rules for how it is written. So an agent that arrives knowing nothing picks up where the last one left.
+- **Several agents.** A plan splits into the plans of its parts, one agent on each.
+- **Parts that stand alone.** A part that leans on another makes one agent wait on the other. So each part is split until it stands on its own, with each fact in one place. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
+- **Kept in sync.** The code follows the split. When the code changes, the plan it describes is flagged as out of sync, and an agent brings it back in line.
 
 ## The code follows the split
 

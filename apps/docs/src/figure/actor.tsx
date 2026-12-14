@@ -363,7 +363,7 @@ export const Actor = ({
         <g visibility='hidden'>
           {legs.map((leg, index) => (
             <path
-              key={leg}
+              key={index}
               ref={element => {
                 legRefs.current[index] = element;
               }}
