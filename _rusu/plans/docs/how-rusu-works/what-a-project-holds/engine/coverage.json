@@ -1,0 +1,17 @@
+{
+  "commands.md": {
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+  },
+  "hooks.md": {
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+  },
+  "manuals.md": {
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/manuals/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/manuals/opened-when-needed.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+  },
+  "overview.md": {
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/the-same-in-every-project.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/what-the-engine-holds.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+  }
+}

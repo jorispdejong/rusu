@@ -1,0 +1,24 @@
+{
+  "memory.md": {
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/memory.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/note-parts.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/plans-beside.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/three-notes.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+  },
+  "what-is-true-now.md": {
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-folders-tree.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-line-layout.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-lines.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/true-now.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/what-follows.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+  },
+  "when-the-code-changes.md": {
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes/a-change-reaches-the-plan.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes/a-file-no-plan-covers.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes/coverage.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes/scene.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+  }
+}
