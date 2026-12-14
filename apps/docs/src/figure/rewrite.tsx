@@ -1,13 +1,12 @@
 import { cn } from '@rusu/ui/class-names';
 
-import { monoWidth } from './text-width';
+import { monoWidth, textWidth } from './text-width';
 import { TypedLine, type TypedLook } from './typed-line';
 
 const STRIKE_MS = 420;
 const LEAVE_AFTER = 760;
 const LEAVE_MS = 420;
 const TYPE_AFTER = 980;
-const TEXT_UNIT = 0.53;
 
 export const REWRITE_MS = TYPE_AFTER;
 
@@ -28,7 +27,7 @@ interface RewriteProps {
 }
 
 export const Rewrite = ({ x, y, before, after, size = 14, look = 'mono', delay = 0, className }: RewriteProps) => {
-  const strikeWidth = look === 'mono' ? monoWidth(before, size) : before.length * size * TEXT_UNIT;
+  const strikeWidth = look === 'mono' ? monoWidth(before, size) : textWidth(before, size);
 
   return (
     <g>
