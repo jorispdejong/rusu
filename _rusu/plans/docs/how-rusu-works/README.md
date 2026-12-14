@@ -106,3 +106,20 @@ Every page has its figures, and no skeleton page is left. The figures of the pag
 # Open threads
 
 - The user said "the plan folders live inside the project". The figures of A plan, of the pages under Keeping the plans true, of Questions and of Sharing the project draw them as a box beside the project, outside it.
+- These points stand only in the prose of their page, judged by the text a figure draws and not by its motion. Each is drawn into a figure, or judged to be an addition that the prose may keep.
+    - The engine: two more hooks run at a commit. A project may rewrite its copy of the engine, and a new version keeps the rewrite.
+    - The hooks: why `AGENTS.md` is copied over `CLAUDE.md`. The hooks are stated once per agent tool. A git hook is not committed, so every clone installs it. The hook before a commit stops it when another agent changed what was staged. The hook after a commit never holds the commit up.
+    - The commands: a file a command writes is never edited by hand.
+    - A plan: what each marker means. A reader from the root goes down only into what is open. The names of the states of a plan, and that the code can be written again from a finished plan.
+    - Conventions: the project owns the text of a convention it took. A convention whose kind of work has left is removed, on a yes.
+    - The user instructions: where a project instruction and a user instruction disagree, the user instruction holds.
+    - What is true now: the reason behind each rule of writing.
+    - Drift: editing a plan never causes drift. A flagged plan that was still right keeps its text and is stamped again.
+    - Keeping the instructions true: self-maintenance covers everything in `_rusu/` except the plan folders. A file that nothing points to is never read. Two of the three moments that start self-maintenance. The subagent judges whether a change is worth making, makes the small change in doubt, and decides alone where a rule lives.
+    - How to write instructions: the boundary names a kind of decision, never a list of cases. The check of a fact is a search.
+    - Questions: a question recommends no direction.
+    - Sharing the project: a plain commit carries whatever else is staged. An earlier version is read from the history, never written back.
+    - A session: the plans of a request are found by a search of coverage and of the text of the plans. Why new work never starts on a stale plan. Why the order of leaving is fixed.
+    - The library: the prompts the library keeps. The index names the templates a template adds to. A project keeps no record of a template it took.
+    - Installation: `rusu init` refuses a project that has a record, and completes an install that stopped halfway. A session that ends mid-merge leaves the workspace for the next agent. The agent reads both diffs whole before its first edit, and an edit that holds beside the new version is merged without asking.
+- The pages What a project holds, Using it, Maintaining it and Keeping the plans true have prose and a contents list and no figure, so under the rule that the figures carry everything they convey nothing to a person.
