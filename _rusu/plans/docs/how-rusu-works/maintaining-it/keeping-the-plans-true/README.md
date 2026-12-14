@@ -13,13 +13,13 @@ The plan folders are kept true by the agent that works them, as `engine/docs/pla
 These are the pages, in reading order. The figures of each live in the folder of its name under `keeping-the-plans-true/`.
 
 - `/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now`, from `01-what-is-true-now.md`, held by [what-is-true-now.md](what-is-true-now.md).
-- `/how-rusu-works/maintaining-it/keeping-the-plans-true/memory`, from `02-memory.md`, held by [memory.md](memory.md).
+- `/how-rusu-works/maintaining-it/keeping-the-plans-true/memory`, from `02-memory.md`, held by [the-memory.md](the-memory.md).
 - `/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes`, from `03-when-the-code-changes.md`, held by [when-the-code-changes.md](when-the-code-changes.md).
 
 # Plans
 
 - [x] [what-is-true-now.md](what-is-true-now.md) -> the timeless present and the writing rules that follow from it
-- [x] [memory.md](memory.md) -> three notes with three lifetimes, and the memory as landmines for the next agent
+- [x] [the-memory.md](the-memory.md) -> three notes with three lifetimes, and the memory as landmines for the next agent
 - [x] [when-the-code-changes.md](when-the-code-changes.md) -> coverage, the stamp, drift and reconciling
 
 # Cursor
