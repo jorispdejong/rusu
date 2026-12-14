@@ -1,8 +1,9 @@
 {
   "conventions.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/figures.ts": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/one-kind-of-work.tsx": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f"
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/figures.ts": "c106dfffaf6bac139eea7c0a6cfc85fa58063275fc220a40449900d6b6dcb5b2",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx": "c106dfffaf6bac139eea7c0a6cfc85fa58063275fc220a40449900d6b6dcb5b2",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/one-kind-of-work.tsx": "c106dfffaf6bac139eea7c0a6cfc85fa58063275fc220a40449900d6b6dcb5b2",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/owned-by-the-project.tsx": "c106dfffaf6bac139eea7c0a6cfc85fa58063275fc220a40449900d6b6dcb5b2"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/every-line.tsx": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
