@@ -2,13 +2,15 @@
 
 ## What & why
 
-A person who opens the docs to learn how Rusu works may never have thought about how an agent works in a repository. The pages of [Inside Rusu](../inside/README.md) each explain one part of the system, so they read as standalone parts. A reader who knows nothing has no way in from the start. This plan holds How Rusu Works, the part of the docs that teaches that person from nothing. The site it stands in is held by [site/](../site/README.md), and how a figure looks and moves by [docs-ui.md](../../../conventions/docs-ui.md).
+A person who opens the docs to learn how Rusu works may never have thought about how an agent works in a repository. The pages of [Inside Rusu](../inside/README.md) each explain one part of the system, so they read as standalone parts. A reader who knows nothing has no way in from the start. This plan holds How Rusu Works, the part of the docs that teaches that person from nothing.
+
+How Rusu Works is also where the user, who maintains Rusu, brainstorms and draws the design of the whole system. The two are one place with two purposes, so the design the user settles on is the page a person reads. The user said "Whatever the result of my system design visualization is exactly how other developers will see it too." The site it stands in is held by [site/](../site/README.md), and how a figure looks and moves by [docs-ui.md](../../../conventions/docs-ui.md).
 
 ## Approach
 
 How Rusu Works is a part of the docs at `/how-rusu-works`, from `apps/docs/content/80-how-rusu-works/`. The tree of pages shows it as its own labelled group above Inside Rusu, and previous and next stay inside it, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold.
 
-A page of How Rusu Works is a visual page, as [visual-page.md](../inside/visual-page.md) holds. Its figures are built from [figure-kit.md](../inside/figure-kit.md) and are held to the bar of Inside Rusu. They live in `src/visual/pages/how-rusu-works/`, in a folder that follows the address of the page below `/how-rusu-works`, such as `plan-folders/session/`. Those of the first page stand at the top of that folder. A page is true to the engine and draws open what the engine leaves open, as What a page says of [the pages of Inside Rusu](../inside/pages/README.md) holds. The pages of Inside Rusu are the examples a page draws from.
+A page of How Rusu Works is a visual page, as [visual-page.md](../inside/visual-page.md) holds. Its figures are built from [figure-kit.md](../inside/figure-kit.md) and are held to the bar of Inside Rusu. They live in `src/visual/pages/how-rusu-works/`, in a folder that follows the address of the page below `/how-rusu-works`, such as `plan-folders/session/`. Those of the first page stand at the top of that folder. A page is a design of Rusu. Generally the designs are ahead, and the engine follows immediately behind. Where a page and the engine say different things, either may be brought in line or neither, because the two "will not be far apart anyway", as the user said. The pages of Inside Rusu are the examples a page draws from.
 
 The figures carry a page, and the text under them is short. The user said the section "is for humans", that "users don't read any text", and that "Text is for agents, and structure, visualizations, and other aesthetically pleasing things are for humans". So whatever a page means to teach a person is shown in a figure, and the prose of a page is the account an agent reads.
 

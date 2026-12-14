@@ -10,7 +10,7 @@ Each page is a Markdown file under `apps/docs/content/90-inside/`, with its figu
 
 ### What a page says
 
-- **A page is true to the engine as it stands, and to the plans of what it explains.** The engine is `engine/` at the root of the repository, with its installed copy in `_rusu/docs/`. Where a figure and the engine disagree, the engine wins and the figure is redrawn from the engine.
+- **A page is true to the engine as it stands, and to the plans of what it explains.** The engine is `engine/` at the root of the repository, with its installed copy in `_rusu/docs/`.
 - **A thing the engine leaves open is drawn as open.** It is dashed and named, and it carries no detail the engine does not state. The user instructions are one such thing: `SELF_MAINTENANCE.md` states them as TBD, and `AGENTS.md` sends an agent only to `PROJECT.md` and to the manual of the plans.
 - **The account under a heading says what its figure teaches,** in plain prose drawn from the engine.
 - **One fact, one page.** A heading stands on one page of the section, and another page that needs the fact links there. "Where a fact lives" stands on the page of the project instructions. "The stamp comes last" stands on the page of a session.
@@ -41,9 +41,8 @@ A figure meets the section Inside Rusu and the Review list of [docs-ui.md](../..
 
 # Cursor
 
-No step of a page is open. The open threads below remain.
+No step of a page is open.
 
 # Open threads
 
-- The website has no way into Inside Rusu.
-- Most figures of Inside Rusu still draw the whole route of their actor as a track, such as `inside/finding-the-way.tsx` and `session/enter-work-leave.tsx`, which [docs-ui.md](../../../../conventions/docs-ui.md) now forbids. The user asked for this for every figure going forward, and Inside Rusu stays as it is, so whether these figures change is for the user to say.
+No open threads yet.
