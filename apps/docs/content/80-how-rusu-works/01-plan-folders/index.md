@@ -2,9 +2,13 @@
 
 An agent arrives knowing nothing about the part of the project it is asked to work on. The plan folders tell it what that part is, and why.
 
-## A plan splits into its parts
+## Why plan folders exist
 
-Every piece of work is a plan, and a plan splits into the plans of its parts. The root `README.md` is the plan of the whole project. It splits into a plan for the website and a plan for payments, and the website splits again into sign-in and account. Payments stands as one file, `payments.md`, until refunds needs a part of its own. Then `payments.md` becomes the folder `payments/`, with `refunds.md` inside. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
+A task too large for one session needs a place to be worked. The plan folders give it a plan, the root `README.md`, where an agent writes down what the problem is and why, and an approach it tries out. A plan says what to capture and how to write it, so an agent that arrives knowing nothing reads on from where the last one left.
+
+A plan splits into the plans of its parts, so several agents work at once, one on each. Parts that lean on each other hold each other up. So each part is split until it stands on its own, with each fact in one place. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
+
+The code follows the split. When the code changes, the plan it describes is flagged as out of sync, and an agent brings it back in line.
 
 ## The code follows the split
 
