@@ -3,6 +3,7 @@ import { OnArrival } from '@/figure/arrivals';
 import { CommandChip, commandChipBox } from '@/figure/command-chip';
 import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
+import { FigureText } from '@/figure/figure-text';
 import { FileCard, fileWidth } from '@/figure/file-card';
 import { Flow } from '@/figure/flow';
 import { FolderCard } from '@/figure/folder-card';
@@ -11,10 +12,11 @@ import { Part } from '@/figure/part';
 import { Place } from '@/figure/place';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
+import { RestCycle } from '@/figure/rest-loop';
 import { ABSENT, type Leg, type Route } from '@/figure/route';
 import { OnStep } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
-import { Travel } from '@/figure/travel';
+import { TRAVEL_MS, Travel } from '@/figure/travel';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import { type Box, type Row, blockBox, cardBox } from '@/visual/pages/how-rusu-works/parts';
@@ -28,7 +30,7 @@ type Scene = {
   code: Point;
   folder: Box;
   manual: Row;
-  plans: { outline: Box; plan: Row; written: Point };
+  plans: { outline: Box; plan: Row; written: Point; byHand: Point };
   hooks: { outline: Box; after: Row };
   program: { place: Box; cover: Point; drift: Point };
   namesCommand: Bend;
@@ -37,7 +39,7 @@ type Scene = {
 };
 
 const LABEL =
-  'A manual says when, a command does the work. A project holds the code file refunds.ts and _rusu/, with the manual closing out and the plan folders, which hold the plan refunds.md. The rusu program stands outside the project. Agent a7f2 has changed refunds.ts and its plan. Before its first commit it opens closing out. The manual names the command rusu coverage add, and says when to run it. Agent a7f2 runs the command. The command writes coverage.json beside the plan, the same way every time, and no agent edits that file by hand. After the commit, a git hook runs rusu drift check, and no agent decides to.';
+  'A manual says when, a command does the work. A project holds the code file refunds.ts and _rusu/, with the manual closing out and the plan folders, which hold the plan refunds.md. The rusu program stands outside the project. Agent a7f2 has changed refunds.ts and its plan. Before its first commit it opens closing out. The manual names the command rusu coverage add, and says when to run it. Agent a7f2 runs the command. The command writes coverage.json beside the plan, and a note under the file reads: never edited by hand. Again and again the command writes the file the same way. After the commit, a git hook runs rusu drift check, and no agent decides to.';
 
 const SUMMARY = 'a manual says when a command runs, and the command does the mechanical work';
 
@@ -71,22 +73,30 @@ const BLOCK_CORNER = 10;
 const CARD_CORNER = 13;
 const CHIP_CORNER = 20;
 
+const WRITE_DELAY = 300;
+const BY_HAND_DELAY = WRITE_DELAY + TRAVEL_MS + 500;
+const REWRITE_EVERY_MS = 5200;
+const REWRITE_DELAY = 400;
+
+const BY_HAND = 'never edited by hand';
+
 const WIDE: Scene = {
   width: 940,
-  height: 364,
-  project: { x: 20, y: 14, width: 620, height: 336 },
+  height: 384,
+  project: { x: 20, y: 14, width: 620, height: 356 },
   code: { x: 44, y: 150 },
-  folder: { x: 220, y: 40, width: 400, height: 186 },
+  folder: { x: 220, y: 40, width: 400, height: 212 },
   manual: { x: 240, y: 76, width: 360 },
   plans: {
-    outline: { x: 232, y: 134, width: 376, height: 74 },
+    outline: { x: 232, y: 134, width: 376, height: 100 },
     plan: { x: 244, y: 150, width: 160 },
     written: { x: 418, y: 148 },
+    byHand: { x: 510, y: 216 },
   },
-  hooks: { outline: { x: 44, y: 256, width: 576, height: 72 }, after: { x: 60, y: 274, width: 264 } },
-  program: { place: { x: 664, y: 14, width: 256, height: 336 }, cover: { x: 680, y: 120 }, drift: { x: 680, y: 272 } },
+  hooks: { outline: { x: 44, y: 276, width: 576, height: 72 }, after: { x: 60, y: 294, width: 264 } },
+  program: { place: { x: 664, y: 14, width: 256, height: 356 }, cover: { x: 680, y: 120 }, drift: { x: 680, y: 292 } },
   namesCommand: { from: { x: 600, y: 94 }, to: { x: 680, y: 140 }, via: { x: 650, y: 100 } },
-  runsCommand: { from: { x: 324, y: 292 }, to: { x: 680, y: 292 }, via: { x: 500, y: 292 } },
+  runsCommand: { from: { x: 324, y: 312 }, to: { x: 680, y: 312 }, via: { x: 500, y: 312 } },
   worker: {
     from: { x: -40, y: 110 },
     manual: { to: { x: 150, y: 94 }, tag: 'above' },
@@ -97,18 +107,19 @@ const WIDE: Scene = {
 
 const TALL: Scene = {
   width: 360,
-  height: 664,
+  height: 688,
   program: { place: { x: 6, y: 6, width: 348, height: 160 }, cover: { x: 119, y: 58 }, drift: { x: 24, y: 110 } },
-  project: { x: 6, y: 186, width: 348, height: 464 },
+  project: { x: 6, y: 186, width: 348, height: 488 },
   hooks: { outline: { x: 18, y: 242, width: 176, height: 68 }, after: { x: 30, y: 258, width: 152 } },
-  folder: { x: 14, y: 322, width: 332, height: 250 },
+  folder: { x: 14, y: 322, width: 332, height: 274 },
   manual: { x: 30, y: 364, width: 240 },
   plans: {
-    outline: { x: 22, y: 420, width: 316, height: 136 },
+    outline: { x: 22, y: 420, width: 316, height: 160 },
     plan: { x: 34, y: 440, width: 292 },
     written: { x: 34, y: 494 },
+    byHand: { x: 126, y: 562 },
   },
-  code: { x: 24, y: 590 },
+  code: { x: 24, y: 614 },
   namesCommand: { from: { x: 250, y: 364 }, to: { x: 250, y: 98 }, via: { x: 250, y: 231 } },
   runsCommand: { from: { x: 150, y: 258 }, to: { x: 150, y: 150 }, via: { x: 150, y: 204 } },
   worker: {
@@ -163,9 +174,20 @@ const drawingOf = (scene: Scene) => {
       <Flow {...scene.namesCommand} owner='engine' delay={200} steps={[NAMED_STEP]} />
       <CommandChip {...program.cover} command={COVER} delay={700} steps={[NAMED_STEP]} />
       <Part steps={[WRITE_STEP]}>
-        <Travel from={program.cover} to={plans.written} delay={300}>
+        <Travel from={program.cover} to={plans.written} delay={WRITE_DELAY}>
           <FileCard {...plans.written} name={WRITTEN} owner='project' state='holds' />
         </Travel>
+        <FigureText {...plans.byHand} kind='note' anchor='middle' delay={BY_HAND_DELAY}>
+          {BY_HAND}
+        </FigureText>
+        <RestCycle
+          everyMs={REWRITE_EVERY_MS}
+          items={[
+            <Travel key={WRITTEN} from={program.cover} to={plans.written} delay={REWRITE_DELAY}>
+              <FileCard {...plans.written} name={WRITTEN} owner='project' state='holds' />
+            </Travel>,
+          ]}
+        />
       </Part>
       <Flow {...scene.runsCommand} owner='engine' delay={200} steps={[HOOK_STEP]} />
       <CommandChip {...program.drift} command={DRIFT} delay={700} steps={[HOOK_STEP]} />
