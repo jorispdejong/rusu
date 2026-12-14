@@ -1,11 +1,11 @@
 {
   "commands.md": {
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/figures.ts": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/one-program.tsx": "bd4344c6431b43ed821b3d88303d4b401092e56ec9bb4eb91702e53802809b6d",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/one-program.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7",
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/commands/the-command-does-the-work.tsx": "f377c016c1756c7ad595464afca2674f844c70adcc18e291d6d620852cc506bc"
   },
   "hooks.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/commit-hooks.tsx": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/commit-hooks.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7",
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/commit-scene.ts": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/figures.ts": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/engine/hooks/session-hooks.tsx": "8ac2b28765c56f10430700359a406f2bc24974bc9b9cd71f67515051f466de5f",
