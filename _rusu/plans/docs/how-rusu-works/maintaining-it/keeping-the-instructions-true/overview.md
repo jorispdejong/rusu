@@ -24,7 +24,9 @@ The three things that hold: the system flows, what it says is true, and it never
 
 The user tells `a7f2` "Use bun, never npm.", which holds beyond the session. `a7f2` spawns the subagent `3c9e`, hands it a brief of what it saw, only what no file holds, and goes on with its own task. The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. It reads `PROJECT.md`, which leads an agent to `conventions/tooling.md`, where the rule lives. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains, and a toast reads "1 line changed". At rest `a7f2` stays at its task, and a new subagent under the next name of `e41b`, `9b05` and `5d10` does the same again.
 
-The wide composition sets the user and the task on the left, the brief and the manual in the middle, and `_rusu/` with `PROJECT.md` and `tooling.md` on the right. The phone composition stacks them.
+The brief and the manual stand together inside a dotted coral outline labelled "subagent", because they are what the subagent starts from. Three flows join the parts into one line. The quote of the user runs to the point where `a7f2` spawns the subagent. A coral flow hands the brief from that point into the outline. A blue flow leads from the manual to `PROJECT.md`, and the cyan flow leads on from there to `tooling.md`. The user said that without them the two boxes "hang freely in an empty space" and that it was "not that clear that there is a flow".
+
+The wide composition sets the user and the task on the left, the outline in the middle with the manual above the brief, and `_rusu/` with `PROJECT.md` and `tooling.md` on the right. So the line runs right into the brief, up to the manual, right into `_rusu/` and down to the rule. The phone composition stacks them, with the brief above the manual.
 
 The prose of the page names the three moments of `AGENTS.md` to spawn a subagent, how the subagent judges whether a change is worth making, and that a new rule rewrites an old one.
 

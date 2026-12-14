@@ -18,6 +18,7 @@ import { noteHeight } from '@/figure/sheet-layout';
 import { StepGate } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 import { User } from '@/figure/user';
+import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 
 const LABEL =
   'Self-maintenance at work. The user tells agent a7f2 "Use bun, never npm.", which holds beyond the session. a7f2 spawns subagent 3c9e, hands it a brief of what it saw, and goes on with its own task. The subagent follows SELF_MAINTENANCE.md, a manual of the engine. It reads PROJECT.md, which leads an agent to conventions/tooling.md, where the rule lives. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains. One line of _rusu changed.';
@@ -79,7 +80,11 @@ const range = (first: number, last: number): number[] =>
 
 const ALL = range(1, STEPS.length);
 
+const FROM_HAND_OFF = range(HAND_OFF_AT, STEPS.length);
+
 type Box = { x: number; y: number; width: number };
+
+type Bend = { from: Point; to: Point; via: Point };
 
 type Layout = {
   width: number;
@@ -89,13 +94,16 @@ type Layout = {
   said: { from: Point; via: Point };
   task: Point;
   call: Point;
+  starts: Box & { height: number };
+  handOff: Bend;
   brief: Box;
   manual: Point;
+  leads: Bend;
   manualNote?: string;
   folder: Box & { height: number };
   pointing: Box;
   ruleSheet: Box;
-  pointer: { from: Point; to: Point; via: Point };
+  pointer: Bend;
   toast?: Point;
   worker: Route;
   helper: Route;
@@ -114,9 +122,12 @@ const WIDE: Layout = {
   said: { from: { x: 198, y: 56 + QUOTE_HEIGHT }, via: { x: 250, y: 220 } },
   task: WIDE_TASK,
   call: WIDE_CALL,
-  brief: { x: 330, y: 300, width: 230 },
-  manual: { x: 350, y: 150 },
+  starts: { x: 306, y: 140, width: 268, height: 258 },
+  handOff: { from: { x: 252, y: 330 }, to: { x: 350, y: 338 }, via: { x: 300, y: 346 } },
+  brief: { x: 350, y: 294, width: 212 },
+  manual: { x: 350, y: 166 },
   manualNote: 'the manual it follows',
+  leads: { from: { x: 350 + fileWidth(MANUAL), y: 188 }, to: { x: 630, y: 136 }, via: { x: 606, y: 188 } },
   folder: { x: 610, y: 60, width: 300, height: 330 },
   pointing: { x: 630, y: 108, width: 260 },
   ruleSheet: { x: 630, y: 184, width: 260 },
@@ -129,10 +140,10 @@ const WIDE: Layout = {
   helper: {
     from: WIDE_CALL,
     legs: [
-      { to: { x: 360, y: 290 }, via: { x: 300, y: 300 }, tag: 'above' },
-      { to: { x: 338, y: 172 }, via: { x: 310, y: 230 }, tag: 'above' },
-      { to: { x: 596, y: 128 }, via: { x: 480, y: 110 }, tag: 'left' },
-      { to: { x: 596, y: 266 }, via: { x: 570, y: 200 }, tag: 'left' },
+      { to: { x: 372, y: 284 }, via: { x: 300, y: 294 }, tag: 'above' },
+      { to: { x: 329, y: 188 }, via: { x: 324, y: 240 }, tag: 'above' },
+      { to: { x: 592, y: 112 }, via: { x: 470, y: 110 }, tag: 'above' },
+      { to: { x: 596, y: 266 }, via: { x: 570, y: 200 }, tag: 'above' },
     ],
     exit: { x: 760, y: 540 },
     exitVia: { x: 620, y: 470 },
@@ -143,24 +154,27 @@ const WIDE: Layout = {
   ],
 };
 
-const TALL_TASK = { x: 130, y: 190 };
+const TALL_TASK = { x: 130, y: 176 };
 
-const TALL_CALL = { x: 212, y: 190 };
+const TALL_CALL = { x: 212, y: 176 };
 
 const TALL: Layout = {
   width: 360,
-  height: 756,
+  height: 760,
   user: { x: 26, y: 43 },
   quote: { x: 58, y: 10, width: 270 },
   said: { from: { x: 250, y: 10 + QUOTE_HEIGHT }, via: { x: 252, y: 130 } },
   task: TALL_TASK,
   call: TALL_CALL,
-  brief: { x: 110, y: 300, width: 230 },
-  manual: { x: 60, y: 420 },
-  folder: { x: 20, y: 490, width: 320, height: 250 },
-  pointing: { x: 40, y: 538, width: 256 },
-  ruleSheet: { x: 40, y: 604, width: 256 },
-  pointer: { from: { x: 40, y: 558 }, to: { x: 40, y: 626 }, via: { x: 8, y: 592 } },
+  starts: { x: 24, y: 304, width: 312, height: 176 },
+  handOff: { from: { x: 212, y: 186 }, to: { x: 220, y: 324 }, via: { x: 240, y: 258 } },
+  brief: { x: 62, y: 324, width: 230 },
+  manual: { x: 62, y: 424 },
+  leads: { from: { x: 200, y: 468 }, to: { x: 200, y: 546 }, via: { x: 212, y: 506 } },
+  folder: { x: 20, y: 498, width: 320, height: 250 },
+  pointing: { x: 40, y: 546, width: 256 },
+  ruleSheet: { x: 40, y: 612, width: 256 },
+  pointer: { from: { x: 40, y: 566 }, to: { x: 40, y: 634 }, via: { x: 8, y: 600 } },
   worker: {
     from: { x: 130, y: -40 },
     legs: [{ to: TALL_CALL, via: { x: 200, y: 90 }, orbit: TALL_TASK }],
@@ -168,16 +182,16 @@ const TALL: Layout = {
   helper: {
     from: TALL_CALL,
     legs: [
-      { to: { x: 98, y: 344 }, via: { x: 150, y: 290 }, tag: 'left' },
-      { to: { x: 290, y: 442 }, via: { x: 220, y: 420 }, tag: 'above' },
-      { to: { x: 314, y: 558 }, via: { x: 330, y: 500 }, tag: 'above' },
-      { to: { x: 314, y: 686 }, via: { x: 330, y: 620 }, tag: 'above' },
+      { to: { x: 314, y: 368 }, via: { x: 300, y: 250 }, tag: 'above' },
+      { to: { x: 300, y: 446 }, via: { x: 322, y: 408 }, tag: 'above' },
+      { to: { x: 314, y: 566 }, via: { x: 330, y: 504 }, tag: 'above' },
+      { to: { x: 314, y: 694 }, via: { x: 330, y: 628 }, tag: 'above' },
     ],
     exit: { x: 420, y: 760 },
     exitVia: { x: 380, y: 740 },
   },
   pools: [
-    { at: { x: 140, y: 200 }, r: 200, colour: 'cyan' },
+    { at: { x: 140, y: 186 }, r: 200, colour: 'cyan' },
     { at: { x: 180, y: 620 }, r: 220, colour: 'mint' },
   ],
 };
@@ -233,6 +247,8 @@ const drawingOf = (layout: Layout) => {
         </FigureText>
       </Part>
       <Call x={layout.call.x} y={layout.call.y} delay={900} steps={[1, HAND_OFF_AT]} />
+      <OwnerOutline {...layout.starts} owner='agent' label='subagent' delay={100} steps={FROM_HAND_OFF} />
+      <Flow {...layout.handOff} owner='agent' delay={100} steps={FROM_HAND_OFF} />
       <Sheet
         x={brief.x}
         y={brief.y}
@@ -244,7 +260,7 @@ const drawingOf = (layout: Layout) => {
           { text: 'only what no file holds', kind: 'note' },
         ]}
         owner='agent'
-        delay={200}
+        delay={500}
         steps={[HAND_OFF_AT]}
       />
       <OnArrival actor='helper' stop={BRIEF_STOP}>
@@ -265,6 +281,7 @@ const drawingOf = (layout: Layout) => {
       <FolderCard {...folder} name='_rusu/' delay={200} steps={ALL}>
         <FolderRow x={pointing.x} y={pointing.y} width={pointing.width} name='PROJECT.md' owner='project' delay={300} />
       </FolderCard>
+      <Flow {...layout.leads} owner='engine' delay={500} steps={range(MANUAL_AT, STEPS.length)} />
       <Flow {...layout.pointer} owner='project' delay={200} steps={range(READ_AT, STEPS.length)} />
       <Sheet
         x={ruleSheet.x}
