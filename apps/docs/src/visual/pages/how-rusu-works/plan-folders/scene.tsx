@@ -187,8 +187,12 @@ export const Pools = ({ scene }: PoolsProps) => (
   </>
 );
 
-interface ProjectProps {
+interface PlanFoldersProps {
   scene: Scene;
+}
+
+interface ProjectProps {
+  scene: Pick<Scene, 'project' | 'work'>;
 }
 
 export const Project = ({ scene }: ProjectProps) => (
@@ -209,7 +213,7 @@ export const Project = ({ scene }: ProjectProps) => (
   </>
 );
 
-export const PlanFolders = ({ scene }: ProjectProps) => (
+export const PlanFolders = ({ scene }: PlanFoldersProps) => (
   <OwnerOutline {...scene.outline} owner='plans' label='plan folders' delay={100} steps={[FIRST_STEP]} />
 );
 

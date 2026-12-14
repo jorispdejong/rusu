@@ -6,11 +6,10 @@ An agent arrives knowing nothing about the part of the project it is asked to wo
 
 The plan folders took their shape need by need.
 
-- **A place to work.** A task too large for one session gets a plan, the root `README.md`. An agent writes ideas down there and tries them, until a solution emerges.
-- **Cold agents.** A plan has a frame, What & why and Approach, and rules for how it is written. So an agent that arrives knowing nothing picks up where the last one left.
-- **Several agents.** A plan splits into the plans of its parts, one agent on each.
-- **Parts that stand alone.** A part that leans on another makes one agent wait on the other. So each part is split until it stands on its own, with each fact in one place. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
-- **Kept in sync.** The code follows the split. When the code changes, the plan it describes is flagged as out of sync, and an agent brings it back in line.
+- **A place to think.** An agent on a large task thinks as it works. Its thinking gets a place of its own, a plan in the plan folders, where ideas are written down and tried.
+- **Another agent continues.** A plan has a frame, What & why and Approach, and states only what is true now. So an agent that arrives knowing nothing picks up where the last one left.
+- **Several agents at once.** A plan comes apart into the plans of its parts, one agent on each. A plan with parts of its own is a plan folder, and a plan with none is a plan file.
+- **The shape of the project.** The work in the project comes apart the same way, so the plans end up with the shape of the project, as a result of the split.
 
 ## The code follows the split
 

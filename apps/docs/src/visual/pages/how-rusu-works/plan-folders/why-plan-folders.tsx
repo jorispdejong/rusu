@@ -3,372 +3,374 @@ import { OnArrival } from '@/figure/arrivals';
 import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
-import { Flow, Track } from '@/figure/flow';
 import { Part } from '@/figure/part';
-import { PlanTree } from '@/figure/plan-tree';
+import { type Plan, PlanTree } from '@/figure/plan-tree';
 import type { Point } from '@/figure/point';
-import { Rewrite } from '@/figure/rewrite';
+import { Pool, type PoolColour } from '@/figure/pool';
+import { RestCycle } from '@/figure/rest-loop';
 import { ABSENT, type Leg, type Route } from '@/figure/route';
 import { Sheet } from '@/figure/sheet';
 import { OnStep } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
+import { Travel } from '@/figure/travel';
 import { TypedLine } from '@/figure/typed-line';
 import { Added } from '@/visual/pages/how-rusu-works/added';
-import { EXAMPLE_LEAVES, type ExamplePlanId } from '@/visual/pages/how-rusu-works/example';
-import { KeptMark } from '@/visual/pages/how-rusu-works/kept-mark';
-import { type Box, chipBox, markOf, standBy } from '@/visual/pages/how-rusu-works/parts';
-import { WorkChip } from '@/visual/pages/how-rusu-works/work-group';
+import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
+import { type Box, capsuleBox, chipBox, openPlan, standBy } from '@/visual/pages/how-rusu-works/parts';
+import { WorkChip, WorkGroup } from '@/visual/pages/how-rusu-works/work-group';
 
-import {
-  FIRST_STEP,
-  PlanFolders,
-  Pools,
-  Project,
-  SCENES,
-  type Scene,
-  Work,
-  type WorkPart,
-  capsuleOf,
-  chipOf,
-  codePath,
-  planOf,
-} from './scene';
+import { FIRST_STEP, Project, type Scene, ScopeRing, grow } from './scene';
 
 const LABEL =
-  'Why plan folders exist, told through the needs that shaped them. Agent a7f2 has a task too large for one session, and the plan folders give it a place to work: one plan, README.md, open as an empty sheet beside the project. It types an idea, try idea-a, and tries it in the project. It strikes the idea, types try idea-b, and tries that instead. a7f2 leaves, and the sheet gets a frame, What & why and Approach, so an agent that knows nothing can follow. Agent 3c9e arrives, reads the sheet and carries on. a7f2 comes back, and two agents crowd one plan. So the plan splits into website.md and payments.md, one agent on each. website.md leans on payments.md and is blocked, so a7f2 waits on 3c9e. So each part is split until it stands alone, with each fact in one place: website.md becomes the folder website/ with sign-in.md and account.md, and payments.md the folder payments/ with refunds.md. A plan with parts of its own is a plan folder, and a plan with none is a plan file. The code follows the split: the code of each plan file lands in the project in a place of its own, joined to its plan. An agent changes the code of refunds, and refunds.md is flagged as out of sync. The agent brings refunds.md back in line, and the flag turns to a check. Agent after agent does the same as the code changes.';
+  'Why plan folders exist. A project without Rusu holds website/ and payments/. Inside website/ stands one box, sign-in & account, and agent a7f2 works at it. Its thinking hangs beside it as a note: an idea, a form for both, is struck, and the next, sign-in first, is written under it. The thinking needs a place of its own, so the note lets go of the agent and lands in a dotted box, the plan folders, as one plan named Sign-in & account. Another agent must be able to continue, so a7f2 leaves and the plan stays. Agent 3c9e arrives knowing nothing and reads it, and the notes get their frame: What & why, user accounts, and Approach, sign-in first. a7f2 comes back, and two agents crowd one plan. So the plan comes apart into sign-in and account under a website branch, one agent on each. As a result, the box sign-in & account in the project comes apart the same way, into sign-in and account, and the plan folders get a payments branch for payments/. The plans have the shape of the project.';
 
 const SUMMARY =
-  'the plan folders, shaped need by need: a place to work, cold agents, many agents, parts that stand alone, kept in sync';
+  'one agent’s thinking gets a place of its own, then a frame, then a split, and the plans take the shape of the project';
 
 const STEPS: FigureStep[] = [
-  { agent: 'a7f2', text: 'has a task too large for one session, and a place to work it: README.md' },
-  { agent: 'a7f2', text: 'writes an idea in the plan, and tries it in the project' },
-  { agent: 'a7f2', text: 'strikes it, writes a better one, and tries that' },
-  { text: 'a7f2 leaves, so the plan gets a frame a cold agent can follow' },
-  { agent: '3c9e', text: 'arrives knowing nothing, reads the plan, and carries on' },
+  { agent: 'a7f2', text: 'works on sign-in & account, in a project without Rusu' },
+  { agent: 'a7f2', text: 'thinks: one idea struck, the next under it' },
+  { text: 'the thinking gets a place of its own: one plan in the plan folders' },
+  { agent: '3c9e', text: 'arrives knowing nothing, after a7f2 left, and reads the plan' },
+  { text: 'the notes get their frame, so any agent can follow' },
   { agent: 'a7f2', text: 'comes back, and two agents crowd one plan' },
-  { text: 'the plan splits, one part for each agent' },
-  { agent: 'a7f2', text: 'waits: website.md leans on payments.md' },
-  { text: 'each part is split until it stands alone, each fact in one place' },
-  { text: 'the code follows the split' },
-  { agent: 'e41b', text: 'changes the code of refunds, and refunds.md is flagged' },
-  { agent: 'e41b', text: 'brings refunds.md back in line' },
+  { text: 'the plan comes apart into sign-in and account, under website' },
+  { text: 'the project comes apart the same way, and the plans have its shape' },
 ];
 
-const TRY_STEP = 2;
-const RETRY_STEP = 3;
-const FRAME_STEP = 4;
+const THINK_STEP = 2;
+const PLACE_STEP = 3;
+const COLD_STEP = 4;
+const FRAME_STEP = 5;
 const CROWD_STEP = 6;
 const SPLIT_STEP = 7;
-const LEAN_STEP = 8;
-const ALONE_STEP = 9;
-const CODE_STEP = 10;
-const CHANGE_STEP = 11;
+const RESULT_STEP = 8;
 
 const WRITER = 'writer';
-const RETURNER = 'returner';
 const COLD = 'cold';
-const KEEPER = 'keeper';
+const RETURNER = 'returner';
 
-const AT_ROOT = 0;
-const AT_TRY = 1;
-const AT_TRY_AGAIN = 3;
-const WRITER_STOPS = [AT_ROOT, AT_TRY, AT_TRY_AGAIN];
+const WRITER_STOPS = [0, 0, 0];
+const AT_CARD = 0;
+const AT_PART = 1;
+const COLD_STOPS = [ABSENT, ABSENT, ABSENT, AT_CARD, AT_CARD, AT_CARD, AT_PART];
+const RETURNER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_CARD, AT_PART];
 
-const AT_CROWD = 0;
-const AT_WEBSITE = 1;
-const RETURNER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_CROWD, AT_WEBSITE, AT_WEBSITE];
+const STRUCK_IDEA = 'a form for both';
+const KEPT_IDEA = 'sign-in first';
+const WHOLE = 'sign-in & account';
 
-const AT_SHEET = 0;
-const AT_PAYMENTS = 2;
-const COLD_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, AT_SHEET, 1, AT_PAYMENTS, AT_PAYMENTS];
-
-const AT_CODE = 0;
-const AT_PLAN = 1;
-const KEEPER_STOPS = [...Array.from({ length: CHANGE_STEP - 1 }, () => ABSENT), AT_CODE, AT_PLAN];
-
-const KEEPER_NAMES = ['e41b', '9b05', '5d10', '7a3c'];
-
-const CAPSULE_CORNER = 15;
-const SHEET_CORNER = 20;
-const LINE_PERIOD_MS = 3600;
-const STAND_GAP = 14;
-const SHEET_HEIGHT = 122;
-const FIRST_ROW = 76;
+const CARD_WIDTH = 240;
+const CARD_HEIGHT = 112;
+const NOTE_WIDTH = 200;
+const NOTE_HEIGHT = 92;
+const TEXT_INSET = 30;
+const NOTE_FIRST = 50;
+const CARD_TITLE = 30;
+const CARD_FIRST = 64;
 const ROW_GAP = 26;
-const ROW_INSET = 30;
-const NOTE_INDENT = 104;
+const FRAME_INDENT = 96;
+const TEXT_SIZE = 14;
+const TEXT_UNIT = 0.53;
+const STRIKE_AFTER_MS = 1300;
+const NEXT_AFTER_MS = 1900;
+const CAPSULE_CORNER = 15;
+const RING_ROOM = 5;
+const REST_TURN_MS = 2600;
 
-type Layout = {
-  scene: Scene;
-  sheet: { x: number; y: number; width: number };
-  tryAt: Point;
-  stands: {
-    root: Leg;
-    crowd: Leg;
-    website: Leg;
-    payments: Leg;
-    refunds: Leg;
-  };
-  comings: { writer: Point; cold: Point; keeper: Point; exit: Point; keeperExit: Point };
+type PlanId = 'website' | 'signIn' | 'account' | 'payments';
+
+const PLAN_NAMES: Record<PlanId, string> = {
+  website: 'website',
+  signIn: 'sign-in',
+  account: 'account',
+  payments: 'payments',
 };
 
-const standLeft = (box: Box): Point => ({ x: box.x - STAND_GAP, y: box.y + box.height / 2 });
+type Layout = {
+  width: number;
+  height: number;
+  scene: Pick<Scene, 'project' | 'work'>;
+  groups: { website: Box; payments: Box };
+  whole: Point;
+  chips: { signIn: Point; account: Point };
+  outline: Box;
+  card: Point;
+  note: Point;
+  tether: Point;
+  tree: Record<PlanId, Point>;
+  stands: { cardLeft: Leg; cardRight: Leg; signIn: Leg; account: Leg };
+  comings: { writer: Point; cold: Point; exit: Point };
+  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+};
 
-const grownRight = (box: Box): Box => ({ ...box, width: box.width + STAND_GAP });
-
-const TALL_SCENE: Scene = {
-  width: 360,
-  height: 486,
-  project: { x: 6, y: 284, width: 348, height: 192 },
-  work: { x: 16, y: 326, width: 300, height: 140 },
+const WIDE: Layout = {
+  width: 940,
+  height: 350,
+  scene: {
+    project: { x: 20, y: 128, width: 380, height: 206 },
+    work: { x: 36, y: 172, width: 348, height: 152 },
+  },
   groups: {
-    website: { x: 24, y: 334, width: 284, height: 82 },
-    payments: { x: 24, y: 424, width: 284, height: 36 },
+    website: { x: 46, y: 180, width: 328, height: 82 },
+    payments: { x: 46, y: 272, width: 328, height: 44 },
   },
-  chips: { signIn: { x: 222, y: 341 }, account: { x: 222, y: 379 }, refunds: { x: 222, y: 427 } },
-  outline: { x: 6, y: 18, width: 348, height: 232 },
+  whole: { x: 213, y: 206 },
+  chips: { signIn: { x: 287, y: 187 }, account: { x: 287, y: 225 } },
+  outline: { x: 440, y: 18, width: 480, height: 196 },
+  card: { x: 560, y: 62 },
+  note: { x: 430, y: 112 },
+  tether: { x: 432, y: 172 },
   tree: {
-    root: { x: 180, y: 40 },
-    website: { x: 100, y: 96 },
-    payments: { x: 280, y: 96 },
-    signIn: { x: 70, y: 152 },
-    account: { x: 190, y: 152 },
-    refunds: { x: 280, y: 206 },
+    website: { x: 600, y: 64 },
+    signIn: { x: 535, y: 140 },
+    account: { x: 665, y: 140 },
+    payments: { x: 820, y: 64 },
   },
-  lanes: {
-    refunds: { below: 258, beside: 338 },
-    account: { below: 266, beside: 328 },
-    signIn: { below: 274, beside: 318 },
+  stands: {
+    cardLeft: { to: { x: 546, y: 118 }, tag: 'left' },
+    cardRight: { to: { x: 814, y: 118 }, tag: 'right' },
+    signIn: { to: { x: 476, y: 155 }, tag: 'left' },
+    account: { to: { x: 724, y: 155 }, tag: 'right' },
   },
-  lanedHeight: 486,
+  comings: { writer: { x: -40, y: 221 }, cold: { x: 990, y: 118 }, exit: { x: 990, y: 200 } },
   pools: [
-    { at: { x: 180, y: 140 }, r: 220, colour: 'mint' },
-    { at: { x: 180, y: 390 }, r: 200, colour: 'cyan' },
+    { at: { x: 210, y: 240 }, r: 210, colour: 'cyan' },
+    { at: { x: 680, y: 110 }, r: 250, colour: 'mint' },
   ],
 };
 
-const WIDE_SCENE = SCENES.wide;
-
-const LAYOUTS = {
-  wide: {
-    scene: WIDE_SCENE,
-    sheet: { x: 560, y: 84, width: 240 },
-    tryAt: { x: 140, y: 232 },
-    stands: {
-      root: { to: standBy(capsuleOf(WIDE_SCENE, 'root')), tag: 'right' },
-      crowd: { to: standLeft(capsuleOf(WIDE_SCENE, 'root')), tag: 'left' },
-      website: { to: standLeft(capsuleOf(WIDE_SCENE, 'website', 'website.md')), tag: 'left' },
-      payments: { to: standBy(capsuleOf(WIDE_SCENE, 'payments', 'payments.md')), tag: 'right' },
-      refunds: { to: standBy(grownRight(capsuleOf(WIDE_SCENE, 'refunds'))), tag: 'right' },
-    },
-    comings: {
-      writer: { x: 990, y: 40 },
-      cold: { x: 990, y: 150 },
-      keeper: { x: -40, y: 300 },
-      exit: { x: 990, y: 120 },
-      keeperExit: { x: 990, y: 230 },
-    },
+const TALL: Layout = {
+  width: 360,
+  height: 434,
+  scene: {
+    project: { x: 6, y: 6, width: 348, height: 200 },
+    work: { x: 16, y: 50, width: 304, height: 148 },
   },
-  tall: {
-    scene: TALL_SCENE,
-    sheet: { x: 60, y: 84, width: 240 },
-    tryAt: { x: 60, y: 380 },
-    stands: {
-      root: { to: standBy(capsuleOf(TALL_SCENE, 'root')), tag: 'right' },
-      crowd: { to: standLeft(capsuleOf(TALL_SCENE, 'root')), tag: 'left' },
-      website: { to: { x: 100, y: 150 }, tag: 'left' },
-      payments: { to: { x: 280, y: 150 }, tag: 'right' },
-      refunds: { to: standLeft(capsuleOf(TALL_SCENE, 'refunds')), tag: 'left' },
-    },
-    comings: {
-      writer: { x: 400, y: 55 },
-      cold: { x: 400, y: 145 },
-      keeper: { x: -40, y: 442 },
-      exit: { x: 400, y: 200 },
-      keeperExit: { x: 400, y: 300 },
-    },
+  groups: {
+    website: { x: 24, y: 58, width: 288, height: 82 },
+    payments: { x: 24, y: 150, width: 288, height: 44 },
   },
-} satisfies Record<string, Layout>;
-
-const sheetBox = (layout: Layout): Box => ({ ...layout.sheet, height: SHEET_HEIGHT });
-
-const tryBox = (layout: Layout, name: string): Box => chipBox(layout.tryAt, name);
-
-const writerRoute = (layout: Layout): Route => {
-  const tried = { to: standBy(tryBox(layout, 'idea-a')), tag: 'right' as const };
-  return {
-    from: layout.comings.writer,
-    legs: [layout.stands.root, tried, layout.stands.root, tried],
-    exit: layout.comings.exit,
-  };
+  whole: { x: 151, y: 84 },
+  chips: { signIn: { x: 225, y: 65 }, account: { x: 225, y: 103 } },
+  outline: { x: 6, y: 236, width: 348, height: 186 },
+  card: { x: 60, y: 276 },
+  note: { x: 140, y: 214 },
+  tether: { x: 312, y: 216 },
+  tree: {
+    website: { x: 110, y: 272 },
+    signIn: { x: 64, y: 340 },
+    account: { x: 176, y: 340 },
+    payments: { x: 270, y: 272 },
+  },
+  stands: {
+    cardLeft: { to: { x: 46, y: 332 }, tag: 'left' },
+    cardRight: { to: { x: 314, y: 332 }, tag: 'right' },
+    signIn: { to: { x: 64, y: 396 }, tag: 'left' },
+    account: { to: { x: 176, y: 396 }, tag: 'right' },
+  },
+  comings: { writer: { x: 400, y: 99 }, cold: { x: 400, y: 332 }, exit: { x: 400, y: 420 } },
+  pools: [
+    { at: { x: 180, y: 110 }, r: 200, colour: 'cyan' },
+    { at: { x: 180, y: 340 }, r: 220, colour: 'mint' },
+  ],
 };
 
-const returnerRoute = (layout: Layout): Route => ({
+const planOf = (layout: Layout, id: PlanId): Plan =>
+  openPlan(id, PLAN_NAMES[id], layout.tree[id], id === 'signIn' || id === 'account' ? 'website' : undefined);
+
+const capsuleOf = (layout: Layout, id: PlanId): Box => capsuleBox({ ...layout.tree[id], label: PLAN_NAMES[id] });
+
+const wholeBox = (layout: Layout): Box => chipBox(layout.whole, WHOLE);
+
+const cardBox = (layout: Layout): Box => ({ ...layout.card, width: CARD_WIDTH, height: CARD_HEIGHT });
+
+const noteBox = (layout: Layout): Box => ({ ...layout.note, width: NOTE_WIDTH, height: NOTE_HEIGHT });
+
+const textWidth = (text: string): number => text.length * TEXT_SIZE * TEXT_UNIT;
+
+const writerRoute = (layout: Layout): Route => ({
   from: layout.comings.writer,
-  legs: [layout.stands.crowd, layout.stands.website],
+  legs: [{ to: standBy(wholeBox(layout)), tag: 'right' }],
   exit: layout.comings.exit,
 });
 
 const coldRoute = (layout: Layout): Route => ({
   from: layout.comings.cold,
-  legs: [{ to: standBy(sheetBox(layout)), tag: 'right' }, layout.stands.root, layout.stands.payments],
+  legs: [layout.stands.cardRight, layout.stands.account],
   exit: layout.comings.exit,
 });
 
-const keeperRoute = (layout: Layout): Route => ({
-  from: layout.comings.keeper,
-  legs: [{ to: standBy(chipOf(layout.scene, 'refunds')), tag: 'right' }, layout.stands.refunds],
-  exit: layout.comings.keeperExit,
+const returnerRoute = (layout: Layout): Route => ({
+  from: layout.comings.writer,
+  legs: [layout.stands.cardLeft, layout.stands.signIn],
+  exit: layout.comings.exit,
 });
 
-const leanOf = (scene: Scene): { from: Point; to: Point; via: Point } => {
-  const website = capsuleOf(scene, 'website', 'website.md');
-  const payments = capsuleOf(scene, 'payments', 'payments.md');
-  const from = { x: website.x + website.width + 4, y: website.y + website.height / 2 };
-  const to = { x: payments.x - 6, y: payments.y + payments.height / 2 };
-  return { from, to, via: { x: (from.x + to.x) / 2, y: from.y } };
-};
-
-const ADDED_AT: Partial<Record<WorkPart, number>> = {
-  website: CODE_STEP,
-  payments: CODE_STEP,
-  signIn: CODE_STEP,
-  account: CODE_STEP,
-  refunds: CODE_STEP,
-};
-
-const PARTS: Array<{ parent: ExamplePlanId; parts: ExamplePlanId[] }> = [
-  { parent: 'website', parts: ['signIn', 'account'] },
-  { parent: 'payments', parts: ['refunds'] },
-];
-
-interface TriedProps {
-  layout: Layout;
-  name: string;
-  step: number;
-  until: number;
+interface StrikeProps {
+  x: number;
+  y: number;
+  text: string;
+  delay?: number;
 }
 
-const Tried = ({ layout, name, step, until }: TriedProps) => (
-  <Part steps={[step]} until={until}>
-    <Added step={step} box={tryBox(layout, name)} corner={9}>
-      <WorkChip {...layout.tryAt} name={name} />
-    </Added>
-  </Part>
+const Strike = ({ x, y, text, delay }: StrikeProps) => (
+  <line
+    x1={x - 2}
+    x2={x + textWidth(text) + 2}
+    y1={y - TEXT_SIZE * 0.32}
+    y2={y - TEXT_SIZE * 0.32}
+    pathLength={1}
+    strokeDasharray={1}
+    strokeWidth='1.6'
+    data-act={delay === undefined ? undefined : ''}
+    className='stroke-coral'
+    style={delay === undefined ? undefined : { animation: `figure-draw 420ms var(--ease-settle) ${delay}ms both` }}
+  />
 );
 
+interface IdeasProps {
+  x: number;
+  y: number;
+}
+
+const ThinkingIdeas = ({ x, y }: IdeasProps) => (
+  <>
+    <TypedLine x={x} y={y} text={STRUCK_IDEA} look='text' size={TEXT_SIZE} />
+    <Strike x={x} y={y} text={STRUCK_IDEA} delay={STRIKE_AFTER_MS} />
+    <TypedLine x={x} y={y + ROW_GAP} text={KEPT_IDEA} look='text' size={TEXT_SIZE} delay={NEXT_AFTER_MS} />
+  </>
+);
+
+const PlainIdeas = ({ x, y }: IdeasProps) => (
+  <>
+    <text x={x} y={y} className='fill-ink/55 font-text font-medium' style={{ fontSize: TEXT_SIZE }}>
+      {STRUCK_IDEA}
+    </text>
+    <Strike x={x} y={y} text={STRUCK_IDEA} />
+    <text x={x} y={y + ROW_GAP} className='fill-ink font-text font-medium' style={{ fontSize: TEXT_SIZE }}>
+      {KEPT_IDEA}
+    </text>
+  </>
+);
+
+const Frame = ({ x, y }: IdeasProps) => (
+  <>
+    <FigureText x={x} y={y}>
+      What & why
+    </FigureText>
+    <FigureText x={x + FRAME_INDENT} y={y} kind='note'>
+      user accounts
+    </FigureText>
+    <FigureText x={x} y={y + ROW_GAP}>
+      Approach
+    </FigureText>
+    <FigureText x={x + FRAME_INDENT} y={y + ROW_GAP} kind='note'>
+      {KEPT_IDEA}
+    </FigureText>
+  </>
+);
+
+const RING_PAIRS: Array<{ plan: PlanId; part: (layout: Layout) => Box; corner: number }> = [
+  { plan: 'website', part: layout => layout.groups.website, corner: 12 },
+  { plan: 'signIn', part: layout => chipBox(layout.chips.signIn, 'sign-in'), corner: 9 },
+  { plan: 'account', part: layout => chipBox(layout.chips.account, 'account'), corner: 9 },
+  { plan: 'payments', part: layout => layout.groups.payments, corner: 12 },
+];
+
 const drawingOf = (layout: Layout) => {
-  const { scene } = layout;
-  const plan = (id: ExamplePlanId, label?: string) => planOf(scene, id, label);
-  const capsule = (id: ExamplePlanId, label?: string) => capsuleOf(scene, id, label);
-  const sheet = sheetBox(layout);
-  const rowX = sheet.x + ROW_INSET;
-  const firstRow = sheet.y + FIRST_ROW;
-  const secondRow = firstRow + ROW_GAP;
-  const refunds = capsule('refunds');
+  const card = cardBox(layout);
+  const note = noteBox(layout);
+  const whole = wholeBox(layout);
+  const writerAt = standBy(whole);
+  const cardText = { x: card.x + TEXT_INSET, y: card.y + CARD_FIRST };
+  const plan = (id: PlanId) => planOf(layout, id);
 
   return (
     <>
-      <Pools scene={scene} />
-      <Project scene={scene} />
-      <PlanFolders scene={scene} />
-      {EXAMPLE_LEAVES.map(leaf => (
-        <Track
-          key={leaf.id}
-          d={codePath(scene, leaf.id)}
-          owner='project'
-          comets={1}
-          periodMs={LINE_PERIOD_MS}
-          steps={[CODE_STEP]}
-        />
+      {layout.pools.map(pool => (
+        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
       ))}
-      <Work scene={scene} addedAt={ADDED_AT} />
-      <Tried layout={layout} name='idea-a' step={TRY_STEP} until={RETRY_STEP} />
-      <Tried layout={layout} name='idea-b' step={RETRY_STEP} until={CODE_STEP} />
-      <PlanTree plans={[plan('root')]} delay={300} steps={[FIRST_STEP]} />
-      <OnStep at={[CROWD_STEP]}>
-        <Flash {...capsule('root')} corner={CAPSULE_CORNER + 3} />
-      </OnStep>
-      <Part steps={[FIRST_STEP]} until={SPLIT_STEP}>
-        <Sheet {...layout.sheet} height={SHEET_HEIGHT} owner='project' name='README.md' delay={500} />
-        <Part steps={[TRY_STEP]} until={RETRY_STEP}>
-          <TypedLine x={rowX} y={firstRow} text='try idea-a' />
-        </Part>
-        <Part steps={[RETRY_STEP]} until={FRAME_STEP}>
-          <Rewrite x={rowX} y={firstRow} before='try idea-a' after='try idea-b' />
-        </Part>
-        <Part steps={[FRAME_STEP]}>
-          <Added step={FRAME_STEP} box={{ ...sheet, y: firstRow - 18, height: ROW_GAP + 26 }} corner={12}>
-            <FigureText x={rowX} y={firstRow}>
-              What & why
-            </FigureText>
-            <FigureText x={rowX + NOTE_INDENT} y={firstRow} kind='note'>
-              a large task
-            </FigureText>
-            <FigureText x={rowX} y={secondRow}>
-              Approach
-            </FigureText>
-            <FigureText x={rowX + NOTE_INDENT} y={secondRow} kind='mono'>
-              idea-b
-            </FigureText>
+      <Project scene={layout.scene} />
+      <WorkGroup {...layout.groups.website} name='website' delay={200} steps={[FIRST_STEP]} />
+      <WorkGroup {...layout.groups.payments} name='payments' delay={300} steps={[FIRST_STEP]} />
+      <Part steps={[FIRST_STEP]} until={RESULT_STEP}>
+        <WorkChip {...layout.whole} name={WHOLE} delay={400} />
+      </Part>
+      {(['signIn', 'account'] as const).map(id => (
+        <Part key={id} steps={[RESULT_STEP]}>
+          <Added step={RESULT_STEP} box={chipBox(layout.chips[id], PLAN_NAMES[id])} corner={9}>
+            <WorkChip {...layout.chips[id]} name={PLAN_NAMES[id]} />
           </Added>
         </Part>
-      </Part>
-      <OnArrival actor={COLD} stop={AT_SHEET}>
-        <ReadSweep {...sheet} corner={SHEET_CORNER} />
-      </OnArrival>
-      <OnArrival actor={WRITER} stop={AT_TRY}>
-        <Flash {...tryBox(layout, 'idea-a')} corner={9} />
-      </OnArrival>
-      <Part steps={[SPLIT_STEP]} until={LEAN_STEP}>
-        <Added step={SPLIT_STEP} box={capsule('website', 'website.md')} corner={CAPSULE_CORNER}>
-          <PlanTree plans={[plan('root'), plan('website', 'website.md')]} />
-        </Added>
-      </Part>
-      <Part steps={[LEAN_STEP]} until={ALONE_STEP}>
-        <PlanTree plans={[plan('root'), { ...plan('website', 'website.md'), state: 'blocked' }]} />
-        <Flow {...leanOf(scene)} owner='agent' delay={150} />
-      </Part>
-      <Part steps={[SPLIT_STEP]} until={ALONE_STEP}>
-        <Added step={SPLIT_STEP} box={capsule('payments', 'payments.md')} corner={CAPSULE_CORNER}>
-          <PlanTree plans={[plan('root'), plan('payments', 'payments.md')]} />
-        </Added>
-      </Part>
-      {PARTS.map(group => (
-        <Added key={group.parent} step={ALONE_STEP} box={capsule(group.parent)} corner={CAPSULE_CORNER}>
-          <PlanTree
-            plans={[plan('root'), plan(group.parent), ...group.parts.map(id => plan(id))]}
-            delay={200}
-            steps={[ALONE_STEP]}
-          />
-        </Added>
       ))}
-      <OnArrival actor={KEEPER} stop={AT_CODE}>
-        <Flash {...chipOf(scene, 'refunds')} corner={9} />
-      </OnArrival>
-      <Part steps={[CHANGE_STEP]}>
-        <KeptMark
-          actor={KEEPER}
-          stop={AT_PLAN}
-          behindAt={AT_CODE}
-          box={refunds}
-          corner={CAPSULE_CORNER}
-          mark={markOf(refunds)}
+      <Part steps={[THINK_STEP]} until={PLACE_STEP}>
+        <path
+          d={`M ${writerAt.x} ${writerAt.y} L ${layout.tether.x} ${layout.tether.y}`}
+          fill='none'
+          strokeWidth='1.6'
+          strokeLinecap='round'
+          strokeDasharray='2 5'
+          className='stroke-coral/60'
         />
+        <Added step={THINK_STEP} box={note} corner={20}>
+          <Sheet {...layout.note} width={NOTE_WIDTH} height={NOTE_HEIGHT} owner='agent' caps='thinking' />
+          <ThinkingIdeas x={note.x + TEXT_INSET} y={note.y + NOTE_FIRST} />
+        </Added>
       </Part>
+      <Added step={PLACE_STEP} box={layout.outline} corner={14}>
+        <OwnerOutline {...layout.outline} owner='plans' label='plan folders' steps={[PLACE_STEP]} />
+      </Added>
+      <Part steps={[PLACE_STEP]} until={SPLIT_STEP}>
+        <OnStep at={[PLACE_STEP]}>
+          <Travel from={layout.note} to={layout.card}>
+            <Sheet {...layout.card} width={CARD_WIDTH} height={CARD_HEIGHT} owner='project' />
+            <FigureText x={cardText.x} y={card.y + CARD_TITLE}>
+              Sign-in & account
+            </FigureText>
+            <PlainIdeas {...cardText} />
+          </Travel>
+        </OnStep>
+        <Part steps={[COLD_STEP]}>
+          <Sheet {...layout.card} width={CARD_WIDTH} height={CARD_HEIGHT} owner='project' />
+          <FigureText x={cardText.x} y={card.y + CARD_TITLE}>
+            Sign-in & account
+          </FigureText>
+          <Part steps={[COLD_STEP]} until={FRAME_STEP}>
+            <PlainIdeas {...cardText} />
+          </Part>
+          <Part steps={[FRAME_STEP]}>
+            <Added step={FRAME_STEP} box={{ ...card, y: cardText.y - 18, height: ROW_GAP + 26 }} corner={10}>
+              <Frame {...cardText} />
+            </Added>
+          </Part>
+        </Part>
+      </Part>
+      <OnArrival actor={COLD} stop={AT_CARD}>
+        <ReadSweep {...card} corner={20} />
+      </OnArrival>
+      <OnStep at={[CROWD_STEP]}>
+        <Flash {...card} corner={22} />
+      </OnStep>
+      <Added step={SPLIT_STEP} box={capsuleOf(layout, 'website')} corner={CAPSULE_CORNER}>
+        <PlanTree plans={[plan('website'), plan('signIn'), plan('account')]} delay={200} steps={[SPLIT_STEP]} />
+      </Added>
+      <Added step={RESULT_STEP} box={capsuleOf(layout, 'payments')} corner={CAPSULE_CORNER}>
+        <PlanTree plans={[plan('payments')]} delay={200} steps={[RESULT_STEP]} />
+      </Added>
+      <RestCycle
+        everyMs={REST_TURN_MS}
+        items={RING_PAIRS.map(pair => (
+          <g key={pair.plan}>
+            <ScopeRing box={grow(capsuleOf(layout, pair.plan), RING_ROOM)} corner={CAPSULE_CORNER + RING_ROOM} />
+            <ScopeRing box={grow(pair.part(layout), RING_ROOM)} corner={pair.corner + RING_ROOM} />
+          </g>
+        ))}
+      />
       <Actor
         id={WRITER}
         route={writerRoute(layout)}
         stepStops={WRITER_STOPS}
-        rest='stay'
-        restStop={ABSENT}
-        names={['a7f2']}
-      />
-      <Actor
-        id={RETURNER}
-        route={returnerRoute(layout)}
-        stepStops={RETURNER_STOPS}
         rest='stay'
         restStop={ABSENT}
         names={['a7f2']}
@@ -381,7 +383,14 @@ const drawingOf = (layout: Layout) => {
         restStop={ABSENT}
         names={['3c9e']}
       />
-      <Actor id={KEEPER} route={keeperRoute(layout)} stepStops={KEEPER_STOPS} names={KEEPER_NAMES} />
+      <Actor
+        id={RETURNER}
+        route={returnerRoute(layout)}
+        stepStops={RETURNER_STOPS}
+        rest='stay'
+        restStop={ABSENT}
+        names={['a7f2']}
+      />
     </>
   );
 };
@@ -391,8 +400,8 @@ export const WhyPlanFolders = () => (
     label={LABEL}
     summary={SUMMARY}
     steps={STEPS}
-    wide={{ width: WIDE_SCENE.width, height: WIDE_SCENE.lanedHeight, drawing: drawingOf(LAYOUTS.wide) }}
-    tall={{ width: TALL_SCENE.width, height: TALL_SCENE.lanedHeight, drawing: drawingOf(LAYOUTS.tall) }}
+    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
+    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
     isNarrated={false}
   />
 );

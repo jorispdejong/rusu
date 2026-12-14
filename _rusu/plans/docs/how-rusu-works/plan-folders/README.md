@@ -18,7 +18,7 @@ The message has three layers, each a level of detail.
 - **Content.** What one plan holds and how it says it.
 - **Kept true.** A wrong plan reads exactly like a right one. So plans are bound to their code, and every session starts and ends in a fixed way.
 
-The page Plan folders opens on why the plan folders exist, explained through their need as the transformation they went through: a place for one agent to work and brainstorm, a frame so a cold agent picks the work up, a split so several agents work at once, parts split until they stand alone, the code that follows the split, and a flag on what goes out of sync so an agent brings it back in line. That first figure touches each layer at its highest level. The rest of the page shows the shape and the promise. The pages below it unpack the content and the keeping true. These are the pages, in reading order, each held by its own plan.
+The page Plan folders opens on why the plan folders exist, explained through their need as the transformation they went through. One agent's thinking gets a place of its own, a frame lets a cold agent pick it up, a split lets several agents work at once, and the plans end up with the shape of the project. The rest of the page shows the shape and the promise. The pages below it unpack the content and the keeping true. These are the pages, in reading order, each held by its own plan.
 
 - `/how-rusu-works/plan-folders`, from `content/80-how-rusu-works/01-plan-folders/index.md`, held by [overview.md](overview.md).
 - `/how-rusu-works/plan-folders/a-plan`, from `01-a-plan.md`, held by [a-plan.md](a-plan.md).
