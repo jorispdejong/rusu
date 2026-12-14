@@ -6,6 +6,13 @@
     "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/plans-beside.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
     "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/three-notes.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
   },
+  "the-memory.md": {
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/figures.ts": "f19c96309dbc915eea6d358704bb7920d26f54269cbaa7ab507061531daa84ae",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/memory.tsx": "f19c96309dbc915eea6d358704bb7920d26f54269cbaa7ab507061531daa84ae",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/note-parts.tsx": "f19c96309dbc915eea6d358704bb7920d26f54269cbaa7ab507061531daa84ae",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/plans-beside.tsx": "f19c96309dbc915eea6d358704bb7920d26f54269cbaa7ab507061531daa84ae",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/three-notes.tsx": "f19c96309dbc915eea6d358704bb7920d26f54269cbaa7ab507061531daa84ae"
+  },
   "what-is-true-now.md": {
     "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
     "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-folders-tree.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
