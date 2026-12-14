@@ -12,7 +12,7 @@ Every page is built ahead of time. The site serves each page twice: as a rendere
 
 A page written for a person, such as a page of [How Rusu Works](../how-rusu-works/README.md), shows figures. Such a page is a visual page, whose figures live in code and are bound to its headings. Every figure is built from one kit. A figure moves with the easings and durations of the website, which live in `packages/ui` for both sites, as [ui.md](../../workspace/ui.md) holds.
 
-The site shares the brand, the header and the toolchain with the website, through [workspace/](../../workspace/README.md). How a page of the docs looks and behaves is stated in the convention [docs-ui.md](../../../conventions/docs-ui.md).
+The site shares the brand, the logo, the menu of the header, the theme switch and the toolchain with the website, through [workspace/](../../workspace/README.md). How a page of the docs looks and behaves is stated in the convention [docs-ui.md](../../../conventions/docs-ui.md).
 
 # Plans
 

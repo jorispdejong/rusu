@@ -163,7 +163,7 @@ export const HowItWorks = () => (
     <Reveal className='flex w-full max-w-[1376px] flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:px-8'>
       <div className={cn(RISE, 'flex max-w-[760px] flex-col gap-[22px]')}>
         <SectionLabel className='text-[14px] leading-[18px] tracking-[0.12em]'>One binary, many projects</SectionLabel>
-        <h2 className='font-display text-[38px] leading-[1.08] font-semibold tracking-[-0.04em] sm:text-[56px] lg:text-[72px] lg:leading-[76px]'>
+        <h2 className='font-display text-[38px] leading-[1.08] font-medium tracking-[-0.04em] sm:text-[56px] lg:text-[72px] lg:leading-[76px]'>
           One binary.
           <br />
           <Stress>Project after project.</Stress>

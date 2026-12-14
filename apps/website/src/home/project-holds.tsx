@@ -129,7 +129,7 @@ export const ProjectHolds = () => (
         style={staggered(1)}
         className={cn(
           RISE,
-          'font-display text-[36px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[52px] lg:text-[68px] lg:leading-[76px]',
+          'font-display text-[36px] leading-[1.12] font-medium tracking-[-0.035em] sm:text-[52px] lg:text-[68px] lg:leading-[76px]',
         )}
       >
         Agents come and go.
@@ -174,7 +174,7 @@ export const ProjectHolds = () => (
               className={cn(RISE, 'flex flex-col gap-2.5 xl:absolute xl:w-[330px]', part.place)}
             >
               <SectionLabel>{part.owner}</SectionLabel>
-              <h3 className='font-display text-[24px] leading-[30px] font-semibold tracking-[-0.02em] xl:text-[28px] xl:leading-[34px]'>
+              <h3 className='font-display text-[24px] leading-[30px] font-medium tracking-[-0.02em] xl:text-[28px] xl:leading-[34px]'>
                 {part.title}
               </h3>
               <p className='text-[16px] leading-6 text-ink/80'>{part.body}</p>

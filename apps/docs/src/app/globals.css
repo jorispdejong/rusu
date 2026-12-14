@@ -1,3 +1,9 @@
 @import 'tailwindcss';
 @import '@rusu/ui/styles/theme.css';
 @import '@rusu/ui/motion/motion.css';
+
+@layer base {
+  :root {
+    --site-header-height: 4rem;
+  }
+}

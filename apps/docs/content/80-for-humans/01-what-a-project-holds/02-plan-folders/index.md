@@ -26,6 +26,6 @@ The plan folders make an agent think about the structure of the project before i
 
 ## In depth
 
-- [A plan](/how-rusu-works/what-a-project-holds/plan-folders/a-plan): what a plan folder holds, its README, how a status travels up and the life of a plan.
+- [A plan](/for-humans/what-a-project-holds/plan-folders/a-plan): what a plan folder holds, its README, how a status travels up and the life of a plan.
 
-How an agent finds its way in the plan folders is shown in [Where to work](/how-rusu-works/using-it/where-to-work). How the plans stay true is shown in [Keeping the plans true](/how-rusu-works/maintaining-it/keeping-the-plans-true).
+How an agent finds its way in the plan folders is shown in [Where to work](/for-humans/using-it/where-to-work). How the plans stay true is shown in [Keeping the plans true](/for-humans/maintaining-it/keeping-the-plans-true).

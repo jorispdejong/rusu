@@ -11,7 +11,7 @@ The brand system is designed in Paper. Its design shows only the light theme of 
 The luminous shaded mark carries a page, among frosted panels and large soft shapes of light.
 
 - **Palette.** The ground, navy ink, blue, cyan, mint, coral for actions, and white. The gradient of the brand runs from blue through cyan and mint to coral. The sea gradient runs from navy through blue, cyan and mint to the ground.
-- **Type.** Sora SemiBold for display, Manrope for text, JetBrains Mono for code.
+- **Type.** Sora for display, in Medium for the headlines of the website and the titles and headings of the docs, and in SemiBold for the wordmark. Manrope for text, JetBrains Mono for code.
 - **Voice.** Warm and forward-looking, and concrete at the end of every thought.
 
 The values of the palette, the gradients and the typefaces are the [tokens](tokens.md), which the website, the docs and the logo build from.
@@ -35,4 +35,4 @@ Graphic language holds four figures, namely "Glass over the ribbon", "Inward", "
 
 ## Open threads
 
-No open threads yet.
+- The design of the brand system sets its headlines in Sora SemiBold, while the website and the docs set theirs in Medium. Its headlines move to Medium when the design is next changed.

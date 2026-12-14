@@ -2,7 +2,7 @@
 
 ## What & why
 
-The page The project instructions shows that `PROJECT.md` says when to read each convention. A reader does not yet know what a convention holds, or how a project comes to have one. This plan holds the page at `/how-rusu-works/what-a-project-holds/project-instructions/conventions`, from `content/80-how-rusu-works/01-what-a-project-holds/03-project-instructions/01-conventions.md`. The manuals it explains are `engine/docs/CREATE_NEW_CONVENTIONS.md` and `engine/docs/HOW_TO_WRITE_PROJECT_MD.md`, with the design of conventions held by [conventions.md](../../../../engine/project-instructions/conventions.md). What `PROJECT.md` holds is held by [overview.md](overview.md), the conventions a project can take by [library.md](../../library.md), and how an agent reads only the rules its work needs by [how-to-work.md](../../using-it/how-to-work.md).
+The page The project instructions shows that `PROJECT.md` says when to read each convention. A reader does not yet know what a convention holds, or how a project comes to have one. This plan holds the page at `/for-humans/what-a-project-holds/project-instructions/conventions`, from `content/80-for-humans/01-what-a-project-holds/03-project-instructions/01-conventions.md`. The manuals it explains are `engine/docs/CREATE_NEW_CONVENTIONS.md` and `engine/docs/HOW_TO_WRITE_PROJECT_MD.md`, with the design of conventions held by [conventions.md](../../../../engine/project-instructions/conventions.md). What `PROJECT.md` holds is held by [overview.md](overview.md), the conventions a project can take by [library.md](../../library.md), and how an agent reads only the rules its work needs by [how-to-work.md](../../using-it/how-to-work.md).
 
 ## Approach
 

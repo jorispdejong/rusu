@@ -6,6 +6,8 @@ Paper is where the look and the behavior of everything Rusu shows a person is de
 
 A UI change is a change to what a page looks like or how it behaves. It is designed in Paper before it is built, because a design is cheap to change and a built page is not. A code change that leaves every page looking and behaving the same is no UI change and needs no design.
 
+A figure of How Rusu Works or of The Surface never goes through Paper. It is system design rather than UI design, so it is designed directly in its code in `apps/docs`, as [the plan of How Rusu Works](../plans/docs/how-rusu-works/README.md) holds.
+
 - **The design step needs the Paper MCP.** In a session without it, the step is skipped and the change goes straight to code. Its absence is no reason to stop the work.
 - **The part is found before it is designed.** The file is searched for the part the work changes, through the page list and the boards of the likely pages. A part drawn twice has two truths.
 - **A board is checked against the code before any design starts on it.** A board that no longer matches what the code renders is redrawn from the code first. A design on a stale board designs into a page that no longer exists.
@@ -50,6 +52,14 @@ A board shows one moment. Its name is `NN · subject · state`, all lowercase, s
 The tokens of the file mirror `packages/brand/tokens/tokens.json`, and the code is their source. A value that changes there is changed in the file in the same session, and a token is never changed in the file alone. A colour of the palette is `--color-<name>`, and its value in the dark theme is `--color-dark-<name>`.
 
 A board uses a token through `var(--…)` and not a raw value. A raw value that equals a token is bound to the token when its board is next changed.
+
+## SVG on a board
+
+Paper reads SVG with gaps of its own. Each gap leaves a write that succeeds and a board that looks wrong, so the screenshot is where it shows.
+
+- **An SVG is written whole, in one call.** SVG elements inserted as children into an existing SVG node are parsed as HTML frames and text. So an SVG is changed by writing the whole SVG again.
+- **`fill-opacity` and `stroke-opacity` are ignored.** The shape renders solid. A tint is written as `color-mix()` of the token with `transparent`, which renders correctly.
+- **`color-mix()` of two `var(--…)` tokens renders black.**
 
 ## The mark
 

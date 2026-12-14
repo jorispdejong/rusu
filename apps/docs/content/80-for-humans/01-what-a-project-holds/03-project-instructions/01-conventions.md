@@ -12,7 +12,7 @@ A convention may need a tool outside the project, such as an issue tracker. The 
 
 A new project has no conventions. A convention comes in when an agent is about to do a kind of work that no line of `PROJECT.md` names.
 
-- **A template fits.** [The library](/how-rusu-works/library) of Rusu holds conventions a project can take. The agent asks the user whether to take the one that fits.
+- **A template fits.** [The library](/for-humans/library) of Rusu holds conventions a project can take. The agent asks the user whether to take the one that fits.
 - **No template fits.** The agent asks the user whether to research one. On a yes it reads up online, and writes the convention from what it found.
 
 On a yes the agent writes the convention into the project, together with its line in `PROJECT.md`. From then on the project owns the text. On a no nothing is written. A convention whose kind of work has left the project is removed with its line, also on a yes.

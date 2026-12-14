@@ -41,7 +41,7 @@ The site has a light and a dark theme, and a switch in the header moves between 
 
 ## Type
 
-- **Sora, in SemiBold only, sets headlines and the wordmark.** Large headlines are set tight.
+- **Sora sets headlines in Medium and the wordmark in SemiBold.** Large headlines are set tight.
 - **Manrope sets everything else:** sentences, links and labels.
 - **JetBrains Mono sets what a person types or copies:** a prompt, a command, a path.
 - A label above a headline is small, in capitals and widely spaced. The capitals come from the styling, never from the text itself.
@@ -114,7 +114,7 @@ Before a page of the website is done, check these.
 - No direction in either `MEMORY.md` has come back.
 - Every colour is a token, coral is kept to actions, and no section is dark in the light theme.
 - The page holds in the dark theme, with text in strong contrast.
-- Headlines are Sora SemiBold, text is Manrope, and what is typed or copied is JetBrains Mono.
+- Headlines are Sora Medium, text is Manrope, and what is typed or copied is JetBrains Mono.
 - No two sections in a row stand in a card.
 - The prompt is the main action, with Install and Docs beside it.
 - Every still mark is a file drawn by the scripts of `packages/brand`, and the mark of Rusu is a file of the kit.

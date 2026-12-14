@@ -21,4 +21,4 @@ Every agent reads all of `PROJECT.md`, whatever its work. So `PROJECT.md` holds 
 
 ## In depth
 
-- [Conventions](/how-rusu-works/what-a-project-holds/project-instructions/conventions): the rules of one kind of work, read only by an agent that does that work.
+- [Conventions](/for-humans/what-a-project-holds/project-instructions/conventions): the rules of one kind of work, read only by an agent that does that work.

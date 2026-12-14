@@ -20,7 +20,7 @@ export const Closing = () => (
       <h2
         className={cn(
           RISE,
-          'relative max-w-[700px] font-display text-[40px] leading-[1.06] font-semibold tracking-[-0.04em] text-white sm:text-[56px] xl:max-w-[560px] xl:text-[64px] min-[90rem]:max-w-[700px] min-[90rem]:text-[76px] min-[90rem]:leading-[80px]',
+          'relative max-w-[700px] font-display text-[40px] leading-[1.06] font-medium tracking-[-0.04em] text-white sm:text-[56px] xl:max-w-[560px] xl:text-[64px] min-[90rem]:max-w-[700px] min-[90rem]:text-[76px] min-[90rem]:leading-[80px]',
         )}
       >
         Leave it ready for the next one.

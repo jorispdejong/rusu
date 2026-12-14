@@ -94,10 +94,10 @@ describe('buildTree', () => {
   test('refuses a page without a title in How Rusu Works too', () => {
     const files = [
       { path: 'index.md', source: '# Home\n' },
-      { path: '80-how-rusu-works/index.md', source: 'Figures.\n' },
+      { path: '80-for-humans/index.md', source: 'Figures.\n' },
     ];
 
-    expect(() => buildTree(files)).toThrow('80-how-rusu-works/index.md');
+    expect(() => buildTree(files)).toThrow('80-for-humans/index.md');
   });
 
   test('refuses two files that make one page', () => {
@@ -116,17 +116,17 @@ const PARTED_FILES = [
   { path: '01-install.md', source: '# Install\n' },
   { path: '02-reference/index.md', source: '# Reference\n' },
   { path: '02-reference/01-init.md', source: '# Init\n' },
-  { path: '80-how-rusu-works/index.md', source: '# How Rusu works\n' },
-  { path: '80-how-rusu-works/01-planning/index.md', source: '# Planning\n' },
-  { path: '80-how-rusu-works/01-planning/01-session.md', source: '# Session\n' },
-  { path: '80-how-rusu-works/02-installation.md', source: '# Installation\n' },
+  { path: '80-for-humans/index.md', source: '# How Rusu works\n' },
+  { path: '80-for-humans/01-planning/index.md', source: '# Planning\n' },
+  { path: '80-for-humans/01-planning/01-session.md', source: '# Session\n' },
+  { path: '80-for-humans/02-installation.md', source: '# Installation\n' },
   { path: '90-changelog.md', source: '# Changelog\n' },
 ];
 
 const routesOf = (refs: Array<{ route: string } | null>) => refs.map(ref => ref?.route ?? null);
 
 describe('the parts of the docs', () => {
-  test('puts the pages at /how-rusu-works and under it in How Rusu Works, and every other page in the main part', () => {
+  test('puts the pages at /for-humans and under it in How Rusu Works, and every other page in the main part', () => {
     const tree = buildTree(PARTED_FILES);
 
     expect(tree.pages.map(page => [page.route, page.part])).toEqual([
@@ -134,10 +134,10 @@ describe('the parts of the docs', () => {
       ['/install', 'main'],
       ['/reference', 'main'],
       ['/reference/init', 'main'],
-      ['/how-rusu-works', 'works'],
-      ['/how-rusu-works/planning', 'works'],
-      ['/how-rusu-works/planning/session', 'works'],
-      ['/how-rusu-works/installation', 'works'],
+      ['/for-humans', 'works'],
+      ['/for-humans/planning', 'works'],
+      ['/for-humans/planning/session', 'works'],
+      ['/for-humans/installation', 'works'],
       ['/changelog', 'main'],
     ]);
   });
@@ -145,10 +145,10 @@ describe('the parts of the docs', () => {
   test('keeps a main page whose name only starts with the name of a part in the main part', () => {
     const tree = buildTree([
       { path: 'index.md', source: '# Home\n' },
-      { path: '01-how-rusu-workshop.md', source: '# Workshop\n' },
+      { path: '01-for-humans-and-agents.md', source: '# Workshop\n' },
     ]);
 
-    expect(tree.byRoute.get('/how-rusu-workshop')?.part).toBe('main');
+    expect(tree.byRoute.get('/for-humans-and-agents')?.part).toBe('main');
   });
 
   test('never leads from a main page into How Rusu Works', () => {
@@ -163,29 +163,29 @@ describe('the parts of the docs', () => {
 
   test('never leads from the first page of How Rusu Works back to a main page', () => {
     const tree = buildTree(PARTED_FILES);
-    const top = tree.byRoute.get('/how-rusu-works');
+    const top = tree.byRoute.get('/for-humans');
     if (!top) throw new Error('missing page');
 
-    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/how-rusu-works/planning']);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/for-humans/planning']);
   });
 
   test('walks How Rusu Works depth first', () => {
     const tree = buildTree(PARTED_FILES);
-    const session = tree.byRoute.get('/how-rusu-works/planning/session');
+    const session = tree.byRoute.get('/for-humans/planning/session');
     if (!session) throw new Error('missing page');
 
     expect(neighboursOf(tree, session)).toEqual({
-      previous: { title: 'Planning', route: '/how-rusu-works/planning' },
-      next: { title: 'Installation', route: '/how-rusu-works/installation' },
+      previous: { title: 'Planning', route: '/for-humans/planning' },
+      next: { title: 'Installation', route: '/for-humans/installation' },
     });
   });
 
   test('never leads from the last page of How Rusu Works on to a main page', () => {
     const tree = buildTree(PARTED_FILES);
-    const last = tree.byRoute.get('/how-rusu-works/installation');
+    const last = tree.byRoute.get('/for-humans/installation');
     if (!last) throw new Error('missing page');
 
-    expect(routesOf(Object.values(neighboursOf(tree, last)))).toEqual(['/how-rusu-works/planning/session', null]);
+    expect(routesOf(Object.values(neighboursOf(tree, last)))).toEqual(['/for-humans/planning/session', null]);
   });
 
   test('outlines each part as its top page followed by the children of that page', () => {
@@ -201,36 +201,36 @@ describe('the parts of the docs', () => {
         { title: 'Changelog', route: '/changelog', children: [] },
       ],
       works: [
-        { title: 'Overview', route: '/how-rusu-works', children: [] },
+        { title: 'How Rusu works', route: '/for-humans', children: [] },
         {
           title: 'Planning',
-          route: '/how-rusu-works/planning',
-          children: [{ title: 'Session', route: '/how-rusu-works/planning/session', children: [] }],
+          route: '/for-humans/planning',
+          children: [{ title: 'Session', route: '/for-humans/planning/session', children: [] }],
         },
-        { title: 'Installation', route: '/how-rusu-works/installation', children: [] },
+        { title: 'Installation', route: '/for-humans/installation', children: [] },
       ],
       surface: [],
     });
   });
 
-  test('puts the pages at /the-surface and under it in The Surface, outlined on their own', () => {
+  test('puts the pages at /surface and under it in The Surface, outlined on their own', () => {
     const tree = buildTree([
       ...PARTED_FILES,
-      { path: '85-the-surface/index.md', source: '# The Surface\n' },
-      { path: '85-the-surface/01-items.md', source: '# Items\n' },
+      { path: '85-surface/index.md', source: '# The Surface\n' },
+      { path: '85-surface/01-items.md', source: '# Items\n' },
     ]);
-    const top = tree.byRoute.get('/the-surface');
+    const top = tree.byRoute.get('/surface');
     if (!top) throw new Error('missing page');
 
-    expect(tree.byRoute.get('/the-surface/items')?.part).toBe('surface');
+    expect(tree.byRoute.get('/surface/items')?.part).toBe('surface');
     expect(outlinesOf(tree).surface).toEqual([
-      { title: 'Overview', route: '/the-surface', children: [] },
-      { title: 'Items', route: '/the-surface/items', children: [] },
+      { title: 'The Surface', route: '/surface', children: [] },
+      { title: 'Items', route: '/surface/items', children: [] },
     ]);
-    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/the-surface/items']);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/surface/items']);
   });
 
-  test('outlines no How Rusu Works while the docs hold no page at /how-rusu-works', () => {
+  test('outlines no How Rusu Works while the docs hold no page at /for-humans', () => {
     expect(outlinesOf(buildTree(FILES)).works).toEqual([]);
   });
 });

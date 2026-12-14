@@ -14,7 +14,7 @@ The website and the docs are built in code, and each needs the colours, the grad
 - **The dark theme.** It changes the values of some colours and adds none: ground `#0B0C10`, ink `#ECEEF3`, blue `#869FEA`, cyan `#5DB6C6`, mint `#1A3A38`, surface `#16181E` and night `#050609`. Its ground, surface and night are near black and its ink near white, each with a slight cool tint toward the blue. Its blue and cyan are softer than in the light theme. Coral and white keep their values.
 - **The gradient of the brand.** Blue at 0, cyan at 50, mint at 85 and coral at 100. It is the thin rule of the footer of the website.
 - **The sea gradient.** Ink at 0, blue at 30, cyan at 62, mint at 88 and the ground at 100. It is the gradient under Colour in the brand system.
-- **Typefaces.** Display is Sora at weight 600, with `system-ui, sans-serif` behind it. Text is Manrope at weights 400, 600 and 700, with `system-ui, sans-serif` behind it. Code is JetBrains Mono at weights 400, 500 and 600, with `ui-monospace, monospace` behind it.
+- **Typefaces.** Display is Sora at weights 500 and 600, with `system-ui, sans-serif` behind it. Text is Manrope at weights 400, 600 and 700, with `system-ui, sans-serif` behind it. Code is JetBrains Mono at weights 400, 500 and 600, with `ui-monospace, monospace` behind it.
 
 A gradient names its colours from the palette and places each at a percentage. So a colour changes in one place and every gradient follows. The weights are the ones a page loads for each typeface.
 

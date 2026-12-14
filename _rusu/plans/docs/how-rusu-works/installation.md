@@ -2,7 +2,7 @@
 
 ## What & why
 
-A project receives Rusu once, and takes each newer version of the engine after that. A reader who has seen what a project holds does not yet see how it came to hold it, or what happens to the edits a project made to its engine when a newer version comes. This plan holds the page at `/how-rusu-works/installation`, from `content/80-how-rusu-works/06-installation.md`. The manual it explains is `engine/docs/UPGRADE.md`, with the plans of [install/](../../install/README.md). The engine that an install brings is held by [engine/](what-a-project-holds/engine/README.md).
+A project receives Rusu once, and takes each newer version of the engine after that. A reader who has seen what a project holds does not yet see how it came to hold it, or what happens to the edits a project made to its engine when a newer version comes. This plan holds the page at `/for-humans/installation`, from `content/80-for-humans/06-installation.md`. The manual it explains is `engine/docs/UPGRADE.md`, with the plans of [install/](../../install/README.md). The engine that an install brings is held by [engine/](what-a-project-holds/engine/README.md).
 
 ## Approach
 

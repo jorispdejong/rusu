@@ -2,7 +2,7 @@
 
 ## What & why
 
-The pages before this one show what a plan holds and that it states what is true now. A plan that describes code goes wrong the moment its code changes, and a wrong plan reads exactly like a right one. The engine calls this the central danger of the whole system. This plan holds the page at `/how-rusu-works/maintaining-it/keeping-the-plans-true/when-the-code-changes`, from `content/80-how-rusu-works/03-maintaining-it/01-keeping-the-plans-true/03-when-the-code-changes.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `coverage.json` and The `DRIFT.md`, with `CODE_BINDING.md`, `SYNC.md` and `drift/CODE.md`. What a session does with drift is held by [a-session.md](../../a-session.md), and the rules of git by [sharing-the-project.md](../sharing-the-project.md).
+The pages before this one show what a plan holds and that it states what is true now. A plan that describes code goes wrong the moment its code changes, and a wrong plan reads exactly like a right one. The engine calls this the central danger of the whole system. This plan holds the page at `/for-humans/maintaining-it/keeping-the-plans-true/when-the-code-changes`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/03-when-the-code-changes.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `coverage.json` and The `DRIFT.md`, with `CODE_BINDING.md`, `SYNC.md` and `drift/CODE.md`. What a session does with drift is held by [a-session.md](../../a-session.md), and the rules of git by [sharing-the-project.md](../sharing-the-project.md).
 
 ## Approach
 

@@ -12,13 +12,13 @@ const COMMANDS = ['rusu init', 'rusu upgrade', 'rusu self update'];
 
 const PART_NAME = 'font-code text-[14px] leading-[18px] font-semibold';
 
-const PART_TITLE = 'font-display text-[28px] leading-[34px] font-semibold tracking-[-0.02em]';
+const PART_TITLE = 'font-display text-[28px] leading-[34px] font-medium tracking-[-0.02em]';
 
 export const InTheBox = () => (
   <section className='mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-5 pt-20 pb-10 sm:px-10 lg:px-16 lg:pt-[120px]'>
     <Reveal className={cn(RISE, 'flex max-w-[720px] flex-col gap-[22px]')}>
       <SectionLabel className='text-[14px] leading-[18px] tracking-[0.12em]'>What is in the box</SectionLabel>
-      <h2 className='font-display text-[36px] leading-[1.1] font-semibold tracking-[-0.035em] sm:text-[48px] lg:text-[60px] lg:leading-[66px]'>
+      <h2 className='font-display text-[36px] leading-[1.1] font-medium tracking-[-0.035em] sm:text-[48px] lg:text-[60px] lg:leading-[66px]'>
         Three parts that travel together.
       </h2>
     </Reveal>
@@ -38,7 +38,7 @@ export const InTheBox = () => (
             className='pointer-events-none absolute -top-[90px] -right-[90px] size-[300px] max-w-none animate-turn opacity-90 xl:-top-[110px] xl:-right-[120px] xl:size-[440px]'
           />
           <p className={`relative text-mint dark:text-cyan ${PART_NAME}`}>engine</p>
-          <h3 className='relative font-display text-[28px] leading-[34px] font-semibold tracking-[-0.02em] lg:text-[34px] lg:leading-10'>
+          <h3 className='relative font-display text-[28px] leading-[34px] font-medium tracking-[-0.02em] lg:text-[34px] lg:leading-10'>
             The part that is the same in every project
           </h3>
           <p className='relative max-w-[420px] text-[16px] leading-[25px] text-white/88'>

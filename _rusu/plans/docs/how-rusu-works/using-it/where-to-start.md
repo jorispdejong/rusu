@@ -2,7 +2,7 @@
 
 ## What & why
 
-An agent arrives knowing nothing, and has to learn where to begin. The pages of What a project holds name the instructions and the plan folders, each on its own. A reader does not yet see how an agent moves through them. This plan holds the page at `/how-rusu-works/using-it/where-to-start`, from `content/80-how-rusu-works/02-using-it/01-where-to-start.md`. The manual it explains is `engine/root/AGENTS.md`. The kinds of instructions are held by [user-instructions.md](../what-a-project-holds/user-instructions.md), and what every page of the section holds to by the [README](../README.md).
+An agent arrives knowing nothing, and has to learn where to begin. The pages of What a project holds name the instructions and the plan folders, each on its own. A reader does not yet see how an agent moves through them. This plan holds the page at `/for-humans/using-it/where-to-start`, from `content/80-for-humans/02-using-it/01-where-to-start.md`. The manual it explains is `engine/root/AGENTS.md`. The kinds of instructions are held by [user-instructions.md](../what-a-project-holds/user-instructions.md), and what every page of the section holds to by the [README](../README.md).
 
 ## Approach
 

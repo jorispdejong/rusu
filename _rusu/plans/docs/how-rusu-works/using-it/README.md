@@ -6,13 +6,13 @@ An agent is the user of `_rusu/`. It starts a session knowing nothing, and has t
 
 ## Approach
 
-The page is at `/how-rusu-works/using-it`, from `content/80-how-rusu-works/02-using-it/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that an agent is the user of `_rusu/` and reads what it needs, and its contents list under In depth names each page below with a short line. It has no figure and no list of figures.
+The page is at `/for-humans/using-it`, from `content/80-for-humans/02-using-it/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that an agent is the user of `_rusu/` and reads what it needs, and its contents list under In depth names each page below with a short line. It has no figure and no list of figures.
 
 Each page below is a flow across components the reader already knows, as the [README](../README.md) of the section holds. These are the pages, in reading order.
 
-- `/how-rusu-works/using-it/where-to-start`, from `01-where-to-start.md`, held by [where-to-start.md](where-to-start.md).
-- `/how-rusu-works/using-it/where-to-work`, from `02-where-to-work.md`, held by [where-to-work.md](where-to-work.md).
-- `/how-rusu-works/using-it/how-to-work`, from `03-how-to-work.md`, held by [how-to-work.md](how-to-work.md).
+- `/for-humans/using-it/where-to-start`, from `01-where-to-start.md`, held by [where-to-start.md](where-to-start.md).
+- `/for-humans/using-it/where-to-work`, from `02-where-to-work.md`, held by [where-to-work.md](where-to-work.md).
+- `/for-humans/using-it/how-to-work`, from `03-how-to-work.md`, held by [how-to-work.md](how-to-work.md).
 
 The figures of a page live in `src/visual/pages/how-rusu-works/using-it/` in the folder of its name, such as `where-to-start/`.
 

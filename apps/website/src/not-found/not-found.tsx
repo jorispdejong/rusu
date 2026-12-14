@@ -13,7 +13,7 @@ export const NotFound = () => (
     <div className='relative flex animate-rise flex-col items-center gap-6'>
       <Image src={lostMark} alt='' width={120} height={120} className='animate-turn' />
       <SectionLabel>Page not found</SectionLabel>
-      <h1 className='font-display text-[40px] leading-[1.1] font-semibold tracking-[-0.035em] sm:text-[60px]'>
+      <h1 className='font-display text-[40px] leading-[1.1] font-medium tracking-[-0.035em] sm:text-[60px]'>
         Nothing lives here.
         <br />
         <Stress>The project does.</Stress>

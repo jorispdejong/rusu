@@ -30,7 +30,7 @@ export const Hero = () => {
     <section className='relative -mt-(--site-header-height) flex min-h-[max(100svh,680px)] items-center overflow-clip bg-linear-to-b from-ground via-cyan/5 via-60% to-ground py-(--site-header-height)'>
       <div className='mx-auto grid w-full max-w-[1440px] items-center gap-6 px-5 sm:px-10 lg:grid-cols-[1fr_1fr] lg:px-16'>
         <div className='relative z-10 flex flex-col items-start gap-9 max-lg:items-center max-lg:text-center'>
-          <h1 className='font-display text-[46px] leading-[1] font-semibold tracking-[-0.045em] sm:text-[68px] xl:text-[92px]'>
+          <h1 className='font-display text-[46px] leading-[1] font-medium tracking-[-0.045em] sm:text-[68px] xl:text-[92px]'>
             {HEADLINE.map((line, order) => (
               <span
                 key={line}

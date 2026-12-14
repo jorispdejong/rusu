@@ -10,7 +10,7 @@ How Rusu itself works is held by [how-rusu-works/](how-rusu-works/README.md).
 
 ## Approach
 
-The Surface is a part of the docs at `/the-surface`, from `apps/docs/content/85-the-surface/`. The tree of pages shows it as its own labelled group below How Rusu Works, and previous and next stay inside it, as [content-tree.md](site/content-tree.md) holds.
+The Surface is a part of the docs at `/surface`, from `apps/docs/content/85-surface/`. It is a design in progress, so the header holds no section for it, as [the docs](README.md) holds. The tree of pages shows its outline alone while one of its pages is open, and previous and next stay inside it, as [content-tree.md](site/content-tree.md) and [shell.md](site/shell.md) hold.
 
 A page of The Surface is a visual page. Its figures are built from the figure kit and live in `src/visual/pages/the-surface/`, each list entered in `src/visual/registry.ts`. A figure is designed directly in its code and never in Paper, as a figure of How Rusu Works is. The figures hide their narrated line. The page says of itself that it is a design in progress and that nothing of it is built.
 

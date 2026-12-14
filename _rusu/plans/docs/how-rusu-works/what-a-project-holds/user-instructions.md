@@ -2,7 +2,7 @@
 
 ## What & why
 
-More than one person works on a project, and some of what an agent must know holds for one of them only. The first page shows the user's own blocks in an outline of their own, and names them only. A reader does not yet know what the user instructions hold, or how they differ from the other instructions. This plan holds the page at `/how-rusu-works/what-a-project-holds/user-instructions`, from `content/80-how-rusu-works/01-what-a-project-holds/04-user-instructions.md`. The manual it explains is `engine/docs/SELF_MAINTENANCE.md`, on the project and the user. The design of the user instructions in the engine is held by [user-instructions.md](../../../engine/user-instructions.md). How an agent reaches `USER.md` is held by [where-to-start.md](../using-it/where-to-start.md).
+More than one person works on a project, and some of what an agent must know holds for one of them only. The first page shows the user's own blocks in an outline of their own, and names them only. A reader does not yet know what the user instructions hold, or how they differ from the other instructions. This plan holds the page at `/for-humans/what-a-project-holds/user-instructions`, from `content/80-for-humans/01-what-a-project-holds/04-user-instructions.md`. The manual it explains is `engine/docs/SELF_MAINTENANCE.md`, on the project and the user. The design of the user instructions in the engine is held by [user-instructions.md](../../../engine/user-instructions.md). How an agent reaches `USER.md` is held by [where-to-start.md](../using-it/where-to-start.md).
 
 ## Approach
 

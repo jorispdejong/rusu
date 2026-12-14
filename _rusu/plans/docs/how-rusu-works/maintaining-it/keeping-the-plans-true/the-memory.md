@@ -2,7 +2,7 @@
 
 ## What & why
 
-The page What is true now shows that a plan states only what is true now. An agent still has things to note that are not the plan itself: an unknown it will settle by working, a mistake the next agent must not repeat, and a decision that is not its own to take. This plan holds the page at `/how-rusu-works/maintaining-it/keeping-the-plans-true/memory`, from `content/80-how-rusu-works/03-maintaining-it/01-keeping-the-plans-true/02-memory.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under Open threads, The `MEMORY.md` and Open threads, memory and questions, with `files/MEMORY.md`. What a plan folder holds is held by [a-plan.md](../../what-a-project-holds/plan-folders/a-plan.md), the timeless present by [what-is-true-now.md](what-is-true-now.md), and questions for the user by [questions.md](../questions.md).
+The page What is true now shows that a plan states only what is true now. An agent still has things to note that are not the plan itself: an unknown it will settle by working, a mistake the next agent must not repeat, and a decision that is not its own to take. This plan holds the page at `/for-humans/maintaining-it/keeping-the-plans-true/memory`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/02-memory.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under Open threads, The `MEMORY.md` and Open threads, memory and questions, with `files/MEMORY.md`. What a plan folder holds is held by [a-plan.md](../../what-a-project-holds/plan-folders/a-plan.md), the timeless present by [what-is-true-now.md](what-is-true-now.md), and questions for the user by [questions.md](../questions.md).
 
 ## Approach
 

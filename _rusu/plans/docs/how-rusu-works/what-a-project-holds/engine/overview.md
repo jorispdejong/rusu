@@ -2,7 +2,7 @@
 
 ## What & why
 
-The first page shows the Rusu engine as the block at the base of the instructions. A reader who wants to know what the engine is made of, and why it is drawn as the base of every project, has no page to go to. This plan holds the page at `/how-rusu-works/what-a-project-holds/engine`, from `content/80-how-rusu-works/01-what-a-project-holds/01-engine/index.md`. The manuals it draws from are `engine/root/AGENTS.md`, `engine/docs/SELF_MAINTENANCE.md` and `engine/docs/UPGRADE.md`. Each part of the engine in depth is held by the plan of its own page, listed in the [README](README.md).
+The first page shows the Rusu engine as the block at the base of the instructions. A reader who wants to know what the engine is made of, and why it is drawn as the base of every project, has no page to go to. This plan holds the page at `/for-humans/what-a-project-holds/engine`, from `content/80-for-humans/01-what-a-project-holds/01-engine/index.md`. The manuals it draws from are `engine/root/AGENTS.md`, `engine/docs/SELF_MAINTENANCE.md` and `engine/docs/UPGRADE.md`. Each part of the engine in depth is held by the plan of its own page, listed in the [README](README.md).
 
 ## Approach
 

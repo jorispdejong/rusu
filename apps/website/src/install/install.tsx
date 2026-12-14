@@ -23,7 +23,7 @@ export const Install = () => (
     <section className='flex w-full flex-col items-center'>
       <div className='flex max-w-[1200px] animate-rise flex-col items-center gap-6 px-5 pt-12 pb-10 text-center lg:pt-[72px] lg:pb-14'>
         <SectionLabel>Install</SectionLabel>
-        <h1 className='font-display text-[38px] leading-[1.1] font-semibold tracking-[-0.035em] sm:text-[52px] lg:text-[68px] lg:leading-[76px]'>
+        <h1 className='font-display text-[38px] leading-[1.1] font-medium tracking-[-0.035em] sm:text-[52px] lg:text-[68px] lg:leading-[76px]'>
           Don&apos;t install it.
           <br />
           <Stress>Ask your agent to.</Stress>
@@ -36,7 +36,7 @@ export const Install = () => (
         <div className='relative flex flex-col items-center overflow-clip rounded-[28px] bg-linear-135 from-mint/40 via-cyan/14 via-45% to-blue/12 px-4 py-10 sm:px-8 lg:rounded-[44px] lg:px-[68px] lg:py-[72px]'>
           <Pool className='-top-[120px] left-[880px] size-[700px] from-cyan/18' />
           <div className='relative flex w-full max-w-[920px] flex-col items-center gap-[22px] rounded-[28px] bg-surface/85 px-4 py-10 shadow-[0_12px_36px] shadow-night/8 sm:px-7'>
-            <h2 className='font-display text-[22px] leading-7 font-semibold'>Tell your agent</h2>
+            <h2 className='font-display text-[22px] leading-7 font-medium'>Tell your agent</h2>
             <div className='flex max-w-full items-center gap-5 rounded-[28px] bg-night py-[9px] pr-[9px] pl-6 text-white transition-shadow duration-500 has-data-[status=copied]:shadow-[0_14px_40px] has-data-[status=copied]:shadow-cyan/50 sm:rounded-full sm:pl-7'>
               <code className='min-w-0 text-[15px] leading-[26px] select-all sm:text-[17px] md:whitespace-nowrap'>
                 {AGENT_INSTALL_PROMPT}
@@ -57,7 +57,7 @@ export const Install = () => (
     <section className='flex w-full max-w-[1440px] flex-col gap-6 px-5 pt-20 pb-24 sm:px-10 lg:px-[120px] lg:pt-28 lg:pb-32'>
       <Reveal className={cn(RISE, 'flex flex-col gap-4')}>
         <SectionLabel>By hand</SectionLabel>
-        <h2 className='font-display text-[32px] leading-[1.15] font-semibold tracking-[-0.03em] lg:text-[44px] lg:leading-[52px]'>
+        <h2 className='font-display text-[32px] leading-[1.15] font-medium tracking-[-0.03em] lg:text-[44px] lg:leading-[52px]'>
           Really want to do it yourself?
         </h2>
         <p className='max-w-[640px] text-[18px] leading-7 text-ink/80'>

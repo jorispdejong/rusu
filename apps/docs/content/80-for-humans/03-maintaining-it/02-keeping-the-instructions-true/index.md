@@ -26,4 +26,4 @@ A new rule that meets an old one rewrites the old one, so one rule remains. When
 
 ## In depth
 
-- [How to write instructions](/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions): every change is an instruction that a later agent follows, and this is how one is written.
+- [How to write instructions](/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions): every change is an instruction that a later agent follows, and this is how one is written.

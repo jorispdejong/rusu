@@ -2,7 +2,7 @@
 
 ## What & why
 
-The page The engine names the manuals as one of its parts. There are many of them, and an agent that read them all would start every session with a full head. A reader does not yet see how an agent knows which manual to open. This plan holds the page at `/how-rusu-works/what-a-project-holds/engine/manuals`, from `content/80-how-rusu-works/01-what-a-project-holds/01-engine/01-manuals.md`. The engine as a whole is held by [overview.md](overview.md).
+The page The engine names the manuals as one of its parts. There are many of them, and an agent that read them all would start every session with a full head. A reader does not yet see how an agent knows which manual to open. This plan holds the page at `/for-humans/what-a-project-holds/engine/manuals`, from `content/80-for-humans/01-what-a-project-holds/01-engine/01-manuals.md`. The engine as a whole is held by [overview.md](overview.md).
 
 ## Approach
 

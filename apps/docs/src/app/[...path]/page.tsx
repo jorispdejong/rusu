@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { DOCS_URL, absoluteUrl } from '@rusu/utils/site-links';
-
 import { getPage, getPages } from '@/content-tree/tree';
+import { addressMetadata } from '@/shell/address-metadata';
 import { assertVisualRoutes } from '@/visual/bind-figures';
 import { visualRoutes } from '@/visual/registry';
 import { RoutedPage } from '@/visual/routed-page';
@@ -28,7 +27,7 @@ export async function generateMetadata({ params }: DocRouteProps): Promise<Metad
   const page = getPage(path);
   if (!page) return {};
 
-  return { title: page.title, alternates: { canonical: absoluteUrl(DOCS_URL, page.route) } };
+  return { title: page.title, ...addressMetadata(page.route) };
 }
 
 export default async function DocRoute({ params }: DocRouteProps) {

@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { DOCS_URL } from '@rusu/utils/site-links';
-
 import { getPage } from '@/content-tree/tree';
+import { addressMetadata } from '@/shell/address-metadata';
 import { RoutedPage } from '@/visual/routed-page';
 
-export const metadata: Metadata = { alternates: { canonical: DOCS_URL } };
+export const metadata: Metadata = addressMetadata('/');
 
 export default function OverviewPage() {
   const page = getPage([]);

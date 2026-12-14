@@ -8,9 +8,9 @@ How Rusu Works is also where the user, who maintains Rusu, brainstorms and draws
 
 ## Approach
 
-How Rusu Works is a part of the docs at `/how-rusu-works`, from `apps/docs/content/80-how-rusu-works/`. The tree of pages shows it as its own labelled group below the main pages, and previous and next stay inside it, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold.
+How Rusu Works is a part of the docs at `/for-humans`, from `apps/docs/content/80-for-humans/`. The header leads to it as "For humans", the tree of pages shows its outline alone while one of its pages is open, and previous and next stay inside it, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold.
 
-A page of How Rusu Works is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit.md](../site/figure-kit.md) and are held to the bar of the website, as [MEMORY.md](../MEMORY.md) of the docs holds. They live in `src/visual/pages/how-rusu-works/`, in a folder that follows the address of the page below `/how-rusu-works`, such as `using-it/where-to-start/`. Those of the first page stand at the top of that folder. A figure is designed directly in its code in `apps/docs`, and never in Paper, not even as a first board. The user said "the system design UI should NOT go through paper, ever! It should always be done directly in docs/ because it's mainly system design, not UI design." A page is a design of Rusu. Generally the designs are ahead, and the engine follows immediately behind. Where a page and the engine say different things, either may be brought in line or neither, because the two "will not be far apart anyway", as the user said.
+A page of How Rusu Works is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit.md](../site/figure-kit.md) and are held to the bar of the website, as [MEMORY.md](../MEMORY.md) of the docs holds. They live in `src/visual/pages/how-rusu-works/`, in a folder that follows the address of the page below `/for-humans`, such as `using-it/where-to-start/`. Those of the first page stand at the top of that folder. A figure is designed directly in its code in `apps/docs`, and never in Paper, not even as a first board. The user said "the system design UI should NOT go through paper, ever! It should always be done directly in docs/ because it's mainly system design, not UI design." A page is a design of Rusu. Generally the designs are ahead, and the engine follows immediately behind. Where a page and the engine say different things, either may be brought in line or neither, because the two "will not be far apart anyway", as the user said.
 
 The figures carry a page, and the text under them is short. The user said the section "is for humans", that "users don't read any text", and that "Text is for agents, and structure, visualizations, and other aesthetically pleasing things are for humans". So whatever a page means to teach a person is shown in a figure, and the prose of a page is the account an agent reads.
 
@@ -38,7 +38,7 @@ Memory and Questions are two pages. The user said "the memory is just to write d
 
 The tools outside a project have no page of their own. A tool that a convention requires is told on Conventions, and a tool that one user has on The user instructions.
 
-The tree has these pages, each under `/how-rusu-works`. A folder of `content/80-how-rusu-works/` carries the last part of the address of its page behind a number, such as `01-what-a-project-holds/`.
+The tree has these pages, each under `/for-humans`. A folder of `content/80-for-humans/` carries the last part of the address of its page behind a number, such as `01-what-a-project-holds/`.
 
 - `/`, the first page, held by [overview.md](overview.md).
 - `/what-a-project-holds`, held by [what-a-project-holds/](what-a-project-holds/README.md).

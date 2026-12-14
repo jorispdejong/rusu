@@ -2,7 +2,7 @@
 
 ## What & why
 
-The first page shows `PROJECT.md` as a block on the engine, and the conventions as blocks added on top. A reader does not yet know what the project instructions hold, who they are for, or when each is read. This plan holds the page at `/how-rusu-works/what-a-project-holds/project-instructions`, from `content/80-how-rusu-works/01-what-a-project-holds/03-project-instructions/index.md`. The manual it explains is `engine/docs/HOW_TO_WRITE_PROJECT_MD.md`, with the design of the project manual held by [project-md.md](../../../../engine/project-instructions/project-md.md). The conventions in depth are held by [conventions.md](conventions.md).
+The first page shows `PROJECT.md` as a block on the engine, and the conventions as blocks added on top. A reader does not yet know what the project instructions hold, who they are for, or when each is read. This plan holds the page at `/for-humans/what-a-project-holds/project-instructions`, from `content/80-for-humans/01-what-a-project-holds/03-project-instructions/index.md`. The manual it explains is `engine/docs/HOW_TO_WRITE_PROJECT_MD.md`, with the design of the project manual held by [project-md.md](../../../../engine/project-instructions/project-md.md). The conventions in depth are held by [conventions.md](conventions.md).
 
 ## Approach
 

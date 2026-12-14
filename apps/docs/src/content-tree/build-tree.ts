@@ -1,3 +1,4 @@
+import { partOf } from './parts';
 import type { ContentFile, DocPage, DocTree, Neighbours, OutlineEntry, PageRef, Part, PartOutlines } from './types';
 
 const INDEX_NAME = 'index';
@@ -5,23 +6,13 @@ const MARKDOWN_EXTENSION = '.md';
 const ORDER_PREFIX = /^\d+-/;
 const TITLE_LINE = /^# (.+)(?:\n|$)/;
 const ROOT_ROUTE = '/';
-const PART_BY_TOP_SLUG = new Map<string, Part>([
-  ['how-rusu-works', 'works'],
-  ['the-surface', 'surface'],
-]);
-const GROUP_TOP_TITLE = 'Overview';
 const BYTE_ORDER_MARK = /^\uFEFF/;
 const WINDOWS_LINE_END = /\r\n/g;
 const ORDER_LOCALE = 'en';
-
 type Placed = { page: DocPage; sortKey: string };
 
 function routeOf(slugs: string[]): string {
   return slugs.length === 0 ? ROOT_ROUTE : `/${slugs.join('/')}`;
-}
-
-function partOf(slugs: string[]): Part {
-  return PART_BY_TOP_SLUG.get(slugs[0] ?? '') ?? 'main';
 }
 
 function place(file: ContentFile): Placed {
@@ -78,19 +69,19 @@ export function outlineOf(page: DocPage): OutlineEntry {
   return { title: page.title, route: page.route, children: page.children.map(outlineOf) };
 }
 
-function partOutline(top: DocPage, part: Part, topTitle: string): OutlineEntry[] {
+function partOutline(top: DocPage, part: Part): OutlineEntry[] {
   const children = top.children.filter(child => child.part === part).map(outlineOf);
-  return [{ title: topTitle, route: top.route, children: [] }, ...children];
+  return [{ title: top.title, route: top.route, children: [] }, ...children];
 }
 
 function groupOutline(tree: DocTree, part: Part): OutlineEntry[] {
   const top = tree.root.children.find(child => child.part === part);
-  return top ? partOutline(top, part, GROUP_TOP_TITLE) : [];
+  return top ? partOutline(top, part) : [];
 }
 
 export function outlinesOf(tree: DocTree): PartOutlines {
   return {
-    main: partOutline(tree.root, 'main', tree.root.title),
+    main: partOutline(tree.root, 'main'),
     works: groupOutline(tree, 'works'),
     surface: groupOutline(tree, 'surface'),
   };

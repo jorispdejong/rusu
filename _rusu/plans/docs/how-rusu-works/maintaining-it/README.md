@@ -6,14 +6,14 @@ An agent is also the maintainer of `_rusu/`. The next agent gets the folder as t
 
 ## Approach
 
-The page is at `/how-rusu-works/maintaining-it`, from `content/80-how-rusu-works/03-maintaining-it/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that an agent is also the maintainer of `_rusu/`, and its contents list under In depth names each page below with a short line. It has no figure and no list of figures.
+The page is at `/for-humans/maintaining-it`, from `content/80-for-humans/03-maintaining-it/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that an agent is also the maintainer of `_rusu/`, and its contents list under In depth names each page below with a short line. It has no figure and no list of figures.
 
 The plan folders and the instructions are kept true in two different ways, so each has a page of its own. Questions stands directly under this page, apart from Memory, as the [README](../README.md) of the section holds. These are the pages, in reading order.
 
-- `/how-rusu-works/maintaining-it/keeping-the-plans-true`, from `01-keeping-the-plans-true/index.md`, held by [keeping-the-plans-true/](keeping-the-plans-true/README.md).
-- `/how-rusu-works/maintaining-it/keeping-the-instructions-true`, from `02-keeping-the-instructions-true/index.md`, held by [keeping-the-instructions-true/](keeping-the-instructions-true/README.md).
-- `/how-rusu-works/maintaining-it/questions`, from `03-questions.md`, held by [questions.md](questions.md).
-- `/how-rusu-works/maintaining-it/sharing-the-project`, from `04-sharing-the-project.md`, held by [sharing-the-project.md](sharing-the-project.md).
+- `/for-humans/maintaining-it/keeping-the-plans-true`, from `01-keeping-the-plans-true/index.md`, held by [keeping-the-plans-true/](keeping-the-plans-true/README.md).
+- `/for-humans/maintaining-it/keeping-the-instructions-true`, from `02-keeping-the-instructions-true/index.md`, held by [keeping-the-instructions-true/](keeping-the-instructions-true/README.md).
+- `/for-humans/maintaining-it/questions`, from `03-questions.md`, held by [questions.md](questions.md).
+- `/for-humans/maintaining-it/sharing-the-project`, from `04-sharing-the-project.md`, held by [sharing-the-project.md](sharing-the-project.md).
 
 The figures of a page live in `src/visual/pages/how-rusu-works/maintaining-it/` in the folder of its address, such as `keeping-the-plans-true/memory/`.
 

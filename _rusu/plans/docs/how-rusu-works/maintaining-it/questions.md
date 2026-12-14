@@ -2,7 +2,7 @@
 
 ## What & why
 
-Some decisions are the user's, and the user is not always in the chat. An agent that waits for an answer stops its work, and an agent that decides alone takes a decision that was not its own. This plan holds the page at `/how-rusu-works/maintaining-it/questions`, from `content/80-how-rusu-works/03-maintaining-it/03-questions.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `QUESTIONS.md`, with `files/QUESTIONS.md`. The three kinds of note, a question among them, are held by [the-memory.md](keeping-the-plans-true/the-memory.md).
+Some decisions are the user's, and the user is not always in the chat. An agent that waits for an answer stops its work, and an agent that decides alone takes a decision that was not its own. This plan holds the page at `/for-humans/maintaining-it/questions`, from `content/80-for-humans/03-maintaining-it/03-questions.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `QUESTIONS.md`, with `files/QUESTIONS.md`. The three kinds of note, a question among them, are held by [the-memory.md](keeping-the-plans-true/the-memory.md).
 
 ## Approach
 

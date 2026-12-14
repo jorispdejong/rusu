@@ -28,12 +28,12 @@ import { THE_SURFACE_FIGURES } from './pages/the-surface/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
-const HOLDS = '/how-rusu-works/what-a-project-holds';
-const USING = '/how-rusu-works/using-it';
-const MAINTAINING = '/how-rusu-works/maintaining-it';
+const HOLDS = '/for-humans/what-a-project-holds';
+const USING = '/for-humans/using-it';
+const MAINTAINING = '/for-humans/maintaining-it';
 
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
-  '/how-rusu-works': HOW_RUSU_WORKS_FIGURES,
+  '/for-humans': HOW_RUSU_WORKS_FIGURES,
   [`${HOLDS}/engine`]: ENGINE_PAGE_FIGURES,
   [`${HOLDS}/engine/manuals`]: MANUALS_PAGE_FIGURES,
   [`${HOLDS}/engine/hooks`]: HOOKS_PAGE_FIGURES,
@@ -53,10 +53,10 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${MAINTAINING}/keeping-the-instructions-true/how-to-write-instructions`]: HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES,
   [`${MAINTAINING}/questions`]: QUESTIONS_PAGE_FIGURES,
   [`${MAINTAINING}/sharing-the-project`]: GIT_PAGE_FIGURES,
-  '/how-rusu-works/a-session': SESSION_PAGE_FIGURES,
-  '/how-rusu-works/library': LIBRARY_PAGE_FIGURES,
-  '/how-rusu-works/installation': INSTALLATION_PAGE_FIGURES,
-  '/the-surface': THE_SURFACE_FIGURES,
+  '/for-humans/a-session': SESSION_PAGE_FIGURES,
+  '/for-humans/library': LIBRARY_PAGE_FIGURES,
+  '/for-humans/installation': INSTALLATION_PAGE_FIGURES,
+  '/surface': THE_SURFACE_FIGURES,
 };
 
 export function figuresOf(route: string): PageFigures | null {

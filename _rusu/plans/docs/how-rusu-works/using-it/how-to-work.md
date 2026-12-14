@@ -2,7 +2,7 @@
 
 ## What & why
 
-An agent that has found its part of the project still has to learn how this project wants the work done. The instructions are many, and most do not apply to the work in front of it. This plan holds the page at `/how-rusu-works/using-it/how-to-work`, from `content/80-how-rusu-works/02-using-it/03-how-to-work.md`. The manuals it explains are `engine/docs/HOW_TO_WRITE_PROJECT_MD.md`, on the moment to read each convention, and `engine/docs/SELF_MAINTENANCE.md`, on the project and the user. The project instructions are held by [project-instructions/](../what-a-project-holds/project-instructions/README.md), and the user instructions by [user-instructions.md](../what-a-project-holds/user-instructions.md). How the agent found its part is held by [where-to-work.md](where-to-work.md).
+An agent that has found its part of the project still has to learn how this project wants the work done. The instructions are many, and most do not apply to the work in front of it. This plan holds the page at `/for-humans/using-it/how-to-work`, from `content/80-for-humans/02-using-it/03-how-to-work.md`. The manuals it explains are `engine/docs/HOW_TO_WRITE_PROJECT_MD.md`, on the moment to read each convention, and `engine/docs/SELF_MAINTENANCE.md`, on the project and the user. The project instructions are held by [project-instructions/](../what-a-project-holds/project-instructions/README.md), and the user instructions by [user-instructions.md](../what-a-project-holds/user-instructions.md). How the agent found its part is held by [where-to-work.md](where-to-work.md).
 
 ## Approach
 

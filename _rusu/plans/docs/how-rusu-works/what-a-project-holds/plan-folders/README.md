@@ -10,8 +10,8 @@ The plan folders are a component, so their pages are still pictures of what the 
 
 These are the pages, in reading order, each held by its own plan.
 
-- `/how-rusu-works/what-a-project-holds/plan-folders`, from `content/80-how-rusu-works/01-what-a-project-holds/02-plan-folders/index.md`, held by [overview.md](overview.md).
-- `/how-rusu-works/what-a-project-holds/plan-folders/a-plan`, from `01-a-plan.md` in the same folder, held by [a-plan.md](a-plan.md).
+- `/for-humans/what-a-project-holds/plan-folders`, from `content/80-for-humans/01-what-a-project-holds/02-plan-folders/index.md`, held by [overview.md](overview.md).
+- `/for-humans/what-a-project-holds/plan-folders/a-plan`, from `01-a-plan.md` in the same folder, held by [a-plan.md](a-plan.md).
 
 The figures of the page Plan folders live at the top of `src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/`, and those of A plan in `a-plan/` under it. The picture of the project that the page Plan folders draws is shared by the figures of Where to work and of A session.
 

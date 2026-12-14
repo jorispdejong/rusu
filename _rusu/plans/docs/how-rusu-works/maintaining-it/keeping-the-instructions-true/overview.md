@@ -2,7 +2,7 @@
 
 ## What & why
 
-The instructions in `_rusu/` go stale as the project changes, and a stale statement reads exactly like a true one. A reader who wants to know how the instructions stay true has no page to go to. This plan holds the page at `/how-rusu-works/maintaining-it/keeping-the-instructions-true`, from `content/80-how-rusu-works/03-maintaining-it/02-keeping-the-instructions-true/index.md`. The manuals it explains are `engine/docs/SELF_MAINTENANCE.md` and the section Maintaining it of `engine/root/AGENTS.md`, with the plans of [self-maintenance/](../../../../engine/self-maintenance/README.md). How an instruction is written is held by [how-to-write-instructions.md](how-to-write-instructions.md), and how the plan folders stay true by [keeping-the-plans-true/](../keeping-the-plans-true/README.md).
+The instructions in `_rusu/` go stale as the project changes, and a stale statement reads exactly like a true one. A reader who wants to know how the instructions stay true has no page to go to. This plan holds the page at `/for-humans/maintaining-it/keeping-the-instructions-true`, from `content/80-for-humans/03-maintaining-it/02-keeping-the-instructions-true/index.md`. The manuals it explains are `engine/docs/SELF_MAINTENANCE.md` and the section Maintaining it of `engine/root/AGENTS.md`, with the plans of [self-maintenance/](../../../../engine/self-maintenance/README.md). How an instruction is written is held by [how-to-write-instructions.md](how-to-write-instructions.md), and how the plan folders stay true by [keeping-the-plans-true/](../keeping-the-plans-true/README.md).
 
 ## Approach
 

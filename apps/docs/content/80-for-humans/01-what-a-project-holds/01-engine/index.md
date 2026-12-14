@@ -19,6 +19,6 @@ A project may also rewrite its copy of the engine. Taking in a new version then 
 
 ## In depth
 
-- [The manuals](/how-rusu-works/what-a-project-holds/engine/manuals): how the manuals lead from one to the next, each opened when it is needed.
-- [The hooks](/how-rusu-works/what-a-project-holds/engine/hooks): what runs at a set moment, without an agent deciding to.
-- [The commands](/how-rusu-works/what-a-project-holds/engine/commands): the mechanical work a manual names.
+- [The manuals](/for-humans/what-a-project-holds/engine/manuals): how the manuals lead from one to the next, each opened when it is needed.
+- [The hooks](/for-humans/what-a-project-holds/engine/hooks): what runs at a set moment, without an agent deciding to.
+- [The commands](/for-humans/what-a-project-holds/engine/commands): the mechanical work a manual names.

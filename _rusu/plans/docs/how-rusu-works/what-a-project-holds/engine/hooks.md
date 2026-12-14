@@ -2,7 +2,7 @@
 
 ## What & why
 
-The page The engine names the hooks as one of its parts. A reader does not yet see what a hook runs, or why it runs without an agent deciding to. This plan holds the page at `/how-rusu-works/what-a-project-holds/engine/hooks`, from `content/80-how-rusu-works/01-what-a-project-holds/01-engine/02-hooks.md`. The hooks it shows are stated by [entry-files.md](../../../../engine/entry-files.md) and [git/hooks.md](../../../../engine/recursive-planning/git/hooks.md). The engine as a whole is held by [overview.md](overview.md).
+The page The engine names the hooks as one of its parts. A reader does not yet see what a hook runs, or why it runs without an agent deciding to. This plan holds the page at `/for-humans/what-a-project-holds/engine/hooks`, from `content/80-for-humans/01-what-a-project-holds/01-engine/02-hooks.md`. The hooks it shows are stated by [entry-files.md](../../../../engine/entry-files.md) and [git/hooks.md](../../../../engine/recursive-planning/git/hooks.md). The engine as a whole is held by [overview.md](overview.md).
 
 ## Approach
 

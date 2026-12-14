@@ -11,6 +11,7 @@
     "./fonts": "./src/fonts.ts",
     "./logo": "./src/logo.tsx",
     "./site-header": "./src/site-header.tsx",
+    "./site-menu": "./src/site-menu.tsx",
     "./theme-script": "./src/theme-script.ts",
     "./theme-switch": "./src/theme-switch.tsx",
     "./external-link": "./src/external-link.tsx",

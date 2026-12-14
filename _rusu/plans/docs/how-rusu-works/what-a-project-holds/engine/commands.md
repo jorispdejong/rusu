@@ -2,7 +2,7 @@
 
 ## What & why
 
-The page The engine names the `rusu` commands as one of its parts. A reader does not yet see what work they do, or where they stand. This plan holds the page at `/how-rusu-works/what-a-project-holds/engine/commands`, from `content/80-how-rusu-works/01-what-a-project-holds/01-engine/03-commands.md`. The commands themselves are held by [cli/](../../../../cli/README.md). The engine as a whole is held by [overview.md](overview.md).
+The page The engine names the `rusu` commands as one of its parts. A reader does not yet see what work they do, or where they stand. This plan holds the page at `/for-humans/what-a-project-holds/engine/commands`, from `content/80-for-humans/01-what-a-project-holds/01-engine/03-commands.md`. The commands themselves are held by [cli/](../../../../cli/README.md). The engine as a whole is held by [overview.md](overview.md).
 
 ## Approach
 

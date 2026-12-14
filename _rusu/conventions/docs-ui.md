@@ -4,7 +4,7 @@ This guide holds the character of `apps/docs`, the site at `docs.rusu.app`. It d
 
 The docs have two readers, and each has its own kind of page. The main pages are written mainly for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". They say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. Two secondary parts of the docs are written for a person, through figures. How Rusu Works teaches a person who knows nothing, from the whole picture down. The Surface is where the user works out an idea that is not part of Rusu yet. An agent reads a figure poorly, so no main page depends on one.
 
-The docs share the brand, the tokens and the header with [the website](website-ui.md). The main pages read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
+The docs share the brand, the tokens, the logo and the theme switch with [the website](website-ui.md), and have a header of their own. The main pages read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
 
 ## What is settled and what is not
 
@@ -30,9 +30,12 @@ The main pages are a skeleton with placeholder content. Their structure is settl
 
 A page answers three questions at all times: what the docs hold, where this page stands in them, and where the reader is inside the page.
 
-- The tree of pages stands beside the content, and marks the current page. Below the main pages, How Rusu Works and then The Surface each stand in it as a labelled group. The first page of a group is listed as "Overview", so the label of the group never stands above an entry with the same words.
+- The header names two parts as sections, "For agents" for the main pages and "For humans" for How Rusu Works. It always stays at the top, with its rule below, and does not change as the page scrolls.
+- A part that holds designs in progress, such as The Surface, has no section. It is reached by its address alone, so it does not clutter the public face of the docs.
+- The section of the current part has a soft pill behind it. Its text is never bold and reads the same whether its part is open or not.
+- The tree of pages stands beside the content, holds only the part of the current page, and marks the current page with the pill of the header. The top page of a part is listed under its own title.
 - An outline of the page's sections follows the reader of a main page on a wide screen, and marks the section being read. A page for a person has no outline, so its figures span the main area.
-- A page below the top names its parent above its title, as a link.
+- A page names its parent above its title, as a link, when the parent stands in the same part.
 - Every page ends with the previous and the next page in reading order. They stay inside their part, so they never lead from the main pages, How Rusu Works or The Surface into another of the three.
 - Each rail scrolls on its own, so a long tree never pushes the content away.
 
@@ -54,7 +57,7 @@ A page answers three questions at all times: what the docs hold, where this page
 
 ## Colour and type
 
-The colours and typefaces are the brand tokens, used as [website-ui.md](website-ui.md) states them: `ground` for the page, `ink` for text, `blue` for links, for the current place and for the label above a title, Sora SemiBold for titles and headings, Manrope for prose and JetBrains Mono for code. `coral` marks an action and has no place in the prose. A figure gives the colours a meaning of their own, as [the section of the pages for a person](#the-pages-for-a-person) states. The docs have the light and the dark theme of the website, and the same switch in the header moves between them.
+The colours and typefaces are the brand tokens, used as [website-ui.md](website-ui.md) states them: `ground` for the page, `ink` for text, `blue` for links, for the current place and for the label above a title, Sora Medium for the title and the headings of the second level, Manrope SemiBold for the headings below them, Manrope for prose and JetBrains Mono for code. `coral` marks an action and has no place in the prose. A figure gives the colours a meaning of their own, as [the section of the pages for a person](#the-pages-for-a-person) states. The docs have the light and the dark theme of the website, and the same switch in the header moves between them.
 
 ## Responsive behavior
 
@@ -76,7 +79,7 @@ The docs speak plainly, to a reader who wants to act. A sentence states one fact
 
 ## The pages for a person
 
-How Rusu Works lives at `/how-rusu-works` and The Surface at `/the-surface`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
+How Rusu Works lives at `/for-humans` and The Surface at `/surface`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
 
 ### The page
 
