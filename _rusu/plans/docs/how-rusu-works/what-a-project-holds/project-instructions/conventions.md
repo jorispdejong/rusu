@@ -6,7 +6,7 @@ The page The project instructions shows that `PROJECT.md` says when to read each
 
 ## Approach
 
-The page has two figures, each under a heading of its own. Its figures live in `src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/`. A tool outside the project that a convention requires is told on this page, as the [README](../../README.md) of the section holds, and the first figure draws one.
+The page has three figures, each under a heading of its own. Its figures live in `src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/`. A tool outside the project that a convention requires is told on this page, as the [README](../../README.md) of the section holds, and the first figure draws one.
 
 The figures are a first proposal, drawn from what the engine's plan of conventions and `CREATE_NEW_CONVENTIONS.md` state. They use the conventions of the first page, `testing.md` and `issues.md`, and the tool of the first page, linear.app.
 
@@ -29,14 +29,27 @@ The figure shows how a project comes to have a convention, as the engine's plan 
 - **A template fits.** Agent `a7f2` is about to write the first test, and the section flashes, because no line names testing. It looks in the library, a dashed place outside the project with three templates, and the template `testing.md` gets a check. It asks the user, who answers yes on the pill of the kit. It writes `testing.md` into the outline, along a dashed flow from the library, and "none yet" turns into the line of `testing.md`.
 - **No template fits.** Agent `3c9e` is about to track work in linear.app. The note turns to that work, and the section flashes again. It looks in the library, and a note there reads "none for linear.app". It asks the user whether to research one, and the answer is yes. It reads the docs of linear.app in a dashed place, online, and writes `issues.md` with its line, along a dashed flow from the docs.
 
-At rest both agents stay by what they wrote. The figure leaves out a no, the command that lists the library and the manual `CREATE_NEW_CONVENTIONS.md`. The text of the page says that on a no nothing is written, and that a convention whose kind of work has left the project is removed with its line on a yes. The library template carries the same name as the file the project writes from it.
+At rest both agents stay by what they wrote. The figure leaves out the command that lists the library and the manual `CREATE_NEW_CONVENTIONS.md`. A no, and a convention that is removed, are drawn by the third figure. The library template carries the same name as the file the project writes from it.
 
 In the wide composition the note and `PROJECT.md` stand left, the library and the online place stand along the top, the user stands between them, and the outline runs along the bottom under both, so each flow runs straight down. In the tall composition the note and `PROJECT.md` stand on top, the library at the left with the user and the online place at the right, and the outline below them. The library there holds two of its templates, and the online place holds linear.app as a dashed file, so every name keeps the size of text on a phone.
+
+### Owned by the project
+
+The figure shows that a convention a project took is the project's own text, and how one leaves the project. It carries what the page has to say on both, as the [README](../../README.md) of the section holds for every page.
+
+- **Where it came from.** The project holds `testing.md` and `issues.md`, each with its line in `PROJECT.md`. A dashed flow runs to `testing.md` from the template `testing.md` in the library, a dashed place outside the project.
+- **The project owns the text.** Agent `e41b` rewrites a rule of the project's `testing.md`, from "tests run on a fresh database" to "tests run on a seeded database". The template keeps its text.
+- **A later template reaches no project.** The template changes to "tests run in a fresh container", and the project's `testing.md` stays as it is.
+- **The work leaves.** The project stops tracking work in linear.app, and linear.app is struck in the outside.
+- **A no.** `e41b` asks the user whether to remove `issues.md`. The pill of the kit shows no, and nothing changes.
+- **A yes.** In a later session agent `9b05` asks again, and the pill shows yes. `issues.md` and its line in `PROJECT.md` are struck and faded.
+
+In the wide composition `PROJECT.md` stands top left with the library under it, the outline of conventions in the middle with `testing.md` above `issues.md`, and the outside right of `issues.md`. In the tall composition `PROJECT.md`, the library, the outline and the user stack in that order.
 
 ## Steps
 
 - [x] Write the page.
-- [x] Build the figures One kind of work and None until it is needed.
+- [x] Build the figures One kind of work, None until it is needed and Owned by the project.
 - [ ] The user reviews the figures.
 
 ## Open threads

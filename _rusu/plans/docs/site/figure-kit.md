@@ -62,7 +62,7 @@ A form has depth. It casts a soft shadow in `night`, and its surfaces carry the 
     - A drawing hung on an arrival may carry a still drawing. Without a script, and with reduced motion once its arrival is counted, the still stands in its place, or the drawing itself in its finished state when it has no still. Every animation inside a still stands at its end. So a flash or a ping leaves nothing, and a check that pops in stands.
 - **A read** is a band of cyan light sweeping down over a thing, once or in a loop. **A write** is a coral flash around a thing, after which a mint check pops in. The flash, a ping and the check that pops in are also parts of their own. **A toast** is a mint check with a line in JetBrains Mono that rises and fades.
 - **The user** is a still disc in ink, with its label under it.
-- **A choice** is a pill of yes and no, for the answer the user gives.
+- **A choice** is a pill of yes and no, for the answer the user gives. The answer it shows is yes, and a figure may set it to no.
 - **A command** is a chip with a command in JetBrains Mono.
 - **A call** is a coral ring with a coral dot that pings, for whatever calls for an agent.
 - **A file** is a card in the surface colour with a soft shadow, a spine in a gradient of its owner colour and its name in JetBrains Mono. A file that holds true carries a mint disc with a check at its right end. A struck file is faded and without shadow, its name crossed out in ink. A file outside the project has a dashed border and no spine. A note may stand under it.

@@ -15,4 +15,10 @@ A new project has no conventions. A convention comes in when an agent is about t
 - **A template fits.** [The library](/for-humans/library) of Rusu holds conventions a project can take. The agent asks the user whether to take the one that fits.
 - **No template fits.** The agent asks the user whether to research one. On a yes it reads up online, and writes the convention from what it found.
 
-On a yes the agent writes the convention into the project, together with its line in `PROJECT.md`. From then on the project owns the text. On a no nothing is written. A convention whose kind of work has left the project is removed with its line, also on a yes.
+On a yes the agent writes the convention into the project, together with its line in `PROJECT.md`.
+
+## Owned by the project
+
+From then on the project owns the text. Its agents change the rules as the project needs, and a template that changes later reaches no project that took it.
+
+A convention whose kind of work has left the project is removed with its line, on a yes. Every question about a convention is a yes or a no. On a no nothing is written, so the same question may come back in a later session.

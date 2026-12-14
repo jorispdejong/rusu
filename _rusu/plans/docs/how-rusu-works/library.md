@@ -38,5 +38,5 @@ The prose under each heading says in a few sentences what the figure shows, for 
 
 - Whether the page shows the prompts in a figure, or leaves them to Installation.
 - Whether the first figure shows more than one project, to show that the library belongs to none of them.
-- How the page divides its subject with the page Conventions, whose figures are not built yet. Both may show an agent taking a template.
+- How the page divides its subject with the page Conventions. Both show an agent taking a template, and both have a figure named Owned by the project in which the project's text and the template come apart.
 - The tall composition of the first two figures is 824 units tall, more than the usual 550 to 770. The project, the row of the agent and the user, and the eight templates leave no room to go lower in this layout.

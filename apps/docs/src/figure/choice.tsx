@@ -7,16 +7,20 @@ import { Part } from './part';
 export const CHOICE_WIDTH = 92;
 const HEIGHT = 32;
 const HALF = CHOICE_WIDTH / 2;
+const CHOSEN = 'fill-surface font-text text-[13.5px] font-bold';
+const OTHER = 'fill-ink/55 font-text text-[13.5px] font-semibold';
 
 interface ChoiceProps {
   x: number;
   y: number;
+  answer?: 'yes' | 'no';
   delay?: number;
   steps?: number[];
 }
 
-export const Choice = ({ x, y, delay = 0, steps }: ChoiceProps) => {
+export const Choice = ({ x, y, answer = 'yes', delay = 0, steps }: ChoiceProps) => {
   const shadowId = useId();
+  const isYes = answer === 'yes';
 
   return (
     <Part steps={steps}>
@@ -33,20 +37,22 @@ export const Choice = ({ x, y, delay = 0, steps }: ChoiceProps) => {
           filter={`url(#${shadowId})`}
           className='fill-surface stroke-ink/8 dark:stroke-ink/14'
         />
-        <rect x={x + 3} y={y + 3} width={HALF - 3} height={HEIGHT - 6} rx={(HEIGHT - 6) / 2} className='fill-ink' />
-        <text
-          x={x + 3 + (HALF - 3) / 2}
-          y={y + 21}
-          textAnchor='middle'
-          className='fill-surface font-text text-[13.5px] font-bold'
-        >
+        <rect
+          x={isYes ? x + 3 : x + HALF}
+          y={y + 3}
+          width={HALF - 3}
+          height={HEIGHT - 6}
+          rx={(HEIGHT - 6) / 2}
+          className='fill-ink'
+        />
+        <text x={x + 3 + (HALF - 3) / 2} y={y + 21} textAnchor='middle' className={isYes ? CHOSEN : OTHER}>
           yes
         </text>
         <text
-          x={x + HALF + HALF / 2}
+          x={x + HALF + (isYes ? HALF : HALF - 3) / 2}
           y={y + 21}
           textAnchor='middle'
-          className='fill-ink/55 font-text text-[13.5px] font-semibold'
+          className={isYes ? OTHER : CHOSEN}
         >
           no
         </text>
