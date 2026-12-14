@@ -21,6 +21,8 @@ The figure names the four parts of the engine and where each stands. The manual 
 
 The story builds in this order: the project with `_rusu/` and the door, the manuals, the commands, the hooks, and then one agent that enters by the door, opens a manual and runs a command.
 
+In the tall composition the door and the hooks share the top row of the project, apart enough that the line between them shows. `_rusu/` stands below them with the manuals one under the other, and the commands stand below the project.
+
 ### The same in every project
 
 The figure shows two projects side by side. Each holds the same engine band at its base, with the blocks front door, manuals and hooks. Each adds a band of its own on top, and the two differ: one holds conventions on design and testing, the other on data and releases. Then a new version of the engine comes out, as a block between the two projects, and a line runs from it into each. The note on each engine band turns from version 1 to version 2, and the project bands stay as they are.
