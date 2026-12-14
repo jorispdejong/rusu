@@ -1,11 +1,7 @@
 # Memory
 
-A plan states only what is true now. An agent still has notes to leave beside it, and each kind lives for its own time. The one that lasts is the memory, a short list of landmines for the agents that come after.
+A plan states only what is true now, so what happened to it is written nowhere. `MEMORY.md` is not the place for that history either. It is a short list of landmines for the agents that come after.
 
-## Three notes, three lifetimes
+## A list of landmines
 
-An open thread in the README is an unknown that the work settles, and it leaves once the agent has worked. An entry in `MEMORY.md` lasts, for every agent that comes after. A question in `QUESTIONS.md` waits until the user answers it.
-
-## Memory
-
-An entry in `MEMORY.md` says what is that way on purpose, why, and the mistake it prevents. An entry is written only when the next agent would get something wrong without it, and it carries no date. A later agent reads the memory before it works, so it leaves alone what is that way on purpose.
+A landmine is a mistake waiting for an agent that sees only the plan and the code of today. That agent would bring back what was removed on purpose, fix what is that way on purpose, or try again what was already ruled out. An entry in `MEMORY.md` says how things are today, why, and the mistake it prevents. A note of what happened prevents no mistake, so it is never written, and an entry carries no date. A later agent reads the memory before it works, so it leaves alone what is that way on purpose.

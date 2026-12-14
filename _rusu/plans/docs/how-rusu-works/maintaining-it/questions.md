@@ -2,7 +2,7 @@
 
 ## What & why
 
-Some decisions are the user's, and the user is not always in the chat. An agent that waits for an answer stops its work, and an agent that decides alone takes a decision that was not its own. This plan holds the page at `/for-humans/maintaining-it/questions`, from `content/80-for-humans/03-maintaining-it/03-questions.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `QUESTIONS.md`, with `files/QUESTIONS.md`. The three kinds of note, a question among them, are held by [the-memory.md](keeping-the-plans-true/the-memory.md).
+Some decisions are the user's, and the user is not always in the chat. An agent that waits for an answer stops its work, and an agent that decides alone takes a decision that was not its own. This plan holds the page at `/for-humans/maintaining-it/questions`, from `content/80-for-humans/03-maintaining-it/03-questions.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `QUESTIONS.md`, with `files/QUESTIONS.md`.
 
 ## Approach
 
@@ -10,7 +10,7 @@ The user said questions are "the boundary between the agent and the user outside
 
 Its reader knows the terms of the pages before it, among them the sections of a README, the markers, a status that travels up, and `QUESTIONS.md` as the note that waits for the user.
 
-The page has one figure, under the heading Questions. It lives in `src/visual/pages/how-rusu-works/maintaining-it/questions/`. It draws the tree of plans and the lines of a note from the figures of the page Memory, as [the-memory.md](keeping-the-plans-true/the-memory.md) holds. The wide composition sets the tree on the left and the folder `payments/` on the right. The phone composition stacks the tree above the folder.
+The page has one figure, under the heading Questions. It lives in `src/visual/pages/how-rusu-works/maintaining-it/questions/`. It draws the tree of plans and the lines of a note from the figure of the page Memory, as [the-memory.md](keeping-the-plans-true/the-memory.md) holds. The wide composition sets the tree on the left and the folder `payments/` on the right. The phone composition stacks the tree above the folder.
 
 ### Questions
 

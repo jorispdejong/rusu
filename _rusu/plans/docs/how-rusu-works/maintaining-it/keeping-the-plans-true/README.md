@@ -19,7 +19,7 @@ These are the pages, in reading order. The figures of each live in the folder of
 # Plans
 
 - [x] [what-is-true-now.md](what-is-true-now.md) -> the timeless present and the writing rules that follow from it
-- [x] [the-memory.md](the-memory.md) -> three notes with three lifetimes, and the memory as landmines for the next agent
+- [x] [the-memory.md](the-memory.md) -> the memory as a list of landmines for the next agent, never a history
 - [x] [when-the-code-changes.md](when-the-code-changes.md) -> coverage, the stamp, drift and reconciling
 
 # Cursor

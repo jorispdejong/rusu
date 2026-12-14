@@ -20,14 +20,14 @@ import { NoteLine } from './note-parts';
 import { PlansBeside } from './plans-beside';
 
 const LABEL =
-  'Memory. The plan folder payments is open beside the tree of plans, with its README.md, its plan refunds.md, which says refunds go to store credit, and its MEMORY.md. An entry appears in MEMORY.md: refunds go to store credit, why, because a card refund costs a fee, and the mistake it stops, a fix back to the card. A second note appears, store credit is popular, and is struck: it stops no mistake, so it is not written. An agent comes to send refunds back to the card. It reads MEMORY.md first, its idea is struck, and refunds.md keeps its check. Agent after agent reads the memory before it works.';
+  'Memory. The plan folder payments is open beside the tree of plans, with its README.md, its plan refunds.md, which says refunds go to store credit, and its MEMORY.md. An entry appears in MEMORY.md: refunds go to store credit, why, because a card refund costs a fee, and the mistake it stops, a fix back to the card. A second note appears, store credit shipped in May, and is struck: it tells what happened and stops no mistake, so it is not written. An agent comes to send refunds back to the card. It reads MEMORY.md first, its idea is struck, and refunds.md keeps its check. Agent after agent reads the memory before it works.';
 
 const SUMMARY = 'a memory entry stops the next agent from undoing what is that way on purpose';
 
 const STEPS: FigureStep[] = [
   { text: 'payments/ beside the tree, with refunds.md and an empty MEMORY.md' },
   { text: 'an entry: store credit is on purpose, why, and the mistake it stops' },
-  { text: 'a note that stops no mistake is never written' },
+  { text: 'a note of what happened is never written' },
   { agent: 'e41b', text: 'came to send refunds back to the card' },
   { agent: 'e41b', text: 'read MEMORY.md first' },
   { agent: 'e41b', text: 'left refunds as they are, on purpose' },
@@ -53,7 +53,7 @@ const STOP_AT_STEP: Record<number, number> = { [FIX_STEP]: FIX_STOP, [READ_STEP]
 const STEP_STOPS = STEPS.map((_, index) => STOP_AT_STEP[index + 1] ?? ABSENT);
 
 const PLAN_LINE = 'refunds go to store credit';
-const CANDIDATE = 'store credit is popular';
+const CANDIDATE = 'store credit shipped in May';
 const FIX = 'send them back to the card?';
 
 const ENTRY_TOP = 62;
