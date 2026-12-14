@@ -2,17 +2,41 @@
 
 ## What & why
 
-A project needs conventions for the kinds of work it does, and writing each from nothing is slow. The library lives outside all the other pages, because it belongs to no one project. This plan holds the page at `/how-rusu-works/library`, from `content/80-how-rusu-works/05-library.md`. What a convention is is held by [conventions.md](what-a-project-holds/project-instructions/conventions.md), and the templates of the library by [library/](../../library/README.md).
+A project needs conventions for the kinds of work it does, and writing each from nothing is slow. The library lives outside all the other pages, because it belongs to no one project. This plan holds the page at `/how-rusu-works/library`, from `content/80-how-rusu-works/05-library.md`. The manual it explains is the Conventions section of the project manual a project starts with, with the plans of [library/](../../library/README.md). What a convention is, and how `PROJECT.md` sends an agent to one, is held by [conventions.md](what-a-project-holds/project-instructions/conventions.md). How an install places the prompts is held by [installation.md](installation.md). The page of Inside Rusu held by [conventions.md](../inside/pages/conventions.md) is an example to draw from.
 
 ## Approach
 
-The page is a skeleton page, as the [README](README.md) holds. It says in one or two sentences that no project has to write its conventions from nothing, and that the library holds conventions a project can take and make its own. Its list of figures is empty, in `src/visual/pages/how-rusu-works/library/`. How the page is structured, and what its figures show, is TBD.
+The structure of this page is a first proposal of an agent, and the user has not reviewed it. The user settled only that the library gets a page of its own at the root of the section, because it lives outside all the other pages. Everything below that sentence is the proposal: the three headings, what each figure shows, its steps and its layout, and the prose.
+
+The page tells one story in three figures, each a step deeper into the library. The first shows what the library is, the second how a project takes a template from it, and the third what the project holds once it took one. Its figures live in `src/visual/pages/how-rusu-works/library/`. The first two share one layout, so a part keeps its place from one figure to the next. The project stands at the left with the example's `website/` and `payments/` on top and `_rusu/` below them, and the library stands at the right as a dashed place outside it. On a phone the project stands above the library. The library is drawn in dashed ink because it lies outside the project, and its templates are dashed chips inside a dotted outline labelled templates.
+
+### Outside every project
+
+The figure builds the picture. It shows the project with `PROJECT.md` and an empty outline of conventions, then the library outside it, then its templates as a flat list, then `index.toml` with the note "when each is taken". The templates are a choice from `library/conventions/`: the best practices and unit tests of TypeScript and the best practices of Python, with typescript-react, python-fastapi, supabase, playwright and langsmith. At rest a band of light sweeps over the templates again and again.
+
+### Taking a template
+
+Agent `a7f2` is about to write React in `website/`, and reads `PROJECT.md` and the conventions without finding it. It runs `rusu library list`, and only `index.toml` is read. typescript-react fits, and light sweeps over it and over the two templates it adds to. The agent asks the user, who answers yes. It runs `rusu library show`, and the three templates travel from the library into the conventions of the project, where they land as building blocks in cyan, typescript-react on top of the two it adds to. The agent then writes a line for each into `PROJECT.md`, a flash with a mint check. At rest the agent stays by `PROJECT.md` and light sweeps over the conventions.
+
+The command chips read `rusu library list` and `rusu library show`, without the name of a template, because the full command is wider than the phone composition.
+
+### Owned by the project
+
+The figure has a layout of its own. `typescript-react.md` stands as a sheet in `_rusu/conventions/` of the project and as a dashed sheet in the library, with the same three rules. Agent `e41b` fits one rule of the project's copy to this project, and the rule is rewritten with a write mark. Then the template in the library changes one rule in a newer version of Rusu, and its note turns from "the version taken" to "a newer version". The project's copy stays as it is. The rules are illustrations of the kind a template holds, and are not quoted from it.
+
+### The prose
+
+The prose under each heading says in a few sentences what the figure shows, for an agent. The prose under Outside every project also names the prompts, which no figure shows.
 
 ## Steps
 
 - [x] Write the skeleton page.
-- [ ] Build the figures of the page.
+- [x] Build the three figures and their prose, as a first proposal.
+- [ ] The user reviews the structure and the figures of the page.
 
 ## Open threads
 
-No open threads yet.
+- Whether the page shows the prompts in a figure, or leaves them to Installation.
+- Whether the first figure shows more than one project, to show that the library belongs to none of them.
+- How the page divides its subject with the page Conventions, whose figures are not built yet. Both may show an agent taking a template.
+- The tall composition of the first two figures is about 900 units tall, more than the usual 550 to 770.

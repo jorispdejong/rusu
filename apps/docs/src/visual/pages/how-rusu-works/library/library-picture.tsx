@@ -1,0 +1,89 @@
+import { FileCard } from '@/figure/file-card';
+import { FolderCard } from '@/figure/folder-card';
+import { Place } from '@/figure/place';
+import { Pool } from '@/figure/pool';
+import { Added } from '@/visual/pages/how-rusu-works/added';
+import { Block } from '@/visual/pages/how-rusu-works/block';
+import { ExampleWork } from '@/visual/pages/how-rusu-works/example';
+import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
+import { WorkChip } from '@/visual/pages/how-rusu-works/work-group';
+
+import { type LibraryScene, TEMPLATES } from './scene';
+
+export const INDEX_NAME = 'index.toml';
+export const OUTLINE_CORNER = 14;
+
+const NEVER = -1;
+
+export const templateFile = (template: string): string => `${template}.md`;
+
+interface ScenePools {
+  scene: LibraryScene;
+}
+
+export const LibraryPools = ({ scene }: ScenePools) => (
+  <>
+    {scene.pools.map(pool => (
+      <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
+    ))}
+  </>
+);
+
+interface ProjectSideProps {
+  scene: LibraryScene;
+  steps: number[];
+  addedAt?: number;
+}
+
+export const ProjectSide = ({ scene, steps, addedAt = NEVER }: ProjectSideProps) => (
+  <>
+    <Place {...scene.project} name='project' steps={steps} />
+    <ExampleWork layout={scene.work} groupSteps={steps} leafSteps={steps} delay={150} />
+    <FolderCard {...scene.folder} name='_rusu/' delay={250} steps={steps}>
+      <Block {...scene.manual} name='PROJECT.md' owner='project' delay={400} steps={steps} />
+      <Added step={addedAt} box={scene.conventions.outline} corner={OUTLINE_CORNER}>
+        <OwnerOutline {...scene.conventions.outline} owner='project' label='conventions' delay={500} steps={steps} />
+      </Added>
+    </FolderCard>
+  </>
+);
+
+interface LibraryPlaceProps {
+  scene: LibraryScene;
+  steps: number[];
+}
+
+export const LibraryPlace = ({ scene, steps }: LibraryPlaceProps) => (
+  <Place {...scene.library} name='the Rusu library' isOutside steps={steps} />
+);
+
+interface TemplatesProps {
+  scene: LibraryScene;
+  steps: number[];
+  addedAt?: number;
+}
+
+export const Templates = ({ scene, steps, addedAt = NEVER }: TemplatesProps) => (
+  <Added step={addedAt} box={scene.templates.outline} corner={OUTLINE_CORNER}>
+    <OwnerOutline {...scene.templates.outline} owner='user' label='templates' steps={steps} />
+    {TEMPLATES.map((template, index) => (
+      <WorkChip
+        key={template}
+        {...scene.templates.chips[template]}
+        name={template}
+        owner='outside'
+        delay={150 + index * 90}
+        steps={steps}
+      />
+    ))}
+  </Added>
+);
+
+interface IndexCardProps {
+  scene: LibraryScene;
+  steps: number[];
+}
+
+export const IndexCard = ({ scene, steps }: IndexCardProps) => (
+  <FileCard {...scene.index} name={INDEX_NAME} owner='outside' delay={150} steps={steps} />
+);

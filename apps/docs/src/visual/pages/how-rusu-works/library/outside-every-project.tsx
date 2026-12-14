@@ -1,0 +1,68 @@
+import { ReadSweep } from '@/figure/effects';
+import { Figure } from '@/figure/figure';
+import { FigureText } from '@/figure/figure-text';
+import { Part } from '@/figure/part';
+import { RestRepeat } from '@/figure/rest-loop';
+import type { FigureStep } from '@/figure/step-rail';
+
+import { IndexCard, LibraryPlace, LibraryPools, OUTLINE_CORNER, ProjectSide, Templates } from './library-picture';
+import { LIBRARY_SCENES, type LibraryScene } from './scene';
+
+const LABEL =
+  'Outside every project. A project holds _rusu/ with PROJECT.md, and its conventions are still empty. The Rusu library stands outside the project, as part of Rusu, and belongs to no one project. It holds templates, a flat list with one template for each language, framework or tool, such as typescript-react, python-fastapi, supabase and playwright. Its index, index.toml, says when a project takes each template.';
+
+const SUMMARY =
+  'the library stands outside every project, and holds templates with an index that says when each is taken';
+
+const STEPS: FigureStep[] = [
+  { text: 'a project, whose conventions are still empty' },
+  { text: 'the Rusu library stands outside every project' },
+  { text: 'it holds templates, a flat list, one for each language, framework or tool' },
+  { text: 'its index says when a project takes each template' },
+];
+
+const PROJECT_STEP = 1;
+const LIBRARY_STEP = 2;
+const TEMPLATES_STEP = 3;
+const INDEX_STEP = 4;
+
+const REST_SWEEP_MS = 5200;
+
+const drawingOf = (scene: LibraryScene) => (
+  <>
+    <LibraryPools scene={scene} />
+    <ProjectSide scene={scene} steps={[PROJECT_STEP]} />
+    <LibraryPlace scene={scene} steps={[LIBRARY_STEP]} />
+    <Templates scene={scene} steps={[TEMPLATES_STEP]} addedAt={TEMPLATES_STEP} />
+    <IndexCard scene={scene} steps={[INDEX_STEP]} />
+    <Part steps={[INDEX_STEP]}>
+      <FigureText {...scene.indexNote} kind='note' delay={350}>
+        when each is taken
+      </FigureText>
+    </Part>
+    <Part steps={[INDEX_STEP]}>
+      <RestRepeat everyMs={REST_SWEEP_MS}>
+        <ReadSweep {...scene.templates.outline} corner={OUTLINE_CORNER} delay={600} />
+      </RestRepeat>
+    </Part>
+  </>
+);
+
+export const OutsideEveryProject = () => (
+  <Figure
+    label={LABEL}
+    summary={SUMMARY}
+    steps={STEPS}
+    wide={{
+      width: LIBRARY_SCENES.wide.width,
+      height: LIBRARY_SCENES.wide.height,
+      drawing: drawingOf(LIBRARY_SCENES.wide),
+    }}
+    tall={{
+      width: LIBRARY_SCENES.tall.width,
+      height: LIBRARY_SCENES.tall.height,
+      drawing: drawingOf(LIBRARY_SCENES.tall),
+    }}
+    isNarrated={false}
+  />
+);
