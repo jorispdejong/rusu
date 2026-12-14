@@ -1,10 +1,12 @@
+import { cn } from '@rusu/ui/class-names';
+
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { Flash } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { Mark } from '@/figure/flip';
 import { Flow, flowPath } from '@/figure/flow';
-import { APPEAR, at, drawable } from '@/figure/motion';
+import { APPEAR, FADE, at, drawable } from '@/figure/motion';
 import { Part } from '@/figure/part';
 import { Place } from '@/figure/place';
 import type { Point } from '@/figure/point';
@@ -20,7 +22,7 @@ import { WorkChip } from '@/visual/pages/how-rusu-works/work-group';
 import { StaleRing } from './scene';
 
 const LABEL =
-  'Every change is flagged. On one side stands the project with its code files, sign-in.ts, account.ts and refunds.ts. On the other side stand the plan folders with the plans sign-in.md, account.md and refunds.md. A boundary takes in all the code of the project, so no file is left out. Every file inside the boundary is bound to a plan, and each plan holds. Agent a7f2 changes refunds.ts. Because the file is bound, the change is flagged at its plan, refunds.md. The agent then brings the plan in line with the code, which is cheap, and the plan holds again. Agent after agent changes a file somewhere inside the boundary, and every change is flagged at its plan and brought in line.';
+  'Every change is flagged. On one side stands the project with its code files, sign-in.ts, account.ts and refunds.ts. On the other side stand the plan folders with the plans sign-in.md, account.md and refunds.md. A boundary takes in all the code of the project, so no file is left out. Every file inside the boundary is bound to a plan, and each plan holds. Agent a7f2 changes refunds.ts. Because the file is bound, the change is flagged at its plan, refunds.md, and a label reads: the flag is certain. The agent then brings the plan in line with the code, and the plan holds again. A second label reads: the fix is cheap. Agent after agent changes a file somewhere inside the boundary, and every change is flagged at its plan and brought in line.';
 
 const SUMMARY = 'every change inside the boundary is flagged at its plan, and an agent brings the plan in line';
 
@@ -75,6 +77,8 @@ type Layout = {
   code: Record<File, Point>;
   plan: Record<File, Point>;
   next: File;
+  flagVerdict: Point;
+  fixVerdict: Point;
   keeper: Route;
   pools: Array<{ at: Point; r: number; colour: PoolColour; strength?: number }>;
 };
@@ -111,6 +115,8 @@ const standBy = (spot: Point, name: string, gap: number): Point => {
 const WIDE: Layout = {
   width: 940,
   height: 330,
+  flagVerdict: { x: 485, y: 106 },
+  fixVerdict: { x: 485, y: 272 },
   side: 'across',
   project: { x: 30, y: 20, width: 290, height: 282 },
   boundary: { x: 54, y: 92, width: 242, height: 186 },
@@ -119,12 +125,12 @@ const WIDE: Layout = {
   plan: WIDE_PLAN,
   next: 'signIn',
   keeper: {
-    from: { x: 420, y: -40 },
+    from: { x: 260, y: -40 },
     legs: [
       { to: standBy(WIDE_CODE.refunds, CODE_NAMES.refunds, CODE_STAND_GAP), tag: 'below' },
-      { to: standBy(WIDE_PLAN.refunds, PLAN_NAMES.refunds, PLAN_STAND_GAP), via: { x: 500, y: 300 }, tag: 'right' },
-      { to: standBy(WIDE_CODE.signIn, CODE_NAMES.signIn, CODE_STAND_GAP), via: { x: 500, y: 30 }, tag: 'above' },
-      { to: standBy(WIDE_PLAN.signIn, PLAN_NAMES.signIn, PLAN_STAND_GAP), via: { x: 500, y: 40 }, tag: 'right' },
+      { to: standBy(WIDE_PLAN.refunds, PLAN_NAMES.refunds, PLAN_STAND_GAP), via: { x: 500, y: 350 }, tag: 'right' },
+      { to: standBy(WIDE_CODE.signIn, CODE_NAMES.signIn, CODE_STAND_GAP), via: { x: 500, y: -60 }, tag: 'above' },
+      { to: standBy(WIDE_PLAN.signIn, PLAN_NAMES.signIn, PLAN_STAND_GAP), via: { x: 500, y: -10 }, tag: 'right' },
     ],
     exit: { x: 980, y: 60 },
   },
@@ -137,7 +143,9 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   width: 360,
-  height: 440,
+  height: 470,
+  flagVerdict: { x: 180, y: 254 },
+  fixVerdict: { x: 180, y: 452 },
   side: 'down',
   project: { x: 6, y: 6, width: 348, height: 198 },
   boundary: { x: 16, y: 66, width: 328, height: 126 },
@@ -150,10 +158,10 @@ const TALL: Layout = {
     legs: [
       { to: standBy(TALL_CODE.refunds, CODE_NAMES.refunds, CODE_STAND_GAP), tag: 'above' },
       { to: standBy(TALL_PLAN.refunds, PLAN_NAMES.refunds, PLAN_STAND_GAP), via: { x: 346, y: 244 }, tag: 'below' },
-      { to: standBy(TALL_CODE.account, CODE_NAMES.account, CODE_STAND_GAP), via: { x: 300, y: 230 }, tag: 'right' },
-      { to: standBy(TALL_PLAN.account, PLAN_NAMES.account, PLAN_STAND_GAP), via: { x: 286, y: 244 }, tag: 'right' },
+      { to: standBy(TALL_CODE.account, CODE_NAMES.account, CODE_STAND_GAP), via: { x: 336, y: 230 }, tag: 'right' },
+      { to: standBy(TALL_PLAN.account, PLAN_NAMES.account, PLAN_STAND_GAP), via: { x: 384, y: 244 }, tag: 'right' },
     ],
-    exit: { x: 400, y: 420 },
+    exit: { x: 400, y: 440 },
   },
   pools: [
     { at: { x: 180, y: 110 }, r: 190, colour: 'cyan' },
@@ -221,6 +229,43 @@ const FlagRun = ({ from, to, via }: FlagRunProps) => (
     }}
   />
 );
+
+const VERDICT_TONES = {
+  certain: 'fill-[color-mix(in_oklab,var(--color-mint)_45%,var(--color-ink))]',
+  cheap: 'fill-[color-mix(in_oklab,var(--color-coral)_82%,var(--color-ink))]',
+} as const;
+
+const VERDICT_SIZE = 13.5;
+const VERDICT_CAPS_UNIT = 0.8;
+const VERDICT_ROOM = 10;
+const VERDICT_AFTER_MS = 900;
+
+interface VerdictProps {
+  spot: Point;
+  text: string;
+  tone: keyof typeof VERDICT_TONES;
+  step: number;
+}
+
+const Verdict = ({ spot, text, tone, step }: VerdictProps) => {
+  const width = text.length * VERDICT_SIZE * VERDICT_CAPS_UNIT + VERDICT_ROOM * 2;
+
+  return (
+    <Part steps={[step]}>
+      <g className={FADE} style={at(VERDICT_AFTER_MS)}>
+        <rect x={spot.x - width / 2} y={spot.y - 15} width={width} height='22' rx='11' className='fill-surface' />
+        <text
+          x={spot.x}
+          y={spot.y}
+          textAnchor='middle'
+          className={cn('font-text text-[13.5px] font-bold tracking-[0.13em] uppercase', VERDICT_TONES[tone])}
+        >
+          {text}
+        </text>
+      </g>
+    </Part>
+  );
+};
 
 const drawingOf = (layout: Layout) => {
   const changedPlan = planBox(layout, CHANGED);
@@ -316,6 +361,8 @@ const drawingOf = (layout: Layout) => {
           mark={markOf(nextPlan)}
         />
       </Part>
+      <Verdict spot={layout.flagVerdict} text='the flag is certain' tone='certain' step={CHANGE_STEP} />
+      <Verdict spot={layout.fixVerdict} text='the fix is cheap' tone='cheap' step={SYNC_STEP} />
       <Actor id={KEEPER} route={layout.keeper} stepStops={KEEPER_STOPS} names={['a7f2', '3c9e', 'e41b']} />
     </>
   );

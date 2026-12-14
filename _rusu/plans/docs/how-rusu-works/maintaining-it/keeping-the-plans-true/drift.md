@@ -30,19 +30,20 @@ The commits keep their hashes from figure to figure, so the history grows along 
 
 The figure carries the core idea of the page before any of its parts is named. The user asked for "a new figure at the top to convey that the core idea is that agents can easily bring two places in sync and that is cheap, therefore, all we need to ensure is that all changes are flagged", and to "include the idea of boundary to simply include everything and then bound code to plans, but keep it very high-level of course, because below is already a figure about bounding through coverage". So it names only the boundary, a binding and a flag. Coverage, `coverage.json`, the stamp, the history and `DRIFT.md` stay for the figures after it.
 
-The project stands on the left with three code files, `sign-in.ts`, `account.ts` and `refunds.ts`. The plan folders stand on the right with `sign-in.md`, `account.md` and `refunds.md`. Each code file has one plan, so the figure shows no file shared by two links. The phone composition stacks the project over the plan folders, and its links run downward. `account.ts` and `account.md` stand apart from their row there, so the link between them passes between the other files. The wide composition is 940 by 330 units, and the tall one 360 by 440.
+The project stands on the left with three code files, `sign-in.ts`, `account.ts` and `refunds.ts`. The plan folders stand on the right with `sign-in.md`, `account.md` and `refunds.md`. Each code file has one plan, so the figure shows no file shared by two links. The phone composition stacks the project over the plan folders, and its links run downward. `account.ts` and `account.md` stand apart from their row there, so the link between them passes between the other files. The wide composition is 940 by 330 units, and the tall one 360 by 470.
 
 - **The boundary is a dotted outline inside the project, around all its code,** drawn like the outline of the plan folders, because the boundary is the part of the project the plans own. It is labelled "boundary".
 - **A binding is a cyan line from a code file to its plan,** with light flowing along it from the code to the plan, the way a flag travels.
 - **A plan that holds carries a mint check.**
+- **Two labels in capitals carry the argument,** because the figures carry everything a page has to say, as the [README](../../README.md) of the section holds. "The flag is certain" stands by the bindings, in the mint of what holds true. "The fix is cheap" stands by the plans, in the coral of an agent. The path of the agent keeps clear of both.
 
 The story has these steps.
 
 1. The project with its code, and the plan folders with their plans.
 2. The boundary appears around all the code, and each file inside it lights in mint.
 3. Each file is bound to its plan, and each plan takes its check.
-4. `a7f2` changes `refunds.ts`. The file flashes, a coral line runs along its binding to `refunds.md`, and the plan takes the mark of what is out of date.
-5. `a7f2` goes to `refunds.md` and brings it in line, and the mark turns back to a check.
+4. `a7f2` changes `refunds.ts`. The file flashes, a coral line runs along its binding to `refunds.md`, and the plan takes the mark of what is out of date. The label "the flag is certain" appears.
+5. `a7f2` goes to `refunds.md` and brings it in line, and the mark turns back to a check. The label "the fix is cheap" appears.
 
 Change and flag are one step, because the flag follows from the binding and needs no agent. At rest agent after agent walks the story in laps, and changes a second file on each lap, `sign-in.ts` in the wide composition and `account.ts` in the tall one. So a change anywhere inside the boundary is flagged at its own plan and brought in line.
 
