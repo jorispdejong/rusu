@@ -4,7 +4,7 @@ A manual is any text an agent reads cold to know how to act, such as a manual of
 
 ## Give the agent a box, not a path
 
-A list of steps is a path. It works for the case its writer foresaw, and a slight variation trips the agent, such as a folder upload that stops halfway. An agent with no limits cannot be trusted either. So a manual is a box. It describes a world, with the objects, their states and what always holds. Its rules are the walls, and inside them the agent moves freely. When the agent meets the variation, it reasons from what holds in the world and stays inside the walls.
+A list of steps is a path. An agent walks it perfectly in the case its writer foresaw. In a case that is slightly different, such as a folder upload that stops halfway, the agent drifts at one step and is lost by the next. An agent with no limits cannot be trusted either. So a manual is a box. It describes a world, with the objects, their states and what always holds. Its rules are the walls, and inside them the agent moves freely. When the agent meets the variation, it reasons from what holds in the world and stays inside the walls.
 
 ## Designing the box
 

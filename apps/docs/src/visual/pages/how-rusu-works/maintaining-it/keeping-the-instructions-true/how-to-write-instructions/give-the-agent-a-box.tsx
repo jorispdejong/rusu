@@ -11,24 +11,27 @@ import { APPEAR, DRAW, FADE, at, drawable } from '@/figure/motion';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
-import type { Route } from '@/figure/route';
+import { ABSENT, type Route } from '@/figure/route';
 import { StepDim } from '@/figure/step-dim';
 import type { FigureStep } from '@/figure/step-rail';
 
 const LABEL =
-  'Give the agent a box, not a path. A path is three points at different heights, joined by straight lines. Agent a7f2 follows it from the first point to the second. On the way to the third, the case varies slightly, and the agent ends at a different height, at a point off the path, which is crossed out in red. Then the path fades, and a box is drawn around it. Inside the walls the agent wanders freely, and reaches the right point.';
+  'Give the agent a box, not a path. A path is three points at different heights, joined by straight lines. Agent a7f2 walks it perfectly and lands on the third point, which gets a check. Agent 3c9e walks the same path in a case that is slightly different. It is slightly off at the second point, completely off at the third, and where it lands is crossed out in red. Then a box is drawn around the path, and the path fades. 3c9e walks its own way again inside the walls, ends where the cross was, and that point now gets a check.';
 
-const SUMMARY = 'a path trips the agent at the first variation; inside a box it finds its own way';
+const SUMMARY = 'a small perturbation makes a path impossible to walk; a box makes it possible';
 
 const STEPS: FigureStep[] = [
-  { agent: 'a7f2', text: 'followed the path from the first point to the second' },
-  { agent: 'a7f2', text: 'went on to the third, met a slight variation, and ended off the path' },
-  { text: 'the path faded, and the manual became a box around it' },
-  { agent: 'a7f2', text: 'wandered freely inside the walls' },
-  { agent: 'a7f2', text: 'reached the right point' },
+  { agent: 'a7f2', text: 'walked the three points of the path perfectly' },
+  { agent: '3c9e', text: 'walked the path in a slightly different case, and landed completely off' },
+  { text: 'the manual became a box around the path' },
+  { agent: '3c9e', text: 'walked its own way again inside the walls, and landed right' },
 ];
 
-const AGENT_STOPS = [1, 2, 2, 4, 5];
+const FIRST_STOPS = [2, ABSENT, ABSENT, ABSENT];
+
+const STRAY_STOPS = [ABSENT, 2, 2, ABSENT];
+
+const BOXED_STOPS = [ABSENT, ABSENT, ABSENT, 2];
 
 const WALL_BAND = 16;
 
@@ -36,34 +39,41 @@ const POINT_RADIUS = 13;
 
 const CROSS_ARM = 22;
 
+const CHECK_SHIFT = { x: 32, y: -30 };
+
 type Box = { x: number; y: number; width: number; height: number; corner: number };
+
+type Three = [Point, Point, Point];
 
 type Layout = {
   width: number;
   height: number;
-  points: [Point, Point, Point];
-  stray: Point;
-  wander: Point[];
+  points: Three;
+  stray: Three;
+  boxedBends: [Point, Point, Point];
   box: Box;
   pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
 };
 
 const midpoint = (from: Point, to: Point): Point => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 });
 
-const routeOf = ({ points, stray, wander }: Layout): Route => {
-  const [first, second, third] = points;
-  const from = { x: first.x - 70, y: first.y };
+const shifted = (point: Point, by: Point): Point => ({ x: point.x + by.x, y: point.y + by.y });
+
+const straightRoute = (points: Three): Route => {
+  const from = { x: points[0].x - 70, y: points[0].y };
   return {
     from,
-    legs: [
-      { to: first, via: midpoint(from, first) },
-      { to: second, via: midpoint(first, second) },
-      { to: stray, via: midpoint(second, stray), tag: 'left' },
-      ...wander.map(to => ({ to })),
-      { to: third, tag: 'left' },
-    ],
+    legs: points.map((to, index) => ({ to, via: midpoint(points[index - 1] ?? from, to), tag: 'left' as const })),
   };
 };
+
+const boxedRoute = (points: Three, bends: Layout['boxedBends']): Route => ({
+  from: { x: points[0].x - 70, y: points[0].y },
+  legs: points.map((to, index) => ({ to, via: bends[index], tag: 'left' as const })),
+});
+
+const lineThrough = (points: Three): string =>
+  `M ${points[0].x} ${points[0].y} L ${points[1].x} ${points[1].y} L ${points[2].x} ${points[2].y}`;
 
 interface WallsProps {
   box: Box;
@@ -106,10 +116,9 @@ const Walls = ({ box }: WallsProps) => {
 interface PathPointProps {
   at: Point;
   delay: number;
-  className?: string;
 }
 
-const PathPoint = ({ at: point, delay, className }: PathPointProps) => {
+const PathPoint = ({ at: point, delay }: PathPointProps) => {
   const shadowId = useId();
 
   return (
@@ -123,36 +132,51 @@ const PathPoint = ({ at: point, delay, className }: PathPointProps) => {
         r={POINT_RADIUS}
         strokeWidth='3'
         filter={`url(#${shadowId})`}
-        className={cn('fill-surface', className ?? 'stroke-ink/55')}
+        className='fill-surface stroke-ink/55'
       />
     </g>
   );
 };
 
 interface ThePathProps {
-  points: Layout['points'];
+  points: Three;
 }
 
-const ThePath = ({ points }: ThePathProps) => {
-  const [first, second, third] = points;
+const ThePath = ({ points }: ThePathProps) => (
+  <Part steps={[1]}>
+    <path
+      d={lineThrough(points)}
+      {...drawable}
+      fill='none'
+      strokeWidth='3'
+      strokeLinejoin='round'
+      className={cn('stroke-ink/40', DRAW)}
+      style={at(100)}
+    />
+    {points.map((point, index) => (
+      <PathPoint key={index} at={point} delay={200 + index * 200} />
+    ))}
+  </Part>
+);
 
-  return (
-    <Part steps={[1]}>
-      <path
-        d={`M ${first.x} ${first.y} L ${second.x} ${second.y} L ${third.x} ${third.y}`}
-        {...drawable}
-        fill='none'
-        strokeWidth='3'
-        strokeLinejoin='round'
-        className={cn('stroke-ink/40', DRAW)}
-        style={at(100)}
-      />
-      {points.map((point, index) => (
-        <PathPoint key={index} at={point} delay={200 + index * 200} />
-      ))}
-    </Part>
-  );
-};
+interface StrayTraceProps {
+  stray: Three;
+}
+
+const StrayTrace = ({ stray }: StrayTraceProps) => (
+  <Part steps={[2]}>
+    <path
+      d={lineThrough(stray)}
+      fill='none'
+      strokeWidth='2.5'
+      strokeDasharray='2 7'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      className={cn('stroke-coral/60', FADE)}
+      style={at(2200)}
+    />
+  </Part>
+);
 
 interface CrossProps {
   at: Point;
@@ -180,10 +204,15 @@ const WIDE: Layout = {
     { x: 450, y: 130 },
     { x: 730, y: 230 },
   ],
-  stray: { x: 730, y: 330 },
-  wander: [
-    { x: 560, y: 320 },
-    { x: 830, y: 110 },
+  stray: [
+    { x: 190, y: 290 },
+    { x: 478, y: 162 },
+    { x: 650, y: 334 },
+  ],
+  boxedBends: [
+    { x: 150, y: 340 },
+    { x: 300, y: 120 },
+    { x: 760, y: 120 },
   ],
   box: { x: 40, y: 30, width: 860, height: 360, corner: 36 },
   pools: [
@@ -200,10 +229,15 @@ const TALL: Layout = {
     { x: 170, y: 190 },
     { x: 270, y: 320 },
   ],
-  stray: { x: 270, y: 430 },
-  wander: [
-    { x: 160, y: 460 },
-    { x: 280, y: 110 },
+  stray: [
+    { x: 80, y: 410 },
+    { x: 196, y: 214 },
+    { x: 200, y: 466 },
+  ],
+  boxedBends: [
+    { x: 40, y: 460 },
+    { x: 90, y: 180 },
+    { x: 300, y: 340 },
   ],
   box: { x: 16, y: 24, width: 328, height: 496, corner: 32 },
   pools: [
@@ -213,7 +247,10 @@ const TALL: Layout = {
 };
 
 const drawingOf = (layout: Layout) => {
-  const [, , third] = layout.points;
+  const goal = layout.points[2];
+  const landing = layout.stray[2];
+  const goalCheck = shifted(goal, CHECK_SHIFT);
+  const landingCheck = shifted(landing, CHECK_SHIFT);
 
   return (
     <>
@@ -230,21 +267,49 @@ const drawingOf = (layout: Layout) => {
       <Walls box={layout.box} />
       <StepDim from={3}>
         <ThePath points={layout.points} />
+        <Part until={2}>
+          <OnArrival actor='first' stop={2}>
+            <PopCheck x={goalCheck.x} y={goalCheck.y} delay={200} />
+          </OnArrival>
+        </Part>
         <Part steps={[2]}>
-          <PathPoint at={layout.stray} delay={300} className='stroke-coral/70' />
-          <Cross at={layout.stray} />
+          <PopCheck x={goalCheck.x} y={goalCheck.y} />
         </Part>
       </StepDim>
-      <OnArrival actor='agent' stop={2}>
-        <Ping x={layout.stray.x} y={layout.stray.y} r={20} delay={100} />
-      </OnArrival>
-      <Part steps={[5]}>
-        <PathPoint at={third} delay={0} className='stroke-mint' />
+      <StrayTrace stray={layout.stray} />
+      <Part steps={[2]} until={4}>
+        <OnArrival actor='stray' stop={2}>
+          <Cross at={landing} />
+          <Ping x={landing.x} y={landing.y} r={20} delay={100} />
+        </OnArrival>
       </Part>
-      <OnArrival actor='agent' stop={5}>
-        <PopCheck x={third.x + 32} y={third.y - 30} delay={200} />
+      <OnArrival actor='boxed' stop={2}>
+        <PopCheck x={landingCheck.x} y={landingCheck.y} delay={200} />
       </OnArrival>
-      <Actor id='agent' route={routeOf(layout)} stepStops={AGENT_STOPS} restStop={5} rest='stay' names={['a7f2']} />
+      <Actor
+        id='first'
+        route={straightRoute(layout.points)}
+        stepStops={FIRST_STOPS}
+        restStop={ABSENT}
+        rest='stay'
+        names={['a7f2']}
+      />
+      <Actor
+        id='stray'
+        route={straightRoute(layout.stray)}
+        stepStops={STRAY_STOPS}
+        restStop={ABSENT}
+        rest='stay'
+        names={['3c9e']}
+      />
+      <Actor
+        id='boxed'
+        route={boxedRoute(layout.stray, layout.boxedBends)}
+        stepStops={BOXED_STOPS}
+        restStop={2}
+        rest='stay'
+        names={['3c9e']}
+      />
     </>
   );
 };
