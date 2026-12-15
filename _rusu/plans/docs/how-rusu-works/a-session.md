@@ -22,17 +22,19 @@ Every figure draws the picture of the page Plan folders, as [overview.md](what-a
 
 The tree holds the root `README.md`, `website/` with `sign-in.md` and `account.md`, and `payments/` with `refunds.md`. Rows stand free under `refunds.md` for the plan the session adds, so the tree grows into room the reader can see. The plans show their markers, and the cursor rings `account.md`. The history ends on the commit and the stamp of the session before. The five figures share one layout, so a part keeps its place from one figure to the next.
 
+A reason stands as a short note for as long as its step lasts, as on the page What is true now. It pops in when its step starts and leaves when the next one does. A note on the order of the session stands in the plan folders, under the place of `DRIFT.md`. A note on one plan or one piece of code stands under its row.
+
 Each figure builds its picture at its first step, in the state the figure before it left, and then tells its own steps. At rest the next agent walks down the tree to the plan the session last worked and on to its code, again and again. The figures hide their narrated line and have no step rail, because the timeline takes its place. They leave out what the page Sharing the project shows, such as a second agent, a branch or a merge.
 
 ### Drift first
 
-The code of sign-in changes in a commit after its stamp, drawn in coral on the history. `DRIFT.md` appears beside the tree, naming `sign-in.md`, and the plan of sign-in is marked out of date. `a7f2` arrives with its request, which waits in the top row, and goes to `DRIFT.md` first. It reads the code of sign-in and brings its plan back to true. It commits and stamps sign-in again, two beads on the history, and `DRIFT.md` is gone. New work never starts on a stale plan, because it would build on something that no longer exists.
+The code of sign-in changes in a commit after its stamp, drawn in coral on the history. `DRIFT.md` appears beside the tree, naming `sign-in.md`, and the plan of sign-in is marked out of date. `a7f2` arrives with its request, which waits in the top row, and goes to `DRIFT.md` first, with the note "a stale plan would mislead the work". It reads the code of sign-in and brings its plan back to true. It commits and stamps sign-in again, two beads on the history, and `DRIFT.md` is gone. New work never starts on a stale plan, because it would build on something that no longer exists.
 
 **New:** the start of a session, reconciling drift.
 
 ### Finding the plans
 
-A request never names its plan. `a7f2` searches coverage for the files of refunds and the text of the plans for the words of the request. Both point at `refunds.md` and its code, which are ringed. It reads down the tree: the root `README.md`, then `payments/` with its `README.md` and `MEMORY.md`, which appear beside the tree, then `refunds.md`. `refunds.md` holds paying refunds back, not their history, so the ring moves up to `payments/`, the lowest plan whose concern holds the request.
+A request never names its plan. `a7f2` searches coverage for the files of refunds and the text of the plans for the words of the request. Both point at `refunds.md` and its code, which are ringed, with the note "by coverage" under the code and "by its words" under the plan. It reads down the tree: the root `README.md`, then `payments/` with its `README.md` and `MEMORY.md`, which appear beside the tree, then `refunds.md`. `refunds.md` holds paying refunds back, not their history, as the note "it keeps no history" under it says, so the ring moves up to `payments/`, the lowest plan whose concern holds the request.
 
 **New:** finding a plan by coverage and by its words, a plan file read with its folder, and the place of a request.
 
@@ -50,7 +52,7 @@ Under `payments/` the row for the request stands empty, a dashed outline. The re
 
 ### Leaving the tree true
 
-The order is fixed, because each step reads the one before it. The markers are set on what was worked: `store.md` and `view.md` are done, and so is `ledger/`. The change is carried up the tree: `payments/` is done again, and the cursor moves back to `account.md`. The code and the plans go into a commit on the history. The stamp is the last commit, because a stamp records the newest commit, so a file is committed before it is stamped and an edit after the stamp reads as drift. A last check finds no drift, a mint check where `DRIFT.md` stood. The labels "commit" and "stamp" mark the two.
+The order is fixed, because each step reads the one before it. The markers are set on what was worked: `store.md` and `view.md` are done, and so is `ledger/`. The change is carried up the tree: `payments/` is done again, and the cursor moves back to `account.md`. The code and the plans go into a commit on the history. The stamp is the last commit, because a stamp records the newest commit, so a file is committed before it is stamped and an edit after the stamp reads as drift. A last check finds no drift, a mint check where `DRIFT.md` stood. The labels "commit" and "stamp" mark the two. The notes show that each step reads the one before it: "the commit holds those markers", "the stamp records that commit" and "the check reads the stamp".
 
 **New:** the end of a session, the stamp last.
 

@@ -105,6 +105,7 @@ export type Layout = Frame & {
   cards: { x: number; y: number; width: number };
   folderFiles: { readme: Point; memory: Point; width: number; caption: Point };
   ledgerCard: Point;
+  reason: Point;
   history: Box;
   rail: { from: number; to: number; y: number };
   earlier: number[];
@@ -170,6 +171,7 @@ export const WIDE = layoutOf({
   cards: { x: 56, y: 112, width: 214 },
   folderFiles: { readme: { x: 56, y: 270 }, memory: { x: 56, y: 322 }, width: 214, caption: { x: 60, y: 258 } },
   ledgerCardAt: (rows, height) => ({ x: 56, y: rows.view.y + 30 - height }),
+  reason: { x: 163, y: 262 },
   history: { x: 16, y: 526, width: 908, height: 84 },
   rail: { from: 50, to: 890, y: 568 },
   earlier: [110, 190],
@@ -197,6 +199,7 @@ export const TALL = layoutOf({
   cards: { x: 16, y: 72, width: 328 },
   folderFiles: { readme: { x: 16, y: 96 }, memory: { x: 184, y: 96 }, width: 160, caption: { x: 20, y: 84 } },
   ledgerCardAt: () => ({ x: 16, y: 72 }),
+  reason: { x: 180, y: 220 },
   history: { x: 4, y: 654, width: 352, height: 70 },
   rail: { from: 18, to: 342, y: 690 },
   earlier: [],

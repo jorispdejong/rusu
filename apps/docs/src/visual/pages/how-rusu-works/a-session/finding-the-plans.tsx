@@ -6,9 +6,11 @@ import { StoryStop } from '@/figure/figure-story';
 import { FigureText } from '@/figure/figure-text';
 import { FileCard } from '@/figure/file-card';
 import { Part } from '@/figure/part';
+import type { Point } from '@/figure/point';
 import { ABSENT, type Route } from '@/figure/route';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
+import { ReasonNote } from '@/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note';
 import type { Box } from '@/visual/pages/how-rusu-works/parts';
 
 import {
@@ -52,7 +54,10 @@ const STEPS: FigureStep[] = [
 ];
 
 const FOLDER_STEP = 3;
+const REFUNDS_STEP = 4;
 const PLACE_STEP = 5;
+
+const NOTE_DROP = 24;
 
 const AGENT = 'agent';
 
@@ -81,6 +86,11 @@ const agentRoute = (layout: Layout): Route => ({
 const folderBoxes = (layout: Layout): { readme: Box; memory: Box } => ({
   readme: { ...layout.folderFiles.readme, width: layout.folderFiles.width, height: CARD_HEIGHT },
   memory: { ...layout.folderFiles.memory, width: layout.folderFiles.width, height: CARD_HEIGHT },
+});
+
+const under = (layout: Layout, box: Box): Point => ({
+  x: box.x + box.width / 2,
+  y: layout.rows.ledger.y + NOTE_DROP,
 });
 
 const drawingOf = (layout: Layout) => {
@@ -124,6 +134,9 @@ const drawingOf = (layout: Layout) => {
           payments/
         </FigureText>
       </Part>
+      <ReasonNote at={under(layout, chipOf(layout, 'refunds'))} step={BASE_STEP} text='by coverage' />
+      <ReasonNote at={under(layout, refunds)} step={BASE_STEP} text='by its words' />
+      <ReasonNote at={under(layout, refunds)} step={REFUNDS_STEP} text='it keeps no history' />
       <Part steps={[PLACE_STEP]}>
         <PlaceRing box={payments} />
       </Part>

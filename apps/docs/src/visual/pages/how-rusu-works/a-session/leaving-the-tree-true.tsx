@@ -9,6 +9,7 @@ import { Part } from '@/figure/part';
 import { ABSENT, type Leg, type Route } from '@/figure/route';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
+import { ReasonNote } from '@/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note';
 import type { Box } from '@/visual/pages/how-rusu-works/parts';
 
 import {
@@ -42,7 +43,7 @@ import {
 const NAME = 'Leaving the tree true';
 
 const LABEL =
-  'Leaving the tree true. The same project, with the ledger a folder of store.md and view.md, all in progress, and the cursor on ledger/. Agent a7f2 has done its work. It sets the markers on what it worked: store.md, view.md and ledger/ are done. It carries the change up the tree: payments/ is done again, and the cursor moves back to account.md. It commits the code and the plans, a commit on the history. It stamps coverage last, a stamp after the commit. A last check finds no drift, a mint check where DRIFT.md stood.';
+  'Leaving the tree true. The same project, with the ledger a folder of store.md and view.md, all in progress, and the cursor on ledger/. Agent a7f2 has done its work. It sets the markers on what it worked: store.md, view.md and ledger/ are done. It carries the change up the tree: payments/ is done again, and the cursor moves back to account.md. It commits the code and the plans, a commit on the history that holds those markers. It stamps coverage last, a stamp after the commit that records that commit. A last check reads the stamp and finds no drift, a mint check where DRIFT.md stood.';
 
 const SUMMARY = 'a session ends in a fixed order: the markers, a commit, the stamp last, and a check';
 
@@ -58,6 +59,12 @@ const CARRIED_STEP = 2;
 const COMMIT_STEP = 3;
 const STAMP_STEP = 4;
 const CHECK_STEP = 5;
+
+const READS = [
+  { step: COMMIT_STEP, text: 'the commit holds those markers' },
+  { step: STAMP_STEP, text: 'the stamp records that commit' },
+  { step: CHECK_STEP, text: 'the check reads the stamp' },
+];
 
 const AGENT = 'agent';
 
@@ -184,6 +191,9 @@ const drawingOf = (layout: Layout) => {
       <Part steps={[CHECK_STEP]}>
         <NoDrift box={drift} />
       </Part>
+      {READS.map(({ step, text }) => (
+        <ReasonNote key={step} at={layout.reason} step={step} text={text} />
+      ))}
       <OnArrival actor={AGENT} stop={FOLDER_STOP}>
         {pingOn(folder)}
       </OnArrival>

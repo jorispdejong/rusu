@@ -10,6 +10,7 @@ import { ABSENT, type Route } from '@/figure/route';
 import { Sheet } from '@/figure/sheet';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
+import { ReasonNote } from '@/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note';
 import { markOf } from '@/visual/pages/how-rusu-works/parts';
 
 import {
@@ -45,7 +46,7 @@ import {
 const NAME = 'Drift first';
 
 const LABEL =
-  'Drift first. One project holds its plan folders at the left and its code at the right, with the history of commits under it, ending on the commit and the stamp of the session before. The plan folders hold README.md, website/ with sign-in.md and account.md, and payments/ with refunds.md, with the cursor on account.md. A commit changes the code of sign-in after its stamp, a coral bead on the history. DRIFT.md appears beside the tree, naming sign-in.md, and the plan of sign-in is marked out of date. Agent a7f2 arrives with its request, a history of refunds, which waits, and reads DRIFT.md first. It reads the code of sign-in and brings its plan back to true. It commits and stamps sign-in again, and DRIFT.md is gone.';
+  'Drift first. One project holds its plan folders at the left and its code at the right, with the history of commits under it, ending on the commit and the stamp of the session before. The plan folders hold README.md, website/ with sign-in.md and account.md, and payments/ with refunds.md, with the cursor on account.md. A commit changes the code of sign-in after its stamp, a coral bead on the history. DRIFT.md appears beside the tree, naming sign-in.md, and the plan of sign-in is marked out of date. Agent a7f2 arrives with its request, a history of refunds, which waits, and reads DRIFT.md first, because a stale plan would mislead the work. It reads the code of sign-in and brings its plan back to true. It commits and stamps sign-in again, and DRIFT.md is gone.';
 
 const SUMMARY = 'a session starts with drift: it is reconciled before the request';
 
@@ -57,6 +58,8 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'brings the plan of sign-in back to true' },
   { agent: 'a7f2', text: 'commits and stamps it again, and DRIFT.md is gone' },
 ];
+
+const WAITS = 'a stale plan would mislead the work';
 
 const FLAGGED_STEP = 2;
 const ARRIVED_STEP = 3;
@@ -128,6 +131,7 @@ const drawingOf = (layout: Layout) => {
         </g>
       </Part>
       <Request layout={layout} steps={[ARRIVED_STEP]} />
+      <ReasonNote at={layout.reason} step={ARRIVED_STEP} text={WAITS} />
       <Part steps={[GONE_STEP]}>
         <Commit {...beadAt(layout, 'fixCommit')} delay={FIX_COMMIT_MS} />
         <Commit {...beadAt(layout, 'fixStamp')} kind='stamp' delay={FIX_STAMP_MS} />
