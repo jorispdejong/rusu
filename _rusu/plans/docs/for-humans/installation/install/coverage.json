@@ -10,7 +10,8 @@
     "apps/docs/src/visual/pages/for-humans/installation/scene.tsx": "4f4b863fdf589340f05b4bbeed1befd43dfbb49b142bb4175f31d50987158079"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/for-humans/installation/install/figures.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
-    "apps/docs/src/visual/pages/for-humans/installation/install/what-an-install-adds.tsx": "4f4b863fdf589340f05b4bbeed1befd43dfbb49b142bb4175f31d50987158079"
+    "apps/docs/src/visual/pages/for-humans/installation/install/every-file.tsx": "63929fd2f2e96a6663446aa76f3c5eb90d5f5d2728925002f3d311efe290e503",
+    "apps/docs/src/visual/pages/for-humans/installation/install/figures.ts": "63929fd2f2e96a6663446aa76f3c5eb90d5f5d2728925002f3d311efe290e503",
+    "apps/docs/src/visual/pages/for-humans/installation/install/what-an-install-adds.tsx": "63929fd2f2e96a6663446aa76f3c5eb90d5f5d2728925002f3d311efe290e503"
   }
 }
