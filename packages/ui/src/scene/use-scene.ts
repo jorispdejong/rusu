@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-import type { Frame, Scene } from '@/scene/scene';
+import type { Frame, Scene } from '#scene/scene.ts';
 
 const PREFERS_STILLNESS = '(prefers-reduced-motion: reduce)';
 const MAX_PIXEL_RATIO = 2;

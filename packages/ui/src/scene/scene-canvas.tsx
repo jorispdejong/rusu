@@ -1,7 +1,7 @@
 'use client';
 
-import type { Scene } from '@/scene/scene';
-import { useScene } from '@/scene/use-scene';
+import type { Scene } from '#scene/scene.ts';
+import { useScene } from '#scene/use-scene.ts';
 
 interface SceneCanvasProps {
   createScene: () => Scene;

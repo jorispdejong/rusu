@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import mark from '@rusu/brand/logo/mark.svg';
+import mark from '@rusu/brand/logo/mark-clear.svg';
 
 const MARK_SIZE = 38;
 

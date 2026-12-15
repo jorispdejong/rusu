@@ -1,13 +1,9 @@
-import Image from 'next/image';
-
-import mark from '@rusu/brand/logo/mark.svg';
+import { LivingMark } from '@rusu/ui/living-mark';
 
 import { routeOfPart } from '@/content-tree/parts';
 
 import { Answer } from './answer';
 import './markdown-excerpt.css';
-
-const MARK_SIZE = 400;
 
 export const FirstPage = () => (
   <main className='mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-5 pt-8 pb-5 sm:px-10 sm:pb-10 lg:pt-18'>
@@ -32,14 +28,7 @@ export const FirstPage = () => (
         description='Visuals that show how Rusu works.'
         className='border border-transparent bg-surface bg-linear-135/srgb from-mint/48 via-cyan/18 to-blue/16 bg-origin-border'
       >
-        <Image
-          src={mark}
-          alt=''
-          width={MARK_SIZE}
-          height={MARK_SIZE}
-          priority
-          className='absolute inset-0 m-auto size-full max-h-[400px] animate-turn object-contain'
-        />
+        <LivingMark className='absolute top-1/2 left-1/2 aspect-square h-[155%] max-w-none -translate-x-1/2 -translate-y-[46%]' />
       </Answer>
     </div>
   </main>

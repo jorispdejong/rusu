@@ -9,6 +9,7 @@
     "./styles/theme.css": "./src/styles/theme.css",
     "./class-names": "./src/class-names.ts",
     "./fonts": "./src/fonts.ts",
+    "./living-mark": "./src/living-mark/living-mark.tsx",
     "./logo": "./src/logo.tsx",
     "./site-header": "./src/site-header.tsx",
     "./site-menu": "./src/site-menu.tsx",

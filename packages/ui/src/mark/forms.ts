@@ -1,5 +1,5 @@
-import type { Tone } from '@/mark/colour';
-import type { Member } from '@/mark/geometry';
+import type { Tone } from '#mark/colour.ts';
+import type { Member } from '#mark/geometry.ts';
 
 export interface Form {
   member: Member;

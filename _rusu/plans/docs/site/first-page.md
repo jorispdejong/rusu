@@ -8,7 +8,7 @@ A person sends their agent to `docs.rusu.app`, and a person opens the same addre
 
 The page asks one question, "Are you an agent or a human?", above two panels that are its answers. Each panel is one link. "I'm an agent" leads to `/for-agents` and says "Text you can act on." "I'm a human" leads to `/for-humans` and says "Visuals that show how Rusu works." The page stands in no part, so it has the header and no tree of pages. It does not name Miscellaneous.
 
-Each panel shows what its part is made of. The panel for an agent shows the opening of the page Install as plain Markdown, which fades out. The panel for a human shows the mark of Rusu, turning slowly, on a soft gradient of the brand. The panels stand side by side from the width `md` and are stacked below it. The question and the panels rise in as the page loads, and a panel lifts under the pointer.
+Each panel shows what its part is made of. The panel for an agent shows the opening of the page Install as plain Markdown, which fades out. The panel for a human shows the mark that agents shape, as the hero of the website does, on a soft gradient of the brand. It is the `LivingMark` of [living-mark.md](../../workspace/living-mark.md), without the log, because the panel has its own text under the mark. The agents fly in from the edge of the panel and pass behind its text. The panels stand side by side from the width `md` and are stacked below it. The question and the panels rise in as the page loads, and a panel lifts under the pointer.
 
 ### What an agent reads
 

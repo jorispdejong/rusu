@@ -1,6 +1,6 @@
-import { mixTones } from '@/mark/colour';
-import type { Form } from '@/mark/forms';
-import { type Member, mixShapes } from '@/mark/geometry';
+import { mixTones } from '#mark/colour.ts';
+import type { Form } from '#mark/forms.ts';
+import { type Member, mixShapes } from '#mark/geometry.ts';
 
 export const mix = (from: number, to: number, share: number): number => from + (to - from) * share;
 

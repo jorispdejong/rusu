@@ -16,7 +16,7 @@ The kit reads the palette of the brand from the [tokens](../tokens.md), and name
 
 ### The mark
 
-`mark.svg` and `mark-on-dark.svg` are the shaded mark in the light and the dark look. For each colour of the palette the kit holds outlines at 0.035 (`line-`), 0.012 (`hair-`) and 0.075 (`heavy-`), the whole loops (`wire-`), one whole loop (`one-loop-`), the contour lines (`contour-`), a frieze of nine outlines (`frieze-`) and a strip of drawing on (`draw-`). For each colour but the ground there are solid marks with gaps of 0.05 (`mono-`) and 0.09 (`stencil-`), in that colour on the ground, in the ground colour on that colour, and in ink on that colour unless it is ink. `cut.svg` shades the mark with the cut, and `terrace.svg` fills its terraces with it.
+`mark.svg` and `mark-on-dark.svg` are the shaded mark in the light and the dark look. `mark-clear.svg` is the mark in the light look without bridges, so the ground shows between its lobes. Both sites show this file, because the pale bridges of the light look stand out as white corners on a dark ground. The user expects these corners to be transparent. For each colour of the palette the kit holds outlines at 0.035 (`line-`), 0.012 (`hair-`) and 0.075 (`heavy-`), the whole loops (`wire-`), one whole loop (`one-loop-`), the contour lines (`contour-`), a frieze of nine outlines (`frieze-`) and a strip of drawing on (`draw-`). For each colour but the ground there are solid marks with gaps of 0.05 (`mono-`) and 0.09 (`stencil-`), in that colour on the ground, in the ground colour on that colour, and in ink on that colour unless it is ink. `cut.svg` shades the mark with the cut, and `terrace.svg` fills its terraces with it.
 
 ### Scenes
 

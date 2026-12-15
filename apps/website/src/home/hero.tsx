@@ -3,10 +3,9 @@
 import { useState } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
+import { LivingMark } from '@rusu/ui/living-mark';
 
-import { createHeroScene } from '@/home/hero-scene';
 import { PromptActions } from '@/prompt/prompt-actions';
-import { SceneCanvas } from '@/scene/scene-canvas';
 import { Pool } from '@/section/pool';
 import { Stress } from '@/section/stress';
 
@@ -54,11 +53,7 @@ export const Hero = () => {
         </div>
         <div className='relative mx-auto aspect-square w-full max-w-[640px] max-lg:order-first max-lg:max-w-[340px]'>
           <Pool className='inset-[6%] from-mint/70' />
-          <SceneCanvas
-            createScene={createHeroScene}
-            onNote={handleNote}
-            className='absolute -inset-[18%] size-[136%] max-w-none'
-          />
+          <LivingMark onNote={handleNote} className='absolute -inset-[18%] size-[136%] max-w-none' />
           <ul
             aria-hidden='true'
             className='absolute inset-x-0 bottom-0 flex h-[66px] flex-col items-center justify-end font-code text-[12px] leading-[22px] max-lg:hidden'

@@ -1,10 +1,10 @@
-import { FINISHED_MARK, LADDER, LAYER_TONES } from '@/home/hero-ladder';
-import { formBetween, mix } from '@/mark/blend';
-import { CORAL, paint, themeOf } from '@/mark/colour';
-import type { Form } from '@/mark/forms';
-import { FULL_TURN, HOME, loopsOf, pointOn, reachOf } from '@/mark/geometry';
-import { paintLines, paintMark } from '@/mark/paint-mark';
-import { type Point, type Scene, clamp, smooth } from '@/scene/scene';
+import { FINISHED_MARK, LADDER, LAYER_TONES } from '#living-mark/ladder.ts';
+import { formBetween, mix } from '#mark/blend.ts';
+import { CORAL, paint, themeOf } from '#mark/colour.ts';
+import type { Form } from '#mark/forms.ts';
+import { FULL_TURN, HOME, loopsOf, pointOn, reachOf } from '#mark/geometry.ts';
+import { paintLines, paintMark } from '#mark/paint-mark.ts';
+import { type Point, type Scene, clamp, smooth } from '#scene/scene.ts';
 
 const ARRIVE_SECONDS = 1.5;
 const WORK_SECONDS = 4.6;
@@ -87,7 +87,7 @@ const MARK_HEIGHT_SHARE = 0.46;
 const SHADOW_HEIGHT_SHARE = 0.78;
 const FAR_SHARE = 0.52;
 
-export const createHeroScene = (): Scene => {
+export const createLivingMarkScene = (): Scene => {
   const spread = Array.from({ length: MOST_LOBES }, () => 0);
   let reshapes = 0;
   let from: Form = LADDER[0]!;

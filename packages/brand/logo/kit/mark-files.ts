@@ -20,6 +20,7 @@ export function markFiles(): Files {
   const files: Files = {
     'mark.svg': svg(shaded(home, 'a', LIGHT)),
     'mark-on-dark.svg': svg(shaded(home, 'a', ON_DARK)),
+    'mark-clear.svg': svg(shaded(home, 'a', { ...LIGHT, bridge: null })),
   };
   COLOURS.forEach(([n, col]) => {
     files[`line-${n}.svg`] = svg(lines(home, col, 0.035));

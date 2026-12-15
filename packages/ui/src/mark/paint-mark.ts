@@ -1,5 +1,5 @@
-import { type Tone, WHITE, paint } from '@/mark/colour';
-import { FULL_TURN, type Loop, type Member, loopsOf, turnOf } from '@/mark/geometry';
+import { type Tone, WHITE, paint } from '#mark/colour.ts';
+import { FULL_TURN, type Loop, type Member, loopsOf, turnOf } from '#mark/geometry.ts';
 
 const FAR = 64;
 const SWEEP_FROM = { x: 0.5, y: -0.3 };

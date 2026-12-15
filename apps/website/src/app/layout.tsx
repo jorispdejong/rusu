@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
-import mark from '@rusu/brand/logo/mark.svg';
+import mark from '@rusu/brand/logo/mark-clear.svg';
 import tokens from '@rusu/brand/tokens.json';
 import '@rusu/ui/fonts';
 import { THEME_SCRIPT } from '@rusu/ui/theme-script';

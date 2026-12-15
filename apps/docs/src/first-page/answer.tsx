@@ -23,7 +23,7 @@ export const Answer = ({ href, title, description, className, children }: Answer
       className,
     )}
   >
-    <span className='flex items-end justify-between gap-4'>
+    <span className='relative z-10 flex items-end justify-between gap-4'>
       <span className='flex flex-col gap-1 lg:gap-2'>
         <span className='font-display text-[24px] leading-[30px] font-medium tracking-[-0.03em] lg:text-[32px] lg:leading-[40px]'>
           {title}
