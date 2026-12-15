@@ -9,6 +9,8 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { RestCycle } from '@/figure/player/rest-loop';
+import { blockBox } from '@/visual/pages/for-humans/parts';
+import type { Box } from '@/visual/pages/for-humans/parts';
 import {
   BLOCK_CORNER,
   type Bead,
@@ -25,9 +27,7 @@ import {
   type SourceLayout,
   besideChip,
   recordBox,
-} from '@/visual/pages/for-humans/installation/scene';
-import { blockBox } from '@/visual/pages/for-humans/parts';
-import type { Box } from '@/visual/pages/for-humans/parts';
+} from '@/visual/pages/for-humans/source-and-project';
 
 type Layout = {
   width: number;

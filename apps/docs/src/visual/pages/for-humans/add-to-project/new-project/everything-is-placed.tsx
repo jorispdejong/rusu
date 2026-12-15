@@ -13,6 +13,8 @@ import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { EmptyWork } from '@/visual/pages/for-humans/empty-work';
+import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
 import {
   BLOCK_CORNER,
   type Bead,
@@ -31,9 +33,7 @@ import {
   besideChip,
   recordBox,
   versionName,
-} from '@/visual/pages/for-humans/installation/scene';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
+} from '@/visual/pages/for-humans/source-and-project';
 
 type Layout = {
   width: number;

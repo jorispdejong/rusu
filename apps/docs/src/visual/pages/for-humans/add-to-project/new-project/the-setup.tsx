@@ -16,8 +16,8 @@ import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
-import { ChangingNote, StepNote } from '@/visual/pages/for-humans/installation/scene';
 import type { Box } from '@/visual/pages/for-humans/parts';
+import { ChangingNote, StepNote } from '@/visual/pages/for-humans/source-and-project';
 
 type FileId = 'prompt' | 'plans' | 'conventions' | 'project' | 'user';
 

@@ -2,10 +2,10 @@ import type { ComponentType } from 'react';
 
 import type { FigureBinding } from './bind-figures';
 import { SESSION_PAGE_FIGURES } from './pages/for-humans/a-session/figures';
+import { EXISTING_PROJECT_PAGE_FIGURES } from './pages/for-humans/add-to-project/existing-project/figures';
+import { INSTALL_PAGE_FIGURES } from './pages/for-humans/add-to-project/figures';
+import { NEW_PROJECT_PAGE_FIGURES } from './pages/for-humans/add-to-project/new-project/figures';
 import { FOR_HUMANS_FIGURES } from './pages/for-humans/figures';
-import { EXISTING_PROJECT_PAGE_FIGURES } from './pages/for-humans/installation/install/existing-project/figures';
-import { INSTALL_PAGE_FIGURES } from './pages/for-humans/installation/install/figures';
-import { NEW_PROJECT_PAGE_FIGURES } from './pages/for-humans/installation/install/new-project/figures';
 import { UPGRADE_PAGE_FIGURES } from './pages/for-humans/installation/upgrade/figures';
 import { LIBRARY_PAGE_FIGURES } from './pages/for-humans/library/figures';
 import { KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/figures';

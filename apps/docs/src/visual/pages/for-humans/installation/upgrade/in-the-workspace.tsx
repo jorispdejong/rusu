@@ -17,14 +17,14 @@ import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
+import type { Box, Row } from '@/visual/pages/for-humans/parts';
 import {
   ChangingNote,
   StepNote,
   WORKSPACE_NAME,
   WORKSPACE_ROWS,
   type WorkspaceRow,
-} from '@/visual/pages/for-humans/installation/scene';
-import type { Box, Row } from '@/visual/pages/for-humans/parts';
+} from '@/visual/pages/for-humans/source-and-project';
 
 type Bend = { from: Point; to: Point; via?: Point; label: Point; anchor: 'start' | 'middle' | 'end' };
 
