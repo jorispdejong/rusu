@@ -12,11 +12,11 @@ import { TRAVEL_MS, Travel } from '@/figure/travel';
 import { exampleLabel } from '@/visual/pages/how-rusu-works/example';
 import { capsuleBox, openPlan } from '@/visual/pages/how-rusu-works/parts';
 
-import { EditDots, StruckCommand } from './marks';
+import { EditDots, StruckCommand, StruckReturn } from './marks';
 import { MAIN_Y, PROJECT_STEP, type Scene, SceneBase, TALL_SCENE, WIDE_SCENE } from './scene';
 
 const LABEL =
-  'A project with a website, holding sign-in and account, and payments, holding refunds. Its plan folders stand beside it, and its history, main, runs below both and already holds a commit of account. Agent 3c9e works on refunds and has not committed yet. Agent a7f2 never restores the project, because a restore reverts every edit not yet committed under its path, whoever made it, so it would undo the work of 3c9e. The command git restore stands faded and struck through, while the work of 3c9e stays on refunds. a7f2 reads the committed version of account from the history instead, and never writes it back.';
+  'A project with a website, holding sign-in and account, and payments, holding refunds. Its plan folders stand beside it, and its history, main, runs below both and already holds a commit of account. Agent 3c9e works on refunds and has not committed yet. Agent a7f2 never restores the project, because a restore reverts every edit not yet committed under its path, whoever made it, so it would undo the work of 3c9e. The command git restore stands faded and struck through, while the work of 3c9e stays on refunds. a7f2 reads the committed version of the plan of account from the history instead: a copy rises out of the commit of account and is read. A dashed way from that copy back to the plan of account is struck through, because the copy is never written back.';
 
 const SUMMARY = 'no agent restores the project, because a restore undoes work it cannot see';
 
@@ -37,8 +37,9 @@ const READER = 'reading-agent';
 const WORKER = 'refunds-agent';
 
 const READ_MS = 1500;
-const READ_LEAVES_MS = 420;
 const PLAN_ABOVE_BEAD = 15;
+
+type WriteBack = { d: string; end: Point; cross: Point };
 
 type Layout = {
   scene: Scene;
@@ -47,6 +48,7 @@ type Layout = {
   bead: { at: Point; side: LabelSide };
   restore: Point;
   readAt: Point;
+  back: WriteBack;
   reader: Route;
   worker: Route;
 };
@@ -58,6 +60,11 @@ const WIDE: Layout = {
   bead: { at: { x: 300, y: MAIN_Y.wide }, side: 'below' },
   restore: { x: 226, y: 35 },
   readAt: { x: 420, y: 238 },
+  back: {
+    d: 'M 470 253 C 546 254, 628 236, 640 202',
+    end: { x: 640, y: 202 },
+    cross: { x: 578, y: 240 },
+  },
   reader: {
     from: { x: -40, y: 102 },
     legs: [
@@ -79,6 +86,11 @@ const TALL: Layout = {
   bead: { at: { x: 110, y: MAIN_Y.tall }, side: 'below' },
   restore: { x: 176, y: 11 },
   readAt: { x: 230, y: 432 },
+  back: {
+    d: 'M 226 426 C 222 406, 186 400, 180 382',
+    end: { x: 180, y: 382 },
+    cross: { x: 203, y: 405 },
+  },
   reader: {
     from: { x: 400, y: 76 },
     legs: [
@@ -96,25 +108,22 @@ const TALL: Layout = {
 interface ReadCopyProps {
   from: Point;
   to: Point;
+  back: WriteBack;
 }
 
-const ReadCopy = ({ from, to }: ReadCopyProps) => {
+const ReadCopy = ({ from, to, back }: ReadCopyProps) => {
   const name = exampleLabel('account');
   const plan = openPlan('account-read', name, to);
   const box = capsuleBox(plan);
 
   return (
-    <Travel from={from} to={to}>
-      <g
-        data-act=''
-        style={{
-          animation: `figure-gone ${READ_LEAVES_MS}ms ease-in ${TRAVEL_MS + READ_MS + 300}ms both`,
-        }}
-      >
+    <>
+      <Travel from={from} to={to}>
         <PlanTree plans={[plan]} />
         <ReadSweep {...box} corner={box.height / 2} delay={TRAVEL_MS} />
-      </g>
-    </Travel>
+      </Travel>
+      <StruckReturn {...back} delay={TRAVEL_MS + READ_MS} />
+    </>
   );
 };
 
@@ -132,7 +141,7 @@ const drawingOf = (layout: Layout) => {
         <StruckCommand at={layout.restore} command='git restore' />
       </Part>
       <OnArrival actor={READER} stop={READ_STOP}>
-        <ReadCopy from={{ x: bead.at.x, y: bead.at.y - PLAN_ABOVE_BEAD }} to={layout.readAt} />
+        <ReadCopy from={{ x: bead.at.x, y: bead.at.y - PLAN_ABOVE_BEAD }} to={layout.readAt} back={layout.back} />
       </OnArrival>
       <Actor id={WORKER} route={layout.worker} stepStops={[ABSENT, 0, 0, 0]} rest='stay' names={['3c9e']} />
       <Actor

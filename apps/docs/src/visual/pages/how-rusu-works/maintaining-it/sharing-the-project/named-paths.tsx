@@ -1,28 +1,38 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
+import { CommandChip } from '@/figure/command-chip';
 import { Figure } from '@/figure/figure';
+import { FigureText } from '@/figure/figure-text';
 import { Commit, type LabelSide } from '@/figure/history';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { ABSENT, type Route } from '@/figure/route';
 import type { FigureStep } from '@/figure/step-rail';
 
-import { BEAD_AFTER_MS, CarryWork, EditDots } from './marks';
+import { BEAD_AFTER_MS, CarryWork, EditDots, StruckCommand, StruckCommit } from './marks';
 import { MAIN_Y, type Scene, SceneBase, TALL_SCENE, WIDE_SCENE } from './scene';
 
 const LABEL =
-  'A project with a website, holding sign-in and account, and payments, holding refunds. Its plan folders stand beside it, and its history, main, runs below both. Agent a7f2 works on account and agent 3c9e on refunds, at the same time, in the same project. a7f2 commits by naming its paths, so only account and the plan of account travel into a commit on main. The work of 3c9e stays where it is. A plain commit would carry whatever else is staged, the work of 3c9e too.';
+  'A project with a website, holding sign-in and account, and payments, holding refunds. Its plan folders stand beside it, and its history, main, runs below both. Agent a7f2 works on account and agent 3c9e on refunds, at the same time, in the same project. A plain git commit, faded and struck through, would carry whatever else is staged: account and refunds with their plans would both travel into one struck commit, the work of 3c9e too. a7f2 runs git commit -- account instead, naming its paths, so only account and the plan of account travel into a commit on main. The work of 3c9e stays where it is.';
 
 const SUMMARY = 'each agent commits only the paths it names, so the work of another agent stays where it is';
 
 const STEPS: FigureStep[] = [
   { text: 'the project, its plans, and the history main' },
   { text: 'two agents at once: a7f2 on account, 3c9e on refunds' },
+  { text: 'a plain commit would carry whatever is staged, the work of 3c9e too' },
   { agent: 'a7f2', text: 'commits only the paths it names; the work of 3c9e stays' },
 ];
 
 const WORK_STEP = 2;
-const COMMIT_STEP = 3;
+const PLAIN_STEP = 3;
+const COMMIT_STEP = 4;
+
+const PLAIN_COMMAND = 'git commit';
+const NAMED_COMMAND = 'git commit -- account';
+const CARRY_STAGGER = 220;
+const STRUCK_POPS_AFTER = BEAD_AFTER_MS + CARRY_STAGGER;
+const STRUCK_LABEL_GAP = 48;
 
 const WORK_STOP = 0;
 const COMMIT_STOP = 1;
@@ -35,6 +45,8 @@ type Layout = {
   width: number;
   height: number;
   bead: { at: Point; side: LabelSide };
+  plain: Point;
+  named: Point;
   committer: Route;
   worker: Route;
 };
@@ -44,6 +56,8 @@ const WIDE: Layout = {
   width: 940,
   height: 352,
   bead: { at: { x: 300, y: MAIN_Y.wide }, side: 'below' },
+  plain: { x: 226, y: 35 },
+  named: { x: 148, y: 35 },
   committer: {
     from: { x: -40, y: 102 },
     legs: [
@@ -63,6 +77,8 @@ const TALL: Layout = {
   width: 360,
   height: 544,
   bead: { at: { x: 110, y: MAIN_Y.tall }, side: 'below' },
+  plain: { x: 176, y: 11 },
+  named: { x: 98, y: 11 },
   committer: {
     from: { x: 400, y: 76 },
     legs: [
@@ -86,7 +102,30 @@ const drawingOf = (layout: Layout) => (
     <Part steps={[WORK_STEP]}>
       <EditDots scene={layout.scene} leaf='refunds' />
     </Part>
+    <Part steps={[PLAIN_STEP]} until={COMMIT_STEP}>
+      <StruckCommand at={layout.plain} command={PLAIN_COMMAND} />
+      <CarryWork scene={layout.scene} leaf='account' bead={layout.bead.at} />
+      <CarryWork scene={layout.scene} leaf='refunds' bead={layout.bead.at} delay={CARRY_STAGGER} />
+      <g
+        data-act=''
+        className='origin-center [transform-box:fill-box]'
+        style={{ animation: `figure-pop 700ms var(--ease-spring) ${STRUCK_POPS_AFTER}ms both` }}
+      >
+        <StruckCommit {...layout.bead.at} />
+      </g>
+      <FigureText
+        x={layout.bead.at.x}
+        y={layout.bead.at.y + STRUCK_LABEL_GAP}
+        kind='mono'
+        anchor='middle'
+        className='fill-ink/55 line-through'
+        delay={STRUCK_POPS_AFTER}
+      >
+        account, refunds
+      </FigureText>
+    </Part>
     <Part steps={[COMMIT_STEP]}>
+      <CommandChip {...layout.named} command={NAMED_COMMAND} delay={300} />
       <Commit x={layout.bead.at.x} y={layout.bead.at.y} label='account' side={layout.bead.side} delay={BEAD_AFTER_MS} />
       <OnArrival actor={COMMITTER} stop={COMMIT_STOP}>
         <CarryWork scene={layout.scene} leaf='account' bead={layout.bead.at} />
@@ -95,10 +134,16 @@ const drawingOf = (layout: Layout) => (
     <Actor
       id={COMMITTER}
       route={layout.committer}
-      stepStops={[ABSENT, WORK_STOP, COMMIT_STOP]}
+      stepStops={[ABSENT, WORK_STOP, WORK_STOP, COMMIT_STOP]}
       names={['a7f2', 'd36a', '51fa']}
     />
-    <Actor id={WORKER} route={layout.worker} stepStops={[ABSENT, WORK_STOP, WORK_STOP]} rest='stay' names={['3c9e']} />
+    <Actor
+      id={WORKER}
+      route={layout.worker}
+      stepStops={[ABSENT, WORK_STOP, WORK_STOP, WORK_STOP]}
+      rest='stay'
+      names={['3c9e']}
+    />
   </>
 );
 

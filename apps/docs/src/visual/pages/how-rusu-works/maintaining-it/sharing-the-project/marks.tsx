@@ -67,9 +67,10 @@ interface CarryWorkProps {
   scene: Scene;
   leaf: ExampleLeaf;
   bead: Point;
+  delay?: number;
 }
 
-export const CarryWork = ({ scene, leaf, bead }: CarryWorkProps) => {
+export const CarryWork = ({ scene, leaf, bead, delay = 0 }: CarryWorkProps) => {
   const name = exampleLabel(leaf);
   const chip = scene.work.chips[leaf];
   const landed = { x: bead.x - chipBox(chip, name).width / 2, y: bead.y - CHIP_HEIGHT / 2 };
@@ -78,10 +79,10 @@ export const CarryWork = ({ scene, leaf, bead }: CarryWorkProps) => {
 
   return (
     <>
-      <Carry from={chip} to={landed}>
+      <Carry from={chip} to={landed} delay={delay}>
         <WorkChip {...landed} name={name} />
       </Carry>
-      <Carry from={planAt} to={{ x: plan.x, y: plan.y }}>
+      <Carry from={planAt} to={{ x: plan.x, y: plan.y }} delay={delay}>
         <PlanTree plans={[plan]} />
       </Carry>
     </>
@@ -171,6 +172,38 @@ export const StruckCommit = ({ x, y }: Point) => {
     </g>
   );
 };
+
+const CROSS_ARM = 7;
+const RETURN_END = 4.5;
+
+interface StruckReturnProps {
+  d: string;
+  end: Point;
+  cross: Point;
+  delay?: number;
+}
+
+export const StruckReturn = ({ d, end, cross, delay = 0 }: StruckReturnProps) => (
+  <g data-act='' style={{ animation: `figure-enter 700ms var(--ease-settle) ${delay}ms both` }}>
+    <path
+      d={d}
+      fill='none'
+      strokeWidth='2'
+      strokeLinecap='round'
+      strokeDasharray={GHOST_DASH}
+      className='stroke-ink/40'
+    />
+    <circle cx={end.x} cy={end.y} r={RETURN_END} className='fill-ink/40' />
+    <circle cx={cross.x} cy={cross.y} r={CROSS_ARM + 4} className='fill-surface' />
+    <path
+      d={`M ${cross.x - CROSS_ARM} ${cross.y - CROSS_ARM} L ${cross.x + CROSS_ARM} ${cross.y + CROSS_ARM} M ${cross.x - CROSS_ARM} ${cross.y + CROSS_ARM} L ${cross.x + CROSS_ARM} ${cross.y - CROSS_ARM}`}
+      fill='none'
+      strokeWidth='2.4'
+      strokeLinecap='round'
+      className='stroke-ink/70'
+    />
+  </g>
+);
 
 export const LostLink = ({ d }: { d: string }) => (
   <path

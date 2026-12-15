@@ -12,15 +12,15 @@ The page has four figures, each under a heading of its own, each one step deeper
 
 ### Each agent commits only what it names
 
-`a7f2` works on account and `3c9e` on refunds, at once, in the same project. A coral dot marks what each one is changing. `a7f2` commits by naming its paths, so account and the plan of account travel into a commit on `main`, and the dots of `3c9e` stay. A plain commit would carry whatever else is staged, the work of `3c9e` too. The prose says so, and the figure draws only the commit by named paths.
+`a7f2` works on account and `3c9e` on refunds, at once, in the same project. A coral dot marks what each one is changing. A plain commit would carry whatever else is staged. The command `git commit` appears faded and struck through, account and refunds with their plans both travel into one struck commit on `main`, and the commit is labelled with both, struck through. This step is an alternative, and is gone from the next step on. `a7f2` then runs `git commit -- account`, shown as a command, so account and the plan of account travel into a commit on `main`, and the dots of `3c9e` stay.
 
-**New:** several agents in one project, a commit by named paths.
+**New:** several agents in one project, a plain commit that carries the work of another agent, a commit by named paths.
 
 ### Never restore
 
-A restore, such as `git restore`, reverts every edit not yet committed under its path, whoever made it. `main` already holds the commit of account. `3c9e` works on refunds, and `a7f2` comes to account. The command appears faded and struck through, while the dots of `3c9e` stay on refunds. `a7f2` then reads the committed version instead: the plan of account rises from its commit on `main`, a read sweeps it, and it fades without landing in the project. The command is gone from the next figure on.
+A restore, such as `git restore`, reverts every edit not yet committed under its path, whoever made it. `main` already holds the commit of account. `3c9e` works on refunds, and `a7f2` comes to account. The command appears faded and struck through, while the dots of `3c9e` stay on refunds. `a7f2` then reads the committed version instead: a copy of the plan of account rises from its commit on `main` and a read sweeps it. A dashed way then runs from the copy back to the plan of account in the plan folders, struck through by a cross, because the copy is never written back. The copy and the struck way stand. The command is gone from the next figure on.
 
-**New:** restore as the command that destroys unseen work.
+**New:** restore as the command that destroys unseen work, a committed version that is read and never written back.
 
 ### Merge commits only
 
@@ -34,7 +34,7 @@ Two branches both change refunds, one adding a retry and one a limit. `3c9e` com
 
 **New:** a conflict in a plan, resolved by rewriting it.
 
-At rest the agents keep doing the same work, under new names lap after lap. Each commit carries its paths into the history again, each read lifts the committed plan again, and each merge brings the two versions of the plan together again. An agent that only works, such as `3c9e` in the first two figures, stays and circles its part. The figures hide their narrated line.
+At rest the agents keep doing the same work, under new names lap after lap. Each commit carries its paths into the history again, each read lifts the committed plan again and strikes its way back again, and each merge brings the two versions of the plan together again. An agent that only works, such as `3c9e` in the first two figures, stays and circles its part. The figures hide their narrated line.
 
 The four figures share one scene, the project, the plan folders and `main`, drawn by one module of the page with the same places in each figure.
 
