@@ -18,7 +18,7 @@ How an agent works in the workspace is stated in the convention [workspace.md](.
 
 - [x] [setup.md](setup.md) -> the root of the workspace, its tasks, and the TypeScript, ESLint, PostCSS and Prettier setup every package shares
 - [x] [ui.md](ui.md) -> the theme over the brand tokens, the fonts, the components and the motion both sites show
-- [x] [living-mark.md](living-mark.md) -> the moving mark that agents shape, which both sites show
+- [x] [moving-mark.md](moving-mark.md) -> the canvas and the drawing behind the moving mark of each site
 - [x] [utils.md](utils.md) -> the addresses and the install texts both sites name
 
 # Cursor

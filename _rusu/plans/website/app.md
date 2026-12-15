@@ -39,7 +39,7 @@ Most of a page changes with the values of the tokens alone. A few parts take the
 - `/sitemap.xml` lists both pages under `https://rusu.app`.
 - Any other address shows the page not found, which the sitemap leaves out.
 
-A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, and `section/` for the parts a section is built from. The moving mark of the hero comes from `@rusu/ui`.
+A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page, `home/`, `install/` or `not-found/`. What more than one page shows lives in a folder beside them: `shell/` for the header and the footer, `prompt/` for the prompt and the button that copies, `links/` for the links Install and Docs, and `section/` for the parts a section is built from. The hero draws with the canvas and the mark of `@rusu/ui`.
 
 ### The prompt and the button that copies
 
@@ -78,7 +78,15 @@ The gradient rule of the footer flows like the stress. Every mark and every line
 
 ### The mark of the hero
 
-The mark of the hero is the `LivingMark` of [living-mark.md](../workspace/living-mark.md). A short log under it shows the last three lines the mark reports. The log is hidden from assistive technology, and is hidden below `lg`.
+The hero shows a mark that agents build up, which says at a glance what Rusu does. It is drawn with the shared code of [moving-mark.md](../workspace/moving-mark.md). The story is the site's own, in `home/hero-scene.ts` and `home/hero-ladder.ts`. In the dark theme the shadow under the mark is a glow of cyan.
+
+Agents, coral dots in a ring of the surface colour with a trail, fly in from the edge of the canvas, circle one lobe, and fly out again with a ripple. While an agent works, its lobe moves out and glows. Each agent takes the mark at most one step further, and only after the last step has finished. The steps first climb a fixed ladder of forms: two, three and four bare rings, the mark of Rusu, and filled marks of five, six, seven and eight lobes.
+
+Ten layers then grow around the bloom of eight lobes one at a time. Each layer is the same bloom, filled, in a tone of its own, 1.3 times larger than the one inside it and turned a sixteenth of a turn further. As a layer grows the view zooms out, so the newest layer takes the place of the outermost on the page, the layers inside it shrink toward the centre, and one smaller than five pixels is no longer drawn. The mark and its shadow also grow on the page, by about a fifth across the ten layers. The agents work on the lobes of the outermost layer, and each layer lets one more agent come at once and makes them arrive sooner. After the last layer the mark holds for five seconds. The step after it seeds the next project: no agent arrives any more and those present fade, the layered mark swells and fades while two bare rings grow from its centre, and the ladder starts over from them.
+
+A short log under the mark names each agent by three hex symbols and what it does: it joined and read the plans, it reached a milestone of a software project that grows, and it handed over, ready for the next. Each step of the ladder has a milestone of building the project, from scaffolding the repository to covering it with tests, and each layer has a milestone of scaling it, from splitting the app into services to shipping version 2. The step that seeds the next project reads that the agent started the next project. The log shows the last three lines, is hidden from assistive technology, and is hidden below `lg`.
+
+For a reader who asked for reduced motion, no agent comes, and the canvas shows the mark of Rusu.
 
 ### The install page
 

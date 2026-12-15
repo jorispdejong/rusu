@@ -57,7 +57,7 @@ A part that rises in as it enters the window stands inside a `Reveal`, from `mot
 
 `motion/rise.ts` holds the classes and delays a part takes. `RISE` raises a part into place inside a `Reveal`. `LIFT` lifts a part a little on hover. `after` delays a part by a number of milliseconds, and `staggered` delays the parts of a row 90 milliseconds apart.
 
-The mark that agents shape, which both sites show, is held by [living-mark.md](living-mark.md).
+The canvas and the drawing of the moving mark on both sites are held by [moving-mark.md](moving-mark.md).
 
 ## Steps
 

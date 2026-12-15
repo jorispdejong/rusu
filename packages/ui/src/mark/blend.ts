@@ -5,7 +5,7 @@ import { type Member, mixShapes } from '#mark/geometry.ts';
 export const mix = (from: number, to: number, share: number): number => from + (to - from) * share;
 
 const memberBetween = (from: Member, to: Member, share: number): Member => ({
-  count: to.count,
+  count: Math.max(from.count, to.count),
   spacing: mix(from.count, to.count, share),
   shape: mixShapes(from.shape, to.shape, share),
 });

@@ -2,31 +2,32 @@ import { type Tone, WHITE, paint } from '#mark/colour.ts';
 import { FULL_TURN, type Loop, type Member, loopsOf, turnOf } from '#mark/geometry.ts';
 
 const FAR = 64;
-const SWEEP_FROM = { x: 0.5, y: -0.3 };
-const SWEEP_TO = { x: -0.52, y: -0.42 };
+export const SWEEP_FROM = { x: 0.5, y: -0.3 };
+export const SWEEP_TO = { x: -0.52, y: -0.42 };
 const GLOW_REACH = 1.6;
 
 export interface MarkLook {
   tone: Tone;
   glow?: number;
   opacity?: number;
+  opacityOf?: (order: number) => number;
   glowOf?: (order: number) => number;
   placeOf?: (order: number) => { x: number; y: number };
 }
 
-const turned = (point: { x: number; y: number }, angle: number): { x: number; y: number } => ({
+export const turned = (point: { x: number; y: number }, angle: number): { x: number; y: number } => ({
   x: point.x * Math.cos(angle) - point.y * Math.sin(angle),
   y: point.x * Math.sin(angle) + point.y * Math.cos(angle),
 });
 
-const outlineOf = (loop: Loop): Path2D => {
+export const outlineOf = (loop: Loop): Path2D => {
   const outline = new Path2D();
   outline.ellipse(loop.x, loop.y, loop.long, loop.short, loop.rotation, 0, FULL_TURN);
 
   return outline;
 };
 
-const outsideOf = (loop: Loop): Path2D => {
+export const outsideOf = (loop: Loop): Path2D => {
   const outside = new Path2D();
   outside.rect(-FAR, -FAR, FAR * 2, FAR * 2);
   outside.addPath(outlineOf(loop));
@@ -48,7 +49,7 @@ export const paintMark = (context: CanvasRenderingContext2D, member: Member, loo
     const glow = look.glowOf?.(order) ?? look.glow ?? 0.3;
 
     context.save();
-    context.globalAlpha *= opacity;
+    context.globalAlpha *= opacity * (look.opacityOf?.(order) ?? 1);
     if (place) context.translate(place.x, place.y);
     context.clip(outsideOf(cover), 'evenodd');
     context.clip(outlineOf(loop));

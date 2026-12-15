@@ -1,6 +1,6 @@
-import { DEEP, LAGOON, SEA, TIDE, type Tone } from '#mark/colour.ts';
-import { type Form, form } from '#mark/forms.ts';
-import { HOME } from '#mark/geometry.ts';
+import { DEEP, LAGOON, SEA, TIDE, type Tone } from '@rusu/ui/mark/colour';
+import { type Form, form } from '@rusu/ui/mark/forms';
+import { HOME } from '@rusu/ui/mark/geometry';
 
 const home = HOME.shape;
 const HOME_VALUES: [number, number, number, number, number] = [
