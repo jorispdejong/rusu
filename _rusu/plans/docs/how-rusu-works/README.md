@@ -70,7 +70,7 @@ A page whose figures are not built yet is a skeleton page. It has its title and 
 The user asked for every page to follow how they steered the first figure. These hold for each page of the section.
 
 - **The reader knows nothing about Rusu.** A figure starts from what the reader already knows, a project, and adds one thing at a time.
-- **A figure tells one story.** The figures of a page form one storyline, each a step deeper than the one before it. They are never a set of standalone figures that each explain a part.
+- **A figure tells one story.** The figures of a page form one storyline, each a step deeper than the one before it. They are never a set of standalone figures that each explain a part. A figure draws only what its point needs, because, as the user said, "adding too many different things only confuses people".
 - **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it. On the first page a design convention needs paper.design, and that is how the outside enters.
 - **The example is a real, nested project, and the same on every page.** It is `website/` with sign-in and account, and `payments/` with refunds, under the same names. A figure takes it from the module shared by every figure of the section, as [overview.md](overview.md) holds. The user wants to show "that Rusu is not for small dummy projects, but for any kind of real world large highly nested projects".
 - **The agents keep their names from page to page.** The working agent is `a7f2`, a second agent at the same time is `3c9e`, and a later agent is `e41b`.

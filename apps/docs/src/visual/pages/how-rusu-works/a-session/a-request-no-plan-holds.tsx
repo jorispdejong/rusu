@@ -1,178 +1,144 @@
-import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
+import { ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { StoryStop } from '@/figure/figure-story';
+import { FileCard } from '@/figure/file-card';
+import { Flow } from '@/figure/flow';
 import { Part } from '@/figure/part';
-import { ABSENT, type Route } from '@/figure/route';
-import { Sheet } from '@/figure/sheet';
+import type { Point } from '@/figure/point';
+import { Sheet, type SheetLine } from '@/figure/sheet';
+import { sheetHeight } from '@/figure/sheet-layout';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
-import type { Box } from '@/visual/pages/how-rusu-works/parts';
+import { type Box, cardBox } from '@/visual/pages/how-rusu-works/parts';
+import {
+  type Columns,
+  type TreeRow,
+  capsuleOfRow,
+} from '@/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/project-picture';
 
 import {
-  BASE_STEP,
-  Chips,
-  CodeGroups,
-  Edges,
-  FIRST_CODE,
-  FIRST_EDGES,
-  FIRST_TREE,
-  Ground,
-  LEDGER_LINES,
-  type Layout,
-  Links,
+  AGENT,
+  Branch,
+  type Canvas,
+  EmptyPlace,
   NextAgents,
-  Plans,
-  Request,
+  REQUEST,
   STORY,
-  TALL,
-  WIDE,
-  capsuleOf,
-  cardLeg,
-  ledgerBox,
+  SessionAgent,
+  Stage,
+  besideLeg,
   pingOn,
-  planLeg,
 } from './scene';
 
 const NAME = 'A request no plan holds yet';
 
 const LABEL =
-  'A request no plan holds yet. The same project, with the request, a history of refunds, placed under payments/. Agent a7f2 finds no plan under payments/ that holds it: the row under refunds.md stands empty, a dashed outline. It places the request in the tree first: ledger.md appears there, framed and open, and its frame stands beside the tree, What & why, a history of refunds, and an Approach that reads TBD. payments/ is in progress again, and the cursor moves from account.md to ledger.md. No work starts before the request has a place.';
+  'A request no plan holds yet. The folder payments/ holds refunds.md, and under it an empty place, a dashed outline. The request, a history of refunds, stands beside it. Agent a7f2 puts a new plan in the empty place, ledger.md. The request becomes what that plan says: its What & why is a history of refunds, and its Approach still reads TBD. The request has a place in the tree before any work starts.';
 
-const SUMMARY = 'a request no plan holds is placed in the tree before any work';
+const SUMMARY = 'a request no plan holds becomes a plan of its own before any work';
 
 const STEPS: FigureStep[] = [
-  { agent: 'a7f2', text: 'finds no plan under payments/ that holds the request' },
-  { agent: 'a7f2', text: 'places it there: ledger.md, framed, its Approach TBD' },
-  { agent: 'a7f2', text: 'payments/ is in progress again' },
-  { agent: 'a7f2', text: 'the cursor moves to ledger.md' },
+  { agent: 'a7f2', text: 'has a request that no plan holds' },
+  { agent: 'a7f2', text: 'gives it a place in the tree: ledger.md' },
+  { agent: 'a7f2', text: 'the request becomes its What & why, the Approach is TBD' },
 ];
 
 const PLACED_STEP = 2;
-const STARTED_STEP = 3;
-const CURSOR_STEP = 4;
+const FRAMED_STEP = 3;
+const CAPSULE_CORNER = 15;
+const SHEET_CORNER = 20;
 
-const AGENT = 'agent';
+const LINES: SheetLine[] = [
+  { text: 'What & why', kind: 'name' },
+  { text: REQUEST, kind: 'note' },
+  { text: 'Approach', kind: 'name' },
+  { text: 'TBD', kind: 'mono' },
+];
 
-const PAYMENTS_STOP = 0;
-const CARD_STOP = 1;
-const AGAIN_STOP = 2;
-const LEDGER_STOP = 3;
+type Layout = {
+  canvas: Canvas;
+  columns: Columns;
+  top: number;
+  row: number;
+  sheet: { x: number; y: number; width: number };
+  request: Point;
+  flow: (ledger: Box, sheet: Box) => { from: Point; to: Point };
+};
 
-const STEP_STOPS = [PAYMENTS_STOP, CARD_STOP, AGAIN_STOP, LEDGER_STOP];
+const WIDE: Layout = {
+  canvas: { width: 720, height: 330 },
+  columns: { treeX: 70, indent: 32, chipX: 0 },
+  top: 84,
+  row: 58,
+  sheet: { x: 390, y: 84, width: 260 },
+  request: { x: 410, y: 143 },
+  flow: (ledger, sheet) => ({
+    from: { x: ledger.x + ledger.width + 6, y: ledger.y + ledger.height / 2 },
+    to: { x: sheet.x - 6, y: sheet.y + sheet.height / 2 },
+  }),
+};
 
-const EMPTY_DASH = '5 5';
+const TALL: Layout = {
+  canvas: { width: 360, height: 450 },
+  columns: { treeX: 32, indent: 28, chipX: 0 },
+  top: 36,
+  row: 52,
+  sheet: { x: 32, y: 236, width: 260 },
+  request: { x: 32, y: 250 },
+  flow: (ledger, sheet) => ({
+    from: { x: ledger.x + ledger.width / 2, y: ledger.y + ledger.height + 6 },
+    to: { x: ledger.x + ledger.width / 2, y: sheet.y - 6 },
+  }),
+};
 
-const agentRoute = (layout: Layout): Route => ({
-  from: layout.from,
-  legs: [
-    planLeg(layout, 'payments'),
-    cardLeg(layout, ledgerBox(layout)),
-    planLeg(layout, 'payments'),
-    planLeg(layout, 'ledger'),
-  ],
-  exit: layout.exit,
+const rowsOf = ({ top, row }: Layout): { payments: TreeRow; refunds: TreeRow; ledger: TreeRow } => ({
+  payments: { id: 'payments', label: 'payments/', level: 0, y: top },
+  refunds: { id: 'refunds', label: 'refunds.md', level: 1, y: top + row, parent: 'payments' },
+  ledger: { id: 'ledger', label: 'ledger.md', level: 1, y: top + row * 2, parent: 'payments' },
 });
 
-const EmptySlot = ({ box }: { box: Box }) => (
-  <rect
-    {...box}
-    rx={box.height / 2}
-    fill='none'
-    strokeWidth='1.5'
-    strokeDasharray={EMPTY_DASH}
-    className='stroke-ink/40'
-  />
-);
-
 const drawingOf = (layout: Layout) => {
-  const ledger = capsuleOf(layout, 'ledger');
-  const payments = capsuleOf(layout, 'payments');
-  const card = ledgerBox(layout);
+  const { canvas, columns } = layout;
+  const rows = rowsOf(layout);
+  const all = Object.values(rows);
+  const ledger = capsuleOfRow(columns, rows.ledger);
+  const request = cardBox(layout.request, REQUEST);
+  const sheet = { ...layout.sheet, height: sheetHeight(layout.sheet, LINES) };
 
   return (
     <>
-      <Ground
-        layout={layout}
-        beads={[{ at: 'lastCommit' }, { at: 'lastStamp' }, { at: 'changed' }, { at: 'fixCommit' }, { at: 'fixStamp' }]}
-      />
-      <Part steps={[BASE_STEP]}>
-        <CodeGroups layout={layout} />
-        <Chips layout={layout} ids={FIRST_CODE} delay={400} />
-        <Edges layout={layout} ids={FIRST_EDGES} delay={300} />
-        <Links layout={layout} ids={FIRST_CODE} delay={900} />
-        <Request layout={layout} />
-      </Part>
-      <Plans
-        layout={layout}
-        plans={FIRST_TREE.filter(plan => plan.id !== 'payments' && plan.id !== 'account')}
-        delay={350}
-        steps={[BASE_STEP]}
-      />
-      <Plans
-        layout={layout}
-        plans={[{ id: 'payments', state: 'done' }]}
-        delay={350}
-        steps={[BASE_STEP]}
-        until={STARTED_STEP}
-      />
-      <Plans
-        layout={layout}
-        plans={[{ id: 'account', state: 'started', isCursor: true }]}
-        delay={350}
-        steps={[BASE_STEP]}
-        until={CURSOR_STEP}
-      />
-      <Part steps={[BASE_STEP]} until={PLACED_STEP}>
-        <EmptySlot box={ledger} />
+      <Stage {...canvas} />
+      <Branch rows={[rows.payments, rows.refunds]} all={all} columns={columns} delay={200} />
+      <Part steps={[1]} until={PLACED_STEP}>
+        <EmptyPlace box={ledger} />
       </Part>
       <Part steps={[PLACED_STEP]}>
-        <Edges layout={layout} ids={['ledger']} />
-        <Added step={PLACED_STEP} box={card} corner={20}>
-          <Sheet
-            {...card}
-            owner='project'
-            name='ledger.md'
-            note='plan'
-            lines={[...LEDGER_LINES, { text: 'TBD', kind: 'mono' }]}
-            delay={300}
-          />
+        <Added step={PLACED_STEP} box={ledger} corner={CAPSULE_CORNER}>
+          <Branch rows={[rows.ledger]} all={all} columns={columns} />
         </Added>
       </Part>
-      <Part steps={[PLACED_STEP]} until={CURSOR_STEP}>
-        <Added step={PLACED_STEP} box={ledger} corner={15}>
-          <Plans layout={layout} plans={[{ id: 'ledger', state: 'open' }]} />
+      <Part steps={[1]} until={FRAMED_STEP}>
+        <FileCard {...layout.request} name={REQUEST} owner='outside' delay={300} />
+      </Part>
+      <Part steps={[FRAMED_STEP]}>
+        <Flow {...layout.flow(ledger, sheet)} owner='project' delay={500} />
+        <Added step={FRAMED_STEP} box={sheet} corner={SHEET_CORNER}>
+          <Sheet {...sheet} owner='project' name='ledger.md' note='plan' lines={LINES} />
         </Added>
       </Part>
-      <Part steps={[STARTED_STEP]}>
-        <Added step={STARTED_STEP} box={payments} corner={15}>
-          <Plans layout={layout} plans={[{ id: 'payments', state: 'started' }]} />
-        </Added>
-      </Part>
-      <Part steps={[CURSOR_STEP]}>
-        <Plans
-          layout={layout}
-          plans={[
-            { id: 'account', state: 'started' },
-            { id: 'ledger', state: 'open', isCursor: true },
-          ]}
-        />
-      </Part>
-      <OnArrival actor={AGENT} stop={PAYMENTS_STOP}>
-        {pingOn(payments)}
+      <OnArrival actor={AGENT} stop={0}>
+        <ReadSweep {...request} corner={13} />
       </OnArrival>
-      <OnArrival actor={AGENT} stop={AGAIN_STOP}>
-        {pingOn(payments)}
-      </OnArrival>
-      <Actor
-        id={AGENT}
-        route={agentRoute(layout)}
-        stepStops={STEP_STOPS}
-        rest='stay'
-        restStop={ABSENT}
-        names={['a7f2']}
+      <SessionAgent canvas={canvas} legs={[request, ledger, sheet].map(besideLeg)} />
+      <NextAgents
+        canvas={canvas}
+        stepCount={STEPS.length}
+        stops={[
+          { leg: besideLeg(ledger), act: pingOn(ledger) },
+          { leg: besideLeg(sheet), act: <ReadSweep {...sheet} corner={SHEET_CORNER} /> },
+        ]}
       />
-      <NextAgents layout={layout} stepCount={STEPS.length} path={['root', 'payments', 'ledger']} />
     </>
   );
 };
@@ -183,8 +149,8 @@ export const ARequestNoPlanHolds = () => (
       label={LABEL}
       summary={SUMMARY}
       steps={STEPS}
-      wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
-      tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+      wide={{ ...WIDE.canvas, drawing: drawingOf(WIDE) }}
+      tall={{ ...TALL.canvas, drawing: drawingOf(TALL) }}
       isNarrated={false}
     />
   </StoryStop>

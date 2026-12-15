@@ -1,171 +1,178 @@
-import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { StoryStop } from '@/figure/figure-story';
 import { FigureText } from '@/figure/figure-text';
 import { FileCard } from '@/figure/file-card';
+import { Flow } from '@/figure/flow';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
-import { ABSENT, type Route } from '@/figure/route';
 import type { FigureStep } from '@/figure/step-rail';
+import { textWidth } from '@/figure/text-width';
 import { Added } from '@/visual/pages/how-rusu-works/added';
-import { ReasonNote } from '@/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note';
-import type { Box } from '@/visual/pages/how-rusu-works/parts';
+import { type Box, cardBox } from '@/visual/pages/how-rusu-works/parts';
+import {
+  type Columns,
+  type TreeRow,
+  capsuleOfRow,
+} from '@/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/project-picture';
 
 import {
-  BASE_STEP,
-  Chips,
-  CodeGroups,
-  Edges,
-  FIRST_CODE,
-  FIRST_EDGES,
-  FIRST_TREE,
-  Ground,
-  type Layout,
-  Links,
+  AGENT,
+  Branch,
+  type Canvas,
+  EmptyPlace,
   NextAgents,
-  PlaceRing,
-  Plans,
-  Request,
+  REQUEST,
   STORY,
-  TALL,
-  WIDE,
-  capsuleOf,
-  chipOf,
-  codeLeg,
+  SessionAgent,
+  Stage,
+  besideLeg,
   pingOn,
-  planLeg,
 } from './scene';
 
 const NAME = 'Finding the plans';
 
 const LABEL =
-  'Finding the plans. The same project, with sign-in true again and the request, a history of refunds, waiting in its top row. A request never names its plan. Agent a7f2 searches coverage for the files of refunds, and the plans for the words of the request: both point at refunds.md and its code, which are ringed. It reads down the tree: the root README.md, then payments/ with its README.md and MEMORY.md, which appear beside the tree, then refunds.md. refunds.md holds paying refunds back, not their history, so the ring moves up to payments/, the lowest plan whose concern holds the request.';
+  'Finding the plans. The request, a history of refunds, stands beside the tree of plans. A request never names its plan, so agent a7f2 searches for it, and the search points at refunds.md. The agent reads down the tree to it, and each plan says what it holds: README.md the whole project, payments/ all payments, refunds.md paying back and no history. The other branch, website/ with sign-in.md and account.md, stays faded. So the place of the request is under payments/, beside refunds.md, a dashed outline.';
 
-const SUMMARY = 'the plans of a request are found before any work on it';
+const SUMMARY = 'the agent reads down the tree to the lowest plan that holds the request';
 
 const STEPS: FigureStep[] = [
-  { agent: 'a7f2', text: 'searches coverage and the plans for the request: both point at refunds' },
-  { agent: 'a7f2', text: 'reads the root README.md' },
-  { agent: 'a7f2', text: 'reads payments/ with its README.md and MEMORY.md' },
-  { agent: 'a7f2', text: 'reads refunds.md: it pays refunds back, and keeps no history' },
-  { agent: 'a7f2', text: 'so the request belongs under payments/' },
+  { agent: 'a7f2', text: 'searches for the request: it points at refunds.md' },
+  { agent: 'a7f2', text: 'reads down from the root README.md' },
+  { agent: 'a7f2', text: 'then payments/' },
+  { agent: 'a7f2', text: 'then refunds.md, which keeps no history' },
+  { agent: 'a7f2', text: 'so the place of the request is under payments/' },
 ];
 
-const FOLDER_STEP = 3;
-const REFUNDS_STEP = 4;
+const READ_STEP = 2;
 const PLACE_STEP = 5;
+const NOTE_SIZE = 14;
+const TEXT_DROP = 20;
+const CAPSULE_CORNER = 15;
 
-const NOTE_DROP = 24;
+type Layout = {
+  canvas: Canvas;
+  columns: Columns;
+  top: number;
+  row: number;
+  noteX: number;
+  request: Point;
+  search: (request: Box, refunds: Box) => { from: Point; to: Point };
+};
 
-const AGENT = 'agent';
+const WIDE: Layout = {
+  canvas: { width: 720, height: 364 },
+  columns: { treeX: 52, indent: 30, chipX: 0 },
+  top: 36,
+  row: 44,
+  noteX: 270,
+  request: { x: 454, y: 160 },
+  search: (request, refunds) => ({
+    from: { x: request.x - 6, y: request.y + request.height / 2 },
+    to: { x: refunds.x + refunds.width + 8, y: refunds.y + refunds.height / 2 },
+  }),
+};
 
-const CODE_STOP = 0;
-const ROOT_STOP = 1;
-const PAYMENTS_STOP = 2;
-const REFUNDS_STOP = 3;
-const PLACE_STOP = 4;
+const TALL: Layout = {
+  canvas: { width: 360, height: 450 },
+  columns: { treeX: 16, indent: 16, chipX: 0 },
+  top: 104,
+  row: 46,
+  noteX: 200,
+  request: { x: 16, y: 28 },
+  search: (request, refunds) => ({
+    from: { x: request.x + request.width - 24, y: request.y + request.height + 6 },
+    to: { x: refunds.x + refunds.width + 8, y: refunds.y + refunds.height / 2 },
+  }),
+};
 
-const STEP_STOPS = [CODE_STOP, ROOT_STOP, PAYMENTS_STOP, REFUNDS_STOP, PLACE_STOP];
+const rowsOf = ({ top, row }: Layout) => {
+  const rowAt = (order: number, id: string, label: string, level: number, parent?: string): TreeRow => ({
+    id,
+    label,
+    level,
+    parent,
+    y: top + order * row,
+  });
+  return {
+    root: rowAt(0, 'root', 'README.md', 0),
+    website: rowAt(1, 'website', 'website/', 1, 'root'),
+    signIn: rowAt(2, 'signIn', 'sign-in.md', 2, 'website'),
+    account: rowAt(3, 'account', 'account.md', 2, 'website'),
+    payments: rowAt(4, 'payments', 'payments/', 1, 'root'),
+    refunds: rowAt(5, 'refunds', 'refunds.md', 2, 'payments'),
+    place: rowAt(6, 'place', 'ledger.md', 2, 'payments'),
+  };
+};
 
-const CARD_HEIGHT = 44;
+interface HoldsNoteProps {
+  x: number;
+  box: Box;
+  step: number;
+  text: string;
+}
 
-const agentRoute = (layout: Layout): Route => ({
-  from: layout.from,
-  legs: [
-    codeLeg(layout, 'refunds'),
-    planLeg(layout, 'root'),
-    planLeg(layout, 'payments'),
-    planLeg(layout, 'refunds'),
-    planLeg(layout, 'payments'),
-  ],
-  exit: layout.exit,
-});
-
-const folderBoxes = (layout: Layout): { readme: Box; memory: Box } => ({
-  readme: { ...layout.folderFiles.readme, width: layout.folderFiles.width, height: CARD_HEIGHT },
-  memory: { ...layout.folderFiles.memory, width: layout.folderFiles.width, height: CARD_HEIGHT },
-});
-
-const under = (layout: Layout, box: Box): Point => ({
-  x: box.x + box.width / 2,
-  y: layout.rows.ledger.y + NOTE_DROP,
-});
+const HoldsNote = ({ x, box, step, text }: HoldsNoteProps) => (
+  <Part steps={[step]}>
+    <Added step={step} box={{ x: x - 8, y: box.y + 2, width: textWidth(text, NOTE_SIZE) + 16, height: 26 }} corner={8}>
+      <FigureText x={x} y={box.y + TEXT_DROP} kind='note'>
+        {text}
+      </FigureText>
+    </Added>
+  </Part>
+);
 
 const drawingOf = (layout: Layout) => {
-  const refunds = capsuleOf(layout, 'refunds');
-  const payments = capsuleOf(layout, 'payments');
-  const files = folderBoxes(layout);
-  const caption = layout.folderFiles.caption;
+  const { canvas, columns, noteX } = layout;
+  const rows = rowsOf(layout);
+  const all = Object.values(rows);
+  const root = capsuleOfRow(columns, rows.root);
+  const payments = capsuleOfRow(columns, rows.payments);
+  const refunds = capsuleOfRow(columns, rows.refunds);
+  const place = capsuleOfRow(columns, rows.place);
+  const request = cardBox(layout.request, REQUEST);
+  const read = [root, payments, refunds];
 
   return (
     <>
-      <Ground
-        layout={layout}
-        beads={[{ at: 'lastCommit' }, { at: 'lastStamp' }, { at: 'changed' }, { at: 'fixCommit' }, { at: 'fixStamp' }]}
-      />
-      <Part steps={[BASE_STEP]}>
-        <CodeGroups layout={layout} />
-        <Chips layout={layout} ids={FIRST_CODE} delay={400} />
-        <Edges layout={layout} ids={FIRST_EDGES} delay={300} />
-        <Links layout={layout} ids={FIRST_CODE} delay={900} />
-        <Request layout={layout} />
+      <Stage {...canvas} />
+      <g opacity='0.35'>
+        <Branch rows={[rows.website, rows.signIn, rows.account]} all={all} columns={columns} delay={200} />
+      </g>
+      <Branch rows={[rows.root, rows.payments, rows.refunds]} all={all} columns={columns} delay={200} />
+      <FileCard {...layout.request} name={REQUEST} owner='outside' delay={100} />
+      <Part steps={[1]} until={READ_STEP}>
+        <Flow {...layout.search(request, refunds)} owner='agent' delay={900} />
       </Part>
-      <Plans layout={layout} plans={FIRST_TREE} delay={350} steps={[BASE_STEP]} />
-      <Part steps={[BASE_STEP]} until={PLACE_STEP}>
-        <PlaceRing box={refunds} />
-        <PlaceRing box={chipOf(layout, 'refunds')} />
-      </Part>
-      <Part steps={[FOLDER_STEP]}>
-        <Added step={FOLDER_STEP} box={files.readme} corner={13}>
-          <FileCard {...layout.folderFiles.readme} width={layout.folderFiles.width} name='README.md' owner='project' />
-        </Added>
-        <Added step={FOLDER_STEP} box={files.memory} corner={13}>
-          <FileCard
-            {...layout.folderFiles.memory}
-            width={layout.folderFiles.width}
-            name='MEMORY.md'
-            owner='project'
-            delay={150}
-          />
-        </Added>
-        <FigureText x={caption.x} y={caption.y} kind='mono' className='fill-ink/60' delay={300}>
-          payments/
-        </FigureText>
-      </Part>
-      <ReasonNote at={under(layout, chipOf(layout, 'refunds'))} step={BASE_STEP} text='by coverage' />
-      <ReasonNote at={under(layout, refunds)} step={BASE_STEP} text='by its words' />
-      <ReasonNote at={under(layout, refunds)} step={REFUNDS_STEP} text='it keeps no history' />
+      <HoldsNote x={noteX} box={root} step={READ_STEP} text='the whole project' />
+      <HoldsNote x={noteX} box={payments} step={3} text='all payments' />
+      <HoldsNote x={noteX} box={refunds} step={4} text='pays back, no history' />
       <Part steps={[PLACE_STEP]}>
-        <PlaceRing box={payments} />
+        <Added step={PLACE_STEP} box={place} corner={CAPSULE_CORNER}>
+          <EmptyPlace box={place} />
+        </Added>
       </Part>
-      <OnArrival actor={AGENT} stop={CODE_STOP}>
-        <ReadSweep {...chipOf(layout, 'refunds')} corner={9} />
+      <HoldsNote x={noteX} box={place} step={PLACE_STEP} text='so its place is here' />
+      <OnArrival actor={AGENT} stop={0}>
+        <ReadSweep {...request} corner={13} />
+        {pingOn(refunds)}
       </OnArrival>
-      <OnArrival actor={AGENT} stop={ROOT_STOP}>
-        <ReadSweep {...capsuleOf(layout, 'root')} corner={15} />
-      </OnArrival>
-      <OnArrival actor={AGENT} stop={PAYMENTS_STOP}>
-        <ReadSweep {...payments} corner={15} />
-        <ReadSweep {...files.readme} corner={13} delay={500} />
-        <ReadSweep {...files.memory} corner={13} delay={900} />
-      </OnArrival>
-      <OnArrival actor={AGENT} stop={REFUNDS_STOP}>
-        <ReadSweep {...refunds} corner={15} />
-      </OnArrival>
-      <OnArrival actor={AGENT} stop={PLACE_STOP}>
-        {pingOn(payments)}
-      </OnArrival>
-      <Actor
-        id={AGENT}
-        route={agentRoute(layout)}
-        stepStops={STEP_STOPS}
-        rest='stay'
-        restStop={ABSENT}
-        names={['a7f2']}
+      {read.map((box, index) => (
+        <OnArrival key={box.y} actor={AGENT} stop={index + 1}>
+          <ReadSweep {...box} corner={CAPSULE_CORNER} />
+        </OnArrival>
+      ))}
+      <SessionAgent canvas={canvas} legs={[request, ...read, place].map(besideLeg)} />
+      <NextAgents
+        canvas={canvas}
+        stepCount={STEPS.length}
+        stops={[
+          ...read.map(box => ({ leg: besideLeg(box), act: <ReadSweep {...box} corner={CAPSULE_CORNER} /> })),
+          { leg: besideLeg(place), act: pingOn(place) },
+        ]}
       />
-      <NextAgents layout={layout} stepCount={STEPS.length} path={['root', 'payments', 'refunds']} code='refunds' />
     </>
   );
 };
@@ -176,8 +183,8 @@ export const FindingThePlans = () => (
       label={LABEL}
       summary={SUMMARY}
       steps={STEPS}
-      wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
-      tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+      wide={{ ...WIDE.canvas, drawing: drawingOf(WIDE) }}
+      tall={{ ...TALL.canvas, drawing: drawingOf(TALL) }}
       isNarrated={false}
     />
   </StoryStop>

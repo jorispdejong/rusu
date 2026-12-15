@@ -16,43 +16,41 @@ The user asked that "the reader … see what the agent does step by step": a tim
 
 The five figures are the five steps of one session, in the order of the manual, each under a heading of its own. One request runs through all of them, so each figure starts where the one before it ended. The manual's own order holds them: drift before the request, the plans of the request found before any work, a request no plan holds placed before it is worked, the work with its reshape, and the end of the session in its fixed order. The third step places the same request, so the one session stays whole.
 
-### The picture
+### One point per figure
 
-Every figure draws the picture of the page Plan folders, as [overview.md](what-a-project-holds/plan-folders/overview.md) holds, so the reader meets the same drawing: one project, the plan folders inside it at the left and the code at the right, each plan on the row of the part of the code it holds. The history is a rail of commits under the project. The request stands in the project's top row as a dashed card, because it comes from outside the project. Inside the plan folders, at the left of the tree on a wide screen and above the two columns on a phone, stand the files the agent reads that are not plans of the tree: `DRIFT.md`, the `README.md` and `MEMORY.md` of `payments/`, and the plan the agent writes, with its frame.
+The user asked to "put the focus on what needs to be conveyed", because "adding too many different things only confuses people". So each figure has one point and draws only the parts that point needs. No figure draws the whole project, and a part that a point does not need is left out, even when a session has it. The cursor has no place in any figure: its orange ring around `account.md` "adds nothing and is just distracting". The prose names what the figures leave out.
 
-The tree holds the root `README.md`, `website/` with `sign-in.md` and `account.md`, and `payments/` with `refunds.md`. Rows stand free under `refunds.md` for the plan the session adds, so the tree grows into room the reader can see. The plans show their markers, and the cursor rings `account.md`. The history ends on the commit and the stamp of the session before. The five figures share one layout, so a part keeps its place from one figure to the next.
+The trees are drawn with the parts of the picture of the page Plan folders, as [overview.md](what-a-project-holds/plan-folders/overview.md) holds, and their plans show no marker. The request is a dashed card, because it comes from outside the project. A part keeps its place for as long as its figure runs. The canvases are small, so their parts stand large on the page.
 
-A reason stands as a short note for as long as its step lasts, as on the page What is true now. It pops in when its step starts and leaves when the next one does. A note on the order of the session stands in the plan folders, under the place of `DRIFT.md`. A note on one plan or one piece of code stands under its row.
-
-Each figure builds its picture at its first step, in the state the figure before it left, and then tells its own steps. At rest the next agent walks down the tree to the plan the session last worked and on to its code, again and again. The figures hide their narrated line and have no step rail, because the timeline takes its place. They leave out what the page Sharing the project shows, such as a second agent, a branch or a merge.
+`a7f2` walks each figure through its steps. At rest the next agent walks the stops that hold the lesson, again and again. The figures hide their narrated line and have no step rail, because the timeline takes its place. They leave out what the page Sharing the project shows, such as a second agent, a branch or a merge.
 
 ### Drift first
 
-The code of sign-in changes in a commit after its stamp, drawn in coral on the history. `DRIFT.md` appears beside the tree, naming `sign-in.md`, and the plan of sign-in is marked out of date. `a7f2` arrives with its request, which waits in the top row, and goes to `DRIFT.md` first, with the note "a stale plan would mislead the work". It reads the code of sign-in and brings its plan back to true. It commits and stamps sign-in again, two beads on the history, and `DRIFT.md` is gone. New work never starts on a stale plan, because it would build on something that no longer exists.
+**The point:** drift comes before the request. "First" stands above `DRIFT.md` and "then" above the request, which stays faded until its turn. `DRIFT.md` names `sign-in.md`, because its code changed. The code of sign-in says "by email or phone" while its plan, marked out of date, says "by email". `a7f2` reads `DRIFT.md`, reads the code, and brings the plan back to true, so the reader sees the two differ and then agree. "No drift" stands where `DRIFT.md` stood, and only then does the agent turn to the request. The commit and the stamp of this repair are left to the prose, because the last figure shows them.
 
 **New:** the start of a session, reconciling drift.
 
 ### Finding the plans
 
-A request never names its plan. `a7f2` searches coverage for the files of refunds and the text of the plans for the words of the request. Both point at `refunds.md` and its code, which are ringed, with the note "by coverage" under the code and "by its words" under the plan. It reads down the tree: the root `README.md`, then `payments/` with its `README.md` and `MEMORY.md`, which appear beside the tree, then `refunds.md`. `refunds.md` holds paying refunds back, not their history, as the note "it keeps no history" under it says, so the ring moves up to `payments/`, the lowest plan whose concern holds the request.
+**The point:** the agent reads down the tree to the place of the request. A request never names its plan, so `a7f2` searches for it, drawn as a line from the request to `refunds.md`. It then reads the root `README.md`, `payments/` and `refunds.md`, and each shows what it holds as it is read: "the whole project", "all payments", "pays back, no history". The branch of `website/` stays faded. So the place of the request is under `payments/`, an empty dashed row with the note "so its place is here". The two ways of searching, by coverage and by words, are left to the prose, and so is the `MEMORY.md` of a folder.
 
-**New:** finding a plan by coverage and by its words, a plan file read with its folder, and the place of a request.
+**New:** finding a plan, and the place of a request.
 
 ### A request no plan holds yet
 
-Under `payments/` the row for the request stands empty, a dashed outline. The request is placed in the tree first: `ledger.md` appears there, framed and open, and its frame shows beside the tree, What & why a history of refunds, and an Approach that reads `TBD`. The name is the ledger and not the history, because the history already names the rail of commits. `payments/` is in progress again, and the cursor moves to `ledger.md`. No work starts before the request has a place.
+**The point:** the request becomes a plan before any work. Only `payments/` stands in the tree, with `refunds.md` and the empty row of the figure before. `ledger.md` takes the empty row. The request then turns into its sheet, with What & why a history of refunds and an Approach that reads `TBD`. The name is the ledger and not the history, because the history names the commits of a project.
 
 **New:** placing a request in the tree.
 
 ### The work, and the tree reshaped
 
-`a7f2` works on the code of the ledger, which appears in `payments/`, linked to `ledger.md`, and on its plan, which turns in progress while its Approach is written. The code of the ledger grows two parts, store and view, and it outgrows its one plan, ringed in coral. So `ledger.md` becomes the folder `ledger/` with `store.md` and `view.md`, each linked to its piece. The agent then works on each part, code and plan together. The tree has the shape the agent would carve today, and reads afterwards as though it was always so.
+**The point:** the plan takes the shape of the code. Two columns stand side by side, plan and code. `a7f2` writes the code of the ledger, and `ledger.md` with it, joined by a line. The code grows two parts, store and view. So `ledger.md` becomes the folder `ledger/` with `store.md` and `view.md`, each joined to its part.
 
 **New:** working code and plan together, a reshaped tree.
 
 ### Leaving the tree true
 
-The order is fixed, because each step reads the one before it. The markers are set on what was worked: `store.md` and `view.md` are done, and so is `ledger/`. The change is carried up the tree: `payments/` is done again, and the cursor moves back to `account.md`. The code and the plans go into a commit on the history. The stamp is the last commit, because a stamp records the newest commit, so a file is committed before it is stamped and an edit after the stamp reads as drift. A last check finds no drift, a mint check where `DRIFT.md` stood. The labels "commit" and "stamp" mark the two. The notes show that each step reads the one before it: "the commit holds those markers", "the stamp records that commit" and "the check reads the stamp".
+**The point:** the order is fixed, because each step needs the one before it. Four stops stand on one line: markers, commit, stamp, check. Each is an empty dashed circle until the agent reaches it, so the whole order shows from the start. The marker of `ledger/` turns to done, "the plans say done". The commit "holds the plans". The stamp "records the commit". The check "finds no drift". A marker carried up the tree is left to the prose.
 
 **New:** the end of a session, the stamp last.
 
@@ -62,7 +60,7 @@ The prose under each heading says in a few sentences what the figure shows and w
 
 ## Steps
 
-- [x] Build the page as one story: the timeline in the kit, the picture of the page Plan folders, the five figures of one request, and the prose.
+- [x] Build the page as one story: the timeline in the kit, the five figures of one request, and the prose.
 
 ## Open threads
 

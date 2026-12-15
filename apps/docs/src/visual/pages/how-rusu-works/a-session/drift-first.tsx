@@ -1,159 +1,145 @@
-import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
-import { Ping, ReadSweep } from '@/figure/effects';
+import { PopCheck, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { StoryStop } from '@/figure/figure-story';
+import { FigureText } from '@/figure/figure-text';
+import { FileCard } from '@/figure/file-card';
 import { Mark } from '@/figure/flip';
-import { Commit } from '@/figure/history';
 import { Part } from '@/figure/part';
-import { ABSENT, type Route } from '@/figure/route';
-import { Sheet } from '@/figure/sheet';
+import type { Point } from '@/figure/point';
+import { Sheet, type SheetLine } from '@/figure/sheet';
+import { sheetHeight } from '@/figure/sheet-layout';
+import { StepDim } from '@/figure/step-dim';
 import type { FigureStep } from '@/figure/step-rail';
-import { Added } from '@/visual/pages/how-rusu-works/added';
-import { ReasonNote } from '@/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note';
-import { markOf } from '@/visual/pages/how-rusu-works/parts';
+import { type Box, cardBox, markOf } from '@/visual/pages/how-rusu-works/parts';
 
-import {
-  BASE_STEP,
-  Chips,
-  CodeGroups,
-  DRIFT_LINES,
-  Edges,
-  FIRST_CODE,
-  FIRST_EDGES,
-  FIRST_TREE,
-  Ground,
-  type Layout,
-  Links,
-  NextAgents,
-  Plans,
-  Request,
-  STORY,
-  StaleRing,
-  TALL,
-  WIDE,
-  beadAt,
-  beadLeg,
-  capsuleOf,
-  cardLeg,
-  checkOn,
-  chipOf,
-  codeLeg,
-  driftBox,
-  planLeg,
-} from './scene';
+import { AGENT, type Canvas, NextAgents, REQUEST, STORY, SessionAgent, Stage, besideLeg } from './scene';
 
 const NAME = 'Drift first';
 
 const LABEL =
-  'Drift first. One project holds its plan folders at the left and its code at the right, with the history of commits under it, ending on the commit and the stamp of the session before. The plan folders hold README.md, website/ with sign-in.md and account.md, and payments/ with refunds.md, with the cursor on account.md. A commit changes the code of sign-in after its stamp, a coral bead on the history. DRIFT.md appears beside the tree, naming sign-in.md, and the plan of sign-in is marked out of date. Agent a7f2 arrives with its request, a history of refunds, which waits, and reads DRIFT.md first, because a stale plan would mislead the work. It reads the code of sign-in and brings its plan back to true. It commits and stamps sign-in again, and DRIFT.md is gone.';
+  'Drift first. Two things wait for agent a7f2. First comes DRIFT.md, which names sign-in.md because its code changed. Then comes the request, a history of refunds, faded until its turn. The agent reads DRIFT.md. It reads the code of sign-in, which signs in by email or phone, while the plan still says by email. It brings the plan back to true, by email or phone. DRIFT.md is gone, no drift stands in its place, and only then does the agent turn to the request.';
 
 const SUMMARY = 'a session starts with drift: it is reconciled before the request';
 
 const STEPS: FigureStep[] = [
-  { text: 'a commit changes the code of sign-in after its stamp' },
-  { text: 'DRIFT.md names the plan of sign-in, now out of date' },
-  { agent: 'a7f2', text: 'arrives with a request, and reads DRIFT.md first' },
-  { agent: 'a7f2', text: 'reads the code of sign-in' },
-  { agent: 'a7f2', text: 'brings the plan of sign-in back to true' },
-  { agent: 'a7f2', text: 'commits and stamps it again, and DRIFT.md is gone' },
+  { agent: 'a7f2', text: 'reads DRIFT.md first: the code of sign-in changed' },
+  { agent: 'a7f2', text: 'reads that code against its plan' },
+  { agent: 'a7f2', text: 'brings the plan back to true' },
+  { agent: 'a7f2', text: 'no drift is left, so now the request' },
 ];
 
-const WAITS = 'a stale plan would mislead the work';
-
-const FLAGGED_STEP = 2;
-const ARRIVED_STEP = 3;
-const TRUE_STEP = 5;
-const GONE_STEP = 6;
-
-const AGENT = 'agent';
+const TRUE_STEP = 3;
+const REQUEST_STEP = 4;
 
 const DRIFT_STOP = 0;
 const CODE_STOP = 1;
 const PLAN_STOP = 2;
-const STAMP_STOP = 4;
+const REQUEST_STOP = 3;
 
-const STEP_STOPS = [ABSENT, ABSENT, DRIFT_STOP, CODE_STOP, PLAN_STOP, STAMP_STOP];
+const LABEL_RISE = 16;
+const CORNER = 20;
 
-const CHANGED_MS = 1300;
-const FIX_COMMIT_MS = 900;
-const FIX_STAMP_MS = 2000;
-const GONE_MS = 2300;
+const DRIFT_LINES: SheetLine[] = [
+  { text: 'sign-in.md', kind: 'mono' },
+  { text: 'its code changed', kind: 'note' },
+];
 
-const agentRoute = (layout: Layout): Route => ({
-  from: layout.from,
-  legs: [
-    cardLeg(layout, driftBox(layout)),
-    codeLeg(layout, 'signIn'),
-    planLeg(layout, 'signIn'),
-    beadLeg(layout, 'fixCommit'),
-    beadLeg(layout, 'fixStamp'),
-  ],
-  exit: layout.exit,
+const CODE_LINES: SheetLine[] = [{ text: 'by email or phone', kind: 'note' }];
+
+const PLAN_LINES: SheetLine[] = [
+  { text: 'by email or phone', kind: 'note', change: { step: TRUE_STEP, before: { text: 'by email' } } },
+];
+
+type Layout = { canvas: Canvas; cardWidth: number; drift: Point; code: Point; plan: Point; request: Point };
+
+const WIDE: Layout = {
+  canvas: { width: 820, height: 360 },
+  cardWidth: 216,
+  drift: { x: 32, y: 124 },
+  code: { x: 298, y: 72 },
+  plan: { x: 298, y: 196 },
+  request: { x: 564, y: 161 },
+};
+
+const TALL: Layout = {
+  canvas: { width: 360, height: 550 },
+  cardWidth: 264,
+  drift: { x: 24, y: 56 },
+  code: { x: 24, y: 206 },
+  plan: { x: 24, y: 322 },
+  request: { x: 24, y: 472 },
+};
+
+const sheetBox = (at: Point, width: number, lines: SheetLine[]): Box => ({
+  ...at,
+  width,
+  height: sheetHeight({ ...at, width }, lines),
 });
 
-const drawingOf = (layout: Layout) => {
-  const signIn = capsuleOf(layout, 'signIn');
-  const signInChip = chipOf(layout, 'signIn');
-  const drift = driftBox(layout);
-  const changed = beadAt(layout, 'changed');
+const NoDrift = ({ box }: { box: Box }) => {
+  const y = box.y + box.height / 2;
+  return (
+    <g>
+      <rect {...box} rx={CORNER} fill='none' strokeWidth='1.5' strokeDasharray='5 5' className='stroke-ink/25' />
+      <PopCheck x={box.x + box.width / 2 - 42} y={y} />
+      <FigureText x={box.x + box.width / 2 - 18} y={y + 5} kind='name'>
+        no drift
+      </FigureText>
+    </g>
+  );
+};
+
+const drawingOf = ({ canvas, cardWidth, ...at }: Layout) => {
+  const drift = sheetBox(at.drift, cardWidth, DRIFT_LINES);
+  const code = sheetBox(at.code, cardWidth, CODE_LINES);
+  const plan = sheetBox(at.plan, cardWidth, PLAN_LINES);
+  const request = cardBox(at.request, REQUEST);
 
   return (
     <>
-      <Ground layout={layout} beads={[{ at: 'lastCommit' }, { at: 'lastStamp' }]} />
-      <Part steps={[BASE_STEP]}>
-        <CodeGroups layout={layout} />
-        <Chips layout={layout} ids={FIRST_CODE} delay={400} />
-        <Edges layout={layout} ids={FIRST_EDGES} delay={300} />
-        <Links layout={layout} ids={FIRST_CODE} delay={900} />
+      <Stage {...canvas} />
+      <FigureText x={drift.x + 4} y={drift.y - LABEL_RISE} kind='caps'>
+        first
+      </FigureText>
+      <Part steps={[1]} until={REQUEST_STEP}>
+        <Sheet {...drift} owner='engine' name='DRIFT.md' lines={DRIFT_LINES} />
       </Part>
-      <Plans layout={layout} plans={FIRST_TREE} delay={350} steps={[BASE_STEP]} />
-      <Commit {...changed} kind='changed' label='sign-in' delay={CHANGED_MS} steps={[BASE_STEP]} />
-      <Part steps={[BASE_STEP]} until={FLAGGED_STEP}>
-        <Ping
-          x={signInChip.x + signInChip.width / 2}
-          y={signInChip.y + signInChip.height / 2}
-          r={signInChip.width / 2 + 6}
-          delay={CHANGED_MS}
-        />
+      <Part steps={[REQUEST_STEP]}>
+        <NoDrift box={drift} />
       </Part>
-      <Part steps={[FLAGGED_STEP]} until={TRUE_STEP}>
-        <StaleRing box={signIn} />
+      <Sheet {...code} owner='project' name='sign-in' note='code' lines={CODE_LINES} delay={200} />
+      <Sheet {...plan} owner='project' name='sign-in.md' note='plan' lines={PLAN_LINES} delay={300} />
+      <Part steps={[1]} until={TRUE_STEP}>
+        <Mark {...markOf(plan)} kind='stale' />
       </Part>
-      <Part steps={[FLAGGED_STEP]} until={GONE_STEP}>
-        <Added step={FLAGGED_STEP} box={drift} corner={20}>
-          <Sheet {...drift} owner='engine' name='DRIFT.md' lines={DRIFT_LINES} />
-        </Added>
-      </Part>
-      <Part steps={[GONE_STEP]} until={GONE_STEP + 1}>
-        <g data-act='' style={{ animation: `figure-gone 700ms ease-in ${GONE_MS}ms both` }}>
-          <Sheet {...drift} owner='engine' name='DRIFT.md' lines={DRIFT_LINES} />
-        </g>
-      </Part>
-      <Request layout={layout} steps={[ARRIVED_STEP]} />
-      <ReasonNote at={layout.reason} step={ARRIVED_STEP} text={WAITS} />
-      <Part steps={[GONE_STEP]}>
-        <Commit {...beadAt(layout, 'fixCommit')} delay={FIX_COMMIT_MS} />
-        <Commit {...beadAt(layout, 'fixStamp')} kind='stamp' delay={FIX_STAMP_MS} />
-      </Part>
+      <StepDim until={REQUEST_STEP}>
+        <FigureText x={request.x + 4} y={request.y - LABEL_RISE} kind='caps'>
+          then
+        </FigureText>
+        <FileCard {...at.request} name={REQUEST} owner='outside' delay={400} />
+      </StepDim>
       <OnArrival actor={AGENT} stop={DRIFT_STOP}>
-        <ReadSweep {...drift} corner={20} />
+        <ReadSweep {...drift} corner={CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={CODE_STOP}>
-        <ReadSweep {...signInChip} corner={9} />
+        <ReadSweep {...code} corner={CORNER} />
       </OnArrival>
-      <OnArrival actor={AGENT} stop={PLAN_STOP} still={<Mark {...markOf(signIn)} kind='holds' />}>
-        {checkOn(signIn)}
+      <OnArrival actor={AGENT} stop={PLAN_STOP} still={<Mark {...markOf(plan)} kind='holds' />}>
+        <PopCheck {...markOf(plan)} />
       </OnArrival>
-      <Actor
-        id={AGENT}
-        route={agentRoute(layout)}
-        stepStops={STEP_STOPS}
-        rest='stay'
-        restStop={ABSENT}
-        names={['a7f2']}
+      <OnArrival actor={AGENT} stop={REQUEST_STOP}>
+        <ReadSweep {...request} corner={13} />
+      </OnArrival>
+      <SessionAgent canvas={canvas} legs={[drift, code, plan, request].map(besideLeg)} />
+      <NextAgents
+        canvas={canvas}
+        stepCount={STEPS.length}
+        stops={[
+          { leg: besideLeg(drift), act: <ReadSweep {...drift} corner={CORNER} /> },
+          { leg: besideLeg(request), act: <ReadSweep {...request} corner={13} /> },
+        ]}
       />
-      <NextAgents layout={layout} stepCount={STEPS.length} path={['root', 'payments', 'refunds']} code='refunds' />
     </>
   );
 };
@@ -164,8 +150,8 @@ export const DriftFirst = () => (
       label={LABEL}
       summary={SUMMARY}
       steps={STEPS}
-      wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
-      tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+      wide={{ ...WIDE.canvas, drawing: drawingOf(WIDE) }}
+      tall={{ ...TALL.canvas, drawing: drawingOf(TALL) }}
       isNarrated={false}
     />
   </StoryStop>
