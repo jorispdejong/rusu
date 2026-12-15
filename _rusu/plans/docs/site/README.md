@@ -20,11 +20,11 @@ The site shares the brand, the logo, the menu of the header, the theme switch an
 - [x] [page.md](page.md) -> one page, from its Markdown to the article, its outline, its Markdown address and its neighbours
 - [x] [shell.md](shell.md) -> the app around the pages: the header, the tree of pages beside the content, and what a crawler reads
 - [x] [visual-page.md](visual-page.md) -> the page that renders a Markdown file with its figures, each bound to a heading
-- [x] [figure-kit.md](figure-kit.md) -> the stage and player of a figure, the step rail, and the shared drawings of an agent that travels, a file, the `_rusu/` folder, a plan tree and the other things every figure shows
+- [x] [figure-kit/](figure-kit/README.md) -> the stage and player of a figure, the step rail, and the shared drawings of an agent that travels, a file, the `_rusu/` folder, a plan tree and the other things every figure shows
 
 # Cursor
 
-No step of the site is open. [QUESTIONS.md](QUESTIONS.md) waits for the user's answers. The look of the main pages beyond the brand waits for a design, with the approach of [the docs](../README.md).
+No step of the site is open. The look of the main pages beyond the brand waits for a design, with the approach of [the docs](../README.md).
 
 # Open threads
 

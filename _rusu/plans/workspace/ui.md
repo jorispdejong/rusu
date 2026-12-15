@@ -43,7 +43,7 @@ A test reads the names of the colours and typefaces from the stylesheet of the t
 
 ### The motion
 
-Both sites move with the same easings and durations, because the figures of the docs, built from [figure-kit.md](../docs/site/figure-kit.md), are held to the motion of the website. So the motion lives here, and neither site keeps a copy.
+Both sites move with the same easings and durations, because the figures of the docs, built from [figure-kit/](../docs/site/figure-kit/README.md), are held to the motion of the website. So the motion lives here, and neither site keeps a copy.
 
 `motion/motion.css` is the stylesheet of the motion, which an app imports after the theme.
 

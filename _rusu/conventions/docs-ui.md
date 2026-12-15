@@ -105,7 +105,7 @@ How Rusu Works lives at `/for-humans` and The Surface at `/surface`. Both are ma
 - **What lies outside the project is drawn in dashed ink.**
 - **Form is state.** A wrong or removed thing is struck through and faded, in ink. No red stands in a figure.
 - **A figure shows Rusu at work once.** It holds no pair of a project without Rusu and with it, as the `MEMORY.md` of the website holds for the website. A contrast is drawn only where the manual being explained argues by it. A path of steps that ends at the first case nobody foresaw, beside a described world that does not, is the lesson of "a manual is a box". A squash that loses a stamped commit, or a copied fact that goes stale, is how a manual argues from what goes wrong.
-- **A recurring thing has one drawing.** An agent, a file, a plan tree and every other thing that recurs is drawn by the kit of [figure-kit.md](../plans/docs/site/figure-kit.md). A figure never draws its own version.
+- **A recurring thing has one drawing.** An agent, a file, a plan tree and every other thing that recurs is drawn by the kit of [figure-kit/](../plans/docs/site/figure-kit/README.md). A figure never draws its own version.
 - **A figure uses the brand tokens only, and follows the theme switch.** No token is added for a figure.
 
 ### Motion
@@ -121,9 +121,9 @@ How Rusu Works lives at `/for-humans` and The Surface at `/surface`. Both are ma
 - **Structure keeps its place once it is drawn.** What moves at rest is an agent, the light, the content that repeats the lesson, and a mark of the brand that drifts as it does on the website.
 - **A figure plays only while it is in view,** and pauses when it leaves.
 - **The easings and durations are those of the website,** shared through `packages/ui` and never copied.
-- **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons. Figures in turns and figures in a story have no rail under them, because their turn or their timeline takes its place, as [figure-kit.md](../plans/docs/site/figure-kit.md) holds.
+- **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons. Figures in turns and figures in a story have no rail under them, because their turn or their timeline takes its place, as [together.md](../plans/docs/site/figure-kit/together.md) holds.
 - **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too. A figure may hide its narrated line, and a screen reader still hears it. The figures of How Rusu Works and of The Surface hide it, because the user said "in all this time I have not looked at a single sentence. And a user will not either".
-- **The stage, the step rail and the narrated line are part of the kit** of [figure-kit.md](../plans/docs/site/figure-kit.md), and a figure never builds its own.
+- **The stage, the step rail and the narrated line are part of the kit** of [figure-kit/](../plans/docs/site/figure-kit/README.md), and a figure never builds its own.
 - **A page may open with one larger living moment,** at the bar of the hero of the website. Everything exact stays a figure in SVG.
 
 ### Reading a figure

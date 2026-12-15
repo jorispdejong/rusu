@@ -2,7 +2,7 @@
 
 ## What & why
 
-A page written for a person, such as a page of How Rusu Works, shows figures, and a page of the docs is a Markdown file that renders no raw HTML. A figure written into the Markdown would reach an agent at the `.md` address as markup it cannot read. A figure placed by hand in the code of one page drifts from the headings of that page. This plan holds how a page gets its figures. One page of the docs is held by [page.md](page.md), and the drawings a figure is built from by [figure-kit.md](figure-kit.md).
+A page written for a person, such as a page of How Rusu Works, shows figures, and a page of the docs is a Markdown file that renders no raw HTML. A figure written into the Markdown would reach an agent at the `.md` address as markup it cannot read. A figure placed by hand in the code of one page drifts from the headings of that page. This plan holds how a page gets its figures. One page of the docs is held by [page.md](page.md), and the drawings a figure is built from by [figure-kit/](figure-kit/README.md).
 
 ## Approach
 

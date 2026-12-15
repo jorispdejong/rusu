@@ -30,7 +30,7 @@ On a wide screen the tree stands in a column left of the page. The column stays 
 
 ### What a crawler reads
 
-- `/robots.txt` allows every crawler, keeps it out of the internal path that serves the Markdown, and names the sitemap.
+- `/robots.txt` allows every crawler, keeps it out of the internal path that serves the Markdown, the first page at `/raw` included, and names the sitemap.
 - `/sitemap.xml` lists every page of the tree under `https://docs.rusu.app`.
 - The address of a page with `.md` added, and `/index.md`, are rewritten to the route that serves the Markdown of [page.md](page.md).
 
