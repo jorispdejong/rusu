@@ -1,0 +1,13 @@
+pre-commit:
+  jobs:
+    - name: rustfmt
+      root: cli/
+      glob: '*.rs'
+      run: rustfmt --edition 2021 -- {staged_files}
+      stage_fixed: true
+    - name: prettier
+      glob:
+        - 'apps/**'
+        - 'packages/**'
+      run: bunx prettier --write --ignore-unknown --log-level warn -- {staged_files}
+      stage_fixed: true

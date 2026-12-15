@@ -28,10 +28,12 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "7.0.0",
+    "lefthook": "2.3.3",
     "playwright": "1.61.1",
     "prettier": "3.10.2",
     "turbo": "2.11.14"
