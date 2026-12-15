@@ -22,7 +22,7 @@ export const PageTree = ({ entries }: PageTreeProps) => {
             href={entry.route}
             aria-current={entry.route === pathname ? 'page' : undefined}
             className={cn(
-              'block rounded-lg px-3 py-1.5 text-small leading-5 transition-colors',
+              'flex min-h-11 items-center rounded-lg px-3 py-1.5 text-small leading-5 transition-colors lg:min-h-0',
               entry.route === pathname ? 'bg-ink/7 text-ink' : 'text-ink/75 hover:bg-ink/5 hover:text-ink',
             )}
           >

@@ -9,11 +9,7 @@ import { partOfPath } from '@/content-tree/parts';
 
 import { SECTIONS } from './sections';
 
-interface SectionLinksProps {
-  isTabs?: boolean;
-}
-
-export const SectionLinks = ({ isTabs = false }: SectionLinksProps) => {
+export const SectionLinks = () => {
   const pathname = usePathname();
   const openPart = partOfPath(pathname);
 
@@ -25,9 +21,8 @@ export const SectionLinks = ({ isTabs = false }: SectionLinksProps) => {
           href={section.route}
           aria-current={section.route === pathname ? 'page' : section.part === openPart ? 'true' : undefined}
           className={cn(
-            isTabs && 'rounded-lg px-3 py-1.5 transition-colors',
-            isTabs && (section.part === openPart ? 'bg-ink/7' : 'hover:bg-ink/5'),
-            !isTabs && section.part === openPart && 'text-blue',
+            'rounded-lg px-3 py-1.5 transition-colors',
+            section.part === openPart ? 'bg-ink/7' : 'hover:bg-ink/5',
           )}
         >
           {section.label}

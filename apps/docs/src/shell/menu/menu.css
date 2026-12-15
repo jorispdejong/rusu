@@ -1,0 +1,37 @@
+.docs-menu {
+  opacity: 0;
+  transition:
+    opacity 0.2s ease-out,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+
+.docs-menu[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .docs-menu[open] {
+    opacity: 0;
+  }
+}
+
+.docs-menu-content {
+  animation: docs-menu-content-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes docs-menu-content-in {
+  from {
+    translate: 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-menu {
+    transition: none;
+  }
+
+  .docs-menu-content {
+    animation: none;
+  }
+}

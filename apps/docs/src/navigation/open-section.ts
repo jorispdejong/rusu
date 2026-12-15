@@ -5,7 +5,7 @@ export const TABBED_PART: Part = 'for-humans';
 
 const SECTION_PAGE_LABEL = 'Overview';
 
-function holdsPage(entry: OutlineEntry, pathname: string): boolean {
+export function holdsPage(entry: OutlineEntry, pathname: string): boolean {
   return entry.route === pathname || entry.children.some(child => holdsPage(child, pathname));
 }
 
@@ -13,7 +13,7 @@ export function openSectionOf(sections: OutlineEntry[], pathname: string): Outli
   return sections.find(section => holdsPage(section, pathname)) ?? null;
 }
 
-function entriesOfSection(section: OutlineEntry): OutlineEntry[] {
+export function entriesOfSection(section: OutlineEntry): OutlineEntry[] {
   return [{ title: SECTION_PAGE_LABEL, route: section.route, children: [] }, ...section.children];
 }
 
@@ -24,8 +24,4 @@ export function listedEntries(outlines: PartOutlines, pathname: string): Outline
 
   const openSection = openSectionOf(outlines[part], pathname);
   return openSection ? entriesOfSection(openSection) : [];
-}
-
-export function isLonePage(entries: OutlineEntry[]): boolean {
-  return entries.length === 1 && entries[0]?.children.length === 0;
 }

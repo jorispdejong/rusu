@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { PartOutlines } from '@/content-tree/types';
-import { isLonePage, listedEntries, openSectionOf } from '@/navigation/open-section';
+import { listedEntries, openSectionOf } from '@/navigation/open-section';
 
 const OVERVIEW = { title: 'Overview', route: '/for-humans', children: [] };
 const START = { title: 'Where to start', route: '/for-humans/using-it/where-to-start', children: [] };
@@ -55,14 +55,5 @@ describe('listedEntries', () => {
   test('lists nothing for an address in no part or in no section', () => {
     expect(listedEntries(OUTLINES, '/')).toEqual([]);
     expect(listedEntries(OUTLINES, '/for-humans/unknown')).toEqual([]);
-  });
-});
-
-describe('isLonePage', () => {
-  test('holds only for one entry without children', () => {
-    expect(isLonePage([LIBRARY])).toBe(true);
-    expect(isLonePage([USING])).toBe(false);
-    expect(isLonePage([FIELD_GUIDE, INSTALL])).toBe(false);
-    expect(isLonePage([])).toBe(false);
   });
 });

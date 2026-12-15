@@ -12,14 +12,14 @@ Every page is built ahead of time. The site serves each page twice. A person get
 
 A page of [For humans](../for-humans/README.md) or of [Miscellaneous](../miscellaneous/README.md) shows figures. Such a page is a visual page, whose figures live in code and are bound to its headings. Every figure is built from one kit. A figure moves with the easings and durations of the website. They live in `packages/ui` for both sites, as [ui.md](../../workspace/ui.md) holds.
 
-The site shares the brand, the logo, the menu of the header, the theme switch and the toolchain with the website, through [workspace/](../../workspace/README.md). How a page of the docs looks and behaves is stated in the convention [docs-ui.md](../../../conventions/docs-ui.md).
+The site shares the brand, the logo, the theme switch and the toolchain with the website, through [workspace/](../../workspace/README.md). How a page of the docs looks and behaves is stated in the convention [docs-ui.md](../../../conventions/docs-ui.md).
 
 # Plans
 
 - [x] [first-page.md](first-page.md) -> the page at `/` that sends an agent and a human each to their part
 - [x] [content-tree.md](content-tree.md) -> the tree of pages built from the Markdown files, with their order, addresses, parents and neighbours
 - [x] [page.md](page.md) -> one page, from its Markdown to the article, its outline and its neighbours
-- [x] [shell.md](shell.md) -> the app around the pages, with the header, the tabs of For humans, the tree of pages beside the content, the fade between pages, and what a crawler reads
+- [x] [shell.md](shell.md) -> the app around the pages, with the header, the menu of a narrow screen, the tabs of For humans, the tree of pages beside the content, the fade between pages, and what a crawler reads
 - [x] [visual-page.md](visual-page.md) -> the page that renders a Markdown file with its figures, each bound to a heading
 - [x] [figure-kit/](figure-kit/README.md) -> the stage and player of a figure, the step rail, and the shared drawings of an agent that travels, a file, the `_rusu/` folder, a plan tree and the other things every figure shows
 
@@ -31,3 +31,7 @@ No step of the site is open.
 
 - A search over the pages has no design. It is researched and designed before it is built.
 - The look of the pages for agents beyond the brand is not designed yet, as [docs-ui.md](../../../conventions/docs-ui.md) holds.
+
+# Supporting docs
+
+- Before changing the menu of a narrow screen, read [narrow-menu.md](_docs/narrow-menu.md).
