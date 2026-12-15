@@ -13,8 +13,8 @@ Both sites show the same brand: its colours, its typefaces, its mark and its hea
 `styles/theme.css` is the theme an app imports after Tailwind itself.
 
 - It imports the stylesheet of the brand tokens, which sets the custom properties.
-- It registers each colour and each typeface of the tokens with Tailwind, under the name the token has. So `text-ink`, `bg-blue/10` and `font-display` exist, and each reads the property of the brand.
-- It clears the palette and the font families Tailwind ships. A class such as `text-red-500` produces nothing.
+- It registers each colour, each typeface and each text size of the tokens with Tailwind, under the name the token has. So `text-ink`, `bg-blue/10`, `font-display` and `text-body` exist, and each reads the property of the brand.
+- It clears the palette, the font families and the text sizes Tailwind ships. A class such as `text-red-500` or `text-sm` produces nothing.
 - It tells Tailwind to read the source of this package for class names, so a class used only in a shared component reaches the stylesheet of the app.
 - It binds the variant `dark` to an element under a root with `data-theme='dark'`, and sets the colour scheme of the browser to dark there and to light everywhere else. An app that never sets the attribute stays light.
 - It sets the body to the ground colour, the ink colour and the text typeface, and code elements to the code typeface.
@@ -24,7 +24,7 @@ Both sites show the same brand: its colours, its typefaces, its mark and its hea
 - It stops the page from scrolling while a dialog is open.
 - It animates the menu of the header as it opens: the menu fades in, and its links rise in one after another. A reader who asked for reduced motion sees it open at once.
 
-A test reads the names of the colours and typefaces from the stylesheet of the tokens and from the theme, and fails when the two lists differ. So a token added to the brand cannot be forgotten in the theme.
+A test reads the names of the colours, typefaces and text sizes from the stylesheet of the tokens and from the theme, and fails when the two lists differ. So a token added to the brand cannot be forgotten in the theme.
 
 ### The fonts
 
@@ -39,7 +39,7 @@ A test reads the names of the colours and typefaces from the stylesheet of the t
 - **`THEME_SCRIPT`** in `theme-script.ts` is the text of a small script an app runs in the head of its root layout, before the page paints. It sets `data-theme` on the root element to the theme last chosen, kept in local storage under `theme`, and otherwise to the colour scheme the system prefers. When storage cannot be read, the page is light. The root element of an app that runs it suppresses the warning of a hydration mismatch, since the attribute is set before React runs.
 - **`ExternalLink`** is a link that opens a new tab. It shows an arrow pointing up and to the right after its text, sized to the text, and tells a screen reader that it opens a new tab. On hover the arrow moves a little up and to the right.
 
-`cn` in `class-names.ts` joins class names and lets a later Tailwind class win over an earlier one that sets the same property.
+`cn` in `class-names.ts` joins class names and lets a later Tailwind class win over an earlier one that sets the same property. It knows the names of the text sizes, so `text-small` beside `text-ink` is a size beside a colour and both stay. A test holds it to the sizes of the tokens.
 
 ### The motion
 

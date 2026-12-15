@@ -15,6 +15,13 @@
   --font-display: "Sora", system-ui, sans-serif;
   --font-text: "Manrope", system-ui, sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, monospace;
+  --text-body: 17px;
+  --text-body--line-height: calc(28 / 17);
+  --text-small: 15px;
+  --text-small--line-height: calc(23 / 15);
+  --text-label: 13px;
+  --text-label--line-height: calc(18 / 13);
+  --text-label--letter-spacing: 0.12em;
 }
 :root[data-theme='dark'] {
   --color-ground: #0B0C10;

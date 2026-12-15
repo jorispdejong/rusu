@@ -8,5 +8,5 @@ interface SectionLabelProps {
 }
 
 export const SectionLabel = ({ className, children }: SectionLabelProps) => (
-  <p className={cn('text-[12px] leading-4 font-bold tracking-[0.14em] text-blue uppercase', className)}>{children}</p>
+  <p className={cn('text-label font-bold text-blue uppercase', className)}>{children}</p>
 );

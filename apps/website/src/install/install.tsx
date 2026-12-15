@@ -44,12 +44,10 @@ export const Install = () => (
               <CopyButton
                 text={AGENT_INSTALL_PROMPT}
                 subject='the prompt'
-                className='px-[26px] py-[13px] text-[16px] leading-[22px]'
+                className='px-[26px] py-[13px] text-small leading-[22px]'
               />
             </div>
-            <p className='text-center text-[16px] leading-6 text-ink/80'>
-              That is the whole installation. Go make a coffee.
-            </p>
+            <p className='text-center text-body text-ink/80'>That is the whole installation. Go make a coffee.</p>
           </div>
         </div>
       </div>
@@ -85,7 +83,7 @@ export const Install = () => (
                 <code className='rounded-full bg-mint/50 px-3.5 py-1.5 text-[14px] leading-5 font-medium'>
                   {next.command}
                 </code>
-                <p className='text-[16px] leading-[26px] text-ink/80'>{next.body}</p>
+                <p className='text-body text-ink/80'>{next.body}</p>
               </div>
             </li>
           ))}

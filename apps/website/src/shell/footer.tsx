@@ -16,9 +16,9 @@ export const Footer = () => (
     <div className='flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between'>
       <div className='flex flex-wrap items-center gap-x-5 gap-y-2'>
         <Logo href='/' />
-        <p className='text-[15px] leading-5 text-ink/65'>{SITE_DESCRIPTION}</p>
+        <p className='text-small leading-5 text-ink/65'>{SITE_DESCRIPTION}</p>
       </div>
-      <nav aria-label='Footer' className='flex items-center gap-9 text-[15px] leading-5 font-semibold'>
+      <nav aria-label='Footer' className='flex items-center gap-9 text-small leading-5 font-semibold'>
         <NavLink href={INSTALL_ROUTE} className={BAR_LINK}>
           Install
         </NavLink>

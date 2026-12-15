@@ -17,7 +17,7 @@ const PART_TITLE = 'font-display text-[28px] leading-[34px] font-medium tracking
 export const InTheBox = () => (
   <section className='mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-5 pt-20 pb-10 sm:px-10 lg:px-16 lg:pt-[120px]'>
     <Reveal className={cn(RISE, 'flex max-w-[720px] flex-col gap-[22px]')}>
-      <SectionLabel className='text-[14px] leading-[18px] tracking-[0.12em]'>What is in the box</SectionLabel>
+      <SectionLabel>What is in the box</SectionLabel>
       <h2 className='font-display text-[36px] leading-[1.1] font-medium tracking-[-0.035em] sm:text-[48px] lg:text-[60px] lg:leading-[66px]'>
         Three parts that travel together.
       </h2>
@@ -41,7 +41,7 @@ export const InTheBox = () => (
           <h3 className='relative font-display text-[28px] leading-[34px] font-medium tracking-[-0.02em] lg:text-[34px] lg:leading-10'>
             The part that is the same in every project
           </h3>
-          <p className='relative max-w-[420px] text-[16px] leading-[25px] text-white/88'>
+          <p className='relative max-w-[420px] text-body text-white/88'>
             The manuals every agent reads, and the tooling beside them.
           </p>
         </article>
@@ -57,9 +57,7 @@ export const InTheBox = () => (
             <div className='flex flex-col gap-3 xl:w-[300px] xl:shrink-0'>
               <p className={`text-coral ${PART_NAME}`}>cli</p>
               <h3 className={PART_TITLE}>One binary, rusu</h3>
-              <p className='text-[16px] leading-[25px] text-ink/84'>
-                Puts Rusu in a project and brings it to newer versions.
-              </p>
+              <p className='text-body text-ink/84'>Puts Rusu in a project and brings it to newer versions.</p>
             </div>
             <pre className='flex grow flex-col gap-2 overflow-x-auto rounded-[18px] bg-night px-6 py-[22px] text-[14px] leading-[22px] text-white'>
               {COMMANDS.map(command => (
@@ -88,9 +86,7 @@ export const InTheBox = () => (
             <div className='relative flex max-w-[420px] flex-col gap-3'>
               <p className={`text-blue ${PART_NAME}`}>library</p>
               <h3 className={PART_TITLE}>Somewhere to start from</h3>
-              <p className='text-[16px] leading-[25px] text-ink/90'>
-                Conventions and prompts a project can start from.
-              </p>
+              <p className='text-body text-ink/90'>Conventions and prompts a project can start from.</p>
             </div>
           </article>
         </div>

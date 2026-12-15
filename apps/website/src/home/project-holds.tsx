@@ -177,19 +177,19 @@ export const ProjectHolds = () => (
               <h3 className='font-display text-[24px] leading-[30px] font-medium tracking-[-0.02em] xl:text-[28px] xl:leading-[34px]'>
                 {part.title}
               </h3>
-              <p className='text-[16px] leading-6 text-ink/80'>{part.body}</p>
+              <p className='text-body text-ink/80'>{part.body}</p>
             </li>
           ))}
         </ul>
         <FigureLines />
         <p
           aria-hidden='true'
-          className='absolute top-[370px] left-[720px] hidden text-[12px] leading-4 font-bold tracking-[0.14em] text-[color-mix(in_oklab,var(--color-coral)_86%,var(--color-ink))] uppercase xl:block'
+          className='absolute top-[370px] left-[720px] hidden text-label font-bold text-[color-mix(in_oklab,var(--color-coral)_86%,var(--color-ink))] uppercase xl:block'
         >
           Agents
         </p>
       </div>
-      <p className='relative max-w-[760px] text-center text-[17px] leading-7 text-ink/80 lg:text-[18px]'>
+      <p className='relative max-w-[760px] text-center text-body text-ink/80'>
         Each one comes in cold, does its part, and leaves the project ready for the next.
         <br className='hidden sm:inline' /> One after another, or many at once.
       </p>

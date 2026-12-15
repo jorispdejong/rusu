@@ -11,7 +11,7 @@ The settings of the mark live in one JSON file beside the code, in the units in 
 - **The shape of the loop.** `offset` 0.337 is the distance of the centre of a loop from the centre of the mark. `swing` -5.7 is the turn in degrees of that direction from straight up. `long` 0.628 and `short` 0.509 are the radii. `twist` 15 is the turn in degrees of the long axis from upright.
 - **The weave.** `above` -1 names the loop that covers a loop, counted from it, so each loop lies under the previous one.
 - **The lines.** `trim` 0.14 is the angle by which an outline stops short of the loop that covers it.
-- **The construction.** `ribbon` 0.17, `gap` 0.035, `view` 1.2805 and `shade` serve the files of [construction.md](construction.md), which describes them.
+- **The construction.** `gap` 0.035 and `view` 1.2805 serve the files of [construction.md](construction.md), which describes them.
 
 The home shape is the shape of the loop, the weave and the trim from the settings. The explorations and the kit build their marks from it. A member of the family is the home shape with some values replaced and its own number of loops.
 

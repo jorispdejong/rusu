@@ -33,7 +33,7 @@ export const SiteHeader = ({ homeHref, menu, children }: SiteHeaderProps) => {
         />
         <div className='relative mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-10 lg:px-16'>
           <Logo href={homeHref} />
-          <nav aria-label='Main' className='hidden items-center gap-10 text-[15px] leading-5 font-semibold sm:flex'>
+          <nav aria-label='Main' className='hidden items-center gap-10 text-small leading-5 font-semibold sm:flex'>
             {children}
           </nav>
           <SiteMenu homeHref={homeHref}>{menu}</SiteMenu>

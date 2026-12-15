@@ -8,7 +8,7 @@ export const Navigation = () => {
   return (
     <>
       <details className='border-b border-ink/10 py-3 lg:hidden'>
-        <summary className='cursor-pointer text-[14px] font-semibold'>Pages</summary>
+        <summary className='cursor-pointer text-small font-semibold'>Pages</summary>
         <nav aria-label='Pages' className='pt-3'>
           <SectionTree outlines={outlines} />
         </nav>

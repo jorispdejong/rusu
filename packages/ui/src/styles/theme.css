@@ -16,6 +16,15 @@
   --font-display: var(--font-display);
   --font-text: var(--font-text);
   --font-code: var(--font-code);
+
+  --text-*: initial;
+  --text-body: var(--text-body);
+  --text-body--line-height: var(--text-body--line-height);
+  --text-small: var(--text-small);
+  --text-small--line-height: var(--text-small--line-height);
+  --text-label: var(--text-label);
+  --text-label--line-height: var(--text-label--line-height);
+  --text-label--letter-spacing: var(--text-label--letter-spacing);
 }
 
 @source '..';

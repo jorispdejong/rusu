@@ -12,9 +12,9 @@ The four lobes of the logo wind around an open centre and never close it. **Why:
 
 The light on the logo changes softly across each lobe, as on a real ribbon. **Why:** the user called a shading built from a light band of fixed width along each covering edge far below par and too mechanical. A crisp light band around the open centre reads as a camera iris. **Mistake it prevents:** shading the mark with hard-edged bands of light, along the lobes or around the centre.
 
-## The construction keeps its own two shadings
+## The construction keeps its own shading
 
-The construction draws its files with the ribbon shading and the layered shading of [construction.md](construction.md). The explorations and the kit draw with the shading of [drawing.md](drawing.md). The three agree in their colours and differ in the bytes they write. **Why:** each set reproduces files that boards in Paper already place, and a shared shading changes the bytes of one set. **Mistake it prevents:** merging the shadings into one because they look like duplicates, which rewrites placed files.
+The construction draws its files with the layered shading of [construction.md](construction.md). The explorations and the kit draw with the shading of [drawing.md](drawing.md). The two agree in their colours and differ in the bytes they write. **Why:** each set reproduces files that boards in Paper already place, and a shared shading changes the bytes of one set. **Mistake it prevents:** merging the shadings into one because they look like duplicates, which rewrites placed files.
 
 ## The project marks discard draws of their random numbers
 

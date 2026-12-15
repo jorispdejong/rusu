@@ -9,7 +9,7 @@ interface SiteLinksProps {
 }
 
 export const SiteLinks = ({ linkClassName }: SiteLinksProps) => (
-  <div className='flex items-center gap-7 pl-6 text-[16px] leading-[22px]'>
+  <div className='flex items-center gap-7 pl-6 text-body'>
     <ArrowLink href={INSTALL_ROUTE} className={linkClassName}>
       Install
     </ArrowLink>

@@ -1,4 +1,8 @@
 import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
 
-export const cn = (...inputs: ClassValue[]): string => twMerge(clsx(inputs));
+const TEXT_SIZES = ['body', 'small', 'label'];
+
+const mergeClasses = extendTailwindMerge({ extend: { theme: { text: TEXT_SIZES } } });
+
+export const cn = (...inputs: ClassValue[]): string => mergeClasses(clsx(inputs));

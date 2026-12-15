@@ -1,6 +1,6 @@
 .doc-prose {
-  font-size: 17px;
-  line-height: 1.75;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
 }
 
 @scope (.doc-prose) to ([data-figure]) {
@@ -89,7 +89,8 @@
     overflow-x: auto;
     margin: 1.5rem 0;
     border-collapse: collapse;
-    font-size: 15px;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
   }
 
   th,

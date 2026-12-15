@@ -24,7 +24,7 @@ export const CopyPage = ({ markdown, markdownHref }: CopyPageProps) => {
   };
 
   return (
-    <div className='flex h-[34px] shrink-0 overflow-hidden rounded-full border border-ink/15 text-[13px] font-semibold'>
+    <div className='flex h-[34px] shrink-0 overflow-hidden rounded-full border border-ink/15 text-small font-semibold'>
       <button type='button' onClick={handleCopy} className='px-3.5 transition-colors hover:bg-ink/5'>
         <span aria-live='polite'>{isCopied ? 'Copied' : 'Copy page'}</span>
       </button>

@@ -20,7 +20,7 @@ export const CommandCard = ({ title, promptSign, command }: CommandCardProps) =>
         text={command}
         subject={`the command for ${title}`}
         copiedMessage='Copied. Paste it in your terminal.'
-        className='px-[22px] py-2.5 text-[15px] leading-5'
+        className='px-[22px] py-2.5 text-small leading-5'
       />
     </div>
   </article>

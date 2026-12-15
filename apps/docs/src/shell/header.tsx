@@ -13,7 +13,7 @@ export const Header = () => (
       <div className='flex'>
         <Logo href='/' />
       </div>
-      <nav aria-label='Sections' className='hidden items-center gap-1 text-[14px] leading-5 sm:flex'>
+      <nav aria-label='Sections' className='hidden items-center gap-1 text-small leading-5 sm:flex'>
         <SectionLinks isTabs />
       </nav>
       <div className='hidden items-center justify-self-end gap-5 sm:flex'>

@@ -17,7 +17,7 @@ export const ArticleHeader = ({ page }: ArticleHeaderProps) => {
   return (
     <header className='max-w-[720px]'>
       {parent && (
-        <Link href={parent.route} className='text-[13px] font-semibold uppercase tracking-[0.12em] text-blue'>
+        <Link href={parent.route} className='text-label font-semibold uppercase text-blue'>
           {parent.title}
         </Link>
       )}

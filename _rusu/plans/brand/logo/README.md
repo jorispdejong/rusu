@@ -38,8 +38,8 @@ Every file the designs place is drawn by the TypeScript scripts in `packages/bra
 
 # Cursor
 
-The open thread on the shading of the filled variations waits for a look at the reconstruction in Paper.
+No step of the logo is open.
 
 # Open threads
 
-- `filled.svg`, `filled-on-dark.svg` and `duotone.svg` carry the ribbon shading of [construction.md](construction.md), which has a band of fixed width along each covering edge. [MEMORY.md](MEMORY.md) rules that kind of shading out. `shaded.svg` and `shaded-green.svg` carry the natural shading. Which of them the reconstruction places is to be checked in Paper.
+No open threads yet.

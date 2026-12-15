@@ -22,7 +22,7 @@ export const TableOfContents = ({ headings }: TableOfContentsProps) => {
           href={`#${heading.id}`}
           aria-current={heading.id === activeId ? 'location' : undefined}
           className={cn(
-            '-ml-px border-l-2 py-[7px] pr-2 text-[13px] leading-[18px] transition-colors',
+            '-ml-px border-l-2 py-[7px] pr-2 text-small leading-5 transition-colors',
             heading.depth > 0 ? 'pl-6' : 'pl-[13px]',
             heading.id === activeId
               ? 'border-blue font-semibold text-ink'

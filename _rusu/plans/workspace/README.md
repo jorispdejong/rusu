@@ -26,4 +26,4 @@ No step of the workspace is open.
 
 # Open threads
 
-- Sizes, spacing and radii are written as values where they are used. They become tokens when the type scale of [tokens.md](../brand/tokens.md) lands.
+No open threads yet.

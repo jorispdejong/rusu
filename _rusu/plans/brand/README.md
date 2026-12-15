@@ -20,17 +20,17 @@ The logo and the brand system are designed in Paper, in the file that also holds
 
 The logo is a ribbon with four lobes, worked out in [logo/](logo/README.md). Scripts in `packages/brand/` draw every file of the logo that a design places.
 
-The palette, the typefaces, the voice and the graphic language are the brand system, in [system.md](system.md). The palette, the gradients and the typefaces are also files in `packages/brand/tokens/` that the website, the docs and the logo build from, in [tokens.md](tokens.md).
+The palette, the typefaces, the voice and the graphic language are the brand system, in [system.md](system.md). The palette, the gradients, the typefaces and the text sizes are also files in `packages/brand/tokens/` that the website, the docs and the logo build from, in [tokens.md](tokens.md).
 
 # Plans
 
 - [x] [logo/](logo/README.md) -> the four-lobed ribbon of Rusu, constructed so its variations, animations and explorations follow from it
 - [x] [system.md](system.md) -> the palette, type, voice and graphic language of Rusu
-- [x] [tokens.md](tokens.md) -> the colours, gradients and typefaces of the brand as files that code builds from
+- [x] [tokens.md](tokens.md) -> the colours, gradients, typefaces and text sizes of the brand as files that code builds from
 
 # Cursor
 
-No step of the brand is open. The type scale in [tokens.md](tokens.md) waits until code needs sizes.
+No step of the brand is open.
 
 # Open threads
 

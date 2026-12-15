@@ -18,7 +18,7 @@ export const NotFound = () => (
         <br />
         <Stress>The project does.</Stress>
       </h1>
-      <ArrowLink href='/' className='rounded-sm text-[16px] leading-[22px] font-bold transition-colors hover:text-blue'>
+      <ArrowLink href='/' className='rounded-sm text-body font-bold transition-colors hover:text-blue'>
         Back to the home page
       </ArrowLink>
     </div>

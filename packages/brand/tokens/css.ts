@@ -1,5 +1,5 @@
-import { COLOURS, DARK_COLOURS, GRADIENTS, TYPEFACES } from './tokens.ts';
-import type { Colour, Stop } from './tokens.ts';
+import { COLOURS, DARK_COLOURS, GRADIENTS, TEXT_SIZES, TYPEFACES } from './tokens.ts';
+import type { Colour, Stop, TextSize } from './tokens.ts';
 
 const GRADIENT_SPACE = 'in oklab';
 const GRADIENT_DIRECTION = '90deg';
@@ -29,6 +29,12 @@ function quoted(family: string): string {
   return `"${family}"`;
 }
 
+function textSize(name: string, { size, line, tracking }: TextSize): string[] {
+  const declarations = [`  --text-${name}: ${size}px;`, `  --text-${name}--line-height: calc(${line} / ${size});`];
+  if (tracking !== undefined) declarations.push(`  --text-${name}--letter-spacing: ${tracking}em;`);
+  return declarations;
+}
+
 export function css(): string {
   const colours = Object.entries(COLOURS).map(([name, value]) => `  --color-${name}: ${value};`);
   const gradients = Object.entries(GRADIENTS).flatMap(([name, stops]) => {
@@ -40,11 +46,13 @@ export function css(): string {
     ];
   });
   const typefaces = Object.entries(TYPEFACES).map(([role, face]) => `  --font-${role}: ${quoted(face.family)}, ${face.fallback};`);
+  const textSizes = Object.entries(TEXT_SIZES).flatMap(([name, textStyle]) => textSize(name, textStyle));
   return [
     ':root {',
     ...colours,
     ...gradients,
     ...typefaces,
+    ...textSizes,
     '}',
     `${DARK_SELECTOR} {`,
     ...darkColours(),
