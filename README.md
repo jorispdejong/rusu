@@ -10,7 +10,7 @@ The product is these folders.
 
 - [`engine/`](engine/) is the source of the engine. The engine is the part of Rusu that is the same in every project.
     - [`engine/docs/`](engine/docs/) holds the manuals. [`engine/docs/recursive-planning/INSTRUCTIONS.md`](engine/docs/recursive-planning/INSTRUCTIONS.md) is the manual every agent reads.
-    - [`engine/root/`](engine/root/) holds the files a project receives at its root: `AGENTS.md` and the session hooks of two agent tools.
+    - [`engine/root/`](engine/root/) holds the files a project receives at its root: `AGENTS.md`, the `CLAUDE.md` that imports it, the settings of Claude Code, and the ignore file of `_rusu/`.
 - [`cli/`](cli/) is the source of `rusu`, the binary that installs Rusu in a project and upgrades it. It also holds the commands of the engine, which bind plans to code and report drift.
 - [`library/`](library/) holds what a project can start from. [`library/index.toml`](library/index.toml) says when a project takes each template.
     - [`library/conventions/`](library/conventions/) holds templates. A template is a quick way to start one convention of a project.

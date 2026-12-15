@@ -23,7 +23,7 @@ The folder holds two kinds of knowledge.
 - **The engine** is the same in every project.
     - The manuals in `_rusu/docs/` say how to work.
     - The `rusu` commands do the mechanical work.
-    - The hooks run a command at the right moment.
+    - The git hook runs a command after every commit.
 - **The project instructions** say how this project wants its work done, for every user of the project. They are committed. `PROJECT.md` is read in every session. A convention covers one kind of work, and `PROJECT.md` says when to read it.
 - **The user instructions** say what is true for one user of this project, such as how that user wants an answer written or what is set up on their machine. `USER.md` is read in every session. What is worth detail is a file in `_rusu/user/`, and `USER.md` says when to read it. Both are ignored by git, so each user has their own, and the agents of another user never read them. A fresh clone has neither, and the first thing worth saving creates `USER.md`.
 
