@@ -17,12 +17,12 @@
     "apps/docs/src/visual/pages/how-rusu-works/installation/scene.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb"
   },
   "library.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/library/figures.ts": "06cf64ec8c8d617b7a60a9243fb4aeb9508f8a529d18fb9e5e8724146f3f3d7f",
-    "apps/docs/src/visual/pages/how-rusu-works/library/library-picture.tsx": "06cf64ec8c8d617b7a60a9243fb4aeb9508f8a529d18fb9e5e8724146f3f3d7f",
-    "apps/docs/src/visual/pages/how-rusu-works/library/outside-every-project.tsx": "06cf64ec8c8d617b7a60a9243fb4aeb9508f8a529d18fb9e5e8724146f3f3d7f",
-    "apps/docs/src/visual/pages/how-rusu-works/library/owned-by-the-project.tsx": "06cf64ec8c8d617b7a60a9243fb4aeb9508f8a529d18fb9e5e8724146f3f3d7f",
-    "apps/docs/src/visual/pages/how-rusu-works/library/scene.ts": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7",
-    "apps/docs/src/visual/pages/how-rusu-works/library/taking-a-template.tsx": "06cf64ec8c8d617b7a60a9243fb4aeb9508f8a529d18fb9e5e8724146f3f3d7f"
+    "apps/docs/src/visual/pages/how-rusu-works/library/figures.ts": "79db93a0a4b68ce98f96eec2e65886fba8cd9ebdff5297dd59a00af0a34f5446",
+    "apps/docs/src/visual/pages/how-rusu-works/library/library-picture.tsx": "79db93a0a4b68ce98f96eec2e65886fba8cd9ebdff5297dd59a00af0a34f5446",
+    "apps/docs/src/visual/pages/how-rusu-works/library/outside-every-project.tsx": "79db93a0a4b68ce98f96eec2e65886fba8cd9ebdff5297dd59a00af0a34f5446",
+    "apps/docs/src/visual/pages/how-rusu-works/library/owned-by-the-project.tsx": "79db93a0a4b68ce98f96eec2e65886fba8cd9ebdff5297dd59a00af0a34f5446",
+    "apps/docs/src/visual/pages/how-rusu-works/library/scene.ts": "79db93a0a4b68ce98f96eec2e65886fba8cd9ebdff5297dd59a00af0a34f5446",
+    "apps/docs/src/visual/pages/how-rusu-works/library/taking-a-template.tsx": "79db93a0a4b68ce98f96eec2e65886fba8cd9ebdff5297dd59a00af0a34f5446"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/how-rusu-works/added.tsx": "4b8815f22bb688d4e4e032377b8869d4a1e37c17284fa2632c4164fe5b1ddbc0",
