@@ -1,5 +1,7 @@
+import { FigureText } from '@/figure/figure-text';
 import { FileCard } from '@/figure/file-card';
 import { FolderCard } from '@/figure/folder-card';
+import { Part } from '@/figure/part';
 import { Place } from '@/figure/place';
 import { Pool } from '@/figure/pool';
 import { Added } from '@/visual/pages/how-rusu-works/added';
@@ -8,7 +10,7 @@ import { ExampleWork } from '@/visual/pages/how-rusu-works/example';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import { WorkChip } from '@/visual/pages/how-rusu-works/work-group';
 
-import { type LibraryScene, TEMPLATES } from './scene';
+import { type LibraryScene, PROMPTS, TEMPLATES } from './scene';
 
 export const INDEX_NAME = 'index.toml';
 export const OUTLINE_CORNER = 14;
@@ -76,6 +78,33 @@ export const Templates = ({ scene, steps, addedAt = NEVER }: TemplatesProps) => 
         steps={steps}
       />
     ))}
+  </Added>
+);
+
+interface PromptsProps {
+  scene: LibraryScene;
+  steps: number[];
+  addedAt?: number;
+}
+
+export const Prompts = ({ scene, steps, addedAt = NEVER }: PromptsProps) => (
+  <Added step={addedAt} box={scene.prompts.outline} corner={OUTLINE_CORNER}>
+    <OwnerOutline {...scene.prompts.outline} owner='user' label='prompts' steps={steps} />
+    {PROMPTS.map((prompt, index) => (
+      <WorkChip
+        key={prompt}
+        {...scene.prompts.chips[prompt]}
+        name={prompt}
+        owner='outside'
+        delay={150 + index * 90}
+        steps={steps}
+      />
+    ))}
+    <Part steps={steps}>
+      <FigureText {...scene.prompts.note} kind='note' delay={400}>
+        an install copies them into _rusu/prompts/
+      </FigureText>
+    </Part>
   </Added>
 );
 

@@ -5,27 +5,38 @@ import { Part } from '@/figure/part';
 import { RestRepeat } from '@/figure/rest-loop';
 import type { FigureStep } from '@/figure/step-rail';
 
-import { IndexCard, LibraryPlace, LibraryPools, OUTLINE_CORNER, ProjectSide, Templates } from './library-picture';
+import {
+  IndexCard,
+  LibraryPlace,
+  LibraryPools,
+  OUTLINE_CORNER,
+  ProjectSide,
+  Prompts,
+  Templates,
+} from './library-picture';
 import { LIBRARY_SCENES, type LibraryScene } from './scene';
 
 const LABEL =
-  'Outside every project. A project holds _rusu/ with PROJECT.md, and its conventions are still empty. The Rusu library stands outside the project, as part of Rusu, and belongs to no one project. It holds templates, a flat list with one template for each language, framework or tool, such as typescript-react, python-fastapi, supabase and playwright. Its index, index.toml, says when a project takes each template.';
+  'Outside every project. A project holds _rusu/ with PROJECT.md, and its conventions are still empty. The Rusu library stands outside the project, as part of Rusu, and belongs to no one project. It holds templates, a flat list with one template for each language, framework or tool, such as typescript-react, python-fastapi, supabase and playwright. Its index, index.toml, says when a project takes each template, and which other templates it adds to. The library also keeps prompts, such as cleanup and present-to-me, which an install copies into _rusu/prompts/ of the project.';
 
 const SUMMARY =
-  'the library stands outside every project, and holds templates with an index that says when each is taken';
+  'the library stands outside every project, and holds templates with an index that says when each is taken, and prompts';
 
 const STEPS: FigureStep[] = [
   { text: 'a project, whose conventions are still empty' },
   { text: 'the Rusu library stands outside every project' },
   { text: 'it holds templates, a flat list, one for each language, framework or tool' },
-  { text: 'its index says when a project takes each template' },
+  { text: 'its index says when a project takes each template, and what each adds to' },
+  { text: 'it also keeps prompts, which an install copies into the project' },
 ];
 
 const PROJECT_STEP = 1;
 const LIBRARY_STEP = 2;
 const TEMPLATES_STEP = 3;
 const INDEX_STEP = 4;
+const PROMPTS_STEP = 5;
 
+const NOTE_LINE = 18;
 const REST_SWEEP_MS = 5200;
 
 const drawingOf = (scene: LibraryScene) => (
@@ -39,7 +50,11 @@ const drawingOf = (scene: LibraryScene) => (
       <FigureText {...scene.indexNote} kind='note' delay={350}>
         when each is taken
       </FigureText>
+      <FigureText x={scene.indexNote.x} y={scene.indexNote.y + NOTE_LINE} kind='note' delay={550}>
+        and what each adds to
+      </FigureText>
     </Part>
+    <Prompts scene={scene} steps={[PROMPTS_STEP]} addedAt={PROMPTS_STEP} />
     <Part steps={[INDEX_STEP]}>
       <RestRepeat everyMs={REST_SWEEP_MS}>
         <ReadSweep {...scene.templates.outline} corner={OUTLINE_CORNER} delay={600} />

@@ -22,13 +22,14 @@ import {
   LibraryPools,
   OUTLINE_CORNER,
   ProjectSide,
+  Prompts,
   Templates,
   templateFile,
 } from './library-picture';
 import { LIBRARY_SCENES, type LibraryScene, TAKEN_STACK } from './scene';
 
 const LABEL =
-  'Taking a template. Agent a7f2 is about to write React in the website of the project, and no convention of the project names React. It runs rusu library list, which reads the index of the library and no template. typescript-react fits, and it adds to two more templates, typescript-best-practices and typescript-unit-tests. The agent asks the user whether to take the three, and the user answers yes. It runs rusu library show, which brings each template into the conventions of the project, at the version of Rusu the project holds. Each gets a line in PROJECT.md, and from then on the text is the project’s own.';
+  'Taking a template. Agent a7f2 is about to write React in the website of the project, and no convention of the project names React. It runs rusu library list, which reads the index of the library and no template. The index says typescript-react fits, and that it adds to two more templates, typescript-best-practices and typescript-unit-tests. The agent asks the user whether to take the three, and the user answers yes. It runs rusu library show, which brings each template into the conventions of the project, at the version of Rusu the project holds. Each gets a line in PROJECT.md, and from then on the text is the project’s own.';
 
 const SUMMARY =
   'an agent lists the library, asks the user, and writes the templates it takes into the conventions of the project';
@@ -36,7 +37,7 @@ const SUMMARY =
 const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'is about to write React in website/, and no convention names it' },
   { agent: 'a7f2', text: 'runs rusu library list, which reads the index and no template' },
-  { text: 'typescript-react fits, and it adds to two more templates' },
+  { text: 'the index says typescript-react fits, and that it adds to two more templates' },
   { agent: 'a7f2', text: 'asks the user whether to take the three, and the user answers yes' },
   { agent: 'a7f2', text: 'runs rusu library show, and each template comes in at the version the project holds' },
   { agent: 'a7f2', text: 'gives each a line in PROJECT.md, and the text is the project’s own' },
@@ -62,6 +63,7 @@ const CARD_CORNER = 13;
 const CHIP_CORNER = 9;
 const CARD_HEIGHT = 44;
 const TRAVEL_GAP_MS = 450;
+const FIT_READ_MS = 500;
 const CHECK_INSET = 18;
 const REST_READ_MS = 5200;
 
@@ -80,6 +82,7 @@ const drawingOf = (scene: LibraryScene) => {
       <ProjectSide scene={scene} steps={ALL_STEPS} />
       <LibraryPlace scene={scene} steps={ALL_STEPS} />
       <Templates scene={scene} steps={ALL_STEPS} />
+      <Prompts scene={scene} steps={ALL_STEPS} />
       <IndexCard scene={scene} steps={ALL_STEPS} />
       <Part steps={[LIST_STEP, FIT_STEP, ASK_STEP]} until={SHOW_STEP}>
         <CommandChip {...scene.command} command='rusu library list' />
@@ -95,12 +98,13 @@ const drawingOf = (scene: LibraryScene) => {
         <ReadSweep {...scene.index} width={fileWidth(INDEX_NAME)} height={CARD_HEIGHT} corner={CARD_CORNER} />
       </OnArrival>
       <OnStep at={[FIT_STEP]}>
+        <ReadSweep {...scene.index} width={fileWidth(INDEX_NAME)} height={CARD_HEIGHT} corner={CARD_CORNER} />
         {TAKEN_STACK.map((template, index) => (
           <ReadSweep
             key={template}
             {...chipBox(templates.chips[template], template)}
             corner={CHIP_CORNER}
-            delay={index * 400}
+            delay={FIT_READ_MS + index * 400}
           />
         ))}
       </OnStep>

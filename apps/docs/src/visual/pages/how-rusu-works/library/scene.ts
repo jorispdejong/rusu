@@ -17,6 +17,10 @@ export const TEMPLATES = [
 
 export type Template = (typeof TEMPLATES)[number];
 
+export const PROMPTS = ['cleanup', 'present-to-me'] as const;
+
+export type Prompt = (typeof PROMPTS)[number];
+
 export const TAKEN: Template = 'typescript-react';
 
 export const TAKEN_WITH: Template[] = ['typescript-unit-tests', 'typescript-best-practices'];
@@ -35,6 +39,7 @@ export type LibraryScene = {
   index: Point;
   indexNote: Point;
   templates: { outline: Box; chips: Record<Template, Point> };
+  prompts: { outline: Box; chips: Record<Prompt, Point>; note: Point };
   command: Point;
   user: Point;
   choice: Point;
@@ -44,7 +49,7 @@ export type LibraryScene = {
 
 const WIDE: LibraryScene = {
   width: 940,
-  height: 462,
+  height: 494,
   project: { x: 20, y: 14, width: 392, height: 434 },
   work: {
     groups: {
@@ -63,7 +68,7 @@ const WIDE: LibraryScene = {
       { x: 68, y: 376, width: 296 },
     ],
   },
-  library: { x: 548, y: 14, width: 372, height: 378 },
+  library: { x: 548, y: 14, width: 372, height: 466 },
   index: { x: 564, y: 58 },
   indexNote: { x: 711, y: 86 },
   templates: {
@@ -79,7 +84,12 @@ const WIDE: LibraryScene = {
       'python-fastapi': { x: 740, y: 264 },
     },
   },
-  command: { x: 564, y: 334 },
+  prompts: {
+    outline: { x: 564, y: 326, width: 348, height: 86 },
+    chips: { cleanup: { x: 576, y: 346 }, 'present-to-me': { x: 671, y: 346 } },
+    note: { x: 576, y: 398 },
+  },
+  command: { x: 564, y: 426 },
   user: { x: 480, y: 370 },
   choice: { x: 434, y: 292 },
   agent: {
@@ -98,7 +108,7 @@ const WIDE: LibraryScene = {
 
 const TALL: LibraryScene = {
   width: 360,
-  height: 860,
+  height: 956,
   project: { x: 6, y: 6, width: 348, height: 424 },
   work: {
     groups: {
@@ -117,7 +127,7 @@ const TALL: LibraryScene = {
       { x: 44, y: 362, width: 272 },
     ],
   },
-  library: { x: 6, y: 512, width: 348, height: 342 },
+  library: { x: 6, y: 512, width: 348, height: 438 },
   index: { x: 206, y: 524 },
   indexNote: { x: 206, y: 590 },
   templates: {
@@ -132,6 +142,11 @@ const TALL: LibraryScene = {
       'typescript-react': { x: 26, y: 758 },
       'python-fastapi': { x: 190, y: 758 },
     },
+  },
+  prompts: {
+    outline: { x: 14, y: 852, width: 332, height: 86 },
+    chips: { cleanup: { x: 26, y: 872 }, 'present-to-me': { x: 121, y: 872 } },
+    note: { x: 26, y: 924 },
   },
   command: { x: 22, y: 576 },
   user: { x: 300, y: 458 },

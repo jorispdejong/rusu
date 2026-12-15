@@ -29,11 +29,12 @@ type OwnedScene = {
   library: Box;
   template: SheetSpot;
   note: Point;
+  record: Point;
   agent: { from: Point; stand: Leg };
 };
 
 const LABEL =
-  'Owned by the project. typescript-react.md stands in the Rusu library and in the conventions of the project, with the same text. Agent e41b fits a rule of the project’s copy to this project: class names go through cn() in lib/ui. Later the template in the library changes, in a newer version of Rusu: no useMemo and no useCallback. The change never reaches the project. The project keeps its own text.';
+  'Owned by the project. typescript-react.md stands in the Rusu library and in the conventions of the project, with the same text. Agent e41b fits a rule of the project’s copy to this project: class names go through cn() in lib/ui. Later the template in the library changes, in a newer version of Rusu: no useMemo and no useCallback. The project keeps no record of the template, so the change never reaches it. The project keeps its own text.';
 
 const SUMMARY =
   'a template that is taken is the project’s own text, and a later change to the template never reaches it';
@@ -41,7 +42,9 @@ const SUMMARY =
 const STEPS: FigureStep[] = [
   { text: 'the template and the project’s copy hold the same text' },
   { agent: 'e41b', text: 'fits a rule of the project’s copy to this project' },
-  { text: 'the template changes in a newer version of Rusu, and the project keeps its own text' },
+  {
+    text: 'the template changes in a newer version of Rusu, and the project, with no record of it, keeps its own text',
+  },
 ];
 
 const SAME_STEP = 1;
@@ -79,6 +82,8 @@ const CHECK_DROP = 16;
 const REST_READ_MS = 5600;
 
 const PLACE_HEAD = 44;
+const PLACE_NAME_DROP = 34;
+const RECORD_INSET = 20;
 const FOLDER_HEAD = 52;
 const PAD = 16;
 const GAP = 24;
@@ -110,6 +115,7 @@ const wideScene = (): OwnedScene => {
     library: { x: 500, y: project.y, width: 420, height },
     template: { x: 536, y: own.y, width: 348 },
     note: { x: 884, y: own.y - 16 },
+    record: { x: project.x + project.width - RECORD_INSET, y: project.y + PLACE_NAME_DROP },
     agent: { from: { x: 470, y: 420 }, stand: { to: { x: 470, y: 284 }, tag: 'above' } },
   };
 };
@@ -137,6 +143,7 @@ const tallScene = (): OwnedScene => {
     library: { x: 6, y: libraryY, width: 348, height: libraryHeight },
     template,
     note: { x: 334, y: libraryY + 34 },
+    record: { x: project.x + project.width - RECORD_INSET, y: project.y + PLACE_NAME_DROP },
     agent: { from: { x: -40, y: 88 }, stand: { to: { x: 320, y: 86 }, tag: 'left' } },
   };
 };
@@ -181,6 +188,11 @@ const drawingOf = (scene: OwnedScene) => {
             a newer version
           </FigureText>
         </StepGate>
+      </Part>
+      <Part steps={[CHANGE_STEP]}>
+        <FigureText {...scene.record} kind='note' anchor='end' delay={900}>
+          keeps no record of the template
+        </FigureText>
       </Part>
       <OnArrival actor={AGENT} stop={AT_SHEET}>
         <WriteMark
