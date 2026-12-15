@@ -21,4 +21,4 @@ No cursor yet.
 
 # Open threads
 
-- Whether the hook scripts run on Windows, where the tests that run a hook script are not built.
+No open threads yet.
