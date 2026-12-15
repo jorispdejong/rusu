@@ -12,7 +12,7 @@ The root `package.json` names `apps/*` and `packages/*` as the workspaces. It pi
 
 Its `catalog` holds the version of every dependency that more than one package uses. A package names such a dependency as `catalog:`. So a version is raised in one place. The catalog holds TypeScript, React, Next.js, Tailwind with its PostCSS plugin, ESLint and the type packages.
 
-The root holds what runs over the whole workspace as its own dev dependencies: Turborepo, Prettier with its plugin that sorts imports, and Playwright.
+The root holds what runs over the whole repository as its own dev dependencies: Turborepo, Prettier with its plugin that sorts imports, Lefthook and Playwright. Its `prepare` script runs `lefthook install`, so `bun install` writes the pre-commit hook into the clone.
 
 ### The tasks
 
@@ -45,7 +45,7 @@ The root holds what runs over the whole workspace as its own dev dependencies: T
 
 `.prettierignore` limits Prettier to `apps/`, `packages/` and the setup files of the root. It leaves out `packages/brand`, Markdown, and generated folders. `.editorconfig` gives an editor the same indent.
 
-The commit hook runs Prettier over the staged files under `apps/` and `packages/`, through the staged rules in `_rusu/project.toml`. So committed code is always formatted, and a later format run changes no covered file.
+`lefthook.yml` at the root sets up the pre-commit hook of the repository. It runs Prettier over the staged files under `apps/` and `packages/`, and `rustfmt` over the staged `.rs` files under `cli/`, which takes its settings from `cli/rustfmt.toml`. It stages again what a formatter rewrote. So committed code is always formatted, and a later format run changes no covered file.
 
 ## Steps
 

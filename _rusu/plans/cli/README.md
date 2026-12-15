@@ -21,7 +21,7 @@ The cli is a surface. It owns what is particular to a command line: the crate, t
 - `rusu init` belongs to [install/first-install.md](../install/first-install.md).
 - `rusu library list` and `rusu library show` belong to [library/reach.md](../library/reach.md).
 - `rusu coverage`, `rusu boundary`, `rusu drift`, `rusu plans` and `rusu cleanup` belong to the plans of [recursive planning](../engine/recursive-planning/README.md).
-- `rusu hooks install` and `rusu hooks check` belong to [git/hooks.md](../engine/recursive-planning/git/hooks.md), and `rusu hooks format` to [staged-file-rules.md](../engine/project-instructions/staged-file-rules.md).
+- `rusu hooks install` and `rusu hooks check` belong to [git/hooks.md](../engine/recursive-planning/git/hooks.md).
 - `rusu self update` is particular to the binary and belongs to [self-update.md](self-update.md).
 
 # Plans

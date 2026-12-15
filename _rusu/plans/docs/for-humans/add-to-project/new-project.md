@@ -31,4 +31,4 @@ The stop stands in the middle of the story and not in a figure of its own, becau
 
 ## Open threads
 
-- Whether `rusu init` sets an entry file the project already holds aside for the agent to merge. The session-start hook copies `AGENTS.md` over `CLAUDE.md`, so a `CLAUDE.md` of the project's own is overwritten at the first session after an install.
+- Whether `rusu init` sets an `AGENTS.md` the project already holds aside for the agent to merge, and who merges it. A `CLAUDE.md` of the project's own keeps its lines and gains the import, as [first-install.md](../../../install/first-install.md) holds.

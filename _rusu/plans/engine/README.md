@@ -17,9 +17,9 @@ The engine is the fixed part of Rusu. It comes the same to every project. A proj
 
 The entry file sends an agent to each of the other parts. So an agent reaches the whole engine from the one file its tool loads.
 
-The source of the engine is the `engine/` folder at the repository root. It holds the manuals and a folder that mirrors the root of a project. That last folder is the source of the entry file and the hooks, because the agent tools look for them at the root.
+The source of the engine is the `engine/` folder at the repository root. It holds the manuals and a folder that mirrors the root of a project. That last folder is the source of the entry file with its import, the settings of an agent tool and the ignore file of `_rusu/`, because each has a fixed place in a project.
 
-An install places the manuals in a project as `_rusu/docs/`, and places the root files at the root. A project's own files sit outside that folder, so an install replaces it whole. The project manual, the conventions and the staged-file rules are such files. The commands the manuals call belong to the `rusu` binary, which lives outside every project, and [the cli](../cli/README.md) holds it.
+An install places the manuals in a project as `_rusu/docs/`, and places the root files at the root. A project's own files sit outside that folder, so an install replaces it whole. The project manual and the conventions are such files. The commands the manuals call belong to the `rusu` binary, which lives outside every project, and [the cli](../cli/README.md) holds it.
 
 A link or a path inside the engine is written for the installed position. So a link from `engine/` to the project manual or to the plan tree resolves only once the engine is installed. The folders of `engine/` mirror where their files land in a project, and not the parts of this plan tree, so an install and an upgrade copy them as they stand.
 
@@ -27,7 +27,7 @@ The manuals of recursive planning sit in `_rusu/docs/recursive-planning/`. The n
 
 # Plans
 
-- [x] [entry-files.md](entry-files.md) -> the entry file and the hooks that put an agent into the system
+- [x] [entry-files.md](entry-files.md) -> the entry file, its import and the setting that put an agent into the system
 - [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
 - [~] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
 - [x] [self-maintenance/](self-maintenance/README.md) -> how the instructions of a project stay true, and the manual on writing an instruction

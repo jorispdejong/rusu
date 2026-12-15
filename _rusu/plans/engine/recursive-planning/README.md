@@ -35,7 +35,7 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 - [x] [manuals.md](manuals.md) -> the agent manual and its linked manuals
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
 - [x] [entering-and-leaving.md](entering-and-leaving.md) -> the manuals for placing a request and for closing out
-- [x] [git/](git/README.md) -> what recursive planning needs from git, and the hooks that enforce part of it
+- [x] [git/](git/README.md) -> what recursive planning needs from git, and the git hook of the engine
 - [x] [cleanup/](cleanup/README.md) -> the cleanup passes, their ledger and the lint
 
 # Cursor

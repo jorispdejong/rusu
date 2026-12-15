@@ -8,12 +8,12 @@ Several agents share one working tree and one history. A stamp points at a commi
 
 Recursive planning needs a few rules from git, and the agent manual states them. Every other choice about git is the project's, and its project manual states it.
 
-Hooks enforce what a hook can. The pre-commit hook aborts a commit while a hook of the clone is stale, and it guards the index against another process. It also runs the staged-file rules of the project, which belong to [staged-file-rules.md](../../project-instructions/staged-file-rules.md). The post-commit hook refreshes the drift report and belongs to [drift.md](../drift.md).
+The engine brings one git hook, the post-commit hook. It refreshes the drift report, which belongs to [drift.md](../drift.md), and names a hook of the clone that is stale. The pre-commit hook belongs to the project.
 
 # Plans
 
 - [x] [rules.md](rules.md) -> what recursive planning needs from git, what a project chooses, and the merge manuals
-- [x] [hooks.md](hooks.md) -> the hook installer, the stale-hook check and the index guard of the pre-commit hook
+- [x] [hooks.md](hooks.md) -> the hook installer and the stale-hook check
 
 # Cursor
 

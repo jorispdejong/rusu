@@ -10,6 +10,8 @@ What the project manual holds once it is written belongs to [project-md.md](proj
 
 The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the prompt that sets it up. It holds the practices for working a plan as a section, which every project starts with. Its Checks and Conventions sections say the project has none.
 
+The Conventions section a project starts with also raises a formatter. When a language of the stack has a formatter and no commit runs it, the agent asks the user whether commits are formatted automatically. On a yes, the formatter runs in a pre-commit hook of the project, set up with a tool that fits the stack and installs the hook in each clone. The hook formats and stages only the files of its own commit, because other agents work in the same tree. The pre-commit hook belongs to the project, as [git/hooks.md](../recursive-planning/git/hooks.md) holds.
+
 A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
 
 A new project receives its starter files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. Another is the `USER.md` it starts with, which belongs to [user-instructions.md](../user-instructions.md). The last is the blank root plan, `plans/README.md` with its `plans/MEMORY.md`. None of them is part of the engine.

@@ -12,6 +12,8 @@ Where each kind of fact about a project lives belongs to [self-maintenance](self
 
 The user instructions hold what is true for one user of a project. They live inside the project and git ignores them, so each user has their own. A fact about the person, about the machine and about this user in this project share that one home.
 
+`_rusu/.gitignore` holds the two rules, `/USER.md` and `/user/`. It is a file of the engine, so an install places it with the rest. The rules live inside `_rusu/`, so the `.gitignore` of the project is never touched.
+
 ### `USER.md`
 
 `USER.md` sits beside `PROJECT.md` in `_rusu/`. It is to the user what `PROJECT.md` is to the project, "the summary and collection of all the things pertaining to the user instructions". What is worth detail "is in a separate folder, the same way that project.md points to conventions". That folder is `_rusu/user/`, and git ignores it too. `USER.md` holds one line per file in it, which names the moment to read the file. `AGENTS.md` sends every session to `USER.md`, beside the project manual and the manual of the plan folders.
@@ -20,7 +22,7 @@ The user instructions hold what is true for one user of a project. They live ins
 
 The test is whether a statement is true for another developer who clones the project. When it is, it belongs to the project.
 
-- **The project holds** its rules, its staged-file rules, its checks and its commands, such as the command that runs a script.
+- **The project holds** its rules, its checks and its commands, such as the command that runs a script.
 - **The user holds** their preferences in communication, what is set up on their machine, the outside tools they have access to, and their own values, such as a test account.
 
 `SELF_MAINTENANCE.md` states the two sides and what always holds between them, and [updates.md](self-maintenance/updates.md) owns that manual. The user said "the crux here is to define the world in which the agent lives as opposed to a path to follow". So the manual describes how the two relate, and an agent works out from that where a statement belongs.
@@ -53,6 +55,7 @@ Where a user instruction and a project instruction disagree, the user instructio
 
 - [x] The two sides and what holds between them, in `SELF_MAINTENANCE.md`
 - [x] The `USER.md` a project starts with
+- [x] The ignore file of `_rusu/` that keeps the user instructions out of git
 - [x] The line in `AGENTS.md` that sends every session to `USER.md`, and what an agent does when a need has no answer
 - [x] The templates of the library send a user's own value to the user instructions, with a pointer for a secret, and keep a project's value in the project manual
 

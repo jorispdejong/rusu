@@ -2,7 +2,7 @@
 
 ## What & why
 
-An agent starts a session knowing nothing of Rusu, and it reads only what its own tool loads. Each agent tool looks for its entry file and its hooks in a place of its own. So one tool can start a session inside the system while another starts outside it.
+An agent starts a session knowing nothing of Rusu, and it reads only what its own tool loads. Each agent tool looks for its entry file by a name of its own. So one tool can start a session inside the system while another starts outside it. A tool can also offer the agent a memory of its own, which stays on one machine where the next agent never sees it.
 
 ## Approach
 
@@ -13,12 +13,8 @@ An agent starts a session knowing nothing of Rusu, and it reads only what its ow
 - **Maintaining it** splits `_rusu/` in two. The agent keeps the plan folders true itself. Everything else says how to work in the project, and its maintenance is always delegated. The section names the moments at which the agent spawns a subagent for it. It also states that nothing is saved to the memory of the agent's own tool. [self-maintenance](self-maintenance/README.md) owns both rules.
 - **The rules an agent on any work can break** are stated in full. They are how a subagent is briefed and that a code file holds only code.
 
-A session-start hook copies `AGENTS.md` over `CLAUDE.md`. One of the agent tools reads `AGENTS.md` only when no `CLAUDE.md` exists. So `AGENTS.md` is the source, and the copy is never edited. `CLAUDE.md` is committed. When `AGENTS.md` is missing, the hook says so and names the file to fix.
+`CLAUDE.md` at the root holds one line, `@AGENTS.md`. Claude Code loads `CLAUDE.md`, and the line makes it load `AGENTS.md` too. Codex loads `AGENTS.md` itself. So `AGENTS.md` is the one file that holds the entry, and every tool reads the same text. A project may keep lines of its own in `CLAUDE.md` beside the import. How an install and an upgrade treat a `CLAUDE.md` the project already holds belongs to [first-install.md](../install/first-install.md) and [upgrade.md](../install/upgrade.md).
 
-A prompt hook tells the agent, before it writes code, to read the project manual and to follow its rules and conventions.
-
-Both hooks are stated once per agent tool, in `.claude/settings.json` and in `.codex/hooks.json`.
-
-`.claude/settings.json` also sets `autoMemoryEnabled` to false. That tool offers its own memory to the agent in every session, and the setting takes the offer away. The other tool keeps its memory off unless a user turns it on, so its files hold no such setting.
+`.claude/settings.json` sets `autoMemoryEnabled` to false and holds nothing else. Claude Code offers its own memory to the agent in every session, and the setting takes the offer away. Codex keeps its memory off unless a user turns it on, so only Claude Code needs the setting.
 
 The source of these files is the folder of the engine that mirrors the root of a project.

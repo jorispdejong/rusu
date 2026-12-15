@@ -41,6 +41,6 @@ Starting a process is the dominant cost on Windows, so the whole history is read
 
 ### The post-commit hook
 
-The post-commit hook runs `rusu drift check` from the repository root after every commit. It is detached, with its input and output closed, so the commit returns at once and the scan can neither hold it open nor fail it. It runs only when the repository holds `_rusu/plans/`. When `rusu` is not on the path, the hook says that drift is not checked, and the commit stands. It drops `GIT_DIR` and `GIT_WORK_TREE` first, so the scan answers for the repository of the commit.
+The post-commit hook runs `rusu drift check` from the repository root after every commit. It is detached, with its input and output closed, so the commit returns at once and the scan can neither hold it open nor fail it. It runs only when the repository holds `_rusu/plans/`. When `rusu` is not on the path, the hook says that drift is not checked, and the commit stands. It drops `GIT_DIR` and `GIT_WORK_TREE` first, so the scan answers for the repository of the commit. Before the scan it runs `rusu hooks check` and prints what that finds, as [git/hooks.md](git/hooks.md) holds, and the commit stands either way.
 
 The binary carries the source of the hook, and [git/hooks.md](git/hooks.md) owns how it is installed.

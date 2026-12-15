@@ -12,7 +12,7 @@ The page shows what has to be added and leaves how to the pages below it. The us
 
 The figure opens on a project without Rusu. The components then pop in one at a time, each with a short note that says what sets it apart.
 
-- **The engine** stands at the base of the project, with the front door, the manuals, the hooks, the prompts and the record: "the same in every project".
+- **The engine** stands at the base of the project, with the front door, the manuals, the git hook, the prompts and the record: "the same in every project".
 - **The project instructions** stand on it, with `PROJECT.md` and the conventions: "how this project wants its work done".
 - **The user instructions** stand on those, with `USER.md`: "for one user, kept out of git".
 - **The plan folders** stand on top: "one root plan, nothing under it yet".
@@ -25,11 +25,11 @@ The prose names each component in a line. It adds that the engine can be copied 
 
 ### Every file
 
-The figure opens on an empty project, and the files pop in by group, each in the place it has in the project. `_rusu/` stands as a folder card with `docs/`, `prompts/` and the record, and then the files that start blank: the two files of the root plan, `PROJECT.md` and `USER.md`. Outside the folder stand the seven other files: the front door and its copy, the settings of the two agent tools, the ignore file and the two git hooks. Each row has a note of a few words. `docs/` and `prompts/` are one row each, because their files are all copied the same way.
+The figure opens on an empty project, and the files pop in by group, each in the place it has in the project. `_rusu/` stands as a folder card with `docs/`, `prompts/`, its `.gitignore` and the record, and then the files that start blank: the two files of the root plan, `PROJECT.md` and `USER.md`. Outside the folder stand the four other files: the front door, `CLAUDE.md` with its one line, the settings of Claude Code and the git hook. Each row has a note of a few words. `docs/` and `prompts/` are one row each, because their files are all copied the same way.
 
-The figure ends on one dotted outline, "needs care", around the seven files outside `_rusu/`. That is its point: inside `_rusu/` only Rusu writes, and outside it a project can already have the file. At rest a band of light sweeps over the seven in turn.
+The figure ends on one dotted outline, "needs care", around the four files outside `_rusu/`. That is its point: inside `_rusu/` only Rusu writes, and outside it a project can already have the file. At rest a band of light sweeps over the four in turn.
 
-The prose says per file what goes wrong when it gets no care. How an install handles each one belongs to [first-install.md](../../../install/first-install.md).
+The prose says that the `.gitignore` of `_rusu/` keeps the user instructions out of git, so the one of the project stays as it is. It says per file outside `_rusu/` what goes wrong when it gets no care. How an install handles each one belongs to [first-install.md](../../../install/first-install.md).
 
 ## Steps
 

@@ -18,7 +18,7 @@ The binary knows where each part of the engine sits in a version. So a binary ol
 
 No command commits. The agent commits the swap and the record together, and the project's own rules on committing hold over that.
 
-No command installs the hooks either. An installed hook is a copy, so a hook of an older version calls what the upgrade removed, and every commit then fails. So the manual sends the agent to `rusu hooks install` after `rusu upgrade --finish`, and every other clone of the project runs it once too.
+No command installs the hook either. An installed hook is a copy, and a hook of an older version can call what the new version no longer holds. So the manual sends the agent to `rusu hooks install` after `rusu upgrade --finish`, and every other clone of the project runs it once too. That command also removes a pre-commit hook an older version wrote, as [git/hooks.md](../engine/recursive-planning/git/hooks.md) holds.
 
 ### What an upgrade covers
 
@@ -26,7 +26,9 @@ The engine folders are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the e
 
 Every version of the engine holds the manuals. A version may hold a scripts folder, and the versions whose tooling is in the binary hold none. An upgrade to such a version removes the files of the scripts folder the project holds.
 
-A root file is covered only when the source changed it between the two versions. The hook files hold a project's own keys beside the engine's entries, so compared whole they always differ. A root file the source left alone stays as the project holds it.
+A root file is covered only when the source changed it between the two versions. A settings file can hold a project's own keys beside the engine's, so compared whole it differs. `CLAUDE.md` can hold a project's own lines beside the import, and then it goes to the merge like any edited file. A `CLAUDE.md` that holds the same as the project's `AGENTS.md` counts as no edit. A root file the source left alone stays as the project holds it. A root file the source removed is a change like any other, so the swap removes it from a project that left it untouched.
+
+The swap never writes through a link. A file of the project that is a link is removed, and the incoming file is written in its place.
 
 Files that tools leave in the scripts folder, such as a virtual environment, are no part of the copy. An upgrade neither compares nor removes them.
 

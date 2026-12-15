@@ -14,7 +14,7 @@ The figures of a page below live in a folder under `src/visual/pages/for-humans/
 
 # Plans
 
-- [~] [engine/](engine/README.md) -> the part of Rusu that is the same in every project, with the manuals, the hooks and the commands below it
+- [~] [engine/](engine/README.md) -> the part of Rusu that is the same in every project, with the manuals, the git hook and the commands below it
 - [x] [plan-folders/](plan-folders/README.md) -> why the plan folders exist and what they are, with one plan close up below it
 - [~] [project-instructions/](project-instructions/README.md) -> how this project wants its work done, with the conventions below it
 - [~] [user-instructions.md](user-instructions.md) -> what holds for one user only, and the three kinds of instructions

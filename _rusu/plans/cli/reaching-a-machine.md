@@ -22,7 +22,7 @@ The newest release is reached through the address GitHub redirects to its latest
 
 `install.ps1` adds the folder to the `PATH` of the user when it is not there. `install.sh` edits no shell file. It prints the folder when the `PATH` lacks it.
 
-A machine that works on a project has `rusu` installed and on its `PATH`. Installing it is a small task, so nothing fetches a missing binary, neither the session-start hook nor any other moment. A git hook that finds no binary says so, as [git/hooks.md](../engine/recursive-planning/git/hooks.md) states.
+A machine that works on a project has `rusu` installed and on its `PATH`. Installing it is a small task, so nothing fetches a missing binary. A git hook that finds no binary says so, as [git/hooks.md](../engine/recursive-planning/git/hooks.md) states.
 
 ## Steps
 

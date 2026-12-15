@@ -22,12 +22,10 @@ The project manual is free in structure, and these things are fixed.
 
 An agent reaches that manual through self-maintenance. The entry file hands every update of `_rusu/` to a subagent, and `SELF_MAINTENANCE.md` sends the subagent to the manual before it edits the project manual. [updates.md](../self-maintenance/updates.md) owns that route.
 
-A value a command of `rusu` reads lives in `_rusu/project.toml` and never in the project manual. That file holds the staged-file rules, and [staged-file-rules.md](staged-file-rules.md) owns its format.
-
 The layout of the `_rusu/` folder is fixed, so the plan tree and the manuals folder are constants of the engine and not project values.
 
 ## Steps
 
-- [x] The project manual and the staged-file rules as the two homes of a project value
+- [x] The project manual as the home of what the project as a whole holds to
 - [x] The manual on writing the project manual
 - [x] The route that sends an agent to the manual on writing the project manual

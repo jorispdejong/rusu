@@ -23,6 +23,6 @@ An obvious place is taken and reported. An ambiguous place among known candidate
 
 ### Close-out
 
-`CLOSE_OUT.md` holds the commands and the failure cases of the leaving steps: committing by named path, stamping coverage last, confirming that no drift remains, and pushing the stamp with the commits it covers.
+`CLOSE_OUT.md` holds the commands and the failure cases of the leaving steps: committing by named path, which a pre-commit hook of the project can abort, stamping coverage last, confirming that no drift remains, and pushing the stamp with the commits it covers.
 
 It states no step the agent manual lacks.

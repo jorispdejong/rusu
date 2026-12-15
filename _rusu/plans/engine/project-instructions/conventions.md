@@ -17,7 +17,7 @@ A convention reaches an agent through [the project manual](project-md.md), in on
 
 The test is whether an agent that never opens the file does harm. When it does, the rule is stated in full. A rule behind a link is broken by every reader who skips the link.
 
-The lines are prose, and no tooling fires them. The prompt hook of [entry-files.md](../entry-files.md) sends the agent to them before it writes code.
+The lines are prose, and no tooling fires them. The entry file sends every session to the project manual, so the agent meets each line before the moment it names.
 
 The conventions are a living set. A part of the stack that arrives brings its conventions, and a part that leaves takes them out.
 
