@@ -40,8 +40,12 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 
 # Cursor
 
-No cursor yet.
+The open thread on when an agent asks the user directly is next.
 
 # Open threads
 
-No open threads yet.
+- When an agent asks the user directly, and when it asks through `QUESTIONS.md`. No one rule covers every question an agent has. These are the places that bear on it.
+    - The agent manual sends every plan question to `QUESTIONS.md`, and gives "confirm", "ask" and "raise" that one meaning in every manual. A request that has no place in the tree is asked directly.
+    - The Conventions section of the project manual, `UPGRADE.md` and `cleanup/CODE.md` each ask the user directly, the first two through the question tool.
+    - A need without an answer in the [user instructions](../user-instructions.md) is asked directly. `QUESTIONS.md` is committed, and such an answer belongs to one user.
+    - A user is not always there to answer a direct question, such as in an unattended run or for a subagent. What an agent does then is part of this thread.

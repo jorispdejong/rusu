@@ -4,7 +4,7 @@
 
 A project that is not this repository has no way to receive Rusu. A project that holds Rusu cannot tell whether a newer version exists. When one does, the project's copy of the engine may hold edits of its own, and overwriting that copy destroys them.
 
-A new project starts with files that no install places. They are the project manual it starts with, the setup manual and the blank root plan. [engine/project-instructions/project-setup.md](../engine/project-instructions/project-setup.md) says what the first two are.
+A new project starts with files that no install places. They are the project manual and the `USER.md` it starts with, the setup manual and the blank root plan. [engine/project-instructions/project-setup.md](../engine/project-instructions/project-setup.md) says what the project manual and the setup manual are, and [engine/user-instructions.md](../engine/user-instructions.md) says what `USER.md` is.
 
 ## Approach
 

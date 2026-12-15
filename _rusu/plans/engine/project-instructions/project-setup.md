@@ -12,7 +12,7 @@ The files a new project receives have their source in `starter-files/` at the re
 
 A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
 
-A new project receives two files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. The other is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project. It also says how to write the answers down. Neither file is part of the engine, because they exist only until a project is set up.
+A new project receives its starter files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. Another is the `USER.md` it starts with, which belongs to [user-instructions.md](../user-instructions.md). The last is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project. It also says how to write the answers down. None of them is part of the engine. `PROJECT_SETUP.md` exists only until the project is set up.
 
 ## Steps
 
@@ -21,4 +21,5 @@ A new project receives two files beside each other at the top of its `_rusu/` fo
 
 ## Open threads
 
+- Setting a user up at the start. The first session of a user without user instructions goes through what the project needs from that user, so later work is not interrupted. The agent has to find every need the project states. The `USER.md` a project starts with links to this setup once it exists. A need met later without an answer belongs to [user-instructions.md](../user-instructions.md).
 - The setup writes most of the project manual, so the setup manual has to send its agent to the manual on writing it.

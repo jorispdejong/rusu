@@ -6,7 +6,7 @@ A trace is the record of what the model was sent and what it sent back: the syst
 
 ## Connecting
 
-The SDK reads its credentials and the tracing project name from `LANGSMITH_*` environment variables. The [project manual](../PROJECT.md) names the env file that holds them and the project's tracing project. A script never handles the key itself. Credentials are never written into a manual, a plan or a script that is committed.
+The SDK reads its credentials and the tracing project name from `LANGSMITH_*` environment variables. The key and the tracing project are the user's own, and the [user instructions](../USER.md) name the env file that holds them. A script never handles the key itself. Credentials are never written into an instruction, a plan or a script.
 
 ```python
 import os
@@ -94,4 +94,4 @@ Not every tool call produces its own `tool` run. Those that do carry `inputs` (t
 
 - Query scripts are throwaway. Name them with the project's git-ignored prefix and delete them when done.
 - Runs load whole into memory, and agent runs are large. Slice and truncate rather than printing everything.
-- A subagent runs as its own trace. Follow it by its own `trace_id`, not the parent's. When the project tags every trace of one turn with a shared metadata key, `filter='and(eq(metadata_key, "<key>"), eq(metadata_value, "<value>"))'` with `is_root=True` lists the turn's own trace and every subagent's. The project manual names that key.
+- A subagent runs as its own trace. Follow it by its own `trace_id`, not the parent's. When the project tags every trace of one turn with a shared metadata key, `filter='and(eq(metadata_key, "<key>"), eq(metadata_value, "<value>"))'` with `is_root=True` lists the turn's own trace and every subagent's. The [project manual](../PROJECT.md) names that key.

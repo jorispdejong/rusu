@@ -40,7 +40,7 @@ There is no central config module to import. Production code reads `process.env.
 - **A different env file:** pass it explicitly with the runtime's env-file flag.
 - **A workspace package root usually has no `.env`.** Pure-logic code there needs none. If such a script does need env, load the file you want explicitly.
 
-Which test user to run against and how to authenticate as them belong in the project manual.
+The test user to run against is the user's own. The [user instructions](../USER.md) say which one it is, and name the file and the variables that hold its login. How a script authenticates as a test user is in the project manual.
 
 ## What a script can and cannot reach
 

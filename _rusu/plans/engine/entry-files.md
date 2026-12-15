@@ -9,7 +9,7 @@ An agent starts a session knowing nothing of Rusu, and it reads only what its ow
 `AGENTS.md` at the root is the entry file. It is the same in every project, so it holds only what is true of Rusu in any project. It speaks to the agent that reads it.
 
 - **It opens on what Rusu is to that agent.** The agent is both the user of `_rusu/` and its maintainer.
-- **Using it** sends every session to the project manual and to the agent manual.
+- **Using it** sends every session to the project manual, to the agent manual and to `USER.md`. It states that `USER.md` holds over the project for its user, and what an agent does when the project needs an answer `USER.md` lacks. `USER.md` can be absent, so the rule is here and not in that file. [user-instructions.md](user-instructions.md) owns both rules.
 - **Maintaining it** splits `_rusu/` in two. The agent keeps the plan folders true itself. Everything else says how to work in the project, and its maintenance is always delegated. The section names the moments at which the agent spawns a subagent for it. It also states that nothing is saved to the memory of the agent's own tool. [self-maintenance](self-maintenance/README.md) owns both rules.
 - **The rules an agent on any work can break** are stated in full. They are how a subagent is briefed and that a code file holds only code.
 

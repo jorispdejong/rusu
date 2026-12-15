@@ -2,13 +2,13 @@
 
 Unit tests and database read-backs cannot observe runtime behavior. Async fetches, render loops, navigation and what actually paints are visible only in a running browser. A headless browser observes them. This manual is the generic recipe: start the app, sign in past the auth wall, and drive any authenticated surface. Driving notes that belong to one feature live with that feature's plan.
 
-The project's own values live in the [project manual](../PROJECT.md): the dev server commands, the env file that holds the test account, the sign-in route and the git-ignored prefixes for throwaway files.
+The project's own values live in the [project manual](../PROJECT.md): the dev server commands, the sign-in route and the git-ignored prefixes for throwaway files.
 
 ## What is already in place
 
 - Playwright is a dev dependency of the web app. You do not install the package.
 - The browser binary lives in a shared per-machine cache, not in `node_modules`. Confirm a `chromium-*` folder is present in that cache. If it is absent, install it once with `playwright install chromium` through the project's package runner.
-- The test account's credentials live in an env file that git ignores. The project manual names that file and its variables. Never inline credentials. Credentials are never written into a manual, a plan or a script that is committed.
+- The test account is the user's own. The [user instructions](../USER.md) say which account it is, and name the file and the variables that hold its login. Git ignores that file, and it is an env file unless they name another. Never inline credentials. Credentials are never written into an instruction, a plan or a script.
 
 ## Start the app on ports you choose
 
@@ -66,7 +66,7 @@ await page.fill("#password", process.env.TEST_USER_PASSWORD);
 await Promise.all([page.waitForURL((u) => !u.pathname.startsWith("/sign-in"), { timeout: 30000 }), page.click('button[type="submit"]')]);
 ```
 
-Read the field selectors from the project's sign-in form. The project manual names which test account to sign in as. Before a driver sends a live request that acts on the account, read the signed-in identity from the browser context and assert it is the expected test account.
+Read the field selectors from the project's sign-in form. The user instructions name which test account to sign in as. Before a driver sends a live request that acts on the account, read the signed-in identity from the browser context and assert it is the expected test account.
 
 ## Make your own fixture instead of borrowing one
 

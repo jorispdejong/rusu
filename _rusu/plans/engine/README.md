@@ -29,11 +29,11 @@ A link or a path inside the engine is written for the installed position.
 - [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
 - [~] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
 - [x] [self-maintenance/](self-maintenance/README.md) -> how the instructions of a project stay true, and the manual on writing an instruction
-- [ ] [user-instructions.md](user-instructions.md) -> what holds for one user only, kept out of git
+- [~] [user-instructions.md](user-instructions.md) -> what holds for one user only, kept out of git
 
 # Cursor
 
-Inside [project-instructions/](project-instructions/README.md), the setup of a new project is next, with its setup manual. [user-instructions.md](user-instructions.md) waits on a design.
+Inside [project-instructions/](project-instructions/README.md), the setup of a new project is next, with its setup manual. [user-instructions.md](user-instructions.md) waits on one open thread. When an agent asks the user directly is an open thread of [recursive-planning/](recursive-planning/README.md).
 
 # Open threads
 
