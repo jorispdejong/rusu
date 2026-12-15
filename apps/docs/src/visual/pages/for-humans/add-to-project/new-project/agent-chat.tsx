@@ -18,7 +18,7 @@ export type ChatEntry =
   | { kind: 'user'; lines: string[]; step: number }
   | { kind: 'agent'; lines: string[]; step: number }
   | { kind: 'work'; text: string; step: number }
-  | { kind: 'command'; command: string; step: number };
+  | { kind: 'command'; verb: string; name: string; step: number };
 
 export type ChatLayout = { box: Box; gap: number; earlierRoom?: number };
 
@@ -35,7 +35,6 @@ const BUBBLE_SLACK = 8;
 const WORK_HEIGHT = 26;
 const WORK_TEXT_INSET = 30;
 const COMMAND_HEIGHT = 30;
-const COMMAND_VERB = 'Running';
 const COMMAND_SIZE = 13.5;
 const COMMAND_PAD = 10;
 const COMMAND_BASELINE = 20;
@@ -53,7 +52,7 @@ const entryHeight = (entry: ChatEntry): number => {
   return entry.lines.length * LEADING + BUBBLE_PAD_Y * 2;
 };
 
-const commandWidth = (command: string): number => Math.round(monoWidth(command, COMMAND_SIZE) + COMMAND_PAD * 2);
+const commandWidth = (name: string): number => Math.round(monoWidth(name, COMMAND_SIZE) + COMMAND_PAD * 2);
 
 const bubbleWidth = (lines: string[]): number =>
   Math.round(Math.max(...lines.map(line => textWidth(line, TEXT_SIZE))) + BUBBLE_PAD_X * 2 + BUBBLE_SLACK);
@@ -66,7 +65,7 @@ export const chatEntryBox = ({ box, gap, earlierRoom = 0 }: ChatLayout, entries:
   const left = { x: box.x + INSET, y: box.y + HEAD + earlierRoom + heightOf(entries.slice(0, index), gap) };
   const height = entryHeight(entry);
   if (entry.kind === 'work') return { ...left, width: box.width - INSET * 2, height };
-  if (entry.kind === 'command') return { ...left, width: COMMAND_INSET + commandWidth(entry.command), height };
+  if (entry.kind === 'command') return { ...left, width: COMMAND_INSET + commandWidth(entry.name), height };
   const width = bubbleWidth(entry.lines);
   if (entry.kind === 'agent') return { ...left, width, height };
   return { ...left, x: box.x + box.width - USER_ROOM - width, width, height };
@@ -146,16 +145,16 @@ const WorkLine = ({ box, text, step }: { box: Box; text: string; step: number })
   </g>
 );
 
-const CommandLine = ({ box, command, step }: { box: Box; command: string; step: number }) => (
+const CommandLine = ({ box, verb, name, step }: { box: Box; verb: string; name: string; step: number }) => (
   <g className={APPEAR} style={at(150)}>
     <WorkState box={box} step={step} />
     <FigureText x={box.x + WORK_TEXT_INSET} y={box.y + COMMAND_BASELINE}>
-      {COMMAND_VERB}
+      {verb}
     </FigureText>
     <rect
       x={box.x + COMMAND_INSET}
       y={box.y}
-      width={commandWidth(command)}
+      width={commandWidth(name)}
       height={box.height}
       rx='9'
       strokeWidth='1.2'
@@ -167,7 +166,7 @@ const CommandLine = ({ box, command, step }: { box: Box; command: string; step: 
       className='fill-ink font-code font-medium'
       style={{ fontSize: COMMAND_SIZE }}
     >
-      {command}
+      {name}
     </text>
   </g>
 );
@@ -177,7 +176,7 @@ const Entry = ({ entry, box, isEarlier = false }: { entry: ChatEntry; box: Box; 
   if (entry.kind === 'user') return <UserBubble box={box} lines={entry.lines} isSent={isEarlier} />;
   if (entry.kind === 'agent') return <AgentBubble box={box} lines={entry.lines} />;
   if (entry.kind === 'work') return <WorkLine box={box} text={entry.text} step={step} />;
-  return <CommandLine box={box} command={entry.command} step={step} />;
+  return <CommandLine box={box} verb={entry.verb} name={entry.name} step={step} />;
 };
 
 interface AgentChatProps {
@@ -207,7 +206,9 @@ export const EarlierChat = ({ layout, entries, scrollsAt }: EarlierChatProps) =>
   const fadeId = useId();
   const { box, gap, earlierRoom } = layout;
   const top = box.y + FADE_TOP;
-  const hidden = heightOf(entries, gap) - earlierRoom;
+  const height = heightOf(entries, gap);
+  const hidden = height - earlierRoom;
+  const shownFirst = Math.min(height, box.height - HEAD);
   const scrolled = { box: { ...box, y: box.y - hidden }, gap };
 
   return (
@@ -222,7 +223,7 @@ export const EarlierChat = ({ layout, entries, scrollsAt }: EarlierChatProps) =>
         </mask>
       </defs>
       <g mask={`url(#${maskId})`} className={FADE} style={at(100)}>
-        <ScrolledUp from={scrollsAt} distance={hidden}>
+        <ScrolledUp from={scrollsAt} distance={shownFirst - earlierRoom}>
           {entries.map((entry, index) => (
             <Entry key={index} entry={entry} box={chatEntryBox(scrolled, entries, index)} isEarlier />
           ))}

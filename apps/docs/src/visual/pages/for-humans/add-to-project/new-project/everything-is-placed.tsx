@@ -19,8 +19,20 @@ import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Box, type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
-import { AgentChat, type ChatEntry, type ChatLayout, EarlierChat, besideEntry, chatEntryBox } from './agent-chat';
+import { AgentChat, type ChatLayout, EarlierChat, besideEntry, chatEntryBox } from './agent-chat';
 import { FIRST_MESSAGE } from './first-message';
+import { CONFLICT_STEP, COPY_STEP, FINISH_STEP, PLACING_CHAT, PROJECT_STEP, SETTLE_STEP } from './placing-chat';
+import {
+  COPIED,
+  EXISTING,
+  type FilesLayout,
+  PROJECT,
+  RECORD,
+  RUSU,
+  TALL_FILES,
+  TEMPLATES,
+  WIDE_FILES,
+} from './project-files';
 
 type PlacedFile = { name: string; owner: 'engine' | 'project' | 'user'; row: Row };
 
@@ -28,13 +40,8 @@ type Layout = {
   width: number;
   height: number;
   chat: ChatLayout & { earlierRoom: number };
-  project: Box;
-  existing: Row;
-  rusu: Box;
-  copied: Row[];
-  record: Row;
+  files: FilesLayout;
   install: { outline: Box; rows: Row[] };
-  templates: { outline: Box; rows: Row[] };
   agent: { atInstall: Point; atExisting: Point; atTemplates: Point };
 };
 
@@ -53,21 +60,6 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'tells the user that every file is there' },
 ];
 
-const PROJECT_STEP = 1;
-const COPY_STEP = 2;
-const CONFLICT_STEP = 3;
-const ASK_STEP = 4;
-const SETTLE_STEP = 5;
-const FINISH_STEP = 6;
-const DONE_STEP = 7;
-
-const CHAT: ChatEntry[] = [
-  { kind: 'command', command: 'rusu init', step: COPY_STEP },
-  { kind: 'agent', lines: ['You already have a CLAUDE.md.', 'Can I add one line to it?'], step: ASK_STEP },
-  { kind: 'user', lines: ['Yes, go ahead'], step: SETTLE_STEP },
-  { kind: 'command', command: 'rusu init --finish', step: FINISH_STEP },
-  { kind: 'work', text: 'Every file is in place', step: DONE_STEP },
-];
 const INIT_ENTRY = 0;
 const QUESTION_ENTRY = 1;
 const FINISH_ENTRY = 3;
@@ -82,17 +74,7 @@ const AT_FINISH = 4;
 const AT_TEMPLATES = 5;
 const STEP_STOPS = [ABSENT, AT_INIT, AT_INSTALL, AT_QUESTION, AT_EXISTING, AT_FINISH, AT_TEMPLATES];
 
-const EXISTING = 'CLAUDE.md';
 const INSTALL = '.install/';
-
-const COPIED: { name: string; owner: 'engine' }[] = [
-  { name: 'AGENTS.md', owner: 'engine' },
-  { name: '.claude/settings.json', owner: 'engine' },
-  { name: '.git/hooks/post-commit', owner: 'engine' },
-  { name: 'docs/', owner: 'engine' },
-  { name: 'prompts/', owner: 'engine' },
-  { name: '.gitignore', owner: 'engine' },
-];
 
 const CONFLICT: { name: string; owner: 'engine' | 'project' }[] = [
   { name: 'rusu/CLAUDE.md', owner: 'engine' },
@@ -102,13 +84,6 @@ const CONFLICT: { name: string; owner: 'engine' | 'project' }[] = [
 const NEEDED = 0;
 const BACKUP = 1;
 
-const TEMPLATES: { name: string; owner: 'project' | 'user' }[] = [
-  { name: 'PROJECT.md', owner: 'project' },
-  { name: 'USER.md', owner: 'user' },
-  { name: 'plans/README.md', owner: 'project' },
-  { name: 'plans/MEMORY.md', owner: 'project' },
-];
-
 const COPY_STAGGER_MS = 160;
 const TEMPLATES_AFTER_MS = 700;
 
@@ -116,18 +91,6 @@ const WIDE: Layout = {
   width: 940,
   height: 456,
   chat: { box: { x: 20, y: 14, width: 310, height: 428 }, gap: 16, earlierRoom: 108 },
-  project: { x: 370, y: 14, width: 550, height: 428 },
-  existing: { x: 650, y: 108, width: 180 },
-  rusu: { x: 390, y: 166, width: 510, height: 258 },
-  copied: [
-    { x: 650, y: 64, width: 180 },
-    { x: 390, y: 64, width: 240 },
-    { x: 390, y: 108, width: 240 },
-    { x: 408, y: 216, width: 130 },
-    { x: 408, y: 262, width: 130 },
-    { x: 408, y: 308, width: 130 },
-  ],
-  record: { x: 408, y: 354, width: 130 },
   install: {
     outline: { x: 556, y: 226, width: 326, height: 164 },
     rows: [
@@ -135,15 +98,7 @@ const WIDE: Layout = {
       { x: 576, y: 324, width: 230 },
     ],
   },
-  templates: {
-    outline: { x: 556, y: 226, width: 326, height: 164 },
-    rows: [
-      { x: 568, y: 258, width: 146 },
-      { x: 724, y: 258, width: 146 },
-      { x: 568, y: 316, width: 146 },
-      { x: 724, y: 316, width: 146 },
-    ],
-  },
+  files: WIDE_FILES,
   agent: {
     atInstall: { x: 844, y: 288 },
     atExisting: { x: 858, y: 126 },
@@ -155,18 +110,6 @@ const TALL: Layout = {
   width: 360,
   height: 1086,
   chat: { box: { x: 6, y: 6, width: 348, height: 404 }, gap: 12, earlierRoom: 100 },
-  project: { x: 6, y: 422, width: 348, height: 656 },
-  existing: { x: 22, y: 518, width: 130 },
-  rusu: { x: 22, y: 662, width: 316, height: 400 },
-  copied: [
-    { x: 22, y: 474, width: 130 },
-    { x: 22, y: 562, width: 240 },
-    { x: 22, y: 606, width: 240 },
-    { x: 38, y: 710, width: 138 },
-    { x: 184, y: 710, width: 138 },
-    { x: 38, y: 756, width: 138 },
-  ],
-  record: { x: 184, y: 756, width: 138 },
   install: {
     outline: { x: 34, y: 822, width: 292, height: 220 },
     rows: [
@@ -174,15 +117,7 @@ const TALL: Layout = {
       { x: 48, y: 922, width: 206 },
     ],
   },
-  templates: {
-    outline: { x: 34, y: 822, width: 292, height: 220 },
-    rows: [
-      { x: 48, y: 844, width: 264 },
-      { x: 48, y: 892, width: 264 },
-      { x: 48, y: 940, width: 264 },
-      { x: 48, y: 988, width: 264 },
-    ],
-  },
+  files: TALL_FILES,
   agent: {
     atInstall: { x: 290, y: 880 },
     atExisting: { x: 180, y: 536 },
@@ -190,7 +125,7 @@ const TALL: Layout = {
   },
 };
 
-const entryBox = (layout: Layout, entry: number): Box => chatEntryBox(layout.chat, CHAT, entry);
+const entryBox = (layout: Layout, entry: number): Box => chatEntryBox(layout.chat, PLACING_CHAT, entry);
 
 const agentRoute = (layout: Layout): Route => {
   const beside = (entry: number): Point => besideEntry(entryBox(layout, entry));
@@ -211,7 +146,7 @@ const agentRoute = (layout: Layout): Route => {
 };
 
 const copiedFiles = (layout: Layout): PlacedFile[] =>
-  COPIED.map((file, index) => ({ ...file, row: layout.copied[index]! }));
+  COPIED.map((file, index) => ({ ...file, row: layout.files.copied[index]! }));
 
 const CopiedFiles = ({ layout }: { layout: Layout }) => {
   const chip = entryBox(layout, INIT_ENTRY);
@@ -259,7 +194,7 @@ const Conflict = ({ layout }: { layout: Layout['install'] }) => (
 const Templates = ({ layout }: { layout: Layout }) => (
   <>
     <OwnerOutline
-      {...layout.templates.outline}
+      {...layout.files.templates.outline}
       owner='project'
       label='templates'
       delay={TEMPLATES_AFTER_MS}
@@ -268,29 +203,29 @@ const Templates = ({ layout }: { layout: Layout }) => (
     {TEMPLATES.map(({ name, owner }, index) => (
       <Block
         key={name}
-        {...layout.templates.rows[index]!}
+        {...layout.files.templates.rows[index]!}
         name={name}
         owner={owner}
         delay={TEMPLATES_AFTER_MS + 200 + index * 140}
         steps={[FINISH_STEP]}
       />
     ))}
-    <Block {...layout.record} name='rusu.toml' owner='engine' delay={TRAVEL_MS + 500} steps={[FINISH_STEP]} />
+    <Block {...layout.files.record} name={RECORD} owner='engine' delay={TRAVEL_MS + 500} steps={[FINISH_STEP]} />
   </>
 );
 
 const drawingOf = (layout: Layout) => {
-  const existing = blockBox(layout.existing);
+  const existing = blockBox(layout.files.existing);
 
   return (
     <>
       <Pool cx={layout.chat.box.x + 150} cy={layout.chat.box.y + 160} r={210} colour='mint' />
-      <Pool cx={layout.project.x + 280} cy={layout.project.y + 200} r={270} colour='cyan' />
-      <AgentChat layout={layout.chat} entries={CHAT} />
+      <Pool cx={layout.files.project.x + 280} cy={layout.files.project.y + 200} r={270} colour='cyan' />
+      <AgentChat layout={layout.chat} entries={PLACING_CHAT} />
       <EarlierChat layout={layout.chat} entries={FIRST_MESSAGE} scrollsAt={COPY_STEP} />
-      <Place {...layout.project} name='my-project' delay={100} steps={[PROJECT_STEP]} />
-      <Block {...layout.existing} name={EXISTING} owner='project' delay={400} steps={[PROJECT_STEP]} />
-      <FolderCard {...layout.rusu} name='_rusu/' delay={500} steps={[COPY_STEP]} />
+      <Place {...layout.files.project} name={PROJECT} delay={100} steps={[PROJECT_STEP]} />
+      <Block {...layout.files.existing} name={EXISTING} owner='project' delay={400} steps={[PROJECT_STEP]} />
+      <FolderCard {...layout.files.rusu} name={RUSU} delay={500} steps={[COPY_STEP]} />
       <CopiedFiles layout={layout} />
       <Conflict layout={layout.install} />
       <Templates layout={layout} />
@@ -313,7 +248,7 @@ const drawingOf = (layout: Layout) => {
         <Flash {...entryBox(layout, FINISH_ENTRY)} corner={14} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_TEMPLATES}>
-        {layout.templates.rows.map((row, index) => (
+        {layout.files.templates.rows.map((row, index) => (
           <ReadSweep key={TEMPLATES[index]!.name} {...blockBox(row)} corner={BLOCK_CORNER} delay={index * 250} />
         ))}
       </OnArrival>
