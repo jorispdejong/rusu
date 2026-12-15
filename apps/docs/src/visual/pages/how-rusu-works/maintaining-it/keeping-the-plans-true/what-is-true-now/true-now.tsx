@@ -15,6 +15,7 @@ import { type Box, blockBox } from '@/visual/pages/how-rusu-works/parts';
 import { PlanFoldersTree, type TreeLayout, treeIn } from './plan-folders-tree';
 import { type PlanLine, lineSpot, lineWidth, planSheetHeight } from './plan-line-layout';
 import { PlanSheet } from './plan-lines';
+import { ReasonNote } from './reason-note';
 
 const LABEL =
   'A plan states what is true now. Beside the plan folders, with their tree of plans, refunds.md stands open. It says that refunds were moved to store credit last week, which tells what happened to refunds and not what they are. The timeless present applies to it: a plan states what is true now, never what happened to it. The sentence is struck and rewritten as a state: refunds go to store credit. An agent that arrives later knows nothing, reads every sentence as true now, and can trust this one. Agent after agent arrives and reads it.';
@@ -37,6 +38,7 @@ const READ_STOP = 0;
 const STEP_STOPS = STEPS.map((_, index) => (index + 1 === READ_STEP ? READ_STOP : ABSENT));
 
 const TRUE_LINE = 'refunds go to store credit';
+const MISREAD = 'a later agent reads it as true now';
 
 const LINES: PlanLine[] = [
   { text: 'Approach', look: 'heading' },
@@ -57,6 +59,7 @@ type Layout = {
   idea: { x: number; y: number; width: number };
   link: { from: Point; to: Point; via?: Point };
   rule: { from: Point; to: Point; via?: Point };
+  misread: Point;
   route: Route;
   pools: { mint: Point; cyan: Point };
 };
@@ -73,6 +76,7 @@ const WIDE: Layout = {
   idea: { x: 758, y: 58, width: 168 },
   link: { from: { x: 310, y: 202 }, to: { x: 384, y: 178 }, via: { x: 350, y: 200 } },
   rule: { from: { x: 842, y: 94 }, to: { x: 724, y: 127 }, via: { x: 842, y: 127 } },
+  misread: { x: 554, y: 238 },
   route: {
     from: { x: 640, y: 330 },
     legs: [{ to: { x: 560, y: 236 }, via: { x: 640, y: 270 }, tag: 'right' }],
@@ -92,6 +96,7 @@ const TALL: Layout = {
   idea: { x: 14, y: 236, width: 168 },
   link: { from: { x: 286, y: 214 }, to: { x: 286, y: 304 }, via: { x: 300, y: 260 } },
   rule: { from: { x: 182, y: 254 }, to: { x: 214, y: 304 }, via: { x: 214, y: 256 } },
+  misread: { x: 180, y: 520 },
   route: {
     from: { x: 260, y: 640 },
     legs: [{ to: { x: 180, y: 518 }, via: { x: 260, y: 560 }, tag: 'right' }],
@@ -117,6 +122,7 @@ const drawingOf = (layout: Layout) => {
       <PlanFoldersTree layout={layout.tree} steps={[OPEN_STEP]} />
       <Flow {...layout.link} owner='project' width={1.5} delay={500} steps={[OPEN_STEP]} />
       <PlanSheet {...sheet} name='refunds.md' lines={LINES} delay={300} steps={[OPEN_STEP]} />
+      <ReasonNote at={layout.misread} step={OPEN_STEP} text={MISREAD} />
       <Added step={IDEA_STEP} box={blockBox(layout.idea)} corner={10}>
         <Block {...layout.idea} name='timeless present' owner='engine' nameKind='thing' steps={[IDEA_STEP]} />
       </Added>

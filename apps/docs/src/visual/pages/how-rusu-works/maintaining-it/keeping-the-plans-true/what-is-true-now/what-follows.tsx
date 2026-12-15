@@ -15,6 +15,7 @@ import { type Box, blockBox } from '@/visual/pages/how-rusu-works/parts';
 import { PlanFoldersTree, type TreeLayout, treeIn } from './plan-folders-tree';
 import { type PlanLine, planSheetHeight } from './plan-line-layout';
 import { PlanSheet } from './plan-lines';
+import { ReasonNote } from './reason-note';
 
 const LABEL =
   'What follows from it. Beside the plan folders, refunds.md stands open, written over many sessions, and above the rules stands the one idea: a plan states what is true now. The rules of writing follow from it, one at a time, each striking a sentence of refunds.md. No history of the work: verified in the last session goes, because the next agent never saw that session. No dates: credit lasts a year, since 3 March, loses its date, because a date is stale the moment the next change lands. The marker is the only status: store credit is done and tested goes, and the marker [x] speaks. Only what is there: there is no refund limit yet goes, because it says nothing about what the plan is. No list of files: this plan covers refund.ts goes, because a reader sees the files already. What is deleted leaves no trace: the done step to remove refunds to the card goes, and with it every mention of the card. An agent arrives and reads refunds.md, and every sentence it reads is true now.';
@@ -42,12 +43,12 @@ const TRACE_STEP = 7;
 const READ_STEP = 8;
 
 const RULES = [
-  { step: HISTORY_STEP, name: 'no history' },
-  { step: DATES_STEP, name: 'no dates' },
-  { step: STATUS_STEP, name: 'the marker speaks' },
-  { step: ABSENCE_STEP, name: 'only what is there' },
-  { step: FILES_STEP, name: 'no file list' },
-  { step: TRACE_STEP, name: 'no trace' },
+  { step: HISTORY_STEP, name: 'no history', reason: 'the next agent never saw that session' },
+  { step: DATES_STEP, name: 'no dates', reason: 'a date is stale at the next change' },
+  { step: STATUS_STEP, name: 'the marker speaks', reason: 'the marker already says it is done' },
+  { step: ABSENCE_STEP, name: 'only what is there', reason: 'what is not there tells nothing' },
+  { step: FILES_STEP, name: 'no file list', reason: 'a reader sees the files already' },
+  { step: TRACE_STEP, name: 'no trace', reason: 'every mention of it goes too' },
 ];
 
 const LINES: PlanLine[] = [
@@ -81,6 +82,7 @@ type Layout = {
   rules: Spot[];
   ties: Array<{ from: Point; to: Point; via?: Point }>;
   link: { from: Point; to: Point; via?: Point };
+  reason: Point;
   route: Route;
   pools: { mint: Point; cyan: Point };
 };
@@ -93,7 +95,7 @@ const WIDE_RULES = RULES.map((_, index) => wideRule(index));
 
 const WIDE: Layout = {
   width: 940,
-  height: 380,
+  height: 410,
   tree: treeIn({ x: 14, y: 30, width: 316, height: 196 }),
   sheet: { x: 360, y: 14, width: 364 },
   idea: { x: 752, y: 18, width: 174 },
@@ -104,6 +106,7 @@ const WIDE: Layout = {
     to: { x: rule.x, y: rule.y + 18 },
   })),
   link: { from: { x: 310, y: 192 }, to: { x: 360, y: 170 }, via: { x: 340, y: 190 } },
+  reason: { x: 542, y: 392 },
   route: {
     from: { x: 640, y: 450 },
     legs: [{ to: { x: 560, y: 262 }, via: { x: 640, y: 330 }, tag: 'right' }],
@@ -124,7 +127,7 @@ const TALL_RULES = RULES.map((_, index) => ({
 
 const TALL: Layout = {
   width: 360,
-  height: 800,
+  height: 836,
   tree: treeIn({ x: 6, y: 18, width: 348, height: 196 }),
   sheet: { x: 6, y: 444, width: 348 },
   idea: { x: 89, y: 238, width: 174 },
@@ -135,6 +138,7 @@ const TALL: Layout = {
     return { from: { x: 176, y: 274 }, via: { x: 176, y: rule.y + 18 }, to: { x: side, y: rule.y + 18 } };
   }),
   link: { from: { x: 310, y: 214 }, to: { x: 330, y: 444 }, via: { x: 366, y: 330 } },
+  reason: { x: 180, y: 818 },
   route: {
     from: { x: 250, y: 880 },
     legs: [{ to: { x: 180, y: 686 }, via: { x: 250, y: 760 }, tag: 'right' }],
@@ -167,6 +171,7 @@ const drawingOf = (layout: Layout) => {
             <Added step={rule.step} box={blockBox(spot)} corner={10}>
               <Block {...spot} name={rule.name} owner='engine' nameKind='thing' delay={200} steps={[rule.step]} />
             </Added>
+            <ReasonNote at={layout.reason} step={rule.step} text={rule.reason} />
           </g>
         );
       })}
