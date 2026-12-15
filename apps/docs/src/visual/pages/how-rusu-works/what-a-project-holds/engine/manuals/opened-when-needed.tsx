@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { ReadSweep } from '@/figure/effects';
@@ -9,6 +11,7 @@ import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
 import { ABSENT, type Leg, type Route } from '@/figure/route';
+import { StepDim } from '@/figure/step-dim';
 import type { FigureStep } from '@/figure/step-rail';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
@@ -18,25 +21,27 @@ type Bend = { from: Point; to: Point; via: Point };
 
 type Linked = { row: Row; link: Bend; moment: Point };
 
+type Limb = Linked & { children: Linked[] };
+
 type Scene = {
   width: number;
   height: number;
   door: Point;
-  planning: { row: Row; link: Bend; children: Linked[] };
-  upkeep: { row: Row; link: Bend; children: Linked[] };
+  planning: Limb;
+  upkeep: Limb;
   reader: { from: Point; door: Leg; planning: Leg; closeOut: Leg; exit: Point };
 };
 
 type Manual = { name: string; moment: string };
 
 const LABEL =
-  'A manual is opened when it is needed. The front door, AGENTS.md, leads to two manuals, the manual of the plan folders and the manual of self-maintenance. Each of those leads on to more manuals, and each link names the moment that opens it. From the manual of the plan folders: placing a request, when no plan holds the request. Binding a plan to code, before work on a plan that describes code. Closing out, before the first commit of a session. Merging, before a branch is merged. From the manual of self-maintenance: writing an instruction, before a statement is written. Writing PROJECT.md, before PROJECT.md is edited. Agent a7f2 reads the front door and the manual of the plan folders. Before its first commit it opens closing out. Every other manual stays closed.';
+  'A manual is opened when it is needed. The front door, AGENTS.md, leads to two manuals: the manual of the plan folders, at the start of every session, and the manual of self-maintenance, when something in _rusu/ must change. Each of those leads on to more manuals, and each link names the moment that opens it. From the manual of the plan folders: placing a request, when no plan holds the request. Binding a plan to code, before work on a plan that describes code. Closing out, before the first commit of a session. Merging, before a branch is merged. From the manual of self-maintenance: writing an instruction, before a statement is written. Writing PROJECT.md, before PROJECT.md is edited. Agent a7f2 reads the front door and the manual of the plan folders. Before its first commit it opens closing out. Every other manual stays closed, and fades.';
 
 const SUMMARY =
   'each manual of the engine names the moment that opens the next, so an agent reads only what its work needs';
 
 const STEPS: FigureStep[] = [
-  { text: 'the front door leads to two manuals, read at the start' },
+  { text: 'the front door leads to two manuals, and each link names the moment that opens it' },
   { text: 'the manual of the plan folders leads on, and each link names the moment that opens it' },
   { text: 'the manual of self-maintenance does the same' },
   { agent: 'a7f2', text: 'arrives and reads the front door' },
@@ -47,6 +52,7 @@ const STEPS: FigureStep[] = [
 const DOOR_STEP = 1;
 const PLANNING_STEP = 2;
 const UPKEEP_STEP = 3;
+const UNREAD_STEP = 6;
 
 const READER = 'reader';
 const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
@@ -56,8 +62,8 @@ const AT_CLOSE_OUT = 2;
 const READER_STOPS = [ABSENT, ABSENT, ABSENT, AT_DOOR, AT_PLANNING, AT_CLOSE_OUT];
 
 const DOOR_NAME = 'AGENTS.md';
-const PLANNING_NAME = 'the plan folders';
-const UPKEEP_NAME = 'self-maintenance';
+const PLANNING: Manual = { name: 'the plan folders', moment: 'at the start of every session' };
+const UPKEEP: Manual = { name: 'self-maintenance', moment: 'when something in _rusu/ must change' };
 const CLOSE_OUT = 2;
 
 const PLANNING_MANUALS: Manual[] = [
@@ -91,11 +97,13 @@ const WIDE: Scene = {
   planning: {
     row: { x: 220, y: 82, width: 180 },
     link: { from: { x: 160, y: 180 }, to: { x: 220, y: 100 }, via: { x: 190, y: 104 } },
+    moment: { x: 224, y: 138 },
     children: [34, 78, 122, 166].map(y => wideChild(y, WIDE_PLANNING_EDGE)),
   },
   upkeep: {
     row: { x: 220, y: 272, width: 180 },
     link: { from: { x: 160, y: 200 }, to: { x: 220, y: 290 }, via: { x: 190, y: 286 } },
+    moment: { x: 224, y: 330 },
     children: [250, 294].map(y => wideChild(y, WIDE_UPKEEP_EDGE)),
   },
   reader: {
@@ -114,21 +122,23 @@ const tallChild = (y: number, parent: Point): Linked => ({
 });
 
 const TALL_PLANNING_EDGE = { x: 36, y: 172 };
-const TALL_UPKEEP_EDGE = { x: 36, y: 500 };
+const TALL_UPKEEP_EDGE = { x: 36, y: 538 };
 
 const TALL: Scene = {
   width: 360,
-  height: 650,
+  height: 688,
   door: { x: 20, y: 46 },
   planning: {
     row: { x: 20, y: 136, width: 220 },
     link: { from: { x: 60, y: 90 }, to: { x: 60, y: 136 }, via: { x: 60, y: 113 } },
+    moment: { x: 74, y: 120 },
     children: [190, 258, 326, 394].map(y => tallChild(y, TALL_PLANNING_EDGE)),
   },
   upkeep: {
-    row: { x: 20, y: 464, width: 220 },
-    link: { from: { x: 20, y: 72 }, to: { x: 20, y: 482 }, via: { x: -10, y: 277 } },
-    children: [518, 586].map(y => tallChild(y, TALL_UPKEEP_EDGE)),
+    row: { x: 20, y: 502, width: 220 },
+    link: { from: { x: 20, y: 72 }, to: { x: 20, y: 520 }, via: { x: -10, y: 296 } },
+    moment: { x: 24, y: 490 },
+    children: [556, 624].map(y => tallChild(y, TALL_UPKEEP_EDGE)),
   },
   reader: {
     from: { x: 400, y: 30 },
@@ -145,22 +155,39 @@ const readerRoute = (scene: Scene): Route => ({
   exit: scene.reader.exit,
 });
 
+interface UnreadProps {
+  isRead: boolean;
+  children: ReactNode;
+}
+
+const Unread = ({ isRead, children }: UnreadProps) =>
+  isRead ? children : <StepDim from={UNREAD_STEP}>{children}</StepDim>;
+
 interface BranchProps {
-  parent: { row: Row; link: Bend; children: Linked[] };
-  name: string;
+  parent: Limb;
+  manual: Manual;
+  isRead: boolean;
   manuals: Manual[];
+  opened?: number;
   step: number;
 }
 
-const Branch = ({ parent, name, manuals, step }: BranchProps) => (
+const Branch = ({ parent, manual: parentManual, isRead, manuals, opened, step }: BranchProps) => (
   <>
-    <Flow {...parent.link} owner='engine' delay={300} steps={[DOOR_STEP]} />
-    <Block {...parent.row} name={name} nameKind='thing' owner='engine' delay={500} steps={[DOOR_STEP]} />
+    <Unread isRead={isRead}>
+      <Flow {...parent.link} owner='engine' delay={300} steps={[DOOR_STEP]} />
+      <Block {...parent.row} name={parentManual.name} nameKind='thing' owner='engine' delay={500} steps={[DOOR_STEP]} />
+      <Part steps={[DOOR_STEP]}>
+        <FigureText {...parent.moment} kind='note' delay={700}>
+          {parentManual.moment}
+        </FigureText>
+      </Part>
+    </Unread>
     {manuals.map((manual, index) => {
       const child = parent.children[index]!;
       const delay = index * 220;
       return (
-        <g key={manual.name}>
+        <Unread key={manual.name} isRead={index === opened}>
           <Flow {...child.link} owner='engine' delay={delay} steps={[step]} />
           <Added step={step} box={blockBox(child.row)} corner={BLOCK_CORNER}>
             <Block
@@ -177,7 +204,7 @@ const Branch = ({ parent, name, manuals, step }: BranchProps) => (
               {manual.moment}
             </FigureText>
           </Part>
-        </g>
+        </Unread>
       );
     })}
   </>
@@ -187,8 +214,15 @@ const drawingOf = (scene: Scene) => (
   <>
     <Pool cx={scene.width / 2} cy={scene.height / 2} r={scene.height / 1.5} colour='blue' />
     <FileCard {...scene.door} name={DOOR_NAME} owner='engine' steps={[DOOR_STEP]} />
-    <Branch parent={scene.planning} name={PLANNING_NAME} manuals={PLANNING_MANUALS} step={PLANNING_STEP} />
-    <Branch parent={scene.upkeep} name={UPKEEP_NAME} manuals={UPKEEP_MANUALS} step={UPKEEP_STEP} />
+    <Branch
+      parent={scene.planning}
+      manual={PLANNING}
+      isRead
+      manuals={PLANNING_MANUALS}
+      opened={CLOSE_OUT}
+      step={PLANNING_STEP}
+    />
+    <Branch parent={scene.upkeep} manual={UPKEEP} isRead={false} manuals={UPKEEP_MANUALS} step={UPKEEP_STEP} />
     <OnArrival actor={READER} stop={AT_DOOR}>
       <ReadSweep {...cardBox(scene.door, DOOR_NAME)} corner={CARD_CORNER} />
     </OnArrival>
