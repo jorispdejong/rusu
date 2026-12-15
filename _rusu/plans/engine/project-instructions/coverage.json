@@ -6,6 +6,8 @@
     "engine/docs/HOW_TO_WRITE_PROJECT_MD.md": "35abe23fb655ce5ee24b13e8be9bfac2d049d4540936150eff86967848750db1"
   },
   "project-setup.md": {
-    "starter-files/PROJECT.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
+    "starter-files/PROJECT.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
+    "starter-files/plans/MEMORY.md": "8e7c9089aff648ab510d92d5c1e8a6e951a0c844d3d54abd88631eedcf15700f",
+    "starter-files/plans/README.md": "8e7c9089aff648ab510d92d5c1e8a6e951a0c844d3d54abd88631eedcf15700f"
   }
 }
