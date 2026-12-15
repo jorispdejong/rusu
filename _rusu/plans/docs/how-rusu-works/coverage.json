@@ -9,12 +9,12 @@
     "apps/docs/src/visual/pages/how-rusu-works/a-session/the-work.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7"
   },
   "installation.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/installation/a-newer-version.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
-    "apps/docs/src/visual/pages/how-rusu-works/installation/an-edited-engine.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
-    "apps/docs/src/visual/pages/how-rusu-works/installation/figures.ts": "f6a5ec88bf0b7b4984a09f5ead2a0e18922813aeb69f33684bc95bdde6e853d4",
-    "apps/docs/src/visual/pages/how-rusu-works/installation/in-the-workspace.tsx": "f6a5ec88bf0b7b4984a09f5ead2a0e18922813aeb69f33684bc95bdde6e853d4",
-    "apps/docs/src/visual/pages/how-rusu-works/installation/rusu-comes-in.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
-    "apps/docs/src/visual/pages/how-rusu-works/installation/scene.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb"
+    "apps/docs/src/visual/pages/how-rusu-works/installation/a-newer-version.tsx": "acfd6bf7371b6756ff072e4263ac559ad162cd09533d5e7c01d1f2684e587013",
+    "apps/docs/src/visual/pages/how-rusu-works/installation/an-edited-engine.tsx": "acfd6bf7371b6756ff072e4263ac559ad162cd09533d5e7c01d1f2684e587013",
+    "apps/docs/src/visual/pages/how-rusu-works/installation/figures.ts": "acfd6bf7371b6756ff072e4263ac559ad162cd09533d5e7c01d1f2684e587013",
+    "apps/docs/src/visual/pages/how-rusu-works/installation/in-the-workspace.tsx": "acfd6bf7371b6756ff072e4263ac559ad162cd09533d5e7c01d1f2684e587013",
+    "apps/docs/src/visual/pages/how-rusu-works/installation/rusu-comes-in.tsx": "acfd6bf7371b6756ff072e4263ac559ad162cd09533d5e7c01d1f2684e587013",
+    "apps/docs/src/visual/pages/how-rusu-works/installation/scene.tsx": "acfd6bf7371b6756ff072e4263ac559ad162cd09533d5e7c01d1f2684e587013"
   },
   "library.md": {
     "apps/docs/src/visual/pages/how-rusu-works/library/figures.ts": "79db93a0a4b68ce98f96eec2e65886fba8cd9ebdff5297dd59a00af0a34f5446",
