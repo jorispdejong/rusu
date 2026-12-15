@@ -9,31 +9,24 @@
     "apps/docs/src/visual/pages/for-humans/a-session/the-work.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
   },
   "in-depth.md": {
-    "apps/docs/src/visual/pages/for-humans/in-depth/entry-card.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/first-page-pictures.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/in-depth.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/lift-entries.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/maintaining-it-pictures.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/map/around-project.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/map/inside-engine.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/map/inside-plan-folder.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/map/inside-rusu.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/map/plan-tree.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/map/shapes.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/pictures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/routes.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/using-it-pictures.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/in-depth/what-a-project-holds-pictures.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/in-depth/entry-card.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/first-page-pictures.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/in-depth.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/installation-pictures.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/lift-entries.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/maintaining-it-pictures.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/map/around-project.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/map/inside-engine.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/map/inside-plan-folder.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/map/inside-rusu.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/map/plan-tree.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/map/shapes.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/pictures.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/routes.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/using-it-pictures.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/in-depth/what-a-project-holds-pictures.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
     "apps/docs/tests/visual/pages/for-humans/in-depth/lift-entries.test.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/tests/visual/pages/for-humans/in-depth/pictures.test.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
-  },
-  "installation.md": {
-    "apps/docs/src/visual/pages/for-humans/installation/a-newer-version.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/installation/an-edited-engine.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/installation/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/installation/in-the-workspace.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/installation/rusu-comes-in.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/installation/scene.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
+    "apps/docs/tests/visual/pages/for-humans/in-depth/pictures.test.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686"
   },
   "library.md": {
     "apps/docs/src/visual/pages/for-humans/library/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
@@ -46,12 +39,13 @@
   "overview.md": {
     "apps/docs/src/visual/pages/for-humans/added.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/block.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/empty-work.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
     "apps/docs/src/visual/pages/for-humans/example.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/kept-mark.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/owner-outline.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/parts.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/project-grows.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/project-grows.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
     "apps/docs/src/visual/pages/for-humans/work-group.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
   }
 }

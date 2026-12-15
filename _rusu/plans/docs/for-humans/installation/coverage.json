@@ -1,0 +1,9 @@
+{
+  "upgrade.md": {
+    "apps/docs/src/visual/pages/for-humans/installation/scene.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/installation/upgrade/a-newer-version.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/installation/upgrade/an-edited-engine.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/installation/upgrade/figures.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/installation/upgrade/in-the-workspace.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686"
+  }
+}

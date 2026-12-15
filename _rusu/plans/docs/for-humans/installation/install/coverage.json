@@ -1,0 +1,15 @@
+{
+  "existing-project.md": {
+    "apps/docs/src/visual/pages/for-humans/installation/install/existing-project/figures.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686"
+  },
+  "new-project.md": {
+    "apps/docs/src/visual/pages/for-humans/empty-work.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/installation/install/new-project/figures.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/installation/install/new-project/the-engine-comes-in.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/installation/scene.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686"
+  },
+  "overview.md": {
+    "apps/docs/src/visual/pages/for-humans/installation/install/figures.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
+    "apps/docs/src/visual/pages/for-humans/installation/install/what-an-install-adds.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686"
+  }
+}
