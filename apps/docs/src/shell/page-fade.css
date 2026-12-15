@@ -1,0 +1,37 @@
+:root {
+  --page-fade-out: 90ms;
+  --page-fade-in: 180ms;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-fade) {
+  animation: page-fade-out var(--page-fade-out) ease-out both;
+}
+
+::view-transition-new(.page-fade) {
+  animation: page-fade-in var(--page-fade-in) ease-out var(--page-fade-out) both;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

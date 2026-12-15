@@ -8,7 +8,7 @@ The user maintains Rusu, and explaining it to the public explains it to the user
 
 ## Approach
 
-For humans is at `/for-humans`, from `apps/docs/content/80-for-humans/`. The header leads to it as "For humans", the tree of pages shows its outline alone while one of its pages is open, and previous and next stay inside it, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold.
+For humans is at `/for-humans`, from `apps/docs/content/80-for-humans/`. The header leads to it as "For humans". A row of tabs below the header leads to its top page and to each of its sections, the tree of pages shows the open section alone, and previous and next stay inside the part, as [content-tree.md](../site/content-tree.md) and [shell.md](../site/shell.md) hold.
 
 A page of For humans is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit/](../site/figure-kit/README.md) and are held to the bar of the website, as [MEMORY.md](../MEMORY.md) of the docs holds. They live in `src/visual/pages/for-humans/`, in a folder that follows the address of the page below `/for-humans`, such as `using-it/where-to-start/`. Those of the first page stand at the top of that folder. A figure is designed directly in its code in `apps/docs`, and never in Paper, not even as a first board. The user said "the system design UI should NOT go through paper, ever! It should always be done directly in docs/ because it's mainly system design, not UI design." A page is a design of Rusu. Generally the designs are ahead, and the engine follows immediately behind. Where a page and the engine say different things, either may be brought in line or neither, because the two "will not be far apart anyway", as the user said.
 

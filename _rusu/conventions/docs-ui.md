@@ -36,11 +36,13 @@ A page answers three questions at all times: what the docs hold, where this page
 - Miscellaneous, the part that holds designs in progress, has no section. It is reached by its address alone, so it does not clutter the public face of the docs.
 - The section of the current part has a soft pill behind it. Its text is never bold and reads the same whether its part is open or not.
 - The first page stands in no part. It has the header with no section marked, and no tree of pages, outline or previous and next.
-- The tree of pages stands beside the content, holds only the part of the current page, and marks the current page with the pill of the header. The top page of a part is listed under its own title.
+- The tree of pages stands beside the content, holds only the part of the current page, and marks the current page with the pill of the header. Outside For humans, the top page of a part is listed under its own title.
+- For humans has a row of tabs below the header, one for its top page and one for each of its sections. The tree of pages then holds only the open section, with the page of that section listed as its overview at the same level as the pages one level below it. The user asked for the tabs to behave like the subheader of their 7Scholar learn app, with the tabs centred, the underline of the open tab exactly as wide as its text, and a muted ground, and for their text to be slightly smaller than the small text of the header. The user chose short labels for the tabs, such as Usage for Using it, and chose to keep the titles and addresses of the pages as they are.
 - An outline of the page's sections follows the reader of a page for agents on a wide screen, and marks the section being read. A page for a person has no outline, so its figures span the main area.
 - A page names its parent above its title, as a link, when the parent stands in the same part.
 - Every page of a part ends with the previous and the next page in reading order. They stay inside their part, so they never lead from one part into another.
 - Each rail scrolls on its own, so a long tree never pushes the content away.
+- A move from one page to another fades the old page out and the new page in. The user asked for it "very quickly but smooth". The header stands still through it.
 
 ## Reading
 
@@ -65,13 +67,13 @@ The colours and typefaces are the brand tokens, used as [website-ui.md](website-
 
 ## Responsive behavior
 
-- As the screen narrows, the outline of the page goes first. Then the tree of pages folds into a control above the content.
+- As the screen narrows, the outline of the page goes first. Then the tree of pages folds into a control above the content. The tabs of For humans stay, and scroll sideways inside their row when they no longer fit.
 - The reading column never changes its measure to fill a wide screen.
 - A page never scrolls sideways. Wide content scrolls inside its own frame.
 
 ## Accessibility
 
-- A page uses real landmarks: a labelled navigation for the tree, one for the outline, an article for the content.
+- A page uses real landmarks: a labelled navigation for the tree, one for the outline, one for the tabs of For humans, an article for the content.
 - The current page and the current section are announced as current.
 - Every control has a name that says what it does. A control that changes its label, such as the copy button, announces the change.
 - Every link and control shows a visible focus ring.

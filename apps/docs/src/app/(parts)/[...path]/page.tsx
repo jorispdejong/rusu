@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { getPage, getPages } from '@/content-tree/tree';
 import { addressMetadata } from '@/shell/address-metadata';
+import { PageFade } from '@/shell/page-fade';
 import { assertVisualRoutes } from '@/visual/bind-figures';
 import { picturedRoutes } from '@/visual/pages/for-humans/in-depth/pictures';
 import { visualRoutes } from '@/visual/registry';
@@ -36,5 +37,9 @@ export default async function DocRoute({ params }: DocRouteProps) {
   const page = getPage(path);
   if (!page) notFound();
 
-  return <RoutedPage page={page} />;
+  return (
+    <PageFade key={page.route}>
+      <RoutedPage page={page} />
+    </PageFade>
+  );
 }
