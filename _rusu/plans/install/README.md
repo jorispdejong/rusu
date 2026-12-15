@@ -29,8 +29,8 @@ An upgrade is built from blocks that each stand alone.
 
 # Cursor
 
-[first-install.md](first-install.md) has its command, and the files a project starts with are its open work. [upgrade.md](upgrade.md) has its commands and its manual, and waits for an upgrade of a real project.
+The user designs the install of a new project in [new-project.md](../docs/for-humans/installation/install/new-project.md), and [first-install.md](first-install.md) follows that design. It has its command, and the files a project starts with are its open work. [upgrade.md](upgrade.md) has its commands and its manual, and waits for an upgrade of a real project.
 
 # Open threads
 
-No open threads yet.
+- Adding Rusu to a project that already holds code is skipped for now, as [existing-project.md](../docs/for-humans/installation/install/existing-project.md) holds.

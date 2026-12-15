@@ -11,9 +11,7 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Block } from '@/visual/pages/for-humans/block';
-import { ExampleWork, type ExampleWorkLayout } from '@/visual/pages/for-humans/example';
-import type { Box } from '@/visual/pages/for-humans/parts';
-
+import { EmptyWork } from '@/visual/pages/for-humans/empty-work';
 import {
   type Bead,
   COPY_LANDS_MS,
@@ -31,7 +29,8 @@ import {
   besideChip,
   recordBox,
   versionName,
-} from './scene';
+} from '@/visual/pages/for-humans/installation/scene';
+import type { Box } from '@/visual/pages/for-humans/parts';
 
 type Layout = {
   width: number;
@@ -39,25 +38,25 @@ type Layout = {
   source: SourceLayout;
   chip: Point;
   project: Box;
-  own: ExampleWorkLayout;
+  work: Box;
   engine: EngineLayout;
   record: RecordLayout;
   history: HistoryLayout;
-  beads: { earlier: number[]; install: number };
+  install: number;
   agent: { from: Point; atRecord: Point; atCommit: Point; exit: Point };
   refused: Point;
 };
 
 const LABEL =
-  'Rusu comes in. A project holds its own work, the website with sign-in and account, and payments with refunds, and a history of commits. Outside it stands the source of Rusu, which holds each version of the engine. Agent a7f2 runs rusu init at the top of the project. The engine of the newest version, version 1, is copied into the project: the front door, the manuals and the hooks. The record, _rusu/rusu.toml, is written last, and names version 1. The work of the project stays as it is. a7f2 commits the install on the history. a7f2 runs rusu init again: the project has a record, so the command refuses.';
+  'The engine comes in. A new project holds no work yet, and its history is empty. Outside it stands the source of Rusu, which holds each version of the engine. Agent a7f2 runs rusu init at the top of the project. The engine of the newest version, version 1, is copied into the project: the front door, the manuals and the hooks. The record, _rusu/rusu.toml, is written last, and names version 1. a7f2 commits the install, the first commit on the history. a7f2 runs rusu init again: the project has a record, so the command refuses.';
 
 const SUMMARY = 'rusu init copies the newest engine into a project and records its version';
 
 const STEPS: FigureStep[] = [
-  { text: 'a project, with its own work and its history' },
+  { text: 'a new project, with no work and no history yet' },
   { text: 'the source of Rusu holds the engine, one version after another' },
   { agent: 'a7f2', text: 'runs rusu init at the top of the project' },
-  { text: 'the newest version of the engine is copied in, and the work of the project stays as it is' },
+  { text: 'the newest version of the engine is copied into the project' },
   { agent: 'a7f2', text: 'the record, _rusu/rusu.toml, is written last, and names version 1' },
   { agent: 'a7f2', text: 'commits the install' },
   { agent: 'a7f2', text: 'runs rusu init again: the project has a record, so the command refuses' },
@@ -97,13 +96,7 @@ const WIDE: Layout = {
   },
   chip: { x: 20, y: 268 },
   project: { x: 310, y: 14, width: 610, height: 236 },
-  own: {
-    groups: {
-      website: { x: 330, y: 62, width: 300, height: 44 },
-      payments: { x: 650, y: 62, width: 250, height: 44 },
-    },
-    chips: { signIn: { x: 432, y: 69 }, account: { x: 524, y: 69 }, refunds: { x: 782, y: 69 } },
-  },
+  work: { x: 330, y: 62, width: 570, height: 44 },
   engine: {
     band: { x: 330, y: 142, width: 370, height: 58 },
     blocks: [
@@ -116,7 +109,7 @@ const WIDE: Layout = {
   },
   record: { card: { x: 720, y: 149 }, versionAt: { x: 746, y: 216 } },
   history: { outline: { x: 310, y: 270, width: 610, height: 92 }, rail: { from: 330, to: 900, y: 304 } },
-  beads: { earlier: [370, 430, 490], install: 600 },
+  install: 600,
   agent: {
     from: { x: -40, y: 288 },
     atRecord: { x: 910, y: 171 },
@@ -140,13 +133,7 @@ const TALL: Layout = {
   },
   chip: { x: 6, y: 146 },
   project: { x: 6, y: 202, width: 348, height: 290 },
-  own: {
-    groups: {
-      website: { x: 20, y: 248, width: 320, height: 44 },
-      payments: { x: 20, y: 300, width: 320, height: 44 },
-    },
-    chips: { signIn: { x: 150, y: 255 }, account: { x: 242, y: 255 }, refunds: { x: 150, y: 307 } },
-  },
+  work: { x: 20, y: 248, width: 320, height: 96 },
   engine: {
     band: { x: 20, y: 364, width: 320, height: 58 },
     blocks: [
@@ -159,7 +146,7 @@ const TALL: Layout = {
   },
   record: { card: { x: 20, y: 432 }, versionAt: { x: 212, y: 459 } },
   history: { outline: { x: 6, y: 534, width: 348, height: 92 }, rail: { from: 20, to: 340, y: 566 } },
-  beads: { earlier: [40, 90, 140], install: 230 },
+  install: 230,
   agent: {
     from: { x: -40, y: 166 },
     atRecord: { x: 300, y: 456 },
@@ -180,10 +167,7 @@ const agentRoute = (layout: Layout): Route => ({
   exit: layout.agent.exit,
 });
 
-const beadsOf = (layout: Layout): Bead[] => [
-  ...layout.beads.earlier.map(x => ({ x, step: PROJECT_STEP })),
-  { x: layout.beads.install, label: 'install', step: COMMIT_STEP, delay: 500 },
-];
+const beadsOf = (layout: Layout): Bead[] => [{ x: layout.install, label: 'install', step: COMMIT_STEP, delay: 500 }];
 
 const RestCopy = ({ layout }: { layout: Layout }) => {
   const from = layout.source.rows[1];
@@ -206,7 +190,7 @@ const drawingOf = (layout: Layout) => (
     <Source layout={layout.source} versions={[{ version: 1, step: SOURCE_STEP }]} />
     <Command at={layout.chip} command={INIT} step={INIT_STEP} />
     <Place {...layout.project} name='project' delay={100} steps={[PROJECT_STEP]} />
-    <ExampleWork layout={layout.own} groupSteps={[PROJECT_STEP]} leafSteps={[PROJECT_STEP]} delay={250} />
+    <EmptyWork box={layout.work} step={PROJECT_STEP} />
     <History layout={layout.history} step={PROJECT_STEP} beads={beadsOf(layout)} />
     <Copy from={layout.source.rows[1]} band={layout.engine.band} version={1} step={COPY_STEP} />
     <Engine layout={layout.engine} step={COPY_STEP} delay={COPY_LANDS_MS} version={{ before: 1 }} />
@@ -234,7 +218,7 @@ const drawingOf = (layout: Layout) => (
   </>
 );
 
-export const RusuComesIn = () => (
+export const TheEngineComesIn = () => (
   <Figure
     label={LABEL}
     summary={SUMMARY}

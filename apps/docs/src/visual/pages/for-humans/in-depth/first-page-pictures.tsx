@@ -4,7 +4,7 @@ import { Mark } from '@/figure/acts/flip';
 
 import { AroundFaintRusu, AroundLitRusu } from './map/around-project';
 import { FaintOutside, LitOutside, MapAgent, Pointer, Tail } from './map/shapes';
-import { HOLDS, MAINTAINING, ROOT, USING } from './routes';
+import { HOLDS, INSTALLATION, MAINTAINING, ROOT, USING } from './routes';
 
 const LIBRARY = { x: 227, y: 18, width: 72, height: 44 };
 const SOURCE = { x: 227, y: 108, width: 72, height: 44 };
@@ -45,7 +45,7 @@ export const FIRST_PAGE_PICTURES: Record<string, ReactNode> = {
     </AroundLitRusu>
   ),
   [`${ROOT}/a-session`]: (
-    <AroundLitRusu isWorkLit>
+    <AroundLitRusu work='lit'>
       <Outside />
       <Tail
         points={[
@@ -68,7 +68,7 @@ export const FIRST_PAGE_PICTURES: Record<string, ReactNode> = {
       <Pointer path='M224 46 C211 60 212 90 199 104 m1 -7 l-1 7 l7 -1' owner='outside' />
     </AroundFaintRusu>
   ),
-  [`${ROOT}/installation`]: (
+  [INSTALLATION]: (
     <AroundFaintRusu>
       <FaintOutside {...LIBRARY} />
       <LitOutside {...SOURCE} owner='engine' name='Rusu' />

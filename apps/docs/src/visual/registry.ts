@@ -3,7 +3,10 @@ import type { ComponentType } from 'react';
 import type { FigureBinding } from './bind-figures';
 import { SESSION_PAGE_FIGURES } from './pages/for-humans/a-session/figures';
 import { FOR_HUMANS_FIGURES } from './pages/for-humans/figures';
-import { INSTALLATION_PAGE_FIGURES } from './pages/for-humans/installation/figures';
+import { EXISTING_PROJECT_PAGE_FIGURES } from './pages/for-humans/installation/install/existing-project/figures';
+import { INSTALL_PAGE_FIGURES } from './pages/for-humans/installation/install/figures';
+import { NEW_PROJECT_PAGE_FIGURES } from './pages/for-humans/installation/install/new-project/figures';
+import { UPGRADE_PAGE_FIGURES } from './pages/for-humans/installation/upgrade/figures';
 import { LIBRARY_PAGE_FIGURES } from './pages/for-humans/library/figures';
 import { KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/figures';
 import { HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures';
@@ -31,6 +34,7 @@ export type PageFigures = FigureBinding<ComponentType>[];
 const HOLDS = '/for-humans/what-a-project-holds';
 const USING = '/for-humans/using-it';
 const MAINTAINING = '/for-humans/maintaining-it';
+const INSTALLATION = '/for-humans/installation';
 
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/for-humans': FOR_HUMANS_FIGURES,
@@ -55,7 +59,10 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${MAINTAINING}/sharing-the-project`]: GIT_PAGE_FIGURES,
   '/for-humans/a-session': SESSION_PAGE_FIGURES,
   '/for-humans/library': LIBRARY_PAGE_FIGURES,
-  '/for-humans/installation': INSTALLATION_PAGE_FIGURES,
+  [`${INSTALLATION}/install`]: INSTALL_PAGE_FIGURES,
+  [`${INSTALLATION}/install/new-project`]: NEW_PROJECT_PAGE_FIGURES,
+  [`${INSTALLATION}/install/existing-project`]: EXISTING_PROJECT_PAGE_FIGURES,
+  [`${INSTALLATION}/upgrade`]: UPGRADE_PAGE_FIGURES,
   '/miscellaneous/the-surface': THE_SURFACE_FIGURES,
 };
 

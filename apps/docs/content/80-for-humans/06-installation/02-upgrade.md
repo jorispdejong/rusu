@@ -1,12 +1,6 @@
-# Installation
+# Upgrade
 
-A project holds a copy of the engine, and that copy has to come from somewhere. Rusu comes into a project by an install, and each newer version of the engine comes in by an upgrade.
-
-## Rusu comes in
-
-The source of Rusu holds the engine, one version after another. An agent runs `rusu init` at the top of the project's repository. The command copies the engine of the newest version into the project: the front door, the manuals and the hooks. The work of the project stays as it is, and a file the project already holds is left alone. The command writes the record, `_rusu/rusu.toml`, last. It names the source and the version the project took.
-
-A project with a record already holds Rusu, so `rusu init` refuses it. An install that stopped halfway has no record, so running the command again completes it.
+A project holds a copy of the engine, and that copy stays as it is while newer versions come out. An upgrade brings a newer version in.
 
 ## A newer version
 

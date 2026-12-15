@@ -57,7 +57,9 @@ The tree has these pages, each under `/for-humans`. A folder of `content/80-for-
   - `/sharing-the-project`, held by [sharing-the-project.md](maintaining-it/sharing-the-project.md).
 - `/a-session`, held by [a-session.md](a-session.md).
 - `/library`, held by [library.md](library.md).
-- `/installation`, held by [installation.md](installation.md).
+- `/installation`, held by [installation/](installation/README.md).
+  - `/install`, with `/new-project` and `/existing-project` below it, held by [install/](installation/install/README.md).
+  - `/upgrade`, held by [upgrade.md](installation/upgrade.md).
 
 A page that only leads to the pages below it, such as What a project holds, is held by the README of its plan folder. A page with figures of its own that also has pages below it is held by the `overview.md` of its plan folder.
 
@@ -97,12 +99,12 @@ The user steers in small steps, after seeing each result. So a page is built and
 - [~] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, questions, and sharing the project
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
 - [~] [library.md](library.md) -> the conventions a project can take
-- [~] [installation.md](installation.md) -> how Rusu comes into a project, and how a newer version of the engine does
+- [~] [installation/](installation/README.md) -> how Rusu comes into a project, and how a newer version of the engine does
 - [x] [in-depth.md](in-depth.md) -> the In depth section, which is all a person gets on a page that only leads to the pages below it
 
 # Cursor
 
-Every page has its figures, and no skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root. The page [library.md](library.md) is a first proposal whose structure the user has not settled.
+No skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) at the root. [installation/](installation/README.md) is being designed with the user, who takes the install of a new project first. The page [library.md](library.md) is a first proposal whose structure the user has not settled.
 
 # Open threads
 

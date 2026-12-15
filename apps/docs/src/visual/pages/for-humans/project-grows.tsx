@@ -10,12 +10,12 @@ import { PlanTree } from '@/figure/drawings/plan-tree';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import { OWNER_COLOUR } from '@/figure/look/owner';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
 import { Added } from './added';
 import { Block } from './block';
+import { EmptyWork } from './empty-work';
 import { type ExamplePlanId, examplePlan } from './example';
 import { KeptMark } from './kept-mark';
 import { OwnerOutline } from './owner-outline';
@@ -298,18 +298,7 @@ const drawingOf = (layout: Layout) => {
     <>
       <Pools pools={layout.pools} />
       <Place {...layout.project} name='project' delay={100} steps={[PROJECT_STEP]} />
-      <Part steps={[PROJECT_STEP]}>
-        <rect {...work.box} rx='18' className='fill-surface' />
-        <rect
-          {...work.box}
-          rx='18'
-          fill={OWNER_COLOUR.project}
-          fillOpacity='0.05'
-          stroke={OWNER_COLOUR.project}
-          strokeOpacity='0.4'
-          strokeWidth='1.2'
-        />
-      </Part>
+      <EmptyWork box={work.box} step={PROJECT_STEP} />
       <Added step={SIGN_IN_STEP} box={work.website} corner={12}>
         <WorkGroup {...work.website} name='website' delay={200} steps={[SIGN_IN_STEP]} />
       </Added>

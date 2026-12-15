@@ -2,7 +2,7 @@
 
 ## What & why
 
-A page of For humans points to the pages below it with a contents list under the heading In depth. The pages What a project holds, Using it, Maintaining it and Keeping the plans true hold only prose and that list. A person looks at figures and does not read prose, as the [README](README.md) of the section holds, so on these four pages the In depth section is all a person gets. Asked whether they get a figure of their own, the user said "No". This plan holds the In depth section. The contents of each list are held by the plan of its page.
+A page of For humans points to the pages below it with a contents list under the heading In depth. The pages What a project holds, Using it, Maintaining it, Keeping the plans true and Installation hold only prose and that list. A person looks at figures and does not read prose, as the [README](README.md) of the section holds, so on these five pages the In depth section is all a person gets. Asked whether they get a figure of their own, the user said "No". This plan holds the In depth section. The contents of each list are held by the plan of its page.
 
 ## Approach
 
@@ -12,7 +12,7 @@ The section is a set of entries, one per page below, in reading order. An entry 
 
 The map has one view per level of the tree. An entry uses the closest view that holds its subject.
 
-- **Around the project.** It shows the project, `_rusu/` inside it, and what lies outside. The first page uses it, and so do Questions and Sharing the project, because the user and the agents stand outside the project.
+- **Around the project.** It shows the project, `_rusu/` inside it, and what lies outside. The first page uses it, and so do Questions and Sharing the project, because the user and the agents stand outside the project. Installation and Install use it too. Their entries show the source of Rusu beside the project, or the project's own work, which is empty for New project and lit for Existing project.
 - **Inside `_rusu/`.** It shows the plan folders beside the stack of instructions, with `AGENTS.md` outside the folder. What a project holds, Using it, The plan folders, The project instructions and Keeping the instructions true use it, with the first two entries of Maintaining it.
 - **Inside the engine.** It shows the hooks, the manuals and the commands. The engine uses it.
 - **Inside one plan folder.** It shows `payments/` with its files, beside the code. Keeping the plans true uses it.

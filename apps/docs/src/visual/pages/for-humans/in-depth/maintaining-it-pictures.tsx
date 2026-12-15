@@ -44,7 +44,7 @@ export const MAINTAINING_PICTURES: Record<string, ReactNode> = {
     </AroundOpenRusu>
   ),
   [`${MAINTAINING}/sharing-the-project`]: (
-    <AroundLitRusu isWorkLit>
+    <AroundLitRusu work='lit'>
       <Tail
         points={[
           { x: 8, y: 100 },

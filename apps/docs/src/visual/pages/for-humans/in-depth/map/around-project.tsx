@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { OWNER_COLOUR } from '@/figure/look/owner';
 
-import { FaintPart, FolderPanel, LitPart, Map, PlaceName, ProjectPanel } from './shapes';
+import { FaintOutside, FaintPart, FolderPanel, LitPart, Map, PlaceName, ProjectPanel } from './shapes';
 
 const WORK = { x: 90, y: 32, width: 106, height: 44 };
 const FOLDER = { x: 90, y: 86, width: 106, height: 78 };
@@ -45,18 +45,26 @@ const RusuContents = ({ isLit }: RusuContentsProps) => (
   </g>
 );
 
+type WorkLook = 'faint' | 'lit' | 'empty';
+
+const Work = ({ look }: { look: WorkLook }) => {
+  if (look === 'lit') return <LitPart {...WORK} owner='project' />;
+  if (look === 'empty') return <FaintOutside {...WORK} />;
+  return <FaintPart {...WORK} />;
+};
+
 interface AroundProjectProps {
-  isWorkLit?: boolean;
+  work?: WorkLook;
   children?: ReactNode;
 }
 
-const Project = ({ isWorkLit = false }: AroundProjectProps) => (
+const Project = ({ work = 'faint' }: AroundProjectProps) => (
   <g>
     <ProjectPanel x={78} y={0} width={130} height={184} corner={14} />
     <PlaceName x={90} y={22} kind='thing'>
       project
     </PlaceName>
-    {isWorkLit ? <LitPart {...WORK} owner='project' /> : <FaintPart {...WORK} />}
+    <Work look={work} />
   </g>
 );
 
@@ -66,9 +74,9 @@ const FolderName = () => (
   </PlaceName>
 );
 
-export const AroundLitRusu = ({ isWorkLit, children }: AroundProjectProps) => (
+export const AroundLitRusu = ({ work, children }: AroundProjectProps) => (
   <Map>
-    <Project isWorkLit={isWorkLit} />
+    <Project work={work} />
     <FolderPanel {...FOLDER} corner={10} />
     <rect {...FOLDER} rx='10' strokeWidth='1.5' className='stroke-cyan' />
     <FolderName />
@@ -77,9 +85,9 @@ export const AroundLitRusu = ({ isWorkLit, children }: AroundProjectProps) => (
   </Map>
 );
 
-export const AroundFaintRusu = ({ children }: AroundProjectProps) => (
+export const AroundFaintRusu = ({ work, children }: AroundProjectProps) => (
   <Map>
-    <Project />
+    <Project work={work} />
     <FolderPanel {...FOLDER} corner={10} />
     <FolderName />
     <RusuContents isLit={false} />

@@ -16,8 +16,6 @@ import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
-import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
-
 import {
   type Bead,
   Command,
@@ -34,7 +32,8 @@ import {
   WORKSPACE_ROWS,
   type WorkspaceRow,
   besideChip,
-} from './scene';
+} from '@/visual/pages/for-humans/installation/scene';
+import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 type Layout = {
   width: number;
