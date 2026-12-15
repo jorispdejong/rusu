@@ -12,7 +12,7 @@ What the command places is held by [first-install.md](../../../install/first-ins
 
 ### The chat
 
-The first two figures have the chat with the agent at the left, as a place named "chat with your agent". The user said "In both figures, it must be clear that an agent is handling it all." So what the agent does shows in the chat, and the agent `a7f2` walks from the chat to what it touches. The chat holds four kinds of entry, one at a time per step. A message of the user is a dark bubble at the right that types itself, with the user beside it. A message of the agent is a coral bubble at the left. A line of work has a coral mark that pings while its step runs and turns to a check after. A command the agent runs is a command chip.
+The first two figures have the chat with the agent at the left, as a place named "chat with your agent". The user said "In both figures, it must be clear that an agent is handling it all." So what the agent does shows in the chat, and the agent `a7f2` walks from the chat to what it touches. The chat holds four kinds of entry, one at a time per step. A message of the user is a dark bubble at the right that types itself, with the user beside it. A message of the agent is a coral bubble at the left. A line of work has a coral mark that pings while its step runs and turns to a check after. A command the agent runs is a line of work too, "Running" followed by the command in a coral pill. The user asked to "make the `rusu init` look more like it's a command the agent runs rather than the user", because that "makes it clear that the user needs to do almost nothing".
 
 ### One message
 
@@ -23,6 +23,8 @@ The prose says the agent makes a folder for the project or takes the one the use
 ### Everything is placed
 
 The user said to "Keep the version out of the figure "Everything is placed", because it just clutters the whole visualization." So the figure shows no source, no version and no history. It shows the chat at the left and the project `my-project` at the right.
+
+The chat goes on from the one message. The user asked to show the earlier messages "as like it's scrolled down". The first figure's message and its lines of work come up sent and checked, with the top of the chat fading them out. When `a7f2` runs `rusu init` they scroll up, and only their last lines stay in view above the new entries. Both figures take the message from one list, so the two chats cannot drift apart.
 
 The project already holds a `CLAUDE.md`, so the figure draws a file that needs settling. `a7f2` runs `rusu init` from the chat. The folder `_rusu/` appears, and the files of Rusu travel from the chip to their places: `AGENTS.md`, `.claude/settings.json` and `.git/hooks/post-commit` outside `_rusu/`, and `docs/`, `prompts/` and `.gitignore` inside it. `CLAUDE.md` is left alone. A dotted coral outline `.install/` comes up in `_rusu/` with `rusu/CLAUDE.md` and `project/CLAUDE.md`, and `a7f2` reads them. It asks in the chat "You already have a CLAUDE.md. Can I add one line to it?", and the user answers "Yes, go ahead". `a7f2` goes to `CLAUDE.md`, which gets a check, and `rusu/CLAUDE.md` is struck. `a7f2` runs `rusu init --finish`. `.install/` is gone, and in its place the outline "templates" holds `PROJECT.md`, `USER.md`, `plans/README.md` and `plans/MEMORY.md`. The record `rusu.toml` appears last in `_rusu/`. The chat says "Every file is in place", and `a7f2` stands beside it.
 
