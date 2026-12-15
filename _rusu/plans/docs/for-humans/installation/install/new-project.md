@@ -12,7 +12,7 @@ What the command places is held by [first-install.md](../../../../install/first-
 
 ### Everything is placed
 
-The figure draws the picture that the [README](../README.md) of the installation pages holds. The project has an empty box for its work and an empty history. The source holds version 1. `a7f2` runs `rusu init`. Version 1 travels from the source into the project, and the band of the engine stands there, with the prompts. Then a dotted band labelled "blank files" pops in, with `plans/README.md`, `PROJECT.md` and `USER.md`, under the step note "git ignores USER.md". The record is written last and names version 1, and the install is the first commit on the history. At rest the copy travels from the source to the band again and again.
+The figure draws the picture that the [README](../README.md) of the installation pages holds. The project has an empty box for its work and an empty history. The source holds version 1. `a7f2` runs `rusu init`. Version 1 travels from the source into the project, and the band of the engine stands there, with the prompts. Then a dotted band labelled "blank files" pops in, with `plans/README.md`, `PROJECT.md` and `USER.md`. It leaves out `plans/MEMORY.md`, which [overview.md](overview.md) lists, because the setup does not fill it. The band stands under the step note "git ignores USER.md". The record is written last and names version 1, and the install is the first commit on the history. At rest the copy travels from the source to the band again and again.
 
 That an install which stopped halfway is completed by running the command again is said in the prose and not drawn. It is a repair an agent reads about, not part of the story of a project.
 

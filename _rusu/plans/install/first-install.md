@@ -35,5 +35,9 @@ The binary knows where each part of the engine sits in the source and where it l
 
 - The starter files are the project manual and the `USER.md` a project starts with, and the blank root plan. Their source is `starter-files/` at the repository root, which holds the project manual and `USER.md`. The command does not place them.
 - `_rusu/USER.md` and the folder `_rusu/user/` are ignored by git in every project, and an install has to make it so. The command writes the rule, and does not do so yet.
-- A root file the project holds is left for an agent to merge by hand, and no manual says how.
-- The git hooks of the engine are installed by `rusu hooks install`. The command does not run it.
+- A root file the project holds is left for an agent to merge by hand, and no manual says how. Each of the files outside `_rusu/` fails in its own way.
+    - A project's own `AGENTS.md` stays, so no agent is sent to Rusu.
+    - A project's own `CLAUDE.md` is neither checked nor named. The session-start hook overwrites it at the first session.
+    - A project's own `.claude/settings.json` or `.codex/hooks.json` stays, so the hooks of Rusu do not run in that tool.
+    - A project's own `pre-commit` hook makes `rusu hooks install` refuse, and it then writes neither hook. When the project's own hook is the `post-commit` one, the `pre-commit` hook is already written.
+- The git hooks of the engine are installed by `rusu hooks install`. The command does not run it. Git does not commit them, so every other clone needs the command too.

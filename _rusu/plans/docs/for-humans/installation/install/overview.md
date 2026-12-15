@@ -6,7 +6,9 @@ A reader who wants Rusu in a project does not know how much that is. `rusu init`
 
 ## Approach
 
-The page shows what has to be added and leaves how to the pages below it. The user asked for "an overview of what needs to be added to a project". It has one figure, What an install adds, and the contents list.
+The page shows what has to be added and leaves how to the pages below it. The user asked for "an overview of what needs to be added to a project". It has two figures and the contents list. The first names the components. The second names the exact files, because the user found that "only then can we have a clear overview of what files need special care".
+
+### What an install adds
 
 The figure opens on a project without Rusu, and under it the machine, a dashed strip named "your machine". The parts then pop in one at a time, each with a short note that says what sets it apart.
 
@@ -22,9 +24,17 @@ Each component is a dotted band in the colour of its owner. The bands stack from
 
 The prose names each part in a line. It adds that the engine can be copied because it is the same everywhere, and that the other three have to be written.
 
+### Every file
+
+The figure opens on an empty project, and the files pop in by group, each in the place it has in the project. `_rusu/` stands as a folder card with `docs/`, `prompts/` and the record, and then the files that start blank: the two files of the root plan, `PROJECT.md` and `USER.md`. Outside the folder stand the seven other files: the front door and its copy, the settings of the two agent tools, the ignore file and the two git hooks. Each row has a note of a few words. `docs/` and `prompts/` are one row each, because their files are all copied the same way.
+
+The figure ends on one dotted outline, "needs care", around the seven files outside `_rusu/`. That is its point: inside `_rusu/` only Rusu writes, and outside it a project can already have the file. At rest a band of light sweeps over the seven in turn.
+
+The prose says per file what goes wrong when it gets no care. How an install handles each one belongs to [first-install.md](../../../../install/first-install.md).
+
 ## Steps
 
-- [x] Build the figure and write the prose.
+- [x] Build both figures and write the prose.
 - [ ] The user reviews the page.
 
 ## Open threads
