@@ -2,19 +2,19 @@
 
 This guide holds the character of `apps/docs`, the site at `docs.rusu.app`. It describes what makes a page of the docs right, so it stays true when a single part is redesigned. Read [paper.md](paper.md) for how a change is designed, and [workspace.md](workspace.md) for how colour and type reach the code.
 
-The docs have two readers and three parts, as [the docs](../plans/docs/README.md) hold. For agents is written for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". Its pages say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. For humans and Miscellaneous are written for a person, through figures. For humans teaches a person who knows nothing, from the whole picture down. Miscellaneous is where the user designs a system that is in progress or only an idea. An agent reads a figure poorly, so no page for agents depends on one.
+The docs have two readers and three parts, as [the docs](../plans/docs/README.md) hold. For agents is written for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". Its pages say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. For humans and Miscellaneous are written for a person, through figures. For humans teaches a person who knows nothing, from the whole picture down. Miscellaneous is where the user designs a system that is in progress or only an idea. An agent reads a figure poorly, so no page for agents depends on one. The first page, at `/`, stands in no part. It asks the reader whether they are an agent or a human, and leads each to their own part.
 
 The docs share the brand, the tokens, the logo and the theme switch with [the website](website-ui.md), and have a header of their own. The pages for agents read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
 
 ## What is settled and what is not
 
-The pages for agents are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what they say is held by [for-agents/](../plans/docs/for-agents/README.md). For humans is held by the plans under [for-humans/](../plans/docs/for-humans/README.md), and Miscellaneous by those under [miscellaneous/](../plans/docs/miscellaneous/README.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
+The first page is designed, and is held by [first-page.md](../plans/docs/site/first-page.md). The pages for agents are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what they say is held by [for-agents/](../plans/docs/for-agents/README.md). For humans is held by the plans under [for-humans/](../plans/docs/for-humans/README.md), and Miscellaneous by those under [miscellaneous/](../plans/docs/miscellaneous/README.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
 
 ## Principles
 
 - **Reading comes first.** Every choice on a page serves a reader working through prose.
 - **The reader always knows where they are.** Their place in the whole body of pages is visible on every page.
-- **Structure lives in the content.** A page is a plain Markdown file. The site gives each Markdown form its look, and a page holds no layout of its own. The figures of a page for a person are the one addition, as [their section](#the-pages-for-a-person) states.
+- **Structure lives in the content.** A page is a plain Markdown file. The site gives each Markdown form its look, and a page holds no layout of its own. The first page and the figures of a page for a person are the two exceptions. The first page is built in code, and the figures are added as [their section](#the-pages-for-a-person) states.
 - **Every page leaves the site as Markdown.** An agent reads the Markdown and never has to take a rendered page apart.
 - **Nothing decorates the reading path of a page for agents.** No figure, pool of light or mark stands between the reader and the prose. A figure belongs on a page for a person.
 
@@ -23,6 +23,8 @@ The pages for agents are a skeleton with placeholder content. Their structure is
 - **A page is one Markdown file in `apps/docs/content/`.** Its first line is its title, as a level-one heading. A file without one fails the build.
 - **The path of a file is the path of its page.** `index.md` is the page of its folder. A number before a name, such as `02-reference`, sets the order and is left out of the address.
 - **A folder with pages has an `index.md`.** A page then always has a parent to lead back to.
+- **Every page but the first stands in the folder of its part,** such as `01-for-agents/`, so its address starts with the name of the part. A page in no part fails the build.
+- **The `index.md` at the top is the Markdown of the first page,** and an agent reads it in place of that page. It is written for an agent alone and stays a few lines long, because the user asked that the first page be "easy and cheap to read for an agent".
 - **The order of the files is the reading order.** Previous and next follow it, depth first.
 - **Raw HTML in a page is not rendered.** A page that needs a form Markdown lacks gets that form added to the site, as a design.
 
@@ -33,10 +35,11 @@ A page answers three questions at all times: what the docs hold, where this page
 - The header names two parts as sections, "For agents" and "For humans". It always stays at the top, with its rule below, and does not change as the page scrolls.
 - Miscellaneous, the part that holds designs in progress, has no section. It is reached by its address alone, so it does not clutter the public face of the docs.
 - The section of the current part has a soft pill behind it. Its text is never bold and reads the same whether its part is open or not.
+- The first page stands in no part. It has the header with no section marked, and no tree of pages, outline or previous and next.
 - The tree of pages stands beside the content, holds only the part of the current page, and marks the current page with the pill of the header. The top page of a part is listed under its own title.
 - An outline of the page's sections follows the reader of a page for agents on a wide screen, and marks the section being read. A page for a person has no outline, so its figures span the main area.
 - A page names its parent above its title, as a link, when the parent stands in the same part.
-- Every page ends with the previous and the next page in reading order. They stay inside their part, so they never lead from one part into another.
+- Every page of a part ends with the previous and the next page in reading order. They stay inside their part, so they never lead from one part into another.
 - Each rail scrolls on its own, so a long tree never pushes the content away.
 
 ## Reading
@@ -50,7 +53,8 @@ A page answers three questions at all times: what the docs hold, where this page
 
 ## For an agent
 
-- **The Markdown of a page is served at the address of the page with `.md` added,** and the first page at `/index.md`. It is the file as written, title included.
+- **The Markdown of a page is served at the address of the page with `.md` added,** and that of the first page at `/index.md` and `/llms.txt`. It is the file as written, title included.
+- **An agent that asks for the plain address of a page gets its Markdown.** A request that accepts `text/markdown`, or that comes from `curl` or `wget`, is answered with the Markdown, and every other request with the rendered page. Every rendered page names its Markdown address in its head. How this works is held by [markdown.md](../plans/docs/for-agents/markdown.md).
 - **A page for agents offers its Markdown to a person too,** through a control beside the title that copies it and one that opens it. A page for a person has no such control, because the user said these pages are "only for users to understand how Rusu works under the hood".
 - **A page is written so that it can be acted on alone.** A command stands in a code block, exactly as it is typed.
 - The addresses that serve Markdown are kept out of search engines. The pages themselves are listed in the sitemap.
@@ -139,8 +143,8 @@ Before a page or a part of the docs is done, check these.
 
 - The prose holds its narrow column, and nothing competes with it.
 - The reader can tell where the page stands and, on a page for agents, which section of the page they are in.
-- The page ends with previous and next.
-- The Markdown of the page is served at its address with `.md`, and a page for agents offers it to be copied.
+- A page of a part ends with previous and next.
+- The Markdown of the page is served at its address with `.md` and to an agent at its plain address, and a page for agents offers it to be copied.
 - A new page is a Markdown file with a title on its first line, in the right place in the order.
 - Every colour is a token, and no decoration stands in the reading path of a page for agents.
 - A figure meets the bar of the website, draws what recurs with the kit, and keeps colour for ownership and form for state.

@@ -24,12 +24,13 @@ import { buildTree } from '@/content-tree/build-tree';
 describe('buildTree', () => {
   test('orders the pages by the number before each name, depth first', () => {
     const tree = buildTree([
-      { path: '02-reference/index.md', source: '# Reference\n' },
-      { path: 'index.md', source: '# Field guide\n' },
-      { path: '01-install.md', source: '# Install\n' },
+      { path: '01-for-agents/02-reference/index.md', source: '# Reference\n' },
+      { path: 'index.md', source: '# Rusu Docs\n' },
+      { path: '01-for-agents/index.md', source: '# For agents\n' },
+      { path: '01-for-agents/01-install.md', source: '# Install\n' },
     ]);
 
-    expect(tree.pages.map(page => page.route)).toEqual(['/', '/install', '/reference']);
+    expect(tree.pages.map(page => page.route)).toEqual(['/', '/for-agents', '/for-agents/install', '/for-agents/reference']);
   });
 });
 ```
