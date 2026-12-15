@@ -13,7 +13,7 @@
   },
   "docs/how-rusu-works/what-a-project-holds/project-instructions": {
     "verdict": "cleaned",
-    "at": "a8262e203d2c86a052d0a1e2565ff2a8f53167ea1b86e862aad74e418e1df1f8",
+    "at": "dab399998f2d9aa55f288d2945968b0e571f570008ca13bf4c993dc40f1b4242",
     "date": "2026-12-15",
     "files": [
       "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/MEMORY.md",
@@ -93,7 +93,7 @@
   },
   "docs/site/figure-kit": {
     "verdict": "cleaned",
-    "at": "0be4da43def49b8e30940cb6776372d1a90b16d5b92f10efdff211bdecf9efe7",
+    "at": "dab399998f2d9aa55f288d2945968b0e571f570008ca13bf4c993dc40f1b4242",
     "date": "2026-12-15",
     "files": [
       "_rusu/plans/docs/site/figure-kit/MEMORY.md",
