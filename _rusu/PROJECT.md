@@ -27,7 +27,7 @@ A plan with a `TBD` Approach starts with context gathering, research, brainstorm
 
 ## Edit the engine under `engine/`, never its installed copy
 
-`_rusu/docs/` and the entry files at the repository root are an installed copy of `engine/`. An install replaces them, so an edit made there is lost. A fix to `_rusu/docs/plans/INSTRUCTIONS.md` is made in `engine/docs/plans/INSTRUCTIONS.md`, also when it is one word.
+`_rusu/docs/` and the entry files at the repository root are an installed copy of `engine/`. An install replaces them, so an edit made there is lost. A fix to `_rusu/docs/SELF_MAINTENANCE.md` is made in `engine/docs/SELF_MAINTENANCE.md`, also when it is one word.
 
 The engine is installed only when the user asks for it.
 

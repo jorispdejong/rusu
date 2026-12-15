@@ -2,7 +2,7 @@
 
 ## What & why
 
-An agent is asked about one part of the project, and the project holds far more than that part. Reading all of it would fill its head before it starts. This plan holds the page at `/for-humans/using-it/where-to-work`, from `content/80-for-humans/02-using-it/02-where-to-work.md`. The manual it explains is `engine/docs/plans/INSTRUCTIONS.md`, under Navigation. What the plan folders are is held by [overview.md](../what-a-project-holds/plan-folders/overview.md), and how a session finds the plans of its request by [a-session.md](../a-session.md).
+An agent is asked about one part of the project, and the project holds far more than that part. Reading all of it would fill its head before it starts. This plan holds the page at `/for-humans/using-it/where-to-work`, from `content/80-for-humans/02-using-it/02-where-to-work.md`. The manual it explains is `engine/docs/recursive-planning/INSTRUCTIONS.md`, under Navigation. What the plan folders are is held by [overview.md](../what-a-project-holds/plan-folders/overview.md), and how a session finds the plans of its request by [a-session.md](../a-session.md).
 
 ## Approach
 

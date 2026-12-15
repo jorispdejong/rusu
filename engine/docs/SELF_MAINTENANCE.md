@@ -91,4 +91,4 @@ Everything in `_rusu/` is an instruction that a later agent follows. Writing one
 - Before you write a statement anywhere, read [HOW_TO_WRITE_INSTRUCTIONS.md](HOW_TO_WRITE_INSTRUCTIONS.md).
 - Before you edit `PROJECT.md`, read [HOW_TO_WRITE_PROJECT_MD.md](HOW_TO_WRITE_PROJECT_MD.md).
 
-A change is committed the way every change in the project is. The git rules are in [the manual of the plan folders](plans/INSTRUCTIONS.md), under Working with git. Other agents work in the same tree, so never restore it. `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` undo their uncommitted work.
+A change is committed the way every change in the project is. The git rules are in [the manual of the plan folders](recursive-planning/INSTRUCTIONS.md), under Working with git. Other agents work in the same tree, so never restore it. `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` undo their uncommitted work.

@@ -2,7 +2,7 @@
 
 ## What & why
 
-A reader who comes from the first page has seen the plan folders as a tree that grows beside the project. They do not yet know why the plans form a tree, or how the tree relates to the code. This plan holds the page at `/for-humans/what-a-project-holds/plan-folders`, from `content/80-for-humans/01-what-a-project-holds/02-plan-folders/index.md`. The manual it explains is `engine/docs/plans/INSTRUCTIONS.md`, at its highest level, under What a plan is and Information at different altitudes. One plan close up is held by [a-plan.md](a-plan.md), and how an agent reads down the tree by [where-to-work.md](../../using-it/where-to-work.md).
+A reader who comes from the first page has seen the plan folders as a tree that grows beside the project. They do not yet know why the plans form a tree, or how the tree relates to the code. This plan holds the page at `/for-humans/what-a-project-holds/plan-folders`, from `content/80-for-humans/01-what-a-project-holds/02-plan-folders/index.md`. The manual it explains is `engine/docs/recursive-planning/INSTRUCTIONS.md`, at its highest level, under What a plan is and Information at different altitudes. One plan close up is held by [a-plan.md](a-plan.md), and how an agent reads down the tree by [where-to-work.md](../../using-it/where-to-work.md).
 
 ## Approach
 

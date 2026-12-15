@@ -2,7 +2,7 @@
 
 ## What & why
 
-A person who opens How Rusu Works knows nothing of Rusu yet. Before any part, they need the whole picture one level deep: what Rusu is in a project, how the project grows as agents work in it, and how it all stays true. This plan holds the page at `/for-humans`, from `content/80-for-humans/index.md`, with its figures at the top of `src/visual/pages/how-rusu-works/`. The manuals it explains are `engine/root/AGENTS.md`, `engine/docs/SELF_MAINTENANCE.md` and `engine/docs/plans/INSTRUCTIONS.md`. What lies deeper is held by the pages below it in the tree of the [README](README.md).
+A person who opens How Rusu Works knows nothing of Rusu yet. Before any part, they need the whole picture one level deep: what Rusu is in a project, how the project grows as agents work in it, and how it all stays true. This plan holds the page at `/for-humans`, from `content/80-for-humans/index.md`, with its figures at the top of `src/visual/pages/how-rusu-works/`. The manuals it explains are `engine/root/AGENTS.md`, `engine/docs/SELF_MAINTENANCE.md` and `engine/docs/recursive-planning/INSTRUCTIONS.md`. What lies deeper is held by the pages below it in the tree of the [README](README.md).
 
 ## Approach
 

@@ -2,7 +2,7 @@
 
 ## What & why
 
-The page A plan shows what a plan holds. A reader does not yet know how a plan is written, or why an agent can trust what it reads there. The engine states one rule that underpins the plans, and the writing rules follow from it. This plan holds the page at `/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/01-what-is-true-now.md`. The manual it explains is `engine/docs/plans/INSTRUCTIONS.md`, under Timeless present. What a plan holds is held by [a-plan.md](../../what-a-project-holds/plan-folders/a-plan.md), and memory by [the-memory.md](the-memory.md).
+The page A plan shows what a plan holds. A reader does not yet know how a plan is written, or why an agent can trust what it reads there. The engine states one rule that underpins the plans, and the writing rules follow from it. This plan holds the page at `/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/01-what-is-true-now.md`. The manual it explains is `engine/docs/recursive-planning/INSTRUCTIONS.md`, under Timeless present. What a plan holds is held by [a-plan.md](../../what-a-project-holds/plan-folders/a-plan.md), and memory by [the-memory.md](the-memory.md).
 
 ## Approach
 

@@ -2,7 +2,7 @@
 
 ## What & why
 
-The first page shows the plan folders as a tree beside the project, and names them only. A reader who wants to know why the plan folders exist, what they are and what one plan holds has no page to go to. The engine explains this in a long manual, `engine/docs/plans/INSTRUCTIONS.md`, with a manual for each topic beside it. This plan holds the page Plan folders and the page A plan below it. What a project holds is held by the [README](../README.md) of its folder, and what every page of the section holds to by the [README](../../README.md) of the section.
+The first page shows the plan folders as a tree beside the project, and names them only. A reader who wants to know why the plan folders exist, what they are and what one plan holds has no page to go to. The engine explains this in a long manual, `engine/docs/recursive-planning/INSTRUCTIONS.md`, with a manual for each topic beside it. This plan holds the page Plan folders and the page A plan below it. What a project holds is held by the [README](../README.md) of its folder, and what every page of the section holds to by the [README](../../README.md) of the section.
 
 ## Approach
 

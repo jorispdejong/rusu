@@ -21,7 +21,9 @@ The source of the engine is the `engine/` folder at the repository root. It hold
 
 An install places the manuals in a project as `_rusu/docs/`, and places the root files at the root. A project's own files sit outside that folder, so an install replaces it whole. The project manual, the conventions and the staged-file rules are such files. The commands the manuals call belong to the `rusu` binary, which lives outside every project, and [the cli](../cli/README.md) holds it.
 
-A link or a path inside the engine is written for the installed position.
+A link or a path inside the engine is written for the installed position. So a link from `engine/` to the project manual or to the plan tree resolves only once the engine is installed. The folders of `engine/` mirror where their files land in a project, and not the parts of this plan tree, so an install and an upgrade copy them as they stand.
+
+The manuals of recursive planning sit in `_rusu/docs/recursive-planning/`. The name keeps them apart from `_rusu/plans/`, which holds the plans themselves.
 
 # Plans
 
@@ -37,6 +39,4 @@ Inside [project-instructions/](project-instructions/README.md), the setup of a n
 
 # Open threads
 
-- The manuals folder of the engine and the plan tree both carry the word plans. One holds the manuals of the plan system and the other holds the plans.
-- The folders inside `engine/` are split by kind of file, and this plan tree is split by part. Which shape the source takes is open.
-- From the source folder, a link to the project manual or the plan tree points at nothing.
+No open threads yet.

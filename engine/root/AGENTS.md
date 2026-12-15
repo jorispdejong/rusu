@@ -7,7 +7,7 @@ In Rusu, you are both user and maintainer. Everything you know about this projec
 Read these at the start of every session.
 
 - The project: [_rusu/PROJECT.md](_rusu/PROJECT.md).
-- How to work in it: [_rusu/docs/plans/INSTRUCTIONS.md](_rusu/docs/plans/INSTRUCTIONS.md).
+- How to work in it: [_rusu/docs/recursive-planning/INSTRUCTIONS.md](_rusu/docs/recursive-planning/INSTRUCTIONS.md).
 - The user you work for: [_rusu/USER.md](_rusu/USER.md). Git ignores it, so a fresh clone or worktree has none.
 
 Skip only if undoubtedly irrelevant.

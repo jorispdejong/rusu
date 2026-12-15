@@ -8,7 +8,7 @@ An agent believes every sentence of a plan, and a wrong plan reads exactly like 
 
 The page is at `/for-humans/maintaining-it/keeping-the-plans-true`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that the agent that works a plan leaves it true for the agent after it, and its contents list under In depth names each page below with a short line. It has no figure and no list of figures.
 
-The plan folders are kept true by the agent that works them, as `engine/docs/plans/INSTRUCTIONS.md` holds. Self-maintenance never touches them, because the user said "Self-maintenance only pertains to everything aside from the plan folders within _rusu/". So no page here shows self-maintenance at work on a plan.
+The plan folders are kept true by the agent that works them, as `engine/docs/recursive-planning/INSTRUCTIONS.md` holds. Self-maintenance never touches them, because the user said "Self-maintenance only pertains to everything aside from the plan folders within _rusu/". So no page here shows self-maintenance at work on a plan.
 
 These are the pages, in reading order. The figures of each live in the folder of its name under `keeping-the-plans-true/`.
 

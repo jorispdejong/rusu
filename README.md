@@ -9,7 +9,7 @@ This repository holds the product, and it is itself a project that Rusu manages.
 The product is these folders.
 
 - [`engine/`](engine/) is the source of the engine. The engine is the part of Rusu that is the same in every project.
-    - [`engine/docs/`](engine/docs/) holds the manuals. [`engine/docs/plans/INSTRUCTIONS.md`](engine/docs/plans/INSTRUCTIONS.md) is the manual every agent reads.
+    - [`engine/docs/`](engine/docs/) holds the manuals. [`engine/docs/recursive-planning/INSTRUCTIONS.md`](engine/docs/recursive-planning/INSTRUCTIONS.md) is the manual every agent reads.
     - [`engine/root/`](engine/root/) holds the files a project receives at its root: `AGENTS.md` and the session hooks of two agent tools.
 - [`cli/`](cli/) is the source of `rusu`, the binary that installs Rusu in a project and upgrades it. It also holds the commands of the engine, which bind plans to code and report drift.
 - [`library/`](library/) holds what a project can start from. [`library/index.toml`](library/index.toml) says when a project takes each template.

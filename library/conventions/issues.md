@@ -24,7 +24,7 @@ Before pickup the issue is the only home of what it says. It can be one rough se
 
 Pickup is the moment an agent starts to work an issue. It is the one crossing from the tracker to the plan folders.
 
-- **Pickup is intake, with the issue as the request.** Read [INTAKE.md](../docs/plans/INTAKE.md) before you pick up an issue. The issue is placed and framed as a plan like any other request.
+- **Pickup is intake, with the issue as the request.** Read [INTAKE.md](../docs/recursive-planning/INTAKE.md) before you pick up an issue. The issue is placed and framed as a plan like any other request.
 - **The description is then rewritten to two parts.** The first states the problem in a few sentences. The second names the plan folders that now hold it. Everything else the description held lives in those plans from here on.
 - **Pickup is no decision to build.** An issue that is an idea is picked up to be weighed. Its plan states the idea as a question, such as "Whether exports carry page numbers, because long exports are hard to cite". Whether it is pursued is a question for the user in the `QUESTIONS.md` of that plan, and the research lives in the plan until it is answered.
 - **An idea the user turns down leaves the plan folders.** Its plan and its line in the parent are removed, and the issue is dropped in the tracker. A reason the next agent would otherwise trip over is one entry in the `MEMORY.md` of the parent.

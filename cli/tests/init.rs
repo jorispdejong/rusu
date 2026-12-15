@@ -14,16 +14,16 @@ fn commit(folder: &Path, tag: &str) {
 fn source() -> Folder {
     let folder = Folder::new("source");
     git(&folder.0, &["init", "--quiet"]);
-    put(&folder.0, "engine/docs/plans/INSTRUCTIONS.md", "old manual\n");
+    put(&folder.0, "engine/docs/recursive-planning/INSTRUCTIONS.md", "old manual\n");
     put(&folder.0, "library/prompts/base.md", "prompt\n");
     put(&folder.0, "engine/scripts/plans/tool.py", "tool\n");
     put(&folder.0, "engine/root/AGENTS.md", "entry\n");
     put(&folder.0, "engine/root/.claude/settings.json", "{}\n");
     put(&folder.0, "library/conventions/template.md", "template\n");
     commit(&folder.0, "v0.1.0");
-    put(&folder.0, "engine/docs/plans/INSTRUCTIONS.md", "new manual\n");
+    put(&folder.0, "engine/docs/recursive-planning/INSTRUCTIONS.md", "new manual\n");
     commit(&folder.0, "v0.2.0");
-    put(&folder.0, "engine/docs/plans/INSTRUCTIONS.md", "unreleased manual\n");
+    put(&folder.0, "engine/docs/recursive-planning/INSTRUCTIONS.md", "unreleased manual\n");
     git(&folder.0, &["add", "--all"]);
     git(&folder.0, &["commit", "--quiet", "--no-verify", "-m", "unreleased"]);
     folder
@@ -41,7 +41,7 @@ fn places_the_newest_version_and_records_it() {
     let project = project();
     let address = source.0.display().to_string();
     assert_eq!(rusu::init::execute(&project.0, &address), Ok(format!("installed: Rusu 0.2.0 from {address}")));
-    assert_eq!(text(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md"), "new manual\n");
+    assert_eq!(text(&project.0, "_rusu/docs/recursive-planning/INSTRUCTIONS.md"), "new manual\n");
     assert_eq!(text(&project.0, "_rusu/prompts/base.md"), "prompt\n");
     assert!(!project.0.join("_rusu/conventions").exists());
     assert_eq!(text(&project.0, "_rusu/_scripts/plans/tool.py"), "tool\n");
@@ -84,9 +84,9 @@ fn refuses_a_project_that_holds_a_record() {
     let project = project();
     let address = source.0.display().to_string();
     rusu::init::execute(&project.0, &address).unwrap();
-    put(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md", "edited\n");
+    put(&project.0, "_rusu/docs/recursive-planning/INSTRUCTIONS.md", "edited\n");
     assert_eq!(rusu::init::execute(&project.0, &address), Err(Error::Installed("0.2.0".to_string())));
-    assert_eq!(text(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md"), "edited\n");
+    assert_eq!(text(&project.0, "_rusu/docs/recursive-planning/INSTRUCTIONS.md"), "edited\n");
 }
 
 #[test]
@@ -133,6 +133,6 @@ fn places_a_version_that_holds_no_scripts_folder() {
     let project = project();
     let address = source.0.display().to_string();
     assert_eq!(rusu::init::execute(&project.0, &address), Ok(format!("installed: Rusu 0.3.0 from {address}")));
-    assert_eq!(text(&project.0, "_rusu/docs/plans/INSTRUCTIONS.md"), "unreleased manual\n");
+    assert_eq!(text(&project.0, "_rusu/docs/recursive-planning/INSTRUCTIONS.md"), "unreleased manual\n");
     assert!(!project.0.join("_rusu/_scripts").exists());
 }

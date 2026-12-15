@@ -389,7 +389,7 @@ fn the_report_holds_the_whole_text_of_every_finding() {
     let edit = repo.short("HEAD");
     let born = repo.short("HEAD~2");
     let expected = format!(
-        "# Drift\n\n> Reconcile this by following `_rusu/docs/plans/drift/CODE.md`. Never edit `coverage.json` or this file by hand.\n> The commands write both, and a stored value is the commit at which a plan and a file last agreed.\n\n## plan-a/p.md\n\n- changed src/a.py\n  {edit} (1 file) \"edit a\"\n\n## Uncovered\n\n- src/b.py\n  {born} (born) \"init\"\n"
+        "# Drift\n\n> Reconcile this by following `_rusu/docs/recursive-planning/drift/CODE.md`. Never edit `coverage.json` or this file by hand.\n> The commands write both, and a stored value is the commit at which a plan and a file last agreed.\n\n## plan-a/p.md\n\n- changed src/a.py\n  {edit} (1 file) \"edit a\"\n\n## Uncovered\n\n- src/b.py\n  {born} (born) \"init\"\n"
     );
     assert_eq!(findings(check(&repo, &[])), "_rusu/plans/: drift in 1 plan, 1 uncovered file(s) - see _rusu/plans/DRIFT.md");
     assert_eq!(repo.drift().unwrap(), expected);

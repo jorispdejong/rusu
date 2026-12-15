@@ -2,7 +2,7 @@
 
 ## What & why
 
-The page What is true now shows that a plan states only what is true now. A reader then takes `MEMORY.md` for the place where the history of a plan goes. It keeps only what would trip up the next agent, and a memory that keeps everything hides the entry that matters. This plan holds the page at `/for-humans/maintaining-it/keeping-the-plans-true/memory`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/02-memory.md`. The manuals it explains are `engine/docs/plans/INSTRUCTIONS.md`, under The `MEMORY.md`, with `files/MEMORY.md`. What a plan folder holds is held by [a-plan.md](../../what-a-project-holds/plan-folders/a-plan.md), the timeless present by [what-is-true-now.md](what-is-true-now.md), and questions for the user by [questions.md](../questions.md).
+The page What is true now shows that a plan states only what is true now. A reader then takes `MEMORY.md` for the place where the history of a plan goes. It keeps only what would trip up the next agent, and a memory that keeps everything hides the entry that matters. This plan holds the page at `/for-humans/maintaining-it/keeping-the-plans-true/memory`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/02-memory.md`. The manuals it explains are `engine/docs/recursive-planning/INSTRUCTIONS.md`, under The `MEMORY.md`, with `files/MEMORY.md`. What a plan folder holds is held by [a-plan.md](../../what-a-project-holds/plan-folders/a-plan.md), the timeless present by [what-is-true-now.md](what-is-true-now.md), and questions for the user by [questions.md](../questions.md).
 
 ## Approach
 
