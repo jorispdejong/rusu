@@ -111,6 +111,5 @@ Every page has its figures, and no skeleton page is left. The figures of the pag
     - Keeping the instructions true: self-maintenance covers everything in `_rusu/` except the plan folders. A file that nothing points to is never read. Two of the three moments that start self-maintenance. The subagent judges whether a change is worth making, makes the small change in doubt, and decides alone where a rule lives.
     - How to write instructions: the boundary names a kind of decision, never a list of cases. The check of a fact is a search.
     - Questions: a question recommends no direction.
-    - A session: the plans of a request are found by a search of coverage and of the text of the plans. Why new work never starts on a stale plan. Why the order of leaving is fixed.
     - The library: the prompts the library keeps. The index names the templates a template adds to. A project keeps no record of a template it took.
     - Installation: `rusu init` refuses a project that has a record, and completes an install that stopped halfway. A session that ends mid-merge leaves the workspace for the next agent. The agent reads both diffs whole before its first edit, and an edit that holds beside the new version is merged without asking.
