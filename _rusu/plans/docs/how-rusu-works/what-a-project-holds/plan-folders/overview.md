@@ -42,7 +42,7 @@ The overview adds an open plan, `sign-in.md`, which One path down leaves out, be
 
 ### What the plan folders are
 
-The figure shows the plan folders whole, inside a real nested project. Every part of it answers one of the four needs, and it builds in the order of the grid above it.
+The figure shows the plan folders whole, inside a real nested project. Every part of it answers one of the four needs, and it builds in the order of the grid above it. Each step names its need at the top right of the project, in the words of the grid, and the name pops as its part comes in. So a reader sees which need each part answers without the prose. At rest no need is named.
 
 - **A place to plan.** The project appears with its own work, and the plan folders appear beside it with one plan file, `sign-in.md`.
 - **A cold agent continues.** `sign-in.md` opens into a card that shows the frame every plan has: What & why, with users sign in by email; Approach, with one form, then links; Where it stands, with the form done, links next. As the card appears, it and `sign-in.md` light up together, and they take a turn of their own among the pairs at rest.

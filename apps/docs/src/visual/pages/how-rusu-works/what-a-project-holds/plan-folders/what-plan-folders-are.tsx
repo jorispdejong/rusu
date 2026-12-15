@@ -1,7 +1,9 @@
 import { Figure } from '@/figure/figure';
+import { FigureText } from '@/figure/figure-text';
 import { Part } from '@/figure/part';
 import { RestCycle } from '@/figure/rest-loop';
 import type { FigureStep } from '@/figure/step-rail';
+import { textWidth } from '@/figure/text-width';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 
 import {
@@ -36,6 +38,44 @@ const FRAME = 2;
 const TREE = 3;
 const LINKS = 4;
 const REST_TURN_MS = 2400;
+const NEED_SIZE = 14;
+const NEED_INSET_X = 24;
+const NEED_INSET_Y = 34;
+
+const NEEDS = [
+  { name: 'a place to plan', step: PLACE },
+  { name: 'a cold agent continues', step: FRAME },
+  { name: 'several agents need structure', step: TREE },
+  { name: 'kept in sync with the code', step: LINKS },
+];
+
+interface NeedNamesProps {
+  layout: OverviewLayout;
+}
+
+const NeedNames = ({ layout }: NeedNamesProps) => {
+  const right = layout.project.x + layout.project.width - NEED_INSET_X;
+  const baseline = layout.project.y + NEED_INSET_Y;
+
+  return (
+    <>
+      {NEEDS.map(need => {
+        const width = textWidth(need.name, NEED_SIZE);
+        const box = { x: right - width - 6, y: baseline - 17, width: width + 12, height: 24 };
+
+        return (
+          <Part key={need.name} steps={[need.step]} until={need.step + 1}>
+            <Added step={need.step} box={box} corner={8}>
+              <FigureText x={right} y={baseline} kind='note' anchor='end'>
+                {need.name}
+              </FigureText>
+            </Added>
+          </Part>
+        );
+      })}
+    </>
+  );
+};
 
 const drawingOf = (layout: OverviewLayout) => {
   const rows = PLAN_ORDER.map(id => layout.rows[id]);
@@ -45,6 +85,7 @@ const drawingOf = (layout: OverviewLayout) => {
   return (
     <>
       <FrameGround frame={layout} steps={[PLACE]} />
+      <NeedNames layout={layout} />
       <Part steps={[PLACE]}>
         <ExampleCode layout={layout} />
       </Part>
