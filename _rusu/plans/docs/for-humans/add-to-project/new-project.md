@@ -12,7 +12,7 @@ What the command places is held by [first-install.md](../../../install/first-ins
 
 ### The chat
 
-The first two figures have the chat with the agent at the left, as a place named "chat with your agent". The user said "In both figures, it must be clear that an agent is handling it all." So what the agent does shows in the chat, and the agent `a7f2` walks from the chat to what it touches. The chat holds four kinds of entry, one at a time per step. A message of the user is a dark bubble at the right that types itself, with the user beside it. A message of the agent is a coral bubble at the left. A line of work has a coral mark that pings while its step runs and turns to a check after. A command the agent runs is a line of work too, "Running" followed by the command in a coral pill. The user asked to "make the `rusu init` look more like it's a command the agent runs rather than the user", because that "makes it clear that the user needs to do almost nothing".
+Every figure has the chat with the agent at the left, as a place named "chat with your agent". Of the first two the user said "In both figures, it must be clear that an agent is handling it all." So what the agent does shows in the chat, and the agent `a7f2` walks from the chat to what it touches. The chat holds four kinds of entry, one at a time per step. A message of the user is a dark bubble at the right that types itself, with the user beside it. A message of the agent is a coral bubble at the left. A line of work has a coral mark that pings while its step runs and turns to a check after. A command the agent runs, or a prompt it reads, is a line of work too. A verb such as "Running" or "Reading" stands before its name in a coral pill. The user asked to "make the `rusu init` look more like it's a command the agent runs rather than the user", because that "makes it clear that the user needs to do almost nothing".
 
 ### One message
 
@@ -24,7 +24,7 @@ The prose says the agent makes a folder for the project or takes the one the use
 
 The user said to "Keep the version out of the figure "Everything is placed", because it just clutters the whole visualization." So the figure shows no source, no version and no history. It shows the chat at the left and the project `my-project` at the right.
 
-The chat goes on from the one message. The user asked to show the earlier messages "as like it's scrolled down". The first figure's message and its lines of work come up sent and checked, with the top of the chat fading them out. When `a7f2` runs `rusu init` they scroll up, and only their last lines stay in view above the new entries. Both figures take the message from one list, so the two chats cannot drift apart.
+The chat goes on from the one message. The user asked to show the earlier messages "as like it's scrolled down". The first figure's message and its lines of work come up sent and checked, with the top of the chat fading them out. When `a7f2` runs `rusu init` they scroll up, and only their last lines stay in view above the new entries.
 
 The project already holds a `CLAUDE.md`, so the figure draws a file that needs settling. `a7f2` runs `rusu init` from the chat. The folder `_rusu/` appears, and the files of Rusu travel from the chip to their places: `AGENTS.md`, `.claude/settings.json` and `.git/hooks/post-commit` outside `_rusu/`, and `docs/`, `prompts/` and `.gitignore` inside it. `CLAUDE.md` is left alone. A dotted coral outline `.install/` comes up in `_rusu/` with `rusu/CLAUDE.md` and `project/CLAUDE.md`, and `a7f2` reads them. It asks in the chat "You already have a CLAUDE.md. Can I add one line to it?", and the user answers "Yes, go ahead". `a7f2` goes to `CLAUDE.md`, which gets a check, and `rusu/CLAUDE.md` is struck. `a7f2` runs `rusu init --finish`. `.install/` is gone, and in its place the outline "templates" holds `PROJECT.md`, `USER.md`, `plans/README.md` and `plans/MEMORY.md`. The record `rusu.toml` appears last in `_rusu/`. The chat says "Every file is in place", and `a7f2` stands beside it.
 
@@ -32,19 +32,19 @@ The prose says that git ignores `USER.md`, and that the record is written last s
 
 ### The setup
 
-The folder `_rusu/` stands at the right with the prompt and the files the setup fills, each with a note of what it holds. The notes start as "blank", "none yet" and "not set up". At the left stands the user, with one card under them at a time.
+The user asked that the figure "again starts from the previous chat, scrolls up the messages and adds the new message of "reading set-up-project.md"". So the chat goes on from the moment every file is in place. The earlier messages of both figures stand above it, faded at the top, and scroll up when the step starts. At the right stands `my-project` with every file the figure before placed, and the templates still blank. The chat says "Reading" with `set-up-project.md` in its pill. The prompt travels out of `prompts/` to a row of its own under the templates, and `a7f2` walks to it and reads it.
 
-The user asks "Set up Rusu", and `a7f2` reads the prompt. A card with the questions about the project comes up, and the note of the root plan turns to "the project". Then the session stops, halfway, and the files stay as they are. `e41b` starts a new session, reads that `PROJECT.md` says "not set up", reads what is written, and goes on with the work and then the user. The note of `PROJECT.md` turns to "set up" last. At rest the card lists the three topics with a check each, and a band of light sweeps over the files in turn.
+The figure ends there. What follows the reading is designed with the user, together with the prompt. The prose already says what the setup does: the agent questions the user one topic at a time, writes each answer into its file as it comes, and a setup that stops halfway is taken up by the next agent. The figure draws none of that yet.
 
-The stop stands in the middle of the story and not in a figure of its own, because going on from it is how the setup works and not a repair.
+All three figures take their earlier messages and the files of the project from shared lists, so a later figure shows exactly what the one before it left.
 
 ## Steps
 
 - [x] Draw the message and the first moment, and write their prose.
-- [ ] Design the figure of the setup and its prompt with the user.
+- [x] Draw the setup up to the reading of the prompt.
+- [ ] Design what follows the reading with the user, together with the prompt.
 - [ ] The user reviews the page.
 
 ## Open threads
 
 - The message in the chat is "Read docs.rusu.app/for-agents and add it to my project". The prompt of the website and of `packages/utils/src/install.ts` is "Read docs.rusu.app and add Rusu to my project".
-- The user calls the prompt of the setup `set-up-project.md`, and [project-setup.md](../../../engine/project-instructions/project-setup.md) names it `set-up-rusu.md`. The name is not confirmed.

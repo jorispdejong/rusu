@@ -2,7 +2,7 @@
 
 ## What & why
 
-The figures of [upgrade.md](upgrade.md) show the engine coming into a project from outside it, in more than one figure. Drawn apart, the pictures drift apart, and a reader no longer sees that it is the same move. This plan holds the one picture they draw. The figures of [new-project.md](new-project.md) draw no source, and borrow the step note and the changing note from it. What each figure does with the picture is held by its own page.
+The figures of [upgrade.md](upgrade.md) show the engine coming into a project from outside it, in more than one figure. Drawn apart, the pictures drift apart, and a reader no longer sees that it is the same move. This plan holds the one picture they draw. The figures of [new-project.md](new-project.md) draw no source, and take only the corner of a block and the place beside a command chip from it. What each figure does with the picture is held by its own page.
 
 ## Approach
 

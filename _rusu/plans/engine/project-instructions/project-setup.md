@@ -18,7 +18,7 @@ A new project receives its starter files beside each other at the top of its `_r
 
 ### The prompt
 
-A prompt of the library, `set-up-rusu.md`, leads the setup. An install places it in `_rusu/prompts/` with the others. It tells the agent to set Rusu up with the user and to question the user closely, and it says where each answer is written.
+A prompt of the library, `set-up-project.md`, leads the setup. An install places it in `_rusu/prompts/` with the others. It tells the agent to set Rusu up with the user and to question the user closely, and it says where each answer is written.
 
 The setup goes through three topics, in this order, because each one builds on the one before it.
 
