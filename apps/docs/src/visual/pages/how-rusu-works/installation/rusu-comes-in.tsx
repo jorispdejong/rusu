@@ -1,7 +1,7 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { commandChipBox } from '@/figure/command-chip';
-import { Flash } from '@/figure/effects';
+import { Flash, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { Place } from '@/figure/place';
 import type { Point } from '@/figure/point';
@@ -27,6 +27,7 @@ import {
   type RecordLayout,
   Source,
   type SourceLayout,
+  StepNote,
   besideChip,
   recordBox,
   versionName,
@@ -44,10 +45,11 @@ type Layout = {
   history: HistoryLayout;
   beads: { earlier: number[]; install: number };
   agent: { from: Point; atRecord: Point; atCommit: Point; exit: Point };
+  refused: Point;
 };
 
 const LABEL =
-  'Rusu comes in. A project holds its own work, the website with sign-in and account, and payments with refunds, and a history of commits. Outside it stands the source of Rusu, which holds each version of the engine. Agent a7f2 runs rusu init at the top of the project. The engine of the newest version, version 1, is copied into the project: the front door, the manuals and the hooks. The record, _rusu/rusu.toml, is written last, and names version 1. The work of the project stays as it is. a7f2 commits the install on the history.';
+  'Rusu comes in. A project holds its own work, the website with sign-in and account, and payments with refunds, and a history of commits. Outside it stands the source of Rusu, which holds each version of the engine. Agent a7f2 runs rusu init at the top of the project. The engine of the newest version, version 1, is copied into the project: the front door, the manuals and the hooks. The record, _rusu/rusu.toml, is written last, and names version 1. The work of the project stays as it is. a7f2 commits the install on the history. a7f2 runs rusu init again: the project has a record, so the command refuses.';
 
 const SUMMARY = 'rusu init copies the newest engine into a project and records its version';
 
@@ -58,6 +60,7 @@ const STEPS: FigureStep[] = [
   { text: 'the newest version of the engine is copied in, and the work of the project stays as it is' },
   { agent: 'a7f2', text: 'the record, _rusu/rusu.toml, is written last, and names version 1' },
   { agent: 'a7f2', text: 'commits the install' },
+  { agent: 'a7f2', text: 'runs rusu init again: the project has a record, so the command refuses' },
 ];
 
 const PROJECT_STEP = 1;
@@ -66,12 +69,16 @@ const INIT_STEP = 3;
 const COPY_STEP = 4;
 const RECORD_STEP = 5;
 const COMMIT_STEP = 6;
+const REFUSE_STEP = 7;
 
 const AGENT = 'agent';
 const AT_CHIP = 0;
 const AT_RECORD = 1;
 const AT_COMMIT = 2;
-const STEP_STOPS = [ABSENT, ABSENT, AT_CHIP, AT_CHIP, AT_RECORD, AT_COMMIT];
+const AT_AGAIN = 3;
+const STEP_STOPS = [ABSENT, ABSENT, AT_CHIP, AT_CHIP, AT_RECORD, AT_COMMIT, AT_AGAIN];
+
+const REFUSED = 'the record is there, so it refuses';
 
 const INIT = 'rusu init';
 const REST_EVERY_MS = 6200;
@@ -116,11 +123,12 @@ const WIDE: Layout = {
     atCommit: { x: 624, y: 282 },
     exit: { x: 990, y: 330 },
   },
+  refused: { x: 150, y: 336 },
 };
 
 const TALL: Layout = {
   width: 360,
-  height: 612,
+  height: 636,
   source: {
     place: { x: 6, y: 6, width: 348, height: 126 },
     outline: { x: 20, y: 56, width: 320, height: 66 },
@@ -150,14 +158,15 @@ const TALL: Layout = {
     editedAt: { x: 164, y: 426 },
   },
   record: { card: { x: 20, y: 432 }, versionAt: { x: 212, y: 459 } },
-  history: { outline: { x: 6, y: 510, width: 348, height: 92 }, rail: { from: 20, to: 340, y: 542 } },
+  history: { outline: { x: 6, y: 534, width: 348, height: 92 }, rail: { from: 20, to: 340, y: 566 } },
   beads: { earlier: [40, 90, 140], install: 230 },
   agent: {
     from: { x: -40, y: 166 },
     atRecord: { x: 300, y: 456 },
-    atCommit: { x: 252, y: 520 },
-    exit: { x: 400, y: 590 },
+    atCommit: { x: 252, y: 544 },
+    exit: { x: 400, y: 614 },
   },
+  refused: { x: 180, y: 515 },
 };
 
 const agentRoute = (layout: Layout): Route => ({
@@ -166,6 +175,7 @@ const agentRoute = (layout: Layout): Route => ({
     { to: besideChip(layout.chip, INIT), tag: 'right' },
     { to: layout.agent.atRecord, tag: 'above' },
     { to: layout.agent.atCommit, tag: 'right' },
+    { to: besideChip(layout.chip, INIT), tag: 'right' },
   ],
   exit: layout.agent.exit,
 });
@@ -207,6 +217,11 @@ const drawingOf = (layout: Layout) => (
     <OnArrival actor={AGENT} stop={AT_RECORD}>
       <Flash {...recordBox(layout.record)} corner={13} />
     </OnArrival>
+    <OnArrival actor={AGENT} stop={AT_AGAIN}>
+      <Flash {...commandChipBox(layout.chip, INIT)} corner={20} />
+      <ReadSweep {...recordBox(layout.record)} corner={13} delay={400} />
+    </OnArrival>
+    <StepNote at={layout.refused} lines={[REFUSED]} step={REFUSE_STEP} />
     <RestCycle everyMs={REST_EVERY_MS} items={[<RestCopy key='copy' layout={layout} />]} />
     <Actor
       id={AGENT}

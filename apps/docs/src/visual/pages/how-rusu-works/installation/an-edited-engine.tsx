@@ -29,6 +29,7 @@ import {
   type RecordLayout,
   Source,
   type SourceLayout,
+  StepNote,
   WORKSPACE_NAME,
   WORKSPACE_ROWS,
   type WorkspaceRow,
@@ -47,10 +48,12 @@ type Layout = {
   history: HistoryLayout;
   beads: { earlier: number[]; install: number; upgrade: number; work: number[]; edit: number; next: number };
   agent: { from: Point; atMerged: Point; mergedTag: TagSide; exit: Point };
+  nextFrom: Point;
+  note: Point;
 };
 
 const LABEL =
-  'An edited engine. The project holds the Rusu engine at version 2, and its record names version 2. A commit of the project edits its copy of the manuals. The source of Rusu gains version 3. Agent a7f2 runs rusu upgrade. The copy is edited, so the command leaves it as it is and opens a workspace, _rusu/.upgrade/, with old/, new/, local/ and merged/. a7f2 builds the merged engine in merged/: version 3, with the edit kept. a7f2 runs rusu upgrade --finish. The merged engine replaces the copy, the edited manuals stay, the record takes version 3, the workspace is gone, and a7f2 commits the two together.';
+  'An edited engine. The project holds the Rusu engine at version 2, and its record names version 2. A commit of the project edits its copy of the manuals. The source of Rusu gains version 3. Agent a7f2 runs rusu upgrade. The copy is edited, and replacing it would lose the edit, so the command leaves it as it is and opens a workspace, _rusu/.upgrade/, with old/, new/, local/ and merged/. a7f2 builds the merged engine in merged/: version 3, with the edit kept. The session of a7f2 ends mid-merge, and the workspace stays. Agent e41b goes on from merged/ and runs rusu upgrade --finish. The merged engine replaces the copy, the edited manuals stay, the record takes version 3, the workspace is gone, and e41b commits the two together.';
 
 const SUMMARY = 'an edited engine is merged with the new version in a workspace, and the edit survives the upgrade';
 
@@ -59,19 +62,29 @@ const STEPS: FigureStep[] = [
   { text: 'the source of Rusu gains version 3' },
   { agent: 'a7f2', text: 'runs rusu upgrade, which leaves the edited copy as it is and opens a workspace' },
   { agent: 'a7f2', text: 'builds the merged engine in merged/: version 3, with the edit kept' },
-  { agent: 'a7f2', text: 'runs rusu upgrade --finish, and commits the merged engine and the record together' },
+  { agent: 'e41b', text: 'the session of a7f2 ends mid-merge, and e41b goes on from merged/' },
+  { agent: 'e41b', text: 'runs rusu upgrade --finish, and commits the merged engine and the record together' },
 ];
 
 const EDIT_STEP = 1;
 const RELEASE_STEP = 2;
 const OPEN_STEP = 3;
-const FINISH_STEP = 5;
+const HANDOVER_STEP = 5;
+const FINISH_STEP = 6;
 
 const AGENT = 'agent';
 const AT_UPGRADE = 0;
 const AT_MERGED = 1;
-const AT_FINISH = 2;
-const STEP_STOPS = [ABSENT, ABSENT, AT_UPGRADE, AT_MERGED, AT_FINISH];
+const STEP_STOPS = [ABSENT, ABSENT, AT_UPGRADE, AT_MERGED, ABSENT, ABSENT];
+
+const NEXT_AGENT = 'next-agent';
+const NEXT_AT_MERGED = 0;
+const NEXT_AT_FINISH = 1;
+const NEXT_STEP_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, NEXT_AT_MERGED, NEXT_AT_FINISH];
+const NEXT_DELAY = 900;
+
+const WHY_WORKSPACE = 'replacing it would lose the edit';
+const MID_MERGE = 'the session ends mid-merge';
 
 const UPGRADE = 'rusu upgrade';
 const FINISH = 'rusu upgrade --finish';
@@ -121,11 +134,13 @@ const WIDE: Layout = {
   history: { outline: { x: 310, y: 296, width: 610, height: 112 }, rail: { from: 330, to: 900, y: 334 } },
   beads: { earlier: [350], install: 400, upgrade: 470, work: [530], edit: 590, next: 780 },
   agent: { from: { x: -40, y: 288 }, atMerged: { x: 900, y: 220 }, mergedTag: 'above', exit: { x: 990, y: 380 } },
+  nextFrom: { x: 990, y: 220 },
+  note: { x: 150, y: 336 },
 };
 
 const TALL: Layout = {
   width: 360,
-  height: 672,
+  height: 686,
   source: {
     place: { x: 6, y: 6, width: 348, height: 126 },
     outline: { x: 20, y: 56, width: 320, height: 66 },
@@ -157,9 +172,11 @@ const TALL: Layout = {
       merged: { x: 184, y: 476, width: 140 },
     },
   },
-  history: { outline: { x: 6, y: 562, width: 348, height: 100 }, rail: { from: 20, to: 340, y: 596 } },
+  history: { outline: { x: 6, y: 576, width: 348, height: 100 }, rail: { from: 20, to: 340, y: 610 } },
   beads: { earlier: [], install: 44, upgrade: 116, work: [164], edit: 212, next: 290 },
-  agent: { from: { x: -40, y: 166 }, atMerged: { x: 300, y: 396 }, mergedTag: 'left', exit: { x: 400, y: 620 } },
+  agent: { from: { x: -40, y: 166 }, atMerged: { x: 300, y: 396 }, mergedTag: 'left', exit: { x: 400, y: 634 } },
+  nextFrom: { x: 400, y: 396 },
+  note: { x: 180, y: 563 },
 };
 
 const rowBox = (row: Row): Box => ({ ...row, height: ROW_HEIGHT });
@@ -168,6 +185,14 @@ const agentRoute = (layout: Layout): Route => ({
   from: layout.agent.from,
   legs: [
     { to: besideChip(layout.chip, UPGRADE), tag: 'right' },
+    { to: layout.agent.atMerged, tag: layout.agent.mergedTag },
+  ],
+  exit: layout.agent.exit,
+});
+
+const nextAgentRoute = (layout: Layout): Route => ({
+  from: layout.nextFrom,
+  legs: [
     { to: layout.agent.atMerged, tag: layout.agent.mergedTag },
     { to: besideChip(layout.chip, FINISH), tag: 'above' },
   ],
@@ -268,9 +293,14 @@ const drawingOf = (layout: Layout) => {
       <OnArrival actor={AGENT} stop={AT_MERGED}>
         <Flash {...rowBox(layout.workspace.rows.merged)} corner={12} />
       </OnArrival>
-      <OnArrival actor={AGENT} stop={AT_FINISH}>
+      <OnArrival actor={NEXT_AGENT} stop={NEXT_AT_MERGED}>
+        <Flash {...rowBox(layout.workspace.rows.merged)} corner={12} />
+      </OnArrival>
+      <OnArrival actor={NEXT_AGENT} stop={NEXT_AT_FINISH}>
         <Flash {...commandChipBox(layout.chip, FINISH)} corner={20} />
       </OnArrival>
+      <StepNote at={layout.note} lines={[WHY_WORKSPACE]} step={OPEN_STEP} />
+      <StepNote at={layout.note} lines={[MID_MERGE]} step={HANDOVER_STEP} />
       <RestCycle everyMs={REST_EVERY_MS} items={[<KeptEdit key='kept' layout={layout} />]} />
       <Actor
         id={AGENT}
@@ -279,6 +309,15 @@ const drawingOf = (layout: Layout) => {
         rest='stay'
         restStop={ABSENT}
         names={['a7f2']}
+      />
+      <Actor
+        id={NEXT_AGENT}
+        route={nextAgentRoute(layout)}
+        stepStops={NEXT_STEP_STOPS}
+        rest='stay'
+        restStop={ABSENT}
+        names={['e41b']}
+        delay={NEXT_DELAY}
       />
     </>
   );

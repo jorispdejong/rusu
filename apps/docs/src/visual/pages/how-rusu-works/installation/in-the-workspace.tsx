@@ -19,7 +19,7 @@ import { User } from '@/figure/user';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
 
-import { ChangingNote, WORKSPACE_NAME, WORKSPACE_ROWS, type WorkspaceRow } from './scene';
+import { ChangingNote, StepNote, WORKSPACE_NAME, WORKSPACE_ROWS, type WorkspaceRow } from './scene';
 
 type Bend = { from: Point; to: Point; via?: Point; label: Point; anchor: 'start' | 'middle' | 'end' };
 
@@ -33,11 +33,12 @@ type Layout = {
   projectDiff: Bend;
   user: Point;
   question: { x: number; y: number; width: number };
+  note: Point;
   agent: { from: Point; atDiffs: Point; diffsTag: TagSide; atMerged: Point; atUser: Point; exit: Point };
 };
 
 const LABEL =
-  'In the workspace. The workspace _rusu/.upgrade/ holds old/, the engine at version 2, new/, the engine at version 3, local/, the edited copy, and merged/, which starts as a copy of new/. Both diffs start at version 2: the source diff runs to version 3 and the project diff runs to the edited copy. Agent a7f2 reads both whole, and builds the merged engine in merged/: version 3, with the edit kept. An edit that cannot hold beside version 3 is a conflict, and a7f2 asks the user one question: resolve automatically, or review each conflict. The user answers, and a7f2 resolves every conflict that way.';
+  'In the workspace. The workspace _rusu/.upgrade/ holds old/, the engine at version 2, new/, the engine at version 3, local/, the edited copy, and merged/, which starts as a copy of new/. Both diffs start at version 2: the source diff runs to version 3 and the project diff runs to the edited copy. Agent a7f2 reads both whole before the first edit, because one edit can bear on another file. It builds the merged engine in merged/: version 3, with the edit kept. An edit that holds beside version 3 is merged without asking. An edit that cannot hold beside version 3 is a conflict, and a7f2 asks the user one question: resolve automatically, or review each conflict. The user answers, and a7f2 resolves every conflict that way.';
 
 const SUMMARY = 'both diffs start at the old version, and a conflict goes to the user as one question';
 
@@ -64,6 +65,8 @@ const STEP_STOPS = [ABSENT, AT_DIFFS, AT_MERGED, AT_USER, AT_RESOLVED];
 
 const REST_EVERY_MS = 5600;
 const MERGED_AFTER = 'with the edit';
+const READ_WHOLE = ['read whole, before the first edit', 'one edit can bear on another file'];
+const MERGE_OR_ASK = ['an edit that holds is merged', 'a conflict goes to the user'];
 const EDGE = 14;
 
 const QUESTION: SheetLine[] = [
@@ -100,6 +103,7 @@ const wideLayout = (): Layout => {
     },
     user: { x: 44, y: 40 },
     question: { x: 20, y: 74, width: 260 },
+    note: { x: 160, y: 100 },
     agent: {
       from: { x: -40, y: 120 },
       atDiffs: { x: 444, y: 116 },
@@ -139,6 +143,7 @@ const tallLayout = (): Layout => {
     },
     user: { x: 30, y: 276 },
     question: { x: 6, y: 308, width: 348 },
+    note: { x: 180, y: 284 },
     agent: {
       from: { x: -40, y: 276 },
       atDiffs: { x: 140, y: 90 },
@@ -224,6 +229,8 @@ const drawingOf = (layout: Layout) => (
         <Diff bend={layout.projectDiff} owner='project' label="project's diff" />
       </Part>
     </FolderCard>
+    <StepNote at={layout.note} lines={READ_WHOLE} step={DIFFS_STEP} />
+    <StepNote at={layout.note} lines={MERGE_OR_ASK} step={MERGE_STEP} />
     <User x={layout.user.x} y={layout.user.y} steps={[ASK_STEP]} />
     <Part steps={[ASK_STEP]}>
       <FigureText x={layout.user.x + 30} y={layout.user.y + 5} kind='name'>

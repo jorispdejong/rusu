@@ -1,4 +1,5 @@
 import { CommandChip, commandChipBox } from '@/figure/command-chip';
+import { FigureText } from '@/figure/figure-text';
 import { FileCard, fileWidth } from '@/figure/file-card';
 import { Commit, Rail } from '@/figure/history';
 import { Part } from '@/figure/part';
@@ -6,6 +7,7 @@ import { Place } from '@/figure/place';
 import type { Point } from '@/figure/point';
 import { Rewrite } from '@/figure/rewrite';
 import { OnStep, StepGate } from '@/figure/step-gate';
+import { textWidth } from '@/figure/text-width';
 import { TRAVEL_MS, Travel } from '@/figure/travel';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
@@ -162,6 +164,40 @@ const CutNote = ({ at, text, width }: { at: Point; text: string; width: number }
 
 const NOTE_UNIT = 0.53;
 const noteWidth = (text: string): number => text.length * NOTE_SIZE * NOTE_UNIT;
+
+const STEP_NOTE_PAD = 8;
+const STEP_NOTE_RISE = 17;
+const STEP_NOTE_HEIGHT = 24;
+const STEP_NOTE_LEADING = 20;
+
+interface StepNoteProps {
+  at: Point;
+  lines: string[];
+  step: number;
+  until?: number;
+}
+
+export const StepNote = ({ at, lines, step, until = step + 1 }: StepNoteProps) => {
+  const width = Math.max(...lines.map(line => textWidth(line, NOTE_SIZE)));
+  const box = {
+    x: at.x - width / 2 - STEP_NOTE_PAD,
+    y: at.y - STEP_NOTE_RISE,
+    width: width + STEP_NOTE_PAD * 2,
+    height: STEP_NOTE_HEIGHT + (lines.length - 1) * STEP_NOTE_LEADING,
+  };
+
+  return (
+    <Part steps={[step]} until={until}>
+      <Added step={step} box={box} corner={8}>
+        {lines.map((line, index) => (
+          <FigureText key={line} x={at.x} y={at.y + index * STEP_NOTE_LEADING} kind='note' anchor='middle'>
+            {line}
+          </FigureText>
+        ))}
+      </Added>
+    </Part>
+  );
+};
 
 interface EngineProps {
   layout: EngineLayout;
