@@ -17,8 +17,9 @@ The page starts from the very basics, which is why a user might want something o
 These hold for the design.
 
 - **Orchestration is one layer on top of several projects.** It is a single folder, "completely separate from the children in it". It uses many ideas of Rusu and leaves out what it does not need.
-- **Not everything under it has Rusu.** Errands are the example of the user.
-- **A software project is assumed to have Rusu.** When the user tells orchestration that they want to start a new project, it sets the project up with Rusu by default.
+- **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
+- **A one-off task stands in a default project called errands,** which is "essentially a personal to-do list". Whether errands is the right idea is open.
+- **A software project is assumed to have Rusu, and not every project is software.** When the user tells orchestration that they want to start a new project, it sets the project up with Rusu by default.
 - **The user can still work in one project directly,** with agents in that project.
 
 The first figure shows the idea alone: a project with Rusu in it, a second one beside it, errands without Rusu, and then orchestration above all of them. The user talks to that one place, and it reaches each of them.
@@ -30,6 +31,9 @@ The first figure shows the idea alone: a project with Rusu in it, a second one b
 
 ## Open threads
 
+- Where a to-do that needs the user lives, and where the user sees it. Booking an appointment with a mortgage advisor belongs to the move to a different country, and it is also an errand the user has to run. A software project always has many open to-dos, and the user doubts whether those belong among the errands.
+- Whether to-dos get a structure, and which.
+- What a personal project holds, since it has no code and may have no Rusu.
 - What orchestration does with a software project that does not have Rusu yet.
 - How a request of the user reaches a project, and who starts an agent there.
 - What orchestration itself remembers.
