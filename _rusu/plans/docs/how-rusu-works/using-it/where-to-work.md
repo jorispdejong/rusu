@@ -12,7 +12,7 @@ The page has one figure, under the heading One path down. Its figures live in `s
 
 ### One path down
 
-Agent `a7f2` is asked about refunds and knows nothing. It reads the root `README.md`, and the whole of the project's own work lights up with it. It reads `payments/`, and only `payments/` lights up. It reads `refunds.md`, and only refunds lights up. Then it walks the line to the code of refunds. Each level is narrower and more precise, and the plans off the path fade from the second level on, left unread. At rest the four levels light up in turn. The figure hides its narrated line.
+The request, a change to refunds, waits as a card from outside in the top row of the project. Agent `a7f2` starts beside it and knows nothing. It walks to the root `README.md` and reads it, and the whole of the project's own work lights up with it. It reads `payments/`, and only `payments/` lights up. It reads `refunds.md`, and only refunds lights up. Then it walks the line to the code of refunds. Each level is narrower and more precise, and the plans off the path fade from the second level on, left unread. At rest the four levels light up in turn. The figure hides its narrated line.
 
 How a session starts and ends is left to the page A session.
 

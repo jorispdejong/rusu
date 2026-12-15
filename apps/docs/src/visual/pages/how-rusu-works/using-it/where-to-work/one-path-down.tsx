@@ -2,7 +2,9 @@ import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
+import { FileCard, fileWidth } from '@/figure/file-card';
 import { Part } from '@/figure/part';
+import type { Point } from '@/figure/point';
 import { RestCycle } from '@/figure/rest-loop';
 import { ABSENT, type Leg } from '@/figure/route';
 import { StepDim } from '@/figure/step-dim';
@@ -31,7 +33,7 @@ import {
 } from '@/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/project-picture';
 
 const LABEL =
-  'One path down. The same project holds its code and, beside it, the plan folders. Agent a7f2 is asked about refunds and knows nothing. It reads the root README.md, and the whole of the code lights up with it. It reads payments/, and only payments/ lights up, while the plans off the path fade, left unread: website/, sign-in.md and account.md. It reads refunds.md, and only refunds lights up. Then it follows the line to the code of refunds. Each level is narrower and more precise.';
+  'One path down. The same project holds its code and, beside it, the plan folders. A request, a change to refunds, waits in its top row. Agent a7f2 comes with it and knows nothing. It reads the root README.md, and the whole of the code lights up with it. It reads payments/, and only payments/ lights up, while the plans off the path fade, left unread: website/, sign-in.md and account.md. It reads refunds.md, and only refunds lights up. Then it follows the line to the code of refunds. Each level is narrower and more precise.';
 
 const SUMMARY = 'an agent reads one path down to the code it needs, each level narrower, and leaves the rest unread';
 
@@ -47,6 +49,11 @@ const OFF_PATH: ExamplePlanId[] = ['website', 'signIn', 'account'];
 const FADED_FROM = 2;
 const REST_TURN_MS = 2400;
 const READER = 'reader';
+const REQUEST = 'a change to refunds';
+const REQUEST_INSET = 16;
+const REQUEST_DROP = 12;
+const CARD_MIDDLE = 22;
+const CARD_SIDE = 16;
 
 type Level = { step: number; plan?: ExamplePlanId; part: Box; corner: number };
 
@@ -60,6 +67,11 @@ const legsOf = (layout: ExampleLayout): Leg[] => [
   { to: standBy(chipOf(layout, 'refunds')), tag: 'above' as const },
 ];
 
+const requestOf = (layout: ExampleLayout): Point => ({
+  x: layout.project.x + layout.project.width - REQUEST_INSET - fileWidth(REQUEST),
+  y: layout.project.y + REQUEST_DROP,
+});
+
 const drawingOf = (layout: ExampleLayout) => {
   const rows = PLAN_ORDER.map(id => layout.rows[id]);
   const isOff = (id: string) => OFF_PATH.some(off => off === id);
@@ -67,10 +79,12 @@ const drawingOf = (layout: ExampleLayout) => {
   const offPath = rows.filter(row => isOff(row.id));
   const levels = levelsOf(layout);
   const legs = legsOf(layout);
+  const request = requestOf(layout);
 
   return (
     <>
       <FrameGround frame={layout} />
+      <FileCard {...request} name={REQUEST} owner='outside' delay={200} />
       <ExampleCode layout={layout} />
       <TreeEdges rows={onPath.filter(row => row.parent)} all={rows} columns={layout.columns} />
       <TreeCapsules rows={onPath} columns={layout.columns} />
@@ -101,7 +115,7 @@ const drawingOf = (layout: ExampleLayout) => {
       <Actor
         id={READER}
         route={{
-          from: { x: -30, y: rowCentre(layout.rows.root) },
+          from: { x: request.x - CARD_SIDE, y: request.y + CARD_MIDDLE },
           legs,
           exit: { x: layout.width + 30, y: rowCentre(layout.rows.refunds) },
         }}
