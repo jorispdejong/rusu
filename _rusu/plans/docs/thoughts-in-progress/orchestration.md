@@ -18,11 +18,13 @@ These hold for the design.
 
 - **Orchestration is one layer on top of several projects.** It is a single folder, "completely separate from the children in it". It uses many ideas of Rusu and leaves out what it does not need.
 - **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
-- **A one-off task stands in a default project called errands,** which is "essentially a personal to-do list". Whether errands is the right idea is open.
+- **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
+- **Errands is the project for one-off tasks,** the ones that belong to no other project.
+- **"Needs you" is a part of orchestration on top of all the projects, where the user is needed.** It is a view and not a place. It shows the to-dos that only the user can do, from every project, errands included. A to-do an agent can do stays in its project, so a software project with many open to-dos does not clutter it. Nothing is copied, so a to-do that is done there is done in its project.
 - **A software project is assumed to have Rusu, and not every project is software.** When the user tells orchestration that they want to start a new project, it sets the project up with Rusu by default.
 - **The user can still work in one project directly,** with agents in that project.
 
-The first figure shows the idea alone: a project with Rusu in it, a second one beside it, errands without Rusu, and then orchestration above all of them. The user talks to that one place, and it reaches each of them.
+The first figure shows a software project with Rusu in it, a personal project and errands. Each has to-dos, in ink when only the user can do them and in coral when an agent can. Orchestration appears on top with "needs you" in it, and the to-dos of the user show there while those of the agents stay. The user does one, and it is done in both.
 
 ## Steps
 
@@ -31,7 +33,9 @@ The first figure shows the idea alone: a project with Rusu in it, a second one b
 
 ## Open threads
 
-- Where a to-do that needs the user lives, and where the user sees it. Booking an appointment with a mortgage advisor belongs to the move to a different country, and it is also an errand the user has to run. A software project always has many open to-dos, and the user doubts whether those belong among the errands.
+- Whether the questions of agents stand in "needs you" beside the to-dos, and whether the two are told apart.
+- Whether "needs you" shows a to-do that has to wait for something else first.
+- Whether the user can claim a to-do that an agent could do.
 - Whether to-dos get a structure, and which.
 - What a personal project holds, since it has no code and may have no Rusu.
 - What orchestration does with a software project that does not have Rusu yet.

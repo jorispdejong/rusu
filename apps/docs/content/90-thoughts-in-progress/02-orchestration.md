@@ -1,9 +1,9 @@
 # Orchestration
 
-You run more than one project, and each project knows only itself. Orchestration is one place on top of all of them. This page is a design in progress. Nothing of it is built.
+You run more than one project, and each project knows only itself. Orchestration is a personal assistant on top of all of them. This page is a design in progress. Nothing of it is built.
 
 ## One place on top of your projects
 
-A software project has Rusu, so an agent in it finds what it needs to know about that project. It finds nothing there about your other projects. Beside them you have things that are no software at all, such as errands, and those have no Rusu. Orchestration stands on top of everything. You talk to one place, and it reaches each of them.
+A project can be software, such as a shop, and it then has Rusu. It can also be personal, such as a move abroad. One-off tasks that belong to no project stand in errands.
 
-A new software project gets Rusu from the start. You say that you want one, and orchestration sets it up that way.
+Every to-do lives in its own project. An agent does most of them, and those stay where they are. Some only you can do, such as signing a contract or booking an advisor. Orchestration shows these together, in one part on top of your projects: needs you. You look in one place. What you have done there is done in its project too.
