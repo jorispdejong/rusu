@@ -91,7 +91,7 @@ describe('buildTree', () => {
     expect(() => buildTree(files)).toThrow('/reference/init');
   });
 
-  test('refuses a page without a title in How Rusu Works too', () => {
+  test('refuses a page without a title for humans too', () => {
     const files = [
       { path: 'index.md', source: '# Home\n' },
       { path: '80-for-humans/index.md', source: 'Figures.\n' },
@@ -126,32 +126,32 @@ const PARTED_FILES = [
 const routesOf = (refs: Array<{ route: string } | null>) => refs.map(ref => ref?.route ?? null);
 
 describe('the parts of the docs', () => {
-  test('puts the pages at /for-humans and under it in How Rusu Works, and every other page in the main part', () => {
+  test('puts the pages at /for-humans and under it in the part for humans, and every other page in the part for agents', () => {
     const tree = buildTree(PARTED_FILES);
 
     expect(tree.pages.map(page => [page.route, page.part])).toEqual([
-      ['/', 'main'],
-      ['/install', 'main'],
-      ['/reference', 'main'],
-      ['/reference/init', 'main'],
-      ['/for-humans', 'works'],
-      ['/for-humans/planning', 'works'],
-      ['/for-humans/planning/session', 'works'],
-      ['/for-humans/installation', 'works'],
-      ['/changelog', 'main'],
+      ['/', 'for-agents'],
+      ['/install', 'for-agents'],
+      ['/reference', 'for-agents'],
+      ['/reference/init', 'for-agents'],
+      ['/for-humans', 'for-humans'],
+      ['/for-humans/planning', 'for-humans'],
+      ['/for-humans/planning/session', 'for-humans'],
+      ['/for-humans/installation', 'for-humans'],
+      ['/changelog', 'for-agents'],
     ]);
   });
 
-  test('keeps a main page whose name only starts with the name of a part in the main part', () => {
+  test('keeps a page for agents whose name only starts with the name of a part', () => {
     const tree = buildTree([
       { path: 'index.md', source: '# Home\n' },
       { path: '01-for-humans-and-agents.md', source: '# Workshop\n' },
     ]);
 
-    expect(tree.byRoute.get('/for-humans-and-agents')?.part).toBe('main');
+    expect(tree.byRoute.get('/for-humans-and-agents')?.part).toBe('for-agents');
   });
 
-  test('never leads from a main page into How Rusu Works', () => {
+  test('never leads from a page for agents to one for humans', () => {
     const tree = buildTree(PARTED_FILES);
     const lastBefore = tree.byRoute.get('/reference/init');
     const firstAfter = tree.byRoute.get('/changelog');
@@ -161,7 +161,7 @@ describe('the parts of the docs', () => {
     expect(routesOf(Object.values(neighboursOf(tree, firstAfter)))).toEqual(['/reference/init', null]);
   });
 
-  test('never leads from the first page of How Rusu Works back to a main page', () => {
+  test('never leads from the first page for humans back to one for agents', () => {
     const tree = buildTree(PARTED_FILES);
     const top = tree.byRoute.get('/for-humans');
     if (!top) throw new Error('missing page');
@@ -169,7 +169,7 @@ describe('the parts of the docs', () => {
     expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/for-humans/planning']);
   });
 
-  test('walks How Rusu Works depth first', () => {
+  test('walks the pages for humans depth first', () => {
     const tree = buildTree(PARTED_FILES);
     const session = tree.byRoute.get('/for-humans/planning/session');
     if (!session) throw new Error('missing page');
@@ -180,7 +180,7 @@ describe('the parts of the docs', () => {
     });
   });
 
-  test('never leads from the last page of How Rusu Works on to a main page', () => {
+  test('never leads from the last page for humans on to one for agents', () => {
     const tree = buildTree(PARTED_FILES);
     const last = tree.byRoute.get('/for-humans/installation');
     if (!last) throw new Error('missing page');
@@ -190,7 +190,7 @@ describe('the parts of the docs', () => {
 
   test('outlines each part as its top page followed by the children of that page', () => {
     expect(outlinesOf(buildTree(PARTED_FILES))).toEqual({
-      main: [
+      'for-agents': [
         { title: 'Field guide', route: '/', children: [] },
         { title: 'Install', route: '/install', children: [] },
         {
@@ -200,7 +200,7 @@ describe('the parts of the docs', () => {
         },
         { title: 'Changelog', route: '/changelog', children: [] },
       ],
-      works: [
+      'for-humans': [
         { title: 'How Rusu works', route: '/for-humans', children: [] },
         {
           title: 'Planning',
@@ -209,28 +209,28 @@ describe('the parts of the docs', () => {
         },
         { title: 'Installation', route: '/for-humans/installation', children: [] },
       ],
-      surface: [],
+      miscellaneous: [],
     });
   });
 
-  test('puts the pages at /surface and under it in The Surface, outlined on their own', () => {
+  test('puts the pages at /miscellaneous and under it in their own part, outlined on their own', () => {
     const tree = buildTree([
       ...PARTED_FILES,
-      { path: '85-surface/index.md', source: '# The Surface\n' },
-      { path: '85-surface/01-items.md', source: '# Items\n' },
+      { path: '90-miscellaneous/index.md', source: '# Miscellaneous\n' },
+      { path: '90-miscellaneous/01-the-surface.md', source: '# The Surface\n' },
     ]);
-    const top = tree.byRoute.get('/surface');
+    const top = tree.byRoute.get('/miscellaneous');
     if (!top) throw new Error('missing page');
 
-    expect(tree.byRoute.get('/surface/items')?.part).toBe('surface');
-    expect(outlinesOf(tree).surface).toEqual([
-      { title: 'The Surface', route: '/surface', children: [] },
-      { title: 'Items', route: '/surface/items', children: [] },
+    expect(tree.byRoute.get('/miscellaneous/the-surface')?.part).toBe('miscellaneous');
+    expect(outlinesOf(tree).miscellaneous).toEqual([
+      { title: 'Miscellaneous', route: '/miscellaneous', children: [] },
+      { title: 'The Surface', route: '/miscellaneous/the-surface', children: [] },
     ]);
-    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/surface/items']);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/miscellaneous/the-surface']);
   });
 
-  test('outlines no How Rusu Works while the docs hold no page at /for-humans', () => {
-    expect(outlinesOf(buildTree(FILES)).works).toEqual([]);
+  test('outlines no pages for humans while the docs hold no page at /for-humans', () => {
+    expect(outlinesOf(buildTree(FILES))['for-humans']).toEqual([]);
   });
 });

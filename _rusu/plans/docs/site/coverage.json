@@ -11,10 +11,8 @@
   "page.md": {
     "apps/docs/src/app/[...path]/page.tsx": "23c696ad9f4a607720d226db948a577efb2fc4797a2072f7248245cf25758fec",
     "apps/docs/src/app/page.tsx": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
-    "apps/docs/src/app/raw/[[...path]]/route.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     "apps/docs/src/page/active-heading.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/page/article-header.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
-    "apps/docs/src/page/copy-page.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "apps/docs/src/page/doc-page.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
     "apps/docs/src/page/headings.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/page/link-kind.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",

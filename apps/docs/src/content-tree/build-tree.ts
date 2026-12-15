@@ -82,9 +82,9 @@ function groupOutline(tree: DocTree, part: Part): OutlineEntry[] {
 
 export function outlinesOf(tree: DocTree): PartOutlines {
   return {
-    main: partOutline(tree.root, 'main'),
-    works: groupOutline(tree, 'works'),
-    surface: groupOutline(tree, 'surface'),
+    'for-agents': partOutline(tree.root, 'for-agents'),
+    'for-humans': groupOutline(tree, 'for-humans'),
+    miscellaneous: groupOutline(tree, 'miscellaneous'),
   };
 }
 

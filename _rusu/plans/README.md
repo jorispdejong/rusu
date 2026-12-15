@@ -25,13 +25,13 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [~] [install/](install/README.md) -> the way a project receives Rusu and keeps it current
 - [x] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
 - [~] [website/](website/README.md) -> a public face for Rusu
-- [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, mainly for an agent, with How Rusu Works and The Surface for a person, and where the user designs Rusu
+- [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet
 - [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
 - [x] [workspace/](workspace/README.md) -> the one Bun workspace the sites and their shared packages live in
 
 # Cursor
 
-Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. Inside [docs/](docs/README.md), How Rusu Works is next, with the figures of its skeleton pages, and what the main pages of the docs say is not designed. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the rewrite of the templates is next.
+Inside [install/](install/README.md), the first install has its command and waits on the files a project starts with, and the upgrade has its commands and waits for a real project. Inside [docs/](docs/README.md), the figures wait for the review of the user, and what the pages for agents say is not designed. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [engine/](engine/README.md), the open threads of self-maintenance are next, and the setup of a new project is open with them. Inside [library/](library/README.md), the rewrite of the templates is next.
 
 # Open threads
 

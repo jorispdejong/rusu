@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { getPage, getPages } from '@/content-tree/tree';
 import { addressMetadata } from '@/shell/address-metadata';
 import { assertVisualRoutes } from '@/visual/bind-figures';
-import { picturedRoutes } from '@/visual/pages/how-rusu-works/in-depth/pictures';
+import { picturedRoutes } from '@/visual/pages/for-humans/in-depth/pictures';
 import { visualRoutes } from '@/visual/registry';
 import { RoutedPage } from '@/visual/routed-page';
 

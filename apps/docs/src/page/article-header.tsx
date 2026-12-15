@@ -25,7 +25,7 @@ export const ArticleHeader = ({ page }: ArticleHeaderProps) => {
         <h1 className='min-w-0 flex-1 basis-64 font-display text-[34px] leading-[1.15] font-medium tracking-[-0.04em] sm:text-[42px]'>
           {page.title}
         </h1>
-        {page.part === 'main' && (
+        {page.part === 'for-agents' && (
           <CopyPage markdown={page.source} markdownHref={page.route === '/' ? MARKDOWN_INDEX : `${page.route}.md`} />
         )}
       </div>

@@ -8,8 +8,8 @@ import { Markdown } from '@/page/markdown';
 import { PageNeighbours } from '@/page/page-neighbours';
 
 import { bindFigures } from './bind-figures';
-import { InDepth } from './pages/how-rusu-works/in-depth/in-depth';
-import { liftEntries } from './pages/how-rusu-works/in-depth/lift-entries';
+import { InDepth } from './pages/for-humans/in-depth/in-depth';
+import { liftEntries } from './pages/for-humans/in-depth/lift-entries';
 import type { PageFigures } from './registry';
 
 const IN_DEPTH_ID = 'in-depth';

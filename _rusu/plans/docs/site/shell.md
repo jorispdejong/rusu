@@ -18,7 +18,7 @@ The tab shows the mark of `@rusu/brand`, and the browser colours its bar in the 
 
 The header is the docs' own. It stays at the top of the window. Its height is `--site-header-height`, which the docs set to 4rem at every width. Its ground is the page colour, blurred and slightly see-through, with a faint rule below. It looks the same however far the page scrolls. Its content keeps one edge of at most 1440 pixels. The `Logo` of `@rusu/ui` stands at the left and leads to the first page. A navigation named "Sections" stands in the middle. A link to GitHub and the theme switch of `@rusu/ui` stand at the right. The GitHub link is the mark of GitHub alone, opens a new tab and is named "GitHub (opens in a new tab)" for a screen reader.
 
-The sections are the parts of [content-tree.md](content-tree.md), one link each. "For agents" leads to the first page and stands for the main pages. "For humans" leads to `/for-humans` and stands for How Rusu Works. A part that holds designs in progress, such as The Surface, has no section, as [the docs](../README.md) holds. A section is set in the regular weight. The section of the open page has a tinted pill behind it and is announced as current. While its top page is open, it is announced as the current page. Its text stays as it is, as [docs-ui.md](../../../conventions/docs-ui.md) holds. On a page of a part without a section, no section is marked. The part of the open page is read from its address, so the header knows it without the tree.
+The sections are the parts of [content-tree.md](content-tree.md), one link each. "For agents" leads to the first page and "For humans" to `/for-humans`. Miscellaneous has no section, as [miscellaneous/](../miscellaneous/README.md) holds. A section is set in the regular weight. The section of the open page has a tinted pill behind it and is announced as current. While its top page is open, it is announced as the current page. Its text stays as it is, as [docs-ui.md](../../../conventions/docs-ui.md) holds. On a page of Miscellaneous no section is marked. The part of the open page is read from its address, so the header knows it without the tree.
 
 Below the width `sm` the sections, the GitHub link and the switch give way to the `SiteMenu` of `@rusu/ui`. It holds the two sections, with the section of the open page in blue, GitHub as an `ExternalLink`, and the labelled switch.
 
@@ -32,12 +32,12 @@ On a wide screen the tree stands in a column left of the page. The column stays 
 
 - `/robots.txt` allows every crawler, keeps it out of the internal path that serves the Markdown, the first page at `/raw` included, and names the sitemap.
 - `/sitemap.xml` lists every page of the tree under `https://docs.rusu.app`.
-- The address of a page with `.md` added, and `/index.md`, are rewritten to the route that serves the Markdown of [page.md](page.md).
+- The address of a page with `.md` added, and `/index.md`, are rewritten to the route of [markdown.md](../for-agents/markdown.md).
 
 ## Steps
 
 - [x] Stand up the app with its layout, its header, the tree of pages, the sitemap and the rewrites.
-- [x] Lead to the main pages and to How Rusu Works from a section of the header, and show only the outline of the open part in the tree of pages.
+- [x] Lead to For agents and to For humans from a section of the header, and show only the outline of the open part in the tree of pages.
 - [x] Mark the open section and the open page with the same pill.
 
 ## Open threads

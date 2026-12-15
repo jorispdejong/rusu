@@ -12,6 +12,6 @@ interface RoutedPageProps {
 
 export const RoutedPage = ({ page }: RoutedPageProps) => {
   const figures = figuresOf(page.route);
-  const isVisual = figures !== null || page.part === 'works';
+  const isVisual = figures !== null || page.part !== 'for-agents';
   return isVisual ? <VisualPage page={page} figures={figures ?? NO_FIGURES} /> : <DocPage page={page} />;
 };

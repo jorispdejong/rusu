@@ -16,7 +16,7 @@ The product is these folders.
     - [`library/conventions/`](library/conventions/) holds templates. A template is a quick way to start one convention of a project.
     - [`library/prompts/`](library/prompts/) keeps reusable prompts. A user sends one by naming its file.
 - [`starter-files/`](starter-files/) holds the files a new project starts with, such as its project manual.
-- [`apps/docs/`](apps/docs/) is the documentation of Rusu, the site at `docs.rusu.app`. Its main pages are text for an agent, so a developer only tells their agent to read the docs and add Rusu to the project. Its pages for a person teach how Rusu works through figures. Those same pages are where the system of Rusu is designed, as [Designing Rusu](#designing-rusu) states.
+- [`apps/docs/`](apps/docs/) is the documentation of Rusu, the site at `docs.rusu.app`. It has three parts. For agents is text for an agent, so a developer only tells their agent to read the docs and add Rusu to the project. For humans teaches a person how Rusu works through figures. Miscellaneous holds figures of systems that are in progress or only an idea. The last two are where the system of Rusu is designed, as [Designing Rusu](#designing-rusu) states.
 
 The project is these folders.
 
@@ -51,7 +51,7 @@ In the top folder of a project's git repository, `rusu init` places the newest v
 
 ## Designing Rusu
 
-Any system design of Rusu is done in [`apps/docs/`](apps/docs/), in the pages for a person. A design is brainstormed and drawn there as figures, and the page that comes out of it is the page other developers read. Generally the designs are ahead, and the engine follows immediately behind.
+Any system design of Rusu is done in [`apps/docs/`](apps/docs/), brainstormed and drawn as figures. A system that is part of Rusu is designed in For humans, so the page that comes out of it is the page other developers read. A system in progress or only an idea is designed in Miscellaneous, and its page moves to For humans once it is part of Rusu. Generally the designs are ahead, and the engine follows immediately behind.
 
 ## Changing the engine
 

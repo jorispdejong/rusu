@@ -6,7 +6,7 @@ Paper is where the look and the behavior of everything Rusu shows a person is de
 
 A UI change is a change to what a page looks like or how it behaves. It is designed in Paper before it is built, because a design is cheap to change and a built page is not. A code change that leaves every page looking and behaving the same is no UI change and needs no design.
 
-A figure of How Rusu Works or of The Surface never goes through Paper. It is system design rather than UI design, so it is designed directly in its code in `apps/docs`, as [the plan of How Rusu Works](../plans/docs/how-rusu-works/README.md) holds.
+A figure of For humans or of Miscellaneous never goes through Paper. It is system design rather than UI design, so it is designed directly in its code in `apps/docs`, as [the plan of For humans](../plans/docs/for-humans/README.md) holds.
 
 - **The design step needs the Paper MCP.** In a session without it, the step is skipped and the change goes straight to code. Its absence is no reason to stop the work.
 - **The part is found before it is designed.** The file is searched for the part the work changes, through the page list and the boards of the likely pages. A part drawn twice has two truths.

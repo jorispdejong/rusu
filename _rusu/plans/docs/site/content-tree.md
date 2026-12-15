@@ -19,7 +19,7 @@ A page is a Markdown file under `content/`, at any depth. A file that does not e
 
 Every page but the first has a parent, the page at the address one part shorter. The children of a page stand in the order of their names as written. A number in a name counts as a number, so `10-` comes after `2-`. The reading order of the site is the tree walked depth first, a page before its children.
 
-The docs are split into parts. The pages at `/for-humans` and under it are How Rusu Works, held by [how-rusu-works/](../how-rusu-works/README.md). The pages at `/surface` and under it are The Surface, held by [the-surface.md](../the-surface.md). Every other page is a main page, among them one whose address only starts with the letters of a part, such as `/surface-area`. Each page knows its part. The part of an address is read from its first piece alone. Each part starts at its top address, which is `/` for the main pages. One module holds the parts with their top addresses and reads the part of an address, so the tree and the header of [shell.md](shell.md) never disagree on a part. The previous and the next page of a page are its neighbours in reading order among the pages of its own part, so they never lead from one part into another.
+The docs are split into the three parts of [the docs](../README.md). The pages at `/for-humans` and under it are For humans, and the pages at `/miscellaneous` and under it are Miscellaneous. Every other page is in For agents, among them one whose address only starts with the letters of a part, such as `/miscellaneous-notes`. Each page knows its part. The part of an address is read from its first piece alone. Each part starts at its top address. That is `/` for For agents, and the name of the part for the other two. One module gives the top address of a part and reads the part of an address, so the tree and the header of [shell.md](shell.md) never disagree on a part. The previous and the next page of a page are its neighbours in reading order among the pages of its own part, so they never lead from one part into another.
 
 Building the tree fails, with the path or the address in the message, in these cases.
 
@@ -38,7 +38,7 @@ The site asks the tree for these.
 
 - Every page, in reading order.
 - The page at a list of path parts, or nothing.
-- The outline of each part, each entry a title, an address and its children. A part is outlined as its top page without children, followed by the children of that page in its part. The top page of the main pages is the first page. The top page of any other part is the page at the address of that part, such as `/for-humans`. Each top page stands in its outline under its own title. While the docs hold no page at the top address of a part, the outline of that part is empty.
+- The outline of each part, each entry a title, an address and its children. A part is outlined as its top page without children, followed by the children of that page in its part. The top page of For agents is the first page. The top page of any other part is the page at the address of that part, such as `/for-humans`. Each top page stands in its outline under its own title. While the docs hold no page at the top address of a part, the outline of that part is empty.
 - The previous and the next page of a page, within its part, each as a title and an address.
 
 The folder is read once per build of a page, however many components ask.
@@ -47,7 +47,7 @@ The folder is read once per build of a page, however many components ask.
 
 - [x] Build the tree from the files, with its refusals and its tests.
 - [x] Keep previous and next inside the part of a page, and outline each part on its own.
-- [x] Add How Rusu Works and The Surface as parts, at `/for-humans` and `/surface`.
+- [x] Split the pages into For agents, For humans and Miscellaneous.
 
 ## Open threads
 

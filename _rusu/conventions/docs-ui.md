@@ -2,13 +2,13 @@
 
 This guide holds the character of `apps/docs`, the site at `docs.rusu.app`. It describes what makes a page of the docs right, so it stays true when a single part is redesigned. Read [paper.md](paper.md) for how a change is designed, and [workspace.md](workspace.md) for how colour and type reach the code.
 
-The docs have two readers, and each has its own kind of page. The main pages are written mainly for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". They say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. Two secondary parts of the docs are written for a person, through figures. How Rusu Works teaches a person who knows nothing, from the whole picture down. The Surface is where the user works out an idea that is not part of Rusu yet. An agent reads a figure poorly, so no main page depends on one.
+The docs have two readers and three parts, as [the docs](../plans/docs/README.md) hold. For agents is written for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". Its pages say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. For humans and Miscellaneous are written for a person, through figures. For humans teaches a person who knows nothing, from the whole picture down. Miscellaneous is where the user designs a system that is in progress or only an idea. An agent reads a figure poorly, so no page for agents depends on one.
 
-The docs share the brand, the tokens, the logo and the theme switch with [the website](website-ui.md), and have a header of their own. The main pages read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
+The docs share the brand, the tokens, the logo and the theme switch with [the website](website-ui.md), and have a header of their own. The pages for agents read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
 
 ## What is settled and what is not
 
-The main pages are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what the docs say is held by the plans under [docs/](../plans/docs/README.md). How Rusu Works is held by the plans under [how-rusu-works/](../plans/docs/how-rusu-works/README.md), and The Surface by [the-surface.md](../plans/docs/the-surface.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
+The pages for agents are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what they say is held by [for-agents/](../plans/docs/for-agents/README.md). For humans is held by the plans under [for-humans/](../plans/docs/for-humans/README.md), and Miscellaneous by those under [miscellaneous/](../plans/docs/miscellaneous/README.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
 
 ## Principles
 
@@ -16,7 +16,7 @@ The main pages are a skeleton with placeholder content. Their structure is settl
 - **The reader always knows where they are.** Their place in the whole body of pages is visible on every page.
 - **Structure lives in the content.** A page is a plain Markdown file. The site gives each Markdown form its look, and a page holds no layout of its own. The figures of a page for a person are the one addition, as [their section](#the-pages-for-a-person) states.
 - **Every page leaves the site as Markdown.** An agent reads the Markdown and never has to take a rendered page apart.
-- **Nothing decorates the reading path of a main page.** No figure, pool of light or mark stands between the reader and the prose. A figure belongs on a page for a person.
+- **Nothing decorates the reading path of a page for agents.** No figure, pool of light or mark stands between the reader and the prose. A figure belongs on a page for a person.
 
 ## Content
 
@@ -30,13 +30,13 @@ The main pages are a skeleton with placeholder content. Their structure is settl
 
 A page answers three questions at all times: what the docs hold, where this page stands in them, and where the reader is inside the page.
 
-- The header names two parts as sections, "For agents" for the main pages and "For humans" for How Rusu Works. It always stays at the top, with its rule below, and does not change as the page scrolls.
-- A part that holds designs in progress, such as The Surface, has no section. It is reached by its address alone, so it does not clutter the public face of the docs.
+- The header names two parts as sections, "For agents" and "For humans". It always stays at the top, with its rule below, and does not change as the page scrolls.
+- Miscellaneous, the part that holds designs in progress, has no section. It is reached by its address alone, so it does not clutter the public face of the docs.
 - The section of the current part has a soft pill behind it. Its text is never bold and reads the same whether its part is open or not.
 - The tree of pages stands beside the content, holds only the part of the current page, and marks the current page with the pill of the header. The top page of a part is listed under its own title.
-- An outline of the page's sections follows the reader of a main page on a wide screen, and marks the section being read. A page for a person has no outline, so its figures span the main area.
+- An outline of the page's sections follows the reader of a page for agents on a wide screen, and marks the section being read. A page for a person has no outline, so its figures span the main area.
 - A page names its parent above its title, as a link, when the parent stands in the same part.
-- Every page ends with the previous and the next page in reading order. They stay inside their part, so they never lead from the main pages, How Rusu Works or The Surface into another of the three.
+- Every page ends with the previous and the next page in reading order. They stay inside their part, so they never lead from one part into another.
 - Each rail scrolls on its own, so a long tree never pushes the content away.
 
 ## Reading
@@ -51,7 +51,7 @@ A page answers three questions at all times: what the docs hold, where this page
 ## For an agent
 
 - **The Markdown of a page is served at the address of the page with `.md` added,** and the first page at `/index.md`. It is the file as written, title included.
-- **A main page offers its Markdown to a person too,** through a control beside the title that copies it and one that opens it. A page for a person has no such control, because the user said these pages are "only for users to understand how Rusu works under the hood".
+- **A page for agents offers its Markdown to a person too,** through a control beside the title that copies it and one that opens it. A page for a person has no such control, because the user said these pages are "only for users to understand how Rusu works under the hood".
 - **A page is written so that it can be acted on alone.** A command stands in a code block, exactly as it is typed.
 - The addresses that serve Markdown are kept out of search engines. The pages themselves are listed in the sitemap.
 
@@ -79,15 +79,15 @@ The docs speak plainly, to a reader who wants to act. A sentence states one fact
 
 ## The pages for a person
 
-How Rusu Works lives at `/for-humans` and The Surface at `/surface`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
+For humans lives at `/for-humans` and Miscellaneous at `/miscellaneous`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
 
 ### The page
 
 - **A page for a person is a Markdown file and figures in code.** The Markdown holds the title, one heading per figure and short prose under each heading. It holds no markup for a figure. So an agent at the `.md` address gets text it can read.
-- **On a page of How Rusu Works the figures carry everything the page has to say.** The prose only adds to them, and a point that only the prose makes is a fault of the figure, as [how-rusu-works/](../plans/docs/how-rusu-works/README.md) holds.
+- **On a page of For humans the figures carry everything the page has to say.** The prose only adds to them, and a point that only the prose makes is a fault of the figure, as [for-humans/](../plans/docs/for-humans/README.md) holds.
 - **A figure stands between the heading it belongs to and the prose under that heading.**
 - **A page for a person keeps the header, the tree of pages, the parent link, the title, and previous and next.** It has no outline beside it, and no control that hands out the Markdown. Its prose keeps the narrow column, and a figure spans the full width of the main area.
-- **What a page says, and how the pages read as one section, is held by the plans of its section,** [how-rusu-works/](../plans/docs/how-rusu-works/README.md) or [the-surface.md](../plans/docs/the-surface.md). Read it, and the plan of the page, before you work on a page.
+- **What a page says, and how the pages read as one part, is held by the plans of its part,** [for-humans/](../plans/docs/for-humans/README.md) or [miscellaneous/](../plans/docs/miscellaneous/README.md). Read it, and the plan of the page, before you work on a page.
 
 ### The figure
 
@@ -96,7 +96,7 @@ How Rusu Works lives at `/for-humans` and The Surface at `/surface`. Both are ma
 - **Every drawn thing has a name, or is left out.** In a figure about `_rusu/`, the folder is the bright, named centre, and its parts stand inside it.
 - **Everything stays inside the stage.** No path, tail or name tag is cut by its edge, and nothing covers the narrated line or the rail. A name tag or a route never lies over a label.
 - **A name is written as it is typed.** `PROJECT.md` reads `PROJECT.md`. A file, a folder or a command is never set in capitals by styling, because a name is case-sensitive.
-- **A form has depth.** It carries the gradients of the brand, a soft shadow and light on its surfaces, as the forms of the website do. A flat wireframe of thin lines is a fault. A block of How Rusu Works is flat instead, with no shadow and no bottom edge, as [how-rusu-works/](../plans/docs/how-rusu-works/README.md) holds.
+- **A form has depth.** It carries the gradients of the brand, a soft shadow and light on its surfaces, as the forms of the website do. A flat wireframe of thin lines is a fault. A block of For humans is flat instead, with no shadow and no bottom edge, as [for-humans/](../plans/docs/for-humans/README.md) holds.
 - **The light theme is judged first,** because a person's first look is light. Pools, glow and dimming have their own strength in each theme.
 
 ### Colour and form
@@ -122,7 +122,7 @@ How Rusu Works lives at `/for-humans` and The Surface at `/surface`. Both are ma
 - **A figure plays only while it is in view,** and pauses when it leaves.
 - **The easings and durations are those of the website,** shared through `packages/ui` and never copied.
 - **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons. Figures in turns and figures in a story have no rail under them, because their turn or their timeline takes its place, as [together.md](../plans/docs/site/figure-kit/together.md) holds.
-- **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too. A figure may hide its narrated line, and a screen reader still hears it. The figures of How Rusu Works and of The Surface hide it, because the user said "in all this time I have not looked at a single sentence. And a user will not either".
+- **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too. A figure may hide its narrated line, and a screen reader still hears it. The figures of For humans and of Miscellaneous hide it, because the user said "in all this time I have not looked at a single sentence. And a user will not either".
 - **The stage, the step rail and the narrated line are part of the kit** of [figure-kit/](../plans/docs/site/figure-kit/README.md), and a figure never builds its own.
 - **A page may open with one larger living moment,** at the bar of the hero of the website. Everything exact stays a figure in SVG.
 
@@ -138,15 +138,15 @@ How Rusu Works lives at `/for-humans` and The Surface at `/surface`. Both are ma
 Before a page or a part of the docs is done, check these.
 
 - The prose holds its narrow column, and nothing competes with it.
-- The reader can tell where the page stands and, on a main page, which section they are in.
+- The reader can tell where the page stands and, on a page for agents, which section of the page they are in.
 - The page ends with previous and next.
-- The Markdown of the page is served at its address with `.md`, and a main page offers it to be copied.
+- The Markdown of the page is served at its address with `.md`, and a page for agents offers it to be copied.
 - A new page is a Markdown file with a title on its first line, in the right place in the order.
-- Every colour is a token, and no decoration stands in the reading path of a main page.
+- Every colour is a token, and no decoration stands in the reading path of a page for agents.
 - A figure meets the bar of the website, draws what recurs with the kit, and keeps colour for ownership and form for state.
 - A figure teaches one idea, stands on its stage with depth, and stays alive at rest, judged in the light theme first, playing and at rest, at 1440 and at 390 pixels wide.
 - A figure builds up from nothing, lets its content act, keeps everything inside the stage, and rests on its story finished with a loop that repeats its lesson. Its narrated line names the agent the drawing shows, when it arrives.
-- A page for a person meets what the plans of its section hold of every page.
+- A page for a person meets what the plans of its part hold of every page.
 - A figure reads in full in its finished state, with reduced motion and without a script.
 - The page holds at a phone width without scrolling sideways.
 - Landmarks, current markers, names of controls and focus hold up.

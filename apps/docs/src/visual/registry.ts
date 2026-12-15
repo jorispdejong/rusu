@@ -1,30 +1,30 @@
 import type { ComponentType } from 'react';
 
 import type { FigureBinding } from './bind-figures';
-import { SESSION_PAGE_FIGURES } from './pages/how-rusu-works/a-session/figures';
-import { HOW_RUSU_WORKS_FIGURES } from './pages/how-rusu-works/figures';
-import { INSTALLATION_PAGE_FIGURES } from './pages/how-rusu-works/installation/figures';
-import { LIBRARY_PAGE_FIGURES } from './pages/how-rusu-works/library/figures';
-import { KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/figures';
-import { HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures';
-import { DRIFT_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/figures';
-import { MEMORY_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/figures';
-import { WHAT_IS_TRUE_NOW_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/figures';
-import { QUESTIONS_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/questions/figures';
-import { GIT_PAGE_FIGURES } from './pages/how-rusu-works/maintaining-it/sharing-the-project/figures';
-import { HOW_TO_WORK_PAGE_FIGURES } from './pages/how-rusu-works/using-it/how-to-work/figures';
-import { WHERE_TO_START_PAGE_FIGURES } from './pages/how-rusu-works/using-it/where-to-start/figures';
-import { WHERE_TO_WORK_PAGE_FIGURES } from './pages/how-rusu-works/using-it/where-to-work/figures';
-import { COMMANDS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/engine/commands/figures';
-import { ENGINE_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/engine/figures';
-import { HOOKS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/engine/hooks/figures';
-import { MANUALS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/engine/manuals/figures';
-import { A_PLAN_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/figures';
-import { PLAN_FOLDERS_FIGURES } from './pages/how-rusu-works/what-a-project-holds/plan-folders/figures';
-import { CONVENTIONS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/figures';
-import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/project-instructions/figures';
-import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/how-rusu-works/what-a-project-holds/user-instructions/figures';
-import { THE_SURFACE_FIGURES } from './pages/the-surface/figures';
+import { SESSION_PAGE_FIGURES } from './pages/for-humans/a-session/figures';
+import { FOR_HUMANS_FIGURES } from './pages/for-humans/figures';
+import { INSTALLATION_PAGE_FIGURES } from './pages/for-humans/installation/figures';
+import { LIBRARY_PAGE_FIGURES } from './pages/for-humans/library/figures';
+import { KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/figures';
+import { HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures';
+import { DRIFT_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/drift/figures';
+import { MEMORY_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/memory/figures';
+import { WHAT_IS_TRUE_NOW_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/figures';
+import { QUESTIONS_PAGE_FIGURES } from './pages/for-humans/maintaining-it/questions/figures';
+import { GIT_PAGE_FIGURES } from './pages/for-humans/maintaining-it/sharing-the-project/figures';
+import { HOW_TO_WORK_PAGE_FIGURES } from './pages/for-humans/using-it/how-to-work/figures';
+import { WHERE_TO_START_PAGE_FIGURES } from './pages/for-humans/using-it/where-to-start/figures';
+import { WHERE_TO_WORK_PAGE_FIGURES } from './pages/for-humans/using-it/where-to-work/figures';
+import { COMMANDS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/engine/commands/figures';
+import { ENGINE_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/engine/figures';
+import { HOOKS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/engine/hooks/figures';
+import { MANUALS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/engine/manuals/figures';
+import { A_PLAN_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/plan-folders/a-plan/figures';
+import { PLAN_FOLDERS_FIGURES } from './pages/for-humans/what-a-project-holds/plan-folders/figures';
+import { CONVENTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/conventions/figures';
+import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/figures';
+import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/user-instructions/figures';
+import { THE_SURFACE_FIGURES } from './pages/miscellaneous/the-surface/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -33,7 +33,7 @@ const USING = '/for-humans/using-it';
 const MAINTAINING = '/for-humans/maintaining-it';
 
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
-  '/for-humans': HOW_RUSU_WORKS_FIGURES,
+  '/for-humans': FOR_HUMANS_FIGURES,
   [`${HOLDS}/engine`]: ENGINE_PAGE_FIGURES,
   [`${HOLDS}/engine/manuals`]: MANUALS_PAGE_FIGURES,
   [`${HOLDS}/engine/hooks`]: HOOKS_PAGE_FIGURES,
@@ -56,7 +56,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/for-humans/a-session': SESSION_PAGE_FIGURES,
   '/for-humans/library': LIBRARY_PAGE_FIGURES,
   '/for-humans/installation': INSTALLATION_PAGE_FIGURES,
-  '/surface': THE_SURFACE_FIGURES,
+  '/miscellaneous/the-surface': THE_SURFACE_FIGURES,
 };
 
 export function figuresOf(route: string): PageFigures | null {
