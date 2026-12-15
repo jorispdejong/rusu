@@ -2,7 +2,7 @@
 
 ## What & why
 
-Rusu requires code that is modular and the intention behind that code. Both are usually absent in a codebase that grew without Rusu. This plan holds the page at `/for-humans/installation/install/existing-project`, from `content/80-for-humans/06-installation/01-install/02-existing-project.md`.
+Rusu requires code that is modular and the intention behind that code. Both are usually absent in a codebase that grew without Rusu. This plan holds the page at `/for-humans/add-to-project/existing-project`, from `content/80-for-humans/07-add-to-project/02-existing-project.md`.
 
 ## Approach
 

@@ -32,7 +32,8 @@ The tree is cut by the two roles of an agent. The front door tells every agent t
 - **Maintaining it** shows what an agent writes, and how it stays true.
 - **A session** stands at the root of the section, as one run in which an agent does both. The user said the page "should be a root page".
 - **The library** stands at the root. The user said "the library should get its own main page", and "it's definitely something that lives outside of all the other pages". How it is structured is not settled.
-- **Installation** stands at the root. The user said "installing and upgrading Rusu should get its own page", and named it Installation.
+- **Installation** stands at the root, and covers installing the `rusu` command on a machine. The user named it Installation, and said "where installation remains to be installing Rusu".
+- **Add to project** stands at the root, beside Installation. The user asked for "a new section in the subheader called "Add to project", which is where we will talk about how to add Rusu to a project". Upgrade stands under it.
 
 Memory and Questions are two pages. The user said "the memory is just to write down landmines of things for the subsequent agents to avoid", and that questions are "the boundary between the agent and the user outside the chat", "a way for the agents to continue their work without being blocked by anything", "an asynchronous channel". So Memory stands under Keeping the plans true, and Questions stands directly under Maintaining it.
 
@@ -57,9 +58,8 @@ The tree has these pages, each under `/for-humans`. A folder of `content/80-for-
   - `/sharing-the-project`, held by [sharing-the-project.md](maintaining-it/sharing-the-project.md).
 - `/a-session`, held by [a-session.md](a-session.md).
 - `/library`, held by [library.md](library.md).
-- `/installation`, held by [installation/](installation/README.md).
-  - `/install`, with `/new-project` and `/existing-project` below it, held by [install/](installation/install/README.md).
-  - `/upgrade`, held by [upgrade.md](installation/upgrade.md).
+- `/installation`, held by [installation.md](installation.md).
+- `/add-to-project`, with `/new-project`, `/existing-project` and `/upgrade` below it, held by [add-to-project/](add-to-project/README.md).
 
 A page that only leads to the pages below it, such as What a project holds, is held by the README of its plan folder. A page with figures of its own that also has pages below it is held by the `overview.md` of its plan folder.
 
@@ -99,12 +99,13 @@ The user steers in small steps, after seeing each result. So a page is built and
 - [~] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, questions, and sharing the project
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
 - [~] [library.md](library.md) -> the conventions a project can take
-- [~] [installation/](installation/README.md) -> how Rusu comes into a project, and how a newer version of the engine does
+- [~] [installation.md](installation.md) -> the `rusu` command, installed once on a machine
+- [~] [add-to-project/](add-to-project/README.md) -> what Rusu adds to a project, how it gets there, and how a newer version of the engine comes in
 - [x] [in-depth.md](in-depth.md) -> the In depth section, which is all a person gets on a page that only leads to the pages below it
 
 # Cursor
 
-No skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) at the root. [installation/](installation/README.md) is being designed with the user, who takes the install of a new project first. The page [library.md](library.md) is a first proposal whose structure the user has not settled.
+No skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) at the root. [installation.md](installation.md) and [add-to-project/](add-to-project/README.md) are split apart for the user to go on refining, and wait for the user's review. The user takes the setup of a new project first. The page [library.md](library.md) is a first proposal whose structure the user has not settled.
 
 # Open threads
 

@@ -2,15 +2,15 @@
 
 ## What & why
 
-A project holds a copy of the engine, and the copy stays as it is while newer versions come out. A project may also edit its copy, and a reader does not see what happens to those edits when a newer version comes. This plan holds the page at `/for-humans/installation/upgrade`, from `content/80-for-humans/06-installation/02-upgrade.md`. The manual it explains is `engine/docs/UPGRADE.md`, with [upgrade.md](../../../install/upgrade.md) of the install plans. How Rusu first comes into a project is held by [install/](install/README.md).
+A project holds a copy of the engine, and the copy stays as it is while newer versions come out. A project may also edit its copy, and a reader does not see what happens to those edits when a newer version comes. This plan holds the page at `/for-humans/add-to-project/upgrade`, from `content/80-for-humans/07-add-to-project/03-upgrade.md`. The manual it explains is `engine/docs/UPGRADE.md`, with [upgrade.md](../../../install/upgrade.md) of the install plans. How Rusu first comes into a project is held by [new-project.md](new-project.md).
 
 ## Approach
 
-The page tells one story of one project, in three figures, each a step deeper than the one before it. The project takes a newer version of an engine it never touched, then a newer version of an engine it edited. The last figure looks inside the workspace of that upgrade. Its reader knows the terms of the pages before it: the engine with its front door, manuals and hooks, the `rusu` commands outside the project, the record, the history of commits, and a question to the user. Its figures live in `src/visual/pages/for-humans/installation/upgrade/`.
+The page tells one story of one project, in three figures, each a step deeper than the one before it. The project takes a newer version of an engine it never touched, then a newer version of an engine it edited. The last figure looks inside the workspace of that upgrade. Its reader knows the terms of the pages before it: the engine with its front door, manuals and hooks, the `rusu` commands outside the project, the record, the history of commits, and a question to the user. Its figures live in `src/visual/pages/for-humans/add-to-project/upgrade/`.
 
 The prose opens on the problem. Each heading then holds a short account of its figure, in the terms of the manual.
 
-The first two figures draw the picture of the project beside the source of Rusu, which the [README](README.md) holds. The agent is `a7f2`, and a later agent, `e41b`, takes over where a session ends mid-merge.
+The first two figures draw the picture of the project beside the source of Rusu, which [source-and-project.md](source-and-project.md) holds. The agent is `a7f2`, and a later agent, `e41b`, takes over where a session ends mid-merge.
 
 ### A newer version
 

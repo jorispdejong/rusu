@@ -1,0 +1,23 @@
+# The source and the project
+
+## What & why
+
+The figures of [new-project.md](new-project.md) and [upgrade.md](upgrade.md) both show the engine coming into a project from outside it. Drawn twice, the two pictures drift apart, and a reader no longer sees that it is the same move. This plan holds the one picture both draw. What each figure does with it is held by its own page.
+
+## Approach
+
+At the left, outside the project, stands the source of Rusu, a dashed place whose versions stand as blocks of the engine, each newer one on top. Under it stands the one command the agent runs at that step, as a command chip. At the right stands the project. Inside it the engine is the band of the page The engine, with the front door, the manuals and the hooks, and its version is a note on the band. Beside the band stands the record, `_rusu/rusu.toml`, with the version it names as a note. Under the project runs its history.
+
+An agent walks from the chip to what the command touches, and is gone at rest. A version note that changes is struck and typed anew. A copy of the engine travels from its block in the source to the band.
+
+A step note is a short line of text that pops in for one step and leaves with it. From `xl` up it stands in the empty column under the chip, and on a phone in a strip under the project. It says what the drawing alone does not, such as why a command acts as it does.
+
+The picture also names the workspace of an upgrade, `_rusu/.upgrade/`, with its rows `old/`, `new/`, `local/` and `merged/`, which [upgrade.md](upgrade.md) draws.
+
+## Steps
+
+- [x] Build the picture that New project and Upgrade share.
+
+## Open threads
+
+No open threads yet.
