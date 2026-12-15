@@ -2,10 +2,10 @@
   "drift.md": {
     "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/a-change-reaches-the-plan.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/a-file-no-plan-covers.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/coverage.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/every-change-is-flagged.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/coverage.tsx": "bf4aa77d629007fb3c029dc982b30d00a9b9f8933527169ab37d4981839b690b",
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/every-change-is-flagged.tsx": "bf4aa77d629007fb3c029dc982b30d00a9b9f8933527169ab37d4981839b690b",
     "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/figures.ts": "df0e3c51a9e8a55bbc8a9a4414db6a9860a3515051262b5e2bca3a2fb4761e34",
-    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/scene.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
+    "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/drift/scene.tsx": "bf4aa77d629007fb3c029dc982b30d00a9b9f8933527169ab37d4981839b690b"
   },
   "the-memory.md": {
     "apps/docs/src/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/memory/figures.ts": "9fba92c0af7a0a1d57b96ccf6f828931f2028e9d3857e03d30be1015d2d7d2bf",
