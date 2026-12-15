@@ -1,14 +1,14 @@
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { Commit, type LabelSide } from '@/figure/history';
-import { Part } from '@/figure/part';
-import { PlanTree } from '@/figure/plan-tree';
-import type { Point } from '@/figure/point';
-import { ABSENT, type Route } from '@/figure/route';
-import type { FigureStep } from '@/figure/step-rail';
-import { TRAVEL_MS, Travel } from '@/figure/travel';
+import { TRAVEL_MS, Travel } from '@/figure/acts/travel';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Route } from '@/figure/agent/route';
+import { ReadSweep } from '@/figure/drawings/effects';
+import { Commit, type LabelSide } from '@/figure/drawings/history';
+import { PlanTree } from '@/figure/drawings/plan-tree';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
 import { exampleLabel } from '@/visual/pages/how-rusu-works/example';
 import { capsuleBox, openPlan } from '@/visual/pages/how-rusu-works/parts';
 

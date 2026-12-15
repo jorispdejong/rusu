@@ -1,10 +1,10 @@
-import { OnArrival } from '@/figure/arrivals';
-import { Flash } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { StoryStop } from '@/figure/figure-story';
-import { FigureText } from '@/figure/figure-text';
-import { Part } from '@/figure/part';
-import type { FigureStep } from '@/figure/step-rail';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { Flash } from '@/figure/drawings/effects';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import { Part } from '@/figure/player/part';
+import { StoryStop } from '@/figure/together/figure-story';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import type { Box } from '@/visual/pages/how-rusu-works/parts';
 import {

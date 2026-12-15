@@ -1,14 +1,14 @@
-import { OnArrival } from '@/figure/arrivals';
-import { ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { StoryStop } from '@/figure/figure-story';
-import { FigureText } from '@/figure/figure-text';
-import { FileCard } from '@/figure/file-card';
-import { Flow } from '@/figure/flow';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import type { FigureStep } from '@/figure/step-rail';
-import { textWidth } from '@/figure/text-width';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ReadSweep } from '@/figure/drawings/effects';
+import { FileCard } from '@/figure/drawings/file-card';
+import { Flow } from '@/figure/drawings/flow';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import type { Point } from '@/figure/look/point';
+import { textWidth } from '@/figure/look/text-width';
+import { Part } from '@/figure/player/part';
+import { StoryStop } from '@/figure/together/figure-story';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { type Box, cardBox } from '@/visual/pages/how-rusu-works/parts';
 import {

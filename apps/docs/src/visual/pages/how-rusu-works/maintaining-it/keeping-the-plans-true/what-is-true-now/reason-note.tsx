@@ -1,7 +1,7 @@
-import { FigureText } from '@/figure/figure-text';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { textWidth } from '@/figure/text-width';
+import { FigureText } from '@/figure/look/figure-text';
+import type { Point } from '@/figure/look/point';
+import { textWidth } from '@/figure/look/text-width';
+import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 
 const NOTE_SIZE = 14;

@@ -2,22 +2,22 @@ import { Fragment, useId } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { SoftShadow } from '@/figure/depth';
-import { Ping, ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { HoldsCheck } from '@/figure/folder-row';
-import { APPEAR, FADE, at } from '@/figure/motion';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
-import { Rewrite } from '@/figure/rewrite';
-import { ABSENT, type Leg, type Route } from '@/figure/route';
-import { Sheet } from '@/figure/sheet';
-import { OnStep, StepGate } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
+import { Rewrite } from '@/figure/acts/rewrite';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
+import { Ping, ReadSweep } from '@/figure/drawings/effects';
+import { HoldsCheck } from '@/figure/drawings/folder-row';
+import { Pool } from '@/figure/drawings/pool';
+import { Sheet } from '@/figure/drawings/sheet';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { SoftShadow } from '@/figure/look/depth';
+import { FigureText } from '@/figure/look/figure-text';
+import { APPEAR, FADE, at } from '@/figure/look/motion';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { OnStep, StepGate } from '@/figure/player/step-gate';
 
 const LABEL =
   'A rule drawn as a wall of six courses, each closing one way a rule fails: a property of the good result, a reason that names what breaks, the wrong action quoted, a test for a judgement call, the excuse closed, and a strength that matches the stakes. The wall starts as six gaps. The least willing reader, an agent that wants to skip the rule in the middle of a task, slips through each gap with its excuse, such as "tidying up is not deleting". The part that closes that gap lands, the excuse is struck, and the rule is written out beside the wall: a deleted file stays for its full term, because a mistaken delete is for good; not "cleared old files to free space"; ask: might its owner want it back?; even when it looks like a duplicate; never empty another user\'s trash.';

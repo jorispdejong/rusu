@@ -1,5 +1,5 @@
-import type { Point } from '@/figure/point';
-import type { Leg } from '@/figure/route';
+import type { Leg } from '@/figure/agent/route';
+import type { Point } from '@/figure/look/point';
 import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
 
 export type Bend = { from: Point; to: Point };

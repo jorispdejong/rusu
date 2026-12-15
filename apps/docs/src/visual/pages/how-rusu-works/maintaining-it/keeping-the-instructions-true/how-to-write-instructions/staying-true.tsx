@@ -1,24 +1,24 @@
 import { cn } from '@rusu/ui/class-names';
 
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { DiffLines, diffHeight } from '@/figure/diff-lines';
-import { PopCheck, ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { FlipMark, Mark } from '@/figure/flip';
-import { Comet } from '@/figure/flow';
-import { Commit, HoldsRing, Rail } from '@/figure/history';
-import { FADE, at } from '@/figure/motion';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
-import { Rewrite } from '@/figure/rewrite';
-import { ABSENT, type Route } from '@/figure/route';
-import { Sheet, type SheetLine } from '@/figure/sheet';
-import { type LineBox, SHEET_HEAD, type SheetSpot, lineBoxes } from '@/figure/sheet-layout';
-import { OnStep, StepGate } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
+import { DiffLines, diffHeight } from '@/figure/acts/diff-lines';
+import { FlipMark, Mark } from '@/figure/acts/flip';
+import { Rewrite } from '@/figure/acts/rewrite';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Route } from '@/figure/agent/route';
+import { PopCheck, ReadSweep } from '@/figure/drawings/effects';
+import { Comet } from '@/figure/drawings/flow';
+import { Commit, HoldsRing, Rail } from '@/figure/drawings/history';
+import { Pool } from '@/figure/drawings/pool';
+import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import { type LineBox, SHEET_HEAD, type SheetSpot, lineBoxes } from '@/figure/drawings/sheet-layout';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import { FADE, at } from '@/figure/look/motion';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { OnStep, StepGate } from '@/figure/player/step-gate';
 
 const LABEL =
   'A manual, UPLOADS.md, and the code it describes, src/upload.ts, tied by a record of the commit at which the two last agreed, 4e1c. The sentence "files are checked for size" holds. The code moves on at commit 9a07 and checks the type of a file as well. The sentence still reads as right, but the record flags it as stale, and it is marked stale. An agent finds the flag, strikes the sentence and rewrites it as "files are checked for size and type", then records commit 9a07. The manual holds again.';

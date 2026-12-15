@@ -1,8 +1,8 @@
-import type { Point } from '@/figure/point';
-import { SHEET_HEAD } from '@/figure/sheet-layout';
-import type { CurrentStep } from '@/figure/step-sequence';
-import { monoWidth } from '@/figure/text-width';
-import type { TypedLook } from '@/figure/typed-line';
+import type { TypedLook } from '@/figure/acts/typed-line';
+import { SHEET_HEAD } from '@/figure/drawings/sheet-layout';
+import type { Point } from '@/figure/look/point';
+import { monoWidth } from '@/figure/look/text-width';
+import type { CurrentStep } from '@/figure/player/step-sequence';
 
 export type PlanLine = {
   text: string;

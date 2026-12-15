@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Mark } from '@/figure/flip';
+import { Mark } from '@/figure/acts/flip';
 
 import { AroundLitRusu, AroundOpenRusu } from './map/around-project';
 import { MemoryInFolder, PlanAndCode, PlanInFolder } from './map/inside-plan-folder';

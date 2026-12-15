@@ -1,13 +1,13 @@
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { CommandChip } from '@/figure/command-chip';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { Commit, type LabelSide } from '@/figure/history';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { ABSENT, type Route } from '@/figure/route';
-import type { FigureStep } from '@/figure/step-rail';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Route } from '@/figure/agent/route';
+import { CommandChip } from '@/figure/drawings/command-chip';
+import { Commit, type LabelSide } from '@/figure/drawings/history';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
 
 import { BEAD_AFTER_MS, CarryWork, EditDots, StruckCommand, StruckCommit } from './marks';
 import { MAIN_Y, type Scene, SceneBase, TALL_SCENE, WIDE_SCENE } from './scene';

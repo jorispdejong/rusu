@@ -1,9 +1,9 @@
-import { FigureText } from '@/figure/figure-text';
-import { FileCard } from '@/figure/file-card';
-import { FolderCard } from '@/figure/folder-card';
-import { Part } from '@/figure/part';
-import { Place } from '@/figure/place';
-import { Pool } from '@/figure/pool';
+import { FileCard } from '@/figure/drawings/file-card';
+import { FolderCard } from '@/figure/drawings/folder-card';
+import { Place } from '@/figure/drawings/place';
+import { Pool } from '@/figure/drawings/pool';
+import { FigureText } from '@/figure/look/figure-text';
+import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { ExampleWork } from '@/visual/pages/how-rusu-works/example';

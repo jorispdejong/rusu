@@ -4,13 +4,13 @@ import { type CSSProperties, useContext, useSyncExternalStore } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
-import { FADE, at } from '@/figure/motion';
-import { PlayContext, isBeforeStory } from '@/figure/player-context';
-import { REWRITE_MS } from '@/figure/rewrite';
-import { Sheet } from '@/figure/sheet';
-import type { CurrentStep } from '@/figure/step-sequence';
-import { monoWidth } from '@/figure/text-width';
-import { TypedLine, type TypedLook } from '@/figure/typed-line';
+import { REWRITE_MS } from '@/figure/acts/rewrite';
+import { TypedLine, type TypedLook } from '@/figure/acts/typed-line';
+import { Sheet } from '@/figure/drawings/sheet';
+import { FADE, at } from '@/figure/look/motion';
+import { monoWidth } from '@/figure/look/text-width';
+import { PlayContext, isBeforeStory } from '@/figure/player/player-context';
+import type { CurrentStep } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 
 import {

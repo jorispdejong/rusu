@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { OWNER_COLOUR } from '@/figure/owner';
+import { OWNER_COLOUR } from '@/figure/look/owner';
 
 import { FaintPart, FolderPanel, LitPart, Map, PlaceName, ProjectPanel } from './shapes';
 

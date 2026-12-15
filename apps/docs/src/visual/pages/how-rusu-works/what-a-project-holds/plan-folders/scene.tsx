@@ -1,9 +1,9 @@
-import { OWNER_COLOUR } from '@/figure/owner';
-import { Part } from '@/figure/part';
-import { Place } from '@/figure/place';
-import type { Plan } from '@/figure/plan-tree';
-import type { Point } from '@/figure/point';
-import { Pool, type PoolColour } from '@/figure/pool';
+import { Place } from '@/figure/drawings/place';
+import type { Plan } from '@/figure/drawings/plan-tree';
+import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { OWNER_COLOUR } from '@/figure/look/owner';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import {
   EXAMPLE_GROUPS,

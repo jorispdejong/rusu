@@ -2,10 +2,10 @@
 
 import { useContext } from 'react';
 
-import { arrivalKey } from '@/figure/arrival-count';
-import { FlipMark, Mark } from '@/figure/flip';
-import { ArrivalsContext, PlayContext } from '@/figure/player-context';
-import type { Point } from '@/figure/point';
+import { FlipMark, Mark } from '@/figure/acts/flip';
+import { arrivalKey } from '@/figure/agent/arrival-count';
+import type { Point } from '@/figure/look/point';
+import { ArrivalsContext, PlayContext } from '@/figure/player/player-context';
 
 type Box = { x: number; y: number; width: number; height: number };
 

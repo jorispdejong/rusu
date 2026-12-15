@@ -1,8 +1,8 @@
-import { fileWidth } from '@/figure/file-card';
-import type { Plan } from '@/figure/plan-tree';
-import type { Point } from '@/figure/point';
-import type { Route } from '@/figure/route';
-import { monoWidth } from '@/figure/text-width';
+import type { Route } from '@/figure/agent/route';
+import { fileWidth } from '@/figure/drawings/file-card';
+import type { Plan } from '@/figure/drawings/plan-tree';
+import type { Point } from '@/figure/look/point';
+import { monoWidth } from '@/figure/look/text-width';
 
 import { BLOCK_HEIGHT } from './block';
 import { CHIP_HEIGHT, chipWidth } from './work-group';

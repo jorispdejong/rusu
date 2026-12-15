@@ -1,14 +1,14 @@
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { commandChipBox } from '@/figure/command-chip';
-import { Flash, ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { Place } from '@/figure/place';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
-import { RestCycle } from '@/figure/rest-loop';
-import { ABSENT, type Route } from '@/figure/route';
-import type { FigureStep } from '@/figure/step-rail';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Route } from '@/figure/agent/route';
+import { commandChipBox } from '@/figure/drawings/command-chip';
+import { Flash, ReadSweep } from '@/figure/drawings/effects';
+import { Place } from '@/figure/drawings/place';
+import { Pool } from '@/figure/drawings/pool';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import type { Point } from '@/figure/look/point';
+import { RestCycle } from '@/figure/player/rest-loop';
 import { blockBox } from '@/visual/pages/how-rusu-works/parts';
 import type { Box } from '@/visual/pages/how-rusu-works/parts';
 

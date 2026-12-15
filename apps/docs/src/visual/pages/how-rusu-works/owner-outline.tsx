@@ -1,7 +1,7 @@
 import { cn } from '@rusu/ui/class-names';
 
-import { FADE, at } from '@/figure/motion';
-import { Part } from '@/figure/part';
+import { FADE, at } from '@/figure/look/motion';
+import { Part } from '@/figure/player/part';
 
 export type OutlineOwner = 'engine' | 'project' | 'user' | 'plans' | 'agent';
 

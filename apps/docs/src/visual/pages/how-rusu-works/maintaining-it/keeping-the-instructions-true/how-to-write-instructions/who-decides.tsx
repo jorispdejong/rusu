@@ -1,23 +1,23 @@
 import { cn } from '@rusu/ui/class-names';
 
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { Call } from '@/figure/call';
-import { Flash, PopCheck, ReadSweep, Toast } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { FileCard, fileWidth } from '@/figure/file-card';
-import { Flow } from '@/figure/flow';
-import { HoldsCheck } from '@/figure/folder-row';
-import { DRAW, FADE, at, drawable } from '@/figure/motion';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
-import { ABSENT, type Route } from '@/figure/route';
-import { OnStep, StepGate } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
-import { User } from '@/figure/user';
-import { Wall } from '@/figure/wall';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Route } from '@/figure/agent/route';
+import { Call } from '@/figure/drawings/call';
+import { Flash, PopCheck, ReadSweep, Toast } from '@/figure/drawings/effects';
+import { FileCard, fileWidth } from '@/figure/drawings/file-card';
+import { Flow } from '@/figure/drawings/flow';
+import { HoldsCheck } from '@/figure/drawings/folder-row';
+import { Pool } from '@/figure/drawings/pool';
+import { User } from '@/figure/drawings/user';
+import { Wall } from '@/figure/drawings/wall';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import { DRAW, FADE, at, drawable } from '@/figure/look/motion';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { OnStep, StepGate } from '@/figure/player/step-gate';
 
 const LABEL =
   'A field where the agent decides, a boundary, and the user beyond it. The boundary names a kind of decision, not a list of cases. The agent comes to a crossroad, such as whether a feature is one module or several, and takes the call itself. It does the same at the next. Then it meets a choice whose right outcome the work itself cannot show. That kind of decision lies across the boundary. The agent parks the question in QUESTIONS.md, which sits on the boundary, holds the question as open and blocks the work. The user answers there, and the question holds. A later agent reads the answer in QUESTIONS.md, and resumes the work from it at the choice, in the direction the user chose.';

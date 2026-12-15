@@ -1,19 +1,19 @@
 import type { ReactNode } from 'react';
 
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { Ping, PopCheck } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { Mark } from '@/figure/flip';
-import { Commit, HoldsRing, type LabelSide, Landing, Pointer, Rail } from '@/figure/history';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { RestRepeat } from '@/figure/rest-loop';
-import { ABSENT, type Route } from '@/figure/route';
-import { StepGate } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
-import { TRAVEL_MS, Travel } from '@/figure/travel';
+import { Mark } from '@/figure/acts/flip';
+import { TRAVEL_MS, Travel } from '@/figure/acts/travel';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Route } from '@/figure/agent/route';
+import { Ping, PopCheck } from '@/figure/drawings/effects';
+import { Commit, HoldsRing, type LabelSide, Landing, Pointer, Rail } from '@/figure/drawings/history';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { RestRepeat } from '@/figure/player/rest-loop';
+import { StepGate } from '@/figure/player/step-gate';
 import { markOf } from '@/visual/pages/how-rusu-works/parts';
 
 import { BEAD_AFTER_MS, CarryWork, EditDots, GhostRail, LostLink, StruckCommit } from './marks';

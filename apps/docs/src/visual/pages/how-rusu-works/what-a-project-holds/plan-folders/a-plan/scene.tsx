@@ -1,7 +1,7 @@
-import { Place } from '@/figure/place';
-import type { Plan, PlanState } from '@/figure/plan-tree';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
+import { Place } from '@/figure/drawings/place';
+import type { Plan, PlanState } from '@/figure/drawings/plan-tree';
+import { Pool } from '@/figure/drawings/pool';
+import type { Point } from '@/figure/look/point';
 import {
   type ExamplePlanId,
   ExampleWork,

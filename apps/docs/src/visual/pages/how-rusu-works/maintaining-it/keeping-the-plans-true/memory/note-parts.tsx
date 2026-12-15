@@ -1,6 +1,6 @@
 import { cn } from '@rusu/ui/class-names';
 
-import { FigureText, type TextKind } from '@/figure/figure-text';
+import { FigureText, type TextKind } from '@/figure/look/figure-text';
 
 interface NoteLineProps {
   x: number;

@@ -2,20 +2,20 @@ import { useId } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { SoftShadow } from '@/figure/depth';
-import { PopCheck } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { APPEAR, DRAW, FADE, at, drawable } from '@/figure/motion';
-import type { TagSide } from '@/figure/name-tag';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
-import { ABSENT, type Route } from '@/figure/route';
-import { StepDim } from '@/figure/step-dim';
-import type { FigureStep } from '@/figure/step-rail';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import type { TagSide } from '@/figure/agent/name-tag';
+import { ABSENT, type Route } from '@/figure/agent/route';
+import { PopCheck } from '@/figure/drawings/effects';
+import { Pool } from '@/figure/drawings/pool';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { SoftShadow } from '@/figure/look/depth';
+import { FigureText } from '@/figure/look/figure-text';
+import { APPEAR, DRAW, FADE, at, drawable } from '@/figure/look/motion';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { StepDim } from '@/figure/player/step-dim';
 
 const LABEL =
   'Give the agent a box, not a path. A path is the exact steps to take, drawn as three points joined by straight lines. Agent a7f2 walks it perfectly and lands on the third point, which gets a check. Agent 3c9e walks the same path, but is slightly off at the second point. It turns one way and then another, and does not know where to go. Then a box is drawn around the path, whose walls are the rules, and the path fades. 3c9e walks its own way inside the walls and ends at a new point, which gets a check.';

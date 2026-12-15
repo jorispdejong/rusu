@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { AgentBody } from '@/figure/agent-body';
-import { OWNER_COLOUR, type Owner } from '@/figure/owner';
-import type { Point } from '@/figure/point';
+import { AgentBody } from '@/figure/agent/agent-body';
+import { OWNER_COLOUR, type Owner } from '@/figure/look/owner';
+import type { Point } from '@/figure/look/point';
 
 export type Area = { x: number; y: number; width: number; height: number };
 

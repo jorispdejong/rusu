@@ -1,6 +1,6 @@
-import type { Point } from '@/figure/point';
-import type { PoolColour } from '@/figure/pool';
-import type { Leg } from '@/figure/route';
+import type { Leg } from '@/figure/agent/route';
+import type { PoolColour } from '@/figure/drawings/pool';
+import type { Point } from '@/figure/look/point';
 import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
 
 type Bend = { from: Point; to: Point; via: Point };

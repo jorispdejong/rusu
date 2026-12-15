@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { Owner } from '@/figure/owner';
+import type { Owner } from '@/figure/look/owner';
 
 import { FaintPlanTree, LitPlanTree, type MapPlan } from './plan-tree';
 import { FaintPart, FolderPanel, Map, type NameKind, NamedPart, PlaceName, ProjectPanel } from './shapes';

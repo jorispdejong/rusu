@@ -1,17 +1,17 @@
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { OWNER_COLOUR } from '@/figure/owner';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { Pool, type PoolColour } from '@/figure/pool';
-import { ABSENT, type Leg, type Route } from '@/figure/route';
-import { Sheet, type SheetLine } from '@/figure/sheet';
-import { type LineBox, SHEET_HEAD, lineBoxes, sheetHeight } from '@/figure/sheet-layout';
-import type { FigureStep } from '@/figure/step-rail';
-import { Travel } from '@/figure/travel';
+import { Travel } from '@/figure/acts/travel';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
+import { ReadSweep } from '@/figure/drawings/effects';
+import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import { type LineBox, SHEET_HEAD, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import { OWNER_COLOUR } from '@/figure/look/owner';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
 import type { Box } from '@/visual/pages/how-rusu-works/parts';
 
 const LABEL =

@@ -2,7 +2,7 @@
 
 import { type ReactNode, useContext } from 'react';
 
-import { PlayContext } from '@/figure/player-context';
+import { PlayContext } from '@/figure/player/player-context';
 
 interface AtRestProps {
   children: ReactNode;

@@ -1,10 +1,10 @@
-import { FigureText } from '@/figure/figure-text';
-import { Rail } from '@/figure/history';
-import { Part } from '@/figure/part';
-import { Place } from '@/figure/place';
-import { PlanTree } from '@/figure/plan-tree';
-import type { Point } from '@/figure/point';
-import { Pool, type PoolColour } from '@/figure/pool';
+import { Rail } from '@/figure/drawings/history';
+import { Place } from '@/figure/drawings/place';
+import { PlanTree } from '@/figure/drawings/plan-tree';
+import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { FigureText } from '@/figure/look/figure-text';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
 import {
   type ExamplePlanId,
   ExampleWork,

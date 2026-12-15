@@ -2,7 +2,7 @@
 
 import { type ReactNode, useContext } from 'react';
 
-import { PlayContext } from '@/figure/player-context';
+import { PlayContext } from '@/figure/player/player-context';
 
 const HALO = 7;
 const POP_DELAY_MS = 250;

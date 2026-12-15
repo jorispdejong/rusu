@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { Ping } from '@/figure/effects';
-import { PlanTree } from '@/figure/plan-tree';
-import { Pool } from '@/figure/pool';
-import { ABSENT, type Leg, type Route } from '@/figure/route';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
+import { Ping } from '@/figure/drawings/effects';
+import { PlanTree } from '@/figure/drawings/plan-tree';
+import { Pool } from '@/figure/drawings/pool';
 import { type Box, standBy } from '@/visual/pages/how-rusu-works/parts';
 import {
   type Columns,

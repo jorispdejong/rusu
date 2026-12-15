@@ -1,11 +1,11 @@
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { Flash, PopCheck } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { Part } from '@/figure/part';
-import { ABSENT, type Route } from '@/figure/route';
-import { StepGate } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Route } from '@/figure/agent/route';
+import { Flash, PopCheck } from '@/figure/drawings/effects';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { Part } from '@/figure/player/part';
+import { StepGate } from '@/figure/player/step-gate';
 import { KeptMark } from '@/visual/pages/how-rusu-works/kept-mark';
 import { markOf } from '@/visual/pages/how-rusu-works/parts';
 

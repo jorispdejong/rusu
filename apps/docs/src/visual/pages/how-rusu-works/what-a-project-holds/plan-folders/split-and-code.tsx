@@ -1,12 +1,12 @@
-import { Actor } from '@/figure/actor';
-import { Flash } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { Part } from '@/figure/part';
-import { RestCycle } from '@/figure/rest-loop';
-import { ABSENT } from '@/figure/route';
-import { OnStep } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
+import { Actor } from '@/figure/agent/actor';
+import { ABSENT } from '@/figure/agent/route';
+import { Flash } from '@/figure/drawings/effects';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import { Part } from '@/figure/player/part';
+import { RestCycle } from '@/figure/player/rest-loop';
+import { OnStep } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { type Box, chipBox, standBy } from '@/visual/pages/how-rusu-works/parts';
 

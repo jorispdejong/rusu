@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react';
 
-import { OnArrival } from '@/figure/arrivals';
-import { Ping, PopCheck } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { StoryStop } from '@/figure/figure-story';
-import { FigureText } from '@/figure/figure-text';
-import { Commit, Rail } from '@/figure/history';
-import { Part } from '@/figure/part';
-import { PlanTree } from '@/figure/plan-tree';
-import type { Point } from '@/figure/point';
-import type { Leg } from '@/figure/route';
-import type { FigureStep } from '@/figure/step-rail';
+import { OnArrival } from '@/figure/agent/arrivals';
+import type { Leg } from '@/figure/agent/route';
+import { Ping, PopCheck } from '@/figure/drawings/effects';
+import { Commit, Rail } from '@/figure/drawings/history';
+import { PlanTree } from '@/figure/drawings/plan-tree';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { StoryStop } from '@/figure/together/figure-story';
 
 import { AGENT, type Canvas, NextAgents, STORY, SessionAgent, Stage } from './scene';
 

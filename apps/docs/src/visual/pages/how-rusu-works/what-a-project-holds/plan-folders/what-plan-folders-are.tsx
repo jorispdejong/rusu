@@ -1,9 +1,9 @@
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { Part } from '@/figure/part';
-import { RestCycle } from '@/figure/rest-loop';
-import type { FigureStep } from '@/figure/step-rail';
-import { textWidth } from '@/figure/text-width';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import { textWidth } from '@/figure/look/text-width';
+import { Part } from '@/figure/player/part';
+import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 
 import {

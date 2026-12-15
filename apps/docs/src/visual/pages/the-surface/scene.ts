@@ -1,5 +1,5 @@
-import type { Point } from '@/figure/point';
-import type { Route } from '@/figure/route';
+import type { Route } from '@/figure/agent/route';
+import type { Point } from '@/figure/look/point';
 
 export type Box = { x: number; y: number; width: number; height: number };
 

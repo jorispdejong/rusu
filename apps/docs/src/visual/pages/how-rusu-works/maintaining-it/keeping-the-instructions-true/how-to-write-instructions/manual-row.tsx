@@ -1,7 +1,7 @@
 import { cn } from '@rusu/ui/class-names';
 
-import { OWNER_COLOUR } from '@/figure/owner';
-import { type LineBox, wrapText } from '@/figure/sheet-layout';
+import { type LineBox, wrapText } from '@/figure/drawings/sheet-layout';
+import { OWNER_COLOUR } from '@/figure/look/owner';
 
 const TEXT_INSET = 26;
 const CHECK_ROOM = 34;

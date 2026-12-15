@@ -1,6 +1,6 @@
-import type { Point } from '@/figure/point';
-import { Sheet, type SheetLine } from '@/figure/sheet';
-import { sheetHeight } from '@/figure/sheet-layout';
+import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import { sheetHeight } from '@/figure/drawings/sheet-layout';
+import type { Point } from '@/figure/look/point';
 import type { ExampleGroup, ExampleLeaf, ExamplePlanId } from '@/visual/pages/how-rusu-works/example';
 import { type Box, chipBox } from '@/visual/pages/how-rusu-works/parts';
 

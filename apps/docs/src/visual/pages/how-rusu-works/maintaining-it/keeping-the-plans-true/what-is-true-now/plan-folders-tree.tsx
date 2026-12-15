@@ -1,5 +1,5 @@
-import { type PlanState, PlanTree } from '@/figure/plan-tree';
-import type { Point } from '@/figure/point';
+import { type PlanState, PlanTree } from '@/figure/drawings/plan-tree';
+import type { Point } from '@/figure/look/point';
 import { type ExamplePlanId, examplePlan } from '@/visual/pages/how-rusu-works/example';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import type { Box } from '@/visual/pages/how-rusu-works/parts';

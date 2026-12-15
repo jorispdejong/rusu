@@ -1,6 +1,6 @@
-import { APPEAR, at } from '@/figure/motion';
-import { OUTSIDE_DASH, OWNER_COLOUR, isOutside } from '@/figure/owner';
-import { Part } from '@/figure/part';
+import { APPEAR, at } from '@/figure/look/motion';
+import { OUTSIDE_DASH, OWNER_COLOUR, isOutside } from '@/figure/look/owner';
+import { Part } from '@/figure/player/part';
 
 export const CHIP_HEIGHT = 30;
 export const CHIP_TEXT_SIZE = 13.5;

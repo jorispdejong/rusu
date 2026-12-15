@@ -1,5 +1,5 @@
-import type { Plan } from '@/figure/plan-tree';
-import type { Point } from '@/figure/point';
+import type { Plan } from '@/figure/drawings/plan-tree';
+import type { Point } from '@/figure/look/point';
 
 import { Added } from './added';
 import { type Box, chipBox, openPlan } from './parts';

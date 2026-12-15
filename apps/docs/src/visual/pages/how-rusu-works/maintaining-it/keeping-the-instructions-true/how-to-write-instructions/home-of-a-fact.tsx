@@ -1,20 +1,20 @@
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { CommandChip, chipWidth } from '@/figure/command-chip';
-import { Flash, Ping, PopCheck, ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { FlipMark } from '@/figure/flip';
-import { Flow } from '@/figure/flow';
-import { HoldsCheck } from '@/figure/folder-row';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
-import type { Leg, Route } from '@/figure/route';
-import { Sheet } from '@/figure/sheet';
-import { type LineBox, SHEET_HEAD, type SheetSpot } from '@/figure/sheet-layout';
-import { OnStep, StepGate } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
+import { FlipMark } from '@/figure/acts/flip';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import type { Leg, Route } from '@/figure/agent/route';
+import { CommandChip, chipWidth } from '@/figure/drawings/command-chip';
+import { Flash, Ping, PopCheck, ReadSweep } from '@/figure/drawings/effects';
+import { Flow } from '@/figure/drawings/flow';
+import { HoldsCheck } from '@/figure/drawings/folder-row';
+import { Pool } from '@/figure/drawings/pool';
+import { Sheet } from '@/figure/drawings/sheet';
+import { type LineBox, SHEET_HEAD, type SheetSpot } from '@/figure/drawings/sheet-layout';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { OnStep, StepGate } from '@/figure/player/step-gate';
 
 import { RowBand, RowText, markOf, rowHeight } from './manual-row';
 

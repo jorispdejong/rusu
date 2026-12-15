@@ -1,9 +1,9 @@
-import { ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { Part } from '@/figure/part';
-import { RestRepeat } from '@/figure/rest-loop';
-import type { FigureStep } from '@/figure/step-rail';
+import { ReadSweep } from '@/figure/drawings/effects';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import { Part } from '@/figure/player/part';
+import { RestRepeat } from '@/figure/player/rest-loop';
 
 import {
   IndexCard,

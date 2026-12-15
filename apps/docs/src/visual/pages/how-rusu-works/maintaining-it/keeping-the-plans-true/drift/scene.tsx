@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react';
 
-import { FigureText } from '@/figure/figure-text';
-import { Mark } from '@/figure/flip';
-import { BEAD, Commit, type CommitKind, Pointer, Rail } from '@/figure/history';
-import { APPEAR, at } from '@/figure/motion';
-import { Part } from '@/figure/part';
-import { Place } from '@/figure/place';
-import type { Point } from '@/figure/point';
-import { Pool, type PoolColour } from '@/figure/pool';
-import { Rewrite } from '@/figure/rewrite';
-import { OnStep, StepGate } from '@/figure/step-gate';
-import { TRAVEL_MS, Travel } from '@/figure/travel';
+import { Mark } from '@/figure/acts/flip';
+import { Rewrite } from '@/figure/acts/rewrite';
+import { TRAVEL_MS, Travel } from '@/figure/acts/travel';
+import { BEAD, Commit, type CommitKind, Pointer, Rail } from '@/figure/drawings/history';
+import { Place } from '@/figure/drawings/place';
+import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { FigureText } from '@/figure/look/figure-text';
+import { APPEAR, at } from '@/figure/look/motion';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import { type Box, chipBox, markOf } from '@/visual/pages/how-rusu-works/parts';

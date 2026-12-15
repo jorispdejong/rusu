@@ -1,19 +1,19 @@
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FigureText } from '@/figure/figure-text';
-import { FileCard, fileWidth } from '@/figure/file-card';
-import { Flow } from '@/figure/flow';
-import type { Owner } from '@/figure/owner';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
-import type { Leg, Route } from '@/figure/route';
-import { Sheet, type SheetLine } from '@/figure/sheet';
-import { type LineBox, type SheetSpot, lineBoxes, sheetHeight } from '@/figure/sheet-layout';
-import { StepGate } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import type { Leg, Route } from '@/figure/agent/route';
+import { ReadSweep } from '@/figure/drawings/effects';
+import { FileCard, fileWidth } from '@/figure/drawings/file-card';
+import { Flow } from '@/figure/drawings/flow';
+import { Pool } from '@/figure/drawings/pool';
+import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import { type LineBox, type SheetSpot, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import type { Owner } from '@/figure/look/owner';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { StepGate } from '@/figure/player/step-gate';
 
 const LABEL =
   'An agent arrives cold, pointed at one manual, UPLOADS.md, and reads only that file. Around it stand what it never reads: SEARCH.md, SHARING.md, TRASH.md, and the discussion the writer had, which lies outside the project. Every rule it needs to act without harm stands in UPLOADS.md in full: an upload is checked for size before it is stored, a file in the trash never appears in search, and a file whose sharing state is unclear is treated as shared. The last line is a link that names its moment: read TRASH.md before you delete a file for good. When the agent comes to delete a file for good, it follows the link and opens TRASH.md for the procedure and the edge cases.';

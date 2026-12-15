@@ -1,14 +1,14 @@
-import { Actor } from '@/figure/actor';
-import { OnArrival } from '@/figure/arrivals';
-import { ReadSweep } from '@/figure/effects';
-import { Figure } from '@/figure/figure';
-import { FileCard, fileWidth } from '@/figure/file-card';
-import { Part } from '@/figure/part';
-import type { Point } from '@/figure/point';
-import { RestCycle } from '@/figure/rest-loop';
-import { ABSENT, type Leg } from '@/figure/route';
-import { StepDim } from '@/figure/step-dim';
-import type { FigureStep } from '@/figure/step-rail';
+import { Actor } from '@/figure/agent/actor';
+import { OnArrival } from '@/figure/agent/arrivals';
+import { ABSENT, type Leg } from '@/figure/agent/route';
+import { ReadSweep } from '@/figure/drawings/effects';
+import { FileCard, fileWidth } from '@/figure/drawings/file-card';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { RestCycle } from '@/figure/player/rest-loop';
+import { StepDim } from '@/figure/player/step-dim';
 import type { ExamplePlanId } from '@/visual/pages/how-rusu-works/example';
 import { type Box, standBy } from '@/visual/pages/how-rusu-works/parts';
 import {

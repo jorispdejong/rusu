@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Mark } from '@/figure/flip';
+import { Mark } from '@/figure/acts/flip';
 
 import { AroundFaintRusu, AroundLitRusu } from './map/around-project';
 import { FaintOutside, LitOutside, MapAgent, Pointer, Tail } from './map/shapes';

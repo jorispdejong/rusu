@@ -1,16 +1,16 @@
-import { Actor } from '@/figure/actor';
-import { Call } from '@/figure/call';
-import { Figure } from '@/figure/figure';
-import { Flow } from '@/figure/flow';
-import { FolderRow, ROW_HEIGHT } from '@/figure/folder-row';
-import { Part } from '@/figure/part';
-import { Place } from '@/figure/place';
-import type { Point } from '@/figure/point';
-import { Pool } from '@/figure/pool';
-import { StepGate } from '@/figure/step-gate';
-import type { FigureStep } from '@/figure/step-rail';
-import { Travel } from '@/figure/travel';
-import { User } from '@/figure/user';
+import { Travel } from '@/figure/acts/travel';
+import { Actor } from '@/figure/agent/actor';
+import { Call } from '@/figure/drawings/call';
+import { Flow } from '@/figure/drawings/flow';
+import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { Place } from '@/figure/drawings/place';
+import { Pool } from '@/figure/drawings/pool';
+import { User } from '@/figure/drawings/user';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import type { Point } from '@/figure/look/point';
+import { Part } from '@/figure/player/part';
+import { StepGate } from '@/figure/player/step-gate';
 
 import { type Box, type Reach, SURFACE_NAME, USER_LABEL, routeInto, rowIn, surfaceRow } from './scene';
 
