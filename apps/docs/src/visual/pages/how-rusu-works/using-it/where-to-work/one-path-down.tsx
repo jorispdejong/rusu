@@ -51,7 +51,7 @@ const REST_TURN_MS = 2400;
 const READER = 'reader';
 const REQUEST = 'a change to refunds';
 const REQUEST_INSET = 16;
-const REQUEST_DROP = 12;
+const REQUEST_DROP = 8;
 const CARD_MIDDLE = 22;
 const CARD_SIDE = 16;
 

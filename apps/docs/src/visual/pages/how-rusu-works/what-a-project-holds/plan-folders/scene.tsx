@@ -170,7 +170,7 @@ export const ScopeRing = ({ box, corner }: ScopeRingProps) => (
     rx={corner}
     strokeWidth='2'
     data-act=''
-    className='fill-cyan/10 stroke-cyan'
+    className='origin-center fill-cyan/10 stroke-cyan [transform-box:fill-box]'
     style={{ animation: 'figure-pop 600ms var(--ease-spring) both' }}
   />
 );
