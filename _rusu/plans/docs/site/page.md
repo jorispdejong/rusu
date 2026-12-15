@@ -20,7 +20,11 @@ The body is the Markdown of the page, with tables, strikethrough and task lists.
 - The body takes figures keyed by the id of a heading, and renders each right after its heading. A page for agents has none. How a page of For humans or of Miscellaneous gets its figures is held by [visual-page.md](visual-page.md).
 - The styles of the prose stop at a figure. They reach no element inside one, so a figure is drawn by its own styles alone. Each element of the prose is at most 720 pixels wide, while a figure may be wider.
 
-The article ends with the previous and the next page in reading order, each as a card with its title. The first page of a part has no previous card and its last page no next.
+The article ends with the previous and the next page in reading order, below a rule. The first page of a part has no previous link and its last page no next. Each link is a round disc with an arrow, beside a small label, "Previous" or "Next", over the title of the page in the display face. No frame or card stands around a link, because the user found the cards "the only part, in my opinion, that looks amateuristic".
+
+- The previous page stands at the left, with a pale ink disc and an arrow that points left. The next page stands at the right, aligned right, with a solid `blue` disc and an arrow that points right. So next is the step the reader is led to.
+- On hover the title turns `blue` and the arrow moves a little in its own direction.
+- From the width `sm` the disc stands beside its text. Below it the disc stands above its text, and the two links still share one row.
 
 ### The outline
 

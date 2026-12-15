@@ -49,9 +49,7 @@ export const VisualPage = ({ page, figures }: VisualPageProps) => {
       <ArticleHeader page={page} />
       <div className='mt-10'>
         <Markdown source={body} headings={headings} figures={figureByHeading} />
-        <div className='max-w-[720px]'>
-          <PageNeighbours previous={previous} next={next} />
-        </div>
+        <PageNeighbours previous={previous} next={next} />
       </div>
     </article>
   );

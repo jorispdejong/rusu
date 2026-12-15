@@ -17,7 +17,7 @@ The figures of one page live in a folder under `src/visual/pages/` in `apps/docs
 - **A registry entry for a page the docs lack fails the build,** with the address in the message. The check runs while the paths of the docs are listed. So a page that is renamed or removed never leaves its figures behind unseen.
 - **The contents list under the heading In depth renders as entries with pictures,** as [in-depth.md](../for-humans/in-depth.md) holds.
 - **A visual page keeps the header, the body and the neighbours of a page of the docs.** It has the parent link, the title, and previous and next, beside the tree of pages. It has no control that hands out the Markdown, as [markdown.md](../for-agents/markdown.md) holds.
-- **A visual page has no outline beside it.** So a figure spans the whole width of the main area, while each element of the prose keeps the column of at most 720 pixels. The styles of the prose stop at a figure, as [page.md](page.md) holds.
+- **A visual page has no outline beside it.** So a figure and the previous and next links span the whole width of the main area, while each element of the prose keeps the column of at most 720 pixels. The styles of the prose stop at a figure, as [page.md](page.md) holds.
 
 ## Steps
 
