@@ -1,8 +1,10 @@
 import type { DocPage as DocPageData } from '@/content-tree/types';
 import { DocPage } from '@/page/doc-page';
 
-import { figuresOf } from './registry';
+import { type PageFigures, figuresOf } from './registry';
 import { VisualPage } from './visual-page';
+
+const NO_FIGURES: PageFigures = [];
 
 interface RoutedPageProps {
   page: DocPageData;
@@ -10,5 +12,6 @@ interface RoutedPageProps {
 
 export const RoutedPage = ({ page }: RoutedPageProps) => {
   const figures = figuresOf(page.route);
-  return figures ? <VisualPage page={page} figures={figures} /> : <DocPage page={page} />;
+  const isVisual = figures !== null || page.part === 'works';
+  return isVisual ? <VisualPage page={page} figures={figures ?? NO_FIGURES} /> : <DocPage page={page} />;
 };

@@ -19,7 +19,7 @@ The figures carry a page, and the text under them is short. The user said the se
 The section explains Rusu by progressive disclosure, to a reader who knows nothing about Rusu. The user wants it to work "quite similar to how the recursive planning system is essentially a tree of abstractions". So the pages form a tree, and each level of the tree goes one level deeper into Rusu.
 
 - **A page shows one subject, in as many figures as that subject needs.** The first page shows the whole of Rusu in a project. A page below it shows one part of that figure, starting at the highest level of that part. Each figure of a page goes one step deeper into the page's own subject. The user said "progressive disclosure does not limit to one figure. It just means that the abstraction is progressively getting more detailed."
-- **A page points to its children with a contents list,** like a table of contents, one entry per child page. A figure never goes into the subject of a page below its own. The user asked for "a list [...] like a table of contents where we merely point to the in-depth pages", in place of figures that zoom in on each part.
+- **A page points to its children with a contents list,** like a table of contents, one entry per child page. How the list looks is held by [in-depth.md](in-depth.md). A figure never goes into the subject of a page below its own. The user asked for "a list [...] like a table of contents where we merely point to the in-depth pages", in place of figures that zoom in on each part.
 - **Each page assumes only the pages before it in reading order and adds one level.** A thing is named only after the reader has seen why it is needed.
 - **A term is introduced once, where it is first needed, and is used the same way after.**
 
@@ -98,11 +98,11 @@ The user steers in small steps, after seeing each result. So a page is built and
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
 - [~] [library.md](library.md) -> the conventions a project can take
 - [~] [installation.md](installation.md) -> how Rusu comes into a project, and how a newer version of the engine does
-- [~] [in-depth.md](in-depth.md) -> the design of the In depth section, which is all a person gets on a page that only leads to the pages below it
+- [x] [in-depth.md](in-depth.md) -> the In depth section, which is all a person gets on a page that only leads to the pages below it
 
 # Cursor
 
-Every page has its figures, and no skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root. The page [library.md](library.md) is a first proposal whose structure the user has not settled. The design of the In depth section, in [in-depth.md](in-depth.md), waits for the user's review.
+Every page has its figures, and no skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root. The page [library.md](library.md) is a first proposal whose structure the user has not settled.
 
 # Open threads
 

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getPage, getPages } from '@/content-tree/tree';
 import { addressMetadata } from '@/shell/address-metadata';
 import { assertVisualRoutes } from '@/visual/bind-figures';
+import { picturedRoutes } from '@/visual/pages/how-rusu-works/in-depth/pictures';
 import { visualRoutes } from '@/visual/registry';
 import { RoutedPage } from '@/visual/routed-page';
 
@@ -16,7 +17,7 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   const pages = getPages();
   assertVisualRoutes(
-    visualRoutes(),
+    [...visualRoutes(), ...picturedRoutes()],
     pages.map(page => page.route),
   );
   return pages.filter(page => page.slugs.length > 0).map(page => ({ path: page.slugs }));

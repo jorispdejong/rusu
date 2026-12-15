@@ -19,5 +19,6 @@ export function bindFigures<Figure>(
 export function assertVisualRoutes(visualRoutes: string[], pageRoutes: string[]): void {
   const pages = new Set(pageRoutes);
   const missing = visualRoutes.filter(route => !pages.has(route));
-  if (missing.length > 0) throw new Error(`The registry names figures for pages the docs lack: ${missing.join(', ')}`);
+  if (missing.length > 0)
+    throw new Error(`Figures or pictures are named for pages the docs lack: ${missing.join(', ')}`);
 }

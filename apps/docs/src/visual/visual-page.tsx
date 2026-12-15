@@ -8,7 +8,11 @@ import { Markdown } from '@/page/markdown';
 import { PageNeighbours } from '@/page/page-neighbours';
 
 import { bindFigures } from './bind-figures';
+import { InDepth } from './pages/how-rusu-works/in-depth/in-depth';
+import { liftEntries } from './pages/how-rusu-works/in-depth/lift-entries';
 import type { PageFigures } from './registry';
+
+const IN_DEPTH_ID = 'in-depth';
 
 interface VisualPageProps {
   page: DocPage;
@@ -18,6 +22,7 @@ interface VisualPageProps {
 export const VisualPage = ({ page, figures }: VisualPageProps) => {
   const { previous, next } = getNeighbours(page);
   const headings = extractHeadings(page.body);
+  const { entries, body } = liftEntries(page.route, page.body);
   const bound = bindFigures(
     page.route,
     headings.map(heading => heading.id),
@@ -31,12 +36,19 @@ export const VisualPage = ({ page, figures }: VisualPageProps) => {
       </div>,
     ]),
   );
+  if (entries.length > 0)
+    figureByHeading.set(
+      IN_DEPTH_ID,
+      <div key={IN_DEPTH_ID} data-figure='' className='mb-8'>
+        <InDepth entries={entries} />
+      </div>,
+    );
 
   return (
     <article className='min-w-0 flex-1 py-12 lg:pl-10'>
       <ArticleHeader page={page} />
       <div className='mt-10'>
-        <Markdown source={page.body} headings={headings} figures={figureByHeading} />
+        <Markdown source={body} headings={headings} figures={figureByHeading} />
         <div className='max-w-[720px]'>
           <PageNeighbours previous={previous} next={next} />
         </div>
