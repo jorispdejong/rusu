@@ -19,7 +19,7 @@ The map has one view per level of the tree. An entry uses the closest view that 
 
 An entry about an agent at work carries the coral agent and its tail. An entry about something kept true carries the mint check.
 
-**The rows are always full.** Two or four entries stand two to a row, and three or six stand three to a row. One entry alone is a wide card with its words beside the picture. On a phone the entries stand under each other. The picture keeps one size everywhere, so its text is never smaller than 12 pixels.
+**The rows are always full.** Two or four entries stand two to a row, and three or six stand three to a row. One entry alone is a wide card with its words beside the picture. Where three do not fit next to each other, as on a tablet, they stand two to a row, and an entry left over takes a row of its own at full width. On a phone the entries stand under each other. The picture keeps one size everywhere, so its text is never smaller than 12 pixels.
 
 **An entry that is pointed at or has the focus** gets a blue border and a blue title.
 
