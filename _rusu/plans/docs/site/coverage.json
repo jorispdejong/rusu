@@ -51,7 +51,7 @@
     "apps/docs/src/figure/rest-loop.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
     "apps/docs/src/figure/rewrite.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
     "apps/docs/src/figure/route-walk.ts": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
-    "apps/docs/src/figure/route.ts": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
+    "apps/docs/src/figure/route.ts": "de79aa77f73357ae5a6be58f9a0b194a11ad0b1c06799206fd28355f72152e24",
     "apps/docs/src/figure/sheet-layout.ts": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
     "apps/docs/src/figure/sheet.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
     "apps/docs/src/figure/span.tsx": "33036d6dee50812c6562617350264990c478eb3e6aac1fcbe6a9f3e57474accc",
@@ -72,7 +72,7 @@
     "apps/docs/tests/figure/canvas-edge.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "apps/docs/tests/figure/name-tag.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "apps/docs/tests/figure/route-walk.test.ts": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
-    "apps/docs/tests/figure/route.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
+    "apps/docs/tests/figure/route.test.ts": "de79aa77f73357ae5a6be58f9a0b194a11ad0b1c06799206fd28355f72152e24",
     "apps/docs/tests/figure/sheet-layout.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "apps/docs/tests/figure/step-sequence.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "apps/docs/tests/figure/view-share.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140"
