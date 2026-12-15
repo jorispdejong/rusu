@@ -18,8 +18,8 @@ The page Install gives the overview of what has to be added, and its two child p
 
 # Cursor
 
-[new-project.md](new-project.md) is next: how each component of the overview comes into a new project.
+[new-project.md](new-project.md) has both its moments drawn. The prompt that leads the setup is next, in [project-setup.md](../../../../engine/project-instructions/project-setup.md), and the user designs it with the agent.
 
 # Open threads
 
-- Whether the prompts an install places in `_rusu/prompts/` belong to the overview. They are in none of the four components.
+No open threads yet.

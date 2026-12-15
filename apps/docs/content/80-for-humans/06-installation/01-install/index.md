@@ -5,7 +5,7 @@ A project runs on Rusu once it holds four components, and once the machine it st
 ## What an install adds
 
 - **The `rusu` command** stands on the machine, outside every project. One serves all the projects on that machine.
-- **The engine** is the same in every project: the front door `AGENTS.md`, the manuals, the hooks, and the record, `_rusu/rusu.toml`, which names the version.
+- **The engine** is the same in every project: the front door `AGENTS.md`, the manuals, the hooks, the prompts, and the record, `_rusu/rusu.toml`, which names the version.
 - **The project instructions** say how this project wants its work done. They are `PROJECT.md`, and the conventions its stack needs.
 - **The user instructions** hold what is true for one user, in `USER.md`. Git ignores them, so each user has their own.
 - **The plan folders** say what each part of the project is, and why. They start as one root plan.

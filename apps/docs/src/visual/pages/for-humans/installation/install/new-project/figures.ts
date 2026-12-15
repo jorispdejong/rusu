@@ -1,5 +1,9 @@
 import type { PageFigures } from '@/visual/registry';
 
-import { TheEngineComesIn } from './the-engine-comes-in';
+import { EverythingIsPlaced } from './everything-is-placed';
+import { TheSetup } from './the-setup';
 
-export const NEW_PROJECT_PAGE_FIGURES: PageFigures = [{ heading: 'the-engine-comes-in', figure: TheEngineComesIn }];
+export const NEW_PROJECT_PAGE_FIGURES: PageFigures = [
+  { heading: 'everything-is-placed', figure: EverythingIsPlaced },
+  { heading: 'the-setup', figure: TheSetup },
+];

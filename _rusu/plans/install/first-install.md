@@ -29,11 +29,11 @@ The binary knows where each part of the engine sits in the source and where it l
 
 - [x] The command that places the engine and writes the record
 - [ ] The files a project starts with
-- [ ] The manual an agent follows to install Rusu
+- [ ] The ignore rule for the user instructions, and the git hooks
 
 ## Open threads
 
-- The starter files are the project manual and the `USER.md` a project starts with, the setup manual and the blank root plan. Their source is `starter-files/` at the repository root, which holds the project manual and `USER.md`. The command does not place them.
-- `_rusu/USER.md` and the folder `_rusu/user/` are ignored by git in every project, and an install has to make it so. What writes the ignore rule is open.
+- The starter files are the project manual and the `USER.md` a project starts with, and the blank root plan. Their source is `starter-files/` at the repository root, which holds the project manual and `USER.md`. The command does not place them.
+- `_rusu/USER.md` and the folder `_rusu/user/` are ignored by git in every project, and an install has to make it so. The command writes the rule, and does not do so yet.
 - A root file the project holds is left for an agent to merge by hand, and no manual says how.
 - The git hooks of the engine are installed by `rusu hooks install`. The command does not run it.

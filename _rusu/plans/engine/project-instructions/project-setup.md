@@ -8,18 +8,40 @@ What the project manual holds once it is written belongs to [project-md.md](proj
 
 ## Approach
 
-The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the setup manual. It holds the practices for working a plan as a section, which every project starts with. Its Checks and Conventions sections say the project has none.
+The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the prompt that sets it up. It holds the practices for working a plan as a section, which every project starts with. Its Checks and Conventions sections say the project has none.
 
 A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
 
-A new project receives its starter files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. Another is the `USER.md` it starts with, which belongs to [user-instructions.md](../user-instructions.md). The last is `PROJECT_SETUP.md`, which helps an agent set Rusu up with the user. It tells the agent to question the user closely about the project. It also says how to write the answers down. None of them is part of the engine. `PROJECT_SETUP.md` exists only until the project is set up.
+A new project receives its starter files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. Another is the `USER.md` it starts with, which belongs to [user-instructions.md](../user-instructions.md). The last is the blank root plan, `plans/README.md`. None of them is part of the engine.
+
+### The prompt
+
+A prompt of the library, `set-up-rusu.md`, leads the setup. An install places it in `_rusu/prompts/` with the others. It tells the agent to set Rusu up with the user and to question the user closely, and it says where each answer is written.
+
+The setup goes through three topics, in this order, because each one builds on the one before it.
+
+- **The project:** what it is, who it is for and why it exists. The answers go into the root plan.
+- **The work:** what it is built with, how it is checked and how it uses git. The answers go into `PROJECT.md` and the conventions.
+- **The user:** how they want answers, and the tools and the machine they have. The answers go into `USER.md`.
+
+### A setup that stops halfway
+
+The files hold the progress, so no separate record of it exists that can disagree with them.
+
+- The agent writes a topic into its file before it starts the next one.
+- `PROJECT.md` says the project is not set up until the last topic is written. That line leaves it last.
+- Every session reads `PROJECT.md`, so the next agent learns of an unfinished setup without being told. It reads what is written and asks only for what is missing.
 
 ## Steps
 
 - [x] The project manual a new project starts with
-- [ ] The setup manual
+- [ ] The prompt that leads the setup
+- [ ] The blank root plan
 
 ## Open threads
 
 - Setting a user up at the start. The first session of a user without user instructions goes through what the project needs from that user, so later work is not interrupted. The agent has to find every need the project states. The `USER.md` a project starts with links to this setup once it exists. A need met later without an answer belongs to [user-instructions.md](../user-instructions.md).
-- The setup writes most of the project manual, so the setup manual has to send its agent to the manual on writing it.
+- The setup writes most of the project manual, so the prompt has to send its agent to the manual on writing it.
+- What an agent does when a session opens with another request while the project is not set up.
+- A stop in the middle of a topic loses the answers of that topic, unless the agent writes each answer down as it comes.
+- Whether a topic is committed once it is written. Uncommitted answers do not reach another worktree or clone.

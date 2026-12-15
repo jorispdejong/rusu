@@ -16,7 +16,7 @@ import { type OutlineOwner, OwnerOutline } from '@/visual/pages/for-humans/owner
 import { type Box, type Row, openPlan } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
-  'What an install adds. It starts with an empty project on a machine. First the machine gets the rusu command, one for all the projects on it. Then the project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the hooks and the record. The project instructions say how this project wants its work done, with PROJECT.md and the conventions. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';
+  'What an install adds. It starts with an empty project on a machine. First the machine gets the rusu command, one for all the projects on it. Then the project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the hooks, the prompts and the record. The project instructions say how this project wants its work done, with PROJECT.md and the conventions. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';
 
 const SUMMARY = 'a machine gets the rusu command, and a project gets four components';
 
@@ -57,6 +57,7 @@ const BANDS: Band[] = [
       { name: 'front door', kind: 'thing', owner: 'engine' },
       { name: 'manuals', kind: 'thing', owner: 'engine' },
       { name: 'hooks', kind: 'thing', owner: 'engine' },
+      { name: 'prompts', kind: 'thing', owner: 'engine' },
       { name: 'record', kind: 'thing', owner: 'engine' },
     ],
   },
@@ -123,10 +124,11 @@ const WIDE: Layout = {
     engine: {
       box: { x: 44, y: 312, width: 560, height: 58 },
       blocks: [
-        { x: 54, y: 323, width: 127.5 },
-        { x: 191.5, y: 323, width: 127.5 },
-        { x: 329, y: 323, width: 127.5 },
-        { x: 466.5, y: 323, width: 127.5 },
+        { x: 54, y: 323, width: 100 },
+        { x: 164, y: 323, width: 100 },
+        { x: 274, y: 323, width: 100 },
+        { x: 384, y: 323, width: 100 },
+        { x: 494, y: 323, width: 100 },
       ],
       note: { x: 632, y: 346 },
     },
@@ -166,8 +168,9 @@ const TALL: Layout = {
     engine: {
       box: { x: 20, y: 402, width: 320, height: 104 },
       blocks: [
-        { x: 30, y: 415, width: 145 },
-        { x: 185, y: 415, width: 145 },
+        { x: 30, y: 415, width: 96 },
+        { x: 132, y: 415, width: 96 },
+        { x: 234, y: 415, width: 96 },
         { x: 30, y: 459, width: 145 },
         { x: 185, y: 459, width: 145 },
       ],

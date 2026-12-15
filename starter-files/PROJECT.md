@@ -1,6 +1,6 @@
 # <project name>
 
-This project is not set up. [PROJECT_SETUP.md](PROJECT_SETUP.md) sets it up with the user. See [plans/README.md](plans/README.md).
+This project is not set up. Follow [set-up-rusu.md](prompts/set-up-rusu.md) to set it up with the user. See [plans/README.md](plans/README.md).
 
 ## Working a plan
 

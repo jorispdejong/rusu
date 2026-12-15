@@ -25,7 +25,7 @@ The engine holds no rule of a project. It holds the manuals an agent follows to 
 
 # Cursor
 
-[project-setup.md](project-setup.md) is next, with the setup manual a new project receives.
+[project-setup.md](project-setup.md) is next, with the prompt that leads the setup of a new project.
 
 # Open threads
 
