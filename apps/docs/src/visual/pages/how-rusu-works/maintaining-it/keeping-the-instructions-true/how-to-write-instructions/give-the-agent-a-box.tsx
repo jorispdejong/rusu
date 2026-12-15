@@ -5,9 +5,11 @@ import { cn } from '@rusu/ui/class-names';
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
 import { SoftShadow } from '@/figure/depth';
-import { Ping, PopCheck } from '@/figure/effects';
+import { PopCheck } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
+import { FigureText } from '@/figure/figure-text';
 import { APPEAR, DRAW, FADE, at, drawable } from '@/figure/motion';
+import type { TagSide } from '@/figure/name-tag';
 import { Part } from '@/figure/part';
 import type { Point } from '@/figure/point';
 import { Pool } from '@/figure/pool';
@@ -16,28 +18,28 @@ import { StepDim } from '@/figure/step-dim';
 import type { FigureStep } from '@/figure/step-rail';
 
 const LABEL =
-  'Give the agent a box, not a path. A path is three points at different heights, joined by straight lines. Agent a7f2 walks it perfectly and lands on the third point, which gets a check. Agent 3c9e walks the same path in a case that is slightly different. It is slightly off at the second point, completely off at the third, and where it lands is crossed out in red. Then a box is drawn around the path, and the path fades. 3c9e walks its own way again inside the walls, ends where the cross was, and that point now gets a check.';
+  'Give the agent a box, not a path. A path is the exact steps to take, drawn as three points joined by straight lines. Agent a7f2 walks it perfectly and lands on the third point, which gets a check. Agent 3c9e walks the same path, but is slightly off at the second point. It turns one way and then another, and does not know where to go. Then a box is drawn around the path, whose walls are the rules, and the path fades. 3c9e walks its own way inside the walls and ends at a new point, which gets a check.';
 
-const SUMMARY = 'a small perturbation makes a path impossible to walk; a box makes it possible';
+const SUMMARY = 'a path works only when it is followed exactly; a box leaves the way free';
 
 const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'walked the three points of the path perfectly' },
-  { agent: '3c9e', text: 'walked the path in a slightly different case, and landed completely off' },
-  { text: 'the manual became a box around the path' },
-  { agent: '3c9e', text: 'walked its own way again inside the walls, and landed right' },
+  { agent: '3c9e', text: 'was slightly off at the second point, and did not know where to go' },
+  { text: 'a box was drawn around the path, with the rules as its walls' },
+  { agent: '3c9e', text: 'walked its own way inside the walls, and ended at a new point that is right' },
 ];
 
 const FIRST_STOPS = [2, ABSENT, ABSENT, ABSENT];
 
-const STRAY_STOPS = [ABSENT, 2, 2, ABSENT];
+const LOST_STOP = 6;
+
+const LOST_STOPS = [ABSENT, LOST_STOP, LOST_STOP, ABSENT];
 
 const BOXED_STOPS = [ABSENT, ABSENT, ABSENT, 2];
 
 const WALL_BAND = 16;
 
 const POINT_RADIUS = 13;
-
-const CROSS_ARM = 22;
 
 const CHECK_SHIFT = { x: 32, y: -30 };
 
@@ -50,8 +52,12 @@ type Layout = {
   height: number;
   points: Three;
   stray: Three;
-  boxedBends: [Point, Point, Point];
+  search: Point[];
   box: Box;
+  pathLabel: Point;
+  boxLabel: Point;
+  doubt: Point;
+  lostNote: Point;
   pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
 };
 
@@ -59,18 +65,13 @@ const midpoint = (from: Point, to: Point): Point => ({ x: (from.x + to.x) / 2, y
 
 const shifted = (point: Point, by: Point): Point => ({ x: point.x + by.x, y: point.y + by.y });
 
-const straightRoute = (points: Three): Route => {
+const straightRoute = (points: [Point, ...Point[]], tag: TagSide = 'left'): Route => {
   const from = { x: points[0].x - 70, y: points[0].y };
   return {
     from,
-    legs: points.map((to, index) => ({ to, via: midpoint(points[index - 1] ?? from, to), tag: 'left' as const })),
+    legs: points.map((to, index) => ({ to, via: midpoint(points[index - 1] ?? from, to), tag })),
   };
 };
-
-const boxedRoute = (points: Three, bends: Layout['boxedBends']): Route => ({
-  from: { x: points[0].x - 70, y: points[0].y },
-  legs: points.map((to, index) => ({ to, via: bends[index], tag: 'left' as const })),
-});
 
 const lineThrough = (points: Three): string =>
   `M ${points[0].x} ${points[0].y} L ${points[1].x} ${points[1].y} L ${points[2].x} ${points[2].y}`;
@@ -159,40 +160,52 @@ const ThePath = ({ points }: ThePathProps) => (
   </Part>
 );
 
-interface StrayTraceProps {
-  stray: Three;
+interface StrayLineProps {
+  from: Point;
+  to: Point;
 }
 
-const StrayTrace = ({ stray }: StrayTraceProps) => (
-  <Part steps={[2]}>
-    <path
-      d={lineThrough(stray)}
-      fill='none'
-      strokeWidth='2.5'
-      strokeDasharray='2 7'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      className={cn('stroke-coral/60', FADE)}
-      style={at(2200)}
-    />
-  </Part>
+const StrayLine = ({ from, to }: StrayLineProps) => (
+  <path
+    d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
+    fill='none'
+    strokeWidth='2.5'
+    strokeDasharray='2 7'
+    strokeLinecap='round'
+    className={cn('stroke-coral/60', FADE)}
+  />
 );
 
-interface CrossProps {
+interface LabelProps {
+  at: Point;
+  name: string;
+  note: string;
+  delay?: number;
+}
+
+const Label = ({ at: place, name, note, delay }: LabelProps) => (
+  <>
+    <FigureText x={place.x} y={place.y} delay={delay}>
+      {name}
+    </FigureText>
+    <FigureText x={place.x} y={place.y + 20} kind='note' delay={delay}>
+      {note}
+    </FigureText>
+  </>
+);
+
+interface DoubtProps {
   at: Point;
 }
 
-const Cross = ({ at: point }: CrossProps) => (
+const Doubt = ({ at: place }: DoubtProps) => (
   <g
     className='origin-center [transform-box:fill-box]'
-    style={{ animation: 'figure-pop 700ms var(--ease-spring) 200ms both' }}
+    style={{ animation: 'figure-pop 700ms var(--ease-spring) both' }}
   >
-    <path
-      d={`M ${point.x - CROSS_ARM} ${point.y - CROSS_ARM} L ${point.x + CROSS_ARM} ${point.y + CROSS_ARM} M ${point.x + CROSS_ARM} ${point.y - CROSS_ARM} L ${point.x - CROSS_ARM} ${point.y + CROSS_ARM}`}
-      strokeWidth='5'
-      strokeLinecap='round'
-      className='stroke-coral'
-    />
+    <text x={place.x} y={place.y} textAnchor='middle' className='fill-coral font-display text-[30px] font-semibold'>
+      ?
+    </text>
   </g>
 );
 
@@ -209,12 +222,17 @@ const WIDE: Layout = {
     { x: 478, y: 162 },
     { x: 650, y: 334 },
   ],
-  boxedBends: [
-    { x: 150, y: 340 },
-    { x: 300, y: 120 },
-    { x: 760, y: 120 },
+  search: [
+    { x: 548, y: 206 },
+    { x: 428, y: 218 },
+    { x: 526, y: 238 },
+    { x: 452, y: 186 },
   ],
   box: { x: 40, y: 30, width: 860, height: 360, corner: 36 },
+  pathLabel: { x: 190, y: 160 },
+  boxLabel: { x: 72, y: 74 },
+  doubt: { x: 496, y: 118 },
+  lostNote: { x: 478, y: 276 },
   pools: [
     { at: { x: 470, y: 210 }, r: 300, colour: 'mint', strength: 1 },
     { at: { x: 190, y: 300 }, r: 220, colour: 'cyan', strength: 0.45 },
@@ -231,15 +249,20 @@ const TALL: Layout = {
   ],
   stray: [
     { x: 80, y: 410 },
-    { x: 196, y: 214 },
+    { x: 174, y: 234 },
     { x: 200, y: 466 },
   ],
-  boxedBends: [
-    { x: 40, y: 460 },
-    { x: 90, y: 180 },
-    { x: 300, y: 340 },
+  search: [
+    { x: 216, y: 296 },
+    { x: 148, y: 300 },
+    { x: 200, y: 322 },
+    { x: 160, y: 268 },
   ],
   box: { x: 16, y: 24, width: 328, height: 496, corner: 32 },
+  pathLabel: { x: 44, y: 134 },
+  boxLabel: { x: 44, y: 66 },
+  doubt: { x: 208, y: 180 },
+  lostNote: { x: 180, y: 374 },
   pools: [
     { at: { x: 180, y: 280 }, r: 280, colour: 'mint', strength: 1 },
     { at: { x: 90, y: 420 }, r: 170, colour: 'cyan', strength: 0.45 },
@@ -248,7 +271,7 @@ const TALL: Layout = {
 
 const drawingOf = (layout: Layout) => {
   const goal = layout.points[2];
-  const landing = layout.stray[2];
+  const [start, slip, landing] = layout.stray;
   const goalCheck = shifted(goal, CHECK_SHIFT);
   const landingCheck = shifted(landing, CHECK_SHIFT);
 
@@ -267,6 +290,7 @@ const drawingOf = (layout: Layout) => {
       <Walls box={layout.box} />
       <StepDim from={3}>
         <ThePath points={layout.points} />
+        <Label at={layout.pathLabel} name='the path' note='the exact steps to take' delay={500} />
         <Part until={2}>
           <OnArrival actor='first' stop={2}>
             <PopCheck x={goalCheck.x} y={goalCheck.y} delay={200} />
@@ -276,12 +300,23 @@ const drawingOf = (layout: Layout) => {
           <PopCheck x={goalCheck.x} y={goalCheck.y} />
         </Part>
       </StepDim>
-      <StrayTrace stray={layout.stray} />
-      <Part steps={[2]} until={4}>
-        <OnArrival actor='stray' stop={2}>
-          <Cross at={landing} />
-          <Ping x={landing.x} y={landing.y} r={20} delay={100} />
+      <Part steps={[3, 4]}>
+        <Label at={layout.boxLabel} name='the box' note='the rules are the walls, the way is free' delay={600} />
+      </Part>
+      <Part steps={[2, 3, 4]}>
+        <StrayLine from={start} to={slip} />
+      </Part>
+      <Part steps={[4]}>
+        <StrayLine from={slip} to={landing} />
+        <PathPoint at={landing} delay={0} />
+      </Part>
+      <Part steps={[2, 3]} until={4}>
+        <OnArrival actor='lost' stop={3}>
+          <Doubt at={layout.doubt} />
         </OnArrival>
+        <FigureText x={layout.lostNote.x} y={layout.lostNote.y} kind='note' anchor='middle'>
+          slightly off, and lost
+        </FigureText>
       </Part>
       <OnArrival actor='boxed' stop={2}>
         <PopCheck x={landingCheck.x} y={landingCheck.y} delay={200} />
@@ -295,16 +330,16 @@ const drawingOf = (layout: Layout) => {
         names={['a7f2']}
       />
       <Actor
-        id='stray'
-        route={straightRoute(layout.stray)}
-        stepStops={STRAY_STOPS}
+        id='lost'
+        route={straightRoute([start, slip, ...layout.search, slip], 'below')}
+        stepStops={LOST_STOPS}
         restStop={ABSENT}
         rest='stay'
         names={['3c9e']}
       />
       <Actor
         id='boxed'
-        route={boxedRoute(layout.stray, layout.boxedBends)}
+        route={straightRoute(layout.stray)}
         stepStops={BOXED_STOPS}
         restStop={2}
         rest='stay'
