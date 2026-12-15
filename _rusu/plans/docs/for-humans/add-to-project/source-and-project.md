@@ -2,7 +2,7 @@
 
 ## What & why
 
-The figures of [new-project.md](new-project.md) and [upgrade.md](upgrade.md) both show the engine coming into a project from outside it. Drawn twice, the two pictures drift apart, and a reader no longer sees that it is the same move. This plan holds the one picture both draw. What each figure does with it is held by its own page.
+The figures of [upgrade.md](upgrade.md) show the engine coming into a project from outside it, in more than one figure. Drawn apart, the pictures drift apart, and a reader no longer sees that it is the same move. This plan holds the one picture they draw. The figures of [new-project.md](new-project.md) draw no source, and borrow the step note and the changing note from it. What each figure does with the picture is held by its own page.
 
 ## Approach
 
@@ -16,7 +16,7 @@ The picture also names the workspace of an upgrade, `_rusu/.upgrade/`, with its 
 
 ## Steps
 
-- [x] Build the picture that New project and Upgrade share.
+- [x] Build the picture of the source beside the project.
 
 ## Open threads
 

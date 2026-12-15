@@ -6,17 +6,27 @@ A new project holds no code, no plans and no instructions, and nobody has writte
 
 ## Approach
 
-A new project is set up in two moments, as the user shaped it. The first is to "place everything with the blank files and template files for PROJECT.md and USER.md". In the second "the agent sets it up with you", and it follows a prompt of the library, "which says that to set up Rusu and to grill the user about the project". The page has one figure for each.
+The user asks their agent to add Rusu, and the agent does the rest. The user said the page must "start from a user typing something in their agent's chat". It goes on in two moments, as the user shaped them. The first is to "place everything with the blank files and template files for PROJECT.md and USER.md". In the second "the agent sets it up with you", and it follows a prompt of the library, "which says that to set up Rusu and to grill the user about the project". The page has one figure for the message and one for each moment.
 
 What the command places is held by [first-install.md](../../../install/first-install.md), and the setup by [project-setup.md](../../../engine/project-instructions/project-setup.md).
 
+### The chat
+
+The first two figures have the chat with the agent at the left, as a place named "chat with your agent". The user said "In both figures, it must be clear that an agent is handling it all." So what the agent does shows in the chat, and the agent `a7f2` walks from the chat to what it touches. The chat holds four kinds of entry, one at a time per step. A message of the user is a dark bubble at the right that types itself, with the user beside it. A message of the agent is a coral bubble at the left. A line of work has a coral mark that pings while its step runs and turns to a check after. A command the agent runs is a command chip.
+
+### One message
+
+The user types "Read docs.rusu.app/for-agents and add it to my project". The chat then says "Reading the docs", "Installing Rusu", "Checking your machine" and "Starting in a new folder", one per step. `a7f2` walks from the chat to the docs, a place outside the machine named `docs.rusu.app/for-agents`, and light reads its three pages: install Rusu, check the machine and a new project. It walks to the place "your machine", where the block `rusu` is added and flashes. It walks to the tools of the user, `git`, `curl` and `tar`, and each gets a check. Then the folder `my-project` is added inside the machine with the chip `rusu init`, which flashes when `a7f2` comes to it. At the end `a7f2` goes back to the chat.
+
+The prose says the agent makes a folder for the project or takes the one the user names, and that `rusu init` creates the git repository when there is none. The figure draws the new folder alone.
+
 ### Everything is placed
 
-The figure draws the picture that [source-and-project.md](source-and-project.md) holds. The project has an empty box for its work and an empty history. The source holds version 1. `a7f2` runs `rusu init`. Version 1 travels from the source into the project, and the band of the engine stands there, with the prompts. Then a dotted band labelled "blank files" pops in, with `plans/README.md`, `PROJECT.md` and `USER.md`. It leaves out `plans/MEMORY.md`, which [overview.md](overview.md) lists, because the setup does not fill it. The band stands under the step note "git ignores USER.md". The record is written last and names version 1, and the install is the first commit on the history. At rest the copy travels from the source to the band again and again.
+The user said to "Keep the version out of the figure "Everything is placed", because it just clutters the whole visualization." So the figure shows no source, no version and no history. It shows the chat at the left and the project `my-project` at the right.
 
-The prose says that `rusu init` runs in the top folder of the project and creates the git repository when there is none. The figure leaves that out. The prose also says that when a file outside `_rusu/` is already there, the agent first settles it with the user, and `rusu init --finish` places the blank files after that. It links to the section Every file of [overview.md](overview.md), and the figure leaves it out.
+The project already holds a `CLAUDE.md`, so the figure draws a file that needs settling. `a7f2` runs `rusu init` from the chat. The folder `_rusu/` appears, and the files of Rusu travel from the chip to their places: `AGENTS.md`, `.claude/settings.json` and `.git/hooks/post-commit` outside `_rusu/`, and `docs/`, `prompts/` and `.gitignore` inside it. `CLAUDE.md` is left alone. A dotted coral outline `.install/` comes up in `_rusu/` with `rusu/CLAUDE.md` and `project/CLAUDE.md`, and `a7f2` reads them. It asks in the chat "You already have a CLAUDE.md. Can I add one line to it?", and the user answers "Yes, go ahead". `a7f2` goes to `CLAUDE.md`, which gets a check, and `rusu/CLAUDE.md` is struck. `a7f2` runs `rusu init --finish`. `.install/` is gone, and in its place the outline "templates" holds `PROJECT.md`, `USER.md`, `plans/README.md` and `plans/MEMORY.md`. The record `rusu.toml` appears last in `_rusu/`. The chat says "Every file is in place", and `a7f2` stands beside it.
 
-That an install which stopped halfway is completed by running the command again is said in the prose and not drawn. It is a repair an agent reads about, not part of the story of a project.
+The prose says that git ignores `USER.md`, and that the record is written last so that an install which stopped halfway is seen and completed. The figure leaves both out. It links to the section Every file of [overview.md](overview.md) for the files outside `_rusu/`.
 
 ### The setup
 
@@ -28,9 +38,11 @@ The stop stands in the middle of the story and not in a figure of its own, becau
 
 ## Steps
 
-- [x] Draw both moments and write the prose.
+- [x] Draw the message and the first moment, and write their prose.
+- [ ] Design the figure of the setup and its prompt with the user.
 - [ ] The user reviews the page.
 
 ## Open threads
 
-No open threads yet.
+- The message in the chat is "Read docs.rusu.app/for-agents and add it to my project". The prompt of the website and of `packages/utils/src/install.ts` is "Read docs.rusu.app and add Rusu to my project".
+- The user calls the prompt of the setup `set-up-project.md`, and [project-setup.md](../../../engine/project-instructions/project-setup.md) names it `set-up-rusu.md`. The name is not confirmed.
