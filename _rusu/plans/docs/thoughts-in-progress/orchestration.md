@@ -6,7 +6,7 @@ A user runs several projects at once. Each project knows only itself, and an age
 
 Orchestration is an idea the user is working out, and it is no part of Rusu yet. The user described it as "a place through which I can communicate to all of my projects at once", and as "almost like a personal assistant that manages my projects".
 
-How one project works is held by [for-humans/](../for-humans/README.md). One place where everything that waits for the user arrives is held by [the-surface.md](the-surface.md).
+How one project works is held by [for-humans/](../for-humans/README.md). The place where the user meets all of it is held by [the-surface.md](the-surface.md).
 
 ## Approach
 
@@ -20,11 +20,13 @@ These hold for the design.
 - **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
 - **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
 - **Errands is the project for one-off tasks,** the ones that belong to no other project.
-- **"Needs you" is a part of orchestration on top of all the projects, where the user is needed.** It is a view and not a place. It shows the to-dos that only the user can do, from every project, errands included. A to-do an agent can do stays in its project, so a software project with many open to-dos does not clutter it. Nothing is copied, so a to-do that is done there is done in its project.
+- **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).
+- **Only what the user can do reaches the surface,** from every project, errands included. A to-do an agent can do stays in its project, so a software project with many open to-dos does not clutter the surface.
+- **The surface holds what is in motion, and a project holds what is settled.** What came of an item goes into its project, and the item leaves the surface. A to-do that is done often has an outcome the project needs, such as the time of an appointment, and orchestration brings it there.
 - **A software project is assumed to have Rusu, and not every project is software.** When the user tells orchestration that they want to start a new project, it sets the project up with Rusu by default.
 - **The user can still work in one project directly,** with agents in that project.
 
-The first figure shows a software project with Rusu in it, a personal project and errands. Each has to-dos, in ink when only the user can do them and in coral when an agent can. Orchestration appears on top with "needs you" in it, and the to-dos of the user show there while those of the agents stay. The user does one, and it is done in both.
+The first figure shows a software project with Rusu in it, a personal project and errands. Each has to-dos, in ink when only the user can do them and in coral when an agent can. Orchestration appears above them, with the surface on top of it. The to-dos of the user rise to the surface, and those of the agents stay. The user books an advisor and says when the appointment is. That goes into the project, and the item leaves the surface.
 
 ## Steps
 
@@ -33,8 +35,10 @@ The first figure shows a software project with Rusu in it, a personal project an
 
 ## Open threads
 
-- Whether the questions of agents stand in "needs you" beside the to-dos, and whether the two are told apart.
-- Whether "needs you" shows a to-do that has to wait for something else first.
+- What else an item can ask of the user beside a to-do, such as an answer to a question or a check of finished work, and whether the surface tells these apart.
+- Whether an item is on the surface only while it is the turn of the user, so one that waits on somebody else is out of sight.
+- Whether orchestration may answer a question of a project for the user when the user decided it before, and how the user sees that.
+- Whether news that asks nothing of the user reaches the surface.
 - Whether the user can claim a to-do that an agent could do.
 - Whether to-dos get a structure, and which.
 - What a personal project holds, since it has no code and may have no Rusu.
@@ -42,4 +46,3 @@ The first figure shows a software project with Rusu in it, a personal project an
 - How a request of the user reaches a project, and who starts an agent there.
 - What orchestration itself remembers.
 - Which parts of Rusu it uses and which it leaves out.
-- How it relates to [The Surface](the-surface.md).

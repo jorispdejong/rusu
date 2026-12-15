@@ -6,13 +6,13 @@ Many agents work at once, in several projects. Each one reaches the user in its 
 
 The surface is an idea the user is working out, and the user needs "to see the idea of the surface worked out in visualizations". It is no part of Rusu. The user said "This has little to do with Rusu as of yet, but maybe that will change as we go along."
 
-How Rusu itself works is held by [for-humans/](../for-humans/README.md). One layer on top of several projects is held by [orchestration.md](orchestration.md).
+How Rusu itself works is held by [for-humans/](../for-humans/README.md). The layer that manages the surface is held by [orchestration.md](orchestration.md).
 
 ## Approach
 
 The Surface is the page at `/thoughts-in-progress/the-surface`, from `apps/docs/content/90-thoughts-in-progress/01-the-surface.md`. Its figures live in `src/visual/pages/thoughts-in-progress/the-surface/` and hide their narrated line. The page says of itself that it is a design in progress and that nothing of it is built. What holds for every design is held by the [README](README.md) of its folder.
 
-The surface is one place where everything that needs the user arrives, and from which the user reaches every project. It does not start, resume or manage the sessions of agents. The user said of an earlier design that it went "a bit overboard when it came to tying agent sessions into the mix".
+The surface is one place where everything that needs the user arrives, and from which the user reaches every project. [Orchestration](orchestration.md) manages it: it brings what needs the user onto the surface and takes the answer back. The surface itself does not start, resume or manage the sessions of agents. The user said of an earlier design that it went "a bit overboard when it came to tying agent sessions into the mix".
 
 The page tells the idea in two directions, with one scene shared by both figures: projects with an agent in each, the surface, and the user.
 
@@ -29,6 +29,7 @@ The user steers in small steps after seeing each result, so a figure is built an
 ## Open threads
 
 - What an item on the surface is: its form, its turns and its outcome.
-- Where an item lives, in the plan folders of its project or outside every project.
-- How the surface knows which project a thought belongs to.
+- Where an item lives while it is in motion. What came of it goes into its project.
+- How orchestration knows which project a thought belongs to.
+- The figures do not show orchestration between the surface and the projects.
 - Whether the surface becomes a part of Rusu.
