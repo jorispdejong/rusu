@@ -1,18 +1,18 @@
 {
   "content-tree.md": {
-    "apps/docs/src/content-tree/build-tree.ts": "cf025277d5bda05508403900e36c4cfc504e59871b12338aee17a2929e65fd92",
-    "apps/docs/src/content-tree/parts.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
+    "apps/docs/src/content-tree/build-tree.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/content-tree/parts.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/content-tree/read-content.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/content-tree/tree.ts": "cf025277d5bda05508403900e36c4cfc504e59871b12338aee17a2929e65fd92",
-    "apps/docs/src/content-tree/types.ts": "456122077993cc0edb788fdcd8d2b7d91981af84faa106c098f01f5821582b08",
-    "apps/docs/tests/content-tree/build-tree.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
-    "apps/docs/tests/content-tree/parts.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140"
+    "apps/docs/src/content-tree/types.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/tests/content-tree/build-tree.test.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/tests/content-tree/parts.test.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
   },
   "page.md": {
-    "apps/docs/src/app/[...path]/page.tsx": "23c696ad9f4a607720d226db948a577efb2fc4797a2072f7248245cf25758fec",
+    "apps/docs/src/app/[...path]/page.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/app/page.tsx": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "apps/docs/src/page/active-heading.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
-    "apps/docs/src/page/article-header.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
+    "apps/docs/src/page/article-header.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/page/doc-page.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
     "apps/docs/src/page/headings.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/page/link-kind.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
@@ -41,15 +41,15 @@
     "apps/docs/src/shell/github-link.tsx": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "apps/docs/src/shell/header.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "apps/docs/src/shell/section-links.tsx": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
-    "apps/docs/src/shell/sections.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
+    "apps/docs/src/shell/sections.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/shell/site.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     "apps/docs/tsconfig.json": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e"
   },
   "visual-page.md": {
     "apps/docs/src/visual/bind-figures.ts": "985b871fbe4807fe7ee3173346457b3fc5383b3a97282b8c5d09043338c8bd26",
-    "apps/docs/src/visual/registry.ts": "df0e3c51a9e8a55bbc8a9a4414db6a9860a3515051262b5e2bca3a2fb4761e34",
-    "apps/docs/src/visual/routed-page.tsx": "985b871fbe4807fe7ee3173346457b3fc5383b3a97282b8c5d09043338c8bd26",
-    "apps/docs/src/visual/visual-page.tsx": "985b871fbe4807fe7ee3173346457b3fc5383b3a97282b8c5d09043338c8bd26",
+    "apps/docs/src/visual/registry.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/routed-page.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/visual-page.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/tests/visual/bind-figures.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140"
   }
 }

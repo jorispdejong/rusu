@@ -1,1 +1,25 @@
-{}
+{
+  "drift.md": {
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/a-change-reaches-the-plan.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/a-file-no-plan-covers.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/coverage.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/every-change-is-flagged.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/scene.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
+  },
+  "the-memory.md": {
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/memory.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/note-parts.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/plans-beside.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
+  },
+  "what-is-true-now.md": {
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-folders-tree.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-line-layout.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-lines.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/true-now.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/what-follows.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
+  }
+}
