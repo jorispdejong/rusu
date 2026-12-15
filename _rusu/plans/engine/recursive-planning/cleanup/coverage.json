@@ -10,13 +10,13 @@
     "cli/tests/plans_cleanup.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "passes.md": {
-    "engine/docs/plans/cleanup/CODE.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "engine/docs/plans/cleanup/RUN.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "engine/docs/plans/cleanup/plan/1_shape.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/docs/plans/cleanup/plan/2_intent.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/docs/plans/cleanup/plan/3_placement.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/docs/plans/cleanup/plan/4_slots.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/docs/plans/cleanup/plan/5_prose.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac",
-    "engine/docs/plans/cleanup/plan/README.md": "c748177b10702ebe2c459469a3ee62740069e295e9e9a4d27283bc9a1ffe57ac"
+    "engine/docs/recursive-planning/cleanup/CODE.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/cleanup/RUN.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/cleanup/plan/1_shape.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/cleanup/plan/2_intent.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/cleanup/plan/3_placement.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/cleanup/plan/4_slots.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/cleanup/plan/5_prose.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/cleanup/plan/README.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47"
   }
 }

@@ -6,8 +6,8 @@
     "cli/tests/hooks.rs": "d38ed0e5cccf2aa09cf77a61e192b6878dddc3d2cdf189bc9750bce13c38d4d1"
   },
   "rules.md": {
-    "engine/docs/plans/git/FAMILY.md": "6b7378d2d0f25da8831a0e73451308f9796f2a7be8fb8165a0b41820f11794c8",
-    "engine/docs/plans/git/MERGE.md": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "engine/docs/plans/git/WORKFLOW.md": "c0706f8ce336c5745e278c264e11bd3ccf65deab63980df856db9861fd52f67d"
+    "engine/docs/recursive-planning/git/FAMILY.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/git/MERGE.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
+    "engine/docs/recursive-planning/git/WORKFLOW.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47"
   }
 }
