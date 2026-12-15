@@ -16,13 +16,14 @@ The figures are a first proposal, drawn from what the engine's manual on writing
 
 The figure opens `PROJECT.md` as a sheet, and fills it one part at a time, in the order of the manual's template.
 
+- **The base.** The Rusu engine stands under the sheet as a dotted outline with recursive planning and self-maintenance, noted "the same in every project". The sheet carries the note "committed, for every user" above it.
 - **What the project is.** The sheet opens with one sentence, "A shop, with a website and payments.", and a link line, `plans/README.md`. The plan folders pop in beside it with the root plan alone, and a flow runs from the link line to the root plan.
 - **A section of the project's own.** Git, with the rule that work is committed on main, and the note "the project's own".
 - **Checks.** One line of the checks, with the note "named by the engine" in blue.
 - **Conventions.** Two link lines, "when testing a flow, read testing.md" and "when tracking work, read issues.md", with the note "named by the engine". An outline named conventions pops in with the two files as blocks, and a flow runs from each line to its block.
 - **Every session reads it.** Agent `a7f2` arrives beside the sheet, which carries the note "every session", and reads it from top to bottom.
 
-At rest agent after agent arrives and reads the whole sheet. In the wide composition the plan folders stand right of the sheet at the height of the link line, and the conventions stand right of it at the height of their lines, so each flow runs straight across. In the tall composition the plan folders stand above the sheet and the conventions below it, each joined to the sheet by one short flow.
+At rest agent after agent arrives and reads the whole sheet. In the wide composition the plan folders stand right of the sheet at the height of the link line, and the conventions stand right of it at the height of their lines, so each flow runs straight across. In the tall composition the plan folders stand above the sheet and the conventions below it, each joined to the sheet by one short flow, and the engine stands at the bottom.
 
 ### Every agent reads every line
 

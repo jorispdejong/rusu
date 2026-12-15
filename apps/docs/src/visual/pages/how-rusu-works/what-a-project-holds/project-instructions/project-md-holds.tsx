@@ -19,11 +19,12 @@ import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import { type Box, type Row, capsuleBox, openPlan } from '@/visual/pages/how-rusu-works/parts';
 
 const LABEL =
-  'What PROJECT.md holds. PROJECT.md opens with one sentence that says what the project is, a shop with a website and payments, and a link to the root plan, plans/README.md, which stands in the plan folders. Then come sections the project chooses for itself, such as Git, where work is committed on main. Two sections are named by the engine. Checks holds how the project checks its work. Conventions holds one line per convention, and each line names the moment to read one file in the folder of conventions: when testing a flow, read testing.md, and when tracking work, read issues.md. Agent a7f2 arrives and reads PROJECT.md from top to bottom, as every session does, and after it agent after agent does the same.';
+  'What PROJECT.md holds. Under it stands the Rusu engine, with recursive planning and self-maintenance, the same in every project. PROJECT.md is the project’s own. It is committed, so it holds for every user. PROJECT.md opens with one sentence that says what the project is, a shop with a website and payments, and a link to the root plan, plans/README.md, which stands in the plan folders. Then come sections the project chooses for itself, such as Git, where work is committed on main. Two sections are named by the engine. Checks holds how the project checks its work. Conventions holds one line per convention, and each line names the moment to read one file in the folder of conventions: when testing a flow, read testing.md, and when tracking work, read issues.md. Agent a7f2 arrives and reads PROJECT.md from top to bottom, as every session does, and after it agent after agent does the same.';
 
 const SUMMARY = 'PROJECT.md says what the project is, how it works, how it is checked and when to read each convention';
 
 const STEPS: FigureStep[] = [
+  { text: 'the engine is the same in every project, and PROJECT.md is the project’s own, committed for every user' },
   { text: 'PROJECT.md opens with what the project is, and a link to its root plan' },
   { text: 'then come sections of the project’s own, such as how it uses git' },
   { text: 'Checks, a section the engine names: how the project checks its work' },
@@ -31,15 +32,16 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'arrives and reads PROJECT.md from top to bottom, as every session does' },
 ];
 
-const OPENING_STEP = 1;
-const OWN_STEP = 2;
-const CHECKS_STEP = 3;
-const CONVENTIONS_STEP = 4;
+const ENGINE_STEP = 1;
+const OPENING_STEP = 2;
+const OWN_STEP = 3;
+const CHECKS_STEP = 4;
+const CONVENTIONS_STEP = 5;
 
 const READER = 'reader';
 const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 const AT_SHEET = 0;
-const READER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, AT_SHEET];
+const READER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_SHEET];
 
 const LINES: SheetLine[] = [
   { kind: 'quote', text: 'A shop, with a website and payments.', steps: [OPENING_STEP] },
@@ -59,6 +61,9 @@ const CHECKS_HEADING = 4;
 const CONVENTIONS_HEADING = 6;
 const CONVENTION_LINES = [7, 8];
 const CONVENTIONS = ['testing.md', 'issues.md'];
+const ENGINE_PARTS = ['recursive planning', 'self-maintenance'];
+const ENGINE_HEIGHT = 62;
+const ENGINE_PART_DROP = 15;
 
 const OUTLINE_CORNER = 14;
 const SHEET_CORNER = 20;
@@ -71,6 +76,8 @@ type Scene = {
   width: number;
   height: number;
   sheet: { x: number; y: number; width: number };
+  committed: Point;
+  engine: { outline: Box; rows: Row[]; note: Point };
   plans: { outline: Box; root: Point; link: Bend };
   conventions: { outline: Box; rows: Row[]; links: Bend[] };
   reader: { from: Point; stand: Leg; exit: Point };
@@ -86,20 +93,27 @@ const sheetBoxOf = (scene: Scene): Box => ({ ...scene.sheet, height: sheetHeight
 const middleOf = (box: LineBox): number => box.y + box.height / 2;
 
 const wideScene = (): Scene => {
-  const sheet = { x: 70, y: 20, width: 480 };
+  const sheet = { x: 70, y: 46, width: 480 };
   const boxes = lineBoxes(sheet, LINES);
+  const engineTop = sheet.y + sheetHeight(sheet, LINES) + 40;
   const link = boxes[ROOT_LINK]!;
   const conventionBoxes = CONVENTION_LINES.map(index => boxes[index]!);
-  const root = { x: 770, y: 74 };
+  const root = { x: 770, y: 100 };
   const rootLeft = capsuleBox(rootPlanAt(root)).x;
   const rowX = 650;
   const rows = conventionBoxes.map(box => ({ x: rowX, y: middleOf(box) - 18, width: 240 }));
   return {
     width: 940,
-    height: sheetHeight(sheet, LINES) + 44,
+    height: engineTop + ENGINE_HEIGHT + 24,
     sheet,
+    committed: { x: 88, y: 32 },
+    engine: {
+      outline: { x: 70, y: engineTop, width: 480, height: ENGINE_HEIGHT },
+      rows: [86, 316].map(x => ({ x, y: engineTop + ENGINE_PART_DROP, width: 218 })),
+      note: { x: 566, y: engineTop + 38 },
+    },
     plans: {
-      outline: { x: 630, y: 44, width: 280, height: 80 },
+      outline: { x: 630, y: 70, width: 280, height: 80 },
       root,
       link: {
         from: { x: link.x + link.width, y: middleOf(link) },
@@ -116,7 +130,7 @@ const wideScene = (): Scene => {
         via: { x: (box.x + box.width + rowX) / 2, y: middleOf(box) + (index === 0 ? -1 : 1) },
       })),
     },
-    reader: { from: { x: -40, y: 260 }, stand: { to: { x: 40, y: 64 }, tag: 'below' }, exit: { x: -40, y: 420 } },
+    reader: { from: { x: -40, y: 260 }, stand: { to: { x: 40, y: 90 }, tag: 'below' }, exit: { x: -40, y: 420 } },
     pools: [
       { at: { x: 310, y: 210 }, r: 280, colour: 'cyan' },
       { at: { x: 770, y: 250 }, r: 220, colour: 'mint' },
@@ -128,15 +142,22 @@ const tallScene = (): Scene => {
   const sheet = { x: 12, y: 136, width: 336 };
   const sheetBottom = sheet.y + sheetHeight(sheet, LINES);
   const outlineTop = sheetBottom + 34;
-  const root = { x: 180, y: 32 };
+  const engineTop = outlineTop + 124 + 34;
+  const root = { x: 236, y: 32 };
   return {
     width: 360,
-    height: outlineTop + 124 + 16,
+    height: engineTop + ENGINE_HEIGHT + 40,
     sheet,
+    committed: { x: 24, y: 120 },
+    engine: {
+      outline: { x: 12, y: engineTop, width: 336, height: ENGINE_HEIGHT },
+      rows: [24, 184].map(x => ({ x, y: engineTop + ENGINE_PART_DROP, width: 152 })),
+      note: { x: 30, y: engineTop + ENGINE_HEIGHT + 22 },
+    },
     plans: {
       outline: { x: 12, y: 14, width: 336, height: 66 },
       root,
-      link: { from: { x: 180, y: sheet.y }, to: { x: 180, y: 62 }, via: { x: 180, y: 99 } },
+      link: { from: { x: root.x, y: sheet.y }, to: { x: root.x, y: 62 }, via: { x: root.x, y: 99 } },
     },
     conventions: {
       outline: { x: 12, y: outlineTop, width: 336, height: 124 },
@@ -182,7 +203,7 @@ const HeadingNote = ({ scene, box, isEngine = false, children }: HeadingNoteProp
   ) : null;
 
 const drawingOf = (scene: Scene) => {
-  const { plans, conventions } = scene;
+  const { engine, plans, conventions } = scene;
   const boxes = boxesOf(scene);
   const rootPlan = rootPlanAt(plans.root);
 
@@ -191,6 +212,26 @@ const drawingOf = (scene: Scene) => {
       {scene.pools.map(pool => (
         <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
       ))}
+      <OwnerOutline {...engine.outline} owner='engine' label='Rusu engine' steps={[ENGINE_STEP]} />
+      {ENGINE_PARTS.map((name, index) => (
+        <Block
+          key={name}
+          {...engine.rows[index]!}
+          name={name}
+          nameKind='thing'
+          owner='engine'
+          delay={150 + index * 150}
+          steps={[ENGINE_STEP]}
+        />
+      ))}
+      <Part steps={[ENGINE_STEP]}>
+        <FigureText {...engine.note} kind='note' delay={450}>
+          the same in every project
+        </FigureText>
+        <FigureText {...scene.committed} kind='note' delay={700}>
+          committed, for every user
+        </FigureText>
+      </Part>
       <Sheet {...scene.sheet} name='PROJECT.md' owner='project' note='every session' lines={LINES} hasGlow />
       <Part steps={[OWN_STEP]}>
         <HeadingNote scene={scene} box={boxes[OWN_HEADING]}>
