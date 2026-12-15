@@ -9,12 +9,12 @@
     "apps/docs/src/visual/pages/for-humans/empty-work.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/for-humans/add-to-project/every-file.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/every-file.tsx": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
     "apps/docs/src/visual/pages/for-humans/add-to-project/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/what-rusu-adds.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
+    "apps/docs/src/visual/pages/for-humans/add-to-project/what-rusu-adds.tsx": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
   },
   "source-and-project.md": {
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
+    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project.tsx": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
   },
   "upgrade.md": {
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/a-newer-version.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",

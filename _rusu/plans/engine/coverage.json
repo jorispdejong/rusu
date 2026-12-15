@@ -1,10 +1,11 @@
 {
   "entry-files.md": {
-    "engine/root/.claude/settings.json": "ee1ab398380c42592421050585604b14f3b820881e6f73fa451646c517ad7d66",
-    "engine/root/.codex/hooks.json": "b46498ae89fbe77611976b78c89efb2eecb6a3d0e8d9427934e1e59dbfcb0e29",
-    "engine/root/AGENTS.md": "18ecfd43fa508f4fe556b2d0dff89f31fbcef9d1a75c2368db1c6d1c8a1d85aa"
+    "engine/root/.claude/settings.json": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
+    "engine/root/AGENTS.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
+    "engine/root/CLAUDE.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
   },
   "user-instructions.md": {
+    "engine/root/_rusu/.gitignore": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
     "starter-files/USER.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47"
   }
 }
