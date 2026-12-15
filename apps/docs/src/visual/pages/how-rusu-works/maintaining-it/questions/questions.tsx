@@ -28,17 +28,17 @@ import {
 import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
 
 const LABEL =
-  'Questions. The plan folder payments is open beside the tree of plans, with its README.md, its plan refunds.md and its MEMORY.md. The README holds the Approach of payments and marks refunds in progress. An agent working on refunds meets a crossroad that is not its own: does a refund have a limit? It writes the question into QUESTIONS.md, which appears in the folder, with two directions, no limit and a limit per refund, and recommends neither. The README marks refunds as blocked, and refunds and payments turn blocked in the tree. The agent goes on with account, which the question does not block. The user answers when it suits them: a limit per refund. A later agent picks the work up from the answer and moves it into the Approach. QUESTIONS.md is deleted, and refunds is in progress again. Agents keep arriving and reading the README before they work.';
+  'Questions. The plan folder payments is open beside the tree of plans, with its README.md, its plan refunds.md and its MEMORY.md. The README holds the Approach of payments and marks refunds in progress. An agent working on refunds meets a crossroad that is not its own: does a refund have a limit? It writes the question into QUESTIONS.md, which appears in the folder, with two directions, no limit and a limit per refund. It recommends neither, and leaves the answer empty. The README marks refunds as blocked, and refunds and payments turn blocked in the tree. The agent goes on with account, which the question does not block. The user answers when it suits them, and their answer, a limit per refund, fills the empty answer. A later agent picks the work up from the answer and moves it into the Approach. QUESTIONS.md is deleted, and refunds is in progress again. Agents keep arriving and reading the README before they work.';
 
 const SUMMARY = 'a crossroad that is not the agent’s own waits in QUESTIONS.md for the user';
 
 const STEPS: FigureStep[] = [
   { text: 'payments/ beside the tree, with refunds in progress' },
   { agent: 'a7f2', text: 'met a crossroad that is not its own: a refund limit?' },
-  { agent: 'a7f2', text: 'wrote it into QUESTIONS.md, with its directions, and chose none' },
+  { agent: 'a7f2', text: 'wrote it into QUESTIONS.md, chose no direction, and left the answer empty' },
   { agent: 'a7f2', text: 'marked refunds [!], and the marker travelled up the tree' },
   { agent: 'a7f2', text: 'went on with account, which the question does not block' },
-  { text: 'the user answered when it suited them' },
+  { text: 'the user answered when it suited them, into the empty answer' },
   { agent: 'e41b', text: 'picked the work up, and moved the answer into the Approach' },
   { agent: 'e41b', text: 'deleted QUESTIONS.md, and refunds is in progress again' },
 ];
@@ -84,7 +84,8 @@ const NO_LIMIT = 'no limit';
 const PER_REFUND = 'a limit per refund';
 
 const README_ROWS = { approach: 80, current: 104, added: 128, plans: 164 };
-const QUESTION_ROWS = { title: 78, first: 108, second: 134 };
+const QUESTION_ROWS = { title: 78, first: 108, second: 134, answer: 150 };
+const ANSWER_SLOT = { height: 28, inset: 12, baseline: 19, right: 16 };
 const SECTION_INSET = 30;
 const DIRECTION_INSET = 56;
 const BULLET_INSET = 38;
@@ -106,14 +107,14 @@ type Layout = {
 
 const WIDE: Layout = {
   width: 940,
-  height: 342,
+  height: 382,
   outline: { x: 14, y: 78, width: 316, height: 186 },
-  folder: { x: 352, y: 14, width: 520, height: 314 },
+  folder: { x: 352, y: 14, width: 520, height: 354 },
   readme: { x: 368, y: 62, width: 262, height: 182 },
   refunds: { x: 646, y: 62, width: 210 },
   memory: { x: 646, y: 112, width: 210 },
-  questions: { x: 646, y: 162, width: 210, height: 150 },
-  user: { x: 906, y: 232 },
+  questions: { x: 646, y: 162, width: 210, height: 190 },
+  user: { x: 906, y: 292 },
   asker: {
     from: { x: 980, y: 420 },
     legs: [
@@ -139,14 +140,14 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   width: 360,
-  height: 760,
+  height: 800,
   outline: { x: 6, y: 14, width: 348, height: 186 },
-  folder: { x: 6, y: 214, width: 348, height: 456 },
+  folder: { x: 6, y: 214, width: 348, height: 496 },
   readme: { x: 22, y: 262, width: 316, height: 182 },
   refunds: { x: 22, y: 454, width: 153 },
   memory: { x: 185, y: 454, width: 153 },
-  questions: { x: 22, y: 504, width: 316, height: 150 },
-  user: { x: 180, y: 698 },
+  questions: { x: 22, y: 504, width: 316, height: 190 },
+  user: { x: 180, y: 738 },
   asker: {
     from: { x: 420, y: 820 },
     legs: [
@@ -206,11 +207,57 @@ const ReadmeLines = ({ readme }: ReadmeLinesProps) => {
   );
 };
 
-interface QuestionLinesProps {
+const answerSlotOf = (questions: Box): Box => ({
+  x: questions.x + SECTION_INSET,
+  y: questions.y + QUESTION_ROWS.answer,
+  width: questions.width - SECTION_INSET - ANSWER_SLOT.right,
+  height: ANSWER_SLOT.height,
+});
+
+const answerTextOf = (questions: Box): Point => {
+  const slot = answerSlotOf(questions);
+  return { x: slot.x + ANSWER_SLOT.inset, y: slot.y + ANSWER_SLOT.baseline };
+};
+
+interface AnswerSlotProps {
   questions: Box;
+  user: Point;
 }
 
-const QuestionLines = ({ questions }: QuestionLinesProps) => {
+const AnswerSlot = ({ questions, user }: AnswerSlotProps) => {
+  const text = answerTextOf(questions);
+  const answer = <NoteLine {...text} kind='note' text={PER_REFUND} className='fill-ink' />;
+
+  return (
+    <>
+      <rect
+        {...answerSlotOf(questions)}
+        rx='10'
+        fill='none'
+        strokeWidth='1.4'
+        strokeDasharray={OUTSIDE_DASH}
+        className='stroke-ink/40'
+      />
+      <StepGate
+        from={ANSWER_STEP}
+        otherwise={<NoteLine {...text} kind='note' text='answer' delay={300} className='fill-ink/35' />}
+      >
+        <StepGate at={[ANSWER_STEP]} otherwise={answer}>
+          <Travel from={user} to={text} delay={500}>
+            {answer}
+          </Travel>
+        </StepGate>
+      </StepGate>
+    </>
+  );
+};
+
+interface QuestionLinesProps {
+  questions: Box;
+  user: Point;
+}
+
+const QuestionLines = ({ questions, user }: QuestionLinesProps) => {
   const row = (drop: number) => questions.y + drop;
   const bullet = (drop: number, kind: 'open' | 'holds') => (
     <Mark x={questions.x + BULLET_INSET} y={row(drop) - 5} kind={kind} />
@@ -238,6 +285,7 @@ const QuestionLines = ({ questions }: QuestionLinesProps) => {
         {bullet(QUESTION_ROWS.second, 'holds')}
         {direction(QUESTION_ROWS.second, PER_REFUND)}
       </StepGate>
+      <AnswerSlot questions={questions} user={user} />
     </>
   );
 };
@@ -246,7 +294,7 @@ const drawingOf = (layout: Layout) => {
   const { readme, questions } = layout;
   const refundsBox = { ...layout.refunds, height: ROW_HEIGHT };
   const crossroad = { x: questions.x, y: questions.y + 8, width: questions.width, height: 34 };
-  const answerFrom = { x: questions.x + DIRECTION_INSET, y: questions.y + QUESTION_ROWS.second };
+  const answerFrom = answerTextOf(questions);
   const answerTo = { x: readme.x + SECTION_INSET, y: readme.y + README_ROWS.added };
   const approachBox = {
     x: readme.x + 16,
@@ -289,7 +337,7 @@ const drawingOf = (layout: Layout) => {
       <Part steps={[QUESTION_STEP, BLOCKED_STEP, ON_STEP, ANSWER_STEP, PICKED_STEP]} until={DELETED_STEP}>
         <Added step={QUESTION_STEP} box={questions} corner={20}>
           <Sheet {...questions} name='QUESTIONS.md' owner='project' delay={100}>
-            <QuestionLines questions={questions} />
+            <QuestionLines questions={questions} user={layout.user} />
           </Sheet>
         </Added>
       </Part>
