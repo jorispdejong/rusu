@@ -1,17 +1,25 @@
 {
   "existing-project.md": {
-    "apps/docs/src/visual/pages/for-humans/installation/install/existing-project/figures.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686"
+    "apps/docs/src/visual/pages/for-humans/add-to-project/existing-project/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
   },
   "new-project.md": {
-    "apps/docs/src/visual/pages/for-humans/empty-work.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
-    "apps/docs/src/visual/pages/for-humans/installation/install/new-project/everything-is-placed.tsx": "4f4b863fdf589340f05b4bbeed1befd43dfbb49b142bb4175f31d50987158079",
-    "apps/docs/src/visual/pages/for-humans/installation/install/new-project/figures.ts": "4f4b863fdf589340f05b4bbeed1befd43dfbb49b142bb4175f31d50987158079",
-    "apps/docs/src/visual/pages/for-humans/installation/install/new-project/the-setup.tsx": "4f4b863fdf589340f05b4bbeed1befd43dfbb49b142bb4175f31d50987158079",
-    "apps/docs/src/visual/pages/for-humans/installation/scene.tsx": "4f4b863fdf589340f05b4bbeed1befd43dfbb49b142bb4175f31d50987158079"
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/everything-is-placed.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/the-setup.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/empty-work.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/for-humans/installation/install/every-file.tsx": "63929fd2f2e96a6663446aa76f3c5eb90d5f5d2728925002f3d311efe290e503",
-    "apps/docs/src/visual/pages/for-humans/installation/install/figures.ts": "63929fd2f2e96a6663446aa76f3c5eb90d5f5d2728925002f3d311efe290e503",
-    "apps/docs/src/visual/pages/for-humans/installation/install/what-an-install-adds.tsx": "63929fd2f2e96a6663446aa76f3c5eb90d5f5d2728925002f3d311efe290e503"
+    "apps/docs/src/visual/pages/for-humans/add-to-project/every-file.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/what-rusu-adds.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
+  },
+  "source-and-project.md": {
+    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
+  },
+  "upgrade.md": {
+    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/a-newer-version.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/an-edited-engine.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/in-the-workspace.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
   }
 }
