@@ -18,7 +18,7 @@ Mess compounds, because every file is written next to existing files and copies 
 
 ### What good looks like
 
-The three things that hold: the system flows, what it says is true, and it never contradicts itself. `a7f2` enters through `AGENTS.md`, which sends it on to `PROJECT.md`, which leads it to `conventions/testing.md` the moment its work touches the tests. It believes every line it reads. Then it reads `plans/api.md`, which runs the tests another way, and it cannot ask which rule is meant. Once `plans/api.md` points to `testing.md`, one question has one rule. From the second step `notes.md` stands apart, with no flow to it and the note "no pointer, never read", so where a statement lives decides who reads it.
+The three things that hold: the system flows, what it says is true, and it never contradicts itself. `a7f2` enters through `AGENTS.md`, which sends it on to `PROJECT.md`, which leads it to `conventions/testing.md` the moment its work touches the tests. It believes every line it reads. Then it reads `plans/api.md`, which runs the tests another way, and it cannot ask which rule is meant. Once `plans/api.md` points to `testing.md`, one question has one rule.
 
 ### Self-maintenance at work
 

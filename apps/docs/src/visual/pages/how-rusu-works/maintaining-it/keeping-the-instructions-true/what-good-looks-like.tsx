@@ -18,7 +18,7 @@ import { OnStep, StepGate } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 
 const LABEL =
-  'What good looks like. An agent enters through AGENTS.md, which sends it on to PROJECT.md, which leads it to conventions/testing.md the moment its work touches the tests. The system flows. A file that nothing points to, notes.md, is never read. The agent believes every line it reads, so every line has to be true. Then it reads plans/api.md, which runs the tests another way, and it cannot ask which rule is meant. Once plans/api.md points to testing.md, one question has one rule, and the system never contradicts itself.';
+  'What good looks like. An agent enters through AGENTS.md, which sends it on to PROJECT.md, which leads it to conventions/testing.md the moment its work touches the tests. The system flows. The agent believes every line it reads, so every line has to be true. Then it reads plans/api.md, which runs the tests another way, and it cannot ask which rule is meant. Once plans/api.md points to testing.md, one question has one rule, and the system never contradicts itself.';
 
 const SUMMARY = 'the system flows, what it says is true, and it never contradicts itself';
 
@@ -56,8 +56,6 @@ const OTHER_RULE = 'Run the tests with vitest.';
 
 const POINTER = 'See conventions/testing.md';
 
-const UNREAD = { name: 'notes.md', note: 'no pointer, never read' };
-
 const GOOD = [
   { text: 'it flows', from: FLOWS_FROM },
   { text: 'it is true', from: TRUE_FROM },
@@ -77,7 +75,6 @@ type Layout = {
   project: Point;
   convention: Box;
   plan: Box;
-  unread: Point;
   good: Box;
   flows: {
     toProject: { from: Point; to: Point; via: Point };
@@ -99,7 +96,6 @@ const WIDE: Layout = {
   project: { x: 236, y: 70 },
   convention: { x: 560, y: 36, width: 330 },
   plan: { x: 560, y: 300, width: 330 },
-  unread: { x: 360, y: 186 },
   good: { x: 36, y: 334, width: 290 },
   flows: {
     toProject: { from: { x: 120, y: 196 }, to: { x: 236, y: 92 }, via: { x: 140, y: 100 } },
@@ -132,7 +128,6 @@ const TALL: Layout = {
   project: { x: 186, y: 120 },
   convention: { x: 32, y: 214, width: 308 },
   plan: { x: 32, y: 400, width: 308 },
-  unread: { x: 214, y: 30 },
   good: { x: 32, y: 580, width: 308 },
   flows: {
     toProject: { from: { x: 100, y: 84 }, to: { x: 186, y: 142 }, via: { x: 110, y: 142 } },
@@ -278,15 +273,6 @@ const drawingOf = (layout: Layout) => {
       <Flow {...flows.toConvention} owner='project' delay={300} steps={range(FLOWS_FROM, STEPS.length)} />
       <Flow {...flows.toPlan} owner='engine' delay={300} steps={range(CONFLICT_AT, STEPS.length)} />
       <Flow {...flows.planToConvention} owner='project' delay={600} steps={[ONE_RULE_FROM]} />
-      <FileCard
-        x={layout.unread.x}
-        y={layout.unread.y}
-        name={UNREAD.name}
-        owner='project'
-        note={UNREAD.note}
-        delay={900}
-        steps={range(FLOWS_FROM, STEPS.length)}
-      />
       <EntryCard at={layout.entry} {...ENTRY} delay={100} steps={ALL} />
       <EntryCard at={layout.project} {...PROJECT} delay={700} steps={ALL} />
       <Sheet
