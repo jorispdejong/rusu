@@ -1,6 +1,6 @@
 import { cache } from 'react';
 
-import { buildTree, neighboursOf, outlinesOf } from './build-tree';
+import { buildTree, neighboursOf, outlinesOf, routeOf } from './build-tree';
 import { readContent } from './read-content';
 import type { DocPage, Neighbours, PartOutlines } from './types';
 
@@ -11,7 +11,7 @@ export function getPages(): DocPage[] {
 }
 
 export function getPage(slugs: string[]): DocPage | null {
-  return getTree().byRoute.get(slugs.length === 0 ? '/' : `/${slugs.join('/')}`) ?? null;
+  return getTree().byRoute.get(routeOf(slugs)) ?? null;
 }
 
 export function getOutlines(): PartOutlines {

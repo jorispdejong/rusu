@@ -2,8 +2,8 @@
 
 import { type ReactNode, useContext, useId } from 'react';
 
-import { SOFT_EDGE } from './canvas-edge';
-import { type Canvas, CanvasContext } from './player-context';
+import { type Canvas, SOFT_EDGE } from './canvas-edge';
+import { CanvasContext } from './player-context';
 
 const OUTSIDE = 400;
 

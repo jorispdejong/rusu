@@ -2,7 +2,7 @@ import type { Point } from './point';
 
 export const SOFT_EDGE = 22;
 
-type Canvas = { width: number; height: number };
+export type Canvas = { width: number; height: number };
 
 const shareIn = (distance: number): number => Math.min(Math.max(distance / SOFT_EDGE, 0), 1);
 

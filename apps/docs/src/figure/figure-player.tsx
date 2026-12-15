@@ -24,12 +24,9 @@ import {
 } from './player-context';
 import { prefersReducedMotion, watchReducedMotion } from './reduced-motion';
 import { type CurrentStep, SETTLE_MOST_MS, type Schedule, type Settle, playSteps } from './step-sequence';
-import { isInViewEnough } from './view-share';
+import { STORY_LEAD_MS, STORY_SHARE, VIEW_THRESHOLDS, isInViewEnough, viewOf } from './view-share';
 
 const SHOWN_SHARE = 0.2;
-const STORY_SHARE = 0.4;
-const STORY_LEAD_MS = 1500;
-const THRESHOLDS = Array.from({ length: 21 }, (_, index) => index / 20);
 
 const browserSchedule: Schedule = (callback, delayMs) => {
   const timer = window.setTimeout(callback, delayMs);
@@ -167,11 +164,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
         const entry = entries.at(-1);
         if (!entry) return;
         setIsInView(entry.isIntersecting);
-        const view = {
-          shownHeight: entry.intersectionRect.height,
-          height: entry.boundingClientRect.height,
-          screenHeight: window.innerHeight,
-        };
+        const view = viewOf(entry);
         if (isInViewEnough(view, SHOWN_SHARE)) setIsShown(true);
         if (!hasBegun && isInViewEnough(view, STORY_SHARE)) {
           hasBegun = true;
@@ -179,7 +172,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
           if (!isInTurns) startTimer = window.setTimeout(begin, STORY_LEAD_MS);
         }
       },
-      { threshold: THRESHOLDS },
+      { threshold: VIEW_THRESHOLDS },
     );
     observer.observe(target);
 

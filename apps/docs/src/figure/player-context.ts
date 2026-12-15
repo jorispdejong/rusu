@@ -3,6 +3,7 @@
 import { createContext } from 'react';
 
 import type { Arrival, Standing } from './arrival-count';
+import type { Canvas } from './canvas-edge';
 import type { CurrentStep } from './step-sequence';
 
 export type FigurePhase = 'waiting' | 'story' | 'chosen' | 'rest';
@@ -45,8 +46,6 @@ export type Settling = {
 };
 
 export const SettlingContext = createContext<Settling>({ join: () => () => {}, settle: () => {} });
-
-export type Canvas = { width: number; height: number };
 
 export const CanvasContext = createContext<Canvas | null>(null);
 

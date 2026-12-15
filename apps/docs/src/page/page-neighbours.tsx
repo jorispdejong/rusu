@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { cn } from '@rusu/ui/class-names';
+
 import type { PageRef } from '@/content-tree/types';
 
 interface PageNeighboursProps {
@@ -26,7 +28,7 @@ export const PageNeighbours = ({ previous, next }: PageNeighboursProps) => {
         </Link>
       )}
       {next && (
-        <Link href={next.route} className={`${CARD} sm:items-end sm:text-right`}>
+        <Link href={next.route} className={cn(CARD, 'sm:items-end sm:text-right')}>
           <span className={LABEL}>Next</span>
           <span className='text-[15px] font-semibold'>{next.title}</span>
         </Link>

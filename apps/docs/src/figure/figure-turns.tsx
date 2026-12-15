@@ -6,11 +6,7 @@ import { cn } from '@rusu/ui/class-names';
 
 import type { FigurePlay } from './player-context';
 import { prefersReducedMotion, watchReducedMotion } from './reduced-motion';
-import { isInViewEnough } from './view-share';
-
-const STORY_SHARE = 0.4;
-const STORY_LEAD_MS = 1500;
-const THRESHOLDS = Array.from({ length: 21 }, (_, index) => index / 20);
+import { STORY_LEAD_MS, STORY_SHARE, VIEW_THRESHOLDS, isInViewEnough, viewOf } from './view-share';
 
 export type TurnSlot = {
   join: (start: () => void) => () => void;
@@ -68,16 +64,12 @@ export const FigureTurns = ({ turns }: FigureTurnsProps) => {
       entries => {
         const entry = entries.at(-1);
         if (!entry) return;
-        const view = {
-          shownHeight: entry.intersectionRect.height,
-          height: entry.boundingClientRect.height,
-          screenHeight: window.innerHeight,
-        };
+        const view = viewOf(entry);
         if (!isInViewEnough(view, STORY_SHARE)) return;
         observer.disconnect();
         startTimer = window.setTimeout(() => startAt(0), STORY_LEAD_MS);
       },
-      { threshold: THRESHOLDS },
+      { threshold: VIEW_THRESHOLDS },
     );
     observer.observe(target);
 

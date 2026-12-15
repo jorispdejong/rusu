@@ -9,9 +9,10 @@ const ROOT_ROUTE = '/';
 const BYTE_ORDER_MARK = /^\uFEFF/;
 const WINDOWS_LINE_END = /\r\n/g;
 const ORDER_LOCALE = 'en';
+
 type Placed = { page: DocPage; sortKey: string };
 
-function routeOf(slugs: string[]): string {
+export function routeOf(slugs: string[]): string {
   return slugs.length === 0 ? ROOT_ROUTE : `/${slugs.join('/')}`;
 }
 

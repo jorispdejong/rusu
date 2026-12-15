@@ -1,3 +1,4 @@
+import type { Canvas } from './canvas-edge';
 import type { Point } from './point';
 import { monoWidth } from './text-width';
 
@@ -10,8 +11,6 @@ const BELOW_DROP = 13;
 export type TagSide = 'right' | 'left' | 'above' | 'below';
 
 export type TagPlace = { x: number; y: number; anchor: 'start' | 'middle' | 'end' };
-
-type Canvas = { width: number; height: number };
 
 const placeOn = (side: TagSide, offset: number): TagPlace => {
   if (side === 'left') return { x: -offset, y: -offset, anchor: 'end' };
