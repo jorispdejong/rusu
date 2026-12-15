@@ -76,14 +76,35 @@ fn refuses_a_project_that_holds_a_record() {
 }
 
 #[test]
-fn refuses_a_folder_that_is_no_repository() {
-    let source = source();
+fn creates_the_repository_of_a_folder_that_has_none() {
     let folder = Folder::new("plain");
-    assert_eq!(
-        rusu::init::execute(&folder.0, &source.0.display().to_string()),
-        Err(Error::NoRepository(folder.0.display().to_string()))
-    );
-    assert!(!folder.0.join("_rusu").exists());
+    put(&folder.0, "notes.txt", "notes\n");
+    let out = install(&folder);
+    assert!(out.starts_with("created a git repository in "), "{out}");
+    assert!(out.ends_with("\ninstalled: Rusu 0.3.0 from <source>"), "{out}");
+    assert_eq!(text(&folder.0, ".git/hooks/post-commit"), rusu::hooks::install::POST_COMMIT);
+    assert_eq!(text(&folder.0, "notes.txt"), "notes\n");
+}
+
+#[test]
+fn refuses_a_folder_inside_another_repository() {
+    let source = source();
+    let outer = project();
+    let inner = outer.0.join("inner");
+    std::fs::create_dir_all(&inner).unwrap();
+    assert!(matches!(rusu::init::execute(&inner, &source.0.display().to_string()), Err(Error::InsideRepository(_, _))));
+    assert_eq!(std::fs::read_dir(&inner).unwrap().count(), 0);
+}
+
+#[test]
+fn creates_no_repository_when_the_source_cannot_be_placed() {
+    let folder = Folder::new("plain");
+    let empty = project();
+    put(&empty.0, "file.txt", "content\n");
+    commit(&empty.0, "v0.1.0");
+    assert!(rusu::init::execute(&folder.0, "/no/such/source").is_err());
+    assert!(rusu::init::execute(&folder.0, &empty.0.display().to_string()).is_err());
+    assert_eq!(std::fs::read_dir(&folder.0).unwrap().count(), 0);
 }
 
 #[test]

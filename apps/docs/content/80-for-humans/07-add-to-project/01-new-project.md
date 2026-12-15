@@ -4,7 +4,7 @@ A new project is set up in two moments. A command places every file, and then an
 
 ## Everything is placed
 
-`rusu init` runs at the top of the project's repository. It copies the newest engine into the project, with the prompts. It also places the files that belong to this project alone: the root plan, `PROJECT.md` and `USER.md`. Those are blank, because only you know what goes in them. Git ignores `USER.md`, so it stays yours.
+`rusu init` runs in the top folder of the project, and creates the git repository when there is none. It copies the newest engine into the project, with the prompts. It also places the files that belong to this project alone: the root plan, `PROJECT.md` and `USER.md`. Those are blank, because only you know what goes in them. Git ignores `USER.md`, so it stays yours.
 
 When one of the files outside `_rusu/` is already there, the agent first [settles it with you](/for-humans/add-to-project#every-file), and `rusu init --finish` places the blank files after that.
 

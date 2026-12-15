@@ -53,6 +53,25 @@ pub fn clone_whole(source: &str, into: &Path) -> Result<(), Error> {
     }
 }
 
+pub fn enclosing_repository(folder: &Path) -> Result<Option<String>, Error> {
+    let output = Command::new("git")
+        .current_dir(folder)
+        .args(["rev-parse", "--absolute-git-dir"])
+        .env("LC_ALL", "C")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .output()
+        .map_err(|cause| Error::Git(cause.to_string()))?;
+    if output.status.success() {
+        return Ok(Some(String::from_utf8_lossy(&output.stdout).trim().to_string()));
+    }
+    let cause = String::from_utf8_lossy(&output.stderr).trim().to_string();
+    if cause.contains("not a git repository") {
+        return Ok(None);
+    }
+    Err(Error::Git(cause))
+}
+
 pub fn checkout(clone: &Path, version: Version) -> Result<(), Error> {
     git(clone, &["checkout", "--quiet", "--force", "--detach", &version.tag()]).map(|_| ())
 }

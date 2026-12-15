@@ -37,8 +37,11 @@ pub fn run(project: &Path, args: &[String]) -> Result<String, Error> {
 }
 
 pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
-    if !project.join(".git").exists() {
-        return Err(Error::NoRepository(project.display().to_string()));
+    let has_repository = project.join(".git").exists();
+    if !has_repository {
+        if let Some(repository) = source::enclosing_repository(project)? {
+            return Err(Error::InsideRepository(project.display().to_string(), repository));
+        }
     }
     let record_path = project.join(record::RECORD_PATH);
     if record_path.is_file() {
@@ -52,9 +55,19 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
     let version = source::newest(address)?;
     let target = Record { source: address.to_string(), version };
     let clone = std::env::temp_dir().join(format!("rusu-init-{}-{}", std::process::id(), RUNS.fetch_add(1, Ordering::SeqCst)));
-    let result = source::clone(address, version, &clone).and_then(|()| install(&clone, project, &target));
+    let result = source::clone(address, version, &clone).and_then(|()| {
+        engine::require(&clone, address, version)?;
+        if !has_repository {
+            source::git(project, &["init", "--quiet"])?;
+        }
+        install(&clone, project, &target)
+    });
     files::remove_tree(&clone);
-    result
+    let text = result?;
+    if has_repository {
+        return Ok(text);
+    }
+    Ok(format!("created a git repository in {}\n{text}", project.display()))
 }
 
 pub fn finish(project: &Path) -> Result<String, Error> {
@@ -73,7 +86,6 @@ pub fn finish(project: &Path) -> Result<String, Error> {
 }
 
 fn install(clone: &Path, project: &Path, target: &Record) -> Result<String, Error> {
-    engine::require(clone, &target.source, target.version)?;
     place_engine(clone, project)?;
     let left = place_absent(&clone.join(PROMPTS.0), project, Path::new(PROMPTS.1))?;
     let mut conflicts = place_root(&clone.join(ROOT), project)?;
