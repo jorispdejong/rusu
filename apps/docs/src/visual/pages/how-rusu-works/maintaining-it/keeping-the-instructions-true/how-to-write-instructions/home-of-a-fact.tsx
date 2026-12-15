@@ -1,5 +1,6 @@
 import { Actor } from '@/figure/actor';
 import { OnArrival } from '@/figure/arrivals';
+import { CommandChip, chipWidth } from '@/figure/command-chip';
 import { Flash, Ping, PopCheck, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
@@ -18,7 +19,7 @@ import type { FigureStep } from '@/figure/step-rail';
 import { RowBand, RowText, markOf, rowHeight } from './manual-row';
 
 const LABEL =
-  'Two manuals, UPLOADS.md and TRASH.md. The fact of how long a trashed file is kept is stated in both. An agent searches the manuals for the fact and finds the two copies have come apart: UPLOADS.md says a trashed file is kept for 30 days, TRASH.md says it is kept until it expires. The fact lives in TRASH.md, the file its readers open first. The agent deletes the copy in UPLOADS.md and puts a link to TRASH.md in its place, so the fact has one home and stays true.';
+  'Two manuals, UPLOADS.md and TRASH.md. The fact of how long a trashed file is kept is stated in both. An agent searches the manuals for the fact with grep and finds the two copies have come apart: UPLOADS.md says a trashed file is kept for 30 days, TRASH.md says it is kept until it expires. The fact lives in TRASH.md, the file its readers open first. The agent deletes the copy in UPLOADS.md and puts a link to TRASH.md in its place, so the fact has one home and stays true.';
 
 const SUMMARY = 'two copies of a fact come apart; one home with links stays true';
 
@@ -41,6 +42,12 @@ const HOME = 'a trashed file is kept until it expires';
 
 const SEARCH_RULE = 'a file in the trash never appears in search';
 
+const SEARCH = 'grep "trashed file is kept"';
+
+const READERS = 'the file its readers open first';
+
+const NOTE_DROP = 22;
+
 const FIRST_GAP = 10;
 
 const ROW_GAP = 8;
@@ -52,6 +59,7 @@ type Layout = {
   height: number;
   uploads: SheetSpot;
   trash: SheetSpot;
+  search: Point;
   homeCaps: { at: Point; anchor: 'middle' | 'start' };
   flow: (link: LineBox, home: LineBox) => { from: Point; to: Point; via: Point };
   stops: (copy: LineBox, home: LineBox) => Leg[];
@@ -82,19 +90,20 @@ const WIDE: Layout = {
   height: 380,
   uploads: { x: 16, y: 104, width: 400 },
   trash: { x: 524, y: 104, width: 400 },
-  homeCaps: { at: { x: 724, y: 84 }, anchor: 'middle' },
+  search: { x: 440 - chipWidth(SEARCH) / 2, y: 20 },
+  homeCaps: { at: { x: 724, y: 62 }, anchor: 'middle' },
   flow: (link, home) => ({
     from: { x: link.x + link.width + 8, y: middleOf(link).y },
     to: { x: home.x - 8, y: middleOf(home).y },
     via: { x: 492, y: middleOf(link).y + 6 },
   }),
   stops: (copy, home) => [
-    { to: { x: 470, y: 60 }, via: { x: 470, y: 0 } },
-    { to: { x: home.x - 34, y: middleOf(home).y }, via: { x: 500, y: 100 } },
+    { to: { x: 440 - chipWidth(SEARCH) / 2 - 44, y: 46 }, via: { x: 250, y: 0 } },
+    { to: { x: home.x - 34, y: middleOf(home).y }, via: { x: 470, y: 96 } },
     { to: { x: copy.x + copy.width + 34, y: middleOf(copy).y }, via: { x: 474, y: 196 } },
     { to: { x: 470, y: middleOf(copy).y + 62 }, via: { x: 500, y: middleOf(copy).y + 40 } },
   ],
-  from: { x: 470, y: -50 },
+  from: { x: 250, y: -50 },
   exit: { x: 470, y: 440 },
   exitVia: { x: 470, y: 400 },
   pools: [
@@ -105,27 +114,28 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   width: 360,
-  height: 600,
-  uploads: { x: 44, y: 50, width: 302 },
-  trash: { x: 44, y: 362, width: 302 },
-  homeCaps: { at: { x: 44, y: 344 }, anchor: 'start' },
+  height: 668,
+  uploads: { x: 44, y: 96, width: 302 },
+  trash: { x: 44, y: 430, width: 302 },
+  search: { x: 44, y: 30 },
+  homeCaps: { at: { x: 44, y: 390 }, anchor: 'start' },
   flow: (link, home) => ({
     from: { x: link.x + link.width + 6, y: middleOf(link).y },
     to: { x: home.x + home.width + 6, y: middleOf(home).y },
     via: { x: 384, y: (middleOf(link).y + middleOf(home).y) / 2 },
   }),
   stops: (copy, home) => [
-    { to: { x: 22, y: 36 }, via: { x: 22, y: 0 } },
-    { to: { x: 22, y: middleOf(home).y }, via: { x: 10, y: (36 + middleOf(home).y) / 2 } },
+    { to: { x: 22, y: 50 }, via: { x: 22, y: 0 } },
+    { to: { x: 22, y: middleOf(home).y }, via: { x: 10, y: (50 + middleOf(home).y) / 2 } },
     { to: { x: 22, y: middleOf(copy).y }, via: { x: 34, y: (middleOf(copy).y + middleOf(home).y) / 2 } },
     { to: { x: 22, y: (middleOf(copy).y + middleOf(home).y) / 2 }, via: { x: 8, y: middleOf(copy).y + 60 } },
   ],
   from: { x: 22, y: -50 },
-  exit: { x: -50, y: 580 },
-  exitVia: { x: 22, y: 580 },
+  exit: { x: -50, y: 648 },
+  exitVia: { x: 22, y: 648 },
   pools: [
-    { at: { x: 190, y: 170 }, r: 240, colour: 'cyan', strength: 0.6 },
-    { at: { x: 190, y: 460 }, r: 250, colour: 'mint', strength: 1 },
+    { at: { x: 190, y: 216 }, r: 240, colour: 'cyan', strength: 0.6 },
+    { at: { x: 190, y: 528 }, r: 250, colour: 'mint', strength: 1 },
   ],
 };
 
@@ -209,6 +219,7 @@ const drawingOf = (layout: Layout) => {
           strength={pool.strength}
         />
       ))}
+      <CommandChip {...layout.search} command={SEARCH} delay={100} steps={[1, 2]} />
       <Sheet {...uploads} height={heightOf(uploads, [sizeBox, copy])} name='UPLOADS.md' owner='project' delay={150}>
         <RowBand box={sizeBox} />
         <RowText box={sizeBox} text={SIZE_RULE} />
@@ -229,6 +240,15 @@ const drawingOf = (layout: Layout) => {
           delay={1200}
         >
           the fact&apos;s one home
+        </FigureText>
+        <FigureText
+          x={layout.homeCaps.at.x}
+          y={layout.homeCaps.at.y + NOTE_DROP}
+          kind='note'
+          anchor={layout.homeCaps.anchor}
+          delay={1300}
+        >
+          {READERS}
         </FigureText>
         <Flow {...layout.flow(copy, home)} owner='project' delay={900} />
       </Part>

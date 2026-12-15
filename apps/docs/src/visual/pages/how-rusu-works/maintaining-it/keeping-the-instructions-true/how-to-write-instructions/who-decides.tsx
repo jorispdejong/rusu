@@ -20,7 +20,7 @@ import { User } from '@/figure/user';
 import { Wall } from '@/figure/wall';
 
 const LABEL =
-  'A field where the agent decides, a boundary, and the user beyond it. The agent comes to a crossroad, such as whether a feature is one module or several, and takes the call itself. It does the same at the next. Then it meets a choice whose right outcome the work itself cannot show. That kind of decision lies across the boundary. The agent parks the question in QUESTIONS.md, which sits on the boundary, holds the question as open and blocks the work. The user answers there, and the question holds. A later agent reads the answer in QUESTIONS.md, and resumes the work from it at the choice, in the direction the user chose.';
+  'A field where the agent decides, a boundary, and the user beyond it. The boundary names a kind of decision, not a list of cases. The agent comes to a crossroad, such as whether a feature is one module or several, and takes the call itself. It does the same at the next. Then it meets a choice whose right outcome the work itself cannot show. That kind of decision lies across the boundary. The agent parks the question in QUESTIONS.md, which sits on the boundary, holds the question as open and blocks the work. The user answers there, and the question holds. A later agent reads the answer in QUESTIONS.md, and resumes the work from it at the choice, in the direction the user chose.';
 
 const SUMMARY = 'the agent decides by default; one boundary marks what goes to the user';
 
@@ -44,6 +44,8 @@ const CARD_HEIGHT = 44;
 
 const BRANCH = 46;
 
+const KIND_ROWS = ['a kind of decision,', 'not a list of cases'];
+
 type Note = { at: Point; rows: string[]; anchor: 'start' | 'middle' | 'end' };
 
 type Crossroad = { at: Point; taken: 'up' | 'down'; note: Note };
@@ -56,6 +58,7 @@ type Layout = {
   choice: { at: Point; note: Note; taken: 'up' | 'down'; toast: Point };
   boundary: { at: Point; length: number; isAcross: boolean };
   boundaryCaps: { at: Point; anchor: 'start' | 'end' };
+  boundaryNote: Note;
   card: Point;
   cardNote: Note;
   user: Point;
@@ -160,6 +163,7 @@ const WIDE: Layout = {
   },
   boundary: { at: { x: 600, y: 32 }, length: 370, isAcross: false },
   boundaryCaps: { at: { x: 616, y: 52 }, anchor: 'start' },
+  boundaryNote: { at: { x: 616, y: 76 }, rows: KIND_ROWS, anchor: 'start' },
   card: WIDE_CARD,
   cardNote: {
     at: { x: WIDE_CARD.x, y: WIDE_CARD.y + CARD_HEIGHT + 24 },
@@ -202,13 +206,13 @@ const WIDE: Layout = {
   ],
 };
 
-const TALL_CARD = { x: 236, y: 470 };
+const TALL_CARD = { x: 236, y: 500 };
 
 const TALL_DOCK = { x: TALL_CARD.x - fileWidth(QUESTIONS) / 2 - 24, y: TALL_CARD.y + CARD_HEIGHT / 2 };
 
 const TALL: Layout = {
   width: 360,
-  height: 760,
+  height: 790,
   fieldCaps: { x: 16, y: 30 },
   crossroads: [
     {
@@ -228,17 +232,18 @@ const TALL: Layout = {
     taken: 'up',
     toast: { x: 84, y: 428 },
   },
-  boundary: { at: { x: 4, y: 492 }, length: 352, isAcross: true },
-  boundaryCaps: { at: { x: 344, y: 538 }, anchor: 'end' },
+  boundary: { at: { x: 4, y: 522 }, length: 352, isAcross: true },
+  boundaryCaps: { at: { x: 344, y: 424 }, anchor: 'end' },
+  boundaryNote: { at: { x: 344, y: 446 }, rows: KIND_ROWS, anchor: 'end' },
   card: TALL_CARD,
-  cardNote: { at: { x: 16, y: 530 }, rows: ['holds the question,', 'blocks the work'], anchor: 'start' },
-  user: { x: 236, y: 668 },
+  cardNote: { at: { x: 16, y: 560 }, rows: ['holds the question,', 'blocks the work'], anchor: 'start' },
+  user: { x: 236, y: 698 },
   answer: {
-    from: { x: 236, y: 640 },
+    from: { x: 236, y: 670 },
     to: { x: TALL_CARD.x, y: TALL_CARD.y + CARD_HEIGHT + 10 },
-    via: { x: 300, y: 590 },
+    via: { x: 300, y: 620 },
   },
-  answerNote: { at: { x: 214, y: 596 }, rows: ['the answer'], anchor: 'end' },
+  answerNote: { at: { x: 214, y: 626 }, rows: ['the answer'], anchor: 'end' },
   toasts: [
     { x: 90, y: 182 },
     { x: 250, y: 302 },
@@ -251,20 +256,20 @@ const TALL: Layout = {
       { to: { x: 110, y: 360 }, via: { x: 230, y: 350 }, tag: 'left' },
       { to: TALL_DOCK, via: { x: 60, y: 440 } },
     ],
-    exit: { x: -50, y: 420 },
-    exitVia: { x: 60, y: 470 },
+    exit: { x: -50, y: 450 },
+    exitVia: { x: 60, y: 500 },
   },
   later: {
-    from: { x: -50, y: 440 },
+    from: { x: -50, y: 470 },
     legs: [
-      { to: TALL_DOCK, via: { x: 40, y: 480 } },
+      { to: TALL_DOCK, via: { x: 40, y: 510 } },
       { to: { x: 110, y: 360 }, via: { x: 160, y: 420 }, tag: 'left' },
       { to: { x: 76, y: 406 }, via: { x: 84, y: 378 } },
     ],
   },
   pools: [
     { at: { x: 180, y: 230 }, r: 300, colour: 'mint', strength: 1 },
-    { at: { x: 236, y: 670 }, r: 150, colour: 'blue', strength: 0.22 },
+    { at: { x: 236, y: 700 }, r: 150, colour: 'blue', strength: 0.22 },
   ],
 };
 
@@ -313,6 +318,7 @@ const drawingOf = (layout: Layout) => {
         >
           one boundary
         </FigureText>
+        <NoteRows note={layout.boundaryNote} delay={750} />
       </Part>
       <Part steps={[7]}>
         <CrossroadMark
