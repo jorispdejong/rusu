@@ -5,9 +5,9 @@ import { SESSION_PAGE_FIGURES } from './pages/for-humans/a-session/figures';
 import { EXISTING_PROJECT_PAGE_FIGURES } from './pages/for-humans/add-to-project/existing-project/figures';
 import { ADD_TO_PROJECT_PAGE_FIGURES } from './pages/for-humans/add-to-project/figures';
 import { NEW_PROJECT_PAGE_FIGURES } from './pages/for-humans/add-to-project/new-project/figures';
+import { UPGRADE_PAGE_FIGURES } from './pages/for-humans/add-to-project/upgrade/figures';
 import { FOR_HUMANS_FIGURES } from './pages/for-humans/figures';
 import { INSTALLATION_PAGE_FIGURES } from './pages/for-humans/installation/figures';
-import { UPGRADE_PAGE_FIGURES } from './pages/for-humans/installation/upgrade/figures';
 import { LIBRARY_PAGE_FIGURES } from './pages/for-humans/library/figures';
 import { KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/figures';
 import { HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures';
@@ -35,7 +35,6 @@ export type PageFigures = FigureBinding<ComponentType>[];
 const HOLDS = '/for-humans/what-a-project-holds';
 const USING = '/for-humans/using-it';
 const MAINTAINING = '/for-humans/maintaining-it';
-const INSTALLATION = '/for-humans/installation';
 const ADD_TO_PROJECT = '/for-humans/add-to-project';
 
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
@@ -61,11 +60,11 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${MAINTAINING}/sharing-the-project`]: GIT_PAGE_FIGURES,
   '/for-humans/a-session': SESSION_PAGE_FIGURES,
   '/for-humans/library': LIBRARY_PAGE_FIGURES,
-  [INSTALLATION]: INSTALLATION_PAGE_FIGURES,
-  [`${INSTALLATION}/upgrade`]: UPGRADE_PAGE_FIGURES,
+  '/for-humans/installation': INSTALLATION_PAGE_FIGURES,
   [ADD_TO_PROJECT]: ADD_TO_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/new-project`]: NEW_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/existing-project`]: EXISTING_PROJECT_PAGE_FIGURES,
+  [`${ADD_TO_PROJECT}/upgrade`]: UPGRADE_PAGE_FIGURES,
   '/thoughts-in-progress/the-surface': THE_SURFACE_FIGURES,
 };
 

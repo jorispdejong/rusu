@@ -25,3 +25,4 @@ Inside `_rusu/` nothing can be in the way, because only Rusu writes there. The s
 
 - [New project](/for-humans/add-to-project/new-project): setting up a project with Rusu from its first day.
 - [Existing project](/for-humans/add-to-project/existing-project): adding Rusu to code that is already there, which is skipped for now.
+- [Upgrade](/for-humans/add-to-project/upgrade): how a newer version of the engine comes in, also when the project edited its copy.

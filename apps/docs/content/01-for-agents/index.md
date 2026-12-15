@@ -13,5 +13,5 @@ To see how Rusu works, read [How Rusu works](/for-humans). It is written for a p
 - [What a project holds](/for-humans/what-a-project-holds) shows the components: the engine, the plan folders, the project instructions and the user instructions.
 - [Using it](/for-humans/using-it) shows what an agent reads, and [Maintaining it](/for-humans/maintaining-it) what an agent writes and how it stays true.
 - [A session](/for-humans/a-session) shows one agent doing both in one run.
-- [Installation](/for-humans/installation) shows how Rusu reaches a machine and is upgraded.
-- [Add to project](/for-humans/add-to-project) shows what Rusu adds to a project, and how it gets there.
+- [Installation](/for-humans/installation) shows how the `rusu` command reaches a machine.
+- [Add to project](/for-humans/add-to-project) shows what Rusu adds to a project, how it gets there, and how it is upgraded.

@@ -15,8 +15,6 @@ import type { Point } from '@/figure/look/point';
 import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
-import { Added } from '@/visual/pages/for-humans/added';
-import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
 import {
   type Bead,
   Command,
@@ -33,7 +31,9 @@ import {
   WORKSPACE_ROWS,
   type WorkspaceRow,
   besideChip,
-} from '@/visual/pages/for-humans/source-and-project';
+} from '@/visual/pages/for-humans/add-to-project/source-and-project';
+import { Added } from '@/visual/pages/for-humans/added';
+import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 type Layout = {
   width: number;

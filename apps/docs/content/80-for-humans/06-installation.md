@@ -16,8 +16,4 @@ In PowerShell on Windows:
 irm https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.ps1 | iex
 ```
 
-`rusu self update` replaces the program with its newest release. It changes no project.
-
-## In depth
-
-- [Upgrade](/for-humans/installation/upgrade): how a newer version of the engine comes in, also when the project edited its copy.
+`rusu self update` replaces the program with its newest release. It changes no project. A project takes a newer version of the engine through [Upgrade](/for-humans/add-to-project/upgrade).
