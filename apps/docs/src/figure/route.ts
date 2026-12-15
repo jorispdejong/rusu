@@ -38,9 +38,3 @@ export const orbitPath = (at: Point, centre: Point): string => {
   const opposite = { x: centre.x * 2 - at.x, y: centre.y * 2 - at.y };
   return `M ${at.x} ${at.y} A ${radius} ${radius} 0 1 1 ${opposite.x} ${opposite.y} A ${radius} ${radius} 0 1 1 ${at.x} ${at.y}`;
 };
-
-export const routeLine = (route: Route): string => {
-  const legs = legPaths(route).map(path => path.replace(/^M [^Q]+/, ''));
-  const exit = exitPath(route)?.replace(/^M [^Q]+/, '') ?? '';
-  return `M ${route.from.x} ${route.from.y} ${legs.join(' ')} ${exit}`.trim();
-};
