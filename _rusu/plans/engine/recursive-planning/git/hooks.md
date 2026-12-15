@@ -10,7 +10,7 @@ What the post-commit hook runs after a commit belongs to [drift.md](../drift.md)
 
 ### The installer
 
-The binary carries the source of one hook, the post-commit hook. `rusu hooks install` writes it into the folder git names as its hooks folder, and makes it executable. That folder is shared by every linked worktree and follows a configured hooks path. The command takes no argument, and it finds the repository from any folder inside it. `rusu init` runs it in the clone it installs Rusu in, and every other clone runs it once.
+The binary carries the source of one hook, the post-commit hook. `rusu hooks install` writes it into the folder git names as its hooks folder, and makes it executable. That folder is shared by every linked worktree and follows a configured hooks path. The command takes no argument, and it finds the repository from any folder inside it. `rusu init` runs it in the clone it installs Rusu in, unless that clone holds a post-commit hook of its own, as [first-install.md](../../../install/first-install.md) holds. Every other clone runs it once.
 
 A hook carries a marker that names it as this system's. The installer replaces a hook that carries the marker. It refuses to replace one that does not, and tells the user to merge by hand. It also refuses a source hook without its marker, because a later install would not recognize it.
 

@@ -11,3 +11,7 @@ An upgrade compares the project's copy with the old version after it drops the c
 ## The swap removes files of the copy and never an engine folder
 
 An upgrade lists the project's copy through git, leaves out what tools write there, and the swap deletes only listed files that the incoming engine lacks. **Why:** `_rusu/_scripts/` also holds a virtual environment and caches that git ignores, and on Windows a file in use cannot be deleted. **Mistake it prevents:** removing an engine folder whole before writing the new one, which deletes the virtual environment and fails halfway on a locked file.
+
+## The install changes no file outside `_rusu/` that the project holds
+
+`rusu init` writes a file outside `_rusu/` only where the project holds none, and keeps the install open for every other one until it is settled. **Why:** the user decided that each of these files is settled with the user by the agent that installs, never by the agent or the command alone. **Mistake it prevents:** making the command merge such a file itself because the merge looks mechanical, such as putting the line `@AGENTS.md` at the top of a project's own `CLAUDE.md`.

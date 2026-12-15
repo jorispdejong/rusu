@@ -4,7 +4,7 @@
 
 A project that is not this repository has no way to receive Rusu. A project that holds Rusu cannot tell whether a newer version exists. When one does, the project's copy of the engine may hold edits of its own, and overwriting that copy destroys them.
 
-A new project starts with files that no install places. They are the project manual and the `USER.md` it starts with, and the blank root plan. [engine/project-instructions/project-setup.md](../engine/project-instructions/project-setup.md) says what the project manual is and how a prompt leads the setup, and [engine/user-instructions.md](../engine/user-instructions.md) says what `USER.md` is.
+A new project also starts with files of its own. They are the project manual and the `USER.md` it starts with, and the blank root plan. [engine/project-instructions/project-setup.md](../engine/project-instructions/project-setup.md) says what the project manual is and how a prompt leads the setup, and [engine/user-instructions.md](../engine/user-instructions.md) says what `USER.md` is.
 
 ## Approach
 
@@ -29,7 +29,7 @@ An upgrade is built from blocks that each stand alone.
 
 # Cursor
 
-The user designs the install of a new project in [new-project.md](../docs/for-humans/add-to-project/new-project.md), and [first-install.md](first-install.md) follows that design. It has its command, and the files a project starts with are its open work. [upgrade.md](upgrade.md) has its commands and its manual, and waits for an upgrade of a real project.
+The user designs the install of a new project in [new-project.md](../docs/for-humans/add-to-project/new-project.md), and [first-install.md](first-install.md) follows that design. It has its command, and the instructions for the agent that settles the project's own files with the user are its open work. [upgrade.md](upgrade.md) has its commands and its manual, and waits for an upgrade of a real project.
 
 # Open threads
 

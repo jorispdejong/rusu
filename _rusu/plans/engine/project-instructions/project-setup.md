@@ -14,7 +14,7 @@ The Conventions section a project starts with also raises a formatter. When a la
 
 A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
 
-A new project receives its starter files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. Another is the `USER.md` it starts with, which belongs to [user-instructions.md](../user-instructions.md). The last is the blank root plan, `plans/README.md` with its `plans/MEMORY.md`. None of them is part of the engine.
+A new project receives its starter files beside each other at the top of its `_rusu/` folder. One is the project manual it starts with, `PROJECT.md`. Another is the `USER.md` it starts with, which belongs to [user-instructions.md](../user-instructions.md). The last is the blank root plan, `plans/README.md` with its `plans/MEMORY.md`. Its README holds the sections of a README with nothing filled in, and its memory file holds only its heading. None of them is part of the engine.
 
 ### The prompt
 
@@ -40,7 +40,7 @@ A user may open a session with another request while the project is not set up. 
 
 - [x] The project manual a new project starts with
 - [ ] The prompt that leads the setup
-- [ ] The blank root plan
+- [x] The blank root plan
 
 ## Open threads
 
