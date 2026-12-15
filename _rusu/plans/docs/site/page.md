@@ -38,7 +38,7 @@ The pages of every part other than the main pages, How Rusu Works and The Surfac
 
 ### The routes
 
-The first page is the route `/`. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. Both routes render a page that has figures as the visual page of [visual-page.md](visual-page.md), and every other page as stated here. The title of a page is its own title followed by "Rusu Docs". The address a page names as canonical is held by [shell.md](shell.md).
+The first page is the route `/`. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. Both routes render a visual page as [visual-page.md](visual-page.md) holds, which also says which pages are visual, and every other page as stated here. The title of a page is its own title followed by "Rusu Docs". The address a page names as canonical is held by [shell.md](shell.md).
 
 ## Steps
 
