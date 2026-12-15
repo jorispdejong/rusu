@@ -11,6 +11,8 @@ if ! command -v rusu >/dev/null 2>&1; then
 	exit 0
 fi
 
+( cd "$repo_root" && rusu hooks check ) >&2
+
 ( cd "$repo_root" && rusu drift check ) </dev/null >/dev/null 2>&1 &
 disown 2>/dev/null || true
 

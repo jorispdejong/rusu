@@ -7,6 +7,9 @@ use crate::version::Version;
 pub const MANUALS: &str = "engine/docs";
 pub const FOLDERS: [(&str, &str); 2] = [(MANUALS, "_rusu/docs"), ("engine/scripts", "_rusu/_scripts")];
 pub const ROOT: &str = "engine/root";
+pub const ENTRY: &str = "AGENTS.md";
+pub const IMPORT: &str = "CLAUDE.md";
+pub const IMPORT_LINE: &str = "@AGENTS.md";
 pub const PROMPTS: (&str, &str) = ("library/prompts", "_rusu/prompts");
 
 pub fn require(clone: &Path, address: &str, version: Version) -> Result<(), Error> {

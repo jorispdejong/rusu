@@ -3,12 +3,14 @@ use std::process::Command;
 
 use crate::command;
 use crate::error::Error;
+use crate::files;
 use crate::plans::{git, paths};
 
-pub const USAGE: &str = "usage: rusu hooks install\n\nWrite the pre-commit and the post-commit hook this command carries into the hooks folder of this clone. It replaces a hook that carries the marker of Rusu and refuses to replace one that does not.";
+pub const USAGE: &str = "usage: rusu hooks install\n\nWrite the post-commit hook this command carries into the hooks folder of this clone. It replaces a hook that carries the marker of Rusu and refuses to replace one that does not. It removes a pre-commit hook that carries the marker of Rusu.";
 
-pub const PRE_COMMIT: &str = include_str!("pre-commit");
 pub const POST_COMMIT: &str = include_str!("post-commit");
+
+const RETIRED_RULES: &str = "_rusu/project.toml";
 
 pub struct Hook {
     pub name: &'static str,
@@ -16,31 +18,50 @@ pub struct Hook {
     pub marker: &'static str,
 }
 
-pub const HOOKS: [Hook; 2] = [
-    Hook {
-        name: "pre-commit",
-        source: PRE_COMMIT,
-        marker: "rusu-pre-commit-hook",
-    },
-    Hook {
-        name: "post-commit",
-        source: POST_COMMIT,
-        marker: "rusu-post-commit-hook",
-    },
-];
+pub const HOOK: Hook = Hook {
+    name: "post-commit",
+    source: POST_COMMIT,
+    marker: "rusu-post-commit-hook",
+};
+
+pub struct RetiredHook {
+    pub name: &'static str,
+    pub marker: &'static str,
+}
+
+pub const RETIRED: RetiredHook = RetiredHook {
+    name: "pre-commit",
+    marker: "rusu-pre-commit-hook",
+};
 
 pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     let parsed = command::parse(args, &[], &[], USAGE)?;
     if !parsed.positionals.is_empty() {
         return Err(Error::Usage(USAGE.to_string()));
     }
-    let hooks_dir = hooks_dir(&git::repo_root(start)?)?;
-    std::fs::create_dir_all(&hooks_dir).map_err(|cause| Error::Io(hooks_dir.display().to_string(), cause.to_string()))?;
-    let mut lines = Vec::new();
-    for hook in &HOOKS {
-        lines.push(install_one(hook, &hooks_dir.join(hook.name))?);
-    }
+    let root = git::repo_root(start)?;
+    let hooks_dir = hooks_dir(&root)?;
+    std::fs::create_dir_all(&hooks_dir).map_err(|cause| files::io(&hooks_dir, cause))?;
+    let mut lines = remove_retired(&root, &hooks_dir)?;
+    lines.push(install_one(&HOOK, &hooks_dir.join(HOOK.name))?);
     Ok(lines.join("\n"))
+}
+
+pub fn carries(path: &Path, marker: &str) -> bool {
+    std::fs::read(path).is_ok_and(|bytes| String::from_utf8_lossy(&bytes).contains(marker))
+}
+
+fn remove_retired(root: &Path, hooks_dir: &Path) -> Result<Vec<String>, Error> {
+    let path = hooks_dir.join(RETIRED.name);
+    if !carries(&path, RETIRED.marker) {
+        return Ok(Vec::new());
+    }
+    std::fs::remove_file(&path).map_err(|cause| files::io(&path, cause))?;
+    let mut lines = vec![format!("removed {} hook -> {}", RETIRED.name, path.display())];
+    if root.join(RETIRED_RULES).is_file() {
+        lines.push(format!("the rules in {RETIRED_RULES} no longer run: move them to a {} hook of the project's own", RETIRED.name));
+    }
+    Ok(lines)
 }
 
 pub fn install_one(hook: &Hook, destination: &Path) -> Result<String, Error> {

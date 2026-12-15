@@ -183,7 +183,11 @@ fn swap(from: &Path, incoming: &Tree, local: &Tree, project: &Path) -> Result<()
         }
     }
     for path in incoming.keys() {
-        files::copy(&from.join(path), &project.join(path))?;
+        let target = project.join(path);
+        if target.is_symlink() {
+            std::fs::remove_file(&target).map_err(|cause| files::io(&target, cause))?;
+        }
+        files::copy(&from.join(path), &target)?;
     }
     Ok(())
 }
@@ -198,6 +202,10 @@ fn snapshot(project: &Path, roots: &BTreeSet<String>) -> Result<Tree, Error> {
         if on_disk.is_file() && !is_local_state(&path) {
             tree.insert(path, files::read(&on_disk)?);
         }
+    }
+    let entry = std::fs::read(project.join(engine::ENTRY)).unwrap_or_default();
+    if tree.get(engine::IMPORT).is_some_and(|import| files::same(import, &entry)) {
+        tree.remove(engine::IMPORT);
     }
     Ok(tree)
 }

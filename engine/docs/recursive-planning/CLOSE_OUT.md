@@ -10,9 +10,7 @@ git commit -m '<message>' -- <path...>
 
 Naming the paths commits those paths and nothing else. A new file is not yet known to git, so it gets a `git add <path>` first and is then committed by the same named-path command.
 
-The commit runs the pre-commit hook. The hook runs the project's staged-file rules over the committed files, such as a formatter, and re-stages what a rule rewrote. A rule that fails aborts the commit. Fix what it names and commit again.
-
-The hook also aborts when another process changed the index while it ran. Nothing is lost. Commit your own paths again.
+A project can have a pre-commit hook of its own, such as one that runs a formatter. When that hook aborts the commit, fix what it names and commit again.
 
 ## Stamp coverage last
 

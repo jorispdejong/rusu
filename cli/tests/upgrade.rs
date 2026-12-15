@@ -289,3 +289,51 @@ fn upgrades_between_two_versions_without_scripts() {
     assert_eq!(open(&world), Ok("upgraded: 0.3.0 -> 0.4.0".to_string()));
     assert_eq!(text(&world.project.0, "_rusu/docs/MANUAL.md"), "one\ntwo\nthree\nfour\nfive\n");
 }
+
+fn bring_the_import(world: &World) {
+    put(&world.source.0, "engine/root/CLAUDE.md", "@AGENTS.md\n");
+    commit(&world.source.0, "the import");
+    git(&world.source.0, &["tag", "v0.3.0"]);
+}
+
+#[test]
+fn replaces_a_copy_of_the_entry_with_the_import_without_a_merge() {
+    let world = world();
+    bring_the_import(&world);
+    put(&world.project.0, "CLAUDE.md", "entry\n");
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
+    assert_eq!(text(&world.project.0, "CLAUDE.md"), "@AGENTS.md\n");
+    assert_eq!(text(&world.project.0, "AGENTS.md"), "entry\n");
+}
+
+#[test]
+fn hands_lines_of_the_project_beside_the_import_to_the_merge() {
+    let world = world();
+    bring_the_import(&world);
+    put(&world.project.0, "CLAUDE.md", "the project's own rules\n");
+    assert!(open(&world).unwrap().starts_with("an upgrade to 0.3.0 is open"));
+    let workspace = world.project.0.join(rusu::upgrade::WORKSPACE);
+    assert_eq!(text(&workspace, "local/CLAUDE.md"), "the project's own rules\n");
+    assert_eq!(text(&world.project.0, "CLAUDE.md"), "the project's own rules\n");
+}
+
+#[cfg(unix)]
+#[test]
+fn never_writes_the_import_through_a_link_to_the_entry() {
+    let world = world();
+    bring_the_import(&world);
+    std::os::unix::fs::symlink("AGENTS.md", world.project.0.join("CLAUDE.md")).unwrap();
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
+    assert_eq!(text(&world.project.0, "AGENTS.md"), "entry\n");
+    assert_eq!(text(&world.project.0, "CLAUDE.md"), "@AGENTS.md\n");
+}
+
+#[test]
+fn removes_a_root_file_the_new_version_lacks() {
+    let world = world();
+    std::fs::remove_dir_all(world.source.0.join("engine/root/.claude")).unwrap();
+    commit(&world.source.0, "no settings");
+    git(&world.source.0, &["tag", "v0.3.0"]);
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
+    assert!(!world.project.0.join(".claude").exists());
+}

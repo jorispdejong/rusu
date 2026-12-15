@@ -3,10 +3,10 @@ use std::path::Path;
 use crate::command;
 use crate::error::Error;
 use crate::files;
-use crate::hooks::install::{self, HOOKS};
+use crate::hooks::install::{self, HOOK, RETIRED};
 use crate::plans::git;
 
-pub const USAGE: &str = "usage: rusu hooks check\n\nCompare the hooks of Rusu in this clone with the hooks this command carries. A hook that differs is named with the command that writes it again. A hook that is absent, or that does not carry the marker of Rusu, is left out.";
+pub const USAGE: &str = "usage: rusu hooks check\n\nCompare the hook of Rusu in this clone with the hook this command carries. A hook that differs, or that this command no longer carries, is named with the command that repairs it. A hook that is absent, or that does not carry the marker of Rusu, is left out.";
 
 pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     let parsed = command::parse(args, &[], &[], USAGE)?;
@@ -15,12 +15,12 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     }
     let hooks_dir = install::hooks_dir(&git::repo_root(start)?)?;
     let mut stale = Vec::new();
-    for hook in &HOOKS {
-        let Ok(present) = std::fs::read(hooks_dir.join(hook.name)) else {
-            continue;
-        };
-        if String::from_utf8_lossy(&present).contains(hook.marker) && !files::same(&present, hook.source.as_bytes()) {
-            stale.push(hook.name);
+    if install::carries(&hooks_dir.join(RETIRED.name), RETIRED.marker) {
+        stale.push(RETIRED.name);
+    }
+    if let Ok(present) = std::fs::read(hooks_dir.join(HOOK.name)) {
+        if String::from_utf8_lossy(&present).contains(HOOK.marker) && !files::same(&present, HOOK.source.as_bytes()) {
+            stale.push(HOOK.name);
         }
     }
     if stale.is_empty() {
