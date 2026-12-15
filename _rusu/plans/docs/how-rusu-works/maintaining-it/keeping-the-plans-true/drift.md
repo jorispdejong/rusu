@@ -76,13 +76,13 @@ One story runs from a change of the code to a plan that holds again.
 4. `DRIFT.md` pops in, and `refunds.md` takes the mark of what is out of date. The flag is certain, because it reads only the history: a dashed coral line runs from the stamp to the changed commit.
 5. Whether the plan is still right is left to an agent, so a call pings beside `DRIFT.md`.
 6. `3c9e` edits the text of `account.md`.
-7. It commits `7b2e`, and nothing is flagged, because editing a plan never causes drift. A coral flow from the line of `refunds.ts` to the line of `refunds.md` shows that drift runs only from the code to the plan.
+7. It commits `7b2e`, and nothing is flagged, because editing a plan never causes drift. A coral flow from the line of `refunds.ts` to the line of `refunds.md` shows that drift runs only from the code to the plan. A note pops in, "a plan edit flags nothing".
 8. `a7f2` reads `refunds.md`, which still says the card.
 9. It reads `refunds.ts` beside it. The plan is wrong.
-10. It rewrites the plan to "refunds go to store credit".
-11. It commits `e5f0`, and the stamp of `refunds.ts` is rewritten to it, so its pointer moves to the newest commit. `rules.ts` keeps its stamp. `DRIFT.md` is gone, and the flag on the plan turns to a check.
+10. It rewrites the plan to "refunds go to store credit". A note pops in, "kept if right, rewritten if wrong", so the case of a plan that was still right is drawn too.
+11. It commits `e5f0`, and the stamp of `refunds.ts` is rewritten to it, so its pointer moves to the newest commit. `rules.ts` keeps its stamp. `DRIFT.md` is gone, and the flag on the plan turns to a check. A note pops in, "stamped again either way", and stays at rest.
 
-The case of a plan that was still right, which is only stamped again, is told by the prose of the page.
+The notes stand one at a time in one spot of each composition. In the wide one it is the free corner of the plan folders, right of `DRIFT.md`. In the tall one it is the empty row under the stamps in `payments/`, because the gap between the project and the plan folders is too narrow for a note.
 
 **New:** a stale plan, drift, `DRIFT.md`, a flag against a judgement, reconciling, stamping again.
 

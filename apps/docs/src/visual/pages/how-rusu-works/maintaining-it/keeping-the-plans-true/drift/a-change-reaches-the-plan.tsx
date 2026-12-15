@@ -3,12 +3,15 @@ import { OnArrival } from '@/figure/arrivals';
 import { Call } from '@/figure/call';
 import { Flash, Ping, ReadSweep } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
+import { FigureText } from '@/figure/figure-text';
 import { Flow } from '@/figure/flow';
 import { Landing } from '@/figure/history';
 import { Part } from '@/figure/part';
 import { ABSENT, type Route } from '@/figure/route';
 import { OnStep, StepGate } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
+import { textWidth } from '@/figure/text-width';
+import { Added } from '@/visual/pages/how-rusu-works/added';
 import { KeptMark } from '@/visual/pages/how-rusu-works/kept-mark';
 import { markOf } from '@/visual/pages/how-rusu-works/parts';
 
@@ -40,7 +43,7 @@ import {
 } from './scene';
 
 const LABEL =
-  'A change reaches the plan. refunds.md says refunds go to the card, and coverage.json binds it to refunds.ts and rules.ts, both stamped at the commit a0ac. Agent a7f2 changes refunds.ts so refunds go to store credit, and commits it as c41d. The plan does not move, and it reads exactly as true as before: it is stale. DRIFT.md pops into the plan folders and flags refunds.md, and the flag is certain, because it reads only the history: a covered file changed after its stamp. Whether the plan is still right is left to an agent. Agent 3c9e edits the text of account.md and commits it, and nothing is flagged, because drift runs only from the code to the plan. Agent a7f2 then reads refunds.md and refunds.ts side by side, finds the plan wrong, and rewrites it: refunds go to store credit. It commits e5f0, and refunds.ts is stamped again at that newest commit. rules.ts keeps its stamp. DRIFT.md is gone, and the plan holds again. Agent after agent keeps bringing the plan back to true as the code changes.';
+  'A change reaches the plan. refunds.md says refunds go to the card, and coverage.json binds it to refunds.ts and rules.ts, both stamped at the commit a0ac. Agent a7f2 changes refunds.ts so refunds go to store credit, and commits it as c41d. The plan does not move, and it reads exactly as true as before: it is stale. DRIFT.md pops into the plan folders and flags refunds.md, and the flag is certain, because it reads only the history: a covered file changed after its stamp. Whether the plan is still right is left to an agent. Agent 3c9e edits the text of account.md and commits it, and nothing is flagged, because drift runs only from the code to the plan. A label reads: a plan edit flags nothing. Agent a7f2 then reads refunds.md and refunds.ts side by side, finds the plan wrong, and rewrites it: refunds go to store credit. A label reads: kept if right, rewritten if wrong. It commits e5f0, and refunds.ts is stamped again at that newest commit. A label reads: stamped again either way. rules.ts keeps its stamp. DRIFT.md is gone, and the plan holds again. Agent after agent keeps bringing the plan back to true as the code changes.';
 
 const SUMMARY = 'a change to the code flags its plan, and an agent brings the plan back to true and stamps it again';
 
@@ -101,7 +104,40 @@ const CHANGED = 2;
 const EDITED = 3;
 const RESTAMPED = 4;
 
-type Story = Layout & { keeper: Route; editor: Route };
+type Story = Layout & { keeper: Route; editor: Route; note: { x: number; y: number } };
+
+const NOTE_SIZE = 14;
+const NOTE_ROOM = 9;
+
+const NOTES = [
+  { text: 'a plan edit flags nothing', step: QUIET_STEP, until: QUIET_STEP + 1 },
+  { text: 'kept if right, rewritten if wrong', step: REWRITE_STEP, until: STAMP_STEP },
+  { text: 'stamped again either way', step: STAMP_STEP },
+];
+
+interface NotesProps {
+  layout: Story;
+}
+
+const Notes = ({ layout }: NotesProps) => (
+  <>
+    {NOTES.map(note => {
+      const width = textWidth(note.text, NOTE_SIZE) + NOTE_ROOM * 2;
+      const box = { x: layout.note.x - width / 2, y: layout.note.y - 12, width, height: 24 };
+
+      return (
+        <Part key={note.text} steps={[note.step]} until={note.until}>
+          <Added step={note.step} box={box} corner={12}>
+            <rect {...box} rx='12' className='fill-surface' />
+            <FigureText x={layout.note.x} y={layout.note.y + 5} kind='note' anchor='middle'>
+              {note.text}
+            </FigureText>
+          </Added>
+        </Part>
+      );
+    })}
+  </>
+);
 
 const keeperOf = (layout: Layout, from: { x: number; y: number }, exit: { x: number; y: number }): Route => ({
   from,
@@ -119,6 +155,7 @@ const keeperOf = (layout: Layout, from: { x: number; y: number }, exit: { x: num
 const WIDE: Story = {
   ...WIDE_BASE,
   keeper: keeperOf(WIDE_BASE, { x: -40, y: 300 }, { x: 980, y: 390 }),
+  note: { x: 790, y: 56 },
   editor: {
     from: { x: 980, y: 60 },
     legs: [
@@ -132,6 +169,7 @@ const WIDE: Story = {
 const TALL: Story = {
   ...TALL_BASE,
   keeper: keeperOf(TALL_BASE, { x: 400, y: 171 }, { x: 400, y: 700 }),
+  note: { x: 180, y: 582 },
   editor: {
     from: { x: 400, y: 335 },
     legs: [
@@ -252,6 +290,7 @@ const drawingOf = (layout: Story) => {
           <Carry from={layout.planChips.refunds} to={commitAt(layout, RESTAMPED)} name={PLAN_NAMES.refunds} />
         </OnArrival>
       </Part>
+      <Notes layout={layout} />
       <Actor id={KEEPER} route={layout.keeper} stepStops={KEEPER_STOPS} names={['a7f2', 'd36a', '51fa', '9b05']} />
       <Actor id={EDITOR} route={layout.editor} stepStops={EDITOR_STOPS} names={['3c9e', '0e8c', 'c2d7']} />
     </>
