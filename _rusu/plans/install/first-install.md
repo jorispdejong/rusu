@@ -12,7 +12,7 @@ Bringing a project that holds Rusu to a newer version belongs to [upgrade.md](up
 
 ### The command
 
-`rusu init` runs in the top folder of a project's git repository and places the newest version of the source there. `--source <address>` names another source than the Rusu repository.
+`rusu init` runs in the top folder of a project and places the newest version of the source there. `--source <address>` names another source than the Rusu repository.
 
 The command clones the source at the tag of that version into a temporary folder of its own, copies from it, and removes it. The clone keeps the line endings of the source.
 
@@ -52,7 +52,13 @@ The agent settles each file with the user in the project itself, and then delete
 
 A project with a record already holds Rusu, and the command refuses it. So an install that stopped halfway has no record, and running the command again completes it. A workspace without its `rusu.toml` is the trace of such a stop, and a new run removes it first.
 
-A folder that is not the top of a git repository is refused. A source whose version lacks the manuals is refused before anything is written.
+A source whose version lacks the manuals is refused before anything is written.
+
+### The git repository
+
+Rusu cannot work without git, and the folder of a new project often has none. So the command creates the repository of a folder that holds no `.git`. It runs `git init` once the source is cloned and holds the manuals, and before any file is placed. A source that cannot be placed therefore leaves the folder without a repository. When the command creates the repository, what it prints opens with the line `created a git repository in <folder>`.
+
+A folder without `.git` that lies inside another repository is refused, and nothing is written. The user may have picked the wrong folder. The refusal names the git folder of the enclosing repository and says to run the command in the top folder of the project. The command asks git for that repository with `git rev-parse --absolute-git-dir` in the folder. It reads the answer `not a git repository` as no enclosing repository, and any other failure of git as an error. The call drops `GIT_DIR` and `GIT_WORK_TREE`, because a git hook exports them, and sets `LC_ALL=C` so the answer of git is in English.
 
 ## Steps
 
@@ -68,4 +74,3 @@ A folder that is not the top of a git repository is refused. A source whose vers
     - A project's own rules in `AGENTS.md` stay there, below the text of Rusu, until the setup moves them to `PROJECT.md`.
     - A post-commit hook merged with the project's own carries no marker of Rusu, so `rusu hooks install` never replaces it. Rusu's part stands last, because it exits early.
 - The workspace holds only what needs a decision from the user, and everything mechanical belongs to the command. `templates/` and `rusu.toml` are the command's own state for `--finish`.
-- Whether the command runs `git init` in a folder that is not the top of a git repository is not decided.

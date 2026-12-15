@@ -14,7 +14,7 @@ What the command places is held by [first-install.md](../../../install/first-ins
 
 The figure draws the picture that [source-and-project.md](source-and-project.md) holds. The project has an empty box for its work and an empty history. The source holds version 1. `a7f2` runs `rusu init`. Version 1 travels from the source into the project, and the band of the engine stands there, with the prompts. Then a dotted band labelled "blank files" pops in, with `plans/README.md`, `PROJECT.md` and `USER.md`. It leaves out `plans/MEMORY.md`, which [overview.md](overview.md) lists, because the setup does not fill it. The band stands under the step note "git ignores USER.md". The record is written last and names version 1, and the install is the first commit on the history. At rest the copy travels from the source to the band again and again.
 
-The prose also says that when a file outside `_rusu/` is already there, the agent first settles it with the user, and `rusu init --finish` places the blank files after that. It links to the section Every file of [overview.md](overview.md), and the figure leaves it out.
+The prose says that `rusu init` runs in the top folder of the project and creates the git repository when there is none. The figure leaves that out. The prose also says that when a file outside `_rusu/` is already there, the agent first settles it with the user, and `rusu init --finish` places the blank files after that. It links to the section Every file of [overview.md](overview.md), and the figure leaves it out.
 
 That an install which stopped halfway is completed by running the command again is said in the prose and not drawn. It is a repair an agent reads about, not part of the story of a project.
 
