@@ -66,12 +66,12 @@ const ENTRY_INSET = 40;
 const ROW_CORNER = 12;
 type LegendColumns = { first: number; second: number };
 
-const LEGEND_DROP = 182;
-const LEGEND_ROW = 36;
+const LEGEND_DROP = 189;
+const LEGEND_ROW = 34;
 const LEGEND_COLUMNS = 2;
 const LEGEND_COLUMN_AT: Record<'wide' | 'tall', LegendColumns> = {
-  wide: { first: 34, second: 176 },
-  tall: { first: 40, second: 196 },
+  wide: { first: 10, second: 160 },
+  tall: { first: 22, second: 186 },
 };
 const MEANING_GAP = 10;
 const MEANING_DROP = 20;
