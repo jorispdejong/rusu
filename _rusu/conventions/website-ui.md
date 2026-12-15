@@ -60,7 +60,8 @@ The site has a light and a dark theme, and a switch in the header moves between 
 ## The mark
 
 - Every still mark is a file drawn by the scripts of `packages/brand`, at its own proportions. The mark of Rusu is a file of the kit. A project's mark is a file of the kit or of the explorations of the logo.
-- A mark that changes form as it moves, as in the hero of the home page, is drawn by the site on a canvas from the geometry of the mark of Rusu.
+- The still mark of Rusu on both sites, in the logo and as the icon of the site, is `mark-clear.svg` of the kit. Its corners between the bends are left open, because the user wanted them transparent in the dark theme. `mark.svg` fills them with a light tint.
+- A mark that changes form as it moves is the living mark of `@rusu/ui/living-mark`, drawn on a canvas from the geometry of the mark of Rusu. Both sites show it, in the hero of the home page of the website and on the first page of the docs.
 - Marks that stand around text draw less attention than the text, through their size and their line.
 - A project's mark may differ in shape, colour and line. The mark of Rusu itself does not.
 
