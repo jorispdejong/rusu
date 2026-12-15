@@ -27,7 +27,7 @@
     "apps/docs/src/page/headings.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/page/link-kind.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/page/markdown.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
-    "apps/docs/src/page/page-neighbours.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
+    "apps/docs/src/page/page-neighbours.tsx": "61643cac9e07be8fd84a95b15283a5581a0bde3eb51b892fd839b994a911a553",
     "apps/docs/src/page/prose.css": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "apps/docs/src/page/table-of-contents.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "apps/docs/src/page/use-active-heading.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
@@ -41,7 +41,7 @@
     "apps/docs/package.json": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
     "apps/docs/postcss.config.mjs": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     "apps/docs/src/app/(parts)/layout.tsx": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
-    "apps/docs/src/app/globals.css": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
+    "apps/docs/src/app/globals.css": "61643cac9e07be8fd84a95b15283a5581a0bde3eb51b892fd839b994a911a553",
     "apps/docs/src/app/layout.tsx": "e37b8c88351480c497d85c9042bd41969e1dd00d0d68d1a78871d944c20d85b3",
     "apps/docs/src/app/robots.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/app/sitemap.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
@@ -66,7 +66,7 @@
     "apps/docs/src/visual/bind-figures.ts": "985b871fbe4807fe7ee3173346457b3fc5383b3a97282b8c5d09043338c8bd26",
     "apps/docs/src/visual/registry.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
     "apps/docs/src/visual/routed-page.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/visual-page.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/visual-page.tsx": "61643cac9e07be8fd84a95b15283a5581a0bde3eb51b892fd839b994a911a553",
     "apps/docs/tests/visual/bind-figures.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140"
   }
 }
