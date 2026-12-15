@@ -1,12 +1,12 @@
 {
   "a-session.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/a-request-no-plan-holds.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/drift-first.tsx": "215acf3c367257fdd1a65751f8e1ef9f8ee6f59cd260b80a7a8f2d859e87671f",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/a-request-no-plan-holds.tsx": "e1b5fcbc1ea7b97f9de7f6d60f3d7794a7793ee7c6adea1c7e235631121fcb8f",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/drift-first.tsx": "e1b5fcbc1ea7b97f9de7f6d60f3d7794a7793ee7c6adea1c7e235631121fcb8f",
     "apps/docs/src/visual/pages/how-rusu-works/a-session/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/finding-the-plans.tsx": "215acf3c367257fdd1a65751f8e1ef9f8ee6f59cd260b80a7a8f2d859e87671f",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/leaving-the-tree-true.tsx": "215acf3c367257fdd1a65751f8e1ef9f8ee6f59cd260b80a7a8f2d859e87671f",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/scene.tsx": "be6d486ddcf51f5306a9242e71f5896389beb02cbb21d8b93102a6801cb8fb42",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/the-work.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7"
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/finding-the-plans.tsx": "e1b5fcbc1ea7b97f9de7f6d60f3d7794a7793ee7c6adea1c7e235631121fcb8f",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/leaving-the-tree-true.tsx": "e1b5fcbc1ea7b97f9de7f6d60f3d7794a7793ee7c6adea1c7e235631121fcb8f",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/scene.tsx": "e1b5fcbc1ea7b97f9de7f6d60f3d7794a7793ee7c6adea1c7e235631121fcb8f",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/the-work.tsx": "e1b5fcbc1ea7b97f9de7f6d60f3d7794a7793ee7c6adea1c7e235631121fcb8f"
   },
   "in-depth.md": {
     "apps/docs/src/visual/pages/how-rusu-works/in-depth/entry-card.tsx": "985b871fbe4807fe7ee3173346457b3fc5383b3a97282b8c5d09043338c8bd26",
