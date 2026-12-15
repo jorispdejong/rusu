@@ -6,16 +6,16 @@ A figure tells a story in steps, and a reader may stop it, step through it or ne
 
 ## Approach
 
-A figure is in one of four phases.
+A figure is in one of these phases.
 
-- **Waiting** holds until the story begins, 1.5 seconds after two fifths of the figure are in view. For a figure taller than the screen, a share of three fifths of the screen's height is enough.
+- **Waiting** holds until the story begins, 1.5 seconds after two fifths of the figure are in view. For a figure taller than the screen, three fifths of the screen's height in view is enough.
 - **Story** plays every step once, and then moves to rest.
 - **Chosen** holds the step the reader chose.
 - **Rest** has no step chosen. The finished state stands and keeps living.
 
-The player holds two steps. The target is the step asked for: the actors walk to it, and the rail marks it. The shown step follows the target once every actor that has stops for the steps has settled, or after 4.2 seconds at most. The narrated line, the parts and every drawing hung on a step follow the shown step. So the line of a step appears when its agent arrives, never before. During the story the next step is asked for 2800 milliseconds after a step is shown.
+The player holds two steps. The target is the step asked for. The actors walk to it, and the rail marks it. The shown step follows the target once every actor that has stops for the steps has settled, or after 4.2 seconds at most. The narrated line, the parts and every drawing hung on a step follow the shown step. So the line of a step appears when its agent arrives, never before. During the story the next step is asked for 2800 milliseconds after a step is shown.
 
-Each story is counted. Replay, or choosing a step from rest or before the story has begun, begins a new story: the counts of arrivals go back to nothing, and every actor goes back to its first lap and its first name.
+Each story is counted. Replay, or choosing a step from rest or before the story has begun, begins a new story. The counts of arrivals go back to nothing, and every actor goes back to its first lap and its first name.
 
 A figure without steps goes from waiting straight to rest. While a figure is out of view, its story and every animation inside it pause, and the story resumes at the step it left. With reduced motion a figure has no story and stands at rest. Which step comes next, the timing of the story and the state of a part are worked out by plain functions that take the clock or the step as an argument.
 
@@ -29,7 +29,7 @@ A figure names its steps, at most twelve. A figure with more fails the build. Ea
 
 A figure builds up from nothing. A drawing is wrapped in a part that names the steps it belongs to. Before its first step the part is absent. On its steps it stands in full, and after them it stays, faded a little. A part may name a step from which it is gone, for outcomes that exclude each other. At rest every part stands, except one that is gone. When a part appears, the drawings inside it play from their start. Without a script nothing is hidden.
 
-A gate on the steps shows a drawing from a step, until a step or at given steps, with another drawing in its place otherwise. A dim on the steps fades a drawing and turns it grey from a step, until a step or at given steps, so the rest of the figure stands out. A drawing hung on steps plays afresh at each of them.
+A gate on the steps shows a drawing from a step, until a step or at given steps. At the other steps another drawing stands in its place. A dim on the steps fades a drawing and turns it grey from a step, until a step or at given steps. So the rest of the figure stands out. A drawing hung on steps plays afresh at each of them.
 
 At rest a figure repeats its lesson. A drawing may play again at a fixed interval, or show alternatives one at a time in turn, while the figure rests in view.
 

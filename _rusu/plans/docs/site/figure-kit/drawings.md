@@ -7,7 +7,7 @@ The figures show the same things again and again, such as the user, a file or a 
 ## Approach
 
 - **A read** is a band of cyan light sweeping down over a thing, once or in a loop. **A write** is a coral flash around a thing, after which a mint check pops in. The flash, a ping and the check that pops in are also parts of their own. **A toast** is a mint check with a line in JetBrains Mono that rises and fades.
-- **The user** is a still disc in ink, with its label under it.
+- **The user** is a still disc shaded from blue to ink, in a faint ring of ink, with its label under it.
 - **A choice** is a pill of yes and no, for the answer the user gives. The answer it shows is yes, and a figure may set it to no.
 - **A command** is a chip with a command in JetBrains Mono.
 - **A call** is a coral ring with a coral dot that pings, for whatever calls for an agent.
@@ -20,11 +20,11 @@ The figures show the same things again and again, such as the user, a file or a 
 - **A plan tree** is capsules joined by soft curves from a parent down to each child, with each plan named in JetBrains Mono. The state of a plan shows in its fill. An open plan is in the surface colour, a started plan half filled with a gradient from mint to cyan, and a done plan filled with it. A blocked plan has a dashed border and a coral dot. The cursor is a coral ring around its plan that pings. The capsules appear one after another, the curves draw after them, and light travels down the curves.
 - **A flow** is a curve whose owner colour grows stronger toward its end, so its direction shows. It draws itself, a dot marks its end, and a spark of light travels along it again and again. A flow from outside the project is dashed and stands from the start.
 - **A track** is a lasting path, along which sparks of light travel in laps. A track that is only a way is dotted. The route of an actor is not drawn as a track, as [docs-ui.md](../../../../conventions/docs-ui.md) holds.
-- **A history** is a rail of commits, along which sparks travel. A commit is a bead, of work, a stamp, a merge or a changed file, with a label and a note. A landing brings a commit onto the rail, a bracket spans commits with a label, a pointer leads from one thing to another, and a mint ring marks a commit that holds true.
+- **A history** is a rail of commits, along which sparks travel. A commit is a bead with a label and a note, for work, a stamp, a merge or a changed file. A landing brings a commit onto the rail. A bracket spans commits with a label. A pointer leads from one thing to another. A mint ring marks a commit that holds true.
 - **A span** is a bracket in its owner colour with a label in JetBrains Mono over it.
 - **A wall** is a narrow grey band with a line drawn down it, and an optional label under it.
 - **A timeline** is a line with its moments on it. A moment that has passed is a filled dot, and one still ahead is an empty one. A moment that holds true is ringed in mint. A moment has a label under the line and an optional note above it.
-- **A pool** is a soft radial light in mint, cyan or blue that slowly grows and shrinks, hidden from assistive technology. Cyan has a third of the strength of mint and blue a sixth, and no pool is wider than 300 units in radius.
+- **A pool** is a soft radial light in mint, cyan or blue that slowly grows and shrinks, hidden from assistive technology. Cyan has a third of the strength of mint, and blue a sixth. A pool is at most 300 units in radius.
 
 ## Steps
 

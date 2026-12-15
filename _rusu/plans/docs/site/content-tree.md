@@ -19,7 +19,7 @@ A page is a Markdown file under `content/`, at any depth. A file that does not e
 
 Every page but the first has a parent, the page at the address one part shorter. The children of a page stand in the order of their names as written. A number in a name counts as a number, so `10-` comes after `2-`. The reading order of the site is the tree walked depth first, a page before its children.
 
-The docs are split into parts. The pages at `/for-humans` and under it are How Rusu Works, held by [how-rusu-works/](../how-rusu-works/README.md). The pages at `/surface` and under it are The Surface, held by [the-surface.md](../the-surface.md). Every other page is a main page, among them one whose address only starts with the letters of a part, such as `/surface-area`. Each page knows its part. The part of an address is read from its first piece alone, and each part starts at its top address, `/` for the main pages. One module holds both, so the tree and the header of [shell.md](shell.md) never disagree on a part. The previous and the next page of a page are its neighbours in reading order among the pages of its own part, so they never lead from one part into another.
+The docs are split into parts. The pages at `/for-humans` and under it are How Rusu Works, held by [how-rusu-works/](../how-rusu-works/README.md). The pages at `/surface` and under it are The Surface, held by [the-surface.md](../the-surface.md). Every other page is a main page, among them one whose address only starts with the letters of a part, such as `/surface-area`. Each page knows its part. The part of an address is read from its first piece alone. Each part starts at its top address, which is `/` for the main pages. One module holds the parts with their top addresses and reads the part of an address, so the tree and the header of [shell.md](shell.md) never disagree on a part. The previous and the next page of a page are its neighbours in reading order among the pages of its own part, so they never lead from one part into another.
 
 Building the tree fails, with the path or the address in the message, in these cases.
 
@@ -32,7 +32,7 @@ A failure stops the build of the site. So a page that would be unreachable or un
 
 ### What the site asks
 
-The building of the tree takes the files as a list and touches no disk. A second module reads the folder from the disk into that list. So the rules above are tested on lists written in the test.
+The tree is built from the files as a list, without touching the disk. A second module reads the folder from the disk into that list. So the rules above are tested on lists written in the test.
 
 The site asks the tree for these.
 
