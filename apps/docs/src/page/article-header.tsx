@@ -1,11 +1,10 @@
 import Link from 'next/link';
 
+import { markdownAddressOf } from '@/content-tree/markdown-address';
 import { partOfPath } from '@/content-tree/parts';
 import type { DocPage } from '@/content-tree/types';
 
 import { CopyPage } from './copy-page';
-
-const MARKDOWN_INDEX = '/index.md';
 
 interface ArticleHeaderProps {
   page: DocPage;
@@ -25,9 +24,7 @@ export const ArticleHeader = ({ page }: ArticleHeaderProps) => {
         <h1 className='min-w-0 flex-1 basis-64 font-display text-[34px] leading-[1.15] font-medium tracking-[-0.04em] sm:text-[42px]'>
           {page.title}
         </h1>
-        {page.part === 'for-agents' && (
-          <CopyPage markdown={page.source} markdownHref={page.route === '/' ? MARKDOWN_INDEX : `${page.route}.md`} />
-        )}
+        {page.part === 'for-agents' && <CopyPage markdown={page.source} markdownHref={markdownAddressOf(page.route)} />}
       </div>
     </header>
   );

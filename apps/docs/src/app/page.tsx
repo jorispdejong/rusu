@@ -1,15 +1,10 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 
-import { getPage } from '@/content-tree/tree';
+import { FirstPage } from '@/first-page/first-page';
 import { addressMetadata } from '@/shell/address-metadata';
-import { RoutedPage } from '@/visual/routed-page';
 
 export const metadata: Metadata = addressMetadata('/');
 
-export default function OverviewPage() {
-  const page = getPage([]);
-  if (!page) notFound();
-
-  return <RoutedPage page={page} />;
+export default function HomePage() {
+  return <FirstPage />;
 }

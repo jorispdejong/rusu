@@ -16,6 +16,7 @@ The site shares the brand, the logo, the menu of the header, the theme switch an
 
 # Plans
 
+- [x] [first-page.md](first-page.md) -> the page at `/` that sends an agent and a human each to their part
 - [x] [content-tree.md](content-tree.md) -> the tree of pages built from the Markdown files, with their order, addresses, parents and neighbours
 - [x] [page.md](page.md) -> one page, from its Markdown to the article, its outline and its neighbours
 - [x] [shell.md](shell.md) -> the app around the pages, with the header, the tree of pages beside the content, and what a crawler reads

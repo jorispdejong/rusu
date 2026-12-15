@@ -1,4 +1,4 @@
-import { partOf } from './parts';
+import { partOf, routeOfPart } from './parts';
 import type { ContentFile, DocPage, DocTree, Neighbours, OutlineEntry, PageRef, Part, PartOutlines } from './types';
 
 const INDEX_NAME = 'index';
@@ -59,6 +59,7 @@ export function buildTree(files: ContentFile[]): DocTree {
     if (page === root) continue;
     const parent = byRoute.get(routeOf(page.slugs.slice(0, -1)));
     if (!parent) throw new Error(`The folder of ${page.route} holds an index.md`);
+    if (!page.part) throw new Error(`Every page but the first stands in a part: ${page.route}`);
     page.parent = { title: parent.title, route: parent.route };
     parent.children.push(page);
   }
@@ -70,21 +71,16 @@ export function outlineOf(page: DocPage): OutlineEntry {
   return { title: page.title, route: page.route, children: page.children.map(outlineOf) };
 }
 
-function partOutline(top: DocPage, part: Part): OutlineEntry[] {
-  const children = top.children.filter(child => child.part === part).map(outlineOf);
-  return [{ title: top.title, route: top.route, children: [] }, ...children];
-}
-
-function groupOutline(tree: DocTree, part: Part): OutlineEntry[] {
-  const top = tree.root.children.find(child => child.part === part);
-  return top ? partOutline(top, part) : [];
+function partOutline(tree: DocTree, part: Part): OutlineEntry[] {
+  const top = tree.byRoute.get(routeOfPart(part));
+  return top ? [{ title: top.title, route: top.route, children: [] }, ...top.children.map(outlineOf)] : [];
 }
 
 export function outlinesOf(tree: DocTree): PartOutlines {
   return {
-    'for-agents': partOutline(tree.root, 'for-agents'),
-    'for-humans': groupOutline(tree, 'for-humans'),
-    miscellaneous: groupOutline(tree, 'miscellaneous'),
+    'for-agents': partOutline(tree, 'for-agents'),
+    'for-humans': partOutline(tree, 'for-humans'),
+    miscellaneous: partOutline(tree, 'miscellaneous'),
   };
 }
 

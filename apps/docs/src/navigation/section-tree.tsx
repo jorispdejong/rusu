@@ -12,7 +12,7 @@ interface SectionTreeProps {
 }
 
 export const SectionTree = ({ outlines }: SectionTreeProps) => {
-  const pathname = usePathname();
+  const part = partOfPath(usePathname());
 
-  return <PageTree entries={outlines[partOfPath(pathname)]} />;
+  return part && <PageTree entries={outlines[part]} />;
 };

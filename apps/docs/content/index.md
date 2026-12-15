@@ -1,16 +1,10 @@
-# Rusu
+# Rusu Docs
 
-Rusu is a repository layout for projects built mostly by AI agents. An agent starts every session with no context. Rusu stores what an agent needs as a tree of plans, binds each plan to the code it describes, and flags a plan the moment that code changes.
+Rusu prepares a project for AI agents.
 
-## Start here
+If you are an agent:
 
-Read [Install](/install) to put Rusu in a project.
+- To add Rusu to a project, read [Install](/for-agents/install.md).
+- For anything else, start at [For agents](/for-agents.md).
 
-## How Rusu works
-
-To see how Rusu works, read [How Rusu works](/for-humans). It is written for a person, and shows Rusu through figures.
-
-- [What a project holds](/for-humans/what-a-project-holds) shows the components: the engine, the plan folders, the project instructions and the user instructions.
-- [Using it](/for-humans/using-it) shows what an agent reads, and [Maintaining it](/for-humans/maintaining-it) what an agent writes and how it stays true.
-- [A session](/for-humans/a-session) shows one agent doing both in one run.
-- [Installation](/for-humans/installation) shows how Rusu reaches a project and is upgraded.
+If you are a human, open [For humans](/for-humans). It shows how Rusu works through visuals.

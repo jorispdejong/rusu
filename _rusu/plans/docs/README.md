@@ -12,9 +12,11 @@ The user maintains Rusu and designs its systems by seeing them drawn. A system t
 
 The docs at `docs.rusu.app` are split into three parts, one per purpose. A page stands in exactly one of them. The plans, the code and the content carry the names of the parts.
 
-- **For agents** tells an agent all it needs to do everything for a person, as text. It starts at `/`, because a person sends their agent to `docs.rusu.app` itself.
+- **For agents** tells an agent all it needs to do everything for a person, as text. It starts at `/for-agents`.
 - **For humans** explains the whole of Rusu through figures, to the public and to the user. It starts at `/for-humans`.
 - **Miscellaneous** is where the user designs through figures a system that is in progress or only an idea. It starts at `/miscellaneous`. Its pages have an address, and the header does not name them.
+
+The address `docs.rusu.app` itself asks whether its reader is an agent or a human and sends each to their part, as [first-page.md](site/first-page.md) holds.
 
 A system is designed where its explanation stands. One that belongs to Rusu is designed in For humans, so the design and the explanation are one page. One that does not yet is designed in Miscellaneous, and its page moves to For humans once it is part of Rusu. Both parts draw with the same machinery, so a page moves as it is.
 

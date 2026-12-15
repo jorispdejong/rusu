@@ -1,15 +1,13 @@
 import { PARTS, type Part } from './types';
 
-const PART_AT_ROOT: Part = 'for-agents';
-
-export function partOf(slugs: string[]): Part {
-  return PARTS.find(part => part === slugs[0]) ?? PART_AT_ROOT;
+export function partOf(slugs: string[]): Part | null {
+  return PARTS.find(part => part === slugs[0]) ?? null;
 }
 
-export function partOfPath(pathname: string): Part {
+export function partOfPath(pathname: string): Part | null {
   return partOf(pathname.split('/').filter(Boolean));
 }
 
 export function routeOfPart(part: Part): string {
-  return part === PART_AT_ROOT ? '/' : `/${part}`;
+  return `/${part}`;
 }

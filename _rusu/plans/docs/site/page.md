@@ -20,7 +20,7 @@ The body is the Markdown of the page, with tables, strikethrough and task lists.
 - The body takes figures keyed by the id of a heading, and renders each right after its heading. A page for agents has none. How a page of For humans or of Miscellaneous gets its figures is held by [visual-page.md](visual-page.md).
 - The styles of the prose stop at a figure. They reach no element inside one, so a figure is drawn by its own styles alone. Each element of the prose is at most 720 pixels wide, while a figure may be wider.
 
-The article ends with the previous and the next page in reading order, each as a card with its title. The first page has no previous card and the last no next.
+The article ends with the previous and the next page in reading order, each as a card with its title. The first page of a part has no previous card and its last page no next.
 
 ### The outline
 
@@ -32,7 +32,7 @@ Which heading is marked is worked out by a plain function from the positions of 
 
 ### The routes
 
-The first page is the route `/`. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. Both routes render a visual page as [visual-page.md](visual-page.md) holds, and every other page as stated here. Which pages are visual is held by [visual-page.md](visual-page.md) too. The title a browser tab shows is the title of the page followed by "Rusu Docs", and "Rusu Docs" alone for the first page. The address a page names as canonical is held by [shell.md](shell.md).
+The route `/` is the [first page](first-page.md), which is not an article. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. That route renders a visual page as [visual-page.md](visual-page.md) holds, and every other page as stated here. Which pages are visual is held by [visual-page.md](visual-page.md) too. The title a browser tab shows is the title of the page followed by "Rusu Docs", and "Rusu Docs" alone for the first page. The address a page names as canonical is held by [shell.md](shell.md).
 
 ## Steps
 

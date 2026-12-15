@@ -7,7 +7,6 @@ import '@rusu/ui/fonts';
 import { THEME_SCRIPT } from '@rusu/ui/theme-script';
 import { DOCS_URL } from '@rusu/utils/site-links';
 
-import { Navigation } from '@/navigation/navigation';
 import { OPEN_GRAPH } from '@/shell/address-metadata';
 import { Header } from '@/shell/header';
 import { SITE_DESCRIPTION, SITE_NAME } from '@/shell/site';
@@ -42,10 +41,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body className='flex min-h-dvh flex-col'>
         <Header />
-        <div className='mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-5 sm:px-10 lg:flex-row'>
-          <Navigation />
-          <main className='flex min-w-0 flex-1'>{children}</main>
-        </div>
+        {children}
       </body>
     </html>
   );

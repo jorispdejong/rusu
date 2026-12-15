@@ -1,0 +1,48 @@
+@layer components {
+  .markdown-excerpt {
+    overflow: clip;
+    font-family: var(--font-code);
+    font-size: 13px;
+    line-height: 24px;
+    mask-image: linear-gradient(to bottom, black 45%, transparent 95%);
+  }
+
+  .markdown-excerpt ::before,
+  .markdown-excerpt ::after {
+    display: block;
+    max-width: 52ch;
+    margin-bottom: 1lh;
+  }
+
+  .markdown-excerpt ::before {
+    color: var(--color-blue);
+    font-weight: 600;
+  }
+
+  .markdown-excerpt ::after {
+    color: color-mix(in oklab, var(--color-ink) 80%, transparent);
+  }
+
+  .markdown-excerpt-command::before {
+    content: '# Install';
+  }
+
+  .markdown-excerpt-command::after {
+    content: 'The `rusu` command is one binary per machine. It needs `git`, `curl` and `tar`.';
+  }
+
+  .markdown-excerpt-project::before {
+    content: '## Put Rusu in a project';
+  }
+
+  .markdown-excerpt-project::after {
+    content: 'In the top folder of a project’s git repository, `rusu init` places the newest version of the engine and the prompts of the library, and records the version. `rusu upgrade` brings the project to a newer version later.';
+  }
+
+  @media (width >= 64rem) {
+    .markdown-excerpt {
+      font-size: 16px;
+      line-height: 30px;
+    }
+  }
+}

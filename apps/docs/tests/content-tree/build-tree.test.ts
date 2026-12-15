@@ -3,11 +3,12 @@ import { describe, expect, test } from 'bun:test';
 import { buildTree, neighboursOf, outlineOf, outlinesOf } from '@/content-tree/build-tree';
 
 const FILES = [
-  { path: '02-reference/index.md', source: '# Reference\n\nEvery command.\n' },
-  { path: 'index.md', source: '# Field guide\n\nWelcome.\n' },
-  { path: '02-reference/02-upgrade.md', source: '# Upgrade\n' },
-  { path: '01-install.md', source: '# Install\n\n## Steps\n\nRun it.\n' },
-  { path: '02-reference/01-init.md', source: '# Init\n' },
+  { path: '01-for-agents/02-reference/index.md', source: '# Reference\n\nEvery command.\n' },
+  { path: 'index.md', source: '# Home\n' },
+  { path: '01-for-agents/index.md', source: '# Field guide\n\nWelcome.\n' },
+  { path: '01-for-agents/02-reference/02-upgrade.md', source: '# Upgrade\n' },
+  { path: '01-for-agents/01-install.md', source: '# Install\n\n## Steps\n\nRun it.\n' },
+  { path: '01-for-agents/02-reference/01-init.md', source: '# Init\n' },
   { path: 'notes.txt', source: 'not a page' },
 ];
 
@@ -17,15 +18,16 @@ describe('buildTree', () => {
 
     expect(tree.pages.map(page => page.route)).toEqual([
       '/',
-      '/install',
-      '/reference',
-      '/reference/init',
-      '/reference/upgrade',
+      '/for-agents',
+      '/for-agents/install',
+      '/for-agents/reference',
+      '/for-agents/reference/init',
+      '/for-agents/reference/upgrade',
     ]);
   });
 
   test('takes the title from the first line and leaves it out of the body', () => {
-    const install = buildTree(FILES).byRoute.get('/install');
+    const install = buildTree(FILES).byRoute.get('/for-agents/install');
 
     expect(install?.title).toBe('Install');
     expect(install?.body).toBe('## Steps\n\nRun it.');
@@ -35,35 +37,47 @@ describe('buildTree', () => {
   test('links each page to its parent and its children', () => {
     const tree = buildTree(FILES);
 
-    expect(tree.byRoute.get('/reference/init')?.parent).toEqual({ title: 'Reference', route: '/reference' });
-    expect(tree.byRoute.get('/install')?.parent).toEqual({ title: 'Field guide', route: '/' });
-    expect(tree.root.parent).toBeNull();
-    expect(outlineOf(tree.root)).toEqual({
-      title: 'Field guide',
-      route: '/',
-      children: [
-        { title: 'Install', route: '/install', children: [] },
-        {
-          title: 'Reference',
-          route: '/reference',
-          children: [
-            { title: 'Init', route: '/reference/init', children: [] },
-            { title: 'Upgrade', route: '/reference/upgrade', children: [] },
-          ],
-        },
-      ],
+    expect(tree.byRoute.get('/for-agents/reference/init')?.parent).toEqual({
+      title: 'Reference',
+      route: '/for-agents/reference',
     });
+    expect(tree.byRoute.get('/for-agents')?.parent).toEqual({ title: 'Home', route: '/' });
+    expect(tree.root.parent).toBeNull();
+    expect(tree.root.children.map(outlineOf)).toEqual([
+      {
+        title: 'Field guide',
+        route: '/for-agents',
+        children: [
+          { title: 'Install', route: '/for-agents/install', children: [] },
+          {
+            title: 'Reference',
+            route: '/for-agents/reference',
+            children: [
+              { title: 'Init', route: '/for-agents/reference/init', children: [] },
+              { title: 'Upgrade', route: '/for-agents/reference/upgrade', children: [] },
+            ],
+          },
+        ],
+      },
+    ]);
   });
 
   test('orders a page numbered ten after a page numbered two', () => {
     const files = [
       { path: 'index.md', source: '# Home\n' },
-      { path: '10-last.md', source: '# Last\n' },
-      { path: '2-second.md', source: '# Second\n' },
-      { path: '01-first.md', source: '# First\n' },
+      { path: 'for-agents/index.md', source: '# Top\n' },
+      { path: 'for-agents/10-last.md', source: '# Last\n' },
+      { path: 'for-agents/2-second.md', source: '# Second\n' },
+      { path: 'for-agents/01-first.md', source: '# First\n' },
     ];
 
-    expect(buildTree(files).pages.map(page => page.route)).toEqual(['/', '/first', '/second', '/last']);
+    expect(buildTree(files).pages.map(page => page.route)).toEqual([
+      '/',
+      '/for-agents',
+      '/for-agents/first',
+      '/for-agents/second',
+      '/for-agents/last',
+    ]);
   });
 
   test('reads a file saved with a byte-order mark and Windows line ends', () => {
@@ -85,10 +99,10 @@ describe('buildTree', () => {
   test('refuses a page whose folder has no index', () => {
     const files = [
       { path: 'index.md', source: '# Home\n' },
-      { path: 'reference/init.md', source: '# Init\n' },
+      { path: 'for-agents/init.md', source: '# Init\n' },
     ];
 
-    expect(() => buildTree(files)).toThrow('/reference/init');
+    expect(() => buildTree(files)).toThrow('/for-agents/init');
   });
 
   test('refuses a page without a title for humans too', () => {
@@ -109,56 +123,67 @@ describe('buildTree', () => {
 
     expect(() => buildTree(files)).toThrow('/install');
   });
+
+  test('refuses a page that stands in no part', () => {
+    const files = [
+      { path: 'index.md', source: '# Home\n' },
+      { path: '01-install.md', source: '# Install\n' },
+    ];
+
+    expect(() => buildTree(files)).toThrow('/install');
+  });
+
+  test('refuses a page whose name only starts with the name of a part', () => {
+    const files = [
+      { path: 'index.md', source: '# Home\n' },
+      { path: '01-for-humans-and-agents.md', source: '# Workshop\n' },
+    ];
+
+    expect(() => buildTree(files)).toThrow('/for-humans-and-agents');
+  });
 });
 
 const PARTED_FILES = [
-  { path: 'index.md', source: '# Field guide\n' },
-  { path: '01-install.md', source: '# Install\n' },
-  { path: '02-reference/index.md', source: '# Reference\n' },
-  { path: '02-reference/01-init.md', source: '# Init\n' },
+  { path: 'index.md', source: '# Home\n' },
+  { path: '01-for-agents/index.md', source: '# Field guide\n' },
+  { path: '01-for-agents/01-install.md', source: '# Install\n' },
+  { path: '01-for-agents/02-reference/index.md', source: '# Reference\n' },
+  { path: '01-for-agents/02-reference/01-init.md', source: '# Init\n' },
   { path: '80-for-humans/index.md', source: '# How Rusu works\n' },
   { path: '80-for-humans/01-planning/index.md', source: '# Planning\n' },
   { path: '80-for-humans/01-planning/01-session.md', source: '# Session\n' },
   { path: '80-for-humans/02-installation.md', source: '# Installation\n' },
-  { path: '90-changelog.md', source: '# Changelog\n' },
+  { path: '01-for-agents/90-changelog.md', source: '# Changelog\n' },
 ];
 
 const routesOf = (refs: Array<{ route: string } | null>) => refs.map(ref => ref?.route ?? null);
 
 describe('the parts of the docs', () => {
-  test('puts the pages at /for-humans and under it in the part for humans, and every other page in the part for agents', () => {
+  test('puts each page in the part its address starts with, and the first page in none', () => {
     const tree = buildTree(PARTED_FILES);
 
     expect(tree.pages.map(page => [page.route, page.part])).toEqual([
-      ['/', 'for-agents'],
-      ['/install', 'for-agents'],
-      ['/reference', 'for-agents'],
-      ['/reference/init', 'for-agents'],
+      ['/', null],
+      ['/for-agents', 'for-agents'],
+      ['/for-agents/install', 'for-agents'],
+      ['/for-agents/reference', 'for-agents'],
+      ['/for-agents/reference/init', 'for-agents'],
+      ['/for-agents/changelog', 'for-agents'],
       ['/for-humans', 'for-humans'],
       ['/for-humans/planning', 'for-humans'],
       ['/for-humans/planning/session', 'for-humans'],
       ['/for-humans/installation', 'for-humans'],
-      ['/changelog', 'for-agents'],
     ]);
-  });
-
-  test('keeps a page for agents whose name only starts with the name of a part', () => {
-    const tree = buildTree([
-      { path: 'index.md', source: '# Home\n' },
-      { path: '01-for-humans-and-agents.md', source: '# Workshop\n' },
-    ]);
-
-    expect(tree.byRoute.get('/for-humans-and-agents')?.part).toBe('for-agents');
   });
 
   test('never leads from a page for agents to one for humans', () => {
     const tree = buildTree(PARTED_FILES);
-    const lastBefore = tree.byRoute.get('/reference/init');
-    const firstAfter = tree.byRoute.get('/changelog');
-    if (!lastBefore || !firstAfter) throw new Error('missing page');
+    const top = tree.byRoute.get('/for-agents');
+    const last = tree.byRoute.get('/for-agents/changelog');
+    if (!top || !last) throw new Error('missing page');
 
-    expect(routesOf(Object.values(neighboursOf(tree, lastBefore)))).toEqual(['/reference', '/changelog']);
-    expect(routesOf(Object.values(neighboursOf(tree, firstAfter)))).toEqual(['/reference/init', null]);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/for-agents/install']);
+    expect(routesOf(Object.values(neighboursOf(tree, last)))).toEqual(['/for-agents/reference/init', null]);
   });
 
   test('never leads from the first page for humans back to one for agents', () => {
@@ -191,14 +216,14 @@ describe('the parts of the docs', () => {
   test('outlines each part as its top page followed by the children of that page', () => {
     expect(outlinesOf(buildTree(PARTED_FILES))).toEqual({
       'for-agents': [
-        { title: 'Field guide', route: '/', children: [] },
-        { title: 'Install', route: '/install', children: [] },
+        { title: 'Field guide', route: '/for-agents', children: [] },
+        { title: 'Install', route: '/for-agents/install', children: [] },
         {
           title: 'Reference',
-          route: '/reference',
-          children: [{ title: 'Init', route: '/reference/init', children: [] }],
+          route: '/for-agents/reference',
+          children: [{ title: 'Init', route: '/for-agents/reference/init', children: [] }],
         },
-        { title: 'Changelog', route: '/changelog', children: [] },
+        { title: 'Changelog', route: '/for-agents/changelog', children: [] },
       ],
       'for-humans': [
         { title: 'How Rusu works', route: '/for-humans', children: [] },

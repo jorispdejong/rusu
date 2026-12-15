@@ -8,7 +8,7 @@ export type PageRef = { title: string; route: string };
 
 export type DocPage = PageRef & {
   slugs: string[];
-  part: Part;
+  part: Part | null;
   source: string;
   body: string;
   parent: PageRef | null;
