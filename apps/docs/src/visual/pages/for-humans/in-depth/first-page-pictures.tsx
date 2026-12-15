@@ -4,7 +4,7 @@ import { Mark } from '@/figure/acts/flip';
 
 import { AroundFaintRusu, AroundLitRusu } from './map/around-project';
 import { FaintOutside, LitOutside, MapAgent, Pointer, Tail } from './map/shapes';
-import { HOLDS, INSTALLATION, MAINTAINING, ROOT, USING } from './routes';
+import { ADD_TO_PROJECT, HOLDS, INSTALLATION, MAINTAINING, ROOT, USING } from './routes';
 
 const LIBRARY = { x: 227, y: 18, width: 72, height: 44 };
 const SOURCE = { x: 227, y: 108, width: 72, height: 44 };
@@ -72,7 +72,13 @@ export const FIRST_PAGE_PICTURES: Record<string, ReactNode> = {
     <AroundFaintRusu>
       <FaintOutside {...LIBRARY} />
       <LitOutside {...SOURCE} owner='engine' name='Rusu' />
-      <Pointer path='M224 130 H200 m5 -4.5 l-5 4.5 l5 4.5' owner='engine' />
     </AroundFaintRusu>
+  ),
+  [ADD_TO_PROJECT]: (
+    <AroundLitRusu>
+      <FaintOutside {...LIBRARY} />
+      <LitOutside {...SOURCE} owner='engine' name='Rusu' />
+      <Pointer path='M224 130 H200 m5 -4.5 l-5 4.5 l5 4.5' owner='engine' />
+    </AroundLitRusu>
   ),
 };

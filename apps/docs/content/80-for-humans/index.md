@@ -13,4 +13,5 @@ A project starts empty. Rusu adds `_rusu/`, with `AGENTS.md` at the root of the 
 - [Maintaining it](/for-humans/maintaining-it): what an agent writes, and how it stays true.
 - [A session](/for-humans/a-session): one agent using and maintaining the project in one run, from start to end.
 - [The library](/for-humans/library): conventions a project can take.
-- [Installation](/for-humans/installation): how Rusu comes into a project, and how a newer version does.
+- [Installation](/for-humans/installation): the `rusu` command on a machine, and how a newer version of the engine comes in.
+- [Add to project](/for-humans/add-to-project): what Rusu adds to a project, and how it gets there.

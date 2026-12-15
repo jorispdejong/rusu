@@ -13,6 +13,7 @@ describe('tabLabelOf', () => {
       'Session',
       'Library',
       'Installation',
+      'Add to project',
     ]);
   });
 

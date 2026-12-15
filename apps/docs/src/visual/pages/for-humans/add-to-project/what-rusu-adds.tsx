@@ -1,4 +1,3 @@
-import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { Place } from '@/figure/drawings/place';
 import { PlanTree } from '@/figure/drawings/plan-tree';
@@ -16,13 +15,12 @@ import { type OutlineOwner, OwnerOutline } from '@/visual/pages/for-humans/owner
 import { type Box, type Row, openPlan } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
-  'What an install adds. It starts with an empty project on a machine. First the machine gets the rusu command, one for all the projects on it. Then the project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the hooks, the prompts and the record. The project instructions say how this project wants its work done, with PROJECT.md and the conventions. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';
+  'What Rusu adds. It starts with an empty project. The project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the hooks, the prompts and the record. The project instructions say how this project wants its work done, with PROJECT.md and the conventions. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';
 
-const SUMMARY = 'a machine gets the rusu command, and a project gets four components';
+const SUMMARY = 'a project gets four components';
 
 const STEPS: FigureStep[] = [
   { text: 'a project, without Rusu' },
-  { text: 'the machine gets the rusu command, one for all its projects' },
   { text: 'the engine, the same in every project' },
   { text: 'the project instructions, how this project wants its work done' },
   { text: 'the user instructions, for one user and kept out of git' },
@@ -30,10 +28,8 @@ const STEPS: FigureStep[] = [
 ];
 
 const PROJECT_STEP = 1;
-const MACHINE_STEP = 2;
 const REST_EVERY_MS = 2200;
 const BAND_CORNER = 14;
-const COMMAND = 'rusu';
 
 type BandId = 'engine' | 'project' | 'user' | 'plans';
 
@@ -49,7 +45,7 @@ type Band = {
 const BANDS: Band[] = [
   {
     id: 'engine',
-    step: 3,
+    step: 2,
     label: 'Rusu engine',
     outline: 'engine',
     note: 'the same in every project',
@@ -63,7 +59,7 @@ const BANDS: Band[] = [
   },
   {
     id: 'project',
-    step: 4,
+    step: 3,
     label: 'project instructions',
     outline: 'project',
     note: 'how this project wants its work done',
@@ -74,7 +70,7 @@ const BANDS: Band[] = [
   },
   {
     id: 'user',
-    step: 5,
+    step: 4,
     label: 'user instructions',
     outline: 'user',
     note: 'for one user, kept out of git',
@@ -82,7 +78,7 @@ const BANDS: Band[] = [
   },
   {
     id: 'plans',
-    step: 6,
+    step: 5,
     label: 'plan folders',
     outline: 'plans',
     note: 'one root plan, nothing under it yet',
@@ -98,13 +94,12 @@ type Layout = {
   project: Box;
   bands: Record<BandId, BandLayout>;
   root: Point;
-  machine: { place: Box; chip: Point; note: Point };
   pools: PoolSpot[];
 };
 
 const WIDE: Layout = {
   width: 940,
-  height: 480,
+  height: 400,
   project: { x: 20, y: 14, width: 900, height: 372 },
   bands: {
     plans: { box: { x: 44, y: 72, width: 560, height: 58 }, blocks: [], note: { x: 632, y: 106 } },
@@ -134,21 +129,16 @@ const WIDE: Layout = {
     },
   },
   root: { x: 324, y: 86 },
-  machine: {
-    place: { x: 20, y: 402, width: 900, height: 62 },
-    chip: { x: 180, y: 411 },
-    note: { x: 632, y: 436 },
-  },
   pools: [
     { at: { x: 320, y: 200 }, r: 280, colour: 'mint' },
     { at: { x: 760, y: 240 }, r: 220, colour: 'cyan' },
-    { at: { x: 240, y: 440 }, r: 160, colour: 'blue' },
+    { at: { x: 240, y: 360 }, r: 160, colour: 'blue' },
   ],
 };
 
 const TALL: Layout = {
   width: 360,
-  height: 686,
+  height: 560,
   project: { x: 6, y: 6, width: 348, height: 548 },
   bands: {
     plans: { box: { x: 20, y: 66, width: 320, height: 58 }, blocks: [], note: { x: 38, y: 146 } },
@@ -178,15 +168,10 @@ const TALL: Layout = {
     },
   },
   root: { x: 180, y: 80 },
-  machine: {
-    place: { x: 6, y: 570, width: 348, height: 106 },
-    chip: { x: 166, y: 579 },
-    note: { x: 30, y: 648 },
-  },
   pools: [
     { at: { x: 180, y: 260 }, r: 280, colour: 'mint' },
     { at: { x: 180, y: 460 }, r: 200, colour: 'cyan' },
-    { at: { x: 180, y: 630 }, r: 150, colour: 'blue' },
+    { at: { x: 180, y: 510 }, r: 150, colour: 'blue' },
   ],
 };
 
@@ -212,41 +197,24 @@ const Component = ({ band, layout }: { band: Band; layout: BandLayout }) => (
   </Added>
 );
 
-const drawingOf = (layout: Layout) => {
-  const { machine } = layout;
-  const chip = commandChipBox(machine.chip, COMMAND);
-
-  return (
-    <>
-      <Pools pools={layout.pools} />
-      <Place {...layout.project} name='project' delay={100} steps={[PROJECT_STEP]} />
-      <Place {...machine.place} name='your machine' isOutside delay={250} steps={[PROJECT_STEP]} />
-      <Added step={MACHINE_STEP} box={chip} corner={chip.height / 2}>
-        <CommandChip {...machine.chip} command={COMMAND} delay={200} steps={[MACHINE_STEP]} />
-      </Added>
-      <Part steps={[MACHINE_STEP]}>
-        <FigureText {...machine.note} kind='note' delay={500}>
-          one for all the projects on it
-        </FigureText>
-      </Part>
-      {BANDS.map(band => (
-        <Component key={band.id} band={band} layout={layout.bands[band.id]} />
+const drawingOf = (layout: Layout) => (
+  <>
+    <Pools pools={layout.pools} />
+    <Place {...layout.project} name='project' delay={100} steps={[PROJECT_STEP]} />
+    {BANDS.map(band => (
+      <Component key={band.id} band={band} layout={layout.bands[band.id]} />
+    ))}
+    <PlanTree plans={[openPlan('root', 'README', layout.root)]} delay={350} steps={[BANDS.at(-1)!.step]} />
+    <RestCycle
+      everyMs={REST_EVERY_MS}
+      items={BANDS.map(band => (
+        <ReadSweep key={band.id} {...layout.bands[band.id].box} corner={BAND_CORNER} delay={300} />
       ))}
-      <PlanTree plans={[openPlan('root', 'README', layout.root)]} delay={350} steps={[BANDS.at(-1)!.step]} />
-      <RestCycle
-        everyMs={REST_EVERY_MS}
-        items={[
-          <ReadSweep key='command' {...chip} corner={chip.height / 2} delay={300} />,
-          ...BANDS.map(band => (
-            <ReadSweep key={band.id} {...layout.bands[band.id].box} corner={BAND_CORNER} delay={300} />
-          )),
-        ]}
-      />
-    </>
-  );
-};
+    />
+  </>
+);
 
-export const WhatAnInstallAdds = () => (
+export const WhatRusuAdds = () => (
   <Figure
     label={LABEL}
     summary={SUMMARY}

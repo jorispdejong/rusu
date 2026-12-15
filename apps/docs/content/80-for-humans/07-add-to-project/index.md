@@ -1,10 +1,9 @@
-# Install
+# Add to project
 
-A project runs on Rusu once it holds four components, and once the machine it stands on has the `rusu` command. This page shows what has to be added. How each part is added depends on where the project stands today, and has a page per case.
+A project runs on Rusu once it holds four components. This page shows what has to be added. It takes the `rusu` command, which [Installation](/for-humans/installation) puts on the machine. How each part is added depends on where the project stands today, and has a page per case.
 
-## What an install adds
+## What Rusu adds
 
-- **The `rusu` command** stands on the machine, outside every project. One serves all the projects on that machine.
 - **The engine** is the same in every project: the front door `AGENTS.md`, the manuals, the hooks, the prompts, and the record, `_rusu/rusu.toml`, which names the version.
 - **The project instructions** say how this project wants its work done. They are `PROJECT.md`, and the conventions its stack needs.
 - **The user instructions** hold what is true for one user, in `USER.md`. Git ignores them, so each user has their own.
@@ -24,5 +23,5 @@ Inside `_rusu/` nothing can be in the way, because only Rusu writes there. The s
 
 ## In depth
 
-- [New project](/for-humans/installation/install/new-project): setting up a project with Rusu from its first day.
-- [Existing project](/for-humans/installation/install/existing-project): adding Rusu to code that is already there, which is skipped for now.
+- [New project](/for-humans/add-to-project/new-project): setting up a project with Rusu from its first day.
+- [Existing project](/for-humans/add-to-project/existing-project): adding Rusu to code that is already there, which is skipped for now.

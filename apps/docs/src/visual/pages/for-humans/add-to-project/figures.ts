@@ -1,9 +1,9 @@
 import type { PageFigures } from '@/visual/registry';
 
 import { EveryFile } from './every-file';
-import { WhatAnInstallAdds } from './what-rusu-adds';
+import { WhatRusuAdds } from './what-rusu-adds';
 
-export const INSTALL_PAGE_FIGURES: PageFigures = [
-  { heading: 'what-an-install-adds', figure: WhatAnInstallAdds },
+export const ADD_TO_PROJECT_PAGE_FIGURES: PageFigures = [
+  { heading: 'what-rusu-adds', figure: WhatRusuAdds },
   { heading: 'every-file', figure: EveryFile },
 ];
