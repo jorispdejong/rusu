@@ -31,7 +31,7 @@ type Scene = {
 type ProjectTale = { name: string; own: string[]; appears: number; edits?: number };
 
 const LABEL =
-  'The same in every project. One project holds the Rusu engine: the front door, the manuals and the hooks. Another project holds the same engine. Each project adds its own instructions on top, and those differ. The first holds PROJECT.md with conventions on design and testing. The second holds PROJECT.md with conventions on data and releases. The second project edits its copy of the manuals. A new version of the engine comes out. Each project takes it in, and the engine of both is the new version. The instructions each project wrote itself stay as they are, and so do the edited manuals.';
+  'The same in every project. One project holds the Rusu engine: the front door, the manuals and the git hook. Another project holds the same engine. Each project adds its own instructions on top, and those differ. The first holds PROJECT.md with conventions on design and testing. The second holds PROJECT.md with conventions on data and releases. The second project edits its copy of the manuals. A new version of the engine comes out. Each project takes it in, and the engine of both is the new version. The instructions each project wrote itself stay as they are, and so do the edited manuals.';
 
 const SUMMARY =
   'every project holds the same engine, adds its own instructions on top, may edit its copy of the engine, and takes in a new version without losing either';
@@ -52,7 +52,7 @@ const EDIT_STEP = 4;
 const RELEASE_STEP = 5;
 const UPGRADE_STEP = 6;
 
-const ENGINE_PARTS = ['front door', 'manuals', 'hooks'];
+const ENGINE_PARTS = ['front door', 'manuals', 'git hook'];
 const OLD_VERSION = 'version 1';
 const NEW_VERSION = 'version 2';
 const EDITED = 'edited';

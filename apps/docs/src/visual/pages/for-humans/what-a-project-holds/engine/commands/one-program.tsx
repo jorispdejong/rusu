@@ -35,13 +35,13 @@ type Scene = {
 type Group = { name: string; command: string };
 
 const LABEL =
-  'One program outside every project. The rusu program is installed once on a machine, outside every project. Its commands work on the project, on the plans, on the git hooks, on the library, and on the program itself: rusu upgrade, rusu coverage add, rusu hooks install, rusu library list and rusu self update. A project holds the manuals of the engine, and the manuals name the commands. Another project calls the same program, and holds no copy of it. Agent a7f2 runs rusu coverage add in the first project. Agent 3c9e runs rusu hooks install in the other project, at the same time. Then rusu self update replaces the program with its newest release, and every project uses the new version at once.';
+  'One program outside every project. The rusu program is installed once on a machine, outside every project. Its commands work on the project, on the plans, on the git hook, on the library, and on the program itself: rusu upgrade, rusu coverage add, rusu hooks install, rusu library list and rusu self update. A project holds the manuals of the engine, and the manuals name the commands. Another project calls the same program, and holds no copy of it. Agent a7f2 runs rusu coverage add in the first project. Agent 3c9e runs rusu hooks install in the other project, at the same time. Then rusu self update replaces the program with its newest release, and every project uses the new version at once.';
 
 const SUMMARY = 'every project on a machine calls the one rusu program';
 
 const STEPS: FigureStep[] = [
   { text: 'the rusu program is installed once, outside every project' },
-  { text: 'its commands work on the project, the plans, the git hooks, the library and itself' },
+  { text: 'its commands work on the project, the plans, the git hook, the library and itself' },
   { text: 'a project holds the manuals, and they name the commands' },
   { text: 'another project calls the same program, and holds no copy of it' },
   { agent: 'a7f2', text: 'runs rusu coverage add in the first project' },
@@ -60,7 +60,7 @@ const UPDATE_STEP = 7;
 const GROUPS: Group[] = [
   { name: 'the project', command: 'rusu upgrade' },
   { name: 'the plans', command: 'rusu coverage add' },
-  { name: 'the git hooks', command: 'rusu hooks install' },
+  { name: 'the git hook', command: 'rusu hooks install' },
   { name: 'the library', command: 'rusu library list' },
   { name: 'itself', command: 'rusu self update' },
 ];

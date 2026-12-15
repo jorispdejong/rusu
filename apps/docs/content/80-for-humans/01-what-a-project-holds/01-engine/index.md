@@ -9,7 +9,7 @@ The engine has four parts.
 - **The front door**, `AGENTS.md`, stands at the root of the project. Every agent enters by it.
 - **The manuals** stand inside `_rusu/`. They say how to work: recursive planning, self-maintenance, writing an instruction, writing `PROJECT.md`, a new convention and upgrading.
 - **The `rusu` commands** stand outside the project. They do the mechanical work that a manual names.
-- **The hooks** each run a command at a set moment, without an agent deciding to. Two stand at the root of the project and run at the start of a session and at every request. Two more run before and after a commit.
+- **The git hook** runs after every commit, without an agent deciding to. It checks the plans against the code.
 
 ## The same in every project
 
@@ -18,5 +18,5 @@ Every project holds the same engine. A project adds its own instructions on top,
 ## In depth
 
 - [The manuals](/for-humans/what-a-project-holds/engine/manuals): how the manuals lead from one to the next, each opened when it is needed.
-- [The hooks](/for-humans/what-a-project-holds/engine/hooks): what runs at a set moment, without an agent deciding to.
+- [The git hook](/for-humans/what-a-project-holds/engine/hooks): what runs after every commit, without an agent deciding to.
 - [The commands](/for-humans/what-a-project-holds/engine/commands): the mechanical work a manual names.

@@ -21,7 +21,7 @@ type Scene = {
   height: number;
   project: Box;
   door: { outline: Box; card: Point };
-  hooks: { outline: Box; rows: Row[]; toDoor: Bend };
+  hook: { outline: Box; row: Row };
   folder: Box;
   manuals: { outline: Box; rows: Row[]; toCommands: Bend };
   commands: { place: Box; chips: Point[] };
@@ -29,18 +29,16 @@ type Scene = {
 };
 
 const LABEL =
-  'What the engine holds. A project holds the folder _rusu/. The Rusu engine has four parts. The front door, AGENTS.md, stands at the root of the project. The manuals stand inside _rusu/, and say how to work: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention and upgrading. The rusu commands stand outside the project, and do the mechanical work a manual names. The hooks run at a set moment. Two stand at the root of the project and run at the start of a session and at every request. Two more run before and after a commit. Agent a7f2 arrives. The hook at the start of the session makes sure it enters by the front door. It opens the manual its work needs, and runs the command that manual names.';
+  'What the engine holds. A project holds the folder _rusu/. The Rusu engine has four parts. The front door, AGENTS.md, stands at the root of the project. The manuals stand inside _rusu/, and say how to work: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention and upgrading. The rusu commands stand outside the project, and do the mechanical work a manual names. The git hook runs after every commit, without an agent deciding to. Agent a7f2 arrives and enters by the front door. It opens the manual its work needs, and runs the command that manual names.';
 
-const SUMMARY = 'the engine is the front door, the manuals, the rusu commands and the hooks';
+const SUMMARY = 'the engine is the front door, the manuals, the rusu commands and the git hook';
 
 const STEPS: FigureStep[] = [
   { text: 'a project, with _rusu/ inside it and the front door, AGENTS.md, beside it' },
   { text: 'the manuals stand inside _rusu/, and say how to work' },
   { text: 'the rusu commands stand outside the project, and do the mechanical work a manual names' },
-  {
-    text: 'the hooks run at a set moment: two in a session lead every agent to the front door, and two run at a commit',
-  },
-  { agent: 'a7f2', text: 'arrives, and the hook at the start of its session leads it to the front door' },
+  { text: 'the git hook runs after every commit, without an agent deciding to' },
+  { agent: 'a7f2', text: 'arrives, and enters by the front door' },
   { agent: 'a7f2', text: 'opens the manual its work needs' },
   { agent: 'a7f2', text: 'runs the command that the manual names' },
 ];
@@ -48,7 +46,7 @@ const STEPS: FigureStep[] = [
 const PROJECT_STEP = 1;
 const MANUALS_STEP = 2;
 const COMMANDS_STEP = 3;
-const HOOKS_STEP = 4;
+const HOOK_STEP = 4;
 
 const READER = 'reader';
 const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
@@ -66,7 +64,7 @@ const MANUALS = [
   'a new convention',
   'upgrading',
 ];
-const HOOKS = ['session start', 'every request', 'before a commit', 'after a commit'];
+const HOOK = 'after a commit';
 const COMMANDS = ['rusu coverage', 'rusu drift', 'rusu upgrade'];
 
 const OUTLINE_CORNER = 14;
@@ -79,16 +77,7 @@ const WIDE: Scene = {
   height: 400,
   project: { x: 20, y: 14, width: 640, height: 372 },
   door: { outline: { x: 40, y: 70, width: 148, height: 68 }, card: { x: 52, y: 82 } },
-  hooks: {
-    outline: { x: 40, y: 180, width: 170, height: 188 },
-    rows: [
-      { x: 48, y: 192, width: 154 },
-      { x: 48, y: 236, width: 154 },
-      { x: 48, y: 280, width: 154 },
-      { x: 48, y: 324, width: 154 },
-    ],
-    toDoor: { from: { x: 150, y: 180 }, to: { x: 150, y: 138 }, via: { x: 150, y: 159 } },
-  },
+  hook: { outline: { x: 40, y: 280, width: 170, height: 60 }, row: { x: 48, y: 292, width: 154 } },
   folder: { x: 230, y: 70, width: 410, height: 270 },
   manuals: {
     outline: { x: 250, y: 170, width: 370, height: 150 },
@@ -121,46 +110,37 @@ const WIDE: Scene = {
 
 const TALL: Scene = {
   width: 360,
-  height: 840,
-  project: { x: 6, y: 6, width: 348, height: 620 },
+  height: 770,
+  project: { x: 6, y: 6, width: 348, height: 550 },
   door: { outline: { x: 20, y: 60, width: 148, height: 68 }, card: { x: 32, y: 72 } },
-  hooks: {
-    outline: { x: 196, y: 60, width: 150, height: 188 },
-    rows: [
-      { x: 204, y: 72, width: 134 },
-      { x: 204, y: 116, width: 134 },
-      { x: 204, y: 160, width: 134 },
-      { x: 204, y: 204, width: 134 },
-    ],
-    toDoor: { from: { x: 196, y: 94 }, to: { x: 168, y: 94 }, via: { x: 182, y: 94 } },
-  },
-  folder: { x: 14, y: 262, width: 332, height: 350 },
+  hook: { outline: { x: 196, y: 60, width: 150, height: 68 }, row: { x: 204, y: 76, width: 134 } },
+  folder: { x: 14, y: 192, width: 332, height: 350 },
   manuals: {
-    outline: { x: 26, y: 324, width: 308, height: 274 },
+    outline: { x: 26, y: 254, width: 308, height: 274 },
     rows: [
-      { x: 34, y: 338, width: 292 },
-      { x: 34, y: 380, width: 292 },
-      { x: 34, y: 422, width: 292 },
-      { x: 34, y: 464, width: 292 },
-      { x: 34, y: 506, width: 292 },
-      { x: 34, y: 548, width: 292 },
+      { x: 34, y: 268, width: 292 },
+      { x: 34, y: 310, width: 292 },
+      { x: 34, y: 352, width: 292 },
+      { x: 34, y: 394, width: 292 },
+      { x: 34, y: 436, width: 292 },
+      { x: 34, y: 478, width: 292 },
     ],
-    toCommands: { from: { x: 180, y: 598 }, to: { x: 180, y: 638 }, via: { x: 180, y: 618 } },
+    toCommands: { from: { x: 180, y: 528 }, to: { x: 180, y: 568 }, via: { x: 180, y: 548 } },
   },
   commands: {
-    place: { x: 6, y: 638, width: 348, height: 192 },
+    place: { x: 6, y: 568, width: 348, height: 192 },
     chips: [
-      { x: 24, y: 684 },
-      { x: 24, y: 730 },
-      { x: 24, y: 776 },
+      { x: 24, y: 614 },
+      { x: 24, y: 660 },
+      { x: 24, y: 706 },
     ],
   },
   reader: {
     from: { x: -40, y: 146 },
     door: { to: { x: 60, y: 146 }, tag: 'right' },
-    manual: { to: { x: 180, y: 306 }, tag: 'right' },
-    command: { to: { x: 270, y: 704 }, tag: 'right' },
-    exit: { x: 400, y: 822 },
+    manual: { to: { x: 180, y: 236 }, tag: 'right' },
+    command: { to: { x: 270, y: 634 }, tag: 'right' },
+    exit: { x: 400, y: 752 },
   },
 };
 
@@ -171,7 +151,7 @@ const readerRoute = (scene: Scene): Route => ({
 });
 
 const drawingOf = (scene: Scene) => {
-  const { door, hooks, manuals, commands } = scene;
+  const { door, hook, manuals, commands } = scene;
 
   return (
     <>
@@ -208,24 +188,12 @@ const drawingOf = (scene: Scene) => {
         />
       ))}
       <Flow {...manuals.toCommands} owner='engine' delay={500} steps={[COMMANDS_STEP]} />
-      <Added step={HOOKS_STEP} box={hooks.outline} corner={OUTLINE_CORNER}>
-        <OwnerOutline {...hooks.outline} owner='engine' label='hooks' steps={[HOOKS_STEP]} />
-        {HOOKS.map((name, index) => (
-          <Block
-            key={name}
-            {...hooks.rows[index]!}
-            name={name}
-            nameKind='thing'
-            owner='engine'
-            delay={150 + index * 150}
-            steps={[HOOKS_STEP]}
-          />
-        ))}
+      <Added step={HOOK_STEP} box={hook.outline} corner={OUTLINE_CORNER}>
+        <OwnerOutline {...hook.outline} owner='engine' label='git hook' steps={[HOOK_STEP]} />
+        <Block {...hook.row} name={HOOK} nameKind='thing' owner='engine' delay={150} steps={[HOOK_STEP]} />
       </Added>
-      <Flow {...hooks.toDoor} owner='engine' delay={500} steps={[HOOKS_STEP]} />
       <OnArrival actor={READER} stop={AT_DOOR}>
-        <Flash {...blockBox(hooks.rows[0]!)} corner={BLOCK_CORNER} />
-        <ReadSweep {...cardBox(door.card, DOOR_NAME)} corner={CARD_CORNER} delay={400} />
+        <ReadSweep {...cardBox(door.card, DOOR_NAME)} corner={CARD_CORNER} />
       </OnArrival>
       <OnArrival actor={READER} stop={AT_MANUAL}>
         <ReadSweep {...blockBox(manuals.rows[0]!)} corner={BLOCK_CORNER} />

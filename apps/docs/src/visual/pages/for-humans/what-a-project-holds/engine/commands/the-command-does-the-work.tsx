@@ -159,7 +159,7 @@ const drawingOf = (scene: Scene) => {
         <OwnerOutline {...plans.outline} owner='plans' label='plan folders' delay={500} steps={[PROJECT_STEP]} />
         <FolderRow {...plans.plan} name={PLAN} owner='project' delay={600} steps={[PROJECT_STEP]} />
       </FolderCard>
-      <OwnerOutline {...hooks.outline} owner='engine' label='git hooks' delay={500} steps={[PROJECT_STEP]} />
+      <OwnerOutline {...hooks.outline} owner='engine' label='git hook' delay={500} steps={[PROJECT_STEP]} />
       <Block
         {...hooks.after}
         name='after a commit'

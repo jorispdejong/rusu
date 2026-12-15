@@ -4,7 +4,7 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
-import { Flash, Ping, ReadSweep, WriteMark } from '@/figure/drawings/effects';
+import { Flash, Ping, ReadSweep } from '@/figure/drawings/effects';
 import { FileCard } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
@@ -26,15 +26,15 @@ import { type Box, type Row, blockBox, cardBox, markOf } from '@/visual/pages/fo
 import { type Line, type Scene, TALL, WIDE } from './commit-scene';
 
 const LABEL =
-  'The hooks of a commit. A project holds the code files refunds.ts and rules.ts, and _rusu/ with project.toml, which holds the project’s own rules, and the plan folders. The rusu program stands outside the project and carries two git hooks. The command rusu hooks install writes them into the clone, one before a commit and one after it. A git hook is not committed, so each clone installs it. Agent a7f2 commits refunds.ts. Before the commit lands, the first hook runs rusu hooks format, which runs the rules of project.toml over the file, such as a formatter. It stops the commit if another agent changes the staging while it runs. The commit lands, and a7f2 goes on to rules.ts. After the commit, the second hook runs rusu drift check in the background, and the plans are checked against the code that changed. It never holds the commit up. No agent decides to run either hook.';
+  'After every commit. A project holds the code files refunds.ts and rules.ts, and _rusu/ with the plan folders. The rusu program stands outside the project and carries one git hook, which runs after a commit. The command rusu hooks install writes it into the clone. A git hook is not committed, so each clone installs it. Agent a7f2 commits refunds.ts. The commit lands, and a7f2 goes on to rules.ts. Meanwhile the hook runs rusu drift check in the background, and the plans are checked against the code that changed. It never holds the commit up. No agent decides to run it.';
 
-const SUMMARY = 'a git hook runs before and after every commit, whoever makes it';
+const SUMMARY = 'the git hook runs after every commit, whoever makes it';
 
 const STEPS: FigureStep[] = [
-  { text: 'a project, and the rusu program outside it, which carries two git hooks' },
-  { text: 'rusu hooks install writes them into the clone, where git runs them' },
-  { agent: 'a7f2', text: 'commits refunds.ts, and the first hook runs the project’s rules over it' },
-  { agent: 'a7f2', text: 'goes on, while the second hook runs rusu drift check after the commit' },
+  { text: 'a project, and the rusu program outside it, which carries the git hook' },
+  { text: 'rusu hooks install writes it into the clone, where git runs it' },
+  { agent: 'a7f2', text: 'commits refunds.ts' },
+  { agent: 'a7f2', text: 'goes on, while the hook runs rusu drift check after the commit' },
 ];
 
 const PROJECT_STEP = 1;
@@ -48,20 +48,19 @@ const AT_COMMIT = 0;
 const ONWARD = 1;
 const COMMITTER_STOPS = [ABSENT, ABSENT, AT_COMMIT, ONWARD];
 
-const HOOK_NAMES = ['before a commit', 'after a commit'];
-const MOMENT_LABELS = ['pre-commit', 'commit', 'post-commit'];
-const PRE_MOMENT = 0;
-const LAND_MOMENT = 1;
-const POST_MOMENT = 2;
+const HOOK_NAME = 'after a commit';
+const MOMENT_LABELS = ['commit', 'post-commit'];
+const LAND_MOMENT = 0;
+const POST_MOMENT = 1;
 const REFUNDS = 'refunds.ts';
 const RULES = 'rules.ts';
 const INSTALL = 'rusu hooks install';
-const FORMAT = 'rusu hooks format';
 const DRIFT = 'rusu drift check';
 
 const OUTLINE_CORNER = 14;
 const BLOCK_CORNER = 10;
 const ROW_CORNER = 12;
+const CARD_CORNER = 13;
 const CHIP_CORNER = 20;
 const MOMENT_RING = 12;
 
@@ -81,33 +80,14 @@ const committerRoute = (scene: Scene): Route => ({
 
 const rowBox = (row: Row): Box => ({ ...row, height: ROW_HEIGHT });
 
-interface BeforeCommitProps {
-  scene: Scene;
-}
-
-const BeforeCommit = ({ scene }: BeforeCommitProps) => {
-  const refunds = cardBox(scene.code.refunds, REFUNDS);
-
-  return (
-    <>
-      <Ping {...momentPoint(scene, PRE_MOMENT)} r={MOMENT_RING} />
-      <Flash {...blockBox(scene.hooks.before)} corner={BLOCK_CORNER} />
-      <Flash {...commandChipBox(scene.program.format, FORMAT)} corner={CHIP_CORNER} />
-      <ReadSweep {...rowBox(scene.projectRules)} corner={ROW_CORNER} delay={300} />
-      <WriteMark {...refunds} check={markOf(refunds)} />
-    </>
-  );
-};
-
 interface AfterCommitProps {
   scene: Scene;
 }
 
 const AfterCommit = ({ scene }: AfterCommitProps) => (
   <>
-    <Ping {...momentPoint(scene, LAND_MOMENT)} r={MOMENT_RING} />
-    <Ping {...momentPoint(scene, POST_MOMENT)} r={MOMENT_RING} delay={400} />
-    <Flash {...blockBox(scene.hooks.after)} corner={BLOCK_CORNER} />
+    <Ping {...momentPoint(scene, POST_MOMENT)} r={MOMENT_RING} />
+    <Flash {...blockBox(scene.hook.row)} corner={BLOCK_CORNER} />
     <Flash {...commandChipBox(scene.program.drift, DRIFT)} corner={CHIP_CORNER} />
     <ReadSweep {...rowBox(scene.plans)} corner={ROW_CORNER} delay={300} />
   </>
@@ -131,8 +111,7 @@ const Notes = ({ lines, anchor, delay, step }: NotesProps) => (
 );
 
 const drawingOf = (scene: Scene) => {
-  const { hooks, program, commit } = scene;
-  const installed = [hooks.before, hooks.after];
+  const { hook, program, commit } = scene;
 
   return (
     <>
@@ -141,14 +120,6 @@ const drawingOf = (scene: Scene) => {
       <FileCard {...scene.code.refunds} name={REFUNDS} owner='project' delay={300} steps={[PROJECT_STEP]} />
       <FileCard {...scene.code.rules} name={RULES} owner='project' delay={400} steps={[PROJECT_STEP]} />
       <FolderCard {...scene.folder} name='_rusu/' delay={200} steps={[PROJECT_STEP]}>
-        <FolderRow
-          {...scene.projectRules}
-          name='project.toml'
-          note='the project’s rules'
-          owner='project'
-          delay={450}
-          steps={[PROJECT_STEP]}
-        />
         <FolderRow
           {...scene.plans}
           name='plan folders'
@@ -159,43 +130,36 @@ const drawingOf = (scene: Scene) => {
         />
       </FolderCard>
       <Place {...program.place} name='the rusu program' isOutside steps={[PROJECT_STEP]} />
-      {program.carried.map((row, index) => (
-        <Part key={HOOK_NAMES[index]} steps={[PROJECT_STEP]} until={INSTALL_STEP}>
-          <Block {...row} name={HOOK_NAMES[index]!} nameKind='thing' owner='engine' delay={500 + index * 150} />
-        </Part>
-      ))}
+      <Part steps={[PROJECT_STEP]} until={INSTALL_STEP}>
+        <Block {...program.carried} name={HOOK_NAME} nameKind='thing' owner='engine' delay={500} />
+      </Part>
       <CommandChip {...program.install} command={INSTALL} steps={[INSTALL_STEP]} />
-      <Added step={INSTALL_STEP} box={hooks.outline} corner={OUTLINE_CORNER}>
-        <OwnerOutline {...hooks.outline} owner='engine' label='git hooks' delay={900} steps={[INSTALL_STEP]} />
+      <Added step={INSTALL_STEP} box={hook.outline} corner={OUTLINE_CORNER}>
+        <OwnerOutline {...hook.outline} owner='engine' label='git hook' delay={900} steps={[INSTALL_STEP]} />
       </Added>
-      {installed.map((row, index) => (
-        <Part key={HOOK_NAMES[index]} steps={[INSTALL_STEP]}>
-          <Travel from={program.carried[index]!} to={row} delay={500 + index * 200}>
-            <Block {...row} name={HOOK_NAMES[index]!} nameKind='thing' owner='engine' />
-          </Travel>
-        </Part>
-      ))}
+      <Part steps={[INSTALL_STEP]}>
+        <Travel from={program.carried} to={hook.row} delay={500}>
+          <Block {...hook.row} name={HOOK_NAME} nameKind='thing' owner='engine' />
+        </Travel>
+      </Part>
       <Part steps={[INSTALL_STEP]}>
         <FigureText {...commit.caption} kind='caps' anchor='middle' delay={1200}>
           a commit
         </FigureText>
       </Part>
       <Timeline {...commit} moments={momentsOf(commit.moments)} delay={1200} steps={[INSTALL_STEP]} />
-      {commit.toHooks.map((bend, index) => (
-        <Flow key={index} {...bend} owner='outside' delay={1500 + index * 150} steps={[INSTALL_STEP]} />
-      ))}
+      <Flow {...commit.toHook} owner='outside' delay={1500} steps={[INSTALL_STEP]} />
       <Notes lines={program.installNote} anchor='start' delay={600} step={INSTALL_STEP} />
-      <CommandChip {...program.format} command={FORMAT} delay={200} steps={[COMMIT_STEP]} />
-      <Notes lines={hooks.beforeNote} anchor='middle' delay={700} step={COMMIT_STEP} />
       <CommandChip {...program.drift} command={DRIFT} delay={200} steps={[AFTER_STEP]} />
-      <Notes lines={hooks.afterNote} anchor='middle' delay={700} step={AFTER_STEP} />
+      <Notes lines={hook.note} anchor='middle' delay={700} step={AFTER_STEP} />
       <StepGate from={COMMIT_STEP}>
         <OnArrival
           actor={COMMITTER}
           stop={AT_COMMIT}
           still={<Mark {...markOf(cardBox(scene.code.refunds, REFUNDS))} kind='holds' />}
         >
-          <BeforeCommit scene={scene} />
+          <Ping {...momentPoint(scene, LAND_MOMENT)} r={MOMENT_RING} />
+          <Flash {...cardBox(scene.code.refunds, REFUNDS)} corner={CARD_CORNER} />
         </OnArrival>
       </StepGate>
       <OnArrival actor={COMMITTER} stop={ONWARD}>
@@ -206,7 +170,7 @@ const drawingOf = (scene: Scene) => {
   );
 };
 
-export const CommitHooks = () => (
+export const CommitHook = () => (
   <Figure
     label={LABEL}
     summary={SUMMARY}

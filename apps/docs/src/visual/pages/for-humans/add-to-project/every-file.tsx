@@ -30,31 +30,32 @@ type Layout = {
 };
 
 const LABEL =
-  'Every file. It starts with an empty project. Inside _rusu/ the manuals in docs/ and the prompts are copied, and the record rusu.toml is written last. Four files start blank: plans/README.md, plans/MEMORY.md, PROJECT.md and USER.md, which is not in git. Outside _rusu/ stand seven files. AGENTS.md may hold your own rules. CLAUDE.md is replaced by a copy of AGENTS.md at every session. .claude/settings.json and .codex/hooks.json may hold your own settings and hooks. .gitignore gains two lines. The git hooks pre-commit and post-commit may be your own, and every clone needs them. These seven need care, because a project can already have them.';
+  'Every file. It starts with an empty project. Inside _rusu/ the manuals in docs/ and the prompts are copied, with a .gitignore that keeps USER.md out of git, and the record rusu.toml is written last. Four files start blank: plans/README.md, plans/MEMORY.md, PROJECT.md and USER.md, which is not in git. Outside _rusu/ stand four files. AGENTS.md may hold your own rules. CLAUDE.md holds one line that loads AGENTS.md, and may hold lines of your own. .claude/settings.json turns off the memory of Claude Code, and may hold your own settings. The git hook post-commit may be your own, and every clone needs it. These four need care, because a project can already have them.';
 
-const SUMMARY = 'the files inside _rusu/ are safe to place, and the seven outside it need care';
+const SUMMARY = 'the files inside _rusu/ are safe to place, and the four outside it need care';
 
 const STEPS: FigureStep[] = [
   { text: 'an empty project' },
   { text: 'the manuals and the prompts are copied into _rusu/, with the record' },
   { text: 'the files of the project itself start blank' },
-  { text: 'the front door stands outside _rusu/, with a copy for the tool that reads CLAUDE.md' },
-  { text: 'the hooks of each agent tool stand in the settings of that tool' },
-  { text: 'git gets two ignore lines and two hooks' },
-  { text: 'the seven files outside _rusu/ need care, because a project can already have them' },
+  { text: 'the front door stands outside _rusu/, with one line for the tool that reads CLAUDE.md' },
+  { text: 'a setting turns off the memory of Claude Code, so what an agent learns stays in the project' },
+  { text: 'git gets one hook, which runs after every commit' },
+  { text: 'the four files outside _rusu/ need care, because a project can already have them' },
 ];
 
 const PROJECT_STEP = 1;
 const COPY_STEP = 2;
 const BLANK_STEP = 3;
 const DOOR_STEP = 4;
-const TOOLS_STEP = 5;
+const SETTINGS_STEP = 5;
 const GIT_STEP = 6;
 const CARE_STEP = 7;
 
 const INSIDE: PlacedFile[] = [
   { name: 'docs/', owner: 'engine', note: 'copied, 27 files', step: COPY_STEP },
   { name: 'prompts/', owner: 'engine', note: 'copied', step: COPY_STEP },
+  { name: '.gitignore', owner: 'engine', note: 'keeps USER.md out', step: COPY_STEP },
   { name: 'rusu.toml', owner: 'engine', note: 'written last', step: COPY_STEP },
   { name: 'plans/README.md', owner: 'project', note: 'blank', step: BLANK_STEP },
   { name: 'plans/MEMORY.md', owner: 'project', note: 'blank', step: BLANK_STEP },
@@ -64,11 +65,8 @@ const INSIDE: PlacedFile[] = [
 
 const OUTSIDE: PlacedFile[] = [
   { name: 'AGENTS.md', owner: 'engine', note: 'may hold your own rules', step: DOOR_STEP },
-  { name: 'CLAUDE.md', owner: 'engine', note: 'replaced at every session', step: DOOR_STEP },
-  { name: '.claude/settings.json', owner: 'engine', note: 'may hold your settings', step: TOOLS_STEP },
-  { name: '.codex/hooks.json', owner: 'engine', note: 'may hold your hooks', step: TOOLS_STEP },
-  { name: '.gitignore', owner: 'project', note: 'gains two lines', step: GIT_STEP },
-  { name: '.git/hooks/pre-commit', owner: 'engine', note: 'once in every clone', step: GIT_STEP },
+  { name: 'CLAUDE.md', owner: 'engine', note: 'gains one line', step: DOOR_STEP },
+  { name: '.claude/settings.json', owner: 'engine', note: 'may hold your settings', step: SETTINGS_STEP },
   { name: '.git/hooks/post-commit', owner: 'engine', note: 'once in every clone', step: GIT_STEP },
 ];
 
@@ -77,29 +75,29 @@ const REST_EVERY_MS = 2000;
 
 const WIDE: Layout = {
   width: 940,
-  height: 434,
-  project: { x: 20, y: 14, width: 900, height: 406 },
-  care: { x: 34, y: 66, width: 462, height: 340 },
-  outside: { x: 46, y: 78, width: 438, pitch: 46, note: { x: 240, y: 25 } },
-  folder: { x: 516, y: 40, width: 388, height: 366 },
+  height: 480,
+  project: { x: 20, y: 14, width: 900, height: 452 },
+  care: { x: 34, y: 66, width: 462, height: 264 },
+  outside: { x: 46, y: 82, width: 438, pitch: 64, note: { x: 240, y: 25 } },
+  folder: { x: 516, y: 40, width: 388, height: 412 },
   inside: { x: 530, y: 78, width: 360, pitch: 46, note: { x: 190, y: 25 } },
   pools: [
     { at: { x: 240, y: 230 }, r: 260, colour: 'blue' },
-    { at: { x: 720, y: 230 }, r: 260, colour: 'cyan' },
+    { at: { x: 720, y: 250 }, r: 270, colour: 'cyan' },
   ],
 };
 
 const TALL: Layout = {
   width: 360,
-  height: 946,
-  project: { x: 6, y: 6, width: 348, height: 928 },
-  care: { x: 16, y: 58, width: 328, height: 480 },
+  height: 794,
+  project: { x: 6, y: 6, width: 348, height: 776 },
+  care: { x: 16, y: 58, width: 328, height: 282 },
   outside: { x: 26, y: 70, width: 308, pitch: 66, note: { x: 30, y: 56 } },
-  folder: { x: 16, y: 554, width: 328, height: 366 },
-  inside: { x: 28, y: 592, width: 304, pitch: 46, note: { x: 172, y: 25 } },
+  folder: { x: 16, y: 356, width: 328, height: 412 },
+  inside: { x: 28, y: 394, width: 304, pitch: 46, note: { x: 172, y: 25 } },
   pools: [
-    { at: { x: 180, y: 300 }, r: 260, colour: 'blue' },
-    { at: { x: 180, y: 740 }, r: 240, colour: 'cyan' },
+    { at: { x: 180, y: 200 }, r: 240, colour: 'blue' },
+    { at: { x: 180, y: 560 }, r: 250, colour: 'cyan' },
   ],
 };
 

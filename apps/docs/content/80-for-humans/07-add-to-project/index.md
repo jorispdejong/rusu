@@ -4,7 +4,7 @@ A project runs on Rusu once it holds four components. This page shows what has t
 
 ## What Rusu adds
 
-- **The engine** is the same in every project: the front door `AGENTS.md`, the manuals, the hooks, the prompts, and the record, `_rusu/rusu.toml`, which names the version.
+- **The engine** is the same in every project: the front door `AGENTS.md`, the manuals, the git hook, the prompts, and the record, `_rusu/rusu.toml`, which names the version.
 - **The project instructions** say how this project wants its work done. They are `PROJECT.md`, and the conventions its stack needs.
 - **The user instructions** hold what is true for one user, in `USER.md`. Git ignores them, so each user has their own.
 - **The plan folders** say what each part of the project is, and why. They start as one root plan.
@@ -13,13 +13,12 @@ The engine is the same everywhere, so it can be copied. The other three belong t
 
 ## Every file
 
-Inside `_rusu/` nothing can be in the way, because only Rusu writes there. The seven files outside it are shared with the project and its tools, so a project can already have them.
+Inside `_rusu/` nothing can be in the way, because only Rusu writes there. Its own `.gitignore` keeps `USER.md` and `user/` out of git, so the one of the project stays as it is. The four files outside `_rusu/` are shared with the project and its tools, so a project can already have them.
 
 - **`AGENTS.md`** is the front door. A project may have written its own. When that one stays as it is, no agent is sent to Rusu.
-- **`CLAUDE.md`** is a copy of `AGENTS.md`, for the tool that looks for that name first. A hook makes the copy at the start of every session, so anything else written in it is lost.
-- **`.claude/settings.json`** and **`.codex/hooks.json`** hold the hooks of Rusu for each agent tool, beside settings of the project. Without the hooks, the copy is never made.
-- **`.gitignore`** keeps `_rusu/USER.md` and `_rusu/user/` out of git. Without those lines, the instructions of one user are committed for everyone.
-- **`.git/hooks/pre-commit`** and **`.git/hooks/post-commit`** run the checks of Rusu around a commit. Git never commits them, so each clone installs its own. A project may already have hooks there.
+- **`CLAUDE.md`** is for the tool that looks for that name first. It holds one line, `@AGENTS.md`, which loads the front door. A project that wrote its own keeps it, and gains the line.
+- **`.claude/settings.json`** turns off the memory of Claude Code, which stays on one machine where the next agent never sees it. A project may hold settings of its own there.
+- **`.git/hooks/post-commit`** checks the plans against the code after every commit. Git never commits it, so each clone installs its own. A project may already have a hook there.
 
 ## In depth
 

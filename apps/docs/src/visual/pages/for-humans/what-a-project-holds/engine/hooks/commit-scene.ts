@@ -12,11 +12,10 @@ export type Scene = {
   project: Box;
   code: { refunds: Point; rules: Point };
   folder: Box;
-  projectRules: Row;
   plans: Row;
-  hooks: { outline: Box; before: Row; after: Row; beforeNote: Line[]; afterNote: Line[] };
-  program: { place: Box; carried: Row[]; install: Point; installNote: Line[]; format: Point; drift: Point };
-  commit: { x: number; y: number; width: number; caption: Point; moments: number[]; toHooks: Bend[] };
+  hook: { outline: Box; row: Row; note: Line[] };
+  program: { place: Box; carried: Row; install: Point; installNote: Line[]; drift: Point };
+  commit: { x: number; y: number; width: number; caption: Point; moments: number[]; toHook: Bend };
   committer: { from: Point; commit: Leg; onward: Leg; exit: Point };
 };
 
@@ -25,46 +24,33 @@ export const WIDE: Scene = {
   height: 420,
   project: { x: 20, y: 14, width: 620, height: 318 },
   code: { refunds: { x: 44, y: 76 }, rules: { x: 44, y: 136 } },
-  folder: { x: 220, y: 40, width: 400, height: 150 },
-  projectRules: { x: 240, y: 84, width: 360 },
-  plans: { x: 240, y: 132, width: 360 },
-  hooks: {
+  folder: { x: 220, y: 76, width: 400, height: 102 },
+  plans: { x: 240, y: 120, width: 360 },
+  hook: {
     outline: { x: 44, y: 212, width: 576, height: 106 },
-    before: { x: 60, y: 230, width: 264 },
-    after: { x: 340, y: 230, width: 264 },
-    beforeNote: [
-      { at: { x: 192, y: 286 }, text: 'stops if another agent' },
-      { at: { x: 192, y: 304 }, text: 'changes the staging' },
-    ],
-    afterNote: [
-      { at: { x: 472, y: 286 }, text: 'in the background,' },
-      { at: { x: 472, y: 304 }, text: 'never holds it up' },
+    row: { x: 200, y: 230, width: 264 },
+    note: [
+      { at: { x: 332, y: 286 }, text: 'in the background,' },
+      { at: { x: 332, y: 304 }, text: 'never holds it up' },
     ],
   },
   program: {
     place: { x: 664, y: 14, width: 256, height: 318 },
-    carried: [
-      { x: 680, y: 66, width: 224 },
-      { x: 680, y: 110, width: 224 },
-    ],
+    carried: { x: 680, y: 66, width: 224 },
     install: { x: 680, y: 76 },
     installNote: [
       { at: { x: 682, y: 140 }, text: 'a git hook is not committed,' },
       { at: { x: 682, y: 158 }, text: 'so each clone installs it' },
     ],
-    format: { x: 680, y: 180 },
-    drift: { x: 680, y: 244 },
+    drift: { x: 680, y: 226 },
   },
   commit: {
     x: 44,
     y: 372,
     width: 576,
-    caption: { x: 332, y: 362 },
-    moments: [148, 288, 428],
-    toHooks: [
-      { from: { x: 192, y: 366 }, to: { x: 192, y: 314 } },
-      { from: { x: 472, y: 366 }, to: { x: 472, y: 314 } },
-    ],
+    caption: { x: 192, y: 354 },
+    moments: [148, 288],
+    toHook: { from: { x: 332, y: 366 }, to: { x: 332, y: 314 } },
   },
   committer: {
     from: { x: -40, y: 110 },
@@ -76,54 +62,41 @@ export const WIDE: Scene = {
 
 export const TALL: Scene = {
   width: 360,
-  height: 770,
-  project: { x: 6, y: 290, width: 348, height: 406 },
-  code: { refunds: { x: 24, y: 342 }, rules: { x: 210, y: 342 } },
-  folder: { x: 14, y: 404, width: 332, height: 150 },
-  projectRules: { x: 30, y: 444, width: 300 },
-  plans: { x: 30, y: 492, width: 300 },
-  hooks: {
-    outline: { x: 18, y: 574, width: 324, height: 108 },
-    before: { x: 30, y: 590, width: 148 },
-    after: { x: 190, y: 590, width: 140 },
-    beforeNote: [
-      { at: { x: 104, y: 648 }, text: 'stops if another agent' },
-      { at: { x: 104, y: 666 }, text: 'changes the staging' },
-    ],
-    afterNote: [
-      { at: { x: 260, y: 648 }, text: 'in the background,' },
-      { at: { x: 260, y: 666 }, text: 'never holds it up' },
+  height: 668,
+  project: { x: 6, y: 236, width: 348, height: 358 },
+  code: { refunds: { x: 24, y: 288 }, rules: { x: 210, y: 288 } },
+  folder: { x: 14, y: 350, width: 332, height: 102 },
+  plans: { x: 30, y: 390, width: 300 },
+  hook: {
+    outline: { x: 18, y: 472, width: 324, height: 108 },
+    row: { x: 80, y: 488, width: 200 },
+    note: [
+      { at: { x: 180, y: 546 }, text: 'in the background,' },
+      { at: { x: 180, y: 564 }, text: 'never holds it up' },
     ],
   },
   program: {
-    place: { x: 6, y: 6, width: 348, height: 268 },
-    carried: [
-      { x: 24, y: 58, width: 148 },
-      { x: 188, y: 58, width: 148 },
-    ],
+    place: { x: 6, y: 6, width: 348, height: 214 },
+    carried: { x: 24, y: 58, width: 200 },
     install: { x: 24, y: 58 },
     installNote: [
       { at: { x: 26, y: 122 }, text: 'a git hook is not committed,' },
       { at: { x: 26, y: 140 }, text: 'so each clone installs it' },
     ],
-    format: { x: 24, y: 160 },
-    drift: { x: 24, y: 214 },
+    drift: { x: 24, y: 160 },
   },
   commit: {
     x: 18,
-    y: 740,
+    y: 638,
     width: 324,
-    caption: { x: 180, y: 726 },
-    moments: [66, 162, 262],
-    toHooks: [
-      { from: { x: 84, y: 734 }, to: { x: 84, y: 686 } },
-      { from: { x: 280, y: 734 }, to: { x: 280, y: 686 } },
-    ],
+    caption: { x: 66, y: 620 },
+    moments: [66, 162],
+    toHook: { from: { x: 180, y: 632 }, to: { x: 180, y: 584 } },
   },
   committer: {
-    from: { x: 400, y: 318 },
-    commit: { to: { x: 186, y: 364 }, tag: 'above' },
-    onward: { to: { x: 340, y: 364 }, tag: 'above' },
-    exit: { x: 400, y: 438 },
+    from: { x: 400, y: 264 },
+    commit: { to: { x: 186, y: 310 }, tag: 'above' },
+    onward: { to: { x: 340, y: 310 }, tag: 'above' },
+    exit: { x: 400, y: 384 },
   },
 };

@@ -1,9 +1,5 @@
 import type { PageFigures } from '@/visual/registry';
 
-import { CommitHooks } from './commit-hooks';
-import { SessionHooks } from './session-hooks';
+import { CommitHook } from './commit-hook';
 
-export const HOOKS_PAGE_FIGURES: PageFigures = [
-  { heading: 'the-hooks-of-a-session', figure: SessionHooks },
-  { heading: 'the-hooks-of-a-commit', figure: CommitHooks },
-];
+export const HOOKS_PAGE_FIGURES: PageFigures = [{ heading: 'after-every-commit', figure: CommitHook }];

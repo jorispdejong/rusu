@@ -45,7 +45,7 @@ export const WORKSPACE_ROWS: {
 export const RECORD_NAME = '_rusu/rusu.toml';
 export const RECORD_BOX_HEIGHT = 44;
 
-const ENGINE_PARTS = ['front door', 'manuals', 'hooks'];
+const ENGINE_PARTS = ['front door', 'manuals', 'git hook'];
 const MANUALS = 1;
 export const BLOCK_CORNER = 10;
 const STAND_GAP = 18;

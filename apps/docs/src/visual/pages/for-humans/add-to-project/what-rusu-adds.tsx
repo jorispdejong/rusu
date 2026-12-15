@@ -15,7 +15,7 @@ import { type OutlineOwner, OwnerOutline } from '@/visual/pages/for-humans/owner
 import { type Box, type Row, openPlan } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
-  'What Rusu adds. It starts with an empty project. The project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the hooks, the prompts and the record. The project instructions say how this project wants its work done, with PROJECT.md and the conventions. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';
+  'What Rusu adds. It starts with an empty project. The project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the git hook, the prompts and the record. The project instructions say how this project wants its work done, with PROJECT.md and the conventions. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';
 
 const SUMMARY = 'a project gets four components';
 
@@ -52,7 +52,7 @@ const BANDS: Band[] = [
     blocks: [
       { name: 'front door', kind: 'thing', owner: 'engine' },
       { name: 'manuals', kind: 'thing', owner: 'engine' },
-      { name: 'hooks', kind: 'thing', owner: 'engine' },
+      { name: 'git hook', kind: 'thing', owner: 'engine' },
       { name: 'prompts', kind: 'thing', owner: 'engine' },
       { name: 'record', kind: 'thing', owner: 'engine' },
     ],
