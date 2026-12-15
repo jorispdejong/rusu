@@ -50,6 +50,10 @@ pub fn read(path: &Path) -> Result<Vec<u8>, Error> {
     std::fs::read(path).map_err(|cause| io(path, cause))
 }
 
+pub fn holds(path: &Path) -> bool {
+    path.symlink_metadata().is_ok()
+}
+
 pub fn same(left: &[u8], right: &[u8]) -> bool {
     left == right || without_carriage_returns(left) == without_carriage_returns(right)
 }

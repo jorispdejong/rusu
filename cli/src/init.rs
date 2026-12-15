@@ -1,23 +1,39 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use crate::engine::{self, ENTRY, IMPORT, IMPORT_LINE, PROMPTS, ROOT};
+use crate::engine::{self, PROMPTS, ROOT, STARTERS};
 use crate::error::Error;
 use crate::files;
-use crate::hooks;
+use crate::hooks::install::{self, HOOK};
+use crate::plans::json::{self, Value};
 use crate::record::{self, Record};
 use crate::source;
 use crate::version::Version;
 
+pub const USAGE: &str = "usage: rusu init [--source <address> | --finish]";
+pub const WORKSPACE: &str = "_rusu/.install";
+
+const TARGET: &str = "rusu.toml";
+const UNSETTLED: &str = "rusu";
+const ORIGINALS: &str = "project";
+const TEMPLATES: &str = "templates";
+const RUSU: &str = "_rusu";
+
 static RUNS: AtomicU32 = AtomicU32::new(0);
 
+struct Conflict {
+    name: String,
+    needed: Vec<u8>,
+    present: Option<Vec<u8>>,
+}
+
 pub fn run(project: &Path, args: &[String]) -> Result<String, Error> {
-    let address = match args {
-        [] => crate::HOME.to_string(),
-        [flag, address] if flag == "--source" => address.clone(),
-        _ => return Err(Error::Usage("usage: rusu init [--source <address>]".to_string())),
-    };
-    execute(project, &address)
+    match args {
+        [] => execute(project, crate::HOME),
+        [flag] if flag == "--finish" => finish(project),
+        [flag, address] if flag == "--source" => execute(project, address),
+        _ => Err(Error::Usage(USAGE.to_string())),
+    }
 }
 
 pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
@@ -28,36 +44,54 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
     if record_path.is_file() {
         return Err(Error::Installed(record::read(&record_path)?.version.to_string()));
     }
+    let workspace = project.join(WORKSPACE);
+    if workspace.join(TARGET).is_file() {
+        return status(project, &workspace);
+    }
+    files::remove_tree(&workspace);
     let version = source::newest(address)?;
+    let target = Record { source: address.to_string(), version };
     let clone = std::env::temp_dir().join(format!("rusu-init-{}-{}", std::process::id(), RUNS.fetch_add(1, Ordering::SeqCst)));
-    let result = source::clone(address, version, &clone).and_then(|()| place(&clone, project, address, version));
+    let result = source::clone(address, version, &clone).and_then(|()| install(&clone, project, &target));
     files::remove_tree(&clone);
-    let placed = result?;
-    let hook = hooks::install::run(project, &[]);
-    record::write(&record_path, &Record { source: address.to_string(), version })?;
-    let mut text = format!("installed: Rusu {version} from {address}");
-    if placed.is_import_added {
-        text.push_str(&format!("\nadded the line {IMPORT_LINE} to {IMPORT}"));
+    result
+}
+
+pub fn finish(project: &Path) -> Result<String, Error> {
+    let workspace = project.join(WORKSPACE);
+    if !workspace.join(TARGET).is_file() {
+        return Err(Error::Refused(format!("no install is open in {}", project.display())));
     }
-    if let Err(cause) = hook {
-        text.push_str(&format!("\nthe git hook is not installed: {cause}"));
+    let names = unsettled(&workspace)?;
+    if !names.is_empty() {
+        return Err(Error::Refused(format!("these files are not settled:{}\n{}", listed(project, &names)?, instruction())));
     }
-    if !placed.left.is_empty() {
-        text.push_str("\nleft as the project holds them:");
-        for path in placed.left {
-            text.push_str(&format!("\n  {path}"));
-        }
-    }
+    let target = record::read(&workspace.join(TARGET))?;
+    let text = complete(project, &workspace.join(TEMPLATES), &target, Vec::new())?;
+    files::remove_tree(&workspace);
     Ok(text)
 }
 
-struct Placed {
-    left: Vec<String>,
-    is_import_added: bool,
+fn install(clone: &Path, project: &Path, target: &Record) -> Result<String, Error> {
+    engine::require(clone, &target.source, target.version)?;
+    place_engine(clone, project)?;
+    let left = place_absent(&clone.join(PROMPTS.0), project, Path::new(PROMPTS.1))?;
+    let mut conflicts = place_root(&clone.join(ROOT), project)?;
+    match hook_conflict(project)? {
+        Some(conflict) => conflicts.push(conflict),
+        None => {
+            install::run(project, &[])?;
+        }
+    }
+    if conflicts.is_empty() {
+        return complete(project, &clone.join(STARTERS.0), target, left);
+    }
+    let workspace = project.join(WORKSPACE);
+    open(&workspace, &conflicts, &clone.join(STARTERS.0), target)?;
+    Ok(format!("{}{}", status(project, &workspace)?, kept(&left)))
 }
 
-fn place(clone: &Path, project: &Path, address: &str, version: Version) -> Result<Placed, Error> {
-    engine::require(clone, address, version)?;
+fn place_engine(clone: &Path, project: &Path) -> Result<(), Error> {
     for (from, to) in engine::held(clone) {
         let target = project.join(to);
         if target.exists() {
@@ -65,34 +99,134 @@ fn place(clone: &Path, project: &Path, address: &str, version: Version) -> Resul
         }
         files::copy_tree(&clone.join(from), &target)?;
     }
-    let is_import_added = clone.join(ROOT).join(IMPORT).is_file() && add_import(project)?;
-    let mut left = place_absent(&clone.join(ROOT), project, Path::new(""))?;
-    left.extend(place_absent(&clone.join(PROMPTS.0), project, Path::new(PROMPTS.1))?);
-    left.retain(|path| path != IMPORT || project.join(IMPORT).is_symlink());
-    Ok(Placed { left, is_import_added })
+    Ok(())
 }
 
-fn add_import(project: &Path) -> Result<bool, Error> {
-    let target = project.join(IMPORT);
-    if !target.exists() {
-        return Ok(false);
+fn place_root(from: &Path, project: &Path) -> Result<Vec<Conflict>, Error> {
+    let mut conflicts = Vec::new();
+    for path in files::list(from)? {
+        let target = project.join(&path);
+        if path.starts_with(RUSU) || !files::holds(&target) {
+            files::copy(&from.join(&path), &target)?;
+            continue;
+        }
+        let needed = files::read(&from.join(&path))?;
+        let present = if target.exists() { Some(files::read(&target)?) } else { None };
+        let is_settled = present.as_ref().is_some_and(|present| carries(&path, present, &needed)) || imports_by_link(project, &path);
+        if !is_settled {
+            conflicts.push(Conflict {
+                name: files::slashed(&path),
+                needed,
+                present,
+            });
+        }
     }
-    let present = files::read(&target)?;
-    let entry = std::fs::read(project.join(ENTRY)).unwrap_or_default();
-    if files::same(&present, &entry) {
-        std::fs::remove_file(&target).map_err(|cause| files::io(&target, cause))?;
-        return Ok(false);
+    Ok(conflicts)
+}
+
+fn carries(path: &Path, present: &[u8], needed: &[u8]) -> bool {
+    let present = String::from_utf8_lossy(present);
+    let needed = String::from_utf8_lossy(needed);
+    if path.extension().is_some_and(|extension| extension == "json") {
+        return match (json::parse(&present), json::parse(&needed)) {
+            (Ok(present), Ok(needed)) => has_settings(&present, &needed),
+            _ => false,
+        };
     }
-    if target.is_symlink() {
-        return Ok(false);
+    let present: Vec<&str> = present.lines().map(str::trim_end).collect();
+    let needed: Vec<&str> = needed.trim_end().lines().map(str::trim_end).collect();
+    needed.is_empty() || present.windows(needed.len()).any(|lines| lines == needed)
+}
+
+fn has_settings(present: &Value, needed: &Value) -> bool {
+    match (present.as_object(), needed.as_object()) {
+        (Some(_), Some(entries)) => entries.iter().all(|(key, value)| present.get(key).is_some_and(|held| has_settings(held, value))),
+        _ => present == needed,
     }
-    if String::from_utf8_lossy(&present).lines().any(|line| line.trim() == IMPORT_LINE) {
-        return Ok(false);
+}
+
+fn imports_by_link(project: &Path, path: &Path) -> bool {
+    path == Path::new(engine::IMPORT) && project.join(path).is_symlink() && project.join(path).canonicalize().ok() == project.join(engine::ENTRY).canonicalize().ok()
+}
+
+fn hook_conflict(project: &Path) -> Result<Option<Conflict>, Error> {
+    let path = hook_path(project)?;
+    if !files::holds(&path) {
+        return Ok(None);
     }
-    let mut text = format!("{IMPORT_LINE}\n\n").into_bytes();
-    text.extend(present);
-    files::write(&target, &text)?;
-    Ok(true)
+    let present = if path.exists() { Some(files::read(&path)?) } else { None };
+    if present.as_ref().is_some_and(|present| String::from_utf8_lossy(present).contains(HOOK.marker)) {
+        return Ok(None);
+    }
+    let needed: Vec<&str> = HOOK.source.lines().filter(|line| !line.contains(HOOK.marker)).collect();
+    Ok(Some(Conflict {
+        name: HOOK.name.to_string(),
+        needed: format!("{}\n", needed.join("\n")).into_bytes(),
+        present,
+    }))
+}
+
+fn hook_path(project: &Path) -> Result<PathBuf, Error> {
+    Ok(install::hooks_dir(project)?.join(HOOK.name))
+}
+
+fn open(workspace: &Path, conflicts: &[Conflict], templates: &Path, target: &Record) -> Result<(), Error> {
+    files::write(&workspace.join(".gitignore"), b"*\n")?;
+    for conflict in conflicts {
+        files::write(&workspace.join(UNSETTLED).join(&conflict.name), &conflict.needed)?;
+        if let Some(present) = &conflict.present {
+            files::write(&workspace.join(ORIGINALS).join(&conflict.name), present)?;
+        }
+    }
+    files::copy_tree(templates, &workspace.join(TEMPLATES))?;
+    record::write(&workspace.join(TARGET), target)
+}
+
+fn complete(project: &Path, templates: &Path, target: &Record, mut left: Vec<String>) -> Result<String, Error> {
+    left.extend(place_absent(templates, project, Path::new(STARTERS.1))?);
+    record::write(&project.join(record::RECORD_PATH), target)?;
+    Ok(format!("installed: Rusu {} from {}{}", target.version, target.source, kept(&left)))
+}
+
+fn status(project: &Path, workspace: &Path) -> Result<String, Error> {
+    let version: Version = record::read(&workspace.join(TARGET))?.version;
+    let names = unsettled(workspace)?;
+    if names.is_empty() {
+        return Ok(format!("an install of Rusu {version} is open, and every file is settled: run `rusu init --finish`"));
+    }
+    Ok(format!(
+        "an install of Rusu {version} is open, because the project already holds these files:{}\n{}",
+        listed(project, &names)?,
+        instruction()
+    ))
+}
+
+fn unsettled(workspace: &Path) -> Result<Vec<String>, Error> {
+    Ok(files::list(&workspace.join(UNSETTLED))?.iter().map(|path| files::slashed(path)).collect())
+}
+
+fn listed(project: &Path, names: &[String]) -> Result<String, Error> {
+    let mut text = String::new();
+    for name in names {
+        text.push_str(&format!("\n  {name}"));
+        if name == HOOK.name {
+            text.push_str(&format!(", at {}", hook_path(project)?.display()));
+        }
+    }
+    Ok(text)
+}
+
+fn instruction() -> String {
+    format!(
+        "{WORKSPACE}/{UNSETTLED}/ holds what Rusu needs in each, and {WORKSPACE}/{ORIGINALS}/ holds a copy of what the project had.\nSettle each file with the user in the project itself, then delete it from {WORKSPACE}/{UNSETTLED}/. Run `rusu init --finish` when none is left."
+    )
+}
+
+fn kept(paths: &[String]) -> String {
+    if paths.is_empty() {
+        return String::new();
+    }
+    format!("\nleft as the project holds them:\n  {}", paths.join("\n  "))
 }
 
 fn place_absent(from: &Path, project: &Path, into: &Path) -> Result<Vec<String>, Error> {
@@ -100,9 +234,9 @@ fn place_absent(from: &Path, project: &Path, into: &Path) -> Result<Vec<String>,
     for file in files::list(from)? {
         let path = into.join(&file);
         let target = project.join(&path);
-        if !target.exists() {
+        if !files::holds(&target) {
             files::copy(&from.join(&file), &target)?;
-        } else if files::read(&target)? != files::read(&from.join(&file))? {
+        } else if !target.exists() || !files::same(&files::read(&from.join(&file))?, &files::read(&target)?) {
             left.push(files::slashed(&path));
         }
     }

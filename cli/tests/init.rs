@@ -54,20 +54,6 @@ fn places_the_newest_version_and_records_it() {
 }
 
 #[test]
-fn leaves_a_root_file_the_project_holds_and_names_it() {
-    let source = source();
-    let project = project();
-    put(&project.0, "AGENTS.md", "the project's own entry\n");
-    put(&project.0, ".claude/settings.json", "{}\n");
-    let address = source.0.display().to_string();
-    assert_eq!(
-        rusu::init::execute(&project.0, &address),
-        Ok(format!("installed: Rusu 0.2.0 from {address}\nleft as the project holds them:\n  AGENTS.md"))
-    );
-    assert_eq!(text(&project.0, "AGENTS.md"), "the project's own entry\n");
-}
-
-#[test]
 fn replaces_an_engine_folder_whole_when_no_record_exists() {
     let source = source();
     let project = project();
@@ -141,6 +127,9 @@ fn source_with_an_import() -> Folder {
     let source = source();
     put(&source.0, "engine/root/CLAUDE.md", "@AGENTS.md\n");
     put(&source.0, "engine/root/_rusu/.gitignore", "/USER.md\n/user/\n");
+    put(&source.0, "engine/root/.claude/settings.json", "{\"autoMemoryEnabled\": false}\n");
+    put(&source.0, "starter-files/PROJECT.md", "starter manual\n");
+    put(&source.0, "starter-files/plans/README.md", "starter plan\n");
     commit(&source.0, "v0.3.0");
     source
 }
@@ -162,58 +151,161 @@ fn places_the_import_and_keeps_the_user_instructions_out_of_git() {
     git(&project.0, &["check-ignore", "--quiet", "_rusu/user/detail.md"]);
 }
 
-#[test]
-fn adds_the_import_to_a_file_of_the_project_and_keeps_its_lines() {
+fn open(files: &[(&str, &str)]) -> (Folder, String) {
     let project = project();
-    put(&project.0, "CLAUDE.md", "the project's own rules\n");
-    assert_eq!(install(&project), "installed: Rusu 0.3.0 from <source>\nadded the line @AGENTS.md to CLAUDE.md");
-    assert_eq!(text(&project.0, "CLAUDE.md"), "@AGENTS.md\n\nthe project's own rules\n");
+    for (path, content) in files {
+        put(&project.0, path, content);
+    }
+    let out = install(&project);
+    (project, out)
+}
+
+fn settle(project: &Folder, name: &str) {
+    std::fs::remove_file(project.0.join(rusu::init::WORKSPACE).join("rusu").join(name)).unwrap();
+}
+
+fn is_installed(project: &Folder) -> bool {
+    project.0.join(rusu::record::RECORD_PATH).is_file()
+}
+
+fn has_workspace(project: &Folder) -> bool {
+    project.0.join(rusu::init::WORKSPACE).exists()
 }
 
 #[test]
-fn leaves_a_file_that_already_imports_the_entry() {
-    let project = project();
-    put(&project.0, "CLAUDE.md", "the project's own rules\n\n@AGENTS.md\n");
-    assert_eq!(install(&project), "installed: Rusu 0.3.0 from <source>");
-    assert_eq!(text(&project.0, "CLAUDE.md"), "the project's own rules\n\n@AGENTS.md\n");
+fn places_the_starter_files_in_one_run_when_nothing_conflicts() {
+    let (project, _) = open(&[]);
+    assert_eq!(text(&project.0, "_rusu/PROJECT.md"), "starter manual\n");
+    assert_eq!(text(&project.0, "_rusu/plans/README.md"), "starter plan\n");
+    assert!(is_installed(&project));
+    assert!(!has_workspace(&project));
 }
 
 #[test]
-fn replaces_a_copy_of_the_entry_with_the_import() {
+fn opens_an_install_for_the_files_the_project_holds_and_changes_none() {
+    let own = [
+        ("AGENTS.md", "own entry\n"),
+        ("CLAUDE.md", "own rules\n"),
+        (".claude/settings.json", "{\"model\": \"x\"}\n"),
+        (".git/hooks/post-commit", "echo own\n"),
+    ];
+    let (project, out) = open(&own);
+    assert!(out.starts_with("an install of Rusu 0.3.0 is open"), "{out}");
+    for (path, content) in own {
+        let name = path.trim_start_matches(".git/hooks/");
+        assert!(out.contains(&format!("\n  {name}")), "{out}");
+        assert_eq!(text(&project.0, path), content);
+        assert_eq!(text(&project.0, &format!("_rusu/.install/project/{name}")), content);
+    }
+    assert_eq!(text(&project.0, "_rusu/.install/rusu/AGENTS.md"), "entry\n");
+    assert_eq!(text(&project.0, "_rusu/.install/rusu/CLAUDE.md"), "@AGENTS.md\n");
+    assert!(project.0.join("_rusu/docs").is_dir());
+    assert!(!project.0.join("_rusu/PROJECT.md").exists());
+    assert!(!is_installed(&project));
+    git(&project.0, &["check-ignore", "--quiet", "_rusu/.install/rusu/AGENTS.md"]);
+}
+
+#[test]
+fn a_hook_to_merge_carries_no_marker_and_a_merged_hook_is_never_replaced() {
+    let (project, _) = open(&[(".git/hooks/post-commit", "echo own\n")]);
+    let needed = text(&project.0, "_rusu/.install/rusu/post-commit");
+    assert!(needed.contains("rusu drift check"));
+    assert!(!needed.contains(rusu::hooks::install::HOOK.marker));
+    put(&project.0, ".git/hooks/post-commit", &format!("{needed}echo own\n"));
+    assert!(rusu::hooks::install::run(&project.0, &[]).is_err());
+    assert!(text(&project.0, ".git/hooks/post-commit").contains("echo own"));
+}
+
+#[test]
+fn finishes_only_when_every_file_is_settled() {
+    let (project, _) = open(&[("AGENTS.md", "own entry\n"), ("CLAUDE.md", "own rules\n")]);
+    put(&project.0, "AGENTS.md", "entry\n\nown entry\n");
+    settle(&project, "AGENTS.md");
+    let Err(Error::Refused(cause)) = rusu::init::finish(&project.0) else {
+        panic!("an unsettled install was finished");
+    };
+    assert!(cause.contains("\n  CLAUDE.md") && !cause.contains("\n  AGENTS.md"), "{cause}");
+    assert!(!is_installed(&project));
+    assert!(!project.0.join("_rusu/PROJECT.md").exists());
+
+    settle(&project, "CLAUDE.md");
+    let out = rusu::init::finish(&project.0).unwrap();
+    assert!(out.starts_with("installed: Rusu 0.3.0 from "), "{out}");
+    assert_eq!(text(&project.0, "AGENTS.md"), "entry\n\nown entry\n");
+    assert_eq!(text(&project.0, "CLAUDE.md"), "own rules\n");
+    assert_eq!(text(&project.0, "_rusu/PROJECT.md"), "starter manual\n");
+    assert!(is_installed(&project));
+    assert!(!has_workspace(&project));
+    assert_eq!(text(&project.0, ".git/hooks/post-commit"), rusu::hooks::install::POST_COMMIT);
+}
+
+#[test]
+fn a_second_run_shows_what_is_left_and_restores_nothing() {
+    let (project, _) = open(&[("AGENTS.md", "own entry\n"), ("CLAUDE.md", "own rules\n")]);
+    settle(&project, "AGENTS.md");
+    let out = rusu::init::execute(&project.0, "an address nobody reads").unwrap();
+    assert!(out.contains("\n  CLAUDE.md") && !out.contains("\n  AGENTS.md"), "{out}");
+    settle(&project, "CLAUDE.md");
+    let out = rusu::init::execute(&project.0, "an address nobody reads").unwrap();
+    assert_eq!(out, "an install of Rusu 0.3.0 is open, and every file is settled: run `rusu init --finish`");
+}
+
+#[test]
+fn files_that_already_hold_what_rusu_needs_are_no_conflict() {
+    let (project, out) = open(&[
+        ("AGENTS.md", "own title\r\nentry\r\nown entry\r\n"),
+        ("CLAUDE.md", "own rules\n\n@AGENTS.md\n"),
+        (".claude/settings.json", "{\"model\": \"x\", \"autoMemoryEnabled\": false}"),
+        (".git/hooks/post-commit", "# rusu-post-commit-hook\n"),
+    ]);
+    assert_eq!(out, "installed: Rusu 0.3.0 from <source>");
+    assert_eq!(text(&project.0, "CLAUDE.md"), "own rules\n\n@AGENTS.md\n");
+    assert_eq!(text(&project.0, ".git/hooks/post-commit"), rusu::hooks::install::POST_COMMIT);
+}
+
+#[test]
+fn settings_that_leave_the_memory_on_are_a_conflict() {
+    for settings in ["{}", "{\"autoMemoryEnabled\": true}", "{ // a comment\n}", "[]"] {
+        let (project, out) = open(&[(".claude/settings.json", settings)]);
+        assert!(out.contains("\n  .claude/settings.json"), "{settings}: {out}");
+        assert_eq!(text(&project.0, ".claude/settings.json"), settings);
+    }
+}
+
+#[test]
+fn a_starter_file_the_project_holds_is_left_and_named() {
+    let (project, out) = open(&[("_rusu/PROJECT.md", "own manual\n")]);
+    assert_eq!(out, "installed: Rusu 0.3.0 from <source>\nleft as the project holds them:\n  _rusu/PROJECT.md");
+    assert_eq!(text(&project.0, "_rusu/PROJECT.md"), "own manual\n");
+}
+
+#[test]
+fn finish_refuses_when_no_install_is_open() {
     let project = project();
-    put(&project.0, "AGENTS.md", "the project's own entry\n");
-    put(&project.0, "CLAUDE.md", "the project's own entry\n");
-    assert_eq!(install(&project), "installed: Rusu 0.3.0 from <source>\nleft as the project holds them:\n  AGENTS.md");
-    assert_eq!(text(&project.0, "CLAUDE.md"), "@AGENTS.md\n");
-    assert_eq!(text(&project.0, "AGENTS.md"), "the project's own entry\n");
+    assert!(matches!(rusu::init::finish(&project.0), Err(Error::Refused(_))));
+    install(&project);
+    assert!(matches!(rusu::init::finish(&project.0), Err(Error::Refused(_))));
 }
 
 #[cfg(unix)]
 #[test]
 fn never_writes_through_a_link() {
     let project = project();
-    put(&project.0, "AGENTS.md", "the project's own entry\n");
-    std::os::unix::fs::symlink("AGENTS.md", project.0.join("CLAUDE.md")).unwrap();
-    install(&project);
-    assert_eq!(text(&project.0, "AGENTS.md"), "the project's own entry\n");
-    assert_eq!(text(&project.0, "CLAUDE.md"), "@AGENTS.md\n");
-
-    let other = self::project();
-    put(&other.0, "rules.md", "rules\n");
-    std::os::unix::fs::symlink("rules.md", other.0.join("CLAUDE.md")).unwrap();
-    assert_eq!(install(&other), "installed: Rusu 0.3.0 from <source>\nleft as the project holds them:\n  CLAUDE.md");
-    assert_eq!(text(&other.0, "rules.md"), "rules\n");
+    put(&project.0, "rules.md", "rules\n");
+    std::os::unix::fs::symlink("rules.md", project.0.join("CLAUDE.md")).unwrap();
+    std::os::unix::fs::symlink("missing.md", project.0.join("AGENTS.md")).unwrap();
+    let out = install(&project);
+    assert!(out.contains("\n  AGENTS.md") && out.contains("\n  CLAUDE.md"), "{out}");
+    assert_eq!(text(&project.0, "rules.md"), "rules\n");
+    assert!(!project.0.join("missing.md").exists());
 }
 
+#[cfg(unix)]
 #[test]
-fn installs_the_git_hook_and_names_a_hook_of_the_project() {
+fn a_link_from_the_import_to_the_entry_is_no_conflict() {
     let project = project();
-    install(&project);
-    assert_eq!(text(&project.0, ".git/hooks/post-commit"), rusu::hooks::install::POST_COMMIT);
-    let other = self::project();
-    put(&other.0, ".git/hooks/post-commit", "echo the project's own hook\n");
-    let out = install(&other);
-    assert!(out.contains("the git hook is not installed: a different post-commit hook already exists"), "{out}");
-    assert_eq!(text(&other.0, ".git/hooks/post-commit"), "echo the project's own hook\n");
-    assert!(other.0.join(rusu::record::RECORD_PATH).is_file());
+    put(&project.0, "AGENTS.md", "entry\n");
+    std::os::unix::fs::symlink("AGENTS.md", project.0.join("CLAUDE.md")).unwrap();
+    assert_eq!(install(&project), "installed: Rusu 0.3.0 from <source>");
+    assert!(project.0.join("CLAUDE.md").is_symlink());
 }
