@@ -37,7 +37,7 @@ A figure is in one of four phases.
 
 The player holds two steps. The target is the step asked for: the actors walk to it, and the rail marks it. The shown step follows the target once every actor that has stops for the steps has settled, or after 4.2 seconds at most. The narrated line, the parts and every drawing hung on a step follow the shown step. So the line of a step appears when its agent arrives, never before. During the story the next step is asked for 2800 milliseconds after a step is shown.
 
-Each story is counted. Replay, or choosing a step from rest, begins a new story: the counts of arrivals go back to nothing, and every actor goes back to its first lap and its first name.
+Each story is counted. Replay, or choosing a step from rest or before the story has begun, begins a new story: the counts of arrivals go back to nothing, and every actor goes back to its first lap and its first name.
 
 A figure without steps goes from waiting straight to rest. While a figure is out of view, its story and every animation inside it pause, and the story resumes at the step it left. With reduced motion a figure has no story and stands at rest. Which step comes next, the timing of the story and the state of a part are worked out by plain functions that take the clock or the step as an argument.
 
@@ -79,6 +79,7 @@ A form has depth. It casts a soft shadow in `night`, and its surfaces carry the 
 - **A wall** is a narrow grey band with a line drawn down it, and an optional label under it.
 - **A timeline** is a line with its moments on it. A moment that has passed is a filled dot, and one still ahead is an empty one. A moment that holds true is ringed in mint. A moment has a label under the line and an optional note above it.
 - **A pool** is a soft radial light in mint, cyan or blue that slowly grows and shrinks, hidden from assistive technology. Cyan has a third of the strength of mint and blue a sixth, and no pool is wider than 300 units in radius.
+
 ### The content at work
 
 What a figure is about acts, not only the agent. These drawings let it act.
@@ -120,7 +121,7 @@ The figures of a page may tell one story, each under its own heading and each a 
 - **A timeline runs down the left of the page,** in the margin left of the shared edge of the prose and the figures. It starts at the first heading of the story and ends at the foot of its last figure. A node stands beside each heading: a numbered disc on a wide screen and a smaller dot on a phone, upcoming in the surface colour, current in blue and done in mint with a check.
 - **The steps of each figure stand on the timeline beside it,** one tick per step spread along the height of the figure. The ticks are the figure's step rail: each is a button named after its step, the arrow keys, Home and End move between them, and Escape returns the figure to rest. The figure has no step rail under it and hides its narrated line.
 - **The agent walks the timeline.** A coral agent stands on the node of the figure in focus, moves to the tick of each step as the story plays, and leaves a coral trail behind it. When the figure reaches rest the agent walks on to the next node.
-- **One figure is in focus at a time:** the one nearest the middle of the window, once two fifths of it are in view. A figure plays its story the first time it comes into focus, so the reader scrolls the session forward step by step. The figures out of focus fade, as figures in turns do. The prose never fades.
+- **One figure is in focus at a time:** the one nearest the middle of the window, once two fifths of it are in view. A figure plays its story the first time it has held the focus for 600 milliseconds, so the reader scrolls the session forward step by step. The figures out of focus fade, as figures in turns do. The prose never fades.
 - **A click on a figure plays its story from the start,** and it is a button for this, as in turns.
 - **With reduced motion no figure is in focus.** Each stands at rest and none fades. The timeline stands whole with every node plain and no agent, and its ticks still choose a step.
 

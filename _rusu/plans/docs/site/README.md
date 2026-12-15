@@ -24,7 +24,7 @@ The site shares the brand, the logo, the menu of the header, the theme switch an
 
 # Cursor
 
-No step of the site is open. The look of the main pages beyond the brand waits for a design, with the approach of [the docs](../README.md).
+No step of the site is open. [QUESTIONS.md](QUESTIONS.md) waits for the user's answers. The look of the main pages beyond the brand waits for a design, with the approach of [the docs](../README.md).
 
 # Open threads
 

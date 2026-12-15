@@ -34,11 +34,11 @@ Which heading is marked is worked out by a plain function from the positions of 
 
 The source of every page is served as `text/markdown` at the address of the page with `.md` added, and that of the first page at `/index.md`. The response asks search engines not to index it. An address that names no page answers 404.
 
-The pages of every part other than the main pages, How Rusu Works and The Surface, are written for a person, so they have no such control, as [the docs](../README.md) holds. Their Markdown is still served at their `.md` address. The control beside the title of a main page holds two parts. "Copy page" copies the source to the clipboard, reads "Copied" for a moment and announces the change. A failed copy is logged and leaves the label as it was. "View as Markdown" opens the Markdown address in a new tab.
+The control beside the title of a main page hands out the Markdown. A page of How Rusu Works or The Surface is written for a person and has no such control, as [the docs](../README.md) holds. Its Markdown is still served at its `.md` address. The control holds two parts. "Copy page" copies the source to the clipboard, reads "Copied" for a moment and announces the change. A failed copy is logged and leaves the label as it was. "View as Markdown" opens the Markdown address in a new tab.
 
 ### The routes
 
-The first page is the route `/`. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. Both routes render a visual page as [visual-page.md](visual-page.md) holds, which also says which pages are visual, and every other page as stated here. The title of a page is its own title followed by "Rusu Docs". The address a page names as canonical is held by [shell.md](shell.md).
+The first page is the route `/`. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. Both routes render a visual page as [visual-page.md](visual-page.md) holds, which also says which pages are visual, and every other page as stated here. The title a browser tab shows is the title of the page followed by "Rusu Docs", and "Rusu Docs" alone for the first page. The address a page names as canonical is held by [shell.md](shell.md).
 
 ## Steps
 
