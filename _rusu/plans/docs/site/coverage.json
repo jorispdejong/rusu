@@ -9,7 +9,7 @@
     "apps/docs/tests/content-tree/parts.test.ts": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e"
   },
   "first-page.md": {
-    "apps/docs/src/app/page.tsx": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
+    "apps/docs/src/app/page.tsx": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
     "apps/docs/src/first-page/answer.tsx": "e37b8c88351480c497d85c9042bd41969e1dd00d0d68d1a78871d944c20d85b3",
     "apps/docs/src/first-page/first-page.tsx": "2178db305a9b74ad677705d2ee91d781621dc6a75ef7346b3452d27b53fe7100",
     "apps/docs/src/first-page/markdown-excerpt.css": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
@@ -20,7 +20,7 @@
     "apps/docs/tests/first-page/opening-timeline.test.ts": "25e0665d37cd3310705fed2425140b37b56bce9c458ddebdc73d8ab75fd6befe"
   },
   "page.md": {
-    "apps/docs/src/app/(parts)/[...path]/page.tsx": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
+    "apps/docs/src/app/(parts)/[...path]/page.tsx": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
     "apps/docs/src/page/active-heading.ts": "c2c514e27ba9f75e721e6a872723e9f820fcc527014f43849830d9416e460f4b",
     "apps/docs/src/page/article-header.tsx": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
     "apps/docs/src/page/doc-page.tsx": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
@@ -40,20 +40,26 @@
     "apps/docs/next.config.ts": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
     "apps/docs/package.json": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
     "apps/docs/postcss.config.mjs": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
-    "apps/docs/src/app/(parts)/layout.tsx": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
+    "apps/docs/src/app/(parts)/layout.tsx": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
     "apps/docs/src/app/globals.css": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "apps/docs/src/app/layout.tsx": "e37b8c88351480c497d85c9042bd41969e1dd00d0d68d1a78871d944c20d85b3",
     "apps/docs/src/app/robots.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/app/sitemap.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
-    "apps/docs/src/navigation/navigation.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
+    "apps/docs/src/navigation/navigation.tsx": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
+    "apps/docs/src/navigation/open-section.ts": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
     "apps/docs/src/navigation/page-tree.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
-    "apps/docs/src/navigation/section-tree.tsx": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
+    "apps/docs/src/navigation/section-tabs.tsx": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
+    "apps/docs/src/navigation/tab-label.ts": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
     "apps/docs/src/shell/address-metadata.ts": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
     "apps/docs/src/shell/github-link.tsx": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
-    "apps/docs/src/shell/header.tsx": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
+    "apps/docs/src/shell/header.tsx": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
+    "apps/docs/src/shell/page-fade.css": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
+    "apps/docs/src/shell/page-fade.tsx": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
     "apps/docs/src/shell/section-links.tsx": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "apps/docs/src/shell/sections.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/shell/site.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
+    "apps/docs/tests/navigation/open-section.test.ts": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
+    "apps/docs/tests/navigation/tab-label.test.ts": "9d3fa46cfd23ac515e2a1f2e0bdcc5c487399a4defeadae3e7f169e059b7134f",
     "apps/docs/tsconfig.json": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e"
   },
   "visual-page.md": {
