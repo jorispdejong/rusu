@@ -1,0 +1,27 @@
+# Intent
+
+## What & why
+
+The user designs a system by seeing it drawn. A system that is in progress or only an idea has no place in an explanation of Rusu, and the public face of the docs is cluttered by it. Drawn outside the docs, it lacks everything the docs have for drawing clearly. This plan holds the part of the docs where the user designs such a system. A system that is part of Rusu is held by [for-humans/](../for-humans/README.md).
+
+## Approach
+
+Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-thoughts-in-progress/`. Each design is a page of its own under it, or a folder of pages. The first page says what the part is and links to each design with a short line. This README holds that page, because it only leads to the pages below it.
+
+- **The part has no visible section in the header, and a link that shows on hover.** The user said "This will hide the page from the public well enough. We're not hiding the work-in-progress contents anyway. It's just not to clutter the docs public-facing website." Later the user said "I want to make it easier for me to go to that part of the docs without having to go to a specific path". So from the width `lg` up the header holds a link to Thoughts in progress that is invisible until it is hovered or focused, and shows while a page of the part is open. Its pages have a row of tabs, as the pages of For humans do. Both are held by [shell.md](../site/shell.md).
+- **A design uses the machinery of For humans.** Each page is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit/](../site/figure-kit/README.md) and live in `src/visual/pages/thoughts-in-progress/`, in the folder of the design.
+- **A design can move to For humans.** The user said "maybe it will later be easy to copy it directly into for-humans". So the figures of a design stand together in one folder, and its content in one file or folder. They move together, and the entry in `src/visual/registry.ts` takes the new address.
+- **A page says how far its design is.** A reader who reaches it by its address never takes it for a part of Rusu.
+- **A figure is designed directly in its code and never in Paper,** as a figure of For humans is.
+
+# Plans
+
+- [~] [the-surface.md](the-surface.md) -> The Surface, one place for every agent to reach the user, and for the user to reach every project
+
+# Cursor
+
+The two figures of [the-surface.md](the-surface.md) wait for the user's review.
+
+# Open threads
+
+No open threads yet.

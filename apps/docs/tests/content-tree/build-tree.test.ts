@@ -234,25 +234,25 @@ describe('the parts of the docs', () => {
         },
         { title: 'Installation', route: '/for-humans/installation', children: [] },
       ],
-      miscellaneous: [],
+      'thoughts-in-progress': [],
     });
   });
 
-  test('puts the pages at /miscellaneous and under it in their own part, outlined on their own', () => {
+  test('puts the pages at /thoughts-in-progress and under it in their own part, outlined on their own', () => {
     const tree = buildTree([
       ...PARTED_FILES,
-      { path: '90-miscellaneous/index.md', source: '# Miscellaneous\n' },
-      { path: '90-miscellaneous/01-the-surface.md', source: '# The Surface\n' },
+      { path: '90-thoughts-in-progress/index.md', source: '# Thoughts in progress\n' },
+      { path: '90-thoughts-in-progress/01-the-surface.md', source: '# The Surface\n' },
     ]);
-    const top = tree.byRoute.get('/miscellaneous');
+    const top = tree.byRoute.get('/thoughts-in-progress');
     if (!top) throw new Error('missing page');
 
-    expect(tree.byRoute.get('/miscellaneous/the-surface')?.part).toBe('miscellaneous');
-    expect(outlinesOf(tree).miscellaneous).toEqual([
-      { title: 'Miscellaneous', route: '/miscellaneous', children: [] },
-      { title: 'The Surface', route: '/miscellaneous/the-surface', children: [] },
+    expect(tree.byRoute.get('/thoughts-in-progress/the-surface')?.part).toBe('thoughts-in-progress');
+    expect(outlinesOf(tree)['thoughts-in-progress']).toEqual([
+      { title: 'Thoughts in progress', route: '/thoughts-in-progress', children: [] },
+      { title: 'The Surface', route: '/thoughts-in-progress/the-surface', children: [] },
     ]);
-    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/miscellaneous/the-surface']);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/thoughts-in-progress/the-surface']);
   });
 
   test('outlines no pages for humans while the docs hold no page at /for-humans', () => {

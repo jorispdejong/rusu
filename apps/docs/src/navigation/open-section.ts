@@ -1,7 +1,10 @@
 import { partOfPath } from '@/content-tree/parts';
 import type { OutlineEntry, Part, PartOutlines } from '@/content-tree/types';
 
-export const TABBED_PART: Part = 'for-humans';
+export const TABBED_PARTS = new Map<Part, string>([
+  ['for-humans', 'For humans'],
+  ['thoughts-in-progress', 'Thoughts in progress'],
+]);
 
 const SECTION_PAGE_LABEL = 'Overview';
 
@@ -20,7 +23,7 @@ export function entriesOfSection(section: OutlineEntry): OutlineEntry[] {
 export function listedEntries(outlines: PartOutlines, pathname: string): OutlineEntry[] {
   const part = partOfPath(pathname);
   if (!part) return [];
-  if (part !== TABBED_PART) return outlines[part];
+  if (!TABBED_PARTS.has(part)) return outlines[part];
 
   const openSection = openSectionOf(outlines[part], pathname);
   return openSection ? entriesOfSection(openSection) : [];

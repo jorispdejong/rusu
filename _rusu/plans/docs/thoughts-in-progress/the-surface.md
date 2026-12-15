@@ -10,7 +10,7 @@ How Rusu itself works is held by [for-humans/](../for-humans/README.md).
 
 ## Approach
 
-The Surface is the page at `/miscellaneous/the-surface`, from `apps/docs/content/90-miscellaneous/01-the-surface.md`. Its figures live in `src/visual/pages/miscellaneous/the-surface/` and hide their narrated line. The page says of itself that it is a design in progress and that nothing of it is built. What holds for every design is held by the [README](README.md) of its folder.
+The Surface is the page at `/thoughts-in-progress/the-surface`, from `apps/docs/content/90-thoughts-in-progress/01-the-surface.md`. Its figures live in `src/visual/pages/thoughts-in-progress/the-surface/` and hide their narrated line. The page says of itself that it is a design in progress and that nothing of it is built. What holds for every design is held by the [README](README.md) of its folder.
 
 The surface is one place where everything that needs the user arrives, and from which the user reaches every project. It does not start, resume or manage the sessions of agents. The user said of an earlier design that it went "a bit overboard when it came to tying agent sessions into the mix".
 

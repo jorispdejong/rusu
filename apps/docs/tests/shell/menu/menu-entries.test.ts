@@ -9,7 +9,7 @@ const SESSION = { title: 'A session', route: '/for-humans/a-session', children: 
 describe('firstPartOf', () => {
   test('shows the part of the open page', () => {
     expect(firstPartOf('/for-agents/install')).toBe('for-agents');
-    expect(firstPartOf('/miscellaneous')).toBe('miscellaneous');
+    expect(firstPartOf('/thoughts-in-progress')).toBe('thoughts-in-progress');
   });
 
   test('shows For humans on a page in no part', () => {

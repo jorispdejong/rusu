@@ -10,10 +10,13 @@ const LIBRARY = { title: 'Library', route: '/for-humans/library', children: [] }
 const FIELD_GUIDE = { title: 'For agents', route: '/for-agents', children: [] };
 const INSTALL = { title: 'Install', route: '/for-agents/install', children: [] };
 
+const THOUGHTS_IN_PROGRESS = { title: 'Thoughts in progress', route: '/thoughts-in-progress', children: [] };
+const SURFACE = { title: 'The Surface', route: '/thoughts-in-progress/the-surface', children: [] };
+
 const OUTLINES: PartOutlines = {
   'for-agents': [FIELD_GUIDE, INSTALL],
   'for-humans': [OVERVIEW, USING, LIBRARY],
-  miscellaneous: [],
+  'thoughts-in-progress': [THOUGHTS_IN_PROGRESS, SURFACE],
 };
 
 describe('openSectionOf', () => {
@@ -48,7 +51,13 @@ describe('listedEntries', () => {
     ]);
   });
 
-  test('lists the whole part outside For humans', () => {
+  test('lists the open section alone in Thoughts in progress', () => {
+    expect(listedEntries(OUTLINES, '/thoughts-in-progress/the-surface')).toEqual([
+      { title: 'Overview', route: '/thoughts-in-progress/the-surface', children: [] },
+    ]);
+  });
+
+  test('lists the whole part of For agents', () => {
     expect(listedEntries(OUTLINES, '/for-agents/install')).toEqual([FIELD_GUIDE, INSTALL]);
   });
 

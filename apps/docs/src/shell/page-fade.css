@@ -7,6 +7,14 @@
   pointer-events: none;
 }
 
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
 ::view-transition-old(.page-fade) {
   animation: page-fade-out var(--page-fade-out) ease-out both;
 }

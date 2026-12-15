@@ -58,7 +58,7 @@ Two rules of the workspace hold for every change in it.
 
 A change to how a page of the website or the docs looks or behaves is designed in Paper before any code is written. A code change that leaves every page looking and behaving the same needs no design. The design step needs the Paper MCP. In a session without it the step is skipped, and the change goes straight to code.
 
-A figure of For humans or of Miscellaneous is system design and not UI design. It is designed directly in `apps/docs` and never in Paper, as [for-humans/](plans/docs/for-humans/README.md) holds.
+A figure of For humans or of Thoughts in progress is system design and not UI design. It is designed directly in `apps/docs` and never in Paper, as [for-humans/](plans/docs/for-humans/README.md) holds.
 
 A plan never names a Paper file, a page or a board. A design changes without a commit, so nothing flags the reference when the design moves.
 

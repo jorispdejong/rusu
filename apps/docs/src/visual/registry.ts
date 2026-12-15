@@ -27,7 +27,7 @@ import { PLAN_FOLDERS_FIGURES } from './pages/for-humans/what-a-project-holds/pl
 import { CONVENTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/conventions/figures';
 import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/figures';
 import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/user-instructions/figures';
-import { THE_SURFACE_FIGURES } from './pages/miscellaneous/the-surface/figures';
+import { THE_SURFACE_FIGURES } from './pages/thoughts-in-progress/the-surface/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -63,7 +63,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${INSTALLATION}/install/new-project`]: NEW_PROJECT_PAGE_FIGURES,
   [`${INSTALLATION}/install/existing-project`]: EXISTING_PROJECT_PAGE_FIGURES,
   [`${INSTALLATION}/upgrade`]: UPGRADE_PAGE_FIGURES,
-  '/miscellaneous/the-surface': THE_SURFACE_FIGURES,
+  '/thoughts-in-progress/the-surface': THE_SURFACE_FIGURES,
 };
 
 export function figuresOf(route: string): PageFigures | null {

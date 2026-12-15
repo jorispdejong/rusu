@@ -80,7 +80,7 @@ export function outlinesOf(tree: DocTree): PartOutlines {
   return {
     'for-agents': partOutline(tree, 'for-agents'),
     'for-humans': partOutline(tree, 'for-humans'),
-    miscellaneous: partOutline(tree, 'miscellaneous'),
+    'thoughts-in-progress': partOutline(tree, 'thoughts-in-progress'),
   };
 }
 

@@ -2,13 +2,13 @@
 
 This guide holds the character of `apps/docs`, the site at `docs.rusu.app`. It describes what makes a page of the docs right, so it stays true when a single part is redesigned. Read [paper.md](paper.md) for how a change is designed, and [workspace.md](workspace.md) for how colour and type reach the code.
 
-The docs have two readers and three parts, as [the docs](../plans/docs/README.md) hold. For agents is written for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". Its pages say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. For humans and Miscellaneous are written for a person, through figures. For humans teaches a person who knows nothing, from the whole picture down. Miscellaneous is where the user designs a system that is in progress or only an idea. An agent reads a figure poorly, so no page for agents depends on one. The first page, at `/`, stands in no part. It asks the reader whether they are an agent or a human, and leads each to their own part.
+The docs have two readers and three parts, as [the docs](../plans/docs/README.md) hold. For agents is written for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". Its pages say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. For humans and Thoughts in progress are written for a person, through figures. For humans teaches a person who knows nothing, from the whole picture down. Thoughts in progress is where the user designs a system that is in progress or only an idea. An agent reads a figure poorly, so no page for agents depends on one. The first page, at `/`, stands in no part. It asks the reader whether they are an agent or a human, and leads each to their own part.
 
 The docs share the brand, the tokens, the logo, the code of the moving mark and the theme switch with [the website](website-ui.md), and have a header of their own. The pages for agents read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
 
 ## What is settled and what is not
 
-The first page is designed, and is held by [first-page.md](../plans/docs/site/first-page.md). The pages for agents are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what they say is held by [for-agents/](../plans/docs/for-agents/README.md). For humans is held by the plans under [for-humans/](../plans/docs/for-humans/README.md), and Miscellaneous by those under [miscellaneous/](../plans/docs/miscellaneous/README.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
+The first page is designed, and is held by [first-page.md](../plans/docs/site/first-page.md). The pages for agents are a skeleton with placeholder content. Their structure is settled and is stated below. Their look beyond the brand is not designed yet, and what they say is held by [for-agents/](../plans/docs/for-agents/README.md). For humans is held by the plans under [for-humans/](../plans/docs/for-humans/README.md), and Thoughts in progress by those under [thoughts-in-progress/](../plans/docs/thoughts-in-progress/README.md). A change to the look is designed first, as [paper.md](paper.md) states, and this guide grows with each design.
 
 ## Principles
 
@@ -32,12 +32,12 @@ The first page is designed, and is held by [first-page.md](../plans/docs/site/fi
 
 A page answers three questions at all times: what the docs hold, where this page stands in them, and where the reader is inside the page.
 
-- The header names two parts as sections, "For agents" and "For humans". It always stays at the top, with its rule below, and does not change as the page scrolls. It stays put at the top and the bottom of the page too, because the user wants it "fixed at its position" and not moving with the bounce of the scroll.
-- Miscellaneous, the part that holds designs in progress, has no section. It is reached by its address alone, so it does not clutter the public face of the docs.
+- The header names two parts as sections, "For agents" and "For humans", centred. It always stays at the top, with its rule below, and does not change as the page scrolls. It stays put at the top and the bottom of the page too, because the user wants it "fixed at its position" and not moving with the bounce of the scroll.
+- Thoughts in progress, the part that holds designs in progress, has no visible section, so it does not clutter the public face of the docs. Its link stands right of "For humans", takes no width and is invisible until the pointer or the keyboard focus is on it, so For agents and For humans stay centred. While a page of Thoughts in progress is open it shows with the pill of an open section, and the three sections slide smoothly to stand centred together.
 - The section of the current part has a soft pill behind it. Its text is never bold and reads the same whether its part is open or not.
 - The first page stands in no part. It has the header with no section marked, and no tree of pages, outline or previous and next.
-- The tree of pages stands beside the content, holds only the part of the current page, and marks the current page with the pill of the header. Outside For humans, the top page of a part is listed under its own title.
-- On a wide screen, For humans has a row of tabs below the header, one for its top page and one for each of its sections. The tree of pages then holds only the open section, with the page of that section listed as its overview at the same level as the pages one level below it. The user asked for the tabs to behave like the subheader of their 7Scholar learn app, with the tabs centred, the underline of the open tab exactly as wide as its text, and a muted ground, and for their text to be slightly smaller than the small text of the header. The user chose short labels for the tabs, such as Usage for Using it, and chose to keep the titles and addresses of the pages as they are.
+- The tree of pages stands beside the content, holds only the part of the current page, and marks the current page with the pill of the header. In For agents, the top page of the part is listed under its own title.
+- On a wide screen, For humans and Thoughts in progress each have a row of tabs below the header, one for the top page of the part and one for each of its sections. The tree of pages then holds only the open section, with the page of that section listed as its overview at the same level as the pages one level below it. The user asked for the tabs to behave like the subheader of their 7Scholar learn app, with the tabs centred, the underline of the open tab exactly as wide as its text, and a muted ground, and for their text to be slightly smaller than the small text of the header. The user chose short labels for the tabs, such as Usage for Using it, and chose to keep the titles and addresses of the pages as they are.
 - An outline of the page's sections follows the reader of a page for agents on a wide screen, and marks the section being read. A page for a person has no outline, so its figures span the main area.
 - A page names its parent above its title, as a link, when the parent stands in the same part.
 - Every page of a part ends with the previous and the next page in reading order. They stay inside their part, so they never lead from one part into another.
@@ -67,13 +67,13 @@ The colours and typefaces are the brand tokens, used as [website-ui.md](website-
 
 ## Responsive behavior
 
-- As the screen narrows, the outline of the page goes first. Below the width `lg` the sections, the tabs of For humans and the tree of pages give way to one menu in the header, which covers the screen when it opens. The user named the narrow screen of `learn.chatgpt.com/docs` as its inspiration. The header then holds the logo and the menu button alone, and nothing stands between it and the page. The menu is held by [shell.md](../plans/docs/site/shell.md).
+- As the screen narrows, the outline of the page goes first. Below the width `lg` the sections, the tabs of a part and the tree of pages give way to one menu in the header, which covers the screen when it opens. The user named the narrow screen of `learn.chatgpt.com/docs` as its inspiration. The header then holds the logo and the menu button alone, and nothing stands between it and the page. The menu is held by [shell.md](../plans/docs/site/shell.md).
 - The reading column never changes its measure to fill a wide screen.
 - A page never scrolls sideways. Wide content scrolls inside its own frame.
 
 ## Accessibility
 
-- A page uses real landmarks: a labelled navigation for the tree, one for the outline, one for the tabs of For humans, an article for the content.
+- A page uses real landmarks: a labelled navigation for the tree, one for the outline, one for the tabs of a part, an article for the content.
 - The current page and the current section are announced as current.
 - Every control has a name that says what it does. A control that changes its label, such as the copy button, announces the change.
 - Every link and control shows a visible focus ring.
@@ -85,7 +85,7 @@ The docs speak plainly, to a reader who wants to act. A sentence states one fact
 
 ## The pages for a person
 
-For humans lives at `/for-humans` and Miscellaneous at `/miscellaneous`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
+For humans lives at `/for-humans` and Thoughts in progress at `/thoughts-in-progress`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
 
 ### The page
 
@@ -93,7 +93,7 @@ For humans lives at `/for-humans` and Miscellaneous at `/miscellaneous`. Both ar
 - **On a page of For humans the figures carry everything the page has to say.** The prose only adds to them, and a point that only the prose makes is a fault of the figure, as [for-humans/](../plans/docs/for-humans/README.md) holds.
 - **A figure stands between the heading it belongs to and the prose under that heading.**
 - **A page for a person keeps the header, the tree of pages, the parent link, the title, and previous and next.** It has no outline beside it, and no control that hands out the Markdown. Its prose keeps the narrow column, and a figure spans the full width of the main area.
-- **What a page says, and how the pages read as one part, is held by the plans of its part,** [for-humans/](../plans/docs/for-humans/README.md) or [miscellaneous/](../plans/docs/miscellaneous/README.md). Read it, and the plan of the page, before you work on a page.
+- **What a page says, and how the pages read as one part, is held by the plans of its part,** [for-humans/](../plans/docs/for-humans/README.md) or [thoughts-in-progress/](../plans/docs/thoughts-in-progress/README.md). Read it, and the plan of the page, before you work on a page.
 
 ### The figure
 
@@ -128,7 +128,7 @@ For humans lives at `/for-humans` and Miscellaneous at `/miscellaneous`. Both ar
 - **A figure plays only while it is in view,** and pauses when it leaves.
 - **The easings and durations are those of the website,** shared through `packages/ui` and never copied.
 - **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons. Figures in turns and figures in a story have no rail under them, because their turn or their timeline takes its place, as [together.md](../plans/docs/site/figure-kit/together.md) holds.
-- **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too. A figure may hide its narrated line, and a screen reader still hears it. The figures of For humans and of Miscellaneous hide it, because the user said "in all this time I have not looked at a single sentence. And a user will not either".
+- **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too. A figure may hide its narrated line, and a screen reader still hears it. The figures of For humans and of Thoughts in progress hide it, because the user said "in all this time I have not looked at a single sentence. And a user will not either".
 - **The stage, the step rail and the narrated line are part of the kit** of [figure-kit/](../plans/docs/site/figure-kit/README.md), and a figure never builds its own.
 - **A page may open with one larger living moment,** at the bar of the hero of the website. Everything exact stays a figure in SVG.
 

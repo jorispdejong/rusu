@@ -1,4 +1,4 @@
-export const PARTS = ['for-agents', 'for-humans', 'miscellaneous'] as const;
+export const PARTS = ['for-agents', 'for-humans', 'thoughts-in-progress'] as const;
 
 export type Part = (typeof PARTS)[number];
 

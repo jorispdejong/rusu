@@ -17,7 +17,7 @@ Every other request gets the rendered page, so a search engine and a preview of 
 
 A page for agents also offers its Markdown through a control at the top right, beside the title. The control holds "Copy page" and "View as Markdown". "Copy page" copies the source to the clipboard, reads "Copied" for a moment and announces the change. A failed copy is logged and leaves the label as it was. "View as Markdown" opens the Markdown address in a new tab.
 
-A page of For humans or of Miscellaneous is written for a person and has no such control, because the user said these pages are "only for users to understand how Rusu works under the hood". Its Markdown is still served at its `.md` address.
+A page of For humans or of Thoughts in progress is written for a person and has no such control, because the user said these pages are "only for users to understand how Rusu works under the hood". Its Markdown is still served at its `.md` address.
 
 ## Steps
 

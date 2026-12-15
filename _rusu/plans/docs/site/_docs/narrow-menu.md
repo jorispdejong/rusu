@@ -3,7 +3,7 @@
 ## The frame
 
 - **The part.** The navigation of the docs below the width `lg`, read on a phone about 390 pixels wide. The reader is on one page and wants another page of the same part, or the other part.
-- **What it must not do.** It offers no search, because the docs have none. It names no section for Miscellaneous, as [miscellaneous/](../../miscellaneous/README.md) holds.
+- **What it must not do.** It offers no search, because the docs have none. It names no section for Thoughts in progress, as [thoughts-in-progress/](../../thoughts-in-progress/README.md) holds.
 - **Its family.** On a wide screen the header with its sections, the tabs of For humans with their short labels and underline, and the tree of pages with its pill on the open page, as [shell.md](../shell.md) holds. On the website, the menu of `SiteHeader`, which covers the whole screen.
 
 ## The sources
