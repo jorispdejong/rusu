@@ -1,11 +1,11 @@
 {
   "a-session.md": {
     "apps/docs/src/visual/pages/how-rusu-works/a-session/a-request-no-plan-holds.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/drift-first.tsx": "ac59552c42e6271dd3decf92e041e32c1e1a0ee85b6727573f061d6d47f2aafb",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/drift-first.tsx": "215acf3c367257fdd1a65751f8e1ef9f8ee6f59cd260b80a7a8f2d859e87671f",
     "apps/docs/src/visual/pages/how-rusu-works/a-session/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/finding-the-plans.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/leaving-the-tree-true.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/a-session/scene.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/finding-the-plans.tsx": "215acf3c367257fdd1a65751f8e1ef9f8ee6f59cd260b80a7a8f2d859e87671f",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/leaving-the-tree-true.tsx": "215acf3c367257fdd1a65751f8e1ef9f8ee6f59cd260b80a7a8f2d859e87671f",
+    "apps/docs/src/visual/pages/how-rusu-works/a-session/scene.tsx": "215acf3c367257fdd1a65751f8e1ef9f8ee6f59cd260b80a7a8f2d859e87671f",
     "apps/docs/src/visual/pages/how-rusu-works/a-session/the-work.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7"
   },
   "installation.md": {
