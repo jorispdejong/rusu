@@ -8,7 +8,7 @@ The instructions in `_rusu/` go stale as the project changes, and a stale statem
 
 The page teaches `SELF_MAINTENANCE.md` as it stands, and the section of `AGENTS.md`. Its headings follow the ideas of the manual: why the instructions are kept true, what good looks like, and self-maintenance at work. Its contents list under In depth names How to write instructions.
 
-Self-maintenance never touches the plan folders, because the user said "Self-maintenance only pertains to everything aside from the plan folders within _rusu/". The prose of the page says so, and leaves the plan folders to the agent that works a plan.
+Self-maintenance never touches the plan folders, because the user said "Self-maintenance only pertains to everything aside from the plan folders within _rusu/". The figure Self-maintenance at work draws it, and the prose says so too, leaving the plan folders to the agent that works a plan.
 
 The page has three figures, each under a heading of its own. They live in `src/visual/pages/how-rusu-works/maintaining-it/keeping-the-instructions-true/`. They follow the list Every page of the [README](../../README.md) of the section. Each has steps and a step rail and hides its narrated line. The working agent is `a7f2`, and a later agent takes the next name of `3c9e`, `e41b` and `9b05`.
 
@@ -18,17 +18,21 @@ Mess compounds, because every file is written next to existing files and copies 
 
 ### What good looks like
 
-The three things that hold: the system flows, what it says is true, and it never contradicts itself. `a7f2` enters through `AGENTS.md`, which sends it on to `PROJECT.md`, which leads it to `conventions/testing.md` the moment its work touches the tests. It believes every line it reads. Then it reads `plans/api.md`, which runs the tests another way, and it cannot ask which rule is meant. Once `plans/api.md` points to `testing.md`, one question has one rule. The prose says that where a statement lives decides who reads it.
+The three things that hold: the system flows, what it says is true, and it never contradicts itself. `a7f2` enters through `AGENTS.md`, which sends it on to `PROJECT.md`, which leads it to `conventions/testing.md` the moment its work touches the tests. It believes every line it reads. Then it reads `plans/api.md`, which runs the tests another way, and it cannot ask which rule is meant. Once `plans/api.md` points to `testing.md`, one question has one rule. From the second step `notes.md` stands apart, with no flow to it and the note "no pointer, never read", so where a statement lives decides who reads it.
 
 ### Self-maintenance at work
 
-The user tells `a7f2` "Use bun, never npm.", which holds beyond the session. `a7f2` spawns the subagent `3c9e`, hands it a brief of what it saw, only what no file holds, and goes on with its own task. The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. It reads `PROJECT.md`, which leads an agent to `conventions/tooling.md`, where the rule lives. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains, and a toast reads "1 line changed". At rest `a7f2` stays at its task, and a new subagent under the next name of `e41b`, `9b05` and `5d10` does the same again.
+The user tells `a7f2` "Use bun, never npm.", which holds beyond the session. Under the quote a coral sheet "or when" names the other two moments of `AGENTS.md`: "the work changes _rusu/" and "a line in _rusu/ is false". `a7f2` spawns the subagent `3c9e`, hands it a brief of what it saw, only what no file holds, and goes on with its own task. The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. It reads `PROJECT.md`, which leads an agent to `conventions/tooling.md`, where the rule lives. It judges the change worth making, and the stale rule flashes. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains, and a toast reads "1 line changed". At rest `a7f2` stays at its task, and a new subagent under the next name of `e41b`, `9b05` and `5d10` does the same again.
+
+`_rusu/` also holds the row `plans/`, with the note "kept as plans are worked". The subagent never goes there, because self-maintenance covers everything in `_rusu/` except the plan folders.
+
+A reason stands as a short note for as long as its step lasts, as on the page What is true now. At the quote it reads "a chat is gone with its session". Under the rule it reads "where a rule lives is its own call" when the subagent reads `PROJECT.md`, "worth it: the next agent would run npm" when it judges, and "in doubt, the small change" when it rewrites.
 
 The brief and the manual stand together inside a dotted coral outline labelled "subagent", because they are what the subagent starts from. Three flows join the parts into one line. The quote of the user runs to the point where `a7f2` spawns the subagent. A coral flow hands the brief from that point into the outline. A blue flow leads from the manual to `PROJECT.md`, and the cyan flow leads on from there to `tooling.md`. The user said that without them the two boxes "hang freely in an empty space" and that it was "not that clear that there is a flow".
 
 The wide composition sets the user and the task on the left, the outline in the middle with the manual above the brief, and `_rusu/` with `PROJECT.md` and `tooling.md` on the right. So the line runs right into the brief, up to the manual, right into `_rusu/` and down to the rule. The phone composition stacks them, with the brief above the manual.
 
-The prose of the page names the three moments of `AGENTS.md` to spawn a subagent, how the subagent judges whether a change is worth making, and that a new rule rewrites an old one.
+The wide composition sets the sheet "or when" under the quote, and the phone composition stacks it under the quote too. The notes under the rule and the row `plans/` stand in `_rusu/` below `tooling.md`.
 
 ## Steps
 

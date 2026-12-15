@@ -1,7 +1,7 @@
 import { Actor } from '@/figure/actor';
 import { ByArrivals, OnArrival } from '@/figure/arrivals';
 import { Call } from '@/figure/call';
-import { ReadSweep, Toast, WriteMark } from '@/figure/effects';
+import { Flash, ReadSweep, Toast, WriteMark } from '@/figure/effects';
 import { Figure } from '@/figure/figure';
 import { FigureText } from '@/figure/figure-text';
 import { FileCard, fileWidth } from '@/figure/file-card';
@@ -15,13 +15,14 @@ import { Rewrite } from '@/figure/rewrite';
 import { ABSENT, type Route, orbitPath } from '@/figure/route';
 import { Sheet } from '@/figure/sheet';
 import { noteHeight } from '@/figure/sheet-layout';
-import { StepGate } from '@/figure/step-gate';
+import { OnStep, StepGate } from '@/figure/step-gate';
 import type { FigureStep } from '@/figure/step-rail';
 import { User } from '@/figure/user';
+import { ReasonNote } from '@/visual/pages/how-rusu-works/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 
 const LABEL =
-  'Self-maintenance at work. The user tells agent a7f2 "Use bun, never npm.", which holds beyond the session. a7f2 spawns subagent 3c9e, hands it a brief of what it saw, and goes on with its own task. The subagent follows SELF_MAINTENANCE.md, a manual of the engine. It reads PROJECT.md, which leads an agent to conventions/tooling.md, where the rule lives. It rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains. One line of _rusu changed.';
+  'Self-maintenance at work. The user tells agent a7f2 "Use bun, never npm.", which holds beyond the session, while a chat is gone when its session ends. The same happens when the work changes _rusu/, or when a line in _rusu/ is false. a7f2 spawns subagent 3c9e, hands it a brief of what it saw, and goes on with its own task. The subagent follows SELF_MAINTENANCE.md, a manual of the engine. It reads PROJECT.md, which leads an agent to conventions/tooling.md, where the rule lives, and where a rule lives is its own call. It judges the change worth making, because the next agent would run npm. In doubt it makes the small change, and rewrites that rule in place, from "Install with npm install." to "Install with bun install.", so one rule remains. One line of _rusu changed. The plans in _rusu/ are kept by the agent that works a plan, not by self-maintenance.';
 
 const SUMMARY = 'the user says “Use bun, never npm.”, and a subagent rewrites the rule in _rusu/';
 
@@ -30,8 +31,11 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'told a subagent what it saw, and went on with its own task' },
   { agent: '3c9e', text: 'followed SELF_MAINTENANCE.md, the manual of the engine' },
   { agent: '3c9e', text: 'read PROJECT.md, which leads to tooling.md, where the rule lives' },
+  { agent: '3c9e', text: 'judged the change worth making, because the next agent would run npm' },
   { agent: '3c9e', text: 'rewrote npm install to bun install in place, so one rule remains' },
 ];
+
+const SAID_AT = 1;
 
 const HAND_OFF_AT = 2;
 
@@ -39,7 +43,20 @@ const MANUAL_AT = 3;
 
 const READ_AT = 4;
 
-const REWRITE_AT = 5;
+const JUDGED_AT = 5;
+
+const REWRITE_AT = 6;
+
+const REASONS = [
+  { step: SAID_AT, text: 'a chat is gone when its session ends', at: 'said' },
+  { step: READ_AT, text: 'where a rule lives is its own call', at: 'rule' },
+  { step: JUDGED_AT, text: 'worth it: the next agent would run npm', at: 'rule' },
+  { step: REWRITE_AT, text: 'in doubt, the small change', at: 'rule' },
+] as const;
+
+const OTHER_MOMENTS = ['the work changes _rusu/', 'a line in _rusu/ is false'];
+
+const PLANS_NOTE = 'kept as plans are worked';
 
 const AT_REST = STEPS.length + 1;
 
@@ -51,9 +68,9 @@ const POINTER_STOP = 2;
 
 const RULE_STOP = 3;
 
-const WORKER_STOPS = [0, 0, 0, 0, 0];
+const WORKER_STOPS = [0, 0, 0, 0, 0, 0];
 
-const HELPER_STOPS = [ABSENT, BRIEF_STOP, MANUAL_STOP, POINTER_STOP, RULE_STOP];
+const HELPER_STOPS = [ABSENT, BRIEF_STOP, MANUAL_STOP, POINTER_STOP, POINTER_STOP, RULE_STOP];
 
 const HELPER_NAMES = ['3c9e', 'e41b', '9b05', '5d10'];
 
@@ -73,6 +90,8 @@ const RULE_SHEET_HEIGHT = 124;
 
 const QUOTE_HEIGHT = noteHeight(1);
 
+const MOMENTS_HEIGHT = noteHeight(OTHER_MOMENTS.length);
+
 const BRIEF_HEIGHT = noteHeight(2);
 
 const range = (first: number, last: number): number[] =>
@@ -91,7 +110,9 @@ type Layout = {
   height: number;
   user: Point;
   quote: Box;
+  moments: Box;
   said: { from: Point; via: Point };
+  reasons: { said: Point; rule: Point };
   task: Point;
   call: Point;
   starts: Box & { height: number };
@@ -103,6 +124,7 @@ type Layout = {
   folder: Box & { height: number };
   pointing: Box;
   ruleSheet: Box;
+  plans: Box;
   pointer: Bend;
   toast?: Point;
   worker: Route;
@@ -119,7 +141,9 @@ const WIDE: Layout = {
   height: 480,
   user: { x: 34, y: 89 },
   quote: { x: 70, y: 56, width: 256 },
-  said: { from: { x: 198, y: 56 + QUOTE_HEIGHT }, via: { x: 250, y: 220 } },
+  moments: { x: 40, y: 140, width: 220 },
+  said: { from: { x: 290, y: 56 + QUOTE_HEIGHT }, via: { x: 290, y: 220 } },
+  reasons: { said: { x: 450, y: 95 }, rule: { x: 760, y: 338 } },
   task: WIDE_TASK,
   call: WIDE_CALL,
   starts: { x: 306, y: 140, width: 268, height: 258 },
@@ -128,11 +152,12 @@ const WIDE: Layout = {
   manual: { x: 350, y: 166 },
   manualNote: 'the manual it follows',
   leads: { from: { x: 350 + fileWidth(MANUAL), y: 188 }, to: { x: 630, y: 136 }, via: { x: 606, y: 188 } },
-  folder: { x: 610, y: 60, width: 300, height: 330 },
+  folder: { x: 610, y: 60, width: 300, height: 400 },
   pointing: { x: 630, y: 108, width: 260 },
   ruleSheet: { x: 630, y: 184, width: 260 },
+  plans: { x: 630, y: 362, width: 260 },
   pointer: { from: { x: 890, y: 128 }, to: { x: 890, y: 206 }, via: { x: 928, y: 167 } },
-  toast: { x: 642, y: 350 },
+  toast: { x: 642, y: 438 },
   worker: {
     from: { x: 160, y: 540 },
     legs: [{ to: WIDE_CALL, via: { x: 110, y: 440 }, orbit: WIDE_TASK }],
@@ -154,50 +179,53 @@ const WIDE: Layout = {
   ],
 };
 
-const TALL_TASK = { x: 130, y: 176 };
+const TALL_TASK = { x: 130, y: 300 };
 
-const TALL_CALL = { x: 212, y: 176 };
+const TALL_CALL = { x: 212, y: 300 };
 
 const TALL: Layout = {
   width: 360,
-  height: 760,
+  height: 984,
   user: { x: 26, y: 43 },
   quote: { x: 58, y: 10, width: 270 },
-  said: { from: { x: 250, y: 10 + QUOTE_HEIGHT }, via: { x: 252, y: 130 } },
+  moments: { x: 58, y: 90, width: 230 },
+  said: { from: { x: 310, y: 10 + QUOTE_HEIGHT }, via: { x: 330, y: 200 } },
+  reasons: { said: { x: 160, y: 202 }, rule: { x: 168, y: 888 } },
   task: TALL_TASK,
   call: TALL_CALL,
-  starts: { x: 24, y: 304, width: 312, height: 176 },
-  handOff: { from: { x: 212, y: 186 }, to: { x: 220, y: 324 }, via: { x: 240, y: 258 } },
-  brief: { x: 62, y: 324, width: 230 },
-  manual: { x: 62, y: 424 },
-  leads: { from: { x: 200, y: 468 }, to: { x: 200, y: 546 }, via: { x: 212, y: 506 } },
-  folder: { x: 20, y: 498, width: 320, height: 250 },
-  pointing: { x: 40, y: 546, width: 256 },
-  ruleSheet: { x: 40, y: 612, width: 256 },
-  pointer: { from: { x: 40, y: 566 }, to: { x: 40, y: 634 }, via: { x: 8, y: 600 } },
+  starts: { x: 24, y: 428, width: 312, height: 176 },
+  handOff: { from: { x: 212, y: 310 }, to: { x: 220, y: 448 }, via: { x: 240, y: 382 } },
+  brief: { x: 62, y: 448, width: 230 },
+  manual: { x: 62, y: 548 },
+  leads: { from: { x: 200, y: 592 }, to: { x: 200, y: 670 }, via: { x: 212, y: 630 } },
+  folder: { x: 20, y: 622, width: 320, height: 346 },
+  pointing: { x: 40, y: 670, width: 256 },
+  ruleSheet: { x: 40, y: 736, width: 256 },
+  plans: { x: 40, y: 908, width: 280 },
+  pointer: { from: { x: 40, y: 690 }, to: { x: 40, y: 758 }, via: { x: 8, y: 724 } },
   worker: {
-    from: { x: 130, y: -40 },
-    legs: [{ to: TALL_CALL, via: { x: 200, y: 90 }, orbit: TALL_TASK }],
+    from: { x: -40, y: 260 },
+    legs: [{ to: TALL_CALL, via: { x: 60, y: 250 }, orbit: TALL_TASK }],
   },
   helper: {
     from: TALL_CALL,
     legs: [
-      { to: { x: 314, y: 368 }, via: { x: 300, y: 250 }, tag: 'above' },
-      { to: { x: 300, y: 446 }, via: { x: 322, y: 408 }, tag: 'above' },
-      { to: { x: 314, y: 566 }, via: { x: 330, y: 504 }, tag: 'above' },
-      { to: { x: 314, y: 694 }, via: { x: 330, y: 628 }, tag: 'above' },
+      { to: { x: 314, y: 492 }, via: { x: 300, y: 374 }, tag: 'above' },
+      { to: { x: 300, y: 570 }, via: { x: 322, y: 532 }, tag: 'above' },
+      { to: { x: 314, y: 690 }, via: { x: 330, y: 628 }, tag: 'above' },
+      { to: { x: 314, y: 818 }, via: { x: 330, y: 752 }, tag: 'above' },
     ],
-    exit: { x: 420, y: 760 },
-    exitVia: { x: 380, y: 740 },
+    exit: { x: 420, y: 984 },
+    exitVia: { x: 380, y: 964 },
   },
   pools: [
-    { at: { x: 140, y: 186 }, r: 200, colour: 'cyan' },
-    { at: { x: 180, y: 620 }, r: 220, colour: 'mint' },
+    { at: { x: 140, y: 310 }, r: 200, colour: 'cyan' },
+    { at: { x: 180, y: 780 }, r: 220, colour: 'mint' },
   ],
 };
 
 const drawingOf = (layout: Layout) => {
-  const { quote, brief, folder, pointing, ruleSheet } = layout;
+  const { quote, brief, folder, pointing, ruleSheet, plans } = layout;
   const ruleAt = { x: ruleSheet.x + 30, y: ruleSheet.y + 86 };
   const ruleBand = { x: ruleSheet.x + 14, y: ruleAt.y - 26, width: ruleSheet.width - 28, height: 38 };
   const ruleCheck = { x: ruleBand.x + ruleBand.width - 16, y: ruleBand.y + ruleBand.height / 2 };
@@ -228,6 +256,17 @@ const drawingOf = (layout: Layout) => {
         owner='user'
         delay={200}
         steps={[1]}
+      />
+      <Sheet
+        x={layout.moments.x}
+        y={layout.moments.y}
+        width={layout.moments.width}
+        height={MOMENTS_HEIGHT}
+        caps='or when'
+        lines={OTHER_MOMENTS.map(text => ({ text, kind: 'note' }))}
+        owner='agent'
+        delay={450}
+        steps={ALL}
       />
       <Flow
         from={layout.said.from}
@@ -280,6 +319,15 @@ const drawingOf = (layout: Layout) => {
       </OnArrival>
       <FolderCard {...folder} name='_rusu/' delay={200} steps={ALL}>
         <FolderRow x={pointing.x} y={pointing.y} width={pointing.width} name='PROJECT.md' owner='project' delay={300} />
+        <FolderRow
+          x={plans.x}
+          y={plans.y}
+          width={plans.width}
+          name='plans/'
+          owner='project'
+          note={PLANS_NOTE}
+          delay={500}
+        />
       </FolderCard>
       <Flow {...layout.leads} owner='engine' delay={500} steps={range(MANUAL_AT, STEPS.length)} />
       <Flow {...layout.pointer} owner='project' delay={200} steps={range(READ_AT, STEPS.length)} />
@@ -321,6 +369,9 @@ const drawingOf = (layout: Layout) => {
       <StepGate from={REWRITE_AT}>
         <HoldsCheck x={ruleCheck.x} y={ruleCheck.y} />
       </StepGate>
+      <OnStep at={[JUDGED_AT]}>
+        <Flash {...ruleBand} corner={11} />
+      </OnStep>
       <OnArrival actor='helper' stop={POINTER_STOP}>
         <ReadSweep x={pointing.x} y={pointing.y} width={pointing.width} height={ROW_HEIGHT} corner={12} />
       </OnArrival>
@@ -332,6 +383,9 @@ const drawingOf = (layout: Layout) => {
           </Toast>
         )}
       </OnArrival>
+      {REASONS.map(reason => (
+        <ReasonNote key={reason.step} at={layout.reasons[reason.at]} step={reason.step} text={reason.text} />
+      ))}
       <Actor id='worker' route={layout.worker} stepStops={WORKER_STOPS} rest='stay' names={['a7f2']} tag='below' />
       <Actor id='helper' route={layout.helper} stepStops={HELPER_STOPS} names={HELPER_NAMES} size='subagent' />
     </>
