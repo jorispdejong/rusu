@@ -3,7 +3,7 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { type LineBox, SHEET_HEAD, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -91,7 +91,7 @@ type Scene = {
   homes: Box[];
   writer: { from: Point; stand: Leg };
   readers: Route[];
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const homeBox = (x: number, y: number, width: number): Box => ({ x, y, width, height: HOME_HEIGHT });
@@ -180,9 +180,7 @@ const drawingOf = (scene: Scene) => {
 
   return (
     <>
-      {scene.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={scene.pools} />
       {HOMES.map((home, index) => {
         const box = scene.homes[index]!;
         const slot = slotOf(box);

@@ -7,7 +7,7 @@ import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash } from '@/figure/drawings/effects';
 import { Flow, flowPath } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { APPEAR, FADE, at, drawable } from '@/figure/look/motion';
@@ -80,7 +80,7 @@ type Layout = {
   flagVerdict: Point;
   fixVerdict: Point;
   keeper: Route;
-  pools: Array<{ at: Point; r: number; colour: PoolColour; strength?: number }>;
+  pools: PoolSpot[];
 };
 
 const WIDE_CODE: Record<File, Point> = {
@@ -273,16 +273,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool
-          key={`${pool.at.x}-${pool.at.y}`}
-          cx={pool.at.x}
-          cy={pool.at.y}
-          r={pool.r}
-          colour={pool.colour}
-          strength={pool.strength}
-        />
-      ))}
+      <Pools pools={layout.pools} />
       <Place {...layout.project} name='project' delay={100} steps={[GROUND_STEP]} />
       {FILES.map((file, order) => (
         <Flow

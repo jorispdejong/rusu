@@ -3,11 +3,11 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { FileCard } from '@/figure/drawings/file-card';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
 import { PlanTree } from '@/figure/drawings/plan-tree';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { OWNER_COLOUR } from '@/figure/look/owner';
@@ -78,8 +78,6 @@ const VISITOR = 'visitor';
 
 const VISITOR_NAMES = ['c2d7', '51fa', '0e8c', 'd36a', '7a31', 'b4e9'];
 
-type Bend = { from: Point; to: Point; via: Point };
-
 type KeptPart = 'design' | 'testing' | 'issues' | 'project';
 
 type Layout = {
@@ -105,7 +103,7 @@ type Layout = {
   entry: { from: Point; via: Point; readVia: Point };
   spots: Record<Worker['spot'], Point>;
   visitor: { exit: Point };
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const WIDE: Layout = {
@@ -298,9 +296,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={layout.pools} />
       <Place {...layout.project} name='project' delay={100} steps={[PROJECT_STEP]} />
       <Part steps={[PROJECT_STEP]}>
         <rect {...work.box} rx='18' className='fill-surface' />

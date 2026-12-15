@@ -3,7 +3,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import type { Route } from '@/figure/agent/route';
 import { Ping } from '@/figure/drawings/effects';
 import { Layer } from '@/figure/drawings/layer';
-import { Pool } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Span } from '@/figure/drawings/span';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
@@ -50,7 +50,7 @@ type Layout = {
   design: Bracket;
   wording: Bracket;
   route: Route;
-  pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
+  pools: PoolSpot[];
 };
 
 const THICKNESS = 14;
@@ -146,9 +146,7 @@ const BracketView = ({ bracket, label, hasSideLabels, delay }: BracketViewProps)
 
 const drawingOf = (layout: Layout) => (
   <>
-    {layout.pools.map(pool => (
-      <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} strength={pool.strength} />
-    ))}
+    <Pools pools={layout.pools} />
     <BracketView bracket={layout.design} label='system design' hasSideLabels={layout.hasSideLabels} delay={1000} />
     <BracketView bracket={layout.wording} label='wording' hasSideLabels={layout.hasSideLabels} delay={1200} />
     {layout.plates.map((plate, index) => {

@@ -107,4 +107,3 @@ Every page has its figures, and no skeleton page is left. The figures of the pag
 # Open threads
 
 - The user said "the plan folders live inside the project". The figures of A plan, of the pages under Keeping the plans true, of Questions and of Sharing the project draw them as a box beside the project, outside it.
-- Whether the code that many figures repeat gets one shared home, as [QUESTIONS.md](QUESTIONS.md) asks.

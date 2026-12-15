@@ -1,9 +1,8 @@
 import type { Leg } from '@/figure/agent/route';
-import type { PoolColour } from '@/figure/drawings/pool';
+import type { Bend } from '@/figure/drawings/flow';
+import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Point } from '@/figure/look/point';
 import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
-
-type Bend = { from: Point; to: Point; via: Point };
 
 export type Note = { at: Point; anchor: 'start' | 'middle' | 'end' };
 
@@ -24,7 +23,7 @@ export type KindsScene = {
   project: { outline: Box; manual: Row; conventions: Row; need: Row; design: Row; states: Bend; note: Note };
   userA: UserScene;
   userB: UserScene & { design: Row; holds: Bend };
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const WIDE: KindsScene = {

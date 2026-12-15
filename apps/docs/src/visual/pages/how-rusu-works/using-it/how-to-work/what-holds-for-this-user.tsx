@@ -3,7 +3,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import type { Route } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
-import { Pool } from '@/figure/drawings/pool';
+import { Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
@@ -72,9 +72,7 @@ const drawingOf = (scene: UserScene) => {
 
   return (
     <>
-      {scene.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={scene.pools} />
       <Added step={PROJECT_STEP} box={project.outline} corner={OUTLINE_CORNER}>
         <OwnerOutline {...project.outline} owner='project' label='project' steps={[PROJECT_STEP]} />
         <Block {...project.testing} name='testing.md' owner='project' delay={150} steps={[PROJECT_STEP]} />

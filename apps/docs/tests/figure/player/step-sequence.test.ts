@@ -11,6 +11,7 @@ import {
   playSteps,
   previousStep,
   stepForKey,
+  stepsFrom,
 } from '@/figure/player/step-sequence';
 
 const manualSchedule = () => {
@@ -74,6 +75,13 @@ const manualSettle = () => {
   };
   return { settle, waiting, arrive };
 };
+
+describe('stepsFrom', () => {
+  test('names every step from the first to the last, both included', () => {
+    expect(stepsFrom(3, 6)).toEqual([3, 4, 5, 6]);
+    expect(stepsFrom(6, 6)).toEqual([6]);
+  });
+});
 
 describe('playSteps', () => {
   test('walks every step once, each shown a fixed time, and ends in the finished state', () => {

@@ -7,7 +7,7 @@ import { Flash, PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { HoldsCheck } from '@/figure/drawings/folder-row';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
 import { type LineBox, lineBoxes, noteHeight, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -84,7 +84,7 @@ type Layout = {
   };
   call: Point;
   reader: Route;
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const RULE_SHEET_HEIGHT = sheetHeight({ x: 0, y: 0, width: 320 }, [{ text: RULE }]);
@@ -239,9 +239,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={layout.pools} />
       <Sheet
         x={good.x}
         y={good.y}

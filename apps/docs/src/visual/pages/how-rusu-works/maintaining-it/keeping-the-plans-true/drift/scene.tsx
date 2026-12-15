@@ -5,7 +5,7 @@ import { Rewrite } from '@/figure/acts/rewrite';
 import { TRAVEL_MS, Travel } from '@/figure/acts/travel';
 import { BEAD, Commit, type CommitKind, Pointer, Rail } from '@/figure/drawings/history';
 import { Place } from '@/figure/drawings/place';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
 import type { Point } from '@/figure/look/point';
@@ -68,7 +68,7 @@ export type Layout = {
   history: { label: Point; d: string; y: number; xs: number[] };
   command: Point;
   oneWay: { from: Point; to: Point; via?: Point };
-  pools: Array<{ at: Point; r: number; colour: PoolColour; strength?: number }>;
+  pools: PoolSpot[];
 };
 
 export const WIDE_BASE = {
@@ -182,25 +182,6 @@ const stampEnd = (layout: Layout, index: number): Point => ({
   y: layout.history.y - BEAD - 14,
 });
 
-interface PoolsProps {
-  layout: Layout;
-}
-
-export const Pools = ({ layout }: PoolsProps) => (
-  <>
-    {layout.pools.map(pool => (
-      <Pool
-        key={`${pool.at.x}-${pool.at.y}`}
-        cx={pool.at.x}
-        cy={pool.at.y}
-        r={pool.r}
-        colour={pool.colour}
-        strength={pool.strength}
-      />
-    ))}
-  </>
-);
-
 interface GroundProps {
   layout: Layout;
   steps?: number[];
@@ -208,7 +189,7 @@ interface GroundProps {
 
 export const Ground = ({ layout, steps = [1] }: GroundProps) => (
   <>
-    <Pools layout={layout} />
+    <Pools pools={layout.pools} />
     <Place {...layout.project} name='project' delay={100} steps={steps} />
     <WorkGroup {...layout.work.website} name='website' delay={200} steps={steps} />
     <WorkChip {...layout.workChips.signIn} name='sign-in' delay={300} steps={steps} />

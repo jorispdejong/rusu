@@ -13,6 +13,9 @@ export const nextStep = (step: CurrentStep, count: number): number => (step === 
 export const previousStep = (step: CurrentStep, count: number): number =>
   step === null ? count : Math.max(step - 1, 1);
 
+export const stepsFrom = (first: number, last: number): number[] =>
+  Array.from({ length: last - first + 1 }, (_, index) => first + index);
+
 const KEY_MOVES: Record<string, (step: CurrentStep, count: number) => CurrentStep> = {
   ArrowRight: nextStep,
   ArrowDown: nextStep,

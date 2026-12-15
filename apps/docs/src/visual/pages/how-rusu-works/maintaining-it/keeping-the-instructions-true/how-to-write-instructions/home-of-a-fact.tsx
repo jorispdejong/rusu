@@ -6,7 +6,7 @@ import { CommandChip, chipWidth } from '@/figure/drawings/command-chip';
 import { Flash, Ping, PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { HoldsCheck } from '@/figure/drawings/folder-row';
-import { Pool } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
 import { type LineBox, SHEET_HEAD, type SheetSpot } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -66,7 +66,7 @@ type Layout = {
   from: Point;
   exit: Point;
   exitVia: Point;
-  pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
+  pools: PoolSpot[];
 };
 
 const stackRows = (spot: SheetSpot, texts: string[][]): LineBox[] => {
@@ -209,16 +209,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool
-          key={pool.colour}
-          cx={pool.at.x}
-          cy={pool.at.y}
-          r={pool.r}
-          colour={pool.colour}
-          strength={pool.strength}
-        />
-      ))}
+      <Pools pools={layout.pools} />
       <CommandChip {...layout.search} command={SEARCH} delay={100} steps={[1, 2]} />
       <Sheet {...uploads} height={heightOf(uploads, [sizeBox, copy])} name='UPLOADS.md' owner='project' delay={150}>
         <RowBand box={sizeBox} />

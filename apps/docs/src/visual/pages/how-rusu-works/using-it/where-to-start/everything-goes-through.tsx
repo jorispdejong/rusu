@@ -7,7 +7,7 @@ import { Flow, Track, flowPath } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
 import { PlanTree } from '@/figure/drawings/plan-tree';
-import { Pool } from '@/figure/drawings/pool';
+import { Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { OWNER_COLOUR } from '@/figure/look/owner';
@@ -85,9 +85,7 @@ const drawingOf = (scene: Scene) => {
 
   return (
     <>
-      {scene.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={scene.pools} />
       <Place {...scene.project} name='project' delay={100} steps={[PROJECT_STEP]} />
       <Part steps={[PROJECT_STEP]}>
         <rect {...work.box} rx={WORK_CORNER} className='fill-surface' />

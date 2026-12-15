@@ -4,7 +4,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash } from '@/figure/drawings/effects';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
@@ -15,8 +15,6 @@ import { Part } from '@/figure/player/part';
 import { OnStep } from '@/figure/player/step-gate';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
-
-type Bend = { from: Point; to: Point; via: Point };
 
 type ProjectScene = { place: Box; manuals: Row; calls: Bend };
 

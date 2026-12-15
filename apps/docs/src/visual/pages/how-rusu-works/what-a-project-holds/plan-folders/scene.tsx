@@ -1,6 +1,5 @@
 import { Place } from '@/figure/drawings/place';
 import type { Plan } from '@/figure/drawings/plan-tree';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
 import { OWNER_COLOUR } from '@/figure/look/owner';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
@@ -39,7 +38,6 @@ export type Scene = {
   tree: Record<ExamplePlanId, Point>;
   lanes?: Record<ExampleLeaf, { below: number; beside: number }>;
   lanedHeight: number;
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
 };
 
 const WIDE: Scene = {
@@ -62,10 +60,6 @@ const WIDE: Scene = {
     refunds: { x: 800, y: 152 },
   },
   lanedHeight: 350,
-  pools: [
-    { at: { x: 210, y: 240 }, r: 210, colour: 'cyan' },
-    { at: { x: 680, y: 110 }, r: 250, colour: 'mint' },
-  ],
 };
 
 const TALL: Scene = {
@@ -93,10 +87,6 @@ const TALL: Scene = {
     signIn: { below: 482, beside: 346 },
   },
   lanedHeight: 496,
-  pools: [
-    { at: { x: 180, y: 110 }, r: 200, colour: 'cyan' },
-    { at: { x: 180, y: 340 }, r: 230, colour: 'mint' },
-  ],
 };
 
 export const SCENES = { wide: WIDE, tall: TALL } as const;
@@ -173,18 +163,6 @@ export const ScopeRing = ({ box, corner }: ScopeRingProps) => (
     className='origin-center fill-cyan/10 stroke-cyan [transform-box:fill-box]'
     style={{ animation: 'figure-pop 600ms var(--ease-spring) both' }}
   />
-);
-
-interface PoolsProps {
-  scene: Scene;
-}
-
-export const Pools = ({ scene }: PoolsProps) => (
-  <>
-    {scene.pools.map(pool => (
-      <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-    ))}
-  </>
 );
 
 interface PlanFoldersProps {

@@ -8,7 +8,7 @@ import { Flash, PopCheck, ReadSweep, Toast } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { HoldsCheck } from '@/figure/drawings/folder-row';
-import { Pool } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Wall } from '@/figure/drawings/wall';
 import { Figure } from '@/figure/frame/figure';
@@ -67,7 +67,7 @@ type Layout = {
   toasts: Point[];
   worker: Route;
   later: Route;
-  pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
+  pools: PoolSpot[];
 };
 
 interface NoteRowsProps {
@@ -281,16 +281,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool
-          key={pool.colour}
-          cx={pool.at.x}
-          cy={pool.at.y}
-          r={pool.r}
-          colour={pool.colour}
-          strength={pool.strength}
-        />
-      ))}
+      <Pools pools={layout.pools} />
       <FigureText x={layout.fieldCaps.x} y={layout.fieldCaps.y} kind='caps' className='fill-ink/60' delay={300}>
         the agent decides
       </FigureText>

@@ -7,7 +7,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import type { TagSide } from '@/figure/agent/name-tag';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { PopCheck } from '@/figure/drawings/effects';
-import { Pool } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { SoftShadow } from '@/figure/look/depth';
@@ -58,7 +58,7 @@ type Layout = {
   boxLabel: Point;
   doubt: Point;
   lostNote: Point;
-  pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
+  pools: PoolSpot[];
 };
 
 const midpoint = (from: Point, to: Point): Point => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 });
@@ -277,16 +277,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool
-          key={pool.colour}
-          cx={pool.at.x}
-          cy={pool.at.y}
-          r={pool.r}
-          colour={pool.colour}
-          strength={pool.strength}
-        />
-      ))}
+      <Pools pools={layout.pools} />
       <Walls box={layout.box} />
       <StepDim from={3}>
         <ThePath points={layout.points} />

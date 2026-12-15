@@ -9,7 +9,7 @@ import { ABSENT, type Route } from '@/figure/agent/route';
 import { PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { Comet } from '@/figure/drawings/flow';
 import { Commit, HoldsRing, Rail } from '@/figure/drawings/history';
-import { Pool } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { type LineBox, SHEET_HEAD, type SheetSpot, lineBoxes } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -68,7 +68,7 @@ type Layout = {
   rail: { x: number; y: number; width: number; first: number; second: number };
   commitsCaps: Point;
   route: Route;
-  pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
+  pools: PoolSpot[];
 };
 
 const CODE_HEIGHT = SHEET_HEAD + 10 + diffHeight(2) + 12;
@@ -217,16 +217,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool
-          key={pool.colour}
-          cx={pool.at.x}
-          cy={pool.at.y}
-          r={pool.r}
-          colour={pool.colour}
-          strength={pool.strength}
-        />
-      ))}
+      <Pools pools={layout.pools} />
       <Sheet {...sheet} name='UPLOADS.md' owner='project' lines={LINES} delay={150}>
         <g className={FADE} style={at(240)}>
           <Sentence line={line} />

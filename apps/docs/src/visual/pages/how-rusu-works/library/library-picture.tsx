@@ -1,7 +1,7 @@
 import { FileCard } from '@/figure/drawings/file-card';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
-import { Pool } from '@/figure/drawings/pool';
+import { Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/how-rusu-works/added';
@@ -25,9 +25,7 @@ interface ScenePools {
 
 export const LibraryPools = ({ scene }: ScenePools) => (
   <>
-    {scene.pools.map(pool => (
-      <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-    ))}
+    <Pools pools={scene.pools} />
   </>
 );
 

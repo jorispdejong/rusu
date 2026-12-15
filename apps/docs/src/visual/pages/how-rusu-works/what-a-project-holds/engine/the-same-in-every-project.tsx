@@ -1,5 +1,5 @@
 import { Flash } from '@/figure/drawings/effects';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
@@ -12,8 +12,6 @@ import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import { type Box, type Row, blockBox } from '@/visual/pages/how-rusu-works/parts';
-
-type Bend = { from: Point; to: Point; via: Point };
 
 type ProjectScene = {
   place: Box;

@@ -4,7 +4,7 @@ import type { Leg, Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
-import { Pool } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { type LineBox, type SheetSpot, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -74,7 +74,7 @@ type Layout = {
   legs: (box: LineBox, ends: Ends) => Leg[];
   from: Point;
   exit: Point;
-  pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
+  pools: PoolSpot[];
 };
 
 const WIDE: Layout = {
@@ -156,16 +156,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool
-          key={pool.colour}
-          cx={pool.at.x}
-          cy={pool.at.y}
-          r={pool.r}
-          colour={pool.colour}
-          strength={pool.strength}
-        />
-      ))}
+      <Pools pools={layout.pools} />
       <Sheet {...sheet} name='UPLOADS.md' owner='project' lines={LINES} delay={150} />
       <FigureText x={layout.caption.x} y={layout.caption.y} kind='note' anchor={layout.captionAnchor} delay={900}>
         the one file it was pointed at

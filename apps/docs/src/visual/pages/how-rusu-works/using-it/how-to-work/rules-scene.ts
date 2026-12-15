@@ -1,5 +1,5 @@
 import type { Leg } from '@/figure/agent/route';
-import type { PoolColour } from '@/figure/drawings/pool';
+import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Point } from '@/figure/look/point';
 import type { Box } from '@/visual/pages/how-rusu-works/parts';
 
@@ -11,7 +11,7 @@ export type RulesScene = {
   manual: { x: number; y: number; width: number };
   conventions: { x: number; width: number };
   reader: { from: Point; work: Leg; manual: Leg; moment: Leg; convention: Leg; exit: Point };
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const WIDE: RulesScene = {

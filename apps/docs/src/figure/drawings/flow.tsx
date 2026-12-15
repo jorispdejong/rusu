@@ -12,6 +12,8 @@ import { Part } from '@/figure/player/part';
 const COMET_MS = 2600;
 const COMET_LEAD = 900;
 
+export type Bend = { from: Point; to: Point; via: Point };
+
 export const flowPath = (from: Point, to: Point, via?: Point): string => {
   const bend = via ?? softBend(from, to);
   return `M ${from.x} ${from.y} Q ${bend.x} ${bend.y} ${to.x} ${to.y}`;

@@ -5,10 +5,10 @@ import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { Choice } from '@/figure/drawings/choice';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
@@ -18,6 +18,7 @@ import { FigureText } from '@/figure/look/figure-text';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
+import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
@@ -52,9 +53,6 @@ const RESEARCH_STEP = 9;
 const ISSUES_STEP = 10;
 const LAST_STEP = STEPS.length;
 
-const fromStep = (first: number): number[] =>
-  Array.from({ length: LAST_STEP - first + 1 }, (_, index) => first + index);
-
 const TESTER = 'tester';
 const TRACKER = 'tracker';
 const AT_MOMENT = 0;
@@ -77,7 +75,7 @@ const MANUAL_LINES: SheetLine[] = [
     text: 'when testing a flow, read testing.md',
     change: { step: TESTING_STEP, before: { text: 'none yet', kind: 'note' } },
   },
-  { kind: 'link', text: 'when tracking work, read issues.md', steps: fromStep(ISSUES_STEP) },
+  { kind: 'link', text: 'when tracking work, read issues.md', steps: stepsFrom(ISSUES_STEP, LAST_STEP) },
 ];
 
 const TEMPLATES = ['testing.md', 'python.md', 'react.md'];
@@ -88,8 +86,6 @@ const TOOL = 'linear.app';
 
 const OUTLINE_CORNER = 14;
 const BLOCK_CORNER = 10;
-
-type Bend = { from: Point; to: Point; via: Point };
 
 type Scene = {
   width: number;
@@ -107,7 +103,7 @@ type Scene = {
   fromDocs: Bend;
   tester: { from: Point; legs: Leg[] };
   tracker: { from: Point; legs: Leg[] };
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const WIDE_STAND = {
@@ -267,9 +263,7 @@ const drawingOf = (scene: Scene) => {
 
   return (
     <>
-      {scene.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={scene.pools} />
       <Sheet {...scene.manual} name='PROJECT.md' owner='project' lines={MANUAL_LINES} delay={100} />
       <OwnerOutline {...scene.outline} owner='project' label='conventions' delay={300} />
       <Sheet
@@ -278,7 +272,7 @@ const drawingOf = (scene: Scene) => {
         caps='about to'
         owner='agent'
         lines={MOMENT_LINES}
-        steps={fromStep(FIRST_TEST_STEP)}
+        steps={stepsFrom(FIRST_TEST_STEP, LAST_STEP)}
       />
       <Library scene={scene} />
       <User {...scene.user} delay={100} steps={[FIRST_YES_STEP, SECOND_YES_STEP]} />

@@ -5,9 +5,9 @@ import { ABSENT, type Route } from '@/figure/agent/route';
 import { Choice } from '@/figure/drawings/choice';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { FileCard } from '@/figure/drawings/file-card';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
@@ -17,6 +17,7 @@ import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 import { StepGate } from '@/figure/player/step-gate';
+import { stepsFrom } from '@/figure/player/step-sequence';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import type { Box } from '@/visual/pages/how-rusu-works/parts';
 
@@ -41,9 +42,6 @@ const LEFT_STEP = 4;
 const NO_STEP = 5;
 const YES_STEP = 6;
 const LAST_STEP = STEPS.length;
-
-const fromStep = (first: number): number[] =>
-  Array.from({ length: LAST_STEP - first + 1 }, (_, index) => first + index);
 
 const EDITOR = 'editor';
 const REMOVER = 'remover';
@@ -83,8 +81,6 @@ const RULE_INSET = 26;
 const RULE_BASELINE = 21;
 const RULE_SIZE = 14;
 
-type Bend = { from: Point; to: Point; via: Point };
-
 type Scene = {
   width: number;
   height: number;
@@ -103,7 +99,7 @@ type Scene = {
   toTool: Bend;
   editor: Route;
   remover: Route;
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const sheetBox = (spot: Point & { width: number }, lines: SheetLine[]): Box => ({
@@ -250,7 +246,7 @@ const ChangingRule = ({ spot, step, after }: { spot: Point & { width: number }; 
   const at = { x: box.x + RULE_INSET, y: box.y + RULE_BASELINE };
   return (
     <StepGate from={step} otherwise={<RuleText at={at} text={FRESH} />}>
-      <Part steps={fromStep(step)}>
+      <Part steps={stepsFrom(step, LAST_STEP)}>
         <Rewrite {...at} before={FRESH} after={after} size={RULE_SIZE} look='text' delay={200} />
       </Part>
     </StepGate>
@@ -263,9 +259,7 @@ const drawingOf = (scene: Scene) => {
 
   return (
     <>
-      {scene.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={scene.pools} />
       <StepDim from={YES_STEP}>
         {scene.links[1] && <Flow {...scene.links[1]} owner='project' delay={300} steps={[HOLDS_STEP]} />}
       </StepDim>

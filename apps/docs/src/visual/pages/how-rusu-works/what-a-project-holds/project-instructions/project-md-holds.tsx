@@ -2,9 +2,9 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { PlanTree } from '@/figure/drawings/plan-tree';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -70,8 +70,6 @@ const SHEET_CORNER = 20;
 const HEADING_NOTE_INSET = 30;
 const HEADING_BASELINE = 16;
 
-type Bend = { from: Point; to: Point; via: Point };
-
 type Scene = {
   width: number;
   height: number;
@@ -81,7 +79,7 @@ type Scene = {
   plans: { outline: Box; root: Point; link: Bend };
   conventions: { outline: Box; rows: Row[]; links: Bend[] };
   reader: { from: Point; stand: Leg; exit: Point };
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const rootPlanAt = (at: Point) => openPlan('root', exampleLabel('root'), at);
@@ -209,9 +207,7 @@ const drawingOf = (scene: Scene) => {
 
   return (
     <>
-      {scene.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={scene.pools} />
       <OwnerOutline {...engine.outline} owner='engine' label='Rusu engine' steps={[ENGINE_STEP]} />
       {ENGINE_PARTS.map((name, index) => (
         <Block

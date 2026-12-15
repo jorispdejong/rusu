@@ -1,5 +1,5 @@
 import type { Leg } from '@/figure/agent/route';
-import type { PoolColour } from '@/figure/drawings/pool';
+import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Point } from '@/figure/look/point';
 import type { ExampleWorkLayout } from '@/visual/pages/how-rusu-works/example';
 import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
@@ -44,7 +44,7 @@ export type LibraryScene = {
   user: Point;
   choice: Point;
   agent: { from: Point; work: Leg; list: Leg; ask: Leg; show: Leg; own: Leg };
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const WIDE: LibraryScene = {

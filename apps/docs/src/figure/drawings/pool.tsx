@@ -1,5 +1,7 @@
 import { useId } from 'react';
 
+import type { Point } from '@/figure/look/point';
+
 const POOL_COLOURS = {
   mint: { colour: 'var(--color-mint)', strength: 1 },
   cyan: { colour: 'var(--color-cyan)', strength: 0.34 },
@@ -55,3 +57,10 @@ export const Pool = ({ cx, cy, r, colour, strength = 1 }: PoolProps) => {
     </g>
   );
 };
+
+export type PoolSpot = { at: Point; r: number; colour: PoolColour; strength?: number };
+
+export const Pools = ({ pools }: { pools: PoolSpot[] }) =>
+  pools.map(({ at, r, colour, strength }, index) => (
+    <Pool key={index} cx={at.x} cy={at.y} r={r} colour={colour} strength={strength} />
+  ));

@@ -4,7 +4,7 @@ import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { FileCard } from '@/figure/drawings/file-card';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
@@ -15,8 +15,6 @@ import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import { type Box, type Row, blockBox, cardBox } from '@/visual/pages/how-rusu-works/parts';
-
-type Bend = { from: Point; to: Point; via: Point };
 
 type Scene = {
   width: number;

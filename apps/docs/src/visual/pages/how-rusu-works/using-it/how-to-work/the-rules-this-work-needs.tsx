@@ -3,7 +3,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import type { Route } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Flow, Track, flowPath } from '@/figure/drawings/flow';
-import { Pool } from '@/figure/drawings/pool';
+import { Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -123,9 +123,7 @@ const drawingOf = (scene: RulesScene) => {
 
   return (
     <>
-      {scene.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={scene.pools} />
       <WorkGroup {...work.group} name='payments' delay={100} steps={[WORK_STEP]} />
       <WorkChip {...work.chip} name={WORK_NAME} delay={250} steps={[WORK_STEP]} />
       <Part steps={[WORK_STEP]}>

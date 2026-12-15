@@ -1,10 +1,9 @@
 import type { Leg } from '@/figure/agent/route';
-import type { PoolColour } from '@/figure/drawings/pool';
+import type { Bend } from '@/figure/drawings/flow';
+import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Point } from '@/figure/look/point';
 import type { ExamplePlanId, ExampleWorkLayout } from '@/visual/pages/how-rusu-works/example';
 import type { Box, Row } from '@/visual/pages/how-rusu-works/parts';
-
-export type Bend = { from: Point; to: Point; via: Point };
 
 export type Scene = {
   width: number;
@@ -19,7 +18,7 @@ export type Scene = {
   plans: { outline: Box; tree: Record<ExamplePlanId, Point> };
   flows: { doorToUser: Bend; doorToOurs: Bend; doorToPlanning: Bend; planningToPlans: Bend; plansToWork: Bend };
   reader: { from: Point; door: Leg; planning: Leg; ours: Leg; user: Leg; exit: Point };
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const WIDE: Scene = {

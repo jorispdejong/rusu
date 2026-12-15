@@ -5,10 +5,10 @@ import { ABSENT, type Route, orbitPath } from '@/figure/agent/route';
 import { Call } from '@/figure/drawings/call';
 import { Flash, ReadSweep, Toast, WriteMark } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
-import { Flow, Track } from '@/figure/drawings/flow';
+import { type Bend, Flow, Track } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { FolderRow, HoldsCheck, ROW_HEIGHT } from '@/figure/drawings/folder-row';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
 import { noteHeight } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
@@ -103,8 +103,6 @@ const FROM_HAND_OFF = range(HAND_OFF_AT, STEPS.length);
 
 type Box = { x: number; y: number; width: number };
 
-type Bend = { from: Point; to: Point; via: Point };
-
 type Layout = {
   width: number;
   height: number;
@@ -129,7 +127,7 @@ type Layout = {
   toast?: Point;
   worker: Route;
   helper: Route;
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const WIDE_TASK = { x: 160, y: 330 };
@@ -243,9 +241,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={layout.pools} />
       <User x={layout.user.x} y={layout.user.y} label='user' delay={100} steps={[1]} />
       <Sheet
         x={quote.x}

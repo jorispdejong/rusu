@@ -6,7 +6,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { Ping, PopCheck } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
 import { sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -15,6 +15,7 @@ import { FigureText } from '@/figure/look/figure-text';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
+import { stepsFrom } from '@/figure/player/step-sequence';
 
 import { AtRest } from './at-rest';
 
@@ -33,9 +34,6 @@ const STEPS: FigureStep[] = [
 ];
 
 const LAST_STEP = STEPS.length;
-
-const fromStep = (first: number): number[] =>
-  Array.from({ length: LAST_STEP - first + 1 }, (_, index) => first + index);
 
 const CAREFUL_FROM = 5;
 
@@ -80,7 +78,7 @@ type Layout = {
   captions: Array<{ at: Point; text: string; step: number }>;
   count: CountPlace;
   writer: Route;
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const WIDE_SHEET = 196;
@@ -304,11 +302,9 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={layout.pools} />
       {layout.captions.map(caption => (
-        <Part key={caption.text} steps={fromStep(caption.step)}>
+        <Part key={caption.text} steps={stepsFrom(caption.step, LAST_STEP)}>
           <FigureText x={caption.at.x} y={caption.at.y} kind='caps'>
             {caption.text}
           </FigureText>
@@ -344,7 +340,7 @@ const drawingOf = (layout: Layout) => {
           </OnArrival>
         </AtRest>
       </Part>
-      <Part steps={fromStep(1)}>
+      <Part steps={stepsFrom(1, LAST_STEP)}>
         <Sheet
           x={seed.x}
           y={seed.y}
@@ -362,14 +358,14 @@ const drawingOf = (layout: Layout) => {
               </text>
             }
           >
-            <Part steps={fromStep(CAREFUL_FROM)}>
+            <Part steps={stepsFrom(CAREFUL_FROM, LAST_STEP)}>
               <Rewrite x={seedLine.x} y={seedLine.y} before={seedFile.careless} after={seedFile.careful} />
             </Part>
           </StepGate>
           <Part steps={[1, 2, 3, 4]} until={CAREFUL_FROM}>
             <Mark x={seedMark.x} y={seedMark.y} kind='stale' />
           </Part>
-          <Part steps={fromStep(CAREFUL_FROM)}>
+          <Part steps={stepsFrom(CAREFUL_FROM, LAST_STEP)}>
             <FlipMark x={seedMark.x} y={seedMark.y} from='stale' to='holds' delay={300} />
           </Part>
         </Sheet>

@@ -3,9 +3,9 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
@@ -67,8 +67,6 @@ const CONVENTION_WIDTH = 300;
 const SHEET_CORNER = 20;
 const RING = 4;
 
-type Bend = { from: Point; to: Point; via: Point };
-
 type Scene = {
   width: number;
   height: number;
@@ -82,7 +80,7 @@ type Scene = {
   links: Bend[];
   toTool: Bend;
   reader: { from: Point; moment: Leg; convention: Leg; exit: Point };
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const conventionSpot = (at: Point) => ({ ...at, width: CONVENTION_WIDTH });
@@ -213,9 +211,7 @@ const drawingOf = (scene: Scene) => {
 
   return (
     <>
-      {scene.pools.map(pool => (
-        <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-      ))}
+      <Pools pools={scene.pools} />
       <Sheet
         {...scene.manual}
         name='PROJECT.md'

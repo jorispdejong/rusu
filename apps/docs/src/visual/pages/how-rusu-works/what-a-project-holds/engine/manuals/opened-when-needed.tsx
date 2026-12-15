@@ -5,7 +5,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { FileCard } from '@/figure/drawings/file-card';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
@@ -16,8 +16,6 @@ import { StepDim } from '@/figure/player/step-dim';
 import { Added } from '@/visual/pages/how-rusu-works/added';
 import { Block } from '@/visual/pages/how-rusu-works/block';
 import { type Row, blockBox, cardBox } from '@/visual/pages/how-rusu-works/parts';
-
-type Bend = { from: Point; to: Point; via: Point };
 
 type Linked = { row: Row; link: Bend; moment: Point };
 

@@ -8,7 +8,7 @@ import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { BEAD, Commit, Pointer, Rail } from '@/figure/drawings/history';
 import { Place } from '@/figure/drawings/place';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -91,7 +91,7 @@ type Layout = {
   rail: { label: Point; y: number; from: number; to: number; xs: number[] };
   command: Point;
   writer: Route;
-  pools: Array<{ at: Point; r: number; colour: PoolColour; strength?: number }>;
+  pools: PoolSpot[];
 };
 
 const WIDE: Layout = {
@@ -211,16 +211,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool
-          key={`${pool.at.x}-${pool.at.y}`}
-          cx={pool.at.x}
-          cy={pool.at.y}
-          r={pool.r}
-          colour={pool.colour}
-          strength={pool.strength}
-        />
-      ))}
+      <Pools pools={layout.pools} />
       <OwnerOutline {...layout.plansOutline} owner='plans' label='plan folders' delay={100} steps={[GROUND_STEP]} />
       <WorkChip {...layout.readme} name='README.md' delay={250} steps={[GROUND_STEP]} />
       {(['refunds', 'account'] as const).map((file, order) => (

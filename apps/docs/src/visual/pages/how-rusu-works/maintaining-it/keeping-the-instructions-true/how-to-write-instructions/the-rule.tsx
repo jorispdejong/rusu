@@ -8,7 +8,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { Ping, ReadSweep } from '@/figure/drawings/effects';
 import { HoldsCheck } from '@/figure/drawings/folder-row';
-import { Pool } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
@@ -86,7 +86,7 @@ type Layout = {
   from: Point;
   exit: Point;
   tag: 'right' | 'above';
-  pools: Array<{ at: Point; r: number; colour: 'mint' | 'cyan' | 'blue'; strength: number }>;
+  pools: PoolSpot[];
 };
 
 const courseTop = (layout: Layout, index: number): number =>
@@ -249,16 +249,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      {layout.pools.map(pool => (
-        <Pool
-          key={pool.colour}
-          cx={pool.at.x}
-          cy={pool.at.y}
-          r={pool.r}
-          colour={pool.colour}
-          strength={pool.strength}
-        />
-      ))}
+      <Pools pools={layout.pools} />
       <FigureText x={layout.wallCaps.x} y={layout.wallCaps.y} kind='caps' className='fill-ink/60' delay={100}>
         one rule, six parts
       </FigureText>

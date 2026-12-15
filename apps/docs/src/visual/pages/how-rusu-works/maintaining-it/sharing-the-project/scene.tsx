@@ -1,7 +1,7 @@
 import { Rail } from '@/figure/drawings/history';
 import { Place } from '@/figure/drawings/place';
 import { PlanTree } from '@/figure/drawings/plan-tree';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
@@ -18,8 +18,6 @@ import { type Box, capsuleBox } from '@/visual/pages/how-rusu-works/parts';
 export const PROJECT_STEP = 1;
 
 export const MAIN_Y = { wide: 282, tall: 476 };
-
-type PoolSpot = { at: Point; r: number; colour: PoolColour; strength?: number };
 
 export type Scene = {
   project: Box;
@@ -98,16 +96,7 @@ interface SceneBaseProps {
 
 export const SceneBase = ({ scene }: SceneBaseProps) => (
   <>
-    {scene.pools.map(pool => (
-      <Pool
-        key={`${pool.at.x}-${pool.at.y}`}
-        cx={pool.at.x}
-        cy={pool.at.y}
-        r={pool.r}
-        colour={pool.colour}
-        strength={pool.strength}
-      />
-    ))}
+    <Pools pools={scene.pools} />
     <Place {...scene.project} name='project' delay={100} steps={[PROJECT_STEP]} />
     <ExampleWork layout={scene.work} groupSteps={[PROJECT_STEP]} leafSteps={[PROJECT_STEP]} delay={250} />
     <OwnerOutline {...scene.outline} owner='plans' label='plan folders' delay={150} steps={[PROJECT_STEP]} />

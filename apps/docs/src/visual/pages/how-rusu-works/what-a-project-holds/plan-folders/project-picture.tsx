@@ -1,11 +1,10 @@
 import { Track } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { PlanTree } from '@/figure/drawings/plan-tree';
-import { Pool, type PoolColour } from '@/figure/drawings/pool';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import { FADE, at } from '@/figure/look/motion';
 import { OWNER_COLOUR } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OwnerOutline } from '@/visual/pages/how-rusu-works/owner-outline';
 import { type Box, capsuleBox, chipBox, openPlan } from '@/visual/pages/how-rusu-works/parts';
@@ -32,7 +31,7 @@ export type Frame = {
   work: Box;
   columns: Columns;
   codeNameY?: number;
-  pools: Array<{ at: Point; r: number; colour: PoolColour }>;
+  pools: PoolSpot[];
 };
 
 const widthOf = (label: string): number => capsuleBox({ x: 0, y: 0, label }).width;
@@ -65,9 +64,7 @@ interface FrameGroundProps {
 
 export const FrameGround = ({ frame, steps }: FrameGroundProps) => (
   <>
-    {frame.pools.map(pool => (
-      <Pool key={pool.colour} cx={pool.at.x} cy={pool.at.y} r={pool.r} colour={pool.colour} />
-    ))}
+    <Pools pools={frame.pools} />
     <Place {...frame.project} name='project' delay={100} steps={steps} />
     <Part steps={steps}>
       <rect {...frame.work} rx='18' className='fill-surface' />
