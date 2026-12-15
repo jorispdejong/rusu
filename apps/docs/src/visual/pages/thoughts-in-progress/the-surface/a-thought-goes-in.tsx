@@ -10,8 +10,9 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
+import { type Box, type Reach, USER_LABEL, routeInto, rowIn } from '@/visual/pages/thoughts-in-progress/parts';
 
-import { type Box, type Reach, SURFACE_NAME, USER_LABEL, routeInto, rowIn, surfaceRow } from './scene';
+import { SURFACE_NAME, surfaceRow } from './scene';
 
 const LABEL =
   'A thought goes the other way. The user stands beside the surface, away from every project. Three projects stand on the other side, shop, blog and tools, with an agent in each. The user has a thought, page numbers in exports, and puts it on the surface. The surface hands it to tools, the project it belongs to, and the agent there picks it up and asks nothing back. The agent works the thought out in the plan folders of tools, as a plan that is not decided yet. What it found, two ways to do it, comes back as a new turn on the same item on the surface. The user reads it when it suits them and answers, and the answer goes back to the plan.';

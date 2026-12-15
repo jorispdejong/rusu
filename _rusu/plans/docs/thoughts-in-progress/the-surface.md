@@ -6,7 +6,7 @@ Many agents work at once, in several projects. Each one reaches the user in its 
 
 The surface is an idea the user is working out, and the user needs "to see the idea of the surface worked out in visualizations". It is no part of Rusu. The user said "This has little to do with Rusu as of yet, but maybe that will change as we go along."
 
-How Rusu itself works is held by [for-humans/](../for-humans/README.md).
+How Rusu itself works is held by [for-humans/](../for-humans/README.md). One layer on top of several projects is held by [orchestration.md](orchestration.md).
 
 ## Approach
 

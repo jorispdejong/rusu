@@ -11,8 +11,9 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
+import { type Box, type Reach, USER_LABEL, routeInto, rowIn } from '@/visual/pages/thoughts-in-progress/parts';
 
-import { type Box, type Reach, SURFACE_NAME, USER_LABEL, routeInto, rowIn, surfaceRow } from './scene';
+import { SURFACE_NAME, surfaceRow } from './scene';
 
 const LABEL =
   'Every agent reaches the user in one place. Three projects stand side by side, shop, blog and tools, with an agent at work in each. The agent in shop meets a decision that is the user’s: a refund limit? The agent in blog has two layouts and needs a choice. The agent in tools has an export that is ready to be checked. Each of these waits inside its own project. Then the surface appears, and all three travel onto it, each naming the project it came from. The user answers all three there, in one place. Each answer travels back to its own project, and the surface is empty again. The agents keep working.';
