@@ -98,11 +98,11 @@ The user steers in small steps, after seeing each result. So a page is built and
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
 - [~] [library.md](library.md) -> the conventions a project can take
 - [~] [installation.md](installation.md) -> how Rusu comes into a project, and how a newer version of the engine does
-- [ ] [in-depth.md](in-depth.md) -> the design of the In depth section, which is all a person gets on a page that only leads to the pages below it
+- [~] [in-depth.md](in-depth.md) -> the design of the In depth section, which is all a person gets on a page that only leads to the pages below it
 
 # Cursor
 
-Every page has its figures, and no skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root. The page [library.md](library.md) is a first proposal whose structure the user has not settled. The design of the In depth section, in [in-depth.md](in-depth.md), waits until the user takes it up.
+Every page has its figures, and no skeleton page is left. The figures of the pages built in the new tree wait for the user's review, each listed by the cursor of its folder, with [library.md](library.md) and [installation.md](installation.md) at the root. The page [library.md](library.md) is a first proposal whose structure the user has not settled. The design of the In depth section, in [in-depth.md](in-depth.md), waits for the user's review.
 
 # Open threads
 
@@ -111,4 +111,3 @@ Every page has its figures, and no skeleton page is left. The figures of the pag
     - Keeping the instructions true: self-maintenance covers everything in `_rusu/` except the plan folders. A file that nothing points to is never read. Two of the three moments that start self-maintenance. The subagent judges whether a change is worth making, makes the small change in doubt, and decides alone where a rule lives.
     - How to write instructions: the boundary names a kind of decision, never a list of cases. The check of a fact is a search.
     - Questions: a question recommends no direction.
-    - Installation: `rusu init` refuses a project that has a record, and completes an install that stopped halfway. A session that ends mid-merge leaves the workspace for the next agent. The agent reads both diffs whole before its first edit, and an edit that holds beside the new version is merged without asking.
