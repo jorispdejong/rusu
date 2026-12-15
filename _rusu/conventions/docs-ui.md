@@ -4,7 +4,7 @@ This guide holds the character of `apps/docs`, the site at `docs.rusu.app`. It d
 
 The docs have two readers and three parts, as [the docs](../plans/docs/README.md) hold. For agents is written for an agent, which is often sent there by a person who said "Read docs.rusu.app and add Rusu to my project". Its pages say how to install Rusu, how it works and how to use it, as text an agent can act on. A person may read them too. For humans and Miscellaneous are written for a person, through figures. For humans teaches a person who knows nothing, from the whole picture down. Miscellaneous is where the user designs a system that is in progress or only an idea. An agent reads a figure poorly, so no page for agents depends on one. The first page, at `/`, stands in no part. It asks the reader whether they are an agent or a human, and leads each to their own part.
 
-The docs share the brand, the tokens, the logo, the living mark and the theme switch with [the website](website-ui.md), and have a header of their own. The pages for agents read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
+The docs share the brand, the tokens, the logo, the code of the moving mark and the theme switch with [the website](website-ui.md), and have a header of their own. The pages for agents read as a reference and not as a pitch. The pages for a person are held to the bar of the website, as [their section](#the-pages-for-a-person) states.
 
 ## What is settled and what is not
 
