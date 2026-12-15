@@ -44,7 +44,8 @@ The site has a light and a dark theme, and a switch in the header moves between 
 - **Sora sets headlines in Medium and the wordmark in SemiBold.** Large headlines are set tight.
 - **Manrope sets everything else:** sentences, links and labels.
 - **JetBrains Mono sets what a person types or copies:** a prompt, a command, a path.
-- A label above a headline is small, in capitals and widely spaced. The capitals come from the styling, never from the text itself.
+- **Body text, small text and labels have fixed sizes, set by the brand. The size of a headline is free per page.**
+- A label above a headline is in the label size, in capitals and widely spaced. The capitals come from the styling, never from the text itself.
 - A headline is a short statement. It may break into two lines that each stand alone.
 
 ## Structure of a page

@@ -67,12 +67,13 @@ A change in `packages/` can break an app that the change never opened. So after 
 
 ## Colour and type come from the brand tokens
 
-The colours and the typefaces have one home, `packages/brand/tokens/tokens.json`. `tokens.css` is written from it. `packages/ui/src/styles/theme.css` hands each token to Tailwind, and an app imports that theme in its `globals.css`.
+The colours, the typefaces and the text sizes have one home, `packages/brand/tokens/tokens.json`. `tokens.css` is written from it. `packages/ui/src/styles/theme.css` hands each token to Tailwind, and an app imports that theme in its `globals.css`.
 
 - **A colour in an app or in `packages/ui` is a token.** It is written as a Tailwind class such as `text-ink` or `bg-blue/10`, or as `var(--color-ink)` in a CSS file. A raw value such as `#2452E0` in a class or a style is a second home for a colour. A tint is the token with an opacity, never a new value.
 - **The palette of Tailwind is switched off.** `text-red-500` and `bg-slate-100` produce nothing. A colour the tokens do not hold is added to the tokens first, which is a change to the brand and a decision for the user.
 - **A typeface is `font-display`, `font-text` or `font-code`.** The fonts themselves are loaded once, in `packages/ui/src/fonts.ts`, with the weights the tokens name. An app imports that file in its root layout and loads no font of its own.
-- **A token added to `tokens.json` is also added to `theme.css`.** A test in `packages/ui` fails when the two lists differ.
+- **Body text, small text and a label take a text size of the brand.** It is `text-body`, `text-small` or `text-label`, or `var(--text-body)` in a CSS file, and it brings its line height, and for a label its letter spacing. The sizes of Tailwind are switched off, so `text-sm` produces nothing. A headline takes its size where it is used, such as `text-[56px]`, because the size of a headline is free per page.
+- **A token added to `tokens.json` is also added to `theme.css`.** A test in `packages/ui` fails when the two lists differ. A text size is also named in `packages/ui/src/class-names.ts`, so that `cn` keeps it beside a colour, and a test fails when it is not.
 - **The dark theme changes values, never names.** `tokens.json` holds under `dark` the colours whose value differs there, and an app turns the theme on with `data-theme='dark'` on its root element. A class that applies only in the dark theme takes the `dark:` variant, which `theme.css` binds to that attribute.
 
-Sizes, spacing and radii are not tokens yet. They are written as Tailwind values where they are used.
+Spacing and radii are not tokens yet. They are written as Tailwind values where they are used.

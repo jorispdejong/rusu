@@ -49,7 +49,7 @@ A board shows one moment. Its name is `NN · subject · state`, all lowercase, s
 
 ## Tokens
 
-The tokens of the file mirror `packages/brand/tokens/tokens.json`, and the code is their source. A value that changes there is changed in the file in the same session, and a token is never changed in the file alone. A colour of the palette is `--color-<name>`, and its value in the dark theme is `--color-dark-<name>`.
+The tokens of the file mirror `packages/brand/tokens/tokens.json`, and the code is their source. A value that changes there is changed in the file in the same session, and a token is never changed in the file alone. A colour of the palette is `--color-<name>`, and its value in the dark theme is `--color-dark-<name>`. A text size is `--text-<name>`, with its line height in `--leading-<name>` and its letter spacing in `--tracking-<name>`.
 
 A board uses a token through `var(--…)` and not a raw value. A raw value that equals a token is bound to the token when its board is next changed.
 

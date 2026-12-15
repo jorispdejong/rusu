@@ -52,7 +52,7 @@ The JavaScript side is one Bun workspace, run through Turborepo. `bun install` a
 Two rules of the workspace hold for every change in it.
 
 - **A change to a package is checked in everything that uses it.** A change in `packages/` can break an app it never opened, so the checks of the whole workspace run after it, never those of the one package.
-- **A colour or a typeface in an app is a brand token.** The tokens have one home, `packages/brand/tokens/tokens.json`. A raw colour value in an app is a second home for it.
+- **A colour, a typeface, or the size of body text, small text or a label in an app is a brand token.** The tokens have one home, `packages/brand/tokens/tokens.json`. A raw colour value in an app is a second home for it. The size of a headline is free per page.
 
 ## What a person sees is designed before it is built
 
