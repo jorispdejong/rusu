@@ -25,7 +25,7 @@ In the wide composition the door and the hooks stand one above the other left of
 
 ### The same in every project
 
-The figure shows two projects side by side. Each holds the same engine band at its base, with the blocks front door, manuals and hooks. Each adds a band of its own on top, and the two differ: one holds conventions on design and testing, the other on data and releases. Then the second project edits its copy of the manuals, and that block turns to the colour of the project under the note "edited", as on [Upgrade](../../installation/upgrade.md). Then a new version of the engine comes out, as a block between the two projects, and a line runs from it into each. The note on each engine band turns from version 1 to version 2, the project bands stay as they are, and the edited manuals flash and stay edited.
+The figure shows two projects side by side. Each holds the same engine band at its base, with the blocks front door, manuals and hooks. Each adds a band of its own on top, and the two differ: one holds conventions on design and testing, the other on data and releases. Then the second project edits its copy of the manuals, and that block turns to the colour of the project under the note "edited", as on [Upgrade](../../add-to-project/upgrade.md). Then a new version of the engine comes out, as a block between the two projects, and a line runs from it into each. The note on each engine band turns from version 1 to version 2, the project bands stay as they are, and the edited manuals flash and stay edited.
 
 ## Steps
 
