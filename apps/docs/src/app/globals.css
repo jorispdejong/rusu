@@ -6,4 +6,8 @@
   :root {
     --site-header-height: 4rem;
   }
+
+  html {
+    overscroll-behavior-y: none;
+  }
 }

@@ -32,7 +32,7 @@ The first page is designed, and is held by [first-page.md](../plans/docs/site/fi
 
 A page answers three questions at all times: what the docs hold, where this page stands in them, and where the reader is inside the page.
 
-- The header names two parts as sections, "For agents" and "For humans". It always stays at the top, with its rule below, and does not change as the page scrolls.
+- The header names two parts as sections, "For agents" and "For humans". It always stays at the top, with its rule below, and does not change as the page scrolls. It stays put at the top and the bottom of the page too, because the user wants it "fixed at its position" and not moving with the bounce of the scroll.
 - Miscellaneous, the part that holds designs in progress, has no section. It is reached by its address alone, so it does not clutter the public face of the docs.
 - The section of the current part has a soft pill behind it. Its text is never bold and reads the same whether its part is open or not.
 - The first page stands in no part. It has the header with no section marked, and no tree of pages, outline or previous and next.
