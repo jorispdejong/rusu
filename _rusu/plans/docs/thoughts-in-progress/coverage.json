@@ -1,8 +1,14 @@
 {
+  "orchestration.md": {
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/figures.ts": "0cd68275ba9431d38b1663611f7a0ee8902b4048b2e547760fa91911e91934b3",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/one-place-on-top.tsx": "0cd68275ba9431d38b1663611f7a0ee8902b4048b2e547760fa91911e91934b3",
+    "apps/docs/src/visual/pages/thoughts-in-progress/parts.ts": "0cd68275ba9431d38b1663611f7a0ee8902b4048b2e547760fa91911e91934b3"
+  },
   "the-surface.md": {
-    "apps/docs/src/visual/pages/thoughts-in-progress/the-surface/a-thought-goes-in.tsx": "0be7f9f4aec841f2f9f7ae5f32230fb8b4feb25694ac9a6b19221b1c2e5ad6b1",
-    "apps/docs/src/visual/pages/thoughts-in-progress/the-surface/every-agent-one-place.tsx": "0be7f9f4aec841f2f9f7ae5f32230fb8b4feb25694ac9a6b19221b1c2e5ad6b1",
-    "apps/docs/src/visual/pages/thoughts-in-progress/the-surface/figures.ts": "0be7f9f4aec841f2f9f7ae5f32230fb8b4feb25694ac9a6b19221b1c2e5ad6b1",
-    "apps/docs/src/visual/pages/thoughts-in-progress/the-surface/scene.ts": "0be7f9f4aec841f2f9f7ae5f32230fb8b4feb25694ac9a6b19221b1c2e5ad6b1"
+    "apps/docs/src/visual/pages/thoughts-in-progress/parts.ts": "0cd68275ba9431d38b1663611f7a0ee8902b4048b2e547760fa91911e91934b3",
+    "apps/docs/src/visual/pages/thoughts-in-progress/the-surface/a-thought-goes-in.tsx": "0cd68275ba9431d38b1663611f7a0ee8902b4048b2e547760fa91911e91934b3",
+    "apps/docs/src/visual/pages/thoughts-in-progress/the-surface/every-agent-one-place.tsx": "0cd68275ba9431d38b1663611f7a0ee8902b4048b2e547760fa91911e91934b3",
+    "apps/docs/src/visual/pages/thoughts-in-progress/the-surface/figures.ts": "0cd68275ba9431d38b1663611f7a0ee8902b4048b2e547760fa91911e91934b3",
+    "apps/docs/src/visual/pages/thoughts-in-progress/the-surface/scene.ts": "0cd68275ba9431d38b1663611f7a0ee8902b4048b2e547760fa91911e91934b3"
   }
 }
