@@ -11,7 +11,7 @@
   "first-page.md": {
     "apps/docs/src/app/page.tsx": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
     "apps/docs/src/first-page/answer.tsx": "e37b8c88351480c497d85c9042bd41969e1dd00d0d68d1a78871d944c20d85b3",
-    "apps/docs/src/first-page/first-page.tsx": "8a6727605ace895f75766f75f9208b7455c663adeb7019503eaae33f1994e2bd",
+    "apps/docs/src/first-page/first-page.tsx": "2178db305a9b74ad677705d2ee91d781621dc6a75ef7346b3452d27b53fe7100",
     "apps/docs/src/first-page/markdown-excerpt.css": "d59fba0ffdd31ef827660809a841d838cc5a8e72f06d19339a269c51464bf11e",
     "apps/docs/src/first-page/opening-forms.ts": "25e0665d37cd3310705fed2425140b37b56bce9c458ddebdc73d8ab75fd6befe",
     "apps/docs/src/first-page/opening-mark.tsx": "25e0665d37cd3310705fed2425140b37b56bce9c458ddebdc73d8ab75fd6befe",
