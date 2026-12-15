@@ -9,7 +9,10 @@ export const FirstPage = () => (
     <h1 className='animate-rise text-center font-display text-[34px] leading-[40px] font-medium tracking-[-0.035em] text-balance lg:text-[52px] lg:leading-[60px]'>
       Are you an agent or a human?
     </h1>
-    <div className='mt-7 grid flex-1 auto-rows-[302px] animate-rise gap-7 [animation-delay:0.08s] md:auto-rows-[clamp(420px,calc(100dvh-292px),680px)] md:grid-cols-2 md:gap-6 lg:mt-14'>
+    <p className='mt-2 animate-rise text-center text-small text-ink/75 [animation-delay:0.04s] lg:mt-3 lg:text-body'>
+      Or are you dancer?
+    </p>
+    <div className='mt-7 grid flex-1 auto-rows-[302px] animate-rise gap-7 [animation-delay:0.08s] md:auto-rows-[clamp(420px,calc(100dvh-324px),680px)] md:grid-cols-2 md:gap-6 lg:mt-10'>
       <Answer
         href={routeOfPart('for-agents')}
         title='I’m an agent'
