@@ -1,272 +1,324 @@
-import { Travel } from '@/figure/acts/travel';
+import { TRAVEL_MS, Travel } from '@/figure/acts/travel';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { commandChipBox } from '@/figure/drawings/command-chip';
-import { Flash } from '@/figure/drawings/effects';
+import { Flash, PopCheck, ReadSweep } from '@/figure/drawings/effects';
+import { FolderCard } from '@/figure/drawings/folder-card';
+import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
 import type { Point } from '@/figure/look/point';
-import { RestCycle } from '@/figure/player/rest-loop';
-import {
-  BLOCK_CORNER,
-  type Bead,
-  COPY_LANDS_MS,
-  Command,
-  Copy,
-  Engine,
-  type EngineLayout,
-  History,
-  type HistoryLayout,
-  Record,
-  type RecordLayout,
-  Source,
-  type SourceLayout,
-  StepNote,
-  besideChip,
-  recordBox,
-  versionName,
-} from '@/visual/pages/for-humans/add-to-project/source-and-project';
+import { Part } from '@/figure/player/part';
+import { StepGate } from '@/figure/player/step-gate';
+import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
-import { EmptyWork } from '@/visual/pages/for-humans/empty-work';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
+import { type Box, type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
+
+import { AgentChat, type ChatEntry, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
+
+type PlacedFile = { name: string; owner: 'engine' | 'project' | 'user'; row: Row };
 
 type Layout = {
   width: number;
   height: number;
-  source: SourceLayout;
-  chip: Point;
+  chat: ChatLayout;
   project: Box;
-  work: Box;
-  engine: EngineLayout;
-  record: RecordLayout;
-  history: HistoryLayout;
-  install: number;
-  agent: { from: Point; atRecord: Point; atCommit: Point; exit: Point };
-  blank: { band: Box; blocks: Row[] };
-  prompts: Row;
-  ignored: Point;
+  existing: Row;
+  rusu: Box;
+  copied: Row[];
+  record: Row;
+  install: { outline: Box; rows: Row[] };
+  templates: { outline: Box; rows: Row[] };
+  agent: { atInstall: Point; atExisting: Point; atTemplates: Point };
 };
 
 const LABEL =
-  'Everything is placed. A new project holds no work yet, and its history is empty. Outside it stands the source of Rusu. Agent a7f2 runs rusu init at the top of the project. The engine of the newest version, version 1, is copied into the project with the prompts. Then the files that belong to this project are placed blank: the root plan plans/README.md, PROJECT.md and USER.md, which git ignores. The record, _rusu/rusu.toml, is written last and names version 1. a7f2 commits the install, the first commit on the history.';
+  'Everything is placed. On the left is the chat with agent a7f2, on the right the project, which already holds a CLAUDE.md of the user. a7f2 runs rusu init. The files of Rusu are copied into the project: AGENTS.md, .claude/settings.json and the git hook, and in _rusu/ the folders docs/ and prompts/ and a .gitignore. CLAUDE.md is already there, so it is left alone. The CLAUDE.md of Rusu and a copy of the one of the user wait in _rusu/.install/. a7f2 asks in the chat whether it can add the line of Rusu to the file. The user says yes, and a7f2 adds it and clears the conflict. It runs rusu init --finish. The folder .install/ is gone, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md stand in _rusu/ with the record rusu.toml. Every file is there.';
 
-const SUMMARY = 'rusu init places the engine, and the files of the project as blank files';
+const SUMMARY = 'the agent copies the files, settles what was already there with the user, and places the templates';
 
 const STEPS: FigureStep[] = [
-  { text: 'a new project, with no work and no history yet' },
-  { text: 'the source of Rusu holds the engine, one version after another' },
-  { agent: 'a7f2', text: 'runs rusu init at the top of the project' },
-  { text: 'the newest version of the engine is copied into the project, with the prompts' },
-  { text: 'the files of the project itself are placed blank, and git ignores USER.md' },
-  { agent: 'a7f2', text: 'the record, _rusu/rusu.toml, is written last, and names version 1' },
-  { agent: 'a7f2', text: 'commits the install' },
+  { text: 'the project already holds a CLAUDE.md' },
+  { agent: 'a7f2', text: 'runs rusu init, and the files of Rusu are copied into the project' },
+  { agent: 'a7f2', text: 'finds that CLAUDE.md was already there, and its conflict waits in _rusu/.install/' },
+  { agent: 'a7f2', text: 'asks the user what to do with it' },
+  { agent: 'a7f2', text: 'adds the line Rusu needs, and the conflict is settled' },
+  { agent: 'a7f2', text: 'runs rusu init --finish, .install/ is gone and the templates are placed' },
+  { agent: 'a7f2', text: 'tells the user that every file is there' },
 ];
 
 const PROJECT_STEP = 1;
-const SOURCE_STEP = 2;
-const INIT_STEP = 3;
-const COPY_STEP = 4;
-const BLANK_STEP = 5;
-const RECORD_STEP = 6;
-const COMMIT_STEP = 7;
+const COPY_STEP = 2;
+const CONFLICT_STEP = 3;
+const ASK_STEP = 4;
+const SETTLE_STEP = 5;
+const FINISH_STEP = 6;
+const DONE_STEP = 7;
+
+const CHAT: ChatEntry[] = [
+  { kind: 'command', command: 'rusu init', step: COPY_STEP },
+  { kind: 'agent', lines: ['You already have a CLAUDE.md.', 'Can I add one line to it?'], step: ASK_STEP },
+  { kind: 'user', lines: ['Yes, go ahead'], step: SETTLE_STEP },
+  { kind: 'command', command: 'rusu init --finish', step: FINISH_STEP },
+  { kind: 'work', text: 'Every file is in place', step: DONE_STEP },
+];
+const INIT_ENTRY = 0;
+const QUESTION_ENTRY = 1;
+const FINISH_ENTRY = 3;
+const DONE_ENTRY = 4;
 
 const AGENT = 'agent';
-const AT_CHIP = 0;
-const AT_RECORD = 1;
-const AT_COMMIT = 2;
-const STEP_STOPS = [ABSENT, ABSENT, AT_CHIP, AT_CHIP, AT_CHIP, AT_RECORD, AT_COMMIT];
+const AT_INIT = 0;
+const AT_INSTALL = 1;
+const AT_QUESTION = 2;
+const AT_EXISTING = 3;
+const AT_FINISH = 4;
+const AT_TEMPLATES = 5;
+const STEP_STOPS = [ABSENT, AT_INIT, AT_INSTALL, AT_QUESTION, AT_EXISTING, AT_FINISH, AT_TEMPLATES];
 
-const IGNORED = 'git ignores USER.md';
+const EXISTING = 'CLAUDE.md';
+const INSTALL = '.install/';
 
-const BLANK_FILES: { name: string; owner: 'project' | 'user' }[] = [
-  { name: 'plans/README.md', owner: 'project' },
-  { name: 'PROJECT.md', owner: 'project' },
-  { name: 'USER.md', owner: 'user' },
+const COPIED: { name: string; owner: 'engine' }[] = [
+  { name: 'AGENTS.md', owner: 'engine' },
+  { name: '.claude/settings.json', owner: 'engine' },
+  { name: '.git/hooks/post-commit', owner: 'engine' },
+  { name: 'docs/', owner: 'engine' },
+  { name: 'prompts/', owner: 'engine' },
+  { name: '.gitignore', owner: 'engine' },
 ];
 
-const INIT = 'rusu init';
-const REST_EVERY_MS = 6200;
+const CONFLICT: { name: string; owner: 'engine' | 'project' }[] = [
+  { name: 'rusu/CLAUDE.md', owner: 'engine' },
+  { name: 'project/CLAUDE.md', owner: 'project' },
+];
+
+const NEEDED = 0;
+const BACKUP = 1;
+
+const TEMPLATES: { name: string; owner: 'project' | 'user' }[] = [
+  { name: 'PROJECT.md', owner: 'project' },
+  { name: 'USER.md', owner: 'user' },
+  { name: 'plans/README.md', owner: 'project' },
+  { name: 'plans/MEMORY.md', owner: 'project' },
+];
+
+const COPY_STAGGER_MS = 160;
+const TEMPLATES_AFTER_MS = 700;
 
 const WIDE: Layout = {
   width: 940,
-  height: 426,
-  source: {
-    place: { x: 20, y: 14, width: 260, height: 290 },
-    outline: { x: 36, y: 62, width: 228, height: 226 },
-    rows: {
-      1: { x: 48, y: 238, width: 204 },
-      2: { x: 48, y: 192, width: 204 },
-      3: { x: 48, y: 146, width: 204 },
-    },
-  },
-  chip: { x: 20, y: 322 },
-  project: { x: 310, y: 14, width: 610, height: 290 },
-  work: { x: 330, y: 62, width: 570, height: 44 },
-  engine: {
-    band: { x: 330, y: 142, width: 370, height: 58 },
-    blocks: [
-      { x: 340, y: 153, width: 110 },
-      { x: 460, y: 153, width: 110 },
-      { x: 580, y: 153, width: 110 },
+  height: 442,
+  chat: { box: { x: 20, y: 14, width: 310, height: 414 }, gap: 28 },
+  project: { x: 370, y: 14, width: 550, height: 414 },
+  existing: { x: 650, y: 108, width: 180 },
+  rusu: { x: 390, y: 166, width: 510, height: 244 },
+  copied: [
+    { x: 650, y: 64, width: 180 },
+    { x: 390, y: 64, width: 240 },
+    { x: 390, y: 108, width: 240 },
+    { x: 408, y: 216, width: 130 },
+    { x: 408, y: 262, width: 130 },
+    { x: 408, y: 308, width: 130 },
+  ],
+  record: { x: 408, y: 354, width: 130 },
+  install: {
+    outline: { x: 556, y: 226, width: 326, height: 164 },
+    rows: [
+      { x: 576, y: 270, width: 230 },
+      { x: 576, y: 324, width: 230 },
     ],
-    versionAt: { x: 614, y: 146 },
-    editedAt: { x: 492, y: 204 },
   },
-  record: { card: { x: 720, y: 149 }, versionAt: { x: 746, y: 216 } },
-  history: { outline: { x: 310, y: 324, width: 610, height: 92 }, rail: { from: 330, to: 900, y: 358 } },
-  install: 600,
+  templates: {
+    outline: { x: 556, y: 226, width: 326, height: 164 },
+    rows: [
+      { x: 568, y: 258, width: 146 },
+      { x: 724, y: 258, width: 146 },
+      { x: 568, y: 316, width: 146 },
+      { x: 724, y: 316, width: 146 },
+    ],
+  },
   agent: {
-    from: { x: -40, y: 342 },
-    atRecord: { x: 910, y: 171 },
-    atCommit: { x: 624, y: 336 },
-    exit: { x: 990, y: 384 },
+    atInstall: { x: 844, y: 288 },
+    atExisting: { x: 858, y: 126 },
+    atTemplates: { x: 866, y: 196 },
   },
-  blank: {
-    band: { x: 330, y: 230, width: 480, height: 58 },
-    blocks: [
-      { x: 340, y: 241, width: 150 },
-      { x: 500, y: 241, width: 145 },
-      { x: 655, y: 241, width: 145 },
-    ],
-  },
-  prompts: { x: 822, y: 241, width: 78 },
-  ignored: { x: 150, y: 390 },
 };
 
 const TALL: Layout = {
   width: 360,
-  height: 752,
-  source: {
-    place: { x: 6, y: 6, width: 348, height: 126 },
-    outline: { x: 20, y: 56, width: 320, height: 66 },
-    rows: {
-      1: { x: 30, y: 71, width: 96 },
-      2: { x: 132, y: 71, width: 96 },
-      3: { x: 234, y: 71, width: 96 },
-    },
-  },
-  chip: { x: 6, y: 146 },
-  project: { x: 6, y: 202, width: 348, height: 410 },
-  work: { x: 20, y: 248, width: 320, height: 44 },
-  engine: {
-    band: { x: 20, y: 312, width: 320, height: 58 },
-    blocks: [
-      { x: 30, y: 323, width: 96 },
-      { x: 132, y: 323, width: 96 },
-      { x: 234, y: 323, width: 96 },
+  height: 1010,
+  chat: { box: { x: 6, y: 6, width: 348, height: 328 }, gap: 12 },
+  project: { x: 6, y: 346, width: 348, height: 656 },
+  existing: { x: 22, y: 442, width: 130 },
+  rusu: { x: 22, y: 586, width: 316, height: 400 },
+  copied: [
+    { x: 22, y: 398, width: 130 },
+    { x: 22, y: 486, width: 240 },
+    { x: 22, y: 530, width: 240 },
+    { x: 38, y: 634, width: 138 },
+    { x: 184, y: 634, width: 138 },
+    { x: 38, y: 680, width: 138 },
+  ],
+  record: { x: 184, y: 680, width: 138 },
+  install: {
+    outline: { x: 34, y: 746, width: 292, height: 220 },
+    rows: [
+      { x: 48, y: 786, width: 206 },
+      { x: 48, y: 846, width: 206 },
     ],
-    versionAt: { x: 262, y: 316 },
-    editedAt: { x: 164, y: 374 },
   },
-  record: { card: { x: 20, y: 380 }, versionAt: { x: 212, y: 407 } },
-  history: { outline: { x: 6, y: 650, width: 348, height: 92 }, rail: { from: 20, to: 340, y: 682 } },
-  install: 230,
+  templates: {
+    outline: { x: 34, y: 746, width: 292, height: 220 },
+    rows: [
+      { x: 48, y: 768, width: 264 },
+      { x: 48, y: 816, width: 264 },
+      { x: 48, y: 864, width: 264 },
+      { x: 48, y: 912, width: 264 },
+    ],
+  },
   agent: {
-    from: { x: -40, y: 166 },
-    atRecord: { x: 300, y: 404 },
-    atCommit: { x: 252, y: 660 },
-    exit: { x: 400, y: 730 },
+    atInstall: { x: 290, y: 804 },
+    atExisting: { x: 180, y: 460 },
+    atTemplates: { x: 306, y: 604 },
   },
-  blank: {
-    band: { x: 20, y: 448, width: 320, height: 102 },
-    blocks: [
-      { x: 30, y: 460, width: 145 },
-      { x: 185, y: 460, width: 145 },
-      { x: 30, y: 504, width: 300 },
-    ],
-  },
-  prompts: { x: 20, y: 562, width: 320 },
-  ignored: { x: 180, y: 634 },
 };
 
-const agentRoute = (layout: Layout): Route => ({
-  from: layout.agent.from,
-  legs: [
-    { to: besideChip(layout.chip, INIT), tag: 'right' },
-    { to: layout.agent.atRecord, tag: 'above' },
-    { to: layout.agent.atCommit, tag: 'right' },
-  ],
-  exit: layout.agent.exit,
-});
+const entryBox = (layout: Layout, entry: number): Box => chatEntryBox(layout.chat, CHAT, entry);
 
-const beadsOf = (layout: Layout): Bead[] => [{ x: layout.install, label: 'install', step: COMMIT_STEP, delay: 500 }];
+const agentRoute = (layout: Layout): Route => {
+  const beside = (entry: number): Point => besideEntry(entryBox(layout, entry));
+  const atInit = beside(INIT_ENTRY);
 
-const BlankFiles = ({ layout }: { layout: Layout['blank'] }) => (
-  <Added step={BLANK_STEP} box={layout.band}>
-    <OwnerOutline {...layout.band} owner='project' label='blank files' delay={150} steps={[BLANK_STEP]} />
-    {BLANK_FILES.map(({ name, owner }, index) => (
+  return {
+    from: { x: atInit.x + 40, y: atInit.y - 34 },
+    legs: [
+      { to: atInit, tag: 'right' },
+      { to: layout.agent.atInstall, tag: 'above' },
+      { to: beside(QUESTION_ENTRY), tag: 'above' },
+      { to: layout.agent.atExisting, tag: 'above' },
+      { to: beside(FINISH_ENTRY), tag: 'above' },
+      { to: layout.agent.atTemplates, tag: 'left' },
+    ],
+    exit: besideEntry({ ...entryBox(layout, DONE_ENTRY), width: 200 }),
+  };
+};
+
+const copiedFiles = (layout: Layout): PlacedFile[] =>
+  COPIED.map((file, index) => ({ ...file, row: layout.copied[index]! }));
+
+const CopiedFiles = ({ layout }: { layout: Layout }) => {
+  const chip = entryBox(layout, INIT_ENTRY);
+
+  return copiedFiles(layout).map(({ name, owner, row }, index) => {
+    const block = <Block {...row} name={name} owner={owner} />;
+
+    return (
+      <Part key={name} steps={[COPY_STEP]}>
+        <StepGate at={[COPY_STEP]} otherwise={block}>
+          <Travel from={{ x: chip.x, y: chip.y }} to={row} delay={900 + index * COPY_STAGGER_MS}>
+            {block}
+          </Travel>
+        </StepGate>
+      </Part>
+    );
+  });
+};
+
+const Conflict = ({ layout }: { layout: Layout['install'] }) => (
+  <Part steps={[CONFLICT_STEP]} until={FINISH_STEP}>
+    <Added step={CONFLICT_STEP} box={layout.outline}>
+      <rect
+        {...layout.outline}
+        rx='16'
+        strokeWidth='1.8'
+        strokeLinecap='round'
+        strokeDasharray='2 5'
+        className='fill-coral/6 stroke-coral'
+      />
+      <FigureText x={layout.outline.x + 20} y={layout.outline.y + 28} kind='path'>
+        {INSTALL}
+      </FigureText>
+      <StepGate
+        from={SETTLE_STEP}
+        otherwise={<FolderRow {...layout.rows[NEEDED]!} {...CONFLICT[NEEDED]!} delay={200} />}
+      >
+        <FolderRow {...layout.rows[NEEDED]!} {...CONFLICT[NEEDED]!} state='struck' />
+      </StepGate>
+      <FolderRow {...layout.rows[BACKUP]!} {...CONFLICT[BACKUP]!} delay={350} />
+    </Added>
+  </Part>
+);
+
+const Templates = ({ layout }: { layout: Layout }) => (
+  <>
+    <OwnerOutline
+      {...layout.templates.outline}
+      owner='project'
+      label='templates'
+      delay={TEMPLATES_AFTER_MS}
+      steps={[FINISH_STEP]}
+    />
+    {TEMPLATES.map(({ name, owner }, index) => (
       <Block
         key={name}
-        {...layout.blocks[index]!}
+        {...layout.templates.rows[index]!}
         name={name}
         owner={owner}
-        delay={300 + index * 120}
-        steps={[BLANK_STEP]}
+        delay={TEMPLATES_AFTER_MS + 200 + index * 140}
+        steps={[FINISH_STEP]}
       />
     ))}
-  </Added>
-);
-
-const RestCopy = ({ layout }: { layout: Layout }) => {
-  const from = layout.source.rows[1];
-  const { band } = layout.engine;
-  const to = { x: band.x + band.width / 2 - from.width / 2, y: band.y + 11 };
-
-  return (
-    <Travel from={from} to={to} delay={300}>
-      <g data-act='' style={{ animation: 'figure-gone 600ms ease-in 1500ms both' }}>
-        <Block {...to} width={from.width} name={versionName(1)} nameKind='thing' owner='engine' />
-      </g>
-    </Travel>
-  );
-};
-
-const drawingOf = (layout: Layout) => (
-  <>
-    <Pool cx={layout.source.place.x + 120} cy={layout.source.place.y + 140} r={180} colour='blue' />
-    <Pool cx={layout.project.x + layout.project.width / 2} cy={layout.project.y + 100} r={260} colour='cyan' />
-    <Source layout={layout.source} versions={[{ version: 1, step: SOURCE_STEP }]} />
-    <Command at={layout.chip} command={INIT} step={INIT_STEP} />
-    <Place {...layout.project} name='project' delay={100} steps={[PROJECT_STEP]} />
-    <EmptyWork box={layout.work} step={PROJECT_STEP} />
-    <History layout={layout.history} step={PROJECT_STEP} beads={beadsOf(layout)} />
-    <Copy from={layout.source.rows[1]} band={layout.engine.band} version={1} step={COPY_STEP} />
-    <Engine layout={layout.engine} step={COPY_STEP} delay={COPY_LANDS_MS} version={{ before: 1 }} />
-    <Added step={COPY_STEP} box={blockBox(layout.prompts)} corner={BLOCK_CORNER}>
-      <Block
-        {...layout.prompts}
-        name='prompts'
-        nameKind='thing'
-        owner='engine'
-        delay={COPY_LANDS_MS}
-        steps={[COPY_STEP]}
-      />
-    </Added>
-    <BlankFiles layout={layout.blank} />
-    <Record layout={layout.record} step={RECORD_STEP} delay={200} version={{ before: 1 }} isAdded />
-    <OnArrival actor={AGENT} stop={AT_CHIP}>
-      <Flash {...commandChipBox(layout.chip, INIT)} corner={20} />
-    </OnArrival>
-    <OnArrival actor={AGENT} stop={AT_RECORD}>
-      <Flash {...recordBox(layout.record)} corner={13} />
-    </OnArrival>
-    <StepNote at={layout.ignored} lines={[IGNORED]} step={BLANK_STEP} />
-    <RestCycle everyMs={REST_EVERY_MS} items={[<RestCopy key='copy' layout={layout} />]} />
-    <Actor
-      id={AGENT}
-      route={agentRoute(layout)}
-      stepStops={STEP_STOPS}
-      rest='stay'
-      restStop={ABSENT}
-      names={['a7f2']}
-    />
+    <Block {...layout.record} name='rusu.toml' owner='engine' delay={TRAVEL_MS + 500} steps={[FINISH_STEP]} />
   </>
 );
+
+const drawingOf = (layout: Layout) => {
+  const existing = blockBox(layout.existing);
+
+  return (
+    <>
+      <Pool cx={layout.chat.box.x + 150} cy={layout.chat.box.y + 160} r={210} colour='mint' />
+      <Pool cx={layout.project.x + 280} cy={layout.project.y + 200} r={270} colour='cyan' />
+      <AgentChat layout={layout.chat} entries={CHAT} />
+      <Place {...layout.project} name='my-project' delay={100} steps={[PROJECT_STEP]} />
+      <Block {...layout.existing} name={EXISTING} owner='project' delay={400} steps={[PROJECT_STEP]} />
+      <FolderCard {...layout.rusu} name='_rusu/' delay={500} steps={[COPY_STEP]} />
+      <CopiedFiles layout={layout} />
+      <Conflict layout={layout.install} />
+      <Templates layout={layout} />
+      <OnArrival actor={AGENT} stop={AT_INIT}>
+        <Flash {...entryBox(layout, INIT_ENTRY)} corner={23} />
+      </OnArrival>
+      <Part steps={[CONFLICT_STEP]} until={FINISH_STEP}>
+        <OnArrival actor={AGENT} stop={AT_INSTALL}>
+          <Flash {...existing} corner={BLOCK_CORNER + 3} />
+          {layout.install.rows.map((row, index) => (
+            <ReadSweep key={CONFLICT[index]!.name} {...row} height={ROW_HEIGHT} corner={12} delay={index * 350} />
+          ))}
+        </OnArrival>
+      </Part>
+      <OnArrival actor={AGENT} stop={AT_EXISTING}>
+        <Flash {...existing} corner={BLOCK_CORNER + 3} />
+        <PopCheck {...markOf(existing)} delay={500} />
+      </OnArrival>
+      <OnArrival actor={AGENT} stop={AT_FINISH}>
+        <Flash {...entryBox(layout, FINISH_ENTRY)} corner={23} />
+      </OnArrival>
+      <OnArrival actor={AGENT} stop={AT_TEMPLATES}>
+        {layout.templates.rows.map((row, index) => (
+          <ReadSweep key={TEMPLATES[index]!.name} {...blockBox(row)} corner={BLOCK_CORNER} delay={index * 250} />
+        ))}
+      </OnArrival>
+      <Actor id={AGENT} route={agentRoute(layout)} stepStops={STEP_STOPS} names={['a7f2']} />
+    </>
+  );
+};
 
 export const EverythingIsPlaced = () => (
   <Figure

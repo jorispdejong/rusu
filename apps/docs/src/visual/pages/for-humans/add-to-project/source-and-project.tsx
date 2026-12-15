@@ -261,14 +261,11 @@ interface RecordProps {
   step: number;
   delay?: number;
   version: { before: Version; after?: Version; changeAt?: number; delay?: number };
-  isAdded?: boolean;
 }
 
-export const Record = ({ layout, step, delay = 0, version, isAdded = false }: RecordProps) => (
+export const Record = ({ layout, step, delay = 0, version }: RecordProps) => (
   <Part steps={[step]}>
-    <Added step={isAdded ? step : -1} box={recordBox(layout)} corner={13}>
-      <FileCard {...layout.card} name={RECORD_NAME} owner='engine' delay={delay} />
-    </Added>
+    <FileCard {...layout.card} name={RECORD_NAME} owner='engine' delay={delay} />
     <g>
       <ChangingNote
         at={layout.versionAt}

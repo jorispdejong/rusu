@@ -1,14 +1,16 @@
 # New project
 
-A new project is set up in two moments. A command places every file, and then an agent fills them in with you.
+You ask your agent to add Rusu, and it does the rest. It places every file, and then it fills them in with you.
+
+## One message
+
+The message is all you type. The agent reads the docs written for it, installs `rusu` on your machine, and checks that the machine has the tools Rusu needs. Then it makes a folder for the project, or takes the one you name, and runs `rusu init` in it. The command creates the git repository when there is none.
 
 ## Everything is placed
 
-`rusu init` runs in the top folder of the project, and creates the git repository when there is none. It copies the newest engine into the project, with the prompts. It also places the files that belong to this project alone: the root plan, `PROJECT.md` and `USER.md`. Those are blank, because only you know what goes in them. Git ignores `USER.md`, so it stays yours.
+`rusu init` copies the files of Rusu into the project. In an empty folder nothing stands in the way, so it places the templates in the same run. When one of the files [outside `_rusu/`](/for-humans/add-to-project#every-file) is already there, the command leaves it alone. It puts what Rusu needs in `_rusu/.install/`, beside a copy of yours, and the agent settles each one with you.
 
-When one of the files outside `_rusu/` is already there, the agent first [settles it with you](/for-humans/add-to-project#every-file), and `rusu init --finish` places the blank files after that.
-
-The record, `_rusu/rusu.toml`, is written last. An install that stopped halfway has no record, so running the command again completes it.
+Once nothing is left to settle, the agent runs `rusu init --finish`, which places the templates. They are blank, because only you know what goes in them. Git ignores `USER.md`, so it stays yours. The record, `_rusu/rusu.toml`, is written last, so an install that stopped halfway is seen and completed.
 
 ## The setup
 
