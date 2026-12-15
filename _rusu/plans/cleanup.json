@@ -11,6 +11,25 @@
       "_rusu/plans/brand/system.md"
     ]
   },
+  "docs/how-rusu-works/what-a-project-holds/project-instructions": {
+    "verdict": "cleaned",
+    "at": "a8262e203d2c86a052d0a1e2565ff2a8f53167ea1b86e862aad74e418e1df1f8",
+    "date": "2026-12-15",
+    "files": [
+      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/MEMORY.md",
+      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/README.md",
+      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/conventions.md",
+      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/coverage.json",
+      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/overview.md",
+      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/figures.ts",
+      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx",
+      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/one-kind-of-work.tsx",
+      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/owned-by-the-project.tsx",
+      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/every-line.tsx",
+      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/figures.ts",
+      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/project-md-holds.tsx"
+    ]
+  },
   "docs/site/figure-kit": {
     "verdict": "cleaned",
     "at": "0be4da43def49b8e30940cb6776372d1a90b16d5b92f10efdff211bdecf9efe7",
