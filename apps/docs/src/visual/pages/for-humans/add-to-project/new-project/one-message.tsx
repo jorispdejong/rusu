@@ -15,7 +15,8 @@ import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Box, type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
-import { AgentChat, type ChatEntry, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
+import { AgentChat, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
+import { CHECK_STEP, FIRST_MESSAGE, INIT_STEP, INSTALL_STEP, READ_STEP } from './first-message';
 
 type Layout = {
   width: number;
@@ -39,12 +40,6 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'runs rusu init in a new folder' },
 ];
 
-const ASK_STEP = 1;
-const READ_STEP = 2;
-const INSTALL_STEP = 3;
-const CHECK_STEP = 4;
-const INIT_STEP = 5;
-
 const AGENT = 'agent';
 const AT_DOCS = 0;
 const AT_RUSU = 1;
@@ -52,13 +47,6 @@ const AT_TOOLS = 2;
 const AT_CHIP = 3;
 const STEP_STOPS = [ABSENT, AT_DOCS, AT_RUSU, AT_TOOLS, AT_CHIP];
 
-const CHAT: ChatEntry[] = [
-  { kind: 'user', lines: ['Read docs.rusu.app/for-agents', 'and add it to my project'], step: ASK_STEP },
-  { kind: 'work', text: 'Reading the docs', step: READ_STEP },
-  { kind: 'work', text: 'Installing Rusu', step: INSTALL_STEP },
-  { kind: 'work', text: 'Checking your machine', step: CHECK_STEP },
-  { kind: 'work', text: 'Starting in a new folder', step: INIT_STEP },
-];
 const FIRST_WORK = 1;
 
 const DOCS = 'docs.rusu.app/for-agents';
@@ -123,7 +111,7 @@ const TALL: Layout = {
 };
 
 const agentRoute = (layout: Layout): Route => {
-  const desk = besideEntry({ ...chatEntryBox(layout.chat, CHAT, FIRST_WORK), width: 190 });
+  const desk = besideEntry({ ...chatEntryBox(layout.chat, FIRST_MESSAGE, FIRST_WORK), width: 190 });
 
   return {
     from: desk,
@@ -207,7 +195,7 @@ const drawingOf = (layout: Layout) => (
   <>
     <Pool cx={layout.chat.box.x + 150} cy={layout.chat.box.y + 160} r={210} colour='mint' />
     <Pool cx={layout.machine.place.x + 300} cy={layout.machine.place.y + 110} r={260} colour='cyan' />
-    <AgentChat layout={layout.chat} entries={CHAT} />
+    <AgentChat layout={layout.chat} entries={FIRST_MESSAGE} />
     <Docs layout={layout.docs} />
     <Machine layout={layout.machine} />
     <Project layout={layout.project} />

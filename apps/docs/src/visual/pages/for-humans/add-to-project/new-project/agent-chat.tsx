@@ -1,15 +1,18 @@
+import { useId } from 'react';
+
 import { TypedLine, typingMs } from '@/figure/acts/typed-line';
-import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { HoldsCheck } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import { User } from '@/figure/drawings/user';
 import { FigureText } from '@/figure/look/figure-text';
-import { APPEAR, at } from '@/figure/look/motion';
+import { APPEAR, FADE, at } from '@/figure/look/motion';
 import type { Point } from '@/figure/look/point';
-import { textWidth } from '@/figure/look/text-width';
+import { monoWidth, textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import type { Box } from '@/visual/pages/for-humans/parts';
+
+import { ScrolledUp } from './scrolled-up';
 
 export type ChatEntry =
   | { kind: 'user'; lines: string[]; step: number }
@@ -17,7 +20,7 @@ export type ChatEntry =
   | { kind: 'work'; text: string; step: number }
   | { kind: 'command'; command: string; step: number };
 
-export type ChatLayout = { box: Box; gap: number };
+export type ChatLayout = { box: Box; gap: number; earlierRoom?: number };
 
 const CHAT_NAME = 'chat with your agent';
 const HEAD = 54;
@@ -31,7 +34,14 @@ const BUBBLE_CORNER = 16;
 const BUBBLE_SLACK = 8;
 const WORK_HEIGHT = 26;
 const WORK_TEXT_INSET = 30;
-const COMMAND_HEIGHT = 40;
+const COMMAND_HEIGHT = 30;
+const COMMAND_VERB = 'Running';
+const COMMAND_SIZE = 13.5;
+const COMMAND_PAD = 10;
+const COMMAND_BASELINE = 20;
+const COMMAND_INSET = WORK_TEXT_INSET + 66;
+const FADE_TOP = 42;
+const FADE_HEIGHT = 13;
 const USER_ROOM = 48;
 const USER_RADIUS = 20;
 const TYPING_DELAY_MS = 500;
@@ -43,16 +53,20 @@ const entryHeight = (entry: ChatEntry): number => {
   return entry.lines.length * LEADING + BUBBLE_PAD_Y * 2;
 };
 
+const commandWidth = (command: string): number => Math.round(monoWidth(command, COMMAND_SIZE) + COMMAND_PAD * 2);
+
 const bubbleWidth = (lines: string[]): number =>
   Math.round(Math.max(...lines.map(line => textWidth(line, TEXT_SIZE))) + BUBBLE_PAD_X * 2 + BUBBLE_SLACK);
 
-export const chatEntryBox = ({ box, gap }: ChatLayout, entries: ChatEntry[], index: number): Box => {
+const heightOf = (entries: ChatEntry[], gap: number): number =>
+  entries.reduce((height, entry) => height + entryHeight(entry) + gap, 0);
+
+export const chatEntryBox = ({ box, gap, earlierRoom = 0 }: ChatLayout, entries: ChatEntry[], index: number): Box => {
   const entry = entries[index]!;
-  const above = entries.slice(0, index).reduce((height, earlier) => height + entryHeight(earlier) + gap, 0);
-  const left = { x: box.x + INSET, y: box.y + HEAD + above };
+  const left = { x: box.x + INSET, y: box.y + HEAD + earlierRoom + heightOf(entries.slice(0, index), gap) };
   const height = entryHeight(entry);
   if (entry.kind === 'work') return { ...left, width: box.width - INSET * 2, height };
-  if (entry.kind === 'command') return commandChipBox(left, entry.command);
+  if (entry.kind === 'command') return { ...left, width: COMMAND_INSET + commandWidth(entry.command), height };
   const width = bubbleWidth(entry.lines);
   if (entry.kind === 'agent') return { ...left, width, height };
   return { ...left, x: box.x + box.width - USER_ROOM - width, width, height };
@@ -60,21 +74,29 @@ export const chatEntryBox = ({ box, gap }: ChatLayout, entries: ChatEntry[], ind
 
 export const besideEntry = (box: Box): Point => ({ x: box.x + box.width + STAND_GAP, y: box.y + box.height / 2 });
 
-const UserBubble = ({ box, lines }: { box: Box; lines: string[] }) => (
+const SentLine = ({ x, y, text }: Point & { text: string }) => (
+  <text x={x} y={y} className='fill-surface font-text font-medium' style={{ fontSize: TEXT_SIZE }}>
+    {text}
+  </text>
+);
+
+const UserBubble = ({ box, lines, isSent }: { box: Box; lines: string[]; isSent: boolean }) => (
   <>
     <rect {...box} rx={BUBBLE_CORNER} className='fill-ink' />
-    {lines.map((line, index) => (
-      <TypedLine
-        key={line}
-        x={box.x + BUBBLE_PAD_X}
-        y={box.y + BUBBLE_BASELINE + index * LEADING}
-        text={line}
-        size={TEXT_SIZE}
-        look='text'
-        delay={TYPING_DELAY_MS + typingMs(lines.slice(0, index).join(''))}
-        className='fill-surface'
-      />
-    ))}
+    {lines.map((line, index) => {
+      const spot = { x: box.x + BUBBLE_PAD_X, y: box.y + BUBBLE_BASELINE + index * LEADING, text: line };
+      if (isSent) return <SentLine key={line} {...spot} />;
+      return (
+        <TypedLine
+          key={line}
+          {...spot}
+          size={TEXT_SIZE}
+          look='text'
+          delay={TYPING_DELAY_MS + typingMs(lines.slice(0, index).join(''))}
+          className='fill-surface'
+        />
+      );
+    })}
     <User x={box.x + box.width + USER_ROOM / 2} y={box.y + box.height - USER_RADIUS} />
   </>
 );
@@ -105,26 +127,57 @@ const WorkMark = ({ x, y }: Point) => (
   </>
 );
 
-const WorkLine = ({ box, text, step }: { box: Box; text: string; step: number }) => {
+const WorkState = ({ box, step }: { box: Box; step: number }) => {
   const mark = { x: box.x + 10, y: box.y + box.height / 2 };
 
   return (
-    <g className={APPEAR} style={at(150)}>
-      <StepGate from={step + 1} otherwise={<WorkMark {...mark} />}>
-        <HoldsCheck {...mark} />
-      </StepGate>
-      <FigureText x={box.x + WORK_TEXT_INSET} y={mark.y + 5}>
-        {text}
-      </FigureText>
-    </g>
+    <StepGate from={step + 1} otherwise={<WorkMark {...mark} />}>
+      <HoldsCheck {...mark} />
+    </StepGate>
   );
 };
 
-const Entry = ({ entry, box }: { entry: ChatEntry; box: Box }) => {
-  if (entry.kind === 'user') return <UserBubble box={box} lines={entry.lines} />;
+const WorkLine = ({ box, text, step }: { box: Box; text: string; step: number }) => (
+  <g className={APPEAR} style={at(150)}>
+    <WorkState box={box} step={step} />
+    <FigureText x={box.x + WORK_TEXT_INSET} y={box.y + box.height / 2 + 5}>
+      {text}
+    </FigureText>
+  </g>
+);
+
+const CommandLine = ({ box, command, step }: { box: Box; command: string; step: number }) => (
+  <g className={APPEAR} style={at(150)}>
+    <WorkState box={box} step={step} />
+    <FigureText x={box.x + WORK_TEXT_INSET} y={box.y + COMMAND_BASELINE}>
+      {COMMAND_VERB}
+    </FigureText>
+    <rect
+      x={box.x + COMMAND_INSET}
+      y={box.y}
+      width={commandWidth(command)}
+      height={box.height}
+      rx='9'
+      strokeWidth='1.2'
+      className='fill-coral/12 stroke-coral/45'
+    />
+    <text
+      x={box.x + COMMAND_INSET + COMMAND_PAD}
+      y={box.y + COMMAND_BASELINE}
+      className='fill-ink font-code font-medium'
+      style={{ fontSize: COMMAND_SIZE }}
+    >
+      {command}
+    </text>
+  </g>
+);
+
+const Entry = ({ entry, box, isEarlier = false }: { entry: ChatEntry; box: Box; isEarlier?: boolean }) => {
+  const step = isEarlier ? 0 : entry.step;
+  if (entry.kind === 'user') return <UserBubble box={box} lines={entry.lines} isSent={isEarlier} />;
   if (entry.kind === 'agent') return <AgentBubble box={box} lines={entry.lines} />;
-  if (entry.kind === 'work') return <WorkLine box={box} text={entry.text} step={entry.step} />;
-  return <CommandChip x={box.x} y={box.y} command={entry.command} delay={150} />;
+  if (entry.kind === 'work') return <WorkLine box={box} text={entry.text} step={step} />;
+  return <CommandLine box={box} command={entry.command} step={step} />;
 };
 
 interface AgentChatProps {
@@ -142,3 +195,39 @@ export const AgentChat = ({ layout, entries }: AgentChatProps) => (
     ))}
   </>
 );
+
+interface EarlierChatProps {
+  layout: ChatLayout & { earlierRoom: number };
+  entries: ChatEntry[];
+  scrollsAt: number;
+}
+
+export const EarlierChat = ({ layout, entries, scrollsAt }: EarlierChatProps) => {
+  const maskId = useId();
+  const fadeId = useId();
+  const { box, gap, earlierRoom } = layout;
+  const top = box.y + FADE_TOP;
+  const hidden = heightOf(entries, gap) - earlierRoom;
+  const scrolled = { box: { ...box, y: box.y - hidden }, gap };
+
+  return (
+    <Part steps={[1]}>
+      <defs>
+        <linearGradient id={fadeId} gradientUnits='userSpaceOnUse' x1='0' x2='0' y1={top} y2={top + FADE_HEIGHT}>
+          <stop offset='0' stopColor='white' stopOpacity='0' />
+          <stop offset='1' stopColor='white' />
+        </linearGradient>
+        <mask id={maskId} maskUnits='userSpaceOnUse' x={box.x} y={top} width={box.width} height={box.height - FADE_TOP}>
+          <rect x={box.x} y={top} width={box.width} height={box.height - FADE_TOP} fill={`url(#${fadeId})`} />
+        </mask>
+      </defs>
+      <g mask={`url(#${maskId})`} className={FADE} style={at(100)}>
+        <ScrolledUp from={scrollsAt} distance={hidden}>
+          {entries.map((entry, index) => (
+            <Entry key={index} entry={entry} box={chatEntryBox(scrolled, entries, index)} isEarlier />
+          ))}
+        </ScrolledUp>
+      </g>
+    </Part>
+  );
+};

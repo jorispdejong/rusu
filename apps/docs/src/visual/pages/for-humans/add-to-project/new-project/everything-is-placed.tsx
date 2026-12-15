@@ -19,14 +19,15 @@ import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Box, type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
-import { AgentChat, type ChatEntry, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
+import { AgentChat, type ChatEntry, type ChatLayout, EarlierChat, besideEntry, chatEntryBox } from './agent-chat';
+import { FIRST_MESSAGE } from './first-message';
 
 type PlacedFile = { name: string; owner: 'engine' | 'project' | 'user'; row: Row };
 
 type Layout = {
   width: number;
   height: number;
-  chat: ChatLayout;
+  chat: ChatLayout & { earlierRoom: number };
   project: Box;
   existing: Row;
   rusu: Box;
@@ -38,7 +39,7 @@ type Layout = {
 };
 
 const LABEL =
-  'Everything is placed. On the left is the chat with agent a7f2, on the right the project, which already holds a CLAUDE.md of the user. a7f2 runs rusu init. The files of Rusu are copied into the project: AGENTS.md, .claude/settings.json and the git hook, and in _rusu/ the folders docs/ and prompts/ and a .gitignore. CLAUDE.md is already there, so it is left alone. The CLAUDE.md of Rusu and a copy of the one of the user wait in _rusu/.install/. a7f2 asks in the chat whether it can add the line of Rusu to the file. The user says yes, and a7f2 adds it and clears the conflict. It runs rusu init --finish. The folder .install/ is gone, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md stand in _rusu/ with the record rusu.toml. Every file is there.';
+  'Everything is placed. On the left the chat with agent a7f2 goes on from the one message of the user, scrolled down, and on the right is the project, which already holds a CLAUDE.md of the user. a7f2 runs rusu init. The files of Rusu are copied into the project: AGENTS.md, .claude/settings.json and the git hook, and in _rusu/ the folders docs/ and prompts/ and a .gitignore. CLAUDE.md is already there, so it is left alone. The CLAUDE.md of Rusu and a copy of the one of the user wait in _rusu/.install/. a7f2 asks in the chat whether it can add the line of Rusu to the file. The user says yes, and a7f2 adds it and clears the conflict. It runs rusu init --finish. The folder .install/ is gone, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md stand in _rusu/ with the record rusu.toml. Every file is there.';
 
 const SUMMARY = 'the agent copies the files, settles what was already there with the user, and places the templates';
 
@@ -113,11 +114,11 @@ const TEMPLATES_AFTER_MS = 700;
 
 const WIDE: Layout = {
   width: 940,
-  height: 442,
-  chat: { box: { x: 20, y: 14, width: 310, height: 414 }, gap: 28 },
-  project: { x: 370, y: 14, width: 550, height: 414 },
+  height: 456,
+  chat: { box: { x: 20, y: 14, width: 310, height: 428 }, gap: 16, earlierRoom: 108 },
+  project: { x: 370, y: 14, width: 550, height: 428 },
   existing: { x: 650, y: 108, width: 180 },
-  rusu: { x: 390, y: 166, width: 510, height: 244 },
+  rusu: { x: 390, y: 166, width: 510, height: 258 },
   copied: [
     { x: 650, y: 64, width: 180 },
     { x: 390, y: 64, width: 240 },
@@ -152,40 +153,40 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   width: 360,
-  height: 1010,
-  chat: { box: { x: 6, y: 6, width: 348, height: 328 }, gap: 12 },
-  project: { x: 6, y: 346, width: 348, height: 656 },
-  existing: { x: 22, y: 442, width: 130 },
-  rusu: { x: 22, y: 586, width: 316, height: 400 },
+  height: 1086,
+  chat: { box: { x: 6, y: 6, width: 348, height: 404 }, gap: 12, earlierRoom: 100 },
+  project: { x: 6, y: 422, width: 348, height: 656 },
+  existing: { x: 22, y: 518, width: 130 },
+  rusu: { x: 22, y: 662, width: 316, height: 400 },
   copied: [
-    { x: 22, y: 398, width: 130 },
-    { x: 22, y: 486, width: 240 },
-    { x: 22, y: 530, width: 240 },
-    { x: 38, y: 634, width: 138 },
-    { x: 184, y: 634, width: 138 },
-    { x: 38, y: 680, width: 138 },
+    { x: 22, y: 474, width: 130 },
+    { x: 22, y: 562, width: 240 },
+    { x: 22, y: 606, width: 240 },
+    { x: 38, y: 710, width: 138 },
+    { x: 184, y: 710, width: 138 },
+    { x: 38, y: 756, width: 138 },
   ],
-  record: { x: 184, y: 680, width: 138 },
+  record: { x: 184, y: 756, width: 138 },
   install: {
-    outline: { x: 34, y: 746, width: 292, height: 220 },
+    outline: { x: 34, y: 822, width: 292, height: 220 },
     rows: [
-      { x: 48, y: 786, width: 206 },
-      { x: 48, y: 846, width: 206 },
+      { x: 48, y: 862, width: 206 },
+      { x: 48, y: 922, width: 206 },
     ],
   },
   templates: {
-    outline: { x: 34, y: 746, width: 292, height: 220 },
+    outline: { x: 34, y: 822, width: 292, height: 220 },
     rows: [
-      { x: 48, y: 768, width: 264 },
-      { x: 48, y: 816, width: 264 },
-      { x: 48, y: 864, width: 264 },
-      { x: 48, y: 912, width: 264 },
+      { x: 48, y: 844, width: 264 },
+      { x: 48, y: 892, width: 264 },
+      { x: 48, y: 940, width: 264 },
+      { x: 48, y: 988, width: 264 },
     ],
   },
   agent: {
-    atInstall: { x: 290, y: 804 },
-    atExisting: { x: 180, y: 460 },
-    atTemplates: { x: 306, y: 604 },
+    atInstall: { x: 290, y: 880 },
+    atExisting: { x: 180, y: 536 },
+    atTemplates: { x: 306, y: 680 },
   },
 };
 
@@ -286,6 +287,7 @@ const drawingOf = (layout: Layout) => {
       <Pool cx={layout.chat.box.x + 150} cy={layout.chat.box.y + 160} r={210} colour='mint' />
       <Pool cx={layout.project.x + 280} cy={layout.project.y + 200} r={270} colour='cyan' />
       <AgentChat layout={layout.chat} entries={CHAT} />
+      <EarlierChat layout={layout.chat} entries={FIRST_MESSAGE} scrollsAt={COPY_STEP} />
       <Place {...layout.project} name='my-project' delay={100} steps={[PROJECT_STEP]} />
       <Block {...layout.existing} name={EXISTING} owner='project' delay={400} steps={[PROJECT_STEP]} />
       <FolderCard {...layout.rusu} name='_rusu/' delay={500} steps={[COPY_STEP]} />
@@ -293,7 +295,7 @@ const drawingOf = (layout: Layout) => {
       <Conflict layout={layout.install} />
       <Templates layout={layout} />
       <OnArrival actor={AGENT} stop={AT_INIT}>
-        <Flash {...entryBox(layout, INIT_ENTRY)} corner={23} />
+        <Flash {...entryBox(layout, INIT_ENTRY)} corner={14} />
       </OnArrival>
       <Part steps={[CONFLICT_STEP]} until={FINISH_STEP}>
         <OnArrival actor={AGENT} stop={AT_INSTALL}>
@@ -308,7 +310,7 @@ const drawingOf = (layout: Layout) => {
         <PopCheck {...markOf(existing)} delay={500} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_FINISH}>
-        <Flash {...entryBox(layout, FINISH_ENTRY)} corner={23} />
+        <Flash {...entryBox(layout, FINISH_ENTRY)} corner={14} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_TEMPLATES}>
         {layout.templates.rows.map((row, index) => (
