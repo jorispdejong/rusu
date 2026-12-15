@@ -16,13 +16,16 @@ The page starts from the very basics, which is why a user might want something o
 
 These hold for the design.
 
-- **Orchestration is one layer on top of several projects.** It is a single folder, "completely separate from the children in it". It uses many ideas of Rusu and leaves out what it does not need.
+- **Orchestration is one layer on top of several projects.** It is initialized in a folder of its own and manages the folders the user picks, wherever they are on the computer. So the user keeps any structure for their projects, and no project has to stand inside the folder of orchestration. It uses many ideas of Rusu and leaves out what it does not need.
 - **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
 - **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
 - **Errands is the project for one-off tasks,** the ones that belong to no other project.
 - **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).
 - **Only what the user can do reaches the surface,** from every project, errands included. A to-do an agent can do stays in its project, so a software project with many open to-dos does not clutter the surface.
 - **The surface holds what is in motion, and a project holds what is settled.** What came of an item goes into its project, and the item leaves the surface. A to-do that is done often has an outcome the project needs, such as the time of an appointment, and orchestration brings it there.
+- **An item is on the surface only while it is the turn of the user.** One that waits on somebody else is out of sight, and it returns when the user can act on it.
+- **Orchestration recommends an answer and the user gives it.** When the user decided something before, the recommendation stands with the question on the surface. Orchestration never sends an answer of its own.
+- **Orchestration does no work in a project.** It directs other agents and delegates the work to them.
 - **A software project is assumed to have Rusu, and not every project is software.** When the user tells orchestration that they want to start a new project, it sets the project up with Rusu by default.
 - **The user can still work in one project directly,** with agents in that project.
 
@@ -36,12 +39,12 @@ The first figure shows a software project with Rusu in it, a personal project an
 ## Open threads
 
 - What else an item can ask of the user beside a to-do, such as an answer to a question or a check of finished work, and whether the surface tells these apart.
-- Whether an item is on the surface only while it is the turn of the user, so one that waits on somebody else is out of sight.
-- Whether orchestration may answer a question of a project for the user when the user decided it before, and how the user sees that.
 - Whether news that asks nothing of the user reaches the surface.
 - Whether the user can claim a to-do that an agent could do.
 - Whether to-dos get a structure, and which.
-- What a personal project holds, since it has no code and may have no Rusu.
+- Whether every managed project must have Rusu. The user leans towards it, because orchestration does no work in a project itself. What a personal project without code holds then follows from it.
+- What errands is, since one-off tasks have none of the structure Rusu creates. It is an outlier when every managed project has Rusu.
+- Whether a very small thing also needs an agent in the project, since orchestration does no work there.
 - What orchestration does with a software project that does not have Rusu yet.
 - How a request of the user reaches a project, and who starts an agent there.
 - What orchestration itself remembers.
