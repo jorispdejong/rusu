@@ -1,19 +1,19 @@
 {
   "a-plan.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/a-status-travels-up.tsx": "5165c962d61eeb3b47110b564bc4d53d9ae73dbd17c39b552f469ba3685a8b93",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/a-status-travels-up.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/figures.ts": "5165c962d61eeb3b47110b564bc4d53d9ae73dbd17c39b552f469ba3685a8b93",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/scene.tsx": "5165c962d61eeb3b47110b564bc4d53d9ae73dbd17c39b552f469ba3685a8b93",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/the-life-of-a-plan.tsx": "5165c962d61eeb3b47110b564bc4d53d9ae73dbd17c39b552f469ba3685a8b93",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/the-readme.tsx": "8bb75ab426200762131e3683e36e1f2c9a0d81ab3f74c5f9f79e746478f87f2d",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/what-a-plan-folder-holds.tsx": "5165c962d61eeb3b47110b564bc4d53d9ae73dbd17c39b552f469ba3685a8b93"
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/scene.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/the-life-of-a-plan.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/the-readme.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/a-plan/what-a-plan-folder-holds.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/example-picture.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/example-picture.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/figures.ts": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/project-picture.tsx": "630cf7e2fe2a1b1f76d5bbd0005f5ab9f588d20159a432939315c41d951197a7",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/scene.tsx": "be6d486ddcf51f5306a9242e71f5896389beb02cbb21d8b93102a6801cb8fb42",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/split-and-code.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/what-plan-folders-are.tsx": "53f87ac20fffe0e4beae482a56b9e6c98a075c7222a4f0b2842345ca2f07f7f0",
-    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/why-plan-folders.tsx": "87d137b730718e6eb3609226b0a496c4f1f9462395c857afc7b083e6007afad8"
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/project-picture.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/scene.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/split-and-code.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/what-plan-folders-are.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/plan-folders/why-plan-folders.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   }
 }
