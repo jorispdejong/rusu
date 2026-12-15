@@ -109,5 +109,4 @@ Every page has its figures, and no skeleton page is left. The figures of the pag
 - The user said "the plan folders live inside the project". The figures of A plan, of the pages under Keeping the plans true, of Questions and of Sharing the project draw them as a box beside the project, outside it.
 - These points stand only in the prose of their page, judged by the text a figure draws and not by its motion. Each is drawn into a figure, or judged to be an addition that the prose may keep.
     - Keeping the instructions true: self-maintenance covers everything in `_rusu/` except the plan folders. A file that nothing points to is never read. Two of the three moments that start self-maintenance. The subagent judges whether a change is worth making, makes the small change in doubt, and decides alone where a rule lives.
-    - How to write instructions: the boundary names a kind of decision, never a list of cases. The check of a fact is a search.
     - Questions: a question recommends no direction.
