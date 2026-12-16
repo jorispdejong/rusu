@@ -6,7 +6,6 @@ Rusu is placed in this project and needs to be set up with the user. First, to u
 - [HOW_TO_WRITE_PROJECT_MD.md](../docs/HOW_TO_WRITE_PROJECT_MD.md)
 - [plans/README.md](../plans/README.md)
 - [PROJECT.md](../PROJECT.md)
-- [USER.md](../USER.md)
 
 Second, read the rest of the files in this project, if there are any, to get to know its current state.
 
@@ -22,7 +21,7 @@ The rest is optional. Offer all of these parts in one question where the user ca
 
 - **The stack.** What the project is built with. It goes into `PROJECT.md` and the conventions. The Conventions section of `PROJECT.md` says how a convention is added. Also update [SET_UP_THIS_PROJECT.md](../docs/SET_UP_THIS_PROJECT.md) if necessary.
 - **The project's way of working.** The rules and workflows specific to the project, such as how git is used, how work is checked and formatted, and which external tools are used. They go into `PROJECT.md`. Also update [SET_UP_THIS_PROJECT.md](../docs/SET_UP_THIS_PROJECT.md) if necessary.
-- **The user's way of working.** The rules and workflows specific to the user, such as machine-specific information, accounts and communication style. They go into `USER.md`. When the user skips this part, write in `USER.md` that they did, so that no later agent asks again.
+- **The user's way of working.** The rules and workflows specific to the user, such as machine-specific information, accounts and communication style. Follow [SET_UP_USER.md](../docs/SET_UP_USER.md) for this part, also when the user skips it.
 - **The first plan.** What gets built first. It goes into a plan under `plans/`.
 
 Any of these parts can be left out of the setup. What is not set up now, Rusu will bring up to date as the project is worked on.
@@ -40,6 +39,6 @@ Before you write anything into a file, verify with the user what you intend to w
 
 ## When the setup is done
 
-[progress.md](progress.md) lists the parts of the setup. Update the mark of a part the moment it changes, because a setup that stops halfway goes on from this list. Commit each time a part is written down, so that it can also go on in another clone.
+[progress.md](progress.md) lists the parts of the setup. The user's way of working is not in it, because each user has their own. That part is open while this user has no `USER.md`. Update the mark of a part the moment it changes, because a setup that stops halfway goes on from this list. Commit each time a part is written down, so that it can also go on in another clone.
 
 Once every part is written down or skipped, read everything you wrote once more and check it against what the user told you. Then run `rusu init --finish` in the top folder of the project. It ends the setup. Commit the result.

@@ -34,7 +34,7 @@ type Layout = {
 };
 
 const LABEL =
-  'The setup. The chat with agent a7f2 goes on from the moment every file is in place, scrolled down. On the right is the project with all its files: the files of Rusu, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md, which are still blank. a7f2 reads the prompt set-up-project.md from _rusu/.init/, and carries it to the top. There it becomes the label Set up project, and the files of the project fade out, so only the setup is left. The panel is empty, and fills up as the user answers. a7f2 asks what the project is, and the user says: a shop for handmade ceramics. The first point under Set up project says PROJECT.md is updated with that text. Then a7f2 shows in the chat what is optional: the stack, the way of working of the project, the way of working of the user, and the first plan. The user picks the stack and the first plan. a7f2 asks what the stack is, and the user says Next.js and Supabase, which goes into PROJECT.md. It asks what gets built first, and the user says the page of one product, which becomes the plan plans/product-page.md.';
+  'The setup. The chat with agent a7f2 goes on from the moment every file is in place, scrolled down. On the right is the project with all its files: the files of Rusu, and the templates PROJECT.md, plans/README.md and plans/MEMORY.md, which are still blank. a7f2 reads the prompt set-up-project.md from _rusu/.init/, and carries it to the top. There it becomes the label Set up project, and the files of the project fade out, so only the setup is left. The panel is empty, and fills up as the user answers. a7f2 asks what the project is, and the user says: a shop for handmade ceramics. The first point under Set up project says PROJECT.md is updated with that text. Then a7f2 shows in the chat what is optional: the stack, the way of working of the project, the way of working of the user, and the first plan. The user picks the stack and the first plan. a7f2 asks what the stack is, and the user says Next.js and Supabase, which goes into PROJECT.md. It asks what gets built first, and the user says the page of one product, which becomes the plan plans/product-page.md.';
 
 const SUMMARY = 'the agent gets to know the project, and writes down what the user knows already';
 
@@ -89,7 +89,6 @@ const WIDE: Layout = {
       outline: { x: 556, y: 226, width: 326, height: 118 },
       rows: [
         { x: 568, y: 246, width: 146 },
-        { x: 724, y: 246, width: 146 },
         { x: 568, y: 294, width: 146 },
         { x: 724, y: 294, width: 146 },
       ],

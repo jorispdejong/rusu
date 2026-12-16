@@ -82,6 +82,7 @@ fn an_open_setup_of_the_project_also_sets_up_a_second_user() {
     let repo = project();
     repo.write("_rusu/.init/progress.md", "## Parts\n\n- [ ] The stack\n");
     let out = init(&repo.root).unwrap();
+    assert_eq!(user::notice(&repo.root), None);
     assert!(out.contains("  The stack\n") && out.contains("SET_UP_USER.md"), "{out}");
     repo.write("_rusu/USER.md", "me\n");
     assert!(!init(&repo.root).unwrap().contains("SET_UP_USER.md"));

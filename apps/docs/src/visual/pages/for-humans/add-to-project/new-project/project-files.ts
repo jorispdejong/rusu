@@ -26,9 +26,10 @@ export const COPIED: { name: string; owner: 'engine' }[] = [
   { name: '.gitignore', owner: 'engine' },
 ];
 
-export const TEMPLATES: { name: string; owner: 'project' | 'user' }[] = [
+export const USER_FILE = 'USER.md';
+
+export const TEMPLATES: { name: string; owner: 'project' }[] = [
   { name: 'PROJECT.md', owner: 'project' },
-  { name: 'USER.md', owner: 'user' },
   { name: 'plans/README.md', owner: 'project' },
   { name: 'plans/MEMORY.md', owner: 'project' },
 ];
@@ -51,7 +52,6 @@ export const WIDE_FILES: FilesLayout = {
     outline: { x: 556, y: 226, width: 326, height: 164 },
     rows: [
       { x: 568, y: 258, width: 146 },
-      { x: 724, y: 258, width: 146 },
       { x: 568, y: 316, width: 146 },
       { x: 724, y: 316, width: 146 },
     ],
@@ -75,10 +75,9 @@ export const TALL_FILES: FilesLayout = {
   templates: {
     outline: { x: 34, y: 822, width: 292, height: 220 },
     rows: [
-      { x: 48, y: 844, width: 264 },
-      { x: 48, y: 892, width: 264 },
-      { x: 48, y: 940, width: 264 },
-      { x: 48, y: 988, width: 264 },
+      { x: 48, y: 858, width: 264 },
+      { x: 48, y: 918, width: 264 },
+      { x: 48, y: 978, width: 264 },
     ],
   },
 };

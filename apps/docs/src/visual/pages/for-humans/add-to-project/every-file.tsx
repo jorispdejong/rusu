@@ -30,14 +30,14 @@ type Layout = {
 };
 
 const LABEL =
-  'Every file. It starts with an empty project. Inside _rusu/ the manuals in docs/ and the prompts are copied, with a .gitignore that keeps USER.md out of git, and the record rusu.toml is written last. Four files start blank: plans/README.md, plans/MEMORY.md, PROJECT.md and USER.md, which is not in git. Outside _rusu/ stand four files. AGENTS.md may hold your own rules. CLAUDE.md holds one line that loads AGENTS.md, and may hold lines of your own. .claude/settings.json turns off the memory of Claude Code, and may hold your own settings. The git hook post-commit may be your own, and every clone needs it. These four need care, because a project can already have them.';
+  'Every file. It starts with an empty project. Inside _rusu/ the manuals in docs/ and the prompts are copied, with a .gitignore that keeps USER.md out of git, and the record rusu.toml is written last. Three files start blank: plans/README.md, plans/MEMORY.md and PROJECT.md. USER.md is written with each user, and is not in git. Outside _rusu/ stand four files. AGENTS.md may hold your own rules. CLAUDE.md holds one line that loads AGENTS.md, and may hold lines of your own. .claude/settings.json turns off the memory of Claude Code, and may hold your own settings. The git hook post-commit may be your own, and every clone needs it. These four need care, because a project can already have them.';
 
 const SUMMARY = 'the files inside _rusu/ are safe to place, and the four outside it need care';
 
 const STEPS: FigureStep[] = [
   { text: 'an empty project' },
   { text: 'the manuals and the prompts are copied into _rusu/, with the record' },
-  { text: 'the files of the project itself start blank' },
+  { text: 'the files of the project itself start blank, and each user gets their own USER.md' },
   { text: 'the front door stands outside _rusu/, with one line for the tool that reads CLAUDE.md' },
   { text: 'a setting turns off the memory of Claude Code, so what an agent learns stays in the project' },
   { text: 'git gets one hook, which runs after every commit' },
@@ -60,7 +60,7 @@ const INSIDE: PlacedFile[] = [
   { name: 'plans/README.md', owner: 'project', note: 'blank', step: BLANK_STEP },
   { name: 'plans/MEMORY.md', owner: 'project', note: 'blank', step: BLANK_STEP },
   { name: 'PROJECT.md', owner: 'project', note: 'blank', step: BLANK_STEP },
-  { name: 'USER.md', owner: 'user', note: 'blank, not in git', step: BLANK_STEP },
+  { name: 'USER.md', owner: 'user', note: 'per user, not in git', step: BLANK_STEP },
 ];
 
 const OUTSIDE: PlacedFile[] = [

@@ -5,6 +5,7 @@ use crate::files;
 use crate::hooks::install;
 use crate::plans::{git, paths};
 use crate::record;
+use crate::setup;
 
 pub const GUIDE: &str = "_rusu/docs/SET_UP_USER.md";
 
@@ -18,7 +19,7 @@ pub fn is_missing(project: &Path) -> bool {
 
 pub fn notice(start: &Path) -> Option<String> {
     let project = git::repo_root(start).ok()?;
-    if !is_missing(&project) {
+    if setup::is_open(&project) || !is_missing(&project) {
         return None;
     }
     if main_checkout(&project).is_some_and(|main| main.join(USER).is_file()) {

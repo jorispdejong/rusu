@@ -2,11 +2,13 @@
 
 A user who works in this project for the first time has no `USER.md`, because git ignores it. Their agent knows nothing that is true for them alone, and would interrupt its work to ask for each thing it needs. So the user is set up once, before any other work.
 
+While the setup of the project is open, setting up the user is one part of it. It comes after the project itself is described, because this setup builds on that description.
+
 The setup is a conversation with the user. You ask directly and write the files yourself. A subagent has no user to ask, so it reports the missing setup to the agent that started it and goes on with its task.
 
 ## The project comes first
 
-The user may be new to the project. Before you ask anything, tell them in a few sentences what the project is, from [PROJECT.md](../PROJECT.md) and the root plan, [plans/README.md](../plans/README.md).
+The user may be new to the project. Skip this when they have just described the project to you. Before you ask anything, tell them in a few sentences what the project is, from [PROJECT.md](../PROJECT.md) and the root plan, [plans/README.md](../plans/README.md).
 
 ## What to understand
 

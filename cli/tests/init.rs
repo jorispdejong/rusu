@@ -442,8 +442,35 @@ fn the_source_holds_the_title_and_the_parts_the_setup_relies_on() {
     let project = project();
     put(&project.0, "_rusu/.init/progress.md", &text(repository, "setup/progress.md"));
     let out = rusu::setup::status(&project.0).unwrap();
-    assert!(
-        out.ends_with("\n  The project\n  The stack\n  The project's way of working\n  The user's way of working\n  The first plan"),
-        "{out}"
-    );
+    assert!(out.ends_with("\n  The project\n  The stack\n  The project's way of working\n  The first plan"), "{out}");
+}
+
+#[test]
+fn the_project_itself_cannot_be_skipped() {
+    let (project, _) = open_setup(&[]);
+    answer(&project, "- [-] The project\n- [-] The stack\n");
+    let cause = refusal(rusu::init::finish(&project.0));
+    assert!(cause.ends_with(":\n  The project"), "{cause}");
+}
+
+#[test]
+fn a_setup_that_lost_its_progress_writes_it_again() {
+    let (project, _) = open_setup(&[]);
+    std::fs::remove_file(project.0.join("_rusu/.init/progress.md")).unwrap();
+    assert!(matches!(rusu::upgrade::open(&project.0, None), Err(Error::Upgrade(_))));
+    let cause = refusal(rusu::init::finish(&project.0));
+    assert!(cause.contains("run `rusu init`"), "{cause}");
+    assert!(go_on(&project).contains("these parts are not done:\n  The project"));
+    assert!(text(&project.0, "_rusu/.init/progress.md").contains("- [ ] The project"));
+    assert_eq!(text(&project.0, "_rusu/.init/set-up-project.md"), "the prompt\n");
+}
+
+#[test]
+fn a_pointer_without_a_setup_is_removed() {
+    let (project, _) = open_setup(&[]);
+    for name in ["progress.md", "set-up-project.md"] {
+        std::fs::remove_file(project.0.join("_rusu/.init").join(name)).unwrap();
+    }
+    assert_eq!(go_on(&project), "no setup is open, so its line is removed from AGENTS.md");
+    assert_eq!(text(&project.0, "AGENTS.md"), ENTRY);
 }

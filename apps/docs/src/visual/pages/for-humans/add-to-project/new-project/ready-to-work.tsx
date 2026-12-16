@@ -16,7 +16,7 @@ import { AgentChat, type ChatEntry, type ChatLayout, besideEntry, chatEntryBox }
 import { FIRST_MESSAGE } from './first-message';
 import { PlacedFiles } from './placed-files';
 import { PLACING_CHAT } from './placing-chat';
-import { type FilesLayout, INIT, SETUP, TALL_FILES, WIDE_FILES } from './project-files';
+import { type FilesLayout, INIT, SETUP, TALL_FILES, USER_FILE, WIDE_FILES } from './project-files';
 import { SETUP_CHAT } from './setup-chat';
 import { type NotesLayout, PLAN_FILE, StandingNotes, TALL_NOTES, WIDE_NOTES, noteBoxes } from './setup-notes';
 
@@ -25,13 +25,14 @@ type Layout = {
   height: number;
   chat: ChatLayout;
   files: FilesLayout;
+  user: Row;
   plan: Row;
   notes: NotesLayout;
   agent: { atNotes: Point; atInit: Point; atName: Point };
 };
 
 const LABEL =
-  'Ready to work. The chat with agent a7f2 goes on from the end of the setup, scrolled down. On the right, Set up project lists what was written: PROJECT.md says what the project is and what its stack is, and plans/product-page.md holds the first plan. a7f2 checks the whole setup, and every point gets a check. It runs rusu init --finish. The project my-project is back with all its files, and the new plan stands among them. The folder _rusu/.init/ is deleted. a7f2 commits the project, and it is ready to work in.';
+  'Ready to work. The chat with agent a7f2 goes on from the end of the setup, scrolled down. On the right, Set up project lists what was written: PROJECT.md says what the project is and what its stack is, and plans/product-page.md holds the first plan. a7f2 checks the whole setup, and every point gets a check. It runs rusu init --finish. The project my-project is back with all its files, and the new plan and the USER.md of the user stand among them. The folder _rusu/.init/ is deleted. a7f2 commits the project, and it is ready to work in.';
 
 const SUMMARY = 'the agent checks the setup and ends it, and the folder of the setup is gone';
 
@@ -82,12 +83,12 @@ const WIDE: Layout = {
       outline: { x: 556, y: 226, width: 326, height: 164 },
       rows: [
         { x: 568, y: 246, width: 146 },
-        { x: 724, y: 246, width: 146 },
         { x: 568, y: 293, width: 146 },
         { x: 724, y: 293, width: 146 },
       ],
     },
   },
+  user: { x: 724, y: 246, width: 146 },
   plan: { x: 568, y: 340, width: 220 },
   notes: WIDE_NOTES,
   agent: { atNotes: { x: 868, y: 222 }, atInit: { x: 560, y: 406 }, atName: { x: 508, y: 37 } },
@@ -101,8 +102,16 @@ const TALL: Layout = {
     ...TALL_FILES,
     project: { ...TALL_FILES.project, height: 706 },
     rusu: { ...TALL_FILES.rusu, height: 450 },
-    templates: { ...TALL_FILES.templates, outline: { ...TALL_FILES.templates.outline, height: 268 } },
+    templates: {
+      outline: { ...TALL_FILES.templates.outline, height: 268 },
+      rows: [
+        { x: 48, y: 844, width: 264 },
+        { x: 48, y: 940, width: 264 },
+        { x: 48, y: 988, width: 264 },
+      ],
+    },
   },
+  user: { x: 48, y: 892, width: 264 },
   plan: { x: 48, y: 1036, width: 264 },
   notes: TALL_NOTES,
   agent: { atNotes: { x: 322, y: 661 }, atInit: { x: 318, y: 690 }, atName: { x: 160, y: 446 } },
@@ -171,6 +180,7 @@ const drawingOf = (layout: Layout) => (
     <CheckedNotes layout={layout.notes} />
     <Part steps={[FINISH_STEP]}>
       <PlacedFiles layout={layout.files} label={YOURS} />
+      <Block {...layout.user} name={USER_FILE} owner='user' delay={300} />
       <Block {...layout.plan} name={PLAN_FILE} owner='project' delay={300} />
     </Part>
     <Part steps={[FINISH_STEP]} until={DELETE_STEP}>

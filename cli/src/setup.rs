@@ -6,13 +6,28 @@ use crate::files;
 
 pub const POINTER: &str = "The setup of this project is not done while `_rusu/.init/` exists. Before any other work, run `rusu init` in the top folder of the project and follow what it prints.";
 
+const REQUIRED: &str = "The project";
+const BLANK_PROGRESS: &str = include_str!("../../setup/progress.md");
+const BLANK_PROMPT: &str = include_str!("../../setup/set-up-project.md");
 const PROMPT: &str = "set-up-project.md";
 const PROGRESS: &str = "progress.md";
 const PARTS: &str = "## Parts";
-const ANSWERED: [&str; 3] = ["x", "X", "-"];
+const SKIPPED: &str = "-";
+const ANSWERED: [&str; 3] = ["x", "X", SKIPPED];
 
 pub fn is_open(project: &Path) -> bool {
-    project.join(SETUP.1).join(PROGRESS).is_file()
+    [PROGRESS, PROMPT].iter().any(|name| project.join(SETUP.1).join(name).is_file())
+}
+
+pub fn go_on(project: &Path) -> Result<String, Error> {
+    for (name, blank) in [(PROGRESS, BLANK_PROGRESS), (PROMPT, BLANK_PROMPT)] {
+        let path = project.join(SETUP.1).join(name);
+        if !path.is_file() {
+            files::write(&path, blank.as_bytes())?;
+        }
+    }
+    place_pointer(project)?;
+    status(project)
 }
 
 pub fn status(project: &Path) -> Result<String, Error> {
@@ -28,6 +43,9 @@ pub fn status(project: &Path) -> Result<String, Error> {
 }
 
 pub fn finish(project: &Path) -> Result<String, Error> {
+    if !project.join(SETUP.1).join(PROGRESS).is_file() {
+        return Err(Error::Refused(format!("{}/{PROGRESS} is gone: run `rusu init`, which writes it again", SETUP.1)));
+    }
     let open = open_parts(project)?;
     if !open.is_empty() {
         return Err(Error::Refused(format!("these parts of the setup are not done in {}/{PROGRESS}:\n  {}", SETUP.1, open.join("\n  "))));
@@ -54,17 +72,22 @@ pub fn place_pointer(project: &Path) -> Result<(), Error> {
     files::write(&project.join(engine::ENTRY), lines.concat().as_bytes())
 }
 
-fn remove_pointer(project: &Path) -> Result<(), Error> {
+pub fn remove_pointer(project: &Path) -> Result<bool, Error> {
     let Some(text) = entry(project)? else {
-        return Ok(());
+        return Ok(false);
     };
     let mut lines: Vec<&str> = text.split_inclusive('\n').collect();
     let Some(pointer) = lines.iter().position(|line| is_pointer(line)) else {
-        return Ok(());
+        return Ok(false);
     };
     let has_blank_after = lines.get(pointer + 1).is_some_and(|line| line.trim().is_empty());
     lines.drain(pointer..=pointer + usize::from(has_blank_after));
-    files::write(&project.join(engine::ENTRY), lines.concat().as_bytes())
+    files::write(&project.join(engine::ENTRY), lines.concat().as_bytes())?;
+    Ok(true)
+}
+
+fn is_answered(mark: &str, name: &str) -> bool {
+    ANSWERED.contains(&mark) && !(mark == SKIPPED && name == REQUIRED)
 }
 
 fn is_pointer(line: &str) -> bool {
@@ -90,5 +113,9 @@ fn open_parts(project: &Path) -> Result<Vec<String>, Error> {
     if parts.is_empty() {
         return Err(Error::Refused(format!("{}/{PROGRESS} lists no part of the setup under `{PARTS}`", SETUP.1)));
     }
-    Ok(parts.iter().filter(|(mark, _)| !ANSWERED.contains(&mark.trim())).map(|(_, name)| name.trim().to_string()).collect())
+    Ok(parts
+        .iter()
+        .filter(|(mark, name)| !is_answered(mark.trim(), name.trim()))
+        .map(|(_, name)| name.trim().to_string())
+        .collect())
 }

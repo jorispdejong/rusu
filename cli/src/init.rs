@@ -48,12 +48,14 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
     let record_path = project.join(record::RECORD_PATH);
     if record_path.is_file() {
         if setup::is_open(project) {
-            setup::place_pointer(project)?;
-            let status = setup::status(project)?;
+            let status = setup::go_on(project)?;
             if user::is_missing(project) {
                 return Ok(format!("{status}\n{}", user::set_up(project)?));
             }
             return Ok(status);
+        }
+        if setup::remove_pointer(project)? {
+            return Ok(format!("no setup is open, so its line is removed from {}", engine::ENTRY));
         }
         if user::is_missing(project) {
             return user::set_up(project);
