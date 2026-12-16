@@ -41,7 +41,7 @@ Work is committed on `main` directly. The remote is `origin`, at `https://github
 
 A release is a version tag, pushed to `origin`. Pushing one publishes binaries.
 
-The first version is not settled, so every release is `v0.1.0`. The tag is deleted on `origin` and made again on the new commit, and the workflow replaces the release. No other version tag is made until the user says the first version is done.
+Every release gets a new version number, and a published number is never used again. So a published tag is never deleted or made again on another commit. An upgrade compares version numbers and nothing else, and a project that holds a reused number reads as up to date.
 
 ## The stack
 
