@@ -20,7 +20,7 @@ The page Add to project gives the overview of what has to be added, and its page
 
 # Cursor
 
-The pages wait for the user's review. The user split them from Installation to go on refining them. For [new-project.md](new-project.md), the steps of the setup under the title "Set up project" are next, with the prompt itself, and the user designs both with the agent.
+The pages wait for the user's review. The user split them from Installation to go on refining them.
 
 # Open threads
 
