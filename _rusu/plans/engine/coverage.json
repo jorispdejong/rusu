@@ -1,11 +1,14 @@
 {
   "entry-files.md": {
     "engine/root/.claude/settings.json": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
-    "engine/root/AGENTS.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
+    "engine/root/AGENTS.md": "49adc0ab75f0a27b2fe64d3cba653bc9518c4be303c844e04a144a90e2eabf6d",
     "engine/root/CLAUDE.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
   },
   "user-instructions.md": {
-    "engine/root/_rusu/.gitignore": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
+    "cli/src/user.rs": "49adc0ab75f0a27b2fe64d3cba653bc9518c4be303c844e04a144a90e2eabf6d",
+    "cli/tests/user.rs": "49adc0ab75f0a27b2fe64d3cba653bc9518c4be303c844e04a144a90e2eabf6d",
+    "engine/docs/SET_UP_USER.md": "49adc0ab75f0a27b2fe64d3cba653bc9518c4be303c844e04a144a90e2eabf6d",
+    "engine/root/_rusu/.gitignore": "49adc0ab75f0a27b2fe64d3cba653bc9518c4be303c844e04a144a90e2eabf6d",
     "starter-files/USER.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47"
   }
 }
