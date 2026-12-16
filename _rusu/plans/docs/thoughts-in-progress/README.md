@@ -19,12 +19,13 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 - [~] [orchestration.md](orchestration.md) -> Orchestration, one layer on top of several projects, through which the user reaches all of them
 - [~] [the-surface.md](the-surface.md) -> the surface, the part of Orchestration through which it and the user reach each other
 - [~] [scheduling.md](scheduling.md) -> scheduling, the part of Orchestration for everything that happens at some time, once or again and again
+- [~] [data-model.md](data-model.md) -> the data model of scheduling, the one structure a calendar, an alarm, the surface and the agents all read
 
 # Cursor
 
 The figures of [orchestration.md](orchestration.md) wait for the user's review.
 
-The data structure in [scheduling.md](scheduling.md) is being designed.
+The structure in [data-model.md](data-model.md) waits for the user's review.
 
 # Open threads
 
