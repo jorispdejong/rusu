@@ -17,6 +17,8 @@
     "./mark/paint-mark": "./src/mark/paint-mark.ts",
     "./scene/scene": "./src/scene/scene.ts",
     "./scene/scene-canvas": "./src/scene/scene-canvas.tsx",
+    "./not-found/lost-page": "./src/not-found/lost-page.tsx",
+    "./not-found/missing-page": "./src/not-found/missing-page.ts",
     "./logo": "./src/logo.tsx",
     "./site-header": "./src/site-header.tsx",
     "./theme-script": "./src/theme-script.ts",

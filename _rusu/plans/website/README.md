@@ -23,7 +23,6 @@ The address of the site is `https://rusu.app`.
 - [x] [home.md](home.md) -> the sections of the home page and how their figures play
 - [x] [hero-mark.md](hero-mark.md) -> the mark in the hero that agents shape, and its log
 - [x] [install.md](install.md) -> the install page
-- [x] [not-found.md](not-found.md) -> the page not found
 
 # Cursor
 

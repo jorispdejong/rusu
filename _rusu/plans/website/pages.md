@@ -40,7 +40,7 @@ The install page conveys that Rusu is made for agents and not for people. It hol
 
 ### The page not found
 
-An address the site does not have shows a page that says so. It holds the label "Page not found", the headline "Nothing lives here. The project does." and a link back to the home page.
+An address the site does not have shows a page that says so. It is the page both sites share, as [not-found.md](../workspace/not-found.md) holds, with a link back to the home page.
 
 ## Steps
 

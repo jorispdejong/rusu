@@ -12,6 +12,8 @@ Both sites name the same addresses. The website links to the docs and the docs l
 
 `install.ts` holds the prompt a person gives their agent, "Read docs.rusu.app/for-agents and add Rusu to my project", exactly as a person uses it.
 
+`agent-requests.ts` holds what marks a request as that of an agent, in the form the rewrites of Next.js read. The setup of both sites reads it. What counts, and why, is held by [markdown.md](../docs/for-agents/markdown.md).
+
 ## Steps
 
 - [x] Hold the addresses and the prompt.

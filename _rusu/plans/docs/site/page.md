@@ -36,7 +36,7 @@ Which heading is marked is worked out by a plain function from the positions of 
 
 ### The routes
 
-The route `/` is the [first page](first-page.md), which is not an article. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list answers 404. That route renders a visual page as [visual-page.md](visual-page.md) holds, and every other page as stated here. Which pages are visual is held by [visual-page.md](visual-page.md) too. The title a browser tab shows is the title of the page followed by "Rusu Docs", and "Rusu Docs" alone for the first page. The address a page names as canonical is held by [shell.md](shell.md).
+The route `/` is the [first page](first-page.md), which is not an article. Every other page is served by one route that takes the parts of its path. The paths are listed ahead of time from the tree, and a path outside the list shows the [page not found](../../workspace/not-found.md). That route renders a visual page as [visual-page.md](visual-page.md) holds, and every other page as stated here. Which pages are visual is held by [visual-page.md](visual-page.md) too. The title a browser tab shows is the title of the page followed by "Rusu Docs", and "Rusu Docs" alone for the first page. The address a page names as canonical is held by [shell.md](shell.md).
 
 ## Steps
 

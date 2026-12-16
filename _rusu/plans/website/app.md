@@ -2,7 +2,7 @@
 
 ## What & why
 
-A page that exists only as a design reaches nobody. A person needs a site to open. This plan holds the app in `apps/website`, with its setup, its root layout, its routes, and what a search engine and a shared link read. What each page holds is held by [pages.md](pages.md). How the page not found is built is held by [not-found.md](not-found.md). What the site shares with the docs is held by [workspace/](../workspace/README.md).
+A page that exists only as a design reaches nobody. A person needs a site to open. This plan holds the app in `apps/website`, with its setup, its root layout, its routes, and what a search engine and a shared link read. What each page holds is held by [pages.md](pages.md). The page not found is held by [not-found.md](../workspace/not-found.md). What the site shares with the docs is held by [workspace/](../workspace/README.md).
 
 ## Approach
 
@@ -22,7 +22,7 @@ The root layout also runs the theme script of `@rusu/ui` in the head, before the
 - `/install` is the install page.
 - `/robots.txt` allows every crawler and names the sitemap.
 - `/sitemap.xml` lists both pages under `https://rusu.app`.
-- Any other address shows the page not found, which the sitemap leaves out.
+- Any other address shows the page not found, which the sitemap leaves out. An agent gets its text there instead, from the route `/missing`.
 
 A route file only sets its metadata and renders the component of its page. The code of a page lives in a folder named after the page. What more than one page shows lives in a folder beside them, named after its job.
 

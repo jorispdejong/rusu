@@ -1,3 +1,6 @@
+import { missingPage } from '@rusu/ui/not-found/missing-page';
+import { DOCS_URL } from '@rusu/utils/site-links';
+
 import { getPage, getPages } from '@/content-tree/tree';
 
 interface RawRouteContext {
@@ -5,7 +8,7 @@ interface RawRouteContext {
 }
 
 export const dynamic = 'force-static';
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return getPages().map(page => ({ path: page.slugs }));
@@ -15,8 +18,13 @@ export async function GET(_request: Request, { params }: RawRouteContext): Promi
   const { path = [] } = await params;
   const page = getPage(path);
 
-  return new Response(page?.source ?? 'Not found', {
-    status: page ? 200 : 404,
+  if (!page)
+    return missingPage([
+      `The docs of Rusu start at ${DOCS_URL}/index.md.`,
+      `The pages for agents start at ${DOCS_URL}/for-agents.md.`,
+    ]);
+
+  return new Response(page.source, {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex' },
   });
 }

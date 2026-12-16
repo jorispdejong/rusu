@@ -6,7 +6,7 @@ An agent that is handed the address of a page gets a rendered page, and has to t
 
 ## Approach
 
-The source of every page is served as `text/markdown` at the address of the page with `.md` added, and that of the first page at `/index.md`. The response asks search engines not to index it. An address that names no page answers 404. Every rendered page names its Markdown address in its head as its alternate form. The first page is served as Markdown at `/llms.txt` too, because some agents look there first.
+The source of every page is served as `text/markdown` at the address of the page with `.md` added, and that of the first page at `/index.md`. The response asks search engines not to index it. An address that names no page answers 404 with a short text, as [not-found.md](../../workspace/not-found.md) holds. Every rendered page names its Markdown address in its head as its alternate form. The first page is served as Markdown at `/llms.txt` too, because some agents look there first.
 
 An agent rarely knows that the `.md` address exists, and a rendered page costs it many times the text. So the plain address of a page answers with the same Markdown when the request comes from an agent. These requests count as such.
 

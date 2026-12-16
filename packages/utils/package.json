@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     "./site-links": "./src/site-links.ts",
-    "./install": "./src/install.ts"
+    "./install": "./src/install.ts",
+    "./agent-requests": "./src/agent-requests.ts"
   },
   "scripts": {
     "check-types": "tsc -p .",

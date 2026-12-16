@@ -1,11 +1,8 @@
 import type { NextConfig } from 'next';
 
-const PAGE_ADDRESS = '/:path((?!raw$|raw/|_next$|_next/)[^./]+)*';
+import { AGENT_REQUESTS } from '@rusu/utils/agent-requests';
 
-const AGENT_REQUESTS = [
-  { type: 'header' as const, key: 'accept', value: '.*text/markdown.*' },
-  { type: 'header' as const, key: 'user-agent', value: '(?:curl|Wget)/.*' },
-];
+const PAGE_ADDRESS = '/:path((?!raw$|raw/|_next$|_next/)[^./]+)*';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
