@@ -39,14 +39,12 @@ A need can have no answer yet. The project may state a need it did not state bef
 
 ### A user who is not set up
 
-A user who clones the project has no `USER.md`, because git ignores it. The user asked "how does a second user get onboarded?". Such a user is set up once, before any other work.
+A user who clones the project has no `USER.md`, because git ignores it. The user asked "how does a second user get onboarded?". Such a user is set up once, before any other work. `SET_UP_USER.md` is the only way a user is set up, also the first user of a new project, so a `USER.md` always means its user is set up.
 
-- **The command reports it.** A project holds a user who is not set up when it has a record, holds the guide `_rusu/docs/SET_UP_USER.md` and has no `_rusu/USER.md`. Every command on the plans then ends what it prints, also its findings, with a notice to run `rusu init` before any other work. A refusal and `--help` carry no notice. A project without the guide reports nothing. No line in `AGENTS.md` says it, because the user said such a line "is only necessary 1 time and the rest of the time, it's never necessary anymore."
-- **`rusu init` leads the setup.** In a project with a record and no `USER.md`, it installs the hook and says to read the guide. During an open project setup it says so after the status of that setup.
-- **The guide** is `SET_UP_USER.md`, a manual of the engine. The agent first tells the user in a few sentences what the project is. It offers the parts in one question, and each can be skipped: how the user wants to work with the agent, their machine, and what the project needs from each user, which the agent finds in `PROJECT.md` and the conventions before it asks. It reads `SELF_MAINTENANCE.md` before it writes, never asks for a secret, and summarizes what it intends to write before it writes it. `USER.md` is written last, so a setup that stops starts again in the next session. A user who skips every part still gets a `USER.md` that says so. A subagent has no user to ask, so it reports the missing setup to the agent that started it.
+- **The command reports it.** A project holds a user who is not set up when it has a record, holds the guide `_rusu/docs/SET_UP_USER.md` and has no `_rusu/USER.md`. Every command on the plans then ends what it prints, also its findings, with a notice to run `rusu init` before any other work. While the setup of the project is open, the notice is left out, because that setup leads to the user's part. A refusal and `--help` carry no notice. A project without the guide reports nothing. No line in `AGENTS.md` says it, because the user said such a line "is only necessary 1 time and the rest of the time, it's never necessary anymore."
+- **`rusu init` leads the setup.** In a project with a record and no `USER.md`, it installs the hook and says to read the guide. During an open project setup it says so after the status of that setup. There the user is set up as one part of the project setup, after the project itself is described.
+- **The guide** is `SET_UP_USER.md`, a manual of the engine. The agent first tells the user in a few sentences what the project is, unless the user has just described it. It offers the parts in one question, and each can be skipped: how the user wants to work with the agent, their machine, and what the project needs from each user, which the agent finds in `PROJECT.md` and the conventions before it asks. It reads `SELF_MAINTENANCE.md` before it writes, never asks for a secret, and summarizes what it intends to write before it writes it. `USER.md` is written last, so a setup that stops starts again in the next session. A user who skips every part still gets a `USER.md` that says so. A subagent has no user to ask, so it reports the missing setup to the agent that started it.
 - **A worktree** shares the user of its main checkout, as the user agreed. When the main checkout has a `USER.md`, `rusu init` in the worktree links `USER.md` and `user/` to those of the main checkout. When it has none, the command says to write them there first and run `rusu init` again. The notice in a worktree says that `rusu init` links them.
-
-A project that receives Rusu also receives a `USER.md` to start from, which says that the user is not set up yet. Its source is in `starter-files/`.
 
 ### A secret
 
@@ -61,7 +59,6 @@ Where a user instruction and a project instruction disagree, the user instructio
 ## Steps
 
 - [x] The two sides and what holds between them, in `SELF_MAINTENANCE.md`
-- [x] The `USER.md` a project starts with
 - [x] The ignore file of `_rusu/` that keeps the user instructions out of git
 - [x] The line in `AGENTS.md` that sends every session to `USER.md`, and what an agent does when a need has no answer
 - [x] A user who is not set up, reported by the command and set up through `rusu init` and `SET_UP_USER.md`

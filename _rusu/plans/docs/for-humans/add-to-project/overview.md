@@ -25,7 +25,7 @@ The prose names each component in a line. It adds that the engine can be copied 
 
 ### Every file
 
-The figure opens on an empty project, and the files pop in by group, each in the place it has in the project. `_rusu/` stands as a folder card with `docs/`, `prompts/`, its `.gitignore` and the record, and then the files that start blank: the two files of the root plan, `PROJECT.md` and `USER.md`. Outside the folder stand the four other files: the front door, `CLAUDE.md` with its one line, the settings of Claude Code and the git hook. Each row has a note of a few words. `docs/` and `prompts/` are one row each, because their files are all copied the same way.
+The figure opens on an empty project, and the files pop in by group, each in the place it has in the project. `_rusu/` stands as a folder card with `docs/`, `prompts/`, its `.gitignore` and the record, and then the files that start blank: the two files of the root plan and `PROJECT.md`. `USER.md` stands beside them with the note "per user, not in git", because each user gets their own. Outside the folder stand the four other files: the front door, `CLAUDE.md` with its one line, the settings of Claude Code and the git hook. Each row has a note of a few words. `docs/` and `prompts/` are one row each, because their files are all copied the same way.
 
 The figure ends on one dotted outline, "needs care", around the four files outside `_rusu/`. That is its point: inside `_rusu/` only Rusu writes, and outside it a project can already have the file. At rest a band of light sweeps over the four in turn.
 
