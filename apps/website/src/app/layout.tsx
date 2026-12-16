@@ -13,7 +13,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_SUMMARY } from '@/shell/site';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: `${SITE_NAME}, ${SITE_DESCRIPTION.toLowerCase()}`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} | ${SITE_DESCRIPTION}`, template: `%s | ${SITE_NAME}` },
   description: SITE_SUMMARY,
   metadataBase: new URL(WEBSITE_URL),
   alternates: { canonical: '/' },
