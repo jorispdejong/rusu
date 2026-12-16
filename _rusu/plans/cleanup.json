@@ -315,5 +315,31 @@
       "engine/docs/SET_UP_USER.md",
       "engine/root/_rusu/.gitignore"
     ]
+  },
+  "install": {
+    "verdict": "cleaned",
+    "at": "89b7ce29cf7a0d4b451404b8076236378958d7edefc7172ad6a2ded5dc81958f",
+    "date": "2026-12-16",
+    "files": [
+      "_rusu/plans/install/MEMORY.md",
+      "_rusu/plans/install/QUESTIONS.md",
+      "_rusu/plans/install/README.md",
+      "_rusu/plans/install/coverage.json",
+      "_rusu/plans/install/first-install.md",
+      "_rusu/plans/install/source.md",
+      "_rusu/plans/install/upgrade.md",
+      "_rusu/plans/install/versions.md",
+      "cli/src/check.rs",
+      "cli/src/engine.rs",
+      "cli/src/init.rs",
+      "cli/src/record.rs",
+      "cli/src/source.rs",
+      "cli/src/upgrade.rs",
+      "cli/src/version.rs",
+      "cli/tests/check.rs",
+      "cli/tests/init.rs",
+      "cli/tests/upgrade.rs",
+      "engine/docs/UPGRADE.md"
+    ]
   }
 }
