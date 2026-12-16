@@ -7,7 +7,7 @@ The engine is the part of Rusu that comes the same to every project. This page s
 The engine has four parts.
 
 - **The front door**, `AGENTS.md`, stands at the root of the project. Every agent enters by it.
-- **The manuals** stand inside `_rusu/`. They say how to work: recursive planning, self-maintenance, writing an instruction, writing `PROJECT.md`, a new convention and upgrading.
+- **The manuals** stand inside `_rusu/`. They say how to work: recursive planning, self-maintenance, writing an instruction, writing `PROJECT.md`, a new convention, upgrading and setting up a user.
 - **The `rusu` commands** stand outside the project. They do the mechanical work that a manual names.
 - **The git hook** runs after every commit, without an agent deciding to. It checks the plans against the code.
 

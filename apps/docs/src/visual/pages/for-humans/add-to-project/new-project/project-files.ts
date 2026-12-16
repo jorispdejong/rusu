@@ -32,6 +32,7 @@ export const TEMPLATES: { name: string; owner: 'project' }[] = [
   { name: 'PROJECT.md', owner: 'project' },
   { name: 'plans/README.md', owner: 'project' },
   { name: 'plans/MEMORY.md', owner: 'project' },
+  { name: 'docs/SET_UP_THIS_PROJECT.md', owner: 'project' },
 ];
 
 export const WIDE_FILES: FilesLayout = {
@@ -51,9 +52,10 @@ export const WIDE_FILES: FilesLayout = {
   templates: {
     outline: { x: 556, y: 226, width: 326, height: 164 },
     rows: [
-      { x: 568, y: 258, width: 146 },
-      { x: 568, y: 316, width: 146 },
-      { x: 724, y: 316, width: 146 },
+      { x: 568, y: 246, width: 146 },
+      { x: 568, y: 293, width: 146 },
+      { x: 724, y: 293, width: 146 },
+      { x: 568, y: 340, width: 302 },
     ],
   },
 };
@@ -75,9 +77,10 @@ export const TALL_FILES: FilesLayout = {
   templates: {
     outline: { x: 34, y: 822, width: 292, height: 220 },
     rows: [
-      { x: 48, y: 858, width: 264 },
-      { x: 48, y: 918, width: 264 },
-      { x: 48, y: 978, width: 264 },
+      { x: 48, y: 846, width: 264 },
+      { x: 48, y: 894, width: 264 },
+      { x: 48, y: 942, width: 264 },
+      { x: 48, y: 990, width: 264 },
     ],
   },
 };

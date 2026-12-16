@@ -75,44 +75,40 @@ const PLACE_CORNER = 25;
 
 const WIDE: Layout = {
   width: 940,
-  height: 456,
-  chat: { box: { x: 20, y: 14, width: 310, height: 428 }, gap: 16, earlierRoom: 118 },
+  height: 484,
+  chat: { box: { x: 20, y: 14, width: 310, height: 456 }, gap: 16, earlierRoom: 118 },
   files: {
     ...WIDE_FILES,
-    templates: {
-      outline: { x: 556, y: 226, width: 326, height: 164 },
-      rows: [
-        { x: 568, y: 246, width: 146 },
-        { x: 568, y: 293, width: 146 },
-        { x: 724, y: 293, width: 146 },
-      ],
-    },
+    project: { ...WIDE_FILES.project, height: 456 },
+    rusu: { ...WIDE_FILES.rusu, height: 288 },
+    templates: { ...WIDE_FILES.templates, outline: { ...WIDE_FILES.templates.outline, height: 211 } },
   },
   user: { x: 724, y: 246, width: 146 },
-  plan: { x: 568, y: 340, width: 220 },
+  plan: { x: 568, y: 387, width: 220 },
   notes: WIDE_NOTES,
   agent: { atNotes: { x: 868, y: 222 }, atInit: { x: 560, y: 406 }, atName: { x: 508, y: 37 } },
 };
 
 const TALL: Layout = {
   width: 360,
-  height: 1136,
+  height: 1172,
   chat: { box: { x: 6, y: 6, width: 348, height: 404 }, gap: 12, earlierRoom: 106 },
   files: {
     ...TALL_FILES,
-    project: { ...TALL_FILES.project, height: 706 },
-    rusu: { ...TALL_FILES.rusu, height: 450 },
+    project: { ...TALL_FILES.project, height: 742 },
+    rusu: { ...TALL_FILES.rusu, height: 486 },
     templates: {
-      outline: { ...TALL_FILES.templates.outline, height: 268 },
+      outline: { ...TALL_FILES.templates.outline, height: 312 },
       rows: [
         { x: 48, y: 844, width: 264 },
         { x: 48, y: 940, width: 264 },
         { x: 48, y: 988, width: 264 },
+        { x: 48, y: 1036, width: 264 },
       ],
     },
   },
   user: { x: 48, y: 892, width: 264 },
-  plan: { x: 48, y: 1036, width: 264 },
+  plan: { x: 48, y: 1084, width: 264 },
   notes: TALL_NOTES,
   agent: { atNotes: { x: 322, y: 661 }, atInit: { x: 318, y: 690 }, atName: { x: 160, y: 446 } },
 };

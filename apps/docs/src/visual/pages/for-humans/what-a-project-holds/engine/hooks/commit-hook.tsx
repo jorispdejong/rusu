@@ -26,13 +26,13 @@ import { type Box, type Row, blockBox, cardBox, markOf } from '@/visual/pages/fo
 import { type Line, type Scene, TALL, WIDE } from './commit-scene';
 
 const LABEL =
-  'After every commit. A project holds the code files refunds.ts and rules.ts, and _rusu/ with the plan folders. The rusu program stands outside the project and carries one git hook, which runs after a commit. The command rusu hooks install writes it into the clone. A git hook is not committed, so each clone installs it. Agent a7f2 commits refunds.ts. The commit lands, and a7f2 goes on to rules.ts. Meanwhile the hook runs rusu drift check in the background, and the plans are checked against the code that changed. It never holds the commit up. No agent decides to run it.';
+  'After every commit. A project holds the code files refunds.ts and rules.ts, and _rusu/ with the plan folders. The rusu program stands outside the project and carries one git hook, which runs after a commit. The command rusu init writes it into the clone, when it places Rusu there or sets up a user. A git hook is not committed, so each clone installs it. Agent a7f2 commits refunds.ts. The commit lands, and a7f2 goes on to rules.ts. Meanwhile the hook runs rusu drift check in the background, and the plans are checked against the code that changed. It never holds the commit up. No agent decides to run it.';
 
 const SUMMARY = 'the git hook runs after every commit, whoever makes it';
 
 const STEPS: FigureStep[] = [
   { text: 'a project, and the rusu program outside it, which carries the git hook' },
-  { text: 'rusu hooks install writes it into the clone, where git runs it' },
+  { text: 'rusu init writes it into the clone, where git runs it' },
   { agent: 'a7f2', text: 'commits refunds.ts' },
   { agent: 'a7f2', text: 'goes on, while the hook runs rusu drift check after the commit' },
 ];
@@ -54,7 +54,7 @@ const LAND_MOMENT = 0;
 const POST_MOMENT = 1;
 const REFUNDS = 'refunds.ts';
 const RULES = 'rules.ts';
-const INSTALL = 'rusu hooks install';
+const INSTALL = 'rusu init';
 const DRIFT = 'rusu drift check';
 
 const OUTLINE_CORNER = 14;

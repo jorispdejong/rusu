@@ -20,4 +20,4 @@ The agent works on the code and its plan together. A plan whose code grows parts
 
 ## Leaving the tree true
 
-The order is fixed, because each step reads the one before it. The agent sets the markers and the cursor on what it worked, and carries each change up the tree. It commits the code and the plans by named path. It stamps coverage as the last commit, because a stamp records the newest commit. A last check finds no drift.
+The order is fixed, because each step reads the one before it. The agent sets the markers and the cursor on what it worked, and carries each change up the tree. When the work changed what a fresh clone of the project needs, such as a new tool, it also updates the runbook of the project, `_rusu/docs/SET_UP_THIS_PROJECT.md`. It commits the code and the plans by named path. It stamps coverage as the last commit, because a stamp records the newest commit. A last check finds no drift.

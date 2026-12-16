@@ -8,8 +8,8 @@ import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 
 export const ROW_HEIGHT = 40;
-const NAME_SIZE = 14.5;
-const NAME_INSET = 30;
+export const NAME_SIZE = 14.5;
+export const NAME_INSET = 30;
 const SPINE_INSET = 13;
 const BASELINE = 25;
 const CHECK_INSET = 20;

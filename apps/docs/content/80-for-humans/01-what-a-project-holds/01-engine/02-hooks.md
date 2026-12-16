@@ -4,7 +4,7 @@ A hook runs a command at a set moment, without an agent deciding to. An agent ca
 
 ## After every commit
 
-The `rusu` program carries the hook. `rusu init` writes it into the clone it runs in. A git hook is not committed, so every other clone runs `rusu hooks install` once.
+The `rusu` program carries the hook. A git hook is not committed, so each clone installs it. `rusu init` writes it into the clone it places Rusu in. In every other clone, `rusu init` sets up the user and writes the hook too. `rusu hooks install` writes it at any other time, such as after the program updates itself.
 
 After a commit, the hook runs `rusu drift check` in the background. It checks the plans against the code the commit changed, and never holds the commit up. When the program carries a newer version of the hook than the clone holds, the hook says so and names the command that replaces it.
 

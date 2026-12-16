@@ -29,7 +29,7 @@ type Scene = {
 };
 
 const LABEL =
-  'What the engine holds. A project holds the folder _rusu/. The Rusu engine has four parts. The front door, AGENTS.md, stands at the root of the project. The manuals stand inside _rusu/, and say how to work: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention and upgrading. The rusu commands stand outside the project, and do the mechanical work a manual names. The git hook runs after every commit, without an agent deciding to. Agent a7f2 arrives and enters by the front door. It opens the manual its work needs, and runs the command that manual names.';
+  'What the engine holds. A project holds the folder _rusu/. The Rusu engine has four parts. The front door, AGENTS.md, stands at the root of the project. The manuals stand inside _rusu/, and say how to work: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention, upgrading and setting up a user. The rusu commands stand outside the project, and do the mechanical work a manual names. The git hook runs after every commit, without an agent deciding to. Agent a7f2 arrives and enters by the front door. It opens the manual its work needs, and runs the command that manual names.';
 
 const SUMMARY = 'the engine is the front door, the manuals, the rusu commands and the git hook';
 
@@ -63,6 +63,7 @@ const MANUALS = [
   'writing PROJECT.md',
   'a new convention',
   'upgrading',
+  'setting up a user',
 ];
 const HOOK = 'after a commit';
 const COMMANDS = ['rusu coverage', 'rusu drift', 'rusu upgrade'];
@@ -74,13 +75,13 @@ const CHIP_CORNER = 20;
 
 const WIDE: Scene = {
   width: 940,
-  height: 400,
-  project: { x: 20, y: 14, width: 640, height: 372 },
+  height: 444,
+  project: { x: 20, y: 14, width: 640, height: 416 },
   door: { outline: { x: 40, y: 70, width: 148, height: 68 }, card: { x: 52, y: 82 } },
-  hook: { outline: { x: 40, y: 280, width: 170, height: 60 }, row: { x: 48, y: 292, width: 154 } },
-  folder: { x: 230, y: 70, width: 410, height: 270 },
+  hook: { outline: { x: 40, y: 324, width: 170, height: 60 }, row: { x: 48, y: 336, width: 154 } },
+  folder: { x: 230, y: 70, width: 410, height: 314 },
   manuals: {
-    outline: { x: 250, y: 170, width: 370, height: 150 },
+    outline: { x: 250, y: 170, width: 370, height: 194 },
     rows: [
       { x: 262, y: 184, width: 168 },
       { x: 440, y: 184, width: 168 },
@@ -88,11 +89,12 @@ const WIDE: Scene = {
       { x: 440, y: 228, width: 168 },
       { x: 262, y: 272, width: 168 },
       { x: 440, y: 272, width: 168 },
+      { x: 262, y: 316, width: 168 },
     ],
-    toCommands: { from: { x: 620, y: 246 }, to: { x: 690, y: 200 }, via: { x: 656, y: 240 } },
+    toCommands: { from: { x: 620, y: 268 }, to: { x: 690, y: 222 }, via: { x: 656, y: 262 } },
   },
   commands: {
-    place: { x: 690, y: 70, width: 230, height: 270 },
+    place: { x: 690, y: 70, width: 230, height: 314 },
     chips: [
       { x: 706, y: 128 },
       { x: 706, y: 178 },
@@ -104,19 +106,19 @@ const WIDE: Scene = {
     door: { to: { x: 100, y: 159 }, tag: 'right' },
     manual: { to: { x: 330, y: 132 }, tag: 'right' },
     command: { to: { x: 805, y: 300 }, tag: 'right' },
-    exit: { x: 990, y: 360 },
+    exit: { x: 990, y: 404 },
   },
 };
 
 const TALL: Scene = {
   width: 360,
-  height: 770,
-  project: { x: 6, y: 6, width: 348, height: 550 },
+  height: 812,
+  project: { x: 6, y: 6, width: 348, height: 592 },
   door: { outline: { x: 20, y: 60, width: 148, height: 68 }, card: { x: 32, y: 72 } },
   hook: { outline: { x: 196, y: 60, width: 150, height: 68 }, row: { x: 204, y: 76, width: 134 } },
-  folder: { x: 14, y: 192, width: 332, height: 350 },
+  folder: { x: 14, y: 192, width: 332, height: 392 },
   manuals: {
-    outline: { x: 26, y: 254, width: 308, height: 274 },
+    outline: { x: 26, y: 254, width: 308, height: 316 },
     rows: [
       { x: 34, y: 268, width: 292 },
       { x: 34, y: 310, width: 292 },
@@ -124,23 +126,24 @@ const TALL: Scene = {
       { x: 34, y: 394, width: 292 },
       { x: 34, y: 436, width: 292 },
       { x: 34, y: 478, width: 292 },
+      { x: 34, y: 520, width: 292 },
     ],
-    toCommands: { from: { x: 180, y: 528 }, to: { x: 180, y: 568 }, via: { x: 180, y: 548 } },
+    toCommands: { from: { x: 180, y: 570 }, to: { x: 180, y: 610 }, via: { x: 180, y: 590 } },
   },
   commands: {
-    place: { x: 6, y: 568, width: 348, height: 192 },
+    place: { x: 6, y: 610, width: 348, height: 192 },
     chips: [
-      { x: 24, y: 614 },
-      { x: 24, y: 660 },
-      { x: 24, y: 706 },
+      { x: 24, y: 656 },
+      { x: 24, y: 702 },
+      { x: 24, y: 748 },
     ],
   },
   reader: {
     from: { x: -40, y: 146 },
     door: { to: { x: 60, y: 146 }, tag: 'right' },
     manual: { to: { x: 180, y: 236 }, tag: 'right' },
-    command: { to: { x: 270, y: 634 }, tag: 'right' },
-    exit: { x: 400, y: 752 },
+    command: { to: { x: 270, y: 676 }, tag: 'right' },
+    exit: { x: 400, y: 794 },
   },
 };
 

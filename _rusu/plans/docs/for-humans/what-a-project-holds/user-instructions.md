@@ -6,7 +6,7 @@ More than one person works on a project, and some of what an agent must know hol
 
 ## Approach
 
-The user instructions are held by `USER.md`, apart from what every user shares. The page has one figure, under the heading Three kinds of instructions. Its figures live in `src/visual/pages/for-humans/what-a-project-holds/user-instructions/`.
+The user instructions are held by `USER.md`, apart from what every user shares. The page has two figures, each under a heading of its own: Three kinds of instructions, and Set up once. Its figures live in `src/visual/pages/for-humans/what-a-project-holds/user-instructions/`. What every user needs on a fresh clone is in the runbook, and the page links to it on The project instructions.
 
 A tool outside the project that one user has is told on this page, as the [README](../README.md) of the section holds.
 
@@ -25,11 +25,27 @@ Each user outline has two rows, and the second row of user A is empty. In the wi
 
 The two users are called user A and user B, as the user asked: "Just say user A and user B."
 
+### Set up once
+
+The section's README holds that a point only the prose makes is drawn into a figure. New project draws the first user of a project, as [add-to-project/](../add-to-project/README.md) holds. This figure draws a user who clones the project later. It draws what `SET_UP_USER.md` and the notice of the `rusu` command state, as [user-setup.md](../../../engine/user-instructions/user-setup.md) holds.
+
+- **The clone.** User B clones the project. The engine stands with `SET_UP_USER.md`, and the project with `PROJECT.md` and the block "needs a test user", noted "committed, cloned". The outline of user B reads "no USER.md yet", noted "ignored by git".
+- **The notice.** Agent `e41b` runs `rusu plans find refunds`. The output shows the plan found, and ends with "this user is not set up yet: run rusu init before any other work".
+- **`rusu init`.** The output reads "installed the git hook" and "this user is not set up yet: read SET_UP_USER.md and follow it".
+- **The guide.** The agent reads `SET_UP_USER.md`, then `PROJECT.md`, because it first tells the user what the project is.
+- **The need.** The block "needs a test user" flashes, because the agent finds what the project needs from each user before it asks.
+- **One question.** A coral note named one question holds three parts: "how you work with me", "your machine" and "what the project needs from you". User B skips their machine, so that line is struck and the other two get a check.
+- **The write.** The pill of the kit shows yes by user B. The block "test user: b" pops into the outline of user B, and `USER.md` pops in last.
+- **Set up.** The agent runs the same command again, and the output shows only the plan found.
+
+At rest the agent stays by the command. In the wide composition user B, the project and the engine stack at the left, and the command, its output and the question stand at the right. In the tall composition the command and its output stand on top, then user B, the question, the project and the engine. The worktree, the secret and the subagent of the guide are left out, because the point of the figure is how a user without `USER.md` comes to have one.
+
 ## Steps
 
 - [x] Write the page.
 - [x] Build the figure of the three kinds of instructions.
-- [ ] The user reviews the figure.
+- [x] Build the figure Set up once.
+- [ ] The user reviews the figures.
 
 ## Open threads
 

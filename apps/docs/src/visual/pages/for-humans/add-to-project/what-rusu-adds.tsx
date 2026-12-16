@@ -15,7 +15,7 @@ import { type OutlineOwner, OwnerOutline } from '@/visual/pages/for-humans/owner
 import { type Box, type Row, openPlan } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
-  'What Rusu adds. It starts with an empty project. The project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the git hook, the prompts and the record. The project instructions say how this project wants its work done, with PROJECT.md and the conventions. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';
+  'What Rusu adds. It starts with an empty project. The project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the git hook, the prompts and the record. The project instructions say how this project wants its work done, with PROJECT.md, the conventions and the runbook that sets up a fresh clone. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';
 
 const SUMMARY = 'a project gets four components';
 
@@ -66,6 +66,7 @@ const BANDS: Band[] = [
     blocks: [
       { name: 'PROJECT.md', kind: 'file', owner: 'project' },
       { name: 'conventions', kind: 'thing', owner: 'project' },
+      { name: 'runbook', kind: 'thing', owner: 'project' },
     ],
   },
   {
@@ -111,8 +112,9 @@ const WIDE: Layout = {
     project: {
       box: { x: 44, y: 232, width: 560, height: 58 },
       blocks: [
-        { x: 54, y: 243, width: 265 },
-        { x: 329, y: 243, width: 265 },
+        { x: 54, y: 243, width: 173 },
+        { x: 237, y: 243, width: 173 },
+        { x: 420, y: 243, width: 174 },
       ],
       note: { x: 632, y: 266 },
     },
@@ -138,8 +140,8 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   width: 360,
-  height: 560,
-  project: { x: 6, y: 6, width: 348, height: 548 },
+  height: 606,
+  project: { x: 6, y: 6, width: 348, height: 594 },
   bands: {
     plans: { box: { x: 20, y: 66, width: 320, height: 58 }, blocks: [], note: { x: 38, y: 146 } },
     user: {
@@ -148,30 +150,31 @@ const TALL: Layout = {
       note: { x: 38, y: 258 },
     },
     project: {
-      box: { x: 20, y: 290, width: 320, height: 58 },
+      box: { x: 20, y: 290, width: 320, height: 104 },
       blocks: [
-        { x: 30, y: 301, width: 145 },
-        { x: 185, y: 301, width: 145 },
+        { x: 30, y: 303, width: 145 },
+        { x: 185, y: 303, width: 145 },
+        { x: 30, y: 347, width: 300 },
       ],
-      note: { x: 38, y: 370 },
+      note: { x: 38, y: 416 },
     },
     engine: {
-      box: { x: 20, y: 402, width: 320, height: 104 },
+      box: { x: 20, y: 448, width: 320, height: 104 },
       blocks: [
-        { x: 30, y: 415, width: 96 },
-        { x: 132, y: 415, width: 96 },
-        { x: 234, y: 415, width: 96 },
-        { x: 30, y: 459, width: 145 },
-        { x: 185, y: 459, width: 145 },
+        { x: 30, y: 461, width: 96 },
+        { x: 132, y: 461, width: 96 },
+        { x: 234, y: 461, width: 96 },
+        { x: 30, y: 505, width: 145 },
+        { x: 185, y: 505, width: 145 },
       ],
-      note: { x: 38, y: 528 },
+      note: { x: 38, y: 574 },
     },
   },
   root: { x: 180, y: 80 },
   pools: [
     { at: { x: 180, y: 260 }, r: 280, colour: 'mint' },
-    { at: { x: 180, y: 460 }, r: 200, colour: 'cyan' },
-    { at: { x: 180, y: 510 }, r: 150, colour: 'blue' },
+    { at: { x: 180, y: 506 }, r: 200, colour: 'cyan' },
+    { at: { x: 180, y: 556 }, r: 150, colour: 'blue' },
   ],
 };
 

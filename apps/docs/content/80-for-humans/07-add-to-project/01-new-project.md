@@ -10,7 +10,7 @@ The message is all you type. The agent reads the docs written for it, installs `
 
 `rusu init` copies the files of Rusu into the project. In an empty folder nothing stands in the way, so it places the templates in the same run. When one of the files [outside `_rusu/`](/for-humans/add-to-project#every-file) is already there, the command leaves it alone. It puts what Rusu needs in `_rusu/.init/`, beside a copy of yours, and the agent settles each one with you.
 
-Once nothing is left to settle, the agent runs `rusu init` again, which places the templates. They are blank, because only you know what goes in them. The record, `_rusu/rusu.toml`, is written last, so an install that stopped halfway is seen and completed.
+Once nothing is left to settle, the agent runs `rusu init` again, which places the templates: `PROJECT.md`, the root plan and the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md`. They are blank, because only you know what goes in them. The record, `_rusu/rusu.toml`, is written last, so an install that stopped halfway is seen and completed.
 
 ## The setup
 

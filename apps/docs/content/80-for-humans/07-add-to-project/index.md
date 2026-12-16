@@ -13,7 +13,7 @@ The engine is the same everywhere, so it can be copied. The other three belong t
 
 ## Every file
 
-Inside `_rusu/` nothing can be in the way, because only Rusu writes there. Its own `.gitignore` keeps `USER.md` and `user/` out of git, so the one of the project stays as it is. The four files outside `_rusu/` are shared with the project and its tools, so a project can already have them.
+Inside `_rusu/` nothing can be in the way, because only Rusu writes there. Its own `.gitignore` keeps `USER.md` and `user/` out of git, so the one of the project stays as it is. The runbook stands in `docs/` beside the manuals, but it belongs to the project, so an upgrade leaves it as it is. The four files outside `_rusu/` are shared with the project and its tools, so a project can already have them.
 
 - **`AGENTS.md`** is the front door. A project may have written its own. When that one stays as it is, no agent is sent to Rusu.
 - **`CLAUDE.md`** is for the tool that looks for that name first. It holds one line, `@AGENTS.md`, which loads the front door. A project that wrote its own keeps its text beside that line.

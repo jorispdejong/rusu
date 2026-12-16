@@ -6,7 +6,7 @@ The `rusu` commands do the mechanical work that a manual names. They belong to o
 
 The `rusu` program is installed once on a machine. Every project on it calls the same program, and holds no copy of it. Its commands are grouped by what they work on.
 
-- **The project.** `rusu init` places Rusu in a project, and `rusu upgrade` brings it to a newer version.
+- **The project.** `rusu init` places Rusu in a project, leads it through its setup, and sets up each user who works in it. `rusu upgrade` brings it to a newer version.
 - **The plans.** `rusu coverage`, `rusu boundary`, `rusu drift`, `rusu plans` and `rusu cleanup` tie the plans to the code and check them.
 - **The git hook.** `rusu hooks` writes the git hook into a clone, and checks whether the one there is current.
 - **The library.** `rusu library` lists the templates a project can take, and prints one.

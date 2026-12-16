@@ -16,7 +16,7 @@ A project may edit its copy of the engine. Overwriting the copy would lose the e
 
 ## In the workspace
 
-The workspace holds the old version in `old/`, the new version in `new/`, the project's copy in `local/`, and `merged/`, which starts as a copy of `new/`.
+The workspace holds the old version in `old/`, the new version in `new/`, the project's copy in `local/`, and `merged/`, which starts as a copy of `new/`. The runbook `_rusu/docs/SET_UP_THIS_PROJECT.md` belongs to the project and not to the engine, so the workspace leaves it out and the upgrade leaves it as it is.
 
 Both diffs start at the old version. The source's diff runs to the new version, and the project's diff runs to the project's copy. Each comes with its commits, split at the point of the last upgrade. The agent reads both whole before its first edit, because an edit in one manual can bear on a file that neither side touched.
 

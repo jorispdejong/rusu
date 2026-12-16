@@ -50,7 +50,7 @@ The trees are drawn with the parts of the picture of the page Plan folders, as [
 
 ### Leaving the tree true
 
-**The point:** the order is fixed, because each step needs the one before it. Four stops stand on one line: markers, commit, stamp, check. Each is an empty dashed circle until the agent reaches it, so the whole order shows from the start. The marker of `ledger/` turns to done, "the plans say done". The commit "holds the plans". The stamp "records the commit". The check "finds no drift". A marker carried up the tree is left to the prose.
+**The point:** the order is fixed, because each step needs the one before it. Four stops stand on one line: markers, commit, stamp, check. Each is an empty dashed circle until the agent reaches it, so the whole order shows from the start. The marker of `ledger/` turns to done, "the plans say done". The commit "holds the plans". The stamp "records the commit". The check "finds no drift". A marker carried up the tree is left to the prose, and so is the runbook of the project, which the agent also updates when the work changed what a fresh clone needs.
 
 **New:** the end of a session, the stamp last.
 

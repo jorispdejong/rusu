@@ -10,7 +10,7 @@ The page has one figure, under the heading A manual is opened when it is needed.
 
 ### A manual is opened when it is needed
 
-The figure shows the manuals as a tree that starts at the front door. The door leads to the manual of the plan folders, "at the start of every session", and to the manual of self-maintenance, "when something in _rusu/ must change". Each of those leads on to more manuals, and beside each stands the moment that opens it, taken from the link in the engine that leads there.
+The figure shows the manuals as a tree that starts at the front door. The door leads to the manual of the plan folders, "at the start of every session", and to the manual of self-maintenance, "when the way of working changes". Each of those leads on to more manuals, and beside each stands the moment that opens it, taken from the link in the engine that leads there.
 
 - From the plan folders: placing a request, binding a plan to code, closing out and merging.
 - From self-maintenance: writing an instruction and writing PROJECT.md.

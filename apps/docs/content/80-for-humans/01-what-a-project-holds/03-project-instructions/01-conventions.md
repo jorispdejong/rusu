@@ -15,7 +15,7 @@ A new project has no conventions. A convention comes in when an agent is about t
 - **A template fits.** [The library](/for-humans/library) of Rusu holds conventions a project can take. The agent asks the user whether to take the one that fits.
 - **No template fits.** The agent asks the user whether to research one. On a yes it reads up online, and writes the convention from what it found.
 
-On a yes the agent writes the convention into the project, together with its line in `PROJECT.md`.
+On a yes the agent writes the convention into the project, together with its line in `PROJECT.md`. What the convention needs on a fresh clone, such as a service to start, goes into [the runbook](/for-humans/what-a-project-holds/project-instructions#what-projectmd-holds) of the project.
 
 ## Owned by the project
 

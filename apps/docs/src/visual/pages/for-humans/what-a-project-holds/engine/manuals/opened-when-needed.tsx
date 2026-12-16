@@ -33,7 +33,7 @@ type Scene = {
 type Manual = { name: string; moment: string };
 
 const LABEL =
-  'A manual is opened when it is needed. The front door, AGENTS.md, leads to two manuals: the manual of the plan folders, at the start of every session, and the manual of self-maintenance, when something in _rusu/ must change. Each of those leads on to more manuals, and each link names the moment that opens it. From the manual of the plan folders: placing a request, when no plan holds the request. Binding a plan to code, before work on a plan that describes code. Closing out, before the first commit of a session. Merging, before a branch is merged. From the manual of self-maintenance: writing an instruction, before a statement is written. Writing PROJECT.md, before PROJECT.md is edited. Agent a7f2 reads the front door and the manual of the plan folders. Before its first commit it opens closing out. Every other manual stays closed, and fades.';
+  'A manual is opened when it is needed. The front door, AGENTS.md, leads to two manuals: the manual of the plan folders, at the start of every session, and the manual of self-maintenance, when the way of working changes. Each of those leads on to more manuals, and each link names the moment that opens it. From the manual of the plan folders: placing a request, when no plan holds the request. Binding a plan to code, before work on a plan that describes code. Closing out, before the first commit of a session. Merging, before a branch is merged. From the manual of self-maintenance: writing an instruction, before a statement is written. Writing PROJECT.md, before PROJECT.md is edited. Agent a7f2 reads the front door and the manual of the plan folders. Before its first commit it opens closing out. Every other manual stays closed, and fades.';
 
 const SUMMARY =
   'each manual of the engine names the moment that opens the next, so an agent reads only what its work needs';
@@ -61,7 +61,7 @@ const READER_STOPS = [ABSENT, ABSENT, ABSENT, AT_DOOR, AT_PLANNING, AT_CLOSE_OUT
 
 const DOOR_NAME = 'AGENTS.md';
 const PLANNING: Manual = { name: 'the plan folders', moment: 'at the start of every session' };
-const UPKEEP: Manual = { name: 'self-maintenance', moment: 'when something in _rusu/ must change' };
+const UPKEEP: Manual = { name: 'self-maintenance', moment: 'when the way of working changes' };
 const CLOSE_OUT = 2;
 
 const PLANNING_MANUALS: Manual[] = [
