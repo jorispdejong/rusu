@@ -49,10 +49,6 @@ impl Report {
         !self.by_md.is_empty() || !self.uncovered.is_empty()
     }
 
-    pub fn findings_for(&self, md_id: &str) -> &[Finding] {
-        self.by_md.get(md_id).map(Vec::as_slice).unwrap_or_default()
-    }
-
     fn add(&mut self, md_id: &str, finding: Finding) {
         self.by_md.entry(md_id.to_string()).or_default().push(finding);
     }

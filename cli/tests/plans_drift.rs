@@ -49,9 +49,12 @@ fn detect(repo: &Repo) -> Report {
     build_report(&repo.root).unwrap()
 }
 
+fn findings_for<'a>(report: &'a Report, md_id: &str) -> &'a [Finding] {
+    report.by_md.get(md_id).map(Vec::as_slice).unwrap_or_default()
+}
+
 fn changed(report: &Report, md_id: &str) -> Vec<(String, Vec<String>)> {
-    report
-        .findings_for(md_id)
+    findings_for(report, md_id)
         .iter()
         .filter_map(|finding| match finding {
             Finding::Changed { rel, commits } => Some((rel.clone(), commits.iter().map(|commit| commit.subject.clone()).collect())),
@@ -61,7 +64,7 @@ fn changed(report: &Report, md_id: &str) -> Vec<(String, Vec<String>)> {
 }
 
 fn removed(report: &Report, md_id: &str) -> Vec<Finding> {
-    report.findings_for(md_id).iter().filter(|finding| matches!(finding, Finding::Removed { .. })).cloned().collect()
+    findings_for(report, md_id).iter().filter(|finding| matches!(finding, Finding::Removed { .. })).cloned().collect()
 }
 
 fn uncovered(report: &Report) -> Vec<String> {
@@ -90,12 +93,12 @@ fn a_changed_file_carries_its_commits_and_their_file_counts() {
     repo.write("src/b.py", "b2");
     repo.commit("two-file edit");
     let report = detect(&repo);
-    let Finding::Changed { rel, commits } = &report.findings_for("plan-a/p.md")[0] else {
+    let Finding::Changed { rel, commits } = &findings_for(&report, "plan-a/p.md")[0] else {
         panic!("expected a change")
     };
     assert_eq!(rel, "src/a.py");
     assert_eq!(commits[0].file_count, 2);
-    assert_eq!(report.findings_for("plan-a/p.md").len(), 1);
+    assert_eq!(findings_for(&report, "plan-a/p.md").len(), 1);
 }
 
 #[test]
@@ -110,7 +113,7 @@ fn a_surgical_commit_and_a_sweep_count_their_own_files() {
     repo.write("src/c.py", "c");
     repo.commit("sweep");
     let report = detect(&repo);
-    let Finding::Changed { commits, .. } = &report.findings_for("plan-a/p.md")[0] else {
+    let Finding::Changed { commits, .. } = &findings_for(&report, "plan-a/p.md")[0] else {
         panic!("expected a change")
     };
     let counts: Vec<(String, usize)> = commits.iter().map(|commit| (commit.subject.clone(), commit.file_count)).collect();
@@ -338,7 +341,7 @@ fn a_stamp_that_names_no_commit_is_lost_and_the_others_are_still_judged() {
     repo.commit("edit b");
     let report = detect(&repo);
     assert_eq!(
-        report.findings_for("plan-a/p.md"),
+        findings_for(&report, "plan-a/p.md"),
         [Finding::LostStamp {
             rel: "src/a.py".to_string(),
             stamp: UNKNOWN_COMMIT.to_string()
