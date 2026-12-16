@@ -9,13 +9,14 @@
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/data-model/whole-model.tsx": "934d75f3cb9587501b4f7b019075852aa4f6c77c8f5516b54862df19e88123dd"
   },
   "how-agents-use-it.md": {
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/comes-back.tsx": "3b95ab5f1f7c9763da68974be05a9ca7fae444a56f3fb1202671ac97e791cf77",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/figures.ts": "3b95ab5f1f7c9763da68974be05a9ca7fae444a56f3fb1202671ac97e791cf77",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/looks-first.tsx": "3b95ab5f1f7c9763da68974be05a9ca7fae444a56f3fb1202671ac97e791cf77",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/talk.tsx": "3b95ab5f1f7c9763da68974be05a9ca7fae444a56f3fb1202671ac97e791cf77",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/whose-idea.tsx": "3b95ab5f1f7c9763da68974be05a9ca7fae444a56f3fb1202671ac97e791cf77",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/woken-up.tsx": "3b95ab5f1f7c9763da68974be05a9ca7fae444a56f3fb1202671ac97e791cf77",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/you-say-something.tsx": "3b95ab5f1f7c9763da68974be05a9ca7fae444a56f3fb1202671ac97e791cf77"
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/comes-back.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/figures.ts": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/looks-first.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/many-agents.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/talk.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/whose-idea.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/woken-up.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/you-say-something.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0"
   },
   "orchestration.md": {
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/agents-do-the-work.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
