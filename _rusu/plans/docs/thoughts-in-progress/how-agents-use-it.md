@@ -24,6 +24,8 @@ These hold for every use.
 - **An agent never works out a date.** It passes on the rule, and the structure gives the dates, because a language model is unreliable at counting dates.
 - **Every change answers in plain words.** The answer says what the rule now is, when the next date is and what happens when it is missed. The agent reads it back to the user, so a misunderstanding shows at once.
 - **An agent asks only when it makes a difference.** The rent is paid with one rent open is clear, and with two open the agent asks which one.
+- **A deadline needs a start.** When the user names only a deadline, the agent suggests from when it shows and reads that back. Otherwise it shows on the last day.
+- **An agent that picks up work says so first.** Another agent that starts the same work is refused until that claim runs out.
 - **Work that fails stays open.** Without a fact that it was done, it is still owed. After three failed tries the question goes to the surface.
 
 Whose idea a change was decides who may make it.
@@ -43,10 +45,10 @@ Many agents use one schedule at the same time.
 ### What each action takes and answers
 
 - **Ask** takes one of three questions: what is due now, what stands between two dates, or everything about one schedule. The last one gives its rule, what happened and its next dates. Every answer says how far the calendar had come when it was read.
-- **Plan** takes the work and its rule, or a schedule and what changes in it. A change counts from a date, and a pause and an end are changes too. It answers with the rule in plain words, the next three dates, what happens when one is missed, and what else stands on those dates.
-- **Tell** takes what it is about and what happened: done, skipped, moved to a new date, a signal, or a fact that was wrong. It answers with what that changed, such as the next date.
+- **Plan** takes the work and its rule, or a schedule and what changes in it. A change counts from a date, and a pause and an end are changes too. It answers with the rule in plain words, the next three dates, what happens when one is missed, what else stands on those dates, and which dates the change takes away.
+- **Tell** takes what it is about and what happened: done, skipped, moved to a new date, planned for a moment, started, failed, one more date, or a fact that was wrong. It answers with what that changed, such as the next date.
 
-Plan and Tell also take how far the calendar had come when the agent looked. When the days they touch changed since then, nothing is written, and the answer is what changed.
+Plan and Tell also take how far the calendar had come when the agent looked, and which other schedules the change rests on. When one of those, or the time it takes up, changed since then, nothing is written, and the answer is what changed.
 
 ### The page
 

@@ -3,7 +3,7 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import { straight } from '@/visual/pages/thoughts-in-progress/orchestration/parts';
 import {
   type Box,
   TALL_WIDTH,
@@ -13,98 +13,119 @@ import {
 import { CARD_INSET, Card } from './card';
 
 const LABEL =
-  'The whole model. A schedule holds its work and its rules. A rule holds when, inside, zone, until, off, opens, closes, needs, times, missed, and from, the date it takes over. A fact holds when it happened, what it is about, and whether that was done, skipped or moved. From the rules and the facts follow every time it happens, whether it is open or late, what is owed now and what comes next, and none of that is stored.';
+  'The whole model. A rule says what it is: what, for whom, where the work stands, whether it is certain, whether it is off and whose word it is. It says when it is: from, when, lasts, except, inside, until and zone. For a to-do it also says when it opens and closes, what happens when it is missed, how many times it has to be done and what it needs first. A fact says at what moment something happened, what it is about, what happened and whose word it is. From the rules and the facts follow what is due and for whom, when somebody is taken up, what is late or waiting, what comes next and what was said before, and none of that is stored.';
 
-const SUMMARY = 'a schedule, its rules and the facts, and all that follows from them';
+const SUMMARY = 'rules and facts are stored, and all the rest follows from them';
 
 const STEPS: FigureStep[] = [
-  { text: 'a schedule: its work and its rules' },
-  { text: 'a rule: every part it can have' },
-  { text: 'a fact: what happened' },
+  { text: 'a rule says what it is and for whom' },
+  { text: 'when it is, and how long it takes' },
+  { text: 'and for a to-do, when it can be done' },
+  { text: 'a fact says what happened' },
   { text: 'all the rest is worked out' },
 ];
 
 type Field = { name: string; note: string };
+type Stored = { name: string; fields: Field[] };
 
-const SCHEDULE: Field[] = [
-  { name: 'work', note: 'what to do' },
-  { name: 'rules', note: 'one after another' },
+const STORED: Stored[] = [
+  {
+    name: 'Rule: what it is',
+    fields: [
+      { name: 'what', note: 'its name' },
+      { name: 'for', note: 'you, agents or nobody' },
+      { name: 'work', note: 'where the details stand' },
+      { name: 'maybe', note: 'not certain yet' },
+      { name: 'off', note: 'a pause or the end' },
+      { name: 'by', note: 'who said so' },
+    ],
+  },
+  {
+    name: 'Rule: when it is',
+    fields: [
+      { name: 'from', note: 'the day it takes over' },
+      { name: 'when', note: 'dates, a pattern or after' },
+      { name: 'lasts', note: 'how long an event takes' },
+      { name: 'except', note: 'such as on holidays' },
+      { name: 'inside', note: 'only during another one' },
+      { name: 'until', note: 'where it ends' },
+      { name: 'zone', note: 'a place, or where you are' },
+    ],
+  },
+  {
+    name: 'Rule: only a to-do',
+    fields: [
+      { name: 'opens', note: 'can be done from here' },
+      { name: 'closes', note: 'the deadline' },
+      { name: 'missed', note: 'each, latest or skip' },
+      { name: 'times', note: 'how often each time' },
+      { name: 'needs', note: 'has to happen first' },
+    ],
+  },
+  {
+    name: 'Fact',
+    fields: [
+      { name: 'at', note: 'when it happened' },
+      { name: 'about', note: 'which one' },
+      { name: 'what', note: 'done, moved, planned …' },
+      { name: 'by', note: 'who said so' },
+    ],
+  },
 ];
 
-const RULE: Field[] = [
-  { name: 'from', note: 'the day it takes over' },
-  { name: 'when', note: 'dates, a pattern or after' },
-  { name: 'inside', note: 'another schedule' },
-  { name: 'opens', note: 'can be done from here' },
-  { name: 'closes', note: 'and until here' },
-  { name: 'needs', note: 'has to happen first' },
-  { name: 'times', note: 'how often each time' },
-  { name: 'missed', note: 'skip, once or each' },
-  { name: 'until', note: 'where it ends' },
-  { name: 'off', note: 'a pause' },
-  { name: 'zone', note: 'a place, or where you are' },
+const DERIVED = [
+  'what is due, and for whom',
+  'when you are busy or free',
+  'what is late or waiting',
+  'what comes next',
+  'what the calendar said before',
 ];
-
-const FACT: Field[] = [
-  { name: 'at', note: 'when it happened' },
-  { name: 'about', note: 'which time, or signal' },
-  { name: 'what', note: 'done, skipped, moved' },
-];
-
-const DERIVED = ['every time it happens', 'open, late or missed', 'what is owed now', 'what comes next'];
 
 const ROW = 27;
 const ROWS_DROP = 62;
-const NOTE_INSET = 78;
+const NOTE_INSET = 72;
 const ROW_STAGGER = 110;
+const FACT_INDEX = 3;
+const DERIVED_STEP = 5;
 
 const highOf = (rows: number): number => ROWS_DROP + (rows - 1) * ROW + 24;
 
 const Fields = ({ box, fields }: { box: Box; fields: Field[] }) =>
-  fields.map(({ name, note }, index) => (
-    <g key={name}>
-      <FigureText
-        x={box.x + CARD_INSET}
-        y={box.y + ROWS_DROP + index * ROW}
-        kind='path'
-        className='fill-blue'
-        delay={300 + index * ROW_STAGGER}
-      >
-        {name}
-      </FigureText>
-      <FigureText
-        x={box.x + CARD_INSET + NOTE_INSET}
-        y={box.y + ROWS_DROP + index * ROW}
-        kind='note'
-        delay={360 + index * ROW_STAGGER}
-      >
-        {note}
-      </FigureText>
-    </g>
-  ));
+  fields.map(({ name, note }, index) => {
+    const y = box.y + ROWS_DROP + index * ROW;
+    return (
+      <g key={name}>
+        <FigureText x={box.x + CARD_INSET} y={y} kind='path' className='fill-blue' delay={300 + index * ROW_STAGGER}>
+          {name}
+        </FigureText>
+        <FigureText x={box.x + CARD_INSET + NOTE_INSET} y={y} kind='note' delay={360 + index * ROW_STAGGER}>
+          {note}
+        </FigureText>
+      </g>
+    );
+  });
 
-type Line = { from: Point; to: Point; via?: Point; step: number };
+type ModelPlaces = { stored: Box[]; derived: Box; columns: number; lines: ReturnType<typeof straight>[] };
 
-type ModelPlaces = { schedule: Box; rule: Box; fact: Box; derived: Box; lines: Line[] };
-
-const drawingOf = ({ schedule, rule, fact, derived, lines }: ModelPlaces, pools: PoolSpot[]) => (
+const drawingOf = ({ stored, derived, columns, lines }: ModelPlaces, pools: PoolSpot[]) => (
   <>
     <Pools pools={pools} />
-    <Card box={schedule} name='Schedule' steps={[1]}>
-      <Fields box={schedule} fields={SCHEDULE} />
-    </Card>
-    <Card box={rule} name='Rule' steps={[2]}>
-      <Fields box={rule} fields={RULE} />
-    </Card>
-    <Card box={fact} name='Fact' steps={[3]}>
-      <Fields box={fact} fields={FACT} />
-    </Card>
-    <Card box={derived} name='Worked out' steps={[4]} isDerived>
+    {STORED.map(({ name, fields }, index) => {
+      const box = stored[index];
+      return (
+        box && (
+          <Card key={name} box={box} name={name} steps={[index + 1]}>
+            <Fields box={box} fields={fields} />
+          </Card>
+        )
+      );
+    })}
+    <Card box={derived} name='Worked out' steps={[DERIVED_STEP]} isDerived>
       {DERIVED.map((text, index) => (
         <FigureText
           key={text}
-          x={derived.x + CARD_INSET}
-          y={derived.y + ROWS_DROP + index * ROW}
+          x={derived.x + CARD_INSET + (index % columns) * (derived.width / columns)}
+          y={derived.y + ROWS_DROP + Math.floor(index / columns) * ROW}
           kind='note'
           delay={900 + index * ROW_STAGGER}
         >
@@ -112,80 +133,62 @@ const drawingOf = ({ schedule, rule, fact, derived, lines }: ModelPlaces, pools:
         </FigureText>
       ))}
     </Card>
-    {lines.map(({ from, to, via, step }, index) => (
-      <Flow key={index} from={from} to={to} via={via} owner='engine' steps={[step]} phase={index * 500} />
+    {lines.map((line, index) => (
+      <Flow key={index} {...line} owner='engine' steps={[DERIVED_STEP]} phase={index * 500} />
     ))}
   </>
 );
 
 const EDGE = 16;
-const RULE_HIGH = highOf(RULE.length);
-const SCHEDULE_HIGH = highOf(SCHEDULE.length);
-const FACT_HIGH = highOf(FACT.length);
-const DERIVED_HIGH = highOf(DERIVED.length);
-const SIDE = 252;
-const MIDDLE = 284;
-const WIDE_GAP = (WIDE_WIDTH - EDGE * 2 - SIDE * 2 - MIDDLE) / 2;
+const GAP = 10;
+const LINK = 34;
+const RULE_COUNT = 3;
+const RULE_HIGH = Math.max(...STORED.slice(0, RULE_COUNT).map(({ fields }) => highOf(fields.length)));
+const FACT_HIGH = highOf(STORED[FACT_INDEX]?.fields.length ?? 0);
+const WIDE_CARD = (WIDE_WIDTH - EDGE * 2 - GAP * 2) / RULE_COUNT;
 
 const widePlaces = (): ModelPlaces => {
-  const schedule = { x: EDGE, y: EDGE, width: SIDE, height: SCHEDULE_HIGH };
-  const fact = { x: EDGE, y: EDGE + RULE_HIGH - FACT_HIGH, width: SIDE, height: FACT_HIGH };
-  const rule = { x: EDGE + SIDE + WIDE_GAP, y: EDGE, width: MIDDLE, height: RULE_HIGH };
-  const derived = {
-    x: WIDE_WIDTH - EDGE - SIDE,
-    y: EDGE + (RULE_HIGH - DERIVED_HIGH) / 2,
-    width: SIDE,
-    height: DERIVED_HIGH,
-  };
-  const derivedMiddle = derived.y + DERIVED_HIGH / 2;
+  const low = EDGE + RULE_HIGH + LINK;
+  const fact = { x: EDGE, y: low, width: WIDE_CARD, height: FACT_HIGH };
+  const left = EDGE + WIDE_CARD + LINK + 8;
+  const derived = { x: left, y: low, width: WIDE_WIDTH - EDGE - left, height: FACT_HIGH };
+  const middle = low + FACT_HIGH / 2;
 
   return {
-    schedule,
-    rule,
-    fact,
+    stored: [
+      ...Array.from({ length: RULE_COUNT }, (_, index) => ({
+        x: EDGE + index * (WIDE_CARD + GAP),
+        y: EDGE,
+        width: WIDE_CARD,
+        height: RULE_HIGH,
+      })),
+      fact,
+    ],
     derived,
+    columns: 2,
     lines: [
-      { from: { x: EDGE + SIDE, y: schedule.y + ROWS_DROP + ROW - 5 }, to: { x: rule.x, y: rule.y + 84 }, step: 2 },
-      { from: { x: rule.x + MIDDLE, y: derivedMiddle }, to: { x: derived.x, y: derivedMiddle }, step: 4 },
-      {
-        from: { x: EDGE + SIDE - 40, y: fact.y + FACT_HIGH },
-        to: { x: derived.x + SIDE / 2, y: derived.y + DERIVED_HIGH },
-        via: { x: derived.x + SIDE / 2, y: fact.y + FACT_HIGH + 60 },
-        step: 4,
-      },
+      straight({ x: 620, y: EDGE + RULE_HIGH + 4 }, { x: 620, y: low - 6 }),
+      straight({ x: fact.x + fact.width + 4, y: middle }, { x: left - 6, y: middle }),
     ],
   };
 };
 
-const TALL_GAP = 30;
-
 const tallPlaces = (): ModelPlaces => {
   const across = { x: 6, width: TALL_WIDTH - 12 };
-  const schedule = { ...across, y: EDGE, height: SCHEDULE_HIGH };
-  const rule = { ...across, y: schedule.y + SCHEDULE_HIGH + TALL_GAP, height: RULE_HIGH };
-  const fact = { ...across, y: rule.y + RULE_HIGH + 10, height: FACT_HIGH };
-  const derived = { ...across, y: fact.y + FACT_HIGH + TALL_GAP, height: DERIVED_HIGH };
+  const stored = STORED.reduce<Box[]>((boxes, { fields }) => {
+    const before = boxes.at(-1);
+    const y = before ? before.y + before.height + GAP : EDGE;
+    return [...boxes, { ...across, y, height: highOf(fields.length) }];
+  }, []);
+  const last = stored.at(-1) ?? { ...across, y: EDGE, height: 0 };
+  const end = last.y + last.height;
   const middle = TALL_WIDTH / 2;
 
   return {
-    schedule,
-    rule,
-    fact,
-    derived,
-    lines: [
-      {
-        from: { x: middle, y: schedule.y + SCHEDULE_HIGH },
-        to: { x: middle, y: rule.y },
-        via: { x: middle, y: rule.y },
-        step: 2,
-      },
-      {
-        from: { x: middle, y: fact.y + FACT_HIGH },
-        to: { x: middle, y: derived.y },
-        via: { x: middle, y: derived.y },
-        step: 4,
-      },
-    ],
+    stored,
+    derived: { ...across, y: end + LINK, height: highOf(DERIVED.length) },
+    columns: 1,
+    lines: [straight({ x: middle, y: end + 4 }, { x: middle, y: end + LINK - 6 })],
   };
 };
 
@@ -199,18 +202,18 @@ export const WholeModel = () => (
     steps={STEPS}
     wide={{
       width: WIDE_WIDTH,
-      height: RULE_HIGH + EDGE + 44,
+      height: WIDE.derived.y + WIDE.derived.height + EDGE,
       drawing: drawingOf(WIDE, [
-        { at: { x: 800, y: 190 }, r: 240, colour: 'mint' },
-        { at: { x: 360, y: 190 }, r: 260, colour: 'cyan' },
+        { at: { x: 680, y: 340 }, r: 260, colour: 'mint' },
+        { at: { x: 300, y: 130 }, r: 260, colour: 'cyan' },
       ]),
     }}
     tall={{
       width: TALL_WIDTH,
-      height: TALL.derived.y + DERIVED_HIGH + EDGE,
+      height: TALL.derived.y + TALL.derived.height + EDGE,
       drawing: drawingOf(TALL, [
-        { at: { x: 180, y: 720 }, r: 200, colour: 'mint' },
-        { at: { x: 180, y: 260 }, r: 210, colour: 'cyan' },
+        { at: { x: 180, y: 840 }, r: 210, colour: 'mint' },
+        { at: { x: 180, y: 280 }, r: 210, colour: 'cyan' },
       ]),
     }}
     isNarrated={false}

@@ -1,24 +1,19 @@
-import { useId } from 'react';
-
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import { FADE, at } from '@/figure/look/motion';
-import { Dot, DotLabel, Lane } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane';
+import { Dot, Lane } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane';
 import {
   type LanePlace,
-  type Span,
   TALL_LANE,
   TALL_WIDTH,
-  type Track,
   WIDE_WIDTH,
-  along,
   lanesHeight,
   spotOn,
   tallLane,
   wideLane,
 } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout';
 import { NowLine } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line';
+import { OpenTime } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/open-time';
 
 const LABEL =
   'When something can be done, in four forms. At a moment: the yoga class, on Tuesday at 19:00. From a date, which is a reminder: change the water filter, any time from 1 May on. Before a date, which is a deadline: pay the rent, any time up to the 1st. Between two dates: file the tax return, from 1 March to 1 May.';
@@ -32,63 +27,7 @@ const STEPS: FigureStep[] = [
   { text: 'between two dates' },
 ];
 
-const HALF = 13;
 const MOMENT = 0.5;
-
-interface OpenTimeProps {
-  track: Track;
-  span: Span;
-  opens?: string;
-  closes?: string;
-}
-
-const OpenTime = ({ track, span, opens, closes }: OpenTimeProps) => {
-  const fadeId = useId();
-  const [from, to] = [along(track, span.from), along(track, span.to)];
-  const edges = [
-    { x: from, label: opens },
-    { x: to, label: closes },
-  ].filter(edge => edge.label);
-
-  return (
-    <g>
-      <defs>
-        <linearGradient id={fadeId}>
-          <stop offset='0' stopColor='var(--color-mint)' stopOpacity={opens ? 0.9 : 0} />
-          <stop offset='0.4' stopColor='var(--color-mint)' stopOpacity='0.75' />
-          <stop offset='0.6' stopColor='var(--color-mint)' stopOpacity='0.75' />
-          <stop offset='1' stopColor='var(--color-mint)' stopOpacity={closes ? 0.9 : 0} />
-        </linearGradient>
-      </defs>
-      <rect
-        data-act=''
-        x={from}
-        y={track.y - HALF}
-        width={to - from}
-        height={HALF * 2}
-        rx='6'
-        fill={`url(#${fadeId})`}
-        className='origin-left [transform-box:fill-box]'
-        style={{ animation: 'figure-grow 1200ms var(--ease-settle) 400ms both' }}
-      />
-      {edges.map(({ x, label }) => (
-        <g key={label}>
-          <line
-            x1={x}
-            x2={x}
-            y1={track.y - HALF - 3}
-            y2={track.y + HALF + 1}
-            strokeWidth='4'
-            strokeLinecap='round'
-            className={`stroke-ink ${FADE}`}
-            style={at(500)}
-          />
-          <DotLabel x={x} y={track.y + 5} text={label ?? ''} delay={600} />
-        </g>
-      ))}
-    </g>
-  );
-};
 
 const FORMS = [
   { name: 'At a moment', example: 'go to yoga class' },

@@ -15,22 +15,22 @@ import {
 import { Card } from './card';
 
 const LABEL =
-  'What hooks onto the schedules. A calendar asks what happens this month. An alarm asks when it has to ring next. The surface asks what needs you. Your agents ask what they have to do now. They all read the same schedules and keep nothing of their own. What you and your agents do comes back as a fact, so all four are right at once.';
+  'What hooks onto the schedules. The calendar on the surface asks what is there this month. An agent that plans something asks whether Saturday is free. The part of the surface that needs you asks what is due for you. Your agents ask what they can pick up. They all read the same schedules and keep nothing of their own. What you and your agents do comes back as a fact, so all four are right at once.';
 
 const SUMMARY = 'everything reads the same schedules, and what is done comes back';
 
 const STEPS: FigureStep[] = [
   { text: 'the schedules and what happened' },
-  { text: 'a calendar and an alarm read them' },
-  { text: 'the surface and your agents read them too' },
+  { text: 'a calendar and an agent that plans read them' },
+  { text: 'what needs you and what your agents pick up come from them too' },
   { text: 'what is done comes back' },
 ];
 
 const READERS = [
   { name: 'A calendar', note: 'What is there this month?', step: 2 },
-  { name: 'An alarm', note: 'When do I ring next?', step: 2 },
-  { name: 'The surface', note: 'What needs you?', step: 3 },
-  { name: 'Your agents', note: 'What do we do now?', step: 3 },
+  { name: 'An agent that plans', note: 'Is Saturday free?', step: 2 },
+  { name: 'Needs you', note: 'What is due for you?', step: 3 },
+  { name: 'Your agents', note: 'What can we pick up?', step: 3 },
 ];
 
 const BACK_STEP = 4;
