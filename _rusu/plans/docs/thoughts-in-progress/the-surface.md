@@ -19,10 +19,11 @@ The user wants it to be a full dashboard, "the single place through which I inte
 These hold for the design.
 
 - **The surface is the communication channel between the user and orchestration.** It is not the memory of orchestration.
-- **It carries items back and forth,** such as questions, requests and to-dos. They are asynchronous.
-- **It shows dashboards and status updates.** The user asks for any dashboard they want to see, about anything in a project. A dashboard is renewed on a schedule, such as daily, or on demand.
+- **Everything on it is an item or a board.** An item goes back and forth, such as a question, a request or a to-do. It is asynchronous, and it ends when it is settled. A board goes from orchestration to the user, such as a dashboard or a status update. It stays, and it is renewed on a schedule, such as daily, or on demand.
+- **A board is fully free.** The user asks for any board they want to see, about anything in a project, and no fixed set of building blocks limits it.
 - **Every project has a short status,** so the user sees at a glance where each one stands.
-- **It is a full personal SaaS.** The frontend is for the user, and the backend comes with an MCP server for orchestration.
+- **It runs on the machine of the user,** as orchestration does, so it needs no deployment and no authentication.
+- **It is a full personal app.** The user has a Next.js app in mind, like `apps/docs`, with server routes as its backend.
 - **It grows with use.** More is needed later than can be predicted.
 
 The page tells the idea in two directions, with one scene shared by both figures: projects with an agent in each, the surface, and the user.
@@ -40,8 +41,9 @@ The user steers in small steps after seeing each result, so a figure is built an
 ## Open threads
 
 - Which parts the surface has, and which of them asks for the attention of the user.
-- How a dashboard the user asks for is made, from fixed building blocks or as a page of its own.
-- Where the numbers behind a dashboard are kept, so it shows progress over time.
+- How a free board is made and shown, so a broken one leaves the rest of the surface working.
+- How the user reaches the surface away from the machine.
+- Where the numbers behind a board are kept, so it shows progress over time.
 - How a question reaches the surface when an agent that orchestration did not start raises it.
 - The figures and the text of the page show a list of items and not a dashboard.
 - What an item on the surface is: its form, its turns and its outcome.
