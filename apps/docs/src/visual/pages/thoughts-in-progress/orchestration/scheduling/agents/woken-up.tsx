@@ -1,0 +1,172 @@
+import { Actor } from '@/figure/agent/actor';
+import { Ping, PopCheck } from '@/figure/drawings/effects';
+import { type PoolSpot, Pools } from '@/figure/drawings/pool';
+import { Figure } from '@/figure/frame/figure';
+import type { FigureStep } from '@/figure/frame/step-rail';
+import { FigureText } from '@/figure/look/figure-text';
+import { Part } from '@/figure/player/part';
+import { Card } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/data-model/card';
+import { Dot, DotLabel, Dots, Lane, OpenDot } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane';
+import {
+  type Box,
+  type LanePlace,
+  TALL_WIDTH,
+  WIDE_WIDTH,
+  spotOn,
+  tallLane,
+  wideLane,
+} from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout';
+import { NowLine } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line';
+
+import { Bubble, bubbleSize, onCard, walkThrough } from './talk';
+
+const LABEL =
+  'An agent is woken up. A backup is planned for every night. On Monday the alarm rings and an agent starts. It makes the backup and tells the schedule that it is done. On Tuesday it tries three times and fails, so Tuesday stays open. Then the question reaches the user on the surface: the disk is full, may it make room?';
+
+const SUMMARY = 'an agent does what is due, and what fails stays open';
+
+const AGENT = '3c9e';
+
+const STEPS: FigureStep[] = [
+  { text: 'a backup is planned for every night, and the alarm rings' },
+  { text: 'starts and makes the backup', agent: AGENT },
+  { text: 'tells the schedule that it is done', agent: AGENT },
+  { text: 'fails on the next night, so it stays open', agent: AGENT },
+  { text: 'asks the user on the surface', agent: AGENT },
+];
+
+const PLAN_STEP = 1;
+const WORK_STEP = 2;
+const DONE_STEP = 3;
+const FAIL_STEP = 4;
+const ASK_STEP = 5;
+
+const NIGHTS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const shareOf = (night: number): number => 0.08 + night * 0.21;
+const [MONDAY, TUESDAY] = [shareOf(0), shareOf(1)];
+const LATER = [2, 3, 4].map(shareOf);
+
+const QUESTION = ['The disk is full.', 'May I make room?'];
+
+type Layout = { width: number; height: number; lane: LanePlace; work: Box; surface: Box; pools: PoolSpot[] };
+
+const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
+  const { track } = lane;
+  const [monday, tuesday] = [spotOn(track, MONDAY), spotOn(track, TUESDAY)];
+  const [atWork, atLane, atSurface] = [onCard(work), onCard(lane.card), onCard(surface)];
+
+  return (
+    <>
+      <Pools pools={pools} />
+      <Lane place={lane} name='Backup' example='every night, by an agent' steps={[PLAN_STEP]}>
+        <Part steps={[PLAN_STEP, WORK_STEP]} until={DONE_STEP}>
+          <Dot {...monday} owner='agent' delay={300} />
+          <Ping {...monday} r={14} delay={1300} />
+          <Ping {...monday} r={14} delay={1900} />
+        </Part>
+        <Part steps={[PLAN_STEP, WORK_STEP, DONE_STEP]} until={FAIL_STEP}>
+          <Dot {...tuesday} owner='agent' delay={430} />
+        </Part>
+        <Dots track={track} shares={LATER} owner='agent' delay={560} />
+        {NIGHTS.map((night, index) => (
+          <DotLabel
+            key={night}
+            x={spotOn(track, shareOf(index)).x}
+            y={track.y + 4}
+            text={night}
+            delay={300 + index * 130}
+          />
+        ))}
+      </Lane>
+      <Card box={work} name='Your photos' note='what the agent works on' steps={[WORK_STEP]}>
+        <Part steps={[WORK_STEP, DONE_STEP]} until={FAIL_STEP}>
+          <FigureText x={work.x + 18} y={work.y + 86} delay={500}>
+            Copied, and checked
+          </FigureText>
+        </Part>
+        <Part steps={[FAIL_STEP]}>
+          <FigureText x={work.x + 18} y={work.y + 86} delay={300}>
+            Tried 3 times, and failed
+          </FigureText>
+        </Part>
+      </Card>
+      <Part steps={[DONE_STEP]}>
+        <PopCheck {...monday} delay={200} />
+      </Part>
+      <Part steps={[FAIL_STEP]}>
+        <OpenDot {...tuesday} owner='agent' delay={300} />
+        <DotLabel x={tuesday.x} y={track.y - 42} text='still open' delay={600} />
+      </Part>
+      <Card box={surface} name='The surface' steps={[ASK_STEP]}>
+        <Bubble
+          box={{ x: surface.x + 18, y: surface.y + 44, ...bubbleSize(QUESTION) }}
+          by='agent'
+          lines={QUESTION}
+          delay={500}
+        />
+      </Card>
+      <NowLine
+        track={track}
+        top={lane.card.y + 4}
+        bottom={lane.card.y + lane.card.height + 4}
+        stepCount={STEPS.length}
+        reached={[{ track, shares: [MONDAY, ...LATER] }]}
+      />
+      <Actor
+        id={AGENT}
+        route={walkThrough({ x: width + 50, y: atWork.y }, [atWork, atLane, atWork, atSurface])}
+        stepStops={[-1, 0, 1, 2, 3]}
+        names={[AGENT]}
+        delay={0}
+      />
+    </>
+  );
+};
+
+const TOP = 28;
+const GAP = 12;
+const CARD_HIGH = 116;
+const WIDE_LANE_HIGH = 112;
+const TALL_LANE_HIGH = 148;
+const TALL_TRACK_DROP = 18;
+const WIDE_CARD = (WIDE_WIDTH - 32 - GAP) / 2;
+
+const lowLane = (): LanePlace => {
+  const place = tallLane(0, TALL_LANE_HIGH, TOP);
+  return { ...place, track: { ...place.track, y: place.track.y + TALL_TRACK_DROP } };
+};
+
+const WIDE: Layout = {
+  width: WIDE_WIDTH,
+  height: TOP + WIDE_LANE_HIGH + GAP + CARD_HIGH + 16,
+  lane: wideLane(0, WIDE_LANE_HIGH, TOP),
+  work: { x: 16, y: TOP + WIDE_LANE_HIGH + GAP, width: WIDE_CARD, height: CARD_HIGH },
+  surface: { x: 16 + WIDE_CARD + GAP, y: TOP + WIDE_LANE_HIGH + GAP, width: WIDE_CARD, height: CARD_HIGH },
+  pools: [
+    { at: { x: 620, y: 80 }, r: 250, colour: 'mint' },
+    { at: { x: 240, y: 210 }, r: 220, colour: 'cyan' },
+  ],
+};
+
+const TALL: Layout = {
+  width: TALL_WIDTH,
+  height: TOP + TALL_LANE_HIGH + (GAP + CARD_HIGH) * 2 + 16,
+  lane: lowLane(),
+  work: { x: 6, y: TOP + TALL_LANE_HIGH + GAP, width: TALL_WIDTH - 12, height: CARD_HIGH },
+  surface: { x: 6, y: TOP + TALL_LANE_HIGH + GAP * 2 + CARD_HIGH, width: TALL_WIDTH - 12, height: CARD_HIGH },
+  pools: [
+    { at: { x: 180, y: 90 }, r: 200, colour: 'mint' },
+    { at: { x: 180, y: 320 }, r: 200, colour: 'cyan' },
+  ],
+};
+
+export const WokenUp = () => (
+  <Figure
+    label={LABEL}
+    summary={SUMMARY}
+    steps={STEPS}
+    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
+    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
+    isNarrated={false}
+  />
+);

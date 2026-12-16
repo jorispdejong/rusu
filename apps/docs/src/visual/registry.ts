@@ -29,6 +29,7 @@ import { CONVENTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-hold
 import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/figures';
 import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/user-instructions/figures';
 import { ORCHESTRATION_FIGURES } from './pages/thoughts-in-progress/orchestration/figures';
+import { SCHEDULING_AGENTS_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/agents/figures';
 import { DATA_MODEL_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/data-model/figures';
 import { SCHEDULING_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/figures';
 
@@ -70,6 +71,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/thoughts-in-progress/orchestration': ORCHESTRATION_FIGURES,
   '/thoughts-in-progress/orchestration/scheduling': SCHEDULING_FIGURES,
   '/thoughts-in-progress/orchestration/scheduling/the-data-model': DATA_MODEL_FIGURES,
+  '/thoughts-in-progress/orchestration/scheduling/how-agents-use-it': SCHEDULING_AGENTS_FIGURES,
 };
 
 export function figuresOf(route: string): PageFigures | null {
