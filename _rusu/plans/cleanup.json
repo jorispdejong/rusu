@@ -158,11 +158,10 @@
   },
   "engine/project-instructions": {
     "verdict": "cleaned",
-    "at": "5cffed71e6be980224b5e44ad2b55021ec215ae635cc2e1387250ebe2e89d93f",
+    "at": "e97c773e8d8dd9252adf817b61a03d4cc60940fb3051576d7e84dba17fdbe4e3",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/project-instructions/MEMORY.md",
-      "_rusu/plans/engine/project-instructions/QUESTIONS.md",
       "_rusu/plans/engine/project-instructions/README.md",
       "_rusu/plans/engine/project-instructions/conventions.md",
       "_rusu/plans/engine/project-instructions/coverage.json",
@@ -182,11 +181,10 @@
   },
   "engine/recursive-planning": {
     "verdict": "cleaned",
-    "at": "c6f9acdd30e75d53f05d9c8fc574da5e205593cf8b7c91ab9a4e7caf028ad2fa",
+    "at": "e97c773e8d8dd9252adf817b61a03d4cc60940fb3051576d7e84dba17fdbe4e3",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/recursive-planning/MEMORY.md",
-      "_rusu/plans/engine/recursive-planning/QUESTIONS.md",
       "_rusu/plans/engine/recursive-planning/README.md",
       "_rusu/plans/engine/recursive-planning/coverage.json",
       "_rusu/plans/engine/recursive-planning/coverage.md",
@@ -233,7 +231,7 @@
   },
   "engine/recursive-planning/cleanup": {
     "verdict": "cleaned",
-    "at": "5cffed71e6be980224b5e44ad2b55021ec215ae635cc2e1387250ebe2e89d93f",
+    "at": "e97c773e8d8dd9252adf817b61a03d4cc60940fb3051576d7e84dba17fdbe4e3",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/recursive-planning/cleanup/MEMORY.md",
