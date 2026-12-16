@@ -35,6 +35,7 @@ These hold for the design.
 - **Something is a project because the user says so.** The user has a handful of projects, and everything else is a one-off. So no test on size, steps or order makes something a project, and orchestration never starts one by itself. Something can be a project when nothing is built, such as moving to a different country.
 - **The user upgrades a one-off to a project with one button on the surface.** The one-off goes along as the first plan of the project.
 - **The instructions of orchestration define what a one-off and a project are, and not how one becomes the other.** An agent finds the way itself from what is true of each, as [HOW_TO_WRITE_INSTRUCTIONS.md](../../../../engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md) asks of any manual.
+- **Recurrence comes in many forms, and the design has to carry all of them.** Something is done before a deadline or after a reminder. It repeats daily, weekly, monthly, yearly or in a combination, such as every day for 2 weeks every 6 months. Its dates can also be unknown beforehand. Recurrence of something in a one-off or a project differs from recurrence of the agents that work in orchestration, because the second needs something that starts an agent and the first might not.
 - **Orchestration sorts what the user throws at it.** A thought that belongs to a project goes to that project, and any other becomes a one-off. The user never has to choose the place.
 - **`projects/` holds one small file for each managed project.** The file says where the project is, what it is about and how it stands. The project itself stands elsewhere, so it lies outside the folder an agent of orchestration works in. Orchestration writes the small file and only reads the project.
 - **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).
@@ -74,4 +75,5 @@ The first figure shows a software project with Rusu in it, a personal project an
 - When a project earns a remote, and what protects its files until then.
 - Whether agents reach the surface through commands, the way the `rusu` binary handles coverage and drift, and whether those commands belong to the surface itself. The user leans towards commands.
 - What orchestration remembers beside one-offs, its projects and recurring tasks.
+- In what form a recurring task is written down, where it stands, and what keeps its schedule.
 - What wakes orchestration when the user answers on the surface, when an agent finishes or when a recurring task is due.
