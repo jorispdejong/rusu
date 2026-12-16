@@ -16,14 +16,16 @@ The page starts from the very basics, which is why a user might want something o
 
 These hold for the design.
 
-- **Orchestration is one layer on top of several projects.** It is initialized in a folder of its own and manages the folders the user picks, wherever they are on the computer. So the user keeps any structure for their projects, and no project has to stand inside the folder of orchestration.
+- **Orchestration is one layer on top of several projects.** It is initialized in a folder of its own and manages the folders the user picks, wherever they are on the computer. So the user keeps any structure for their projects outside that folder.
+- **The folder of orchestration never holds another Rusu project.** This is enforced and not merely advised, so its consequences never have to be dealt with. A remote of the outer repository holds only a pointer to a repository inside it and none of its files. An agent tool such as Claude Code also reads the instructions of the folders above a project, so an agent in a project inside would be told that it is orchestration too.
+- **A new project is created beside orchestration,** in the folder that holds `orchestration/`, such as `Development/`. It is a local git repository until it earns a remote.
 - **It is a full Rusu project with a template on top.** It has `_rusu/` like any other project, and what it is about is managing the projects of the user. Errands, the projects it manages and recurring tasks all belong to it.
 - **It is an opinionated project template.** From the moment it is copied onto the machine of the user it grows organically, like any Rusu project, and it is free to do whatever is necessary. It gives the base and keeps the growth on good terms, so it takes much of its example from Rusu.
 - **The surface is a folder in it,** `surface/`, held by [the-surface.md](the-surface.md).
 - **It lives on the machine of the user, and agents come and go in it.** Every agent comes in through `AGENTS.md` and is pointed to the correct places, as in a Rusu project.
 - **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
 - **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
-- **Errands is the to-do list of orchestration itself,** for the one-off tasks that belong to no project. It is a part of orchestration and not a managed project, so orchestration writes in it.
+- **Errands is the to-do list of orchestration itself,** for the one-off tasks that belong to no project. It is a part of orchestration and not a managed project, so orchestration writes in it. It has no `_rusu/` and no repository of its own.
 - **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).
 - **The surface asks the user only for what the user alone can do,** from every project and from errands. A to-do an agent can do never asks for the user, so a software project with many open to-dos does not clutter what does.
 - **The surface is only the channel between the user and orchestration.** Orchestration and the projects hold what is known, and the surface holds none of it as its own.
@@ -56,7 +58,8 @@ The first figure shows a software project with Rusu in it, a personal project an
 - How many agents work in one project at once.
 - What orchestration does with a software project that does not have Rusu yet.
 - How the folder of orchestration is laid out on the machine of the user. How it is structured in the repository of Rusu comes later.
-- How a Rusu project that stands inside another one is handled, above all by git. This covers a managed project inside the folder of orchestration, and whether `surface/` is a project of its own.
+- What enforces that the folder of orchestration holds no other Rusu project, and whether the rule holds for every Rusu project.
+- When a project earns a remote, and what protects its files until then.
 - Whether agents reach the surface through commands, the way the `rusu` binary handles coverage and drift, and whether those commands belong to the surface itself. The user leans towards commands.
 - What orchestration remembers beside errands, its projects and recurring tasks.
 - What wakes orchestration when the user answers on the surface, when an agent finishes or when a recurring task is due.

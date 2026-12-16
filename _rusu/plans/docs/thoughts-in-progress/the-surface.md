@@ -23,7 +23,7 @@ These hold for the design.
 - **A board is fully free.** The user asks for any board they want to see, about anything in a project, and no fixed set of building blocks limits it.
 - **Every project has a short status,** so the user sees at a glance where each one stands.
 - **It runs on the machine of the user,** as orchestration does, so it needs no deployment and no authentication.
-- **It is a self-contained app in the folder of orchestration, and it can be changed on demand.** It is a project template of its own that is tied to orchestration. The user can change anything in it, such as its layout or what it holds beside items and boards.
+- **It is a self-contained app in the folder of orchestration, and it can be changed on demand.** It is a project template of its own that is tied to orchestration. It has no `_rusu/` and no repository of its own, so its plans stand in the `_rusu/` of orchestration. The user can change anything in it, such as its layout or what it holds beside items and boards.
 - **It is a full personal app.** The user has a Next.js app in mind, like `apps/docs`, with server routes as its backend.
 - **It grows with use.** More is needed later than can be predicted.
 
