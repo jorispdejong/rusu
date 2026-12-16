@@ -318,11 +318,10 @@
   },
   "install": {
     "verdict": "cleaned",
-    "at": "89b7ce29cf7a0d4b451404b8076236378958d7edefc7172ad6a2ded5dc81958f",
+    "at": "a654255066922cd70f8e3d1694f53dc786a68b5c61ba802b7083510839792afd",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/install/MEMORY.md",
-      "_rusu/plans/install/QUESTIONS.md",
       "_rusu/plans/install/README.md",
       "_rusu/plans/install/coverage.json",
       "_rusu/plans/install/first-install.md",
