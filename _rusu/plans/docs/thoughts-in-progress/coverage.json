@@ -1,7 +1,14 @@
 {
   "orchestration.md": {
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/figures.ts": "b41c7e86ae108d61a5e390957493318e7c757f564ec7cea515fe17d28b4bbb52",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/one-place-on-top.tsx": "b41c7e86ae108d61a5e390957493318e7c757f564ec7cea515fe17d28b4bbb52",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/parts.ts": "b41c7e86ae108d61a5e390957493318e7c757f564ec7cea515fe17d28b4bbb52"
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/agents-do-the-work.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/becomes-a-project.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/every-thought-a-place.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/figures.ts": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/one-assistant.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/only-what-needs-you.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/parts.ts": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/press-button.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/what-is-inside.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/what-needs-you-layout.ts": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731"
   }
 }
