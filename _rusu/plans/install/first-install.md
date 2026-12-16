@@ -56,7 +56,7 @@ An install completes in the same run when nothing conflicts. It places the start
 
 ### Refusals and a stopped install
 
-A project with a record already holds Rusu, and the command refuses it. While its setup is open, the command prints where the setup stands instead. An install that stopped halfway has no record, so running the command again completes it. A `_rusu/.init/` without its `rusu.toml` and without a record is the trace of such a stop, and a new run removes it first.
+A project with a record already holds Rusu, and the command refuses it. While its setup is open, the command prints where the setup stands instead. While its user is not set up, the command leads that setup, as [user-instructions.md](../engine/user-instructions.md) holds. An install that stopped halfway has no record, so running the command again completes it. A `_rusu/.init/` without its `rusu.toml` and without a record is the trace of such a stop, and a new run removes it first.
 
 A source whose version lacks the manuals is refused before anything is written.
 

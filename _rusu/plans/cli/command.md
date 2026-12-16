@@ -20,6 +20,8 @@ Some commands complete and still report something to act on, such as drift or a 
 
 A command that fails returns an error. The binary prints it to standard error as `rusu: <message>` and exits with one.
 
+A command on the plans ends its text or its findings with a notice when the user of the project is not set up, as [user-instructions.md](../engine/user-instructions.md) holds.
+
 ### The modules of a command
 
 A command of the engine is one module with a `run` function. The commands of the plan system are modules under `cli/src/plans/`, and the hook commands are modules under `cli/src/hooks/`. The code that several commands share sits beside them, and [shared-code.md](../engine/recursive-planning/shared-code.md) owns it.

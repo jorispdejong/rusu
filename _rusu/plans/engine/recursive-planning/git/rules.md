@@ -26,7 +26,7 @@ These are choices of one project, and its project manual holds them. The engine 
 
 ### The manuals
 
-- `git/WORKFLOW.md` holds the reasoning behind the rules, the trap of a staged path that outlives its commit, example flows a project can choose, and the setup of a clone. A clone installs the hook of Rusu and any hooks of the project's own.
+- `git/WORKFLOW.md` holds the reasoning behind the rules, the trap of a staged path that outlives its commit, example flows a project can choose, and the setup of a clone. A clone installs the `rusu` command when the machine lacks it, sets up its user with `rusu init`, and installs the hook of Rusu and any hooks of the project's own. The user wanted the install of the command named "somewhere else. Not as strong as in the project's README." The setup of a clone is that place, and the user has not confirmed it.
 - `git/MERGE.md` serves any single merge, and the agent manual sends an agent to it before one. Who merges is the project's choice. The manual states what holds for every merge, how each kind of file is resolved, and what follows the merge. Generated files are regenerated, and plans and code are rewritten to state what is true now. When the two changes cannot both hold, the merge is aborted and the question goes to `QUESTIONS.md` on the branch the merge was going into.
 - `git/FAMILY.md` merges several child branches into their parent. It runs only when the user asks. Its confirmations are asked of the user directly, and each merge in it follows the merge manual.
 
