@@ -14,7 +14,7 @@ Finding out that a newer version exists belongs to [versions.md](versions.md).
 - **`rusu upgrade --finish`** swaps the merged engine in and writes the record.
 - **`rusu upgrade --abort`** removes the workspace and leaves the project as it is.
 
-The binary knows where each part of the engine sits in a version. So a binary older than the new version refuses the upgrade and names `rusu self update`.
+The binary knows where each part of the engine sits in a version. So a binary older than the new version refuses the upgrade and names `rusu self update`. An upgrade also waits for an open setup, as [project-setup.md](../engine/project-instructions/project-setup.md) holds.
 
 No command commits. The agent commits the swap and the record together, and the project's own rules on committing hold over that.
 

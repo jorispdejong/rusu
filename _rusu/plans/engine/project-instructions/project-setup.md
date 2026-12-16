@@ -8,7 +8,7 @@ What the project manual holds once it is written belongs to [project-md.md](proj
 
 ## Approach
 
-The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. It says the project is not set up and names the prompt that sets it up. It holds the practices for working a plan as a section, which every project starts with. Its Checks and Conventions sections say the project has none.
+The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. Its first line holds placeholders for the name of the project and the one sentence that says what it is. It holds the practices for working a plan as a section, which every project starts with. Its Checks and Conventions sections say the project has none.
 
 The Conventions section a project starts with also raises a formatter. When a language of the stack has a formatter and no commit runs it, the agent asks the user whether commits are formatted automatically. On a yes, the formatter runs in a pre-commit hook of the project, set up with a tool that fits the stack and installs the hook in each clone. The hook formats and stages only the files of its own commit, because other agents work in the same tree. The pre-commit hook belongs to the project, as [git/hooks.md](../recursive-planning/git/hooks.md) holds.
 
@@ -18,31 +18,38 @@ A new project receives its starter files beside each other at the top of its `_r
 
 ### The prompt
 
-A prompt of the library, `set-up-project.md`, leads the setup. An install places it in `_rusu/prompts/` with the others. It speaks to the agent and names the user in the third person, because the user asked to "Remove the first-person from it". The user is present during the setup. So the agent asks the user directly, never through a `QUESTIONS.md`, and writes the files itself instead of delegating them.
+The prompt `set-up-project.md` leads the setup. Its source is `setup/` at the repository root, beside the list of the parts of the setup, and an install places both in `_rusu/.init/`. It speaks to the agent and names the user in the third person, because the user asked to "Remove the first-person from it". The user is present during the setup. So the agent asks the user directly, never through a `QUESTIONS.md`, and writes the files itself instead of delegating them.
 
-The agent starts by reading what the setup writes with and into. The user named these files: the manual of the plan folders, `HOW_TO_WRITE_PROJECT_MD.md`, the root plan, `PROJECT.md` and `USER.md`. The agent shows the user the text it intends to write before it goes into a file, so the user can check that it says what they mean.
+The agent starts by reading the manual of the plan folders, `HOW_TO_WRITE_PROJECT_MD.md`, the root plan, `PROJECT.md` and `USER.md`, as the user asked. Then it reads the rest of the files in the project, if there are any, to know its current state.
 
-- **The project** comes first, because everything else builds on it. The user wants the instructions "to a minimum, because the idea is just to get a high-level idea so the project can be described in a few sentences at the highest level". The description goes into the Intent of the root plan. `PROJECT.md` gets the name of the project and the one sentence that says what it is. Rules of the project that stand below the text of Rusu in `AGENTS.md` move to `PROJECT.md`.
-- **What the user knows already** is optional. It is the stack, the way of working, the user and the first plan. The user said these "should all be offered to the user to set up, or skipped", because "Rusu will take care of things like the stack or way of working being updated over time". The agent offers all of them in one question where the user picks several, "where the user can say which ones it knows already". Each has an answer before the setup ends. A skipped one leaves its file as it is, and the agent does not press for it. A picked one is written down as far as the user knows it, and what the user has not decided stays open.
+- **The project** comes first, because everything else builds on it. The user wants the instructions "to a minimum, because the idea is just to get a high-level idea so the project can be described in a few sentences at the highest level". The description goes into the Intent of the root plan. `PROJECT.md` gets the name of the project and the one sentence that says what it is.
+- **The other parts** are optional. They are the stack, the project's way of working, the user's way of working and the first plan. The user said these "should all be offered to the user to set up, or skipped", because "Rusu will take care of things like the stack or way of working being updated over time". The agent offers all of them in one question where the user picks several, "where the user can say which ones it knows already". The stack goes into `PROJECT.md` and the conventions. The project's way of working, such as git, checks, formatting and outside tools, goes into `PROJECT.md`. The user's way of working, such as their machine, accounts and how they want answers, goes into `USER.md`. The first plan goes into a plan under `plans/`.
 
-The stack goes into `PROJECT.md` and the conventions, the way of working into `PROJECT.md`, the user into `USER.md`, and the first plan into a plan under `plans/`.
+The setup can drag out when the user picks optional parts. So the prompt keeps the agent on its objective, which is to bring the project up to date with what the user knows, while it takes the time to understand what the user says.
 
-### A setup that stops halfway
+The agent verifies with the user what it intends to write before it writes it. The description of the project is shown word for word, because it matters most. The other parts are summarized without the design of Rusu, because the user may not know Rusu and can verify only what they know.
 
-The files hold the progress, so no separate record of it exists that can disagree with them.
+### The folder of the setup
 
-- `PROJECT.md` says the project is not set up until the project is described, every option has an answer and what was picked is written. Removing that line is the last thing the setup does.
-- Every session reads `PROJECT.md`, so the next agent learns of an unfinished setup without being told. It goes on from what the files already hold, and asks only for the rest.
+The user wanted the setup to show it is in progress "completely outside any of the files that are changed in _rusu", the way `_rusu/.upgrade/` shows an open upgrade, so that "we could mechanically check if the project was in the middle of a setup". The user asked to combine it with the folder of the install, so "the single folder (.init/) can be used to track where we are in the set up as well". So `_rusu/.init/` carries a project from the install to the end of its setup, as [first-install.md](../../install/first-install.md) holds. The setup is open while `_rusu/.init/progress.md` exists.
 
-A user may open a session with another request while the project is not set up. The agent says so in one line and offers to finish the setup first. It does the request when the user prefers that.
+- **The progress.** `progress.md` lists the parts of the setup under its heading `Parts`, each with a mark. `[ ]` has no answer from the user yet, `[~]` is picked and not written down, `[x]` is written down and `[-]` is skipped. The agent updates a mark the moment it changes, so a setup that stops halfway goes on from the list.
+- **The pointer.** While the setup is open, `AGENTS.md` holds one line above its title, `# This project runs on Rusu`. It says the setup is not done while `_rusu/.init/` exists, and sends the agent to run `rusu init` before any other work. Every session reads `AGENTS.md`, so the next agent learns of an unfinished setup without being told. An `AGENTS.md` that is a link, or that lacks the title, gets no pointer.
+- **Going on.** `rusu init` in a project whose setup is open places the pointer when it is missing, and prints the parts that are not done, with the path of the prompt. When every part is written down or skipped, it says to run `rusu init --finish`.
+- **The end.** `rusu init --finish` refuses while a part has no answer, and names each one. It also refuses a list without parts. Otherwise it removes the pointer, with the blank line after it, and the folder. The user asked that "the one line in AGENTS.md should somehow be removed when the init is done."
+- **An upgrade waits.** `rusu upgrade` refuses while the setup is open, and says to run `rusu init`.
+
+Git ignores `_rusu/.init/`, so another clone or worktree does not see an open setup. The user accepted that.
 
 ## Steps
 
 - [x] The project manual a new project starts with
 - [x] The prompt that leads the setup
 - [x] The blank root plan
+- [x] The folder of the setup, with its pointer and its end
 
 ## Open threads
 
 - Setting a user up at the start. The first session of a user without user instructions goes through what the project needs from that user, so later work is not interrupted. The agent has to find every need the project states. The `USER.md` a project starts with links to this setup once it exists. A need met later without an answer belongs to [user-instructions.md](../user-instructions.md).
 - Whether what the setup writes is committed once it is written. Uncommitted answers do not reach another worktree or clone.
+- Rules of the project's own that stand in `AGENTS.md` beside the text of Rusu belong in `PROJECT.md`, and the prompt does not move them.

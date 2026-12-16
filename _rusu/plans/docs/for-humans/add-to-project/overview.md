@@ -29,7 +29,7 @@ The figure opens on an empty project, and the files pop in by group, each in the
 
 The figure ends on one dotted outline, "needs care", around the four files outside `_rusu/`. That is its point: inside `_rusu/` only Rusu writes, and outside it a project can already have the file. At rest a band of light sweeps over the four in turn.
 
-The prose says that the `.gitignore` of `_rusu/` keeps the user instructions out of git, so the one of the project stays as it is. It says per file outside `_rusu/` what goes wrong when it gets no care. It then says that all four are needed, that `rusu init` changes none the project already holds and keeps the install open, and that `_rusu/.install/` holds what Rusu needs in each beside a copy of the project's own. The agent settles each with the user, who may decline after hearing what is lost, and `rusu init --finish` completes the install. How an install handles each one belongs to [first-install.md](../../../install/first-install.md).
+The prose says that the `.gitignore` of `_rusu/` keeps the user instructions out of git, so the one of the project stays as it is. It says per file outside `_rusu/` what goes wrong when it gets no care. It then says that all four are needed, that `rusu init` changes none the project already holds and lists them, and that `_rusu/.init/` holds what Rusu needs in each beside a copy of the project's own. The agent settles each with the user, who may decline after hearing what is lost, and `rusu init` then goes on and completes the install. How an install handles each one belongs to [first-install.md](../../../install/first-install.md).
 
 ## Steps
 
