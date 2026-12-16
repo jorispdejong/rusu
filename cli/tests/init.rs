@@ -147,7 +147,7 @@ fn places_a_version_that_holds_no_scripts_folder() {
 fn source_with_an_import() -> Folder {
     let source = source();
     put(&source.0, "engine/root/CLAUDE.md", "@AGENTS.md\n");
-    put(&source.0, "engine/root/_rusu/.gitignore", "/USER.md\n/user/\n");
+    put(&source.0, "engine/root/_rusu/.gitignore", "/USER.md\n/user\n");
     put(&source.0, "engine/root/.claude/settings.json", "{\"autoMemoryEnabled\": false}\n");
     put(&source.0, "starter-files/PROJECT.md", "starter manual\n");
     put(&source.0, "starter-files/plans/README.md", "starter plan\n");

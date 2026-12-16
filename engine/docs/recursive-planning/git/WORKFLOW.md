@@ -53,6 +53,8 @@ Which branch the work happens on, who merges it and when it is pushed are the pr
 
 These are local to a clone and are done once in each.
 
-- **Install the hook.** Run `rusu hooks install`. Until it runs, the clone has no drift detection. `rusu init` runs it in the clone it installs Rusu in. The binary carries the hook, so run it again after `rusu self update`. Each commit names this command while the hook of the clone differs from the one the binary carries. Nothing else updates an installed hook.
+- **Install the `rusu` command,** when the machine does not have it. It is one binary per machine, and [its README](https://github.com/jorispdejong/rusu#installing-the-cli) holds the command that installs it. Without it, no command these manuals name can run.
+- **Set up the user.** Run `rusu init`. In a worktree it links the user instructions of the main checkout.
+- **Install the hook.** Run `rusu hooks install`. Until it runs, the clone has no drift detection. `rusu init` runs it in the clone it installs Rusu in, and when it sets up a user. The binary carries the hook, so run it again after `rusu self update`. Each commit names this command while the hook of the clone differs from the one the binary carries. Nothing else updates an installed hook.
 - **Install the hooks of the project,** when the project has any of its own.
 - **Give the clone push access** to the remote, when the project has one.

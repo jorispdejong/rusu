@@ -8,7 +8,7 @@ Read these at the start of every session.
 
 - The project: [_rusu/PROJECT.md](_rusu/PROJECT.md).
 - How to work in it: [_rusu/docs/recursive-planning/INSTRUCTIONS.md](_rusu/docs/recursive-planning/INSTRUCTIONS.md).
-- The user you work for: [_rusu/USER.md](_rusu/USER.md). Git ignores it, so a fresh clone or worktree has none.
+- The user you work for: [_rusu/USER.md](_rusu/USER.md).
 
 Skip only if undoubtedly irrelevant.
 

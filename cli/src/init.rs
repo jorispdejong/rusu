@@ -9,6 +9,7 @@ use crate::plans::json::{self, Value};
 use crate::record::{self, Record};
 use crate::setup;
 use crate::source;
+use crate::user;
 use crate::version::Version;
 
 pub const USAGE: &str = "usage: rusu init [--source <address> | --finish]";
@@ -48,7 +49,14 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
     if record_path.is_file() {
         if setup::is_open(project) {
             setup::place_pointer(project)?;
-            return setup::status(project);
+            let status = setup::status(project)?;
+            if user::is_missing(project) {
+                return Ok(format!("{status}\n{}", user::set_up(project)?));
+            }
+            return Ok(status);
+        }
+        if user::is_missing(project) {
+            return user::set_up(project);
         }
         return Err(Error::Installed(record::read(&record_path)?.version.to_string()));
     }

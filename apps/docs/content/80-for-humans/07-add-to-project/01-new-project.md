@@ -23,3 +23,5 @@ The folder `_rusu/.init/` exists until the setup is done. It keeps track of whic
 ## Ready to work
 
 When every part has its answer, the agent checks the whole setup. Then it runs `rusu init --finish`, which removes the folder `_rusu/.init/` and the line in `AGENTS.md`. The command refuses while a part has no answer, so a setup never ends half done. Last, the agent commits the project. From here on, every session starts with what you told it.
+
+Another user who clones the project has no `USER.md`, because git ignores it. The `rusu` command tells their agent, which sets them up the same way: it runs `rusu init`, asks what is true for them alone, and writes their `USER.md`.

@@ -1,0 +1,112 @@
+use std::path::{Path, PathBuf};
+
+use crate::error::Error;
+use crate::files;
+use crate::hooks::install;
+use crate::plans::{git, paths};
+use crate::record;
+
+pub const GUIDE: &str = "_rusu/docs/SET_UP_USER.md";
+
+const FOLDER: &str = "_rusu";
+const USER: &str = "_rusu/USER.md";
+const DETAILS: &str = "_rusu/user";
+
+pub fn is_missing(project: &Path) -> bool {
+    project.join(record::RECORD_PATH).is_file() && project.join(GUIDE).is_file() && !project.join(USER).exists()
+}
+
+pub fn notice(start: &Path) -> Option<String> {
+    let project = git::repo_root(start).ok()?;
+    if !is_missing(&project) {
+        return None;
+    }
+    if main_checkout(&project).is_some_and(|main| main.join(USER).is_file()) {
+        return Some(format!(
+            "this worktree has no {USER} yet: run `rusu init` in {} before any other work, which links the one of the main checkout",
+            project.display()
+        ));
+    }
+    Some(format!("this user is not set up yet: run `rusu init` in {} before any other work", project.display()))
+}
+
+pub fn with_notice(result: Result<String, Error>, start: &Path) -> Result<String, Error> {
+    match result {
+        Ok(text) => Ok(noted(text, start)),
+        Err(Error::Findings(text)) => Err(Error::Findings(noted(text, start))),
+        other => other,
+    }
+}
+
+pub fn set_up(project: &Path) -> Result<String, Error> {
+    let hook = match install::run(project, &[]) {
+        Err(Error::Refused(cause)) => cause,
+        other => other?,
+    };
+    let instruction = format!("this user is not set up yet: read {GUIDE} and follow it");
+    let Some(main) = main_checkout(project) else {
+        return Ok(format!("{hook}\n{instruction}"));
+    };
+    if !main.join(USER).is_file() {
+        return Ok(format!(
+            "{hook}\n{instruction}\nthis is a worktree: write {USER} and {DETAILS}/ in the main checkout, {}, then run `rusu init` here again, which links them",
+            main.display()
+        ));
+    }
+    link(&main, project)?;
+    Ok(format!("{hook}\nlinked {USER} and {DETAILS}/ to those of {}: read {USER}", main.display()))
+}
+
+fn noted(text: String, start: &Path) -> String {
+    match notice(start) {
+        Some(notice) if text.is_empty() => notice,
+        Some(notice) => format!("{text}\n\n{notice}"),
+        None => text,
+    }
+}
+
+fn main_checkout(project: &Path) -> Option<PathBuf> {
+    let listed = git::run(&["worktree", "list", "--porcelain"], project).ok()??;
+    let main = paths::real(Path::new(listed.lines().next()?.strip_prefix("worktree ")?));
+    (main != paths::real(project) && main.join(FOLDER).is_dir()).then_some(main)
+}
+
+fn link(main: &Path, project: &Path) -> Result<(), Error> {
+    let details = main.join(DETAILS);
+    std::fs::create_dir_all(&details).map_err(|cause| files::io(&details, cause))?;
+    let own_details = project.join(DETAILS);
+    if !own_details.exists() {
+        replace_link(&own_details)?;
+        link_folder(&details, &own_details).map_err(|cause| files::io(&own_details, cause))?;
+    }
+    let own_user = project.join(USER);
+    replace_link(&own_user)?;
+    link_file(&main.join(USER), &own_user).map_err(|cause| files::io(&own_user, cause))
+}
+
+fn replace_link(path: &Path) -> Result<(), Error> {
+    if !path.is_symlink() {
+        return Ok(());
+    }
+    std::fs::remove_file(path).map_err(|cause| files::io(path, cause))
+}
+
+#[cfg(unix)]
+fn link_file(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(from, to)
+}
+
+#[cfg(unix)]
+fn link_folder(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(from, to)
+}
+
+#[cfg(windows)]
+fn link_file(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::os::windows::fs::symlink_file(from, to)
+}
+
+#[cfg(windows)]
+fn link_folder(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::os::windows::fs::symlink_dir(from, to)
+}
