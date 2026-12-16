@@ -36,7 +36,7 @@ The section holds one fixed line. It fires before an agent writes code in a lang
 The agent lists the library through the binary, as [library/reach.md](../../library/reach.md) states.
 
 - **A template fits.** The agent asks the user whether to take it, together with the templates it needs. On a yes the agent writes them into the project. On a no nothing is written.
-- **No template fits.** The agent asks the user whether a convention should be researched and written into the project. On a no nothing is written. On a yes the agent follows `CREATE_NEW_CONVENTIONS.md`, a manual of the engine. It tells the agent to research the part online and to write the convention itself, following the manual on how to write instructions. It leaves what to read and how deep to go to the agent, and it says the convention states rules and is no report of the research.
+- **No template fits.** The agent asks the user whether a convention should be researched and written into the project. On a no nothing is written. On a yes the agent follows `CREATE_NEW_CONVENTIONS.md`, a manual of the engine. It tells the agent to research the part online and to write the convention itself, following the manual on how to write instructions. What the convention needs on a fresh clone goes into the runbook of the project, which [project-md.md](project-md.md) holds. It leaves what to read and how deep to go to the agent, and it says the convention states rules and is no report of the research.
 
 ### A part of the stack leaves
 

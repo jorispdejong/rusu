@@ -71,5 +71,4 @@ Where a user instruction and a project instruction disagree, the user instructio
 
 - What an agent does when a need has no answer and no user is there to ask. It is one case of when an agent asks the user directly, which is an open thread of [recursive-planning/](recursive-planning/README.md).
 - A link on Windows can need extra rights to create, and the link of a worktree is not tried there.
-- The guide `SET_UP_USER.md` is not tried with a real agent.
 - Reusing what is true of a person across their projects is a later step, and the user said "definitely not for now".

@@ -22,7 +22,7 @@ No command installs the hook either. An installed hook is a copy, and a hook of 
 
 ### What an upgrade covers
 
-The engine folders are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, and an upgrade covers them whole.
+The engine folders are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, and an upgrade covers them whole, except the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md`. The runbook belongs to the project, so the workspace does not hold it, no diff compares it and the swap leaves it as it is. A project that upgrades from a version without a runbook does not receive one, and its agents write one when there is a first step to write down. The user has not confirmed this treatment of the runbook. The manual of an upgrade says to update the runbook when the new version changes what a fresh clone needs.
 
 Every version of the engine holds the manuals. A version may hold a scripts folder, and the versions whose tooling is in the binary hold none. An upgrade to such a version removes the files of the scripts folder the project holds.
 
