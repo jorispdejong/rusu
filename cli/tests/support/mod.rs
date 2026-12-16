@@ -6,6 +6,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use rusu::error::Error;
 use rusu::plans::json::{self, Value};
+use rusu::plans::paths;
 
 static COUNTER: AtomicU32 = AtomicU32::new(0);
 
@@ -19,7 +20,7 @@ impl Repo {
         let number = COUNTER.fetch_add(1, Ordering::SeqCst);
         let base = std::env::temp_dir().join(format!("rusu-test-plans-{}-{number}", std::process::id()));
         std::fs::create_dir_all(base.join("repo")).unwrap();
-        let base = std::fs::canonicalize(&base).unwrap();
+        let base = paths::real(&base);
         let repo = Repo { root: base.join("repo"), base };
         repo.git(&["init", "--quiet"]);
         repo.git(&["config", "user.email", "test@test.com"]);
@@ -31,7 +32,7 @@ impl Repo {
     }
 
     pub fn path(&self, relpath: &str) -> PathBuf {
-        self.root.join(relpath)
+        self.root.join(relpath.replace('/', std::path::MAIN_SEPARATOR_STR))
     }
 
     pub fn write(&self, relpath: &str, content: &str) -> PathBuf {

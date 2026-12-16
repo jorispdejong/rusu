@@ -37,7 +37,7 @@ Every release has a number of its own, higher than the one before it. A publishe
 
 ### The first record
 
-The first record is written by hand, because `rusu init` would replace the runbook. The copy is first made equal to the engine of the release the record names. The release `v0.1.0` at commit `54c7f65` cannot be that release, because its command has no commands for the plans, the hooks or the library.
+The first record is written by hand, because `rusu init` would replace the runbook. The copy is first made equal to the engine of the release the record names. The release `v0.1.0` at commit `54c7f65` cannot be that release, because its command has no commands for the plans, the hooks or the library. The tag `v0.1.1` cannot be it either, because it has no published binaries.
 
 ## Steps
 
