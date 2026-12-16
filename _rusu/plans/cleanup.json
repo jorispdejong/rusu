@@ -11,25 +11,6 @@
       "_rusu/plans/brand/system.md"
     ]
   },
-  "docs/how-rusu-works/what-a-project-holds/project-instructions": {
-    "verdict": "cleaned",
-    "at": "dab399998f2d9aa55f288d2945968b0e571f570008ca13bf4c993dc40f1b4242",
-    "date": "2026-12-15",
-    "files": [
-      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/MEMORY.md",
-      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/README.md",
-      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/conventions.md",
-      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/coverage.json",
-      "_rusu/plans/docs/how-rusu-works/what-a-project-holds/project-instructions/overview.md",
-      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/figures.ts",
-      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx",
-      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/one-kind-of-work.tsx",
-      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/conventions/owned-by-the-project.tsx",
-      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/every-line.tsx",
-      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/figures.ts",
-      "apps/docs/src/visual/pages/how-rusu-works/what-a-project-holds/project-instructions/project-md-holds.tsx"
-    ]
-  },
   "docs/site": {
     "verdict": "cleaned",
     "at": "0c1d9030ed4b193203a824efe7d444b5d9536eb772a5ff271e3555d41e73f6de",
@@ -173,6 +154,89 @@
       "apps/docs/tests/figure/frame/canvas-edge.test.ts",
       "apps/docs/tests/figure/player/step-sequence.test.ts",
       "apps/docs/tests/figure/player/view-share.test.ts"
+    ]
+  },
+  "engine/project-instructions": {
+    "verdict": "cleaned",
+    "at": "5cffed71e6be980224b5e44ad2b55021ec215ae635cc2e1387250ebe2e89d93f",
+    "date": "2026-12-16",
+    "files": [
+      "_rusu/plans/engine/project-instructions/MEMORY.md",
+      "_rusu/plans/engine/project-instructions/QUESTIONS.md",
+      "_rusu/plans/engine/project-instructions/README.md",
+      "_rusu/plans/engine/project-instructions/conventions.md",
+      "_rusu/plans/engine/project-instructions/coverage.json",
+      "_rusu/plans/engine/project-instructions/project-md.md",
+      "_rusu/plans/engine/project-instructions/project-setup.md",
+      "_rusu/plans/engine/project-instructions/starter-files.md",
+      "cli/src/setup.rs",
+      "engine/docs/CREATE_NEW_CONVENTIONS.md",
+      "engine/docs/HOW_TO_WRITE_PROJECT_MD.md",
+      "setup/progress.md",
+      "setup/set-up-project.md",
+      "starter-files/PROJECT.md",
+      "starter-files/docs/SET_UP_THIS_PROJECT.md",
+      "starter-files/plans/MEMORY.md",
+      "starter-files/plans/README.md"
+    ]
+  },
+  "engine/recursive-planning/cleanup": {
+    "verdict": "cleaned",
+    "at": "5cffed71e6be980224b5e44ad2b55021ec215ae635cc2e1387250ebe2e89d93f",
+    "date": "2026-12-16",
+    "files": [
+      "_rusu/plans/engine/recursive-planning/cleanup/MEMORY.md",
+      "_rusu/plans/engine/recursive-planning/cleanup/README.md",
+      "_rusu/plans/engine/recursive-planning/cleanup/coverage.json",
+      "_rusu/plans/engine/recursive-planning/cleanup/ledger.md",
+      "_rusu/plans/engine/recursive-planning/cleanup/lint.md",
+      "_rusu/plans/engine/recursive-planning/cleanup/passes.md",
+      "cli/src/plans/cleanup.rs",
+      "cli/src/plans/cleanup_mark.rs",
+      "cli/src/plans/cleanup_status.rs",
+      "cli/src/plans/doc_lint.rs",
+      "cli/tests/plans_cleanup.rs",
+      "engine/docs/recursive-planning/cleanup/CODE.md",
+      "engine/docs/recursive-planning/cleanup/RUN.md",
+      "engine/docs/recursive-planning/cleanup/plan/1_shape.md",
+      "engine/docs/recursive-planning/cleanup/plan/2_intent.md",
+      "engine/docs/recursive-planning/cleanup/plan/3_placement.md",
+      "engine/docs/recursive-planning/cleanup/plan/4_slots.md",
+      "engine/docs/recursive-planning/cleanup/plan/5_prose.md",
+      "engine/docs/recursive-planning/cleanup/plan/README.md"
+    ]
+  },
+  "engine/recursive-planning/git": {
+    "verdict": "cleaned",
+    "at": "5cffed71e6be980224b5e44ad2b55021ec215ae635cc2e1387250ebe2e89d93f",
+    "date": "2026-12-16",
+    "files": [
+      "_rusu/plans/engine/recursive-planning/git/MEMORY.md",
+      "_rusu/plans/engine/recursive-planning/git/README.md",
+      "_rusu/plans/engine/recursive-planning/git/coverage.json",
+      "_rusu/plans/engine/recursive-planning/git/hooks.md",
+      "_rusu/plans/engine/recursive-planning/git/rules.md",
+      "cli/src/hooks/check.rs",
+      "cli/src/hooks/install.rs",
+      "cli/src/hooks/post-commit",
+      "cli/tests/hooks.rs",
+      "engine/docs/recursive-planning/git/FAMILY.md",
+      "engine/docs/recursive-planning/git/MERGE.md",
+      "engine/docs/recursive-planning/git/WORKFLOW.md"
+    ]
+  },
+  "engine/self-maintenance": {
+    "verdict": "cleaned",
+    "at": "5cffed71e6be980224b5e44ad2b55021ec215ae635cc2e1387250ebe2e89d93f",
+    "date": "2026-12-16",
+    "files": [
+      "_rusu/plans/engine/self-maintenance/MEMORY.md",
+      "_rusu/plans/engine/self-maintenance/README.md",
+      "_rusu/plans/engine/self-maintenance/coverage.json",
+      "_rusu/plans/engine/self-maintenance/how-to-write-instructions.md",
+      "_rusu/plans/engine/self-maintenance/updates.md",
+      "engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md",
+      "engine/docs/SELF_MAINTENANCE.md"
     ]
   }
 }
