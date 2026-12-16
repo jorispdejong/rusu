@@ -25,7 +25,7 @@ The project is these folders.
 - [`_rusu/PROJECT.md`](_rusu/PROJECT.md) is the project manual. It holds what is true of this repository, and it lists the conventions.
 - [`_rusu/conventions/`](_rusu/conventions/) holds the conventions of this repository.
 - [`_rusu/plans/`](_rusu/plans/) holds the plan tree. Its `README.md` is the root plan and the entry point of every session.
-- [`AGENTS.md`](AGENTS.md), `.claude/` and `.codex/` at the root are the installed copy of `engine/root/`.
+- [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) and the memory setting in `.claude/settings.json` at the root are the installed copy of `engine/root/`.
 
 ## Installing the cli
 

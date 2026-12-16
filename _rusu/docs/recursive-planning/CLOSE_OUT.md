@@ -10,9 +10,7 @@ git commit -m '<message>' -- <path...>
 
 Naming the paths commits those paths and nothing else. A new file is not yet known to git, so it gets a `git add <path>` first and is then committed by the same named-path command.
 
-The commit runs the pre-commit hook. The hook runs the project's staged-file rules over the committed files, such as a formatter, and re-stages what a rule rewrote. A rule that fails aborts the commit. Fix what it names and commit again.
-
-The hook also aborts when another process changed the index while it ran. Nothing is lost. Commit your own paths again.
+A project can have a pre-commit hook of its own, such as one that runs a formatter. When that hook aborts the commit, fix what it names and commit again.
 
 ## Stamp coverage last
 
@@ -23,7 +21,7 @@ rusu coverage add <plan.md> <path...>      cover these files under this plan, or
 rusu coverage remove <plan.md> <path...>   drop these files from this plan
 ```
 
-`<path...>` is one or more files or folders. A folder stands for every tracked file under it. Paths are relative to the repository root and resolve the same from any directory.
+`<path...>` is one or more files or folders. A folder stands for every tracked file under it that git does not ignore. Paths are relative to the repository root and resolve the same from any directory.
 
 A file may be covered by more than one plan. `rusu plans find <path>` lists the plans that cover a changed file. Stamp the file under each plan whose prose you checked against the change.
 

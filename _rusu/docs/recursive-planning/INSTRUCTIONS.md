@@ -282,7 +282,7 @@ The next agent arrives cold and reads only what you leave behind. So the tree is
 
 The steps below have a fixed order. A commit holds the plan folders as they were updated. A stamp records that commit. The drift check reads the stamps.
 
-1. **Update the plan folders.** Set the markers and the cursor on everything you worked. When a marker changes, update the parent's marker and cursor too. Keep walking up while the change is still visible, and stop at the first parent whose own status is unaffected. Resolved open threads leave the list, and what they settled goes into the Approach. Only a fact that clears the memory bar reaches `MEMORY.md`.
+1. **Update the plan folders.** Set the markers and the cursor on everything you worked. When a marker changes, update the parent's marker and cursor too. Keep walking up while the change is still visible, and stop at the first parent whose own status is unaffected. Resolved open threads leave the list, and what they settled goes into the Approach. Only a fact that clears the memory bar reaches `MEMORY.md`. When the work changed what a fresh clone needs, such as a new tool, service or environment variable, also update [SET_UP_THIS_PROJECT.md](../SET_UP_THIS_PROJECT.md).
 2. **Commit the code and the prose by named path,** with `git commit -- <path...>`.
 3. **Stamp coverage as the final commit** when the plan describes code.
 4. **Confirm no drift remains.**
@@ -308,4 +308,4 @@ The reasoning, the staged-path trap and the setup of a clone are in [git/WORKFLO
 - A drift report too large to work file by file is handled with [drift/LARGE.md](drift/LARGE.md).
 - A parent whose markers or cursor disagree with its child is repaired with [drift/MARKERS.md](drift/MARKERS.md).
 - A cleanup pass takes one of these forms. A recurring run over the tree follows [cleanup/RUN.md](cleanup/RUN.md). A one-off sweep of code and structure follows [cleanup/CODE.md](cleanup/CODE.md). Cleaning the docs of one plan folder follows [cleanup/plan/](cleanup/plan/README.md). `_rusu/plans/cleanup.json` is the ledger of the runs. It is generated and never hand-edited.
-- A fresh clone gets its git hooks through [git/WORKFLOW.md](git/WORKFLOW.md), under Setting up a clone.
+- A fresh clone is set up with the runbook of the project, [SET_UP_THIS_PROJECT.md](../SET_UP_THIS_PROJECT.md).

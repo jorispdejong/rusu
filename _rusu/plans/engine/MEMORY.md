@@ -1,8 +1,8 @@
 # Memory
 
-## The root settings file differs from its engine source
+## The root settings file holds more than its engine source
 
-The settings file at the root of this repository selects an output style, sets an environment variable and holds permission lists. Its source under `engine/root/` holds none of these. It also holds a session-start hook that copies `AGENTS.md` over `CLAUDE.md` and a hook at every request, and it lacks the setting that turns the tool's own memory off. **Why:** the output style, the variable and the permissions are this repository's own. The two hooks and the missing setting come from the older engine installed here. **Mistake it prevents:** copying any of these into the engine source, or deleting this repository's own settings to make the file match the source.
+The settings file at the root of this repository holds the one setting of its source under `engine/root/`, which turns the tool's own memory off. It also selects an output style, sets an environment variable and holds permission lists. **Why:** those extra settings are this repository's own, and the engine is the same in every project. **Mistake it prevents:** copying them into the engine source, or deleting them from the root file to make it match the source.
 
 ## The entry reaches every agent tool without a hook
 

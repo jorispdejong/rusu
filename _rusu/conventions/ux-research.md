@@ -56,7 +56,7 @@ Some findings are rules that hold across sources, such as "Copy copies the raw t
 
 ## Where the research lands
 
-- **The research is a file in the `_docs/` folder of the plan it serves.** It holds the frame, the sources with what each adds, the sorted findings and the rules. The plan points at it with a trigger, as [plans/INSTRUCTIONS.md](../docs/plans/INSTRUCTIONS.md) describes for `_docs/`.
+- **The research is a file in the `_docs/` folder of the plan it serves.** It holds the frame, the sources with what each adds, the sorted findings and the rules. The plan points at it with a trigger, as [recursive-planning/INSTRUCTIONS.md](../docs/recursive-planning/INSTRUCTIONS.md) describes for `_docs/`.
 - **The conclusion lands in the Approach of the plan.** It states what is built, in the look and behavior of the family, which pieces carry the part and which only round it out, and what is left out and why. Research that lists options and recommends none is not finished.
 - **What the research could not settle is an open thread of the plan.**
 - **A choice between directions that truly differ goes to the user.** The research narrows the choice and states a recommendation. It does not make the choice.

@@ -1,6 +1,6 @@
 # The cleanup run
 
-A cleanup run is an unattended agent that cleans one area of the plan tree and its code, slice by slice. It marks each slice it settles and stops at a budget. The next run resumes where the last one stopped, because the marks are its memory. [CODE.md](CODE.md) describes a one-off campaign with its own folder and ledger. A run is the recurring form and needs neither.
+A cleanup run is an unattended agent that cleans one area of the plan tree and its code, slice by slice. It marks each slice it settles and goes on until the area is clean. A run that stops early is resumed by the next one, because the marks are its memory. [CODE.md](CODE.md) describes a one-off campaign with its own folder and ledger. A run is the recurring form and needs neither.
 
 What to fix lives elsewhere. [plan/](plan/README.md) owns the plan docs. [CODE.md](CODE.md) steps 1 to 3 own the code and the reconcile. [INSTRUCTIONS.md](../INSTRUCTIONS.md) owns the rules of the system. Read all of them before the first slice. This manual adds only the mechanics of a run.
 
@@ -101,11 +101,12 @@ A reshape that spans several slices is raised once, in the `QUESTIONS.md` of the
 
 ## When to stop
 
-The run stops at a slice boundary, with every started slice closed or its question raised. It stops at whichever of these comes first.
+The run goes on until one of these holds, however many slices the area has.
 
-- **The budget is spent.** The default budget is five closed slices. A slice counts double when it has forty or more covered files, or when its docs describe an older generation of the code. Close fewer slices properly in preference to more slices shallowly. A mark says "settled", so a premature mark hides the leftovers from every later run.
 - **The list is done.** The picked area has no dirty slices left, and `rusu cleanup status --pick` confirms it.
 - **The system is in the way.** A command fails, manuals contradict each other, or the same friction keeps returning. Stop and report it.
+
+The run stops at a slice boundary, with every started slice closed or its question raised. A long list is no reason to clean a slice less thoroughly. A mark says "settled", so a premature mark hides the leftovers from every later run.
 
 ## The report
 
