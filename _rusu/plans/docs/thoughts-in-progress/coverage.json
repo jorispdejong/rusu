@@ -10,5 +10,17 @@
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/press-button.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/what-is-inside.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/what-needs-you-layout.ts": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731"
+  },
+  "scheduling.md": {
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/figures.ts": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout.ts": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/lane.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/one-inside-another.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/scheduling.css": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/six-ways.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/when-it-can-be-done.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/when-it-is-missed.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/when-you-are-late.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0"
   }
 }
