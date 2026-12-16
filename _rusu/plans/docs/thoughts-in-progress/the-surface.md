@@ -14,7 +14,16 @@ The Surface is the page at `/thoughts-in-progress/the-surface`, from `apps/docs/
 
 The surface is one place where everything that needs the user arrives, and from which the user reaches every project. [Orchestration](orchestration.md) manages it: it brings what needs the user onto the surface and takes the answer back. The surface itself does not start, resume or manage the sessions of agents. The user said of an earlier design that it went "a bit overboard when it came to tying agent sessions into the mix".
 
-The user wants it to be a full dashboard, "the single place through which I interact". It is more than a list of what needs the user.
+The user wants it to be a full dashboard, "the single place through which I interact". It is the place where the user looks to see what orchestration has been up to.
+
+These hold for the design.
+
+- **The surface is the communication channel between the user and orchestration.** It is not the memory of orchestration.
+- **It carries items back and forth,** such as questions, requests and to-dos. They are asynchronous.
+- **It shows dashboards and status updates.** The user asks for any dashboard they want to see, about anything in a project. A dashboard is renewed on a schedule, such as daily, or on demand.
+- **Every project has a short status,** so the user sees at a glance where each one stands.
+- **It is a full personal SaaS.** The frontend is for the user, and the backend comes with an MCP server for orchestration.
+- **It grows with use.** More is needed later than can be predicted.
 
 The page tells the idea in two directions, with one scene shared by both figures: projects with an agent in each, the surface, and the user.
 
@@ -30,8 +39,9 @@ The user steers in small steps after seeing each result, so a figure is built an
 
 ## Open threads
 
-- Which parts the dashboard has, and which of them asks for the attention of the user.
-- Whether the surface is also the memory of orchestration, so orchestration keeps no state of its own.
+- Which parts the surface has, and which of them asks for the attention of the user.
+- How a dashboard the user asks for is made, from fixed building blocks or as a page of its own.
+- Where the numbers behind a dashboard are kept, so it shows progress over time.
 - How a question reaches the surface when an agent that orchestration did not start raises it.
 - The figures and the text of the page show a list of items and not a dashboard.
 - What an item on the surface is: its form, its turns and its outcome.

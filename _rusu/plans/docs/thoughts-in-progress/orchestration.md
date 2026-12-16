@@ -17,12 +17,14 @@ The page starts from the very basics, which is why a user might want something o
 These hold for the design.
 
 - **Orchestration is one layer on top of several projects.** It is initialized in a folder of its own and manages the folders the user picks, wherever they are on the computer. So the user keeps any structure for their projects, and no project has to stand inside the folder of orchestration. It uses many ideas of Rusu and leaves out what it does not need.
+- **It is a stripped down and customized version of a Rusu project.** Errands, the projects it manages and recurring tasks all belong to it.
 - **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
 - **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
 - **Errands is the to-do list of orchestration itself,** for the one-off tasks that belong to no project. It is a part of orchestration and not a managed project, so orchestration writes in it.
 - **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).
 - **The surface asks the user only for what the user alone can do,** from every project and from errands. A to-do an agent can do never asks for the user, so a software project with many open to-dos does not clutter what does.
-- **The surface holds what is in motion, and a project holds what is settled.** What came of an item goes into its project, and the item leaves the surface. A to-do that is done often has an outcome the project needs, such as the time of an appointment, and orchestration brings it there.
+- **The surface is only the channel between the user and orchestration.** Orchestration and the projects hold what is known, and the surface holds none of it as its own.
+- **What is settled goes into its project.** What came of an item goes into its project, and the item leaves the surface. A to-do that is done often has an outcome the project needs, such as the time of an appointment, and orchestration brings it there.
 - **An item asks for the user only while it is the turn of the user.** One that waits on somebody else stops asking, and it returns when the user can act on it.
 - **Orchestration recommends an answer and the user gives it.** When the user decided something before, the recommendation stands with the question on the surface. Orchestration never sends an answer of its own.
 - **Orchestration only reads a project and never writes in it.** Every project has its own rules to follow, so orchestration manages the agents that run in the project and does nothing there itself. Every managed project has Rusu.
@@ -50,5 +52,6 @@ The first figure shows a software project with Rusu in it, a personal project an
 - Where a thought goes that the user does not want started yet.
 - How many agents work in one project at once.
 - What orchestration does with a software project that does not have Rusu yet.
-- What orchestration itself remembers.
+- What orchestration remembers beside errands, its projects and recurring tasks.
+- What wakes orchestration when the user answers on the surface, when an agent finishes or when a recurring task is due.
 - Which parts of Rusu it uses and which it leaves out.
