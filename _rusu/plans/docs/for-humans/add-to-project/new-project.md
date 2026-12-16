@@ -34,15 +34,17 @@ The prose says that git ignores `USER.md`, and that the record is written last s
 
 The user asked that the figure "again starts from the previous chat, scrolls up the messages and adds the new message of "reading set-up-project.md"". So the chat goes on from the moment every file is in place. The earlier messages of both figures stand above it, faded at the top, and scroll up when the step starts. At the right stands `my-project` with every file the figure before placed, and the templates still blank. The chat says "Reading" with `set-up-project.md` in its pill. The prompt travels out of `prompts/` to a row of its own under the templates, and `a7f2` walks to it and reads it.
 
-The figure ends there. What follows the reading is designed with the user, together with the prompt. The prose already says what the setup does: the agent questions the user one topic at a time, writes each answer into its file as it comes, and a setup that stops halfway is taken up by the next agent. The figure draws none of that yet.
+Then the setup takes the place of the project. The user asked that the agent "takes the small box set-up-project.md and moves it to the top, replaces it with a label called "Set up project" and then it fades out the rest of my-project". So `a7f2` carries the prompt to the top of the panel, where the name `my-project` stood. The name, the files and the prompt fade out, and the panel keeps the title "Set up project". `a7f2` stays beside it at rest.
+
+The steps of the setup come next. The user said that "one by one the steps of the setup will appear" under the title. They are designed with the user, together with the prompt. The prose already says what the setup does: the agent questions the user one topic at a time, writes each answer into its file as it comes, and a setup that stops halfway is taken up by the next agent. The figure draws none of that yet.
 
 All three figures take their earlier messages and the files of the project from shared lists, so a later figure shows exactly what the one before it left.
 
 ## Steps
 
 - [x] Draw the message and the first moment, and write their prose.
-- [x] Draw the setup up to the reading of the prompt.
-- [ ] Design what follows the reading with the user, together with the prompt.
+- [x] Draw the setup up to the title "Set up project".
+- [ ] Design the steps of the setup with the user, together with the prompt.
 - [ ] The user reviews the page.
 
 ## Open threads
