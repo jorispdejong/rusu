@@ -25,7 +25,10 @@ These hold for the design.
 - **It lives on the machine of the user, and agents come and go in it.** Every agent comes in through `AGENTS.md` and is pointed to the correct places, as in a Rusu project.
 - **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
 - **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
-- **Errands is the to-do list of orchestration itself,** for the one-off tasks that belong to no project. It is a part of orchestration and not a managed project, so orchestration writes in it. It has no `_rusu/` and no repository of its own.
+- **An errand is a small, one-off project that is not a project yet.** It is a plan, either a file such as `register-at-x.md` or a folder such as `apply-for-visa/`, so it becomes a project with little work.
+- **`errands/` is not the list of what the user has to do.** What a project produces, such as the many small tasks of moving to a different country, is managed in that project alone and never becomes an errand.
+- **The user upgrades an errand to a project with one button on the surface.**
+- **`errands/` belongs to orchestration itself,** for what belongs to no project. It is a part of orchestration and not a managed project, so orchestration writes in it. It has no `_rusu/` and no repository of its own.
 - **An idea that belongs to no project goes into `ideas/`,** one file per idea, such as a business idea. An errand is something to do and ends when it is done. An idea is something to find out and ends when the user decides.
 - **An idea is only researched and written about, and nothing is built in `ideas/`.** When the user makes it a project, its file goes along as the first plan of that project.
 - **An idea ends as a project, as one or more errands, in an existing project, or dropped.** An errand links to the idea it came from. The file of an idea that did not become a project stays in `ideas/`, closed, with what the user decided. An open idea can also need an errand, and the outcome of that errand goes back into the idea.
@@ -62,7 +65,8 @@ The first figure shows a software project with Rusu in it, a personal project an
 - What a personal project without code holds in its plan folders.
 - How orchestration keeps track of work it has delegated and that has not come back.
 - How far an agent goes on a thought of the user before it comes back.
-- The exact definitions of an idea and an errand.
+- The exact definitions of an idea and an errand, and whether `ideas/` stays a folder of its own beside `errands/`.
+- Whether `errands/` gets another name.
 - Whether orchestration suggests that something becomes a project, and when.
 - How many agents work in one project at once.
 - What orchestration does with a software project that does not have Rusu yet.
