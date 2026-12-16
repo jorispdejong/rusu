@@ -29,7 +29,7 @@ Remembering is an update like any other. An update is an edit to an instruction 
 
 - What holds in every session lives in the project manual.
 - What holds for one kind of work lives in a convention.
-- What holds for one user only lives in the user instructions. [user-instructions.md](../user-instructions.md) owns them.
+- What holds for one user only lives in the user instructions. [user-instructions/](../user-instructions/README.md) owns them.
 - What holds in every project lives in the engine, because agents in every project read it.
 
 A statement is put where the agent who needs it is already reading, and it is put there once.

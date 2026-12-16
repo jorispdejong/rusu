@@ -19,7 +19,7 @@ A template holds only what is true of any project that uses its language, framew
 - A template holds only the convention, as the agent that follows it in a project reads it. When a project takes a template is stated in the index, which belongs to [reach.md](reach.md).
 - A language has a template for its best practices, one for its unit tests and one for its test scripts. A framework template adds to its language template and does not repeat it. It names the templates it adds to at its top.
 - A template names no command of a project. Where it needs one, it links to the project manual.
-- A template names no value of a user, such as a test account or a key. Where it needs one, it links to the user instructions, as [engine/user-instructions.md](../engine/user-instructions.md) holds.
+- A template names no value of a user, such as a test account or a key. Where it needs one, it links to the user instructions, as [engine/user-instructions/user-md.md](../engine/user-instructions/user-md.md) holds.
 - A framework template prescribes no folder layout, because the code tree follows the plan tree. It states its separation rules without folder names.
 - A template is for a choice a project makes, such as a language, a framework or a tool. A rule every project starts with is a section of the project manual a new project receives, which belongs to [engine/project-instructions/starter-files.md](../engine/project-instructions/starter-files.md).
 - The best practices template and the test scripts template of each language hold the rule against comments. The one docstring a template requires is that of a tool a model reads in order to call it.

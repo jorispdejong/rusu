@@ -11,7 +11,7 @@ The user named the parts of the instructions, and what they are together.
 - **The front door** is `AGENTS.md`.
 - **The Rusu engine** is recursive planning and self-maintenance.
 - **The project-specific part** is `PROJECT.md` and the conventions.
-- **The user-specific part** is the user instructions, held by `USER.md`. Their design is held by [user-instructions.md](../../../engine/user-instructions.md).
+- **The user-specific part** is the user instructions, held by `USER.md`. Their design is held by [user-instructions/](../../../engine/user-instructions/README.md).
 
 The user said "Everything an agent reads in the project goes through those instructions." That sentence is the message of the page.
 

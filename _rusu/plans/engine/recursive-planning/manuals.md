@@ -8,6 +8,8 @@ The manuals of drift belong to [reconciling.md](reconciling.md), those of a clea
 
 ## Approach
 
+The manuals of recursive planning sit in `_rusu/docs/recursive-planning/`. The name keeps them apart from `_rusu/plans/`, which holds the plans themselves.
+
 ### One authority
 
 `INSTRUCTIONS.md` is the agent manual, and every session reads it. It carries every rule of the system. A linked manual adds the procedure, the format and the edge cases of one topic, and never introduces a rule the agent manual has not named. So an agent that reads only the agent manual is still safe.

@@ -3,11 +3,5 @@
     "engine/root/.claude/settings.json": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
     "engine/root/AGENTS.md": "49adc0ab75f0a27b2fe64d3cba653bc9518c4be303c844e04a144a90e2eabf6d",
     "engine/root/CLAUDE.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
-  },
-  "user-instructions.md": {
-    "cli/src/user.rs": "53832cc5856fdb0f583529177090b70824792b552266b616f6bbe8a87389250f",
-    "cli/tests/user.rs": "53832cc5856fdb0f583529177090b70824792b552266b616f6bbe8a87389250f",
-    "engine/docs/SET_UP_USER.md": "53832cc5856fdb0f583529177090b70824792b552266b616f6bbe8a87389250f",
-    "engine/root/_rusu/.gitignore": "49adc0ab75f0a27b2fe64d3cba653bc9518c4be303c844e04a144a90e2eabf6d"
   }
 }

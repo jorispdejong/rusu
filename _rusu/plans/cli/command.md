@@ -20,7 +20,7 @@ Some commands complete and still report something to act on, such as drift or a 
 
 A command that fails returns an error. The binary prints it to standard error as `rusu: <message>` and exits with one.
 
-A command on the plans ends its text or its findings with a notice when the user of the project is not set up, as [user-instructions.md](../engine/user-instructions.md) holds.
+A command on the plans ends its text or its findings with a notice when the user of the project is not set up, as [user-setup.md](../engine/user-instructions/user-setup.md) holds.
 
 ### The modules of a command
 

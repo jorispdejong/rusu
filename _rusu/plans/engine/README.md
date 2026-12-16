@@ -2,7 +2,7 @@
 
 ## What & why
 
-A project that is run by agents needs a few things to hold in every session, whoever the agent is and whatever the work. The agent has to find what the project knows. It has to leave the project true for the next agent. And the instructions it follows have to stay right as the project changes.
+A project that is run by agents needs a few things to hold in every session, whoever the agent is and whatever the work. The agent has to find what the project knows. It has to leave the project true for the next agent. The instructions it follows have to stay right as the project changes. What holds for one user has to reach the agents of that user and no other.
 
 When each project invents these for itself, they differ per project and decay with it. A rule that keeps agents from destroying each other's work is then only as good as the last person who wrote it down.
 
@@ -14,16 +14,15 @@ The engine is the fixed part of Rusu. It comes the same to every project. A proj
 - **Recursive planning** stores what a project knows as a tree of plans, binds each plan to the code it describes, and flags a plan when that code changes. It also states how a session enters the tree and how it leaves.
 - **The project instructions** give a project one place for its own rules and one way for an agent to find them.
 - **Self-maintenance** keeps the instructions of a project true as the project changes, and holds the manual on writing an instruction well.
+- **The user instructions** give each user of a project a place git keeps out of the clone, and set each user up once.
 
 The entry file sends an agent to each of the other parts. So an agent reaches the whole engine from the one file its tool loads.
 
-The source of the engine is the `engine/` folder at the repository root. It holds the manuals and a folder that mirrors the root of a project. That last folder is the source of the entry file with its import, the settings of an agent tool and the ignore file of `_rusu/`, because each has a fixed place in a project.
+The source of the engine is the `engine/` folder at the repository root. It holds the manuals and a folder that mirrors the root of a project. That folder is the source of the files with a fixed place in a project. These are the entry file with its import, the settings of an agent tool and the ignore file of `_rusu/`.
 
-An install places the manuals in a project as `_rusu/docs/`, and places the root files at the root. A project's own files sit outside that folder, so an install replaces it whole. The project manual and the conventions are such files. The commands the manuals call belong to the `rusu` binary, which lives outside every project, and [the cli](../cli/README.md) holds it.
+An install places the manuals in a project as `_rusu/docs/`, and places the root files at the root. A project's own files, such as the project manual and the conventions, sit outside that folder. The runbook of the project is the one exception. It stands in `_rusu/docs/` beside the manuals. An install and an upgrade leave it as the project holds it. The commands the manuals call belong to the `rusu` binary. The binary lives outside every project, and [the cli](../cli/README.md) holds it.
 
-A link or a path inside the engine is written for the installed position. So a link from `engine/` to the project manual or to the plan tree resolves only once the engine is installed. The folders of `engine/` mirror where their files land in a project, and not the parts of this plan tree, so an install and an upgrade copy them as they stand.
-
-The manuals of recursive planning sit in `_rusu/docs/recursive-planning/`. The name keeps them apart from `_rusu/plans/`, which holds the plans themselves.
+A link or a path inside the engine is written for the installed position. So a link from `engine/` to the project manual or to the plan tree resolves only once the engine is installed. The folders of `engine/` mirror where their files land in a project, not the parts of this plan tree. So an install and an upgrade copy them as they stand.
 
 # Plans
 
@@ -31,11 +30,11 @@ The manuals of recursive planning sit in `_rusu/docs/recursive-planning/`. The n
 - [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
 - [~] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
 - [x] [self-maintenance/](self-maintenance/README.md) -> how the instructions of a project stay true, and the manual on writing an instruction
-- [~] [user-instructions.md](user-instructions.md) -> what holds for one user only, kept out of git
+- [~] [user-instructions/](user-instructions/README.md) -> what holds for one user only, kept out of git, and how each user is set up
 
 # Cursor
 
-Inside [project-instructions/](project-instructions/README.md), the open thread of the setup of a new project is next. [user-instructions.md](user-instructions.md) waits on one open thread. When an agent asks the user directly is an open thread of [recursive-planning/](recursive-planning/README.md).
+Inside [project-instructions/](project-instructions/README.md), the open thread of the setup of a new project is next. Inside [user-instructions/](user-instructions/README.md), one open thread waits. When an agent asks the user directly is an open thread of [recursive-planning/](recursive-planning/README.md).
 
 # Open threads
 

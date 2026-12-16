@@ -12,7 +12,7 @@ The drift check that the post-commit hook runs belongs to [drift.md](../drift.md
 
 The binary carries the source of one hook, the post-commit hook. `rusu hooks install` writes it into the hooks folder that git names and makes it executable. That folder follows a configured hooks path. Every linked worktree shares it. The command takes no argument. It finds the repository from any folder inside it.
 
-`rusu init` runs the installer in the clone it installs Rusu in, unless that clone holds a post-commit hook of its own, as [first-install.md](../../../install/first-install.md) holds. `rusu init` also runs it when it sets up a user, as [user-instructions.md](../../user-instructions.md) holds. There a refusal is printed and the setup goes on. At any other time, `rusu hooks install` is run by hand.
+`rusu init` runs the installer in the clone it installs Rusu in, unless that clone holds a post-commit hook of its own, as [first-install.md](../../../install/first-install.md) holds. `rusu init` also runs it when it sets up a user, as [user-setup.md](../../user-instructions/user-setup.md) holds. There a refusal is printed and the setup goes on. At any other time, `rusu hooks install` is run by hand.
 
 A hook carries a marker that names it as this system's. The installer replaces a hook that carries the marker. It refuses to replace one that does not and tells the user to merge by hand. It also refuses a source hook without its marker, because a later install would not recognize it.
 
