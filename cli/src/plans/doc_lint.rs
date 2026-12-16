@@ -209,7 +209,7 @@ fn ghost_names(md_rel: &str, root: &Path, all_tracked: &[String], pathspecs: &[S
     let mut seen = HashSet::new();
     for (number, line) in prose_lines(&root.join(md_rel))? {
         for span in span_texts(&line) {
-            for name in candidate_names(span) {
+            for name in candidate_names(span, all_tracked) {
                 if !seen.insert(name.to_string()) {
                     continue;
                 }
@@ -222,14 +222,23 @@ fn ghost_names(md_rel: &str, root: &Path, all_tracked: &[String], pathspecs: &[S
     Ok(out)
 }
 
-fn candidate_names(span: &str) -> Vec<&str> {
+fn candidate_names<'a>(span: &'a str, all_tracked: &[String]) -> Vec<&'a str> {
     if span.contains('/') {
         if span.chars().any(|c| PATH_FORBIDDEN.contains(c)) || !span.chars().any(char::is_alphanumeric) {
             return Vec::new();
         }
         return vec![span];
     }
-    identifiers(span).into_iter().filter(|token| code_like(token)).collect()
+    let mut names = Vec::new();
+    for run in span.split(|c: char| !c.is_alphanumeric() && !"_-.".contains(c)) {
+        let file = run.trim_start_matches('-').trim_end_matches(['-', '.']);
+        if stem(file).contains(char::is_alphanumeric) && names_a_file(file, all_tracked) {
+            names.push(file);
+        } else {
+            names.extend(identifiers(run).into_iter().filter(|token| code_like(token)));
+        }
+    }
+    names
 }
 
 fn code_like(token: &str) -> bool {
@@ -318,10 +327,23 @@ mod tests {
 
     #[test]
     fn keeps_only_names_that_read_as_code() {
-        assert_eq!(candidate_names("load_rows plain Loader.go HTTP getRows abc"), vec!["load_rows", "Loader.go", "HTTP", "getRows"]);
-        assert_eq!(candidate_names("services/x.py"), vec!["services/x.py"]);
-        assert!(candidate_names("a/<b>").is_empty());
-        assert!(candidate_names("/").is_empty());
+        assert_eq!(candidate_names("load_rows plain Loader.go HTTP getRows abc", &[]), vec!["load_rows", "Loader.go", "HTTP", "getRows"]);
+        assert_eq!(candidate_names("services/x.py", &[]), vec!["services/x.py"]);
+        assert!(candidate_names("a/<b>", &[]).is_empty());
+        assert!(candidate_names("/", &[]).is_empty());
+    }
+
+    #[test]
+    fn keeps_the_name_of_a_file_whole() {
+        let tracked = ["docs/notes.md".to_string()];
+        assert_eq!(
+            candidate_names("cat set-up-project.md 1_shape.md .hidden.md.", &tracked),
+            vec!["set-up-project.md", "1_shape.md", ".hidden.md"]
+        );
+        assert_eq!(candidate_names("<name>-notes.md", &tracked), vec!["notes.md"]);
+        assert!(candidate_names("*.md", &tracked).is_empty());
+        assert_eq!(candidate_names("first_row-last_row", &tracked), vec!["first_row", "last_row"]);
+        assert_eq!(candidate_names("set-up_project.rs", &tracked), vec!["up_project.rs"]);
     }
 
     #[test]

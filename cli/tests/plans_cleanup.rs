@@ -708,6 +708,16 @@ fn a_dead_bare_file_name_is_flagged() {
 }
 
 #[test]
+fn a_file_name_with_hyphens_is_checked_whole() {
+    let repo = stand_up_lint();
+    repo.write("services/set-up-pool.py", "pool = 1\n");
+    rewrite_ingest(&repo, "# ingest\n\n`load_rows` runs after `set-up-pool.py` and `tear-down-pool.py`.");
+    let out = findings(lint(&repo, &files()));
+    assert!(out.contains("`tear-down-pool.py`"));
+    assert!(!out.contains("set-up-pool.py") && !out.contains("`pool.py`"));
+}
+
+#[test]
 fn the_lint_takes_one_folder() {
     let repo = stand_up_lint();
     let usage = Err(Error::Usage(rusu::plans::doc_lint::USAGE.to_string()));

@@ -18,7 +18,7 @@ The unit of a pass is the slice. A slice is one plan folder, which is a folder w
 
 # Cursor
 
-The open thread of [lint.md](lint.md) is next.
+No cursor yet.
 
 # Open threads
 
