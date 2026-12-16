@@ -24,6 +24,8 @@ The rest is optional. Offer all of these parts in one question where the user ca
 - **The user's way of working.** The rules and workflows specific to the user, such as machine-specific information, accounts and communication style. Follow [SET_UP_USER.md](../docs/SET_UP_USER.md) for this part, also when the user skips it.
 - **The first plan.** What gets built first. It goes into a plan under `plans/`.
 
+Rules of the project's own can stand in `AGENTS.md`, beside the text of Rusu. Move them to `PROJECT.md`, also when the user skips the project's way of working. `AGENTS.md` then holds only the text of Rusu, and every rule of the project stands where an agent looks for it.
+
 Any of these parts can be left out of the setup. What is not set up now, Rusu will bring up to date as the project is worked on.
 
 ## Don't lose sight of the objective

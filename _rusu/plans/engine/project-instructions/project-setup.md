@@ -17,6 +17,8 @@ The agent starts by reading the manual of the plan folders, `HOW_TO_WRITE_PROJEC
 - **The project** comes first, because everything else builds on it. It cannot be skipped. The user wants the instructions "to a minimum, because the idea is just to get a high-level idea so the project can be described in a few sentences at the highest level". The description goes into the Intent of the root plan. `PROJECT.md` gets the name of the project and the one sentence that says what it is.
 - **The other parts** are optional. They are the stack, the project's way of working, the user's way of working and the first plan. The user said these "should all be offered to the user to set up, or skipped", because "Rusu will take care of things like the stack or way of working being updated over time". The agent offers all of them in one question where the user picks several, "where the user can say which ones it knows already". The stack goes into `PROJECT.md` and the conventions. The project's way of working, such as git, checks, formatting and outside tools, goes into `PROJECT.md`. The user's way of working, such as their machine, accounts and how they want answers, is set up with `SET_UP_USER.md`, also when the user skips it, as [user-setup.md](../user-instructions/user-setup.md) holds. The first plan goes into a plan under `plans/`.
 
+An `AGENTS.md` that the project held before Rusu can carry rules of the project's own beside the text of Rusu. The agent moves them to `PROJECT.md`, also when the user skips the project's way of working. `AGENTS.md` then holds only the text of Rusu, so an upgrade meets no edit of the project there.
+
 The setup can drag out when the user picks optional parts. So the prompt keeps the agent on its objective. That objective is to bring the project up to date with what the user knows. The agent still takes the time to understand what the user says.
 
 The agent verifies with the user what it intends to write before it writes it. The description of the project is shown word for word, because it matters most. The other parts are summarized without the design of Rusu, because the user may not know Rusu and can verify only what they know.
@@ -36,7 +38,3 @@ The user wanted the setup to show it is in progress "completely outside any of t
 
 - [x] The prompt that leads the setup
 - [x] The folder of the setup, with its pointer and its end
-
-## Open threads
-
-- Rules of the project's own sometimes stand in `AGENTS.md` beside the text of Rusu. They belong in `PROJECT.md`, and the prompt leaves them where they are.

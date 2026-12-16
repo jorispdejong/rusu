@@ -19,12 +19,12 @@ The engine holds no rule of a project. It holds the manuals an agent follows to 
 
 - [x] [project-md.md](project-md.md) -> the one file every session reads, what is fixed in it, and the manual on writing it
 - [x] [starter-files.md](starter-files.md) -> the project manual, the runbook and the blank root plan a new project starts with
-- [~] [project-setup.md](project-setup.md) -> the prompt that sets up a new project with the user, and the folder that tracks it
+- [x] [project-setup.md](project-setup.md) -> the prompt that sets up a new project with the user, and the folder that tracks it
 - [x] [conventions.md](conventions.md) -> the rules for one kind of work, and the way an agent finds and changes them
 
 # Cursor
 
-The open thread of [project-setup.md](project-setup.md) is next.
+No cursor yet.
 
 # Open threads
 
