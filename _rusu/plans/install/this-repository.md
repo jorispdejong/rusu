@@ -33,7 +33,7 @@ A release comes in this order, because each step needs the one before it.
 
 ### The number of a release
 
-An upgrade compares version numbers and nothing else. A release made again under a number this repository already holds reads as `up to date`. The next release under a new number then finds a copy that differs from the old version, and opens a merge although nobody edited the copy.
+Every release has a number of its own, higher than the one before it. A published number is never used again, because an upgrade compares version numbers and nothing else. A release made again under a number this repository holds would read as `up to date`. The next release would then find a copy that differs from the old version, and open a merge although nobody edited the copy.
 
 ### The first record
 
@@ -41,7 +41,6 @@ The first record is written by hand, because `rusu init` would replace the runbo
 
 ## Steps
 
-- [!] The numbering of releases that this repository can upgrade through. Awaiting answer in QUESTIONS.md
 - [ ] A release that holds the engine and the commands this repository uses
 - [ ] The released command on the path, and the first record
 - [ ] The project manual, the runbook and the README state that this repository upgrades from a release

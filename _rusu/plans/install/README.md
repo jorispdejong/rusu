@@ -29,11 +29,11 @@ The upgrade is not mature, on purpose, and [upgrade.md](upgrade.md) says when it
 - [x] [source.md](source.md) -> how the binary reaches the source, and where each part of the engine sits in it
 - [+] [upgrade.md](upgrade.md) -> the two diffs, the two situations, the workspace and the merge an agent makes. Built, not mature, and parked on purpose
 - [x] [first-install.md](first-install.md) -> how a project receives Rusu for the first time, with its starter files
-- [!] [this-repository.md](this-repository.md) -> how the repository of Rusu takes its own engine and command from a release. Awaiting answer in QUESTIONS.md
+- [~] [this-repository.md](this-repository.md) -> how the repository of Rusu takes its own engine and command from a release
 
 # Cursor
 
-[QUESTIONS.md](QUESTIONS.md) asks how releases are numbered. The answer opens the work of [this-repository.md](this-repository.md).
+The first release for [this-repository.md](this-repository.md) is next.
 
 # Open threads
 
