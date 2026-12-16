@@ -10,23 +10,23 @@ Finding out that a newer version exists belongs to [versions.md](versions.md).
 
 ### The commands
 
-- **`rusu upgrade`** brings the project to the newest version of the source. It finishes alone when the project's copy is untouched, and it opens a workspace when it is not.
+- **`rusu upgrade`** brings the project to the newest version of the source. It finishes alone when the project's copy is untouched. It opens a workspace when the copy is edited.
 - **`rusu upgrade --finish`** swaps the merged engine in and writes the record.
-- **`rusu upgrade --abort`** removes the workspace and leaves the project as it is.
+- **`rusu upgrade --abort`** removes the workspace and leaves the project as it is. It refuses once a swap has started.
 
-The binary knows where each part of the engine sits in a version. So a binary older than the new version refuses the upgrade and names `rusu self update`. An upgrade also waits for an open setup, as [project-setup.md](../engine/project-instructions/project-setup.md) holds.
+The binary knows where each part of the engine sits in a version, as [source.md](source.md) holds. So a binary older than the new version refuses the upgrade and names `rusu self update`. The binary is therefore never older than either version it lays out. An upgrade also waits for an open setup, as [project-setup.md](../engine/project-instructions/project-setup.md) holds.
 
 No command commits. The agent commits the swap and the record together, and the project's own rules on committing hold over that.
 
-No command installs the hook either. An installed hook is a copy, and a hook of an older version can call what the new version no longer holds. So the manual sends the agent to `rusu hooks install` after `rusu upgrade --finish`, and every other clone of the project runs it once too. That command also removes a pre-commit hook an older version wrote, as [git/hooks.md](../engine/recursive-planning/git/hooks.md) holds.
+No command installs the hook either. An installed hook is a copy, and a hook of an older version can call what the new version no longer holds. So the manual sends the agent to `rusu hooks install` after `rusu upgrade --finish`. Every other clone of the project runs it once too. That command also removes a pre-commit hook an older version wrote, as [git/hooks.md](../engine/recursive-planning/git/hooks.md) holds.
 
 ### What an upgrade covers
 
-The engine folders are `_rusu/docs/` and `_rusu/_scripts/`. They belong to the engine alone, and an upgrade covers them whole, except the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md`. The runbook belongs to the project, so the workspace does not hold it, no diff compares it and the swap leaves it as it is. A project that upgrades from a version without a runbook does not receive one, and its agents write one when there is a first step to write down. The user has not confirmed this treatment of the runbook. The manual of an upgrade says to update the runbook when the new version changes what a fresh clone needs.
+An upgrade covers the engine folders whole, except the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md`. The runbook belongs to the project, so the workspace does not hold it, no diff compares it and the swap leaves it as it is. A project that upgrades from a version without a runbook receives none from the upgrade. Its agents write one when there is a first step to write down. The manual of an upgrade says to update the runbook when the new version changes what a fresh clone needs.
 
-Every version of the engine holds the manuals. A version may hold a scripts folder, and the versions whose tooling is in the binary hold none. An upgrade to such a version removes the files of the scripts folder the project holds.
+An upgrade to a version without a scripts folder removes the files of the scripts folder the project holds.
 
-A root file is covered only when the source changed it between the two versions. A settings file can hold a project's own keys beside the engine's, so compared whole it differs. `CLAUDE.md` can hold a project's own lines beside the import, and then it goes to the merge like any edited file. A `CLAUDE.md` that holds the same as the project's `AGENTS.md` counts as no edit. A root file the source left alone stays as the project holds it. A root file the source removed is a change like any other, so the swap removes it from a project that left it untouched.
+A root file is covered only when the source changed it between the two versions. A settings file can hold a project's own keys beside the engine's, so compared whole it differs. `CLAUDE.md` can hold a project's own lines beside the import. Such a `CLAUDE.md` goes to the merge like any edited file. A `CLAUDE.md` that holds the same as the project's `AGENTS.md` counts as no edit. A root file the source left alone stays as the project holds it. A root file the source removed is a change like any other, so the swap removes it from a project that left it untouched.
 
 The swap never writes through a link. A file of the project that is a link is removed, and the incoming file is written in its place.
 
@@ -59,7 +59,7 @@ The workspace is `_rusu/.upgrade/`. It exists while an upgrade is open, and it i
 - **The two diffs and their commits** are four files beside those folders.
 - **`UPGRADE.md`** is the report the agent works from.
 
-The project's copy stays whole until the swap, so the manuals that steer the agent hold still while it merges. An interrupted upgrade leaves the workspace in place, and `rusu upgrade` then points at it again.
+The project's copy stays whole until the swap, so the manuals that steer the agent hold still while it merges. An interrupted upgrade leaves the workspace in place, and `rusu upgrade` then points at it again. The workspace is open once it holds the record of the new version, which is written last. A workspace without that record is the trace of a stopped opening, and a new run removes it first.
 
 `rusu upgrade --finish` refuses when the project's copy changed after the upgrade opened, because the merge was made against `local/`. The agent may then abort and open the upgrade again without asking. It also refuses a `merged/` that lacks an engine folder `new/` holds. A swap that stopped halfway is completed by running the command again.
 
@@ -82,7 +82,7 @@ An edit merges easily when the edit and the change of the source can both hold i
 
 Whether an edit is a clear preference, and whether it merges easily, are the agent's to judge. An edit the agent cannot place is a conflict.
 
-When an edit does not merge easily, the agent asks the user one question through the question tool. The manual holds its words, and the agent copies them unchanged.
+When an edit does not merge easily, the agent asks the user one question through the question tool. The manual holds its words. The agent copies them unchanged.
 
 - **Header:** `Rusu upgrade`
 - **Question:** This project's copy of Rusu has local changes that conflict with the new version. How should the conflicts be resolved?
@@ -103,5 +103,5 @@ A finished upgrade writes the new version into the record. The commit that chang
 
 ## Open threads
 
-- What a project is told when a new version asks something of its own files.
-- The binary lays out the old version by the layout it knows. A version that moves a folder of the engine has no way to say so.
+- How an upgrade treats the runbook waits for an answer in [QUESTIONS.md](QUESTIONS.md).
+- What a project is told when a new version asks something of its own files waits for an answer in [QUESTIONS.md](QUESTIONS.md).

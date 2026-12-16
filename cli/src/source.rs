@@ -5,16 +5,8 @@ use crate::error::Error;
 use crate::version::Version;
 
 pub fn versions(source: &str) -> Result<Vec<Version>, Error> {
-    let output = Command::new("git")
-        .args(["ls-remote", "--tags", "--refs", "--", source])
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
-        .output()
-        .map_err(|cause| Error::Git(cause.to_string()))?;
-    if !output.status.success() {
-        return Err(Error::Git(String::from_utf8_lossy(&output.stderr).trim().to_string()));
-    }
-    let mut found = parse_tags(&String::from_utf8_lossy(&output.stdout));
+    let listing = output(command().args(["ls-remote", "--tags", "--refs", "--", source]))?;
+    let mut found = parse_tags(&listing);
     found.sort();
     Ok(found)
 }
@@ -24,52 +16,19 @@ pub fn newest(source: &str) -> Result<Version, Error> {
 }
 
 pub fn clone(source: &str, version: Version, into: &Path) -> Result<(), Error> {
-    let output = Command::new("git")
-        .args(["clone", "--quiet", "--depth", "1", "--config", "core.autocrlf=false", "--branch", &version.tag(), "--", source])
-        .arg(into)
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
-        .output()
-        .map_err(|cause| Error::Git(cause.to_string()))?;
-    if output.status.success() {
-        Ok(())
-    } else {
-        Err(Error::Git(String::from_utf8_lossy(&output.stderr).trim().to_string()))
-    }
+    clone_with(&["--depth", "1", "--branch", &version.tag()], source, into)
 }
 
 pub fn clone_whole(source: &str, into: &Path) -> Result<(), Error> {
-    let output = Command::new("git")
-        .args(["clone", "--quiet", "--no-checkout", "--config", "core.autocrlf=false", "--", source])
-        .arg(into)
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
-        .output()
-        .map_err(|cause| Error::Git(cause.to_string()))?;
-    if output.status.success() {
-        Ok(())
-    } else {
-        Err(Error::Git(String::from_utf8_lossy(&output.stderr).trim().to_string()))
-    }
+    clone_with(&["--no-checkout"], source, into)
 }
 
 pub fn enclosing_repository(folder: &Path) -> Result<Option<String>, Error> {
-    let output = Command::new("git")
-        .current_dir(folder)
-        .args(["rev-parse", "--absolute-git-dir"])
-        .env("LC_ALL", "C")
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
-        .output()
-        .map_err(|cause| Error::Git(cause.to_string()))?;
-    if output.status.success() {
-        return Ok(Some(String::from_utf8_lossy(&output.stdout).trim().to_string()));
+    match output(command().current_dir(folder).args(["rev-parse", "--absolute-git-dir"]).env("LC_ALL", "C")) {
+        Ok(repository) => Ok(Some(repository.trim().to_string())),
+        Err(Error::Git(cause)) if cause.contains("not a git repository") => Ok(None),
+        Err(error) => Err(error),
     }
-    let cause = String::from_utf8_lossy(&output.stderr).trim().to_string();
-    if cause.contains("not a git repository") {
-        return Ok(None);
-    }
-    Err(Error::Git(cause))
 }
 
 pub fn checkout(clone: &Path, version: Version) -> Result<(), Error> {
@@ -83,14 +42,21 @@ pub fn log(folder: &Path, range: &str, paths: &[String]) -> Result<String, Error
 }
 
 pub fn git(folder: &Path, args: &[&str]) -> Result<String, Error> {
-    let output = Command::new("git")
-        .current_dir(folder)
-        .args(["-c", "core.quotepath=false"])
-        .args(args)
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
-        .output()
-        .map_err(|cause| Error::Git(cause.to_string()))?;
+    output(command().current_dir(folder).args(["-c", "core.quotepath=false"]).args(args))
+}
+
+pub fn command() -> Command {
+    let mut command = Command::new("git");
+    command.env_remove("GIT_DIR").env_remove("GIT_WORK_TREE");
+    command
+}
+
+fn clone_with(options: &[&str], source: &str, into: &Path) -> Result<(), Error> {
+    output(command().args(["clone", "--quiet", "--config", "core.autocrlf=false"]).args(options).args(["--", source]).arg(into)).map(|_| ())
+}
+
+fn output(command: &mut Command) -> Result<String, Error> {
+    let output = command.output().map_err(|cause| Error::Git(cause.to_string()))?;
     if output.status.success() {
         Ok(String::from_utf8_lossy(&output.stdout).to_string())
     } else {

@@ -2,7 +2,7 @@
 
 ## What & why
 
-A project holds a copy of the engine, and the copy does not say which version it is or where it came from. So a project cannot tell whether a newer version exists, and an upgrade has no starting point to compare from.
+A project holds a copy of the engine. The copy carries neither its version nor the place it came from. So a project cannot tell whether a newer version exists. An upgrade then has no starting point to compare from.
 
 Producing a release belongs to [release.md](../cli/release.md).
 
@@ -21,20 +21,16 @@ A project records what it holds in `_rusu/rusu.toml`. The file has two lines, ea
 - **`source`** is the address of the Rusu repository, as git reads it. It is a local path or a URL.
 - **`version`** is the version the project took.
 
-A command finds the record by walking up from the current folder. A folder with no record above it is not a project. A line that breaks the format is refused with its line number. The record is written to a sibling temporary file and moved into place.
+A command finds the record by walking up from the current folder. A folder with no record above it is not a project. A line that breaks the format or holds another key is refused with its line number. An empty line is skipped. A record that lacks one of the two values is refused. A backslash or a quote inside a value stands behind a backslash. The record is written to a sibling temporary file and moved into place.
 
 ### The check
 
-`rusu upgrade --check` lists the tags of the source in one git call and takes the newest version among them. It prints one line. The line says the project is up to date, or it names the newer version beside the recorded one. The command writes nothing.
+`rusu upgrade --check` takes the newest version of the source, as [source.md](source.md) holds. It prints one line. The line says the project is up to date, or it names the newer version beside the recorded one. The command writes nothing.
 
 `--source <address>` checks another source than the recorded one.
 
-A source without a version tag is refused.
-
 When the binary is older than the version the project records, the check adds a line that says so and names `rusu self update`.
-
-The call to git drops `GIT_DIR` and `GIT_WORK_TREE` from the environment, because a git hook exports them.
 
 ## Open threads
 
-- Whether an upgrade may target a ref that is no version, such as a branch, and what the record then holds.
+- Whether an upgrade may target a ref that is no version waits for an answer in [QUESTIONS.md](QUESTIONS.md).

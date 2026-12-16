@@ -1,6 +1,5 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use crate::check;
@@ -240,7 +239,7 @@ fn differing(left: &Tree, right: &Tree) -> Vec<String> {
 
 fn diff(stage: &Path, to: &str) -> Result<String, Error> {
     std::fs::create_dir_all(stage.join(to)).map_err(|cause| files::io(stage, cause))?;
-    let output = Command::new("git")
+    let output = source::command()
         .current_dir(stage)
         .args([
             "-c",
@@ -254,8 +253,6 @@ fn diff(stage: &Path, to: &str) -> Result<String, Error> {
             "old",
             to,
         ])
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
         .output()
         .map_err(|cause| Error::Git(cause.to_string()))?;
     match output.status.code() {
