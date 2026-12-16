@@ -35,7 +35,7 @@ These hold for the design.
 - **Something is a project because the user says so.** The user has a handful of projects, and everything else is a one-off. So no test on size, steps or order makes something a project, and orchestration never starts one by itself. Something can be a project when nothing is built, such as moving to a different country.
 - **The user upgrades a one-off to a project with one button on the surface.** The one-off goes along as the first plan of the project.
 - **The instructions of orchestration define what a one-off and a project are, and not how one becomes the other.** An agent finds the way itself from what is true of each, as [HOW_TO_WRITE_INSTRUCTIONS.md](../../../../engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md) asks of any manual.
-- **Recurrence is a core part of orchestration,** held by [recurrence.md](recurrence.md).
+- **Scheduling is a core part of orchestration,** for what happens once and for what comes back. It is held by [scheduling.md](scheduling.md).
 - **Orchestration sorts what the user throws at it.** A thought that belongs to a project goes to that project, and any other becomes a one-off. The user never has to choose the place.
 - **`projects/` holds one small file for each managed project.** The file says where the project is, what it is about and how it stands. The project itself stands elsewhere, so it lies outside the folder an agent of orchestration works in. Orchestration writes the small file and only reads the project.
 - **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).

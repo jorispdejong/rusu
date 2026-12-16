@@ -18,13 +18,13 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 
 - [~] [orchestration.md](orchestration.md) -> Orchestration, one layer on top of several projects, through which the user reaches all of them
 - [~] [the-surface.md](the-surface.md) -> the surface, the part of Orchestration through which it and the user reach each other
-- [~] [recurrence.md](recurrence.md) -> recurrence, the part of Orchestration for everything that comes back
+- [~] [scheduling.md](scheduling.md) -> scheduling, the part of Orchestration for everything that happens at some time, once or again and again
 
 # Cursor
 
 The figures of [orchestration.md](orchestration.md) wait for the user's review.
 
-The kinds of recurrence in [recurrence.md](recurrence.md) wait for the user.
+The forms of scheduling in [scheduling.md](scheduling.md) wait for the user.
 
 # Open threads
 
