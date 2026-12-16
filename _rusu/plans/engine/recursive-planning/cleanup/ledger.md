@@ -2,7 +2,7 @@
 
 ## What & why
 
-A cleanup covers the tree over many runs, and each run starts cold. A run cannot tell a settled slice from an untouched one, or from one that changed after it was settled.
+A cleanup covers the tree over many runs. Each run starts cold. A run cannot tell a settled slice from an untouched one, or from one that changed after it was settled.
 
 What a slice is belongs to [the cleanup README](README.md).
 
@@ -10,7 +10,7 @@ What a slice is belongs to [the cleanup README](README.md).
 
 ### The record
 
-The ledger is `_rusu/plans/cleanup.json`. It is keyed by a folder's path inside the plan tree, and the root folder has the key `.`. Only `rusu cleanup mark` writes it.
+The ledger is `_rusu/plans/cleanup.json`. It is keyed by a folder's path inside the plan tree. The root folder has the key `.`. Only `rusu cleanup mark` writes it.
 
 An entry carries a verdict.
 
@@ -23,9 +23,9 @@ A slice with no entry reads as never cleaned. The ledger describes the current t
 
 A slice is in one of these states: never cleaned, stale, clean or deferred.
 
-`rusu cleanup status` prints how many slices are in each state, over the whole scan and per area. An area is a top-level folder of the plan tree, and the root folder's own slice belongs to no area. The areas with the most slices that are never cleaned or stale come first. `--verbose` also lists every slice under its area. `--under <folder>` limits the scan to one folder of the tree.
+`rusu cleanup status` prints how many slices are in each state, over the whole scan and per area. An area is a top-level folder of the plan tree. The root folder's own slice is counted on its own, outside every area. The areas with the most slices that are never cleaned or stale come first. `--verbose` also lists every slice under its area. `--under <folder>` limits the scan to one folder of the tree.
 
-`--pick` prints the work list of one area. The list holds the slices that are never cleaned or stale, in reverse order of their paths, so a child comes before its parent and the order is the same on every run. Over the whole tree it chooses the area with the most such slices, and the root folder's slice only when no area has one. With `--under`, the named folder is the area.
+`--pick` prints the work list of one area. The list holds the slices that are never cleaned or stale. They come in reverse order of their paths, so a child comes before its parent and every run gets the same order. Over the whole tree it chooses the area with the most such slices, and the root folder's slice only when no area has one. With `--under`, the named folder is the area.
 
 ### Marking
 
@@ -41,4 +41,4 @@ A mark says the slice is settled, so it is refused while one of these holds.
 
 `--defer` needs a note. `--undefer` lifts a deferral at the folder it was set on. `--reopen` withdraws a verdict, and the slice reads as never cleaned again.
 
-The ledger is written like the coverage files, and the command prints the commit lines for it.
+The ledger is written like the coverage files. The command prints the commit lines for it.

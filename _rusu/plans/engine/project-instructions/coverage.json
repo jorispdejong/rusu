@@ -8,10 +8,12 @@
   "project-setup.md": {
     "cli/src/setup.rs": "53832cc5856fdb0f583529177090b70824792b552266b616f6bbe8a87389250f",
     "setup/progress.md": "53832cc5856fdb0f583529177090b70824792b552266b616f6bbe8a87389250f",
-    "setup/set-up-project.md": "53832cc5856fdb0f583529177090b70824792b552266b616f6bbe8a87389250f",
-    "starter-files/PROJECT.md": "b57cc9898bd817283e77f77b9614f1f4e7011cb3d6d95458f66d785586bede28",
-    "starter-files/docs/SET_UP_THIS_PROJECT.md": "b57cc9898bd817283e77f77b9614f1f4e7011cb3d6d95458f66d785586bede28",
-    "starter-files/plans/MEMORY.md": "8e7c9089aff648ab510d92d5c1e8a6e951a0c844d3d54abd88631eedcf15700f",
-    "starter-files/plans/README.md": "8e7c9089aff648ab510d92d5c1e8a6e951a0c844d3d54abd88631eedcf15700f"
+    "setup/set-up-project.md": "53832cc5856fdb0f583529177090b70824792b552266b616f6bbe8a87389250f"
+  },
+  "starter-files.md": {
+    "starter-files/PROJECT.md": "bebec7bea54895b42c5ddc236bb5c48117ef9602fe37b813929fd214ffc0699f",
+    "starter-files/docs/SET_UP_THIS_PROJECT.md": "bebec7bea54895b42c5ddc236bb5c48117ef9602fe37b813929fd214ffc0699f",
+    "starter-files/plans/MEMORY.md": "bebec7bea54895b42c5ddc236bb5c48117ef9602fe37b813929fd214ffc0699f",
+    "starter-files/plans/README.md": "bebec7bea54895b42c5ddc236bb5c48117ef9602fe37b813929fd214ffc0699f"
   }
 }
