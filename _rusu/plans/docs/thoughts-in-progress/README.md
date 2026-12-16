@@ -18,6 +18,9 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 
 - [~] [orchestration.md](orchestration.md) -> Orchestration, one layer on top of several projects, through which the user reaches all of them
 - [~] [the-surface.md](the-surface.md) -> the surface, the part of Orchestration through which it and the user reach each other
+- [~] [your-turn.md](your-turn.md) -> the list of the surface with everything that needs the user
+- [~] [dashboard.md](dashboard.md) -> the part of the surface that shows how every project and one-off stands
+- [~] [ledger.md](ledger.md) -> the history behind the dashboard, with what happened in each project day by day
 - [~] [scheduling.md](scheduling.md) -> scheduling, the one calendar of Orchestration for everything that happens at some time, which agents and the user share
 - [x] [intuition.md](intuition.md) -> the forms that scheduling takes, such as by the calendar or since last time
 - [x] [data-model.md](data-model.md) -> the data model of scheduling, the one structure a calendar, an alarm, the surface and the agents all read
@@ -25,7 +28,7 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 
 # Cursor
 
-The figures of [orchestration.md](orchestration.md) wait for the user's review.
+The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
 
 The open threads of [scheduling.md](scheduling.md) and [how-agents-use-it.md](how-agents-use-it.md) are next, before scheduling is built.
 

@@ -33,6 +33,10 @@ import { SCHEDULING_AGENTS_FIGURES } from './pages/thoughts-in-progress/orchestr
 import { DATA_MODEL_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/data-model/figures';
 import { SCHEDULING_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/figures';
 import { INTUITION_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/intuition/figures';
+import { DASHBOARD_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/dashboard/figures';
+import { LEDGER_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/dashboard/ledger/figures';
+import { THE_SURFACE_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/figures';
+import { YOUR_TURN_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/your-turn/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -40,6 +44,7 @@ const HOLDS = '/for-humans/what-a-project-holds';
 const USING = '/for-humans/using-it';
 const MAINTAINING = '/for-humans/maintaining-it';
 const ADD_TO_PROJECT = '/for-humans/add-to-project';
+const THE_SURFACE = '/thoughts-in-progress/orchestration/the-surface';
 
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/for-humans': FOR_HUMANS_FIGURES,
@@ -74,6 +79,10 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/thoughts-in-progress/orchestration/scheduling/intuition': INTUITION_FIGURES,
   '/thoughts-in-progress/orchestration/scheduling/the-data-model': DATA_MODEL_FIGURES,
   '/thoughts-in-progress/orchestration/scheduling/how-agents-use-it': SCHEDULING_AGENTS_FIGURES,
+  [THE_SURFACE]: THE_SURFACE_FIGURES,
+  [`${THE_SURFACE}/your-turn`]: YOUR_TURN_FIGURES,
+  [`${THE_SURFACE}/dashboard`]: DASHBOARD_FIGURES,
+  [`${THE_SURFACE}/dashboard/ledger`]: LEDGER_FIGURES,
 };
 
 export function figuresOf(route: string): PageFigures | null {

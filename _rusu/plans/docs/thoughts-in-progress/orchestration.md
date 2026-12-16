@@ -66,7 +66,6 @@ These are the figures, in the order of the page.
 ## Open threads
 
 - What else an item can ask of the user beside a to-do, such as an answer to a question or a check of finished work, and whether the surface tells these apart.
-- Whether news that asks nothing of the user reaches the surface.
 - Whether the user can claim a to-do that an agent could do.
 - Whether to-dos get a structure, and which.
 - What a personal project without code holds in its plan folders.
