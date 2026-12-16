@@ -35,7 +35,7 @@ The manuals of recursive planning sit in `_rusu/docs/recursive-planning/`. The n
 
 # Cursor
 
-Inside [project-instructions/](project-instructions/README.md), the setup of a new project is next, with the prompt that leads it. [user-instructions.md](user-instructions.md) waits on one open thread. When an agent asks the user directly is an open thread of [recursive-planning/](recursive-planning/README.md).
+The `QUESTIONS.md` of [project-instructions/](project-instructions/README.md) and the one of [recursive-planning/](recursive-planning/README.md) wait for answers. Inside [project-instructions/](project-instructions/README.md), the open thread of the setup of a new project is next. [user-instructions.md](user-instructions.md) waits on one open thread. When an agent asks the user directly is an open thread of [recursive-planning/](recursive-planning/README.md).
 
 # Open threads
 

@@ -10,7 +10,11 @@ What one command does belongs to the plan of that command. How a command is name
 
 ### The modules
 
-The shared code sits beside the commands of the plan system, under `cli/src/plans/`, and the hook commands use it too. Each shared module holds one concern, such as git access, path resolution, JSON or the files of the plan tree. The history of a commit range is shared code of the detector alone, and [drift.md](drift.md) owns it.
+The shared code sits beside the commands of the plan system, under `cli/src/plans/`. Other commands of the binary use it too, such as the hook commands. Each shared module holds one concern, such as git access, path resolution, JSON or the files of the plan tree. The history of a commit range is shared code of the detector alone, and [drift.md](drift.md) owns it.
+
+### The plan tree
+
+The plan tree is `_rusu/plans/`, and it is the one root. Every command finds that root itself, so none takes it as an argument. A single root gives every agent the same starting file. An area that could be a root of its own is a child folder.
 
 ### Arguments
 
@@ -34,15 +38,15 @@ A file that is absent reads as an empty object. A file that is not JSON, or whos
 
 ### Writes
 
-`coverage.json` and `boundary.json` are written with line feeds on every platform, with sorted keys. Every file of the plan tree a command writes goes to a sibling temporary file first and is moved into place, so a crash leaves the old file whole. The temporary file carries the id of the process in its name, so two commands that write one file at once never share it.
+`coverage.json` and `boundary.json` are written with line feeds on every platform. The keys of `coverage.json` are sorted at both levels. `boundary.json` holds `include` before `exclude`, each a sorted list. Every file of the plan tree a command writes goes to a sibling temporary file first and is moved into place, so a crash leaves the old file whole. The temporary file carries the id of the process in its name, so two commands that write one file at once never share it.
 
-A command that writes a file prints the `git add` and `git commit` lines for it, because a file git has never seen cannot be committed by path alone.
+A command that writes a `coverage.json` or [the cleanup ledger](cleanup/ledger.md) prints the `git add` and `git commit` lines for it, because a file git has never seen cannot be committed by path alone.
 
 ### Git
 
-Git is called as a process. A machine without git gets the refusal `git is not installed or not on PATH`, and a folder outside every repository gets `not inside a git repository`.
+Git is called as a process. A machine without git gets the refusal `git is not installed or not on PATH`. A folder outside every repository gets `not inside a git repository`.
 
-Every call to git drops `GIT_DIR` and `GIT_WORK_TREE` from the environment. A hook exports them, and with them set git answers with the current directory as the repository root. So a command run from a hook reads the same repository as one run by hand.
+Every call to git drops `GIT_DIR` and `GIT_WORK_TREE` from the environment. A hook exports them. With them set, git takes the current directory as the repository root. So a command run from a hook reads the same repository as one run by hand.
 
 Paths are handed to git in chunks that stay inside the command length limit.
 

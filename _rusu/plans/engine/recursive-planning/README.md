@@ -12,11 +12,11 @@ Work is organized into plans, arranged as a tree. A plan is one concern. It spli
 
 A plan folder is entered through its `README.md`. The README states the problem and the solution of its concern, lists its children with a status marker each, and points at what is next. An agent reaches any plan by reading only READMEs on the way down.
 
-A plan is written in the timeless present. It states what the concern is, never what happened to it. So a plan carries no history, no dates and no status beyond its markers. A reader then trusts it on a cold read, with nothing to separate from what once was. History lives in git.
+A plan is written in the timeless present. It states what the concern is, never what happened to it. Its markers are its only status, and its history lives in git. A reader then trusts it on a cold read, with nothing to separate from what once was.
 
 A plan either describes code or is the work itself, such as research or a design. Both kinds follow every rule except how they are verified, so a concern moves from research to code without changing place. A plan that describes code is bound to its files in a `coverage.json`, with the commit at which the two last agreed. A later commit to one of those files puts the plan in the drift report, and an agent reconciles it. Code holds no comments and no docstrings, because the plan carries the intent.
 
-A plan folder has two further files. `MEMORY.md` holds what the next agent gets wrong without being told. `QUESTIONS.md` holds the decisions that are the user's, so an agent parks a question and the user answers when it suits them. A decision that is the user's then does not depend on the user being present, and the rest of the work goes on.
+A plan folder also holds `MEMORY.md` and `QUESTIONS.md`. `MEMORY.md` holds what the next agent gets wrong without being told. `QUESTIONS.md` holds the decisions that are the user's. An agent parks a question there, and the user answers when it suits them. Such a decision then waits for the user without holding up the work it does not block.
 
 The shape of the tree changes as the work reveals itself. Reshaping it is part of the work.
 
@@ -24,7 +24,7 @@ A cleanup run goes over the tree and its code slice by slice and marks what it s
 
 Every session enters and leaves the tree the same way. It reconciles any drift first, whoever caused it. It finds the plans of its request, and places a request that no plan holds. It leaves the tree true, with the plan folders updated, the work committed by named path and coverage stamped last. Several agents share one working tree, so a few rules on git hold in every project.
 
-`INSTRUCTIONS.md` in the manuals of the engine carries every rule of the system, and each linked manual adds the detail of one topic.
+`INSTRUCTIONS.md`, the agent manual of the engine, carries every rule of the system. Each linked manual adds the detail of one topic.
 
 # Plans
 
@@ -40,12 +40,12 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 
 # Cursor
 
-The open thread on when an agent asks the user directly is next.
+[QUESTIONS.md](QUESTIONS.md) waits for answers on [coverage.md](coverage.md). The open thread on when an agent asks the user directly is next.
 
 # Open threads
 
-- When an agent asks the user directly, and when it asks through `QUESTIONS.md`. No one rule covers every question an agent has. These are the places that bear on it.
-    - The agent manual sends every plan question to `QUESTIONS.md`, and gives "confirm", "ask" and "raise" that one meaning in every manual. A request that has no place in the tree is asked directly.
+- When an agent asks the user directly, and when it asks through `QUESTIONS.md`. Each of these places settles part of it.
+    - The manuals send every plan question to `QUESTIONS.md`, as [manuals.md](manuals.md) holds. Intake asks directly about a request with no place in the tree, as [entering-and-leaving.md](entering-and-leaving.md) holds.
     - The Conventions section of the project manual, `UPGRADE.md` and `cleanup/CODE.md` each ask the user directly, the first two through the question tool.
-    - A need without an answer in the [user instructions](../user-instructions.md) is asked directly. `QUESTIONS.md` is committed, and such an answer belongs to one user.
-    - A user is not always there to answer a direct question, such as in an unattended run or for a subagent. What an agent does then is part of this thread.
+    - A need without an answer in the [user instructions](../user-instructions.md) is asked directly. Such an answer belongs to one user, while `QUESTIONS.md` is committed for all of them.
+    - A user is not always there to answer a direct question, such as in an unattended run or for a subagent. `SET_UP_USER.md` has a subagent report a missing user setup to the agent that started it. What an agent does in the other cases is part of this thread.

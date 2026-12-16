@@ -10,7 +10,7 @@ The manuals of drift belong to [reconciling.md](reconciling.md), those of a clea
 
 ### One authority
 
-`INSTRUCTIONS.md` is the agent manual, and every session reads it. It carries every rule of the system. A linked manual adds the procedure, the format and the edge cases of one topic, and never introduces a rule the agent manual has not named. An agent follows a rule it has read, and it skips a linked manual whenever it judges that manual irrelevant. So an agent that reads only the agent manual is still safe.
+`INSTRUCTIONS.md` is the agent manual, and every session reads it. It carries every rule of the system. A linked manual adds the procedure, the format and the edge cases of one topic, and never introduces a rule the agent manual has not named. So an agent that reads only the agent manual is still safe.
 
 Where two manuals differ, the agent manual holds and the other is rewritten to match.
 
@@ -18,8 +18,8 @@ Where two manuals differ, the agent manual holds and the other is rewritten to m
 
 Each topic sits at one of these levels.
 
-- **In full,** when every plan needs it. These are what a plan is, the timeless present, the writing style, the README, the plan `.md` file, the comparison of open threads, memory and questions, the lifecycle, navigation, restructuring, and the start and the end of a session.
-- **A rule with a link,** when missing it causes silent or irreversible damage, or when its moment is a judgement the agent can fail to make. These are the memory file, the question channel, coverage, the split between code and plan, the drift report, git, and a plan that is the work itself.
+- **In full,** when every plan needs it. These are what a plan is, the timeless present, the writing style, the README, the plan `.md` file, the comparison of open threads, memory and questions, the lifecycle, navigation, restructuring, a plan that is the work itself, and the start and the end of a session.
+- **A rule with a link,** when missing it causes silent or irreversible damage, or when its moment is a judgement the agent can fail to make. These are the memory file, the question channel, coverage, the split between code and plan, the drift report and git.
 - **A link alone,** when the situation is rare and its moment is visible in the folder. These are a very large drift report, markers that disagree, a cleanup pass and the setup of a clone.
 
 ### The linked manuals
