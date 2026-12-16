@@ -158,7 +158,7 @@
   },
   "engine": {
     "verdict": "cleaned",
-    "at": "6331eb2055096451d18d7aeab3fca36fc76fc1a5203454941cefe8aa231b37df",
+    "at": "307dc31fac9cf5cc0b5a14688cf5433e2b3ffd6bd3b08715f651083e84fa23a8",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/MEMORY.md",
@@ -172,7 +172,7 @@
   },
   "engine/project-instructions": {
     "verdict": "cleaned",
-    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
+    "at": "307dc31fac9cf5cc0b5a14688cf5433e2b3ffd6bd3b08715f651083e84fa23a8",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/project-instructions/MEMORY.md",
@@ -195,7 +195,7 @@
   },
   "engine/recursive-planning": {
     "verdict": "cleaned",
-    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
+    "at": "307dc31fac9cf5cc0b5a14688cf5433e2b3ffd6bd3b08715f651083e84fa23a8",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/recursive-planning/MEMORY.md",
@@ -208,7 +208,6 @@
       "_rusu/plans/engine/recursive-planning/plan-search.md",
       "_rusu/plans/engine/recursive-planning/reconciling.md",
       "_rusu/plans/engine/recursive-planning/shared-code.md",
-      "cli/src/hooks/post-commit",
       "cli/src/plans/boundary.rs",
       "cli/src/plans/coverage_add.rs",
       "cli/src/plans/coverage_remove.rs",
@@ -223,7 +222,6 @@
       "cli/src/plans/paths.rs",
       "cli/src/plans/plan_md.rs",
       "cli/src/plans/tree.rs",
-      "cli/tests/hooks.rs",
       "cli/tests/plans_coverage.rs",
       "cli/tests/plans_drift.rs",
       "cli/tests/plans_find.rs",
@@ -245,7 +243,7 @@
   },
   "engine/recursive-planning/cleanup": {
     "verdict": "cleaned",
-    "at": "e97c773e8d8dd9252adf817b61a03d4cc60940fb3051576d7e84dba17fdbe4e3",
+    "at": "307dc31fac9cf5cc0b5a14688cf5433e2b3ffd6bd3b08715f651083e84fa23a8",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/recursive-planning/cleanup/MEMORY.md",
@@ -271,7 +269,7 @@
   },
   "engine/recursive-planning/git": {
     "verdict": "cleaned",
-    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
+    "at": "307dc31fac9cf5cc0b5a14688cf5433e2b3ffd6bd3b08715f651083e84fa23a8",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/recursive-planning/git/MEMORY.md",
@@ -290,7 +288,7 @@
   },
   "engine/self-maintenance": {
     "verdict": "cleaned",
-    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
+    "at": "307dc31fac9cf5cc0b5a14688cf5433e2b3ffd6bd3b08715f651083e84fa23a8",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/self-maintenance/MEMORY.md",
@@ -304,7 +302,7 @@
   },
   "engine/user-instructions": {
     "verdict": "cleaned",
-    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
+    "at": "307dc31fac9cf5cc0b5a14688cf5433e2b3ffd6bd3b08715f651083e84fa23a8",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/user-instructions/MEMORY.md",
