@@ -26,6 +26,10 @@ These hold for the design.
 - **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
 - **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
 - **Errands is the to-do list of orchestration itself,** for the one-off tasks that belong to no project. It is a part of orchestration and not a managed project, so orchestration writes in it. It has no `_rusu/` and no repository of its own.
+- **An idea that belongs to no project goes into `ideas/`,** one file per idea, such as a business idea. An errand is something to do and ends when it is done. An idea is something to find out and ends when the user decides.
+- **An idea is only researched and written about, and nothing is built in `ideas/`.** It becomes a Rusu project once something has to be built, and its file goes along as the first plan of that project.
+- **Orchestration sorts what the user throws at it.** The user never has to choose between an errand, an idea and a project.
+- **`projects/` holds one small file for each managed project.** The file says where the project is, what it is about and how it stands. The project itself stands elsewhere, so it lies outside the folder an agent of orchestration works in. Orchestration writes the small file and only reads the project.
 - **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).
 - **The surface asks the user only for what the user alone can do,** from every project and from errands. A to-do an agent can do never asks for the user, so a software project with many open to-dos does not clutter what does.
 - **The surface is only the channel between the user and orchestration.** Orchestration and the projects hold what is known, and the surface holds none of it as its own.
@@ -54,12 +58,12 @@ The first figure shows a software project with Rusu in it, a personal project an
 - What a personal project without code holds in its plan folders.
 - How orchestration keeps track of work it has delegated and that has not come back.
 - How far an agent goes on a thought of the user before it comes back.
-- Where a thought goes that the user does not want started yet.
+- Whether an idea can also end as an errand, and what then happens to its file.
 - How many agents work in one project at once.
 - What orchestration does with a software project that does not have Rusu yet.
 - How the folder of orchestration is laid out on the machine of the user. How it is structured in the repository of Rusu comes later.
 - What enforces that the folder of orchestration holds no other Rusu project, and whether the rule holds for every Rusu project.
 - When a project earns a remote, and what protects its files until then.
 - Whether agents reach the surface through commands, the way the `rusu` binary handles coverage and drift, and whether those commands belong to the surface itself. The user leans towards commands.
-- What orchestration remembers beside errands, its projects and recurring tasks.
+- What orchestration remembers beside errands, ideas, its projects and recurring tasks.
 - What wakes orchestration when the user answers on the surface, when an agent finishes or when a recurring task is due.
