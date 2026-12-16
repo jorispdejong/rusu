@@ -5,17 +5,17 @@
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/the-command-does-the-work.tsx": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
   },
   "hooks.md": {
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-hook.tsx": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-hook.tsx": "42a4189c0e4d47d3d08f3aac41fb4076b4ca472ded5e3480ae1db1a15bed7d60",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-scene.ts": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/figures.ts": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
   },
   "manuals.md": {
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/opened-when-needed.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/opened-when-needed.tsx": "42a4189c0e4d47d3d08f3aac41fb4076b4ca472ded5e3480ae1db1a15bed7d60"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/the-same-in-every-project.tsx": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds.tsx": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds.tsx": "42a4189c0e4d47d3d08f3aac41fb4076b4ca472ded5e3480ae1db1a15bed7d60"
   }
 }
