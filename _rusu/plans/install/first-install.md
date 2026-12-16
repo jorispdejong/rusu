@@ -41,7 +41,7 @@ A held file that already carries what Rusu needs is settled from the start.
 
 Any other held file keeps the install open. The command then prints the files to settle. For the hook it prints where the hook sits, because git can keep its hooks folder outside the project.
 
-Every install writes the folder `_rusu/.init/`. It carries the project from the install to the end of its setup, so one folder says where the project stands. Its own `.gitignore` ignores everything in it.
+Every install writes the folder `_rusu/.init/`. It carries the project from the install to the end of its setup, so one folder says where the project stands. Git does not ignore it, so every clone and worktree sees where the project stands. The user said "Just don't gitignore it."
 
 - `rusu/` holds what Rusu needs in each file to settle, at the file's own path. The hook there is the hook of Rusu without its marker.
 - `project/` holds a copy of what the project had in each.

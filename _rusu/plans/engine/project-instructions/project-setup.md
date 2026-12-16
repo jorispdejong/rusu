@@ -34,12 +34,12 @@ The agent verifies with the user what it intends to write before it writes it. T
 The user wanted the setup to show it is in progress "completely outside any of the files that are changed in _rusu", the way `_rusu/.upgrade/` shows an open upgrade, so that "we could mechanically check if the project was in the middle of a setup". The user asked to combine it with the folder of the install, so "the single folder (.init/) can be used to track where we are in the set up as well". So `_rusu/.init/` carries a project from the install to the end of its setup, as [first-install.md](../../install/first-install.md) holds. The setup is open while `_rusu/.init/progress.md` exists.
 
 - **The progress.** `progress.md` lists the parts of the setup under its heading `Parts`, each with a mark. `[ ]` has no answer from the user yet, `[~]` is picked and not written down, `[x]` is written down and `[-]` is skipped. The agent updates a mark the moment it changes, so a setup that stops halfway goes on from the list.
-- **The pointer.** While the setup is open, `AGENTS.md` holds one line above its title, `# This project runs on Rusu`. It says the setup is not done while `_rusu/.init/` exists, and sends the agent to run `rusu init` before any other work. Every session reads `AGENTS.md`, so the next agent learns of an unfinished setup without being told. An `AGENTS.md` that is a link, or that lacks the title, gets no pointer.
+- **The pointer.** While the setup is open, `AGENTS.md` holds one line above its title, `# This project runs on Rusu`. It says the setup is not done while `_rusu/.init/` exists, and sends the agent to run `rusu init` before any other work. The line is not softened. The user said "They need to tell their agent to ignore it to get around it, because the setup is important." Every session reads `AGENTS.md`, so the next agent learns of an unfinished setup without being told. An `AGENTS.md` that is a link, or that lacks the title, gets no pointer.
 - **Going on.** `rusu init` in a project whose setup is open places the pointer when it is missing, and prints the parts that are not done, with the path of the prompt. When every part is written down or skipped, it says to run `rusu init --finish`.
-- **The end.** `rusu init --finish` refuses while a part has no answer, and names each one. It also refuses a list without parts. Otherwise it removes the pointer, with the blank line after it, and the folder. The user asked that "the one line in AGENTS.md should somehow be removed when the init is done."
+- **The end.** Once every part is written down or skipped, the agent reads everything it wrote once more and checks it against what the user said. Then it runs `rusu init --finish`, and commits the result. The command refuses while a part has no answer, and names each one. It also refuses a list without parts. Otherwise it removes the pointer, with the blank line after it, and the folder. The user asked that "the one line in AGENTS.md should somehow be removed when the init is done."
 - **An upgrade waits.** `rusu upgrade` refuses while the setup is open, and says to run `rusu init`.
 
-Git ignores `_rusu/.init/`, so another clone or worktree does not see an open setup.
+Git does not ignore `_rusu/.init/`, so another clone or worktree sees an open setup once it is committed.
 
 ## Steps
 
@@ -50,7 +50,6 @@ Git ignores `_rusu/.init/`, so another clone or worktree does not see an open se
 
 ## Open threads
 
-- Setting a user up at the start. The first session of a user without user instructions goes through what the project needs from that user, so later work is not interrupted. The agent has to find every need the project states. The `USER.md` a project starts with links to this setup once it exists. A need met later without an answer belongs to [user-instructions.md](../user-instructions.md).
-- Another clone or worktree does not see an open setup, because git ignores `_rusu/.init/`. The user was told of this limit and has not answered it.
-- Whether what the setup writes is committed once it is written. Uncommitted answers do not reach another worktree or clone.
+- Setting a user up at the start. The user asked "how does a second user get onboarded? They won't have a USER.md, because it's gitignored." This is not designed yet. The first session of a user without user instructions goes through what the project needs from that user, so later work is not interrupted. The agent has to find every need the project states. The `USER.md` a project starts with links to this setup once it exists. A need met later without an answer belongs to [user-instructions.md](../user-instructions.md).
+- Whether what the setup writes is committed before the end. Uncommitted answers do not reach another worktree or clone.
 - Rules of the project's own that stand in `AGENTS.md` beside the text of Rusu belong in `PROJECT.md`, and the prompt does not move them.

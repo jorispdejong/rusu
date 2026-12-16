@@ -47,9 +47,9 @@ The figure stops before `rusu init --finish`, as the user asked. The prose says 
 
 ### Ready to work
 
-The user asked for "a new figure that starts from the end of the previous figure". The chat goes on below the messages of all the figures before, and "Set up project" stands with its three points. The chat says "Checking the whole setup", and `a7f2` reads the points, which each get a check. It runs `rusu init --finish`. The panel is `my-project` again, with all its files and the new plan among them, and the templates under the outline "yours". The row `.init/` stands in `_rusu/`, is struck as a dotted coral outline, and is gone. The chat says "Your project is ready", and `a7f2` stays at the name of the project.
+The user asked for "a new figure that starts from the end of the previous figure". The chat goes on below the messages of all the figures before, and "Set up project" stands with its three points. The chat says "Checking the whole setup", and `a7f2` reads the points, which each get a check. It runs `rusu init --finish`. The panel is `my-project` again, with all its files and the new plan among them, and the templates under the outline "yours". The row `.init/` stands in `_rusu/`, is struck as a dotted coral outline, and is gone. `a7f2` walks to the name of the project, and the chat says "Committing the project" while the panel flashes. The chat then says "Your project is ready", and `a7f2` stays there.
 
-The prose says that the agent checks the whole setup and then runs `rusu init --finish`, which removes `_rusu/.init/` and the line in `AGENTS.md`. It says the command refuses while a part has no answer.
+The prose says that the agent checks the whole setup and then runs `rusu init --finish`, which removes `_rusu/.init/` and the line in `AGENTS.md`. It says the command refuses while a part has no answer, and that the agent then commits the project.
 
 All four figures take their earlier messages and the files of the project from shared lists, so a later figure shows exactly what the one before it left.
 
