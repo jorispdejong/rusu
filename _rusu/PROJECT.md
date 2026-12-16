@@ -29,17 +29,19 @@ A plan with a `TBD` Approach starts with context gathering, research, brainstorm
 
 ## Edit the engine under `engine/`, never its installed copy
 
-`_rusu/docs/` and the entry files at the repository root are an installed copy of `engine/`. An install replaces them, so an edit made there is lost. A fix to `_rusu/docs/SELF_MAINTENANCE.md` is made in `engine/docs/SELF_MAINTENANCE.md`, also when it is one word.
+`_rusu/docs/` and the entry files at the repository root are an installed copy of `engine/`, taken from the release that `_rusu/rusu.toml` records. An upgrade overwrites them, so an edit made there is lost. A fix to `_rusu/docs/SELF_MAINTENANCE.md` is made in `engine/docs/SELF_MAINTENANCE.md`, also when it is one word.
 
-The one exception is the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md`. It belongs to this project and has no source in `engine/`, so it is edited in place, and an install keeps it.
+The one exception is the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md`. It belongs to this project and has no source in `engine/`, so it is edited in place, and an upgrade leaves it alone.
 
-The engine is installed only when the user asks for it.
+A change in `engine/` or `cli/` reaches the agents of this repository only through a release and an upgrade. This repository upgrades only when the user asks for it. Each step of an upgrade needs the one before it, so they run in this order, once the release is published: `rusu self update`, then `rusu upgrade`, then `rusu hooks install`.
+
+The `rusu` command on the path is a release. A build of the source reports the version `0.0.0`, and `rusu upgrade` refuses to run from it. So a build made while working on `cli/` is run by its path under `cli/target/` and never installed over the release.
 
 ## Git
 
 Work is committed on `main` directly. The remote is `origin`, at `https://github.com/jorispdejong/rusu`. `main` is pushed when a session ends, after the coverage stamp.
 
-A release is a version tag, pushed to `origin`. Pushing one publishes binaries.
+A release is a version tag, pushed to `origin`. Pushing one publishes binaries. A version tag is pushed only on a commit whose check workflow on GitHub passed, because a number is spent the moment its tag is pushed.
 
 Every release gets a new version number, and a published number is never used again. So a published tag is never deleted or made again on another commit. An upgrade compares version numbers and nothing else, and a project that holds a reused number reads as up to date.
 
