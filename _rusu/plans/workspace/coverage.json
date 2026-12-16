@@ -10,6 +10,21 @@
     "packages/ui/src/scene/scene.ts": "25e0665d37cd3310705fed2425140b37b56bce9c458ddebdc73d8ab75fd6befe",
     "packages/ui/src/scene/use-scene.ts": "25e0665d37cd3310705fed2425140b37b56bce9c458ddebdc73d8ab75fd6befe"
   },
+  "not-found.md": {
+    "apps/docs/src/app/not-found.tsx": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "apps/website/src/app/missing/route.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/formations.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/lost-control.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/lost-page.tsx": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/lost-scene.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/missing-page.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/paint-lost.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/search.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/stage.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/swarm.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/tests/not-found/formations.test.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/tests/not-found/search.test.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda"
+  },
   "setup.md": {
     ".editorconfig": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     ".prettierignore": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
@@ -28,7 +43,7 @@
   },
   "ui.md": {
     "packages/ui/eslint.config.mjs": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
-    "packages/ui/package.json": "bb9a3c8be5491a0ca3406990669d74b3d19e23e81855c1188da435f9fd3bf7ab",
+    "packages/ui/package.json": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
     "packages/ui/src/class-names.ts": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "packages/ui/src/external-link.tsx": "2178db305a9b74ad677705d2ee91d781621dc6a75ef7346b3452d27b53fe7100",
     "packages/ui/src/fonts.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
@@ -49,7 +64,8 @@
   },
   "utils.md": {
     "packages/utils/eslint.config.mjs": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
-    "packages/utils/package.json": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
+    "packages/utils/package.json": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/utils/src/agent-requests.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
     "packages/utils/src/install.ts": "bb9a3c8be5491a0ca3406990669d74b3d19e23e81855c1188da435f9fd3bf7ab",
     "packages/utils/src/site-links.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
     "packages/utils/tsconfig.json": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e"
