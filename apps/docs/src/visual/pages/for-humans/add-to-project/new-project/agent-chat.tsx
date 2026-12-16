@@ -10,9 +10,10 @@ import type { Point } from '@/figure/look/point';
 import { monoWidth, textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
+import { stepsFrom } from '@/figure/player/step-sequence';
 import type { Box } from '@/visual/pages/for-humans/parts';
 
-import { ScrolledUp } from './scrolled-up';
+import { Scrolled } from './scrolled';
 
 export type ChatEntry =
   | { kind: 'user'; lines: string[]; step: number }
@@ -24,6 +25,7 @@ export type ChatLayout = { box: Box; gap: number; earlierRoom?: number };
 
 const CHAT_NAME = 'chat with your agent';
 const HEAD = 54;
+const FOOT = 12;
 const INSET = 18;
 const TEXT_SIZE = 14.5;
 const LEADING = 21;
@@ -179,40 +181,37 @@ const Entry = ({ entry, box, isEarlier = false }: { entry: ChatEntry; box: Box; 
   return <CommandLine box={box} verb={entry.verb} name={entry.name} step={step} />;
 };
 
+const shiftsOf = (layout: ChatLayout, entries: ChatEntry[], earlier: ChatEntry[]): number[] => {
+  const { box, gap, earlierRoom = 0 } = layout;
+  const opened = Math.min(heightOf(earlier, gap), box.height - HEAD) - earlierRoom;
+  const bottoms = entries.map((entry, index) => {
+    const { y, height } = chatEntryBox(layout, entries, index);
+    return { step: entry.step, bottom: y + height };
+  });
+
+  return stepsFrom(1, entries.at(-1)?.step ?? 1).map(step => {
+    const lowest = Math.max(0, ...bottoms.filter(entry => entry.step <= step).map(({ bottom }) => bottom));
+    if (lowest === 0) return opened;
+    return Math.min(0, box.y + box.height - FOOT - lowest);
+  });
+};
+
 interface AgentChatProps {
   layout: ChatLayout;
   entries: ChatEntry[];
+  earlier?: ChatEntry[];
 }
 
-export const AgentChat = ({ layout, entries }: AgentChatProps) => (
-  <>
-    <Place {...layout.box} name={CHAT_NAME} delay={100} steps={[1]} />
-    {entries.map((entry, index) => (
-      <Part key={index} steps={[entry.step]}>
-        <Entry entry={entry} box={chatEntryBox(layout, entries, index)} />
-      </Part>
-    ))}
-  </>
-);
-
-interface EarlierChatProps {
-  layout: ChatLayout & { earlierRoom: number };
-  entries: ChatEntry[];
-  scrollsAt: number;
-}
-
-export const EarlierChat = ({ layout, entries, scrollsAt }: EarlierChatProps) => {
+export const AgentChat = ({ layout, entries, earlier = [] }: AgentChatProps) => {
   const maskId = useId();
   const fadeId = useId();
-  const { box, gap, earlierRoom } = layout;
+  const { box, gap, earlierRoom = 0 } = layout;
   const top = box.y + FADE_TOP;
-  const height = heightOf(entries, gap);
-  const hidden = height - earlierRoom;
-  const shownFirst = Math.min(height, box.height - HEAD);
-  const scrolled = { box: { ...box, y: box.y - hidden }, gap };
+  const past = { box: { ...box, y: box.y + earlierRoom - heightOf(earlier, gap) }, gap };
 
   return (
-    <Part steps={[1]}>
+    <>
+      <Place {...box} name={CHAT_NAME} delay={100} steps={[1]} />
       <defs>
         <linearGradient id={fadeId} gradientUnits='userSpaceOnUse' x1='0' x2='0' y1={top} y2={top + FADE_HEIGHT}>
           <stop offset='0' stopColor='white' stopOpacity='0' />
@@ -222,13 +221,22 @@ export const EarlierChat = ({ layout, entries, scrollsAt }: EarlierChatProps) =>
           <rect x={box.x} y={top} width={box.width} height={box.height - FADE_TOP} fill={`url(#${fadeId})`} />
         </mask>
       </defs>
-      <g mask={`url(#${maskId})`} className={FADE} style={at(100)}>
-        <ScrolledUp from={scrollsAt} distance={shownFirst - earlierRoom}>
+      <g mask={`url(#${maskId})`}>
+        <Scrolled shifts={shiftsOf(layout, entries, earlier)}>
+          <Part steps={[1]}>
+            <g className={FADE} style={at(100)}>
+              {earlier.map((entry, index) => (
+                <Entry key={index} entry={entry} box={chatEntryBox(past, earlier, index)} isEarlier />
+              ))}
+            </g>
+          </Part>
           {entries.map((entry, index) => (
-            <Entry key={index} entry={entry} box={chatEntryBox(scrolled, entries, index)} isEarlier />
+            <Part key={index} steps={[entry.step]}>
+              <Entry entry={entry} box={chatEntryBox(layout, entries, index)} />
+            </Part>
           ))}
-        </ScrolledUp>
+        </Scrolled>
       </g>
-    </Part>
+    </>
   );
 };

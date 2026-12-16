@@ -19,7 +19,7 @@ import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Box, type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
-import { AgentChat, type ChatLayout, EarlierChat, besideEntry, chatEntryBox } from './agent-chat';
+import { AgentChat, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
 import { FIRST_MESSAGE } from './first-message';
 import { CONFLICT_STEP, COPY_STEP, FINISH_STEP, PLACING_CHAT, PROJECT_STEP, SETTLE_STEP } from './placing-chat';
 import {
@@ -39,7 +39,7 @@ type PlacedFile = { name: string; owner: 'engine' | 'project' | 'user'; row: Row
 type Layout = {
   width: number;
   height: number;
-  chat: ChatLayout & { earlierRoom: number };
+  chat: ChatLayout;
   files: FilesLayout;
   install: { outline: Box; rows: Row[] };
   agent: { atInstall: Point; atExisting: Point; atTemplates: Point };
@@ -221,8 +221,7 @@ const drawingOf = (layout: Layout) => {
     <>
       <Pool cx={layout.chat.box.x + 150} cy={layout.chat.box.y + 160} r={210} colour='mint' />
       <Pool cx={layout.files.project.x + 280} cy={layout.files.project.y + 200} r={270} colour='cyan' />
-      <AgentChat layout={layout.chat} entries={PLACING_CHAT} />
-      <EarlierChat layout={layout.chat} entries={FIRST_MESSAGE} scrollsAt={COPY_STEP} />
+      <AgentChat layout={layout.chat} entries={PLACING_CHAT} earlier={FIRST_MESSAGE} />
       <Place {...layout.files.project} name={PROJECT} delay={100} steps={[PROJECT_STEP]} />
       <Block {...layout.files.existing} name={EXISTING} owner='project' delay={400} steps={[PROJECT_STEP]} />
       <FolderCard {...layout.files.rusu} name={RUSU} delay={500} steps={[COPY_STEP]} />

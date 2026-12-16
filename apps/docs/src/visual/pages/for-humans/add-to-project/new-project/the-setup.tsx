@@ -15,7 +15,7 @@ import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
-import { AgentChat, type ChatEntry, type ChatLayout, EarlierChat, besideEntry, chatEntryBox } from './agent-chat';
+import { AgentChat, type ChatEntry, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
 import { Carried } from './carried';
 import { FIRST_MESSAGE } from './first-message';
 import { PLACING_CHAT } from './placing-chat';
@@ -31,44 +31,64 @@ import {
   TEMPLATES,
   WIDE_FILES,
 } from './project-files';
+import { PLACED_STEP, READ_STEP, SETUP_CHAT, SETUP_STEP } from './setup-chat';
+import { SetupSteps, type SetupStepsLayout, TALL_SETUP_STEPS, WIDE_SETUP_STEPS } from './setup-steps';
 
 type Layout = {
   width: number;
   height: number;
-  chat: ChatLayout & { earlierRoom: number };
+  chat: ChatLayout;
   files: FilesLayout;
   prompt: Row;
   atPrompt: Point;
   label: Point;
+  steps: SetupStepsLayout;
 };
 
 const LABEL =
-  'The setup. The chat with agent a7f2 goes on from the moment every file is in place, scrolled down. On the right is the project with all its files: the files of Rusu, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md, which are still blank. a7f2 reads the prompt set-up-project.md from _rusu/prompts/, and carries it to the top. There it becomes the label Set up project, and the files of the project fade out, so only the setup is left.';
+  'The setup. The chat with agent a7f2 goes on from the moment every file is in place, scrolled down. On the right is the project with all its files: the files of Rusu, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md, which are still blank. a7f2 reads the prompt set-up-project.md from _rusu/prompts/, and carries it to the top. There it becomes the label Set up project, and the files of the project fade out, so only the setup is left. The steps of the setup appear under the label one by one. a7f2 first reads the manuals and the blank files it needs. It asks what the project is, and the user says: a shop for handmade ceramics. a7f2 shows how it would write that down, the user agrees, and it goes into plans/README.md and PROJECT.md. Then it offers the rest in one question: the stack, the way of working, the user and the first plan. The user picks the stack and the first plan, which they know already, and the others are skipped. a7f2 writes down what was picked, and the project is set up.';
 
-const SUMMARY =
-  'every file is there, and the agent reads the prompt that leads the setup, which takes the place of the project';
+const SUMMARY = 'the agent gets to know the project, and writes down what the user knows already';
 
 const STEPS: FigureStep[] = [
   { text: 'every file is in the project, and the templates are blank' },
   { agent: 'a7f2', text: 'reads the prompt set-up-project.md' },
   { agent: 'a7f2', text: 'starts the setup of the project' },
+  { agent: 'a7f2', text: 'reads the manuals and the blank files it needs' },
+  { agent: 'a7f2', text: 'asks what the project is' },
+  { text: 'the user says it in one sentence' },
+  { agent: 'a7f2', text: 'shows the user how it would write that down' },
+  { agent: 'a7f2', text: 'writes it in plans/README.md and PROJECT.md, once the user agrees' },
+  { agent: 'a7f2', text: 'offers the rest, which is optional, in one question' },
+  { text: 'the user picks what they know already, and skips the rest' },
+  { agent: 'a7f2', text: 'writes down what was picked, and the project is set up' },
 ];
-
-const PLACED_STEP = 1;
-const READ_STEP = 2;
-const SETUP_STEP = 3;
 
 const PROMPT = 'set-up-project.md';
 const SETUP = 'Set up project';
 
 const EARLIER: ChatEntry[] = [...FIRST_MESSAGE, ...PLACING_CHAT];
-const CHAT: ChatEntry[] = [{ kind: 'command', verb: 'Reading', name: PROMPT, step: READ_STEP }];
 const READ_ENTRY = 0;
 
 const AGENT = 'agent';
 const AT_PROMPT = 0;
 const AT_LABEL = 1;
-const STEP_STOPS = [ABSENT, AT_PROMPT, AT_LABEL];
+const AT_MANUALS = 2;
+const AT_PROJECT = 3;
+const AT_OPTIONS = 4;
+const STEP_STOPS = [
+  ABSENT,
+  AT_PROMPT,
+  AT_LABEL,
+  AT_MANUALS,
+  AT_MANUALS,
+  AT_MANUALS,
+  AT_PROJECT,
+  AT_PROJECT,
+  AT_OPTIONS,
+  AT_OPTIONS,
+  AT_OPTIONS,
+];
 
 const WIDE: Layout = {
   width: 940,
@@ -89,6 +109,7 @@ const WIDE: Layout = {
   prompt: { x: 568, y: 366, width: 220 },
   atPrompt: { x: 812, y: 384 },
   label: { x: 386, y: 24 },
+  steps: WIDE_SETUP_STEPS,
 };
 
 const TALL: Layout = {
@@ -103,6 +124,7 @@ const TALL: Layout = {
   prompt: { x: 48, y: 1058, width: 214 },
   atPrompt: { x: 286, y: 1076 },
   label: { x: 22, y: 432 },
+  steps: TALL_SETUP_STEPS,
 };
 
 const carryOf = ({ prompt, label }: Layout): Point => ({ x: label.x - prompt.x, y: label.y - prompt.y });
@@ -114,10 +136,13 @@ const agentRoute = (layout: Layout): Route => {
   const atLabel = { x: atPrompt.x + carry.x, y: atPrompt.y + carry.y };
 
   return {
-    from: besideEntry(chatEntryBox(layout.chat, CHAT, READ_ENTRY)),
+    from: besideEntry(chatEntryBox(layout.chat, SETUP_CHAT, READ_ENTRY)),
     legs: [
       { to: atPrompt, tag: 'right' },
       { to: atLabel, via: halfway, tag: 'right' },
+      { to: layout.steps.manuals.agent, tag: 'right' },
+      { to: layout.steps.project.agent, tag: 'right' },
+      { to: layout.steps.options.agent, tag: 'right' },
     ],
   };
 };
@@ -159,14 +184,19 @@ const drawingOf = (layout: Layout) => (
   <>
     <Pool cx={layout.chat.box.x + 150} cy={layout.chat.box.y + 160} r={210} colour='mint' />
     <Pool cx={layout.files.project.x + 280} cy={layout.files.project.y + 200} r={270} colour='cyan' />
-    <AgentChat layout={layout.chat} entries={CHAT} />
-    <EarlierChat layout={layout.chat} entries={EARLIER} scrollsAt={READ_STEP} />
+    <AgentChat layout={layout.chat} entries={SETUP_CHAT} earlier={EARLIER} />
     <Place {...layout.files.project} delay={100} steps={[PLACED_STEP]} />
     <PlacedFiles layout={layout.files} />
     <Prompt layout={layout} />
     <Part steps={[SETUP_STEP]}>
       <PlaceName {...layout.files.project} name={SETUP} />
     </Part>
+    <SetupSteps layout={layout.steps} />
+    <OnArrival actor={AGENT} stop={AT_MANUALS}>
+      {layout.steps.manuals.rows.map((row, index) => (
+        <ReadSweep key={index} {...blockBox(row)} corner={BLOCK_CORNER} delay={300 + index * 200} />
+      ))}
+    </OnArrival>
     <Actor id={AGENT} route={agentRoute(layout)} stepStops={STEP_STOPS} rest='stay' names={['a7f2']} />
   </>
 );
