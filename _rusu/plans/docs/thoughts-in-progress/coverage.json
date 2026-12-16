@@ -18,6 +18,14 @@
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/woken-up.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0",
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agents/you-say-something.tsx": "d3f6ce14cc8aa2d38c66da16753dea564248a89de9076d721751e38ea90a19a0"
   },
+  "intuition.md": {
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/intuition/figures.ts": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/intuition/one-inside-another.tsx": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/intuition/six-ways.tsx": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/intuition/when-it-can-be-done.tsx": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/intuition/when-it-is-missed.tsx": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/intuition/when-you-are-late.tsx": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06"
+  },
   "orchestration.md": {
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/agents-do-the-work.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/becomes-a-project.tsx": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731",
@@ -31,15 +39,14 @@
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/what-needs-you-layout.ts": "ce088013ec5434a8dfdd9fb9867fecedd988c6f9235f2aa9d79d61dac45ff731"
   },
   "scheduling.md": {
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/figures.ts": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/agent-card.tsx": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/figures.ts": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout.ts": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/lane.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/one-inside-another.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/one-calendar.tsx": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
     "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/scheduling.css": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/six-ways.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/when-it-can-be-done.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/when-it-is-missed.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0",
-    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/when-you-are-late.tsx": "fa38b8e3c5c6e7b81b62cbb99dc217fc7badb1179ee8ec8a757a7a7a2a0ae9a0"
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/week.ts": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06",
+    "apps/docs/src/visual/pages/thoughts-in-progress/orchestration/scheduling/who-reminds-you.tsx": "9902b382dea214e94e2fcb64af4acb09b4497e119bb21fdd873dd0ee4fa06e06"
   }
 }
