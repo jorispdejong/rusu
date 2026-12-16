@@ -28,13 +28,13 @@ A link or a path inside the engine is written for the installed position. So a l
 
 - [x] [entry-files.md](entry-files.md) -> the entry file, its import and the setting that put an agent into the system
 - [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
-- [~] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
+- [x] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
 - [x] [self-maintenance/](self-maintenance/README.md) -> how the instructions of a project stay true, and the manual on writing an instruction
-- [~] [user-instructions/](user-instructions/README.md) -> what holds for one user only, kept out of git, and how each user is set up
+- [x] [user-instructions/](user-instructions/README.md) -> what holds for one user only, kept out of git, and how each user is set up
 
 # Cursor
 
-Inside [project-instructions/](project-instructions/README.md), the open thread of the setup of a new project is next. Inside [user-instructions/](user-instructions/README.md), one open thread waits. When an agent asks the user directly is an open thread of [recursive-planning/](recursive-planning/README.md).
+No cursor yet.
 
 # Open threads
 
