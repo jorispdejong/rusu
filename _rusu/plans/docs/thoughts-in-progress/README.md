@@ -16,12 +16,12 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 
 # Plans
 
-- [~] [the-surface.md](the-surface.md) -> The Surface, one place for every agent to reach the user, and for the user to reach every project
 - [~] [orchestration.md](orchestration.md) -> Orchestration, one layer on top of several projects, through which the user reaches all of them
+- [~] [the-surface.md](the-surface.md) -> the surface, the part of Orchestration through which it and the user reach each other
 
 # Cursor
 
-The first figure of [orchestration.md](orchestration.md) waits for the user's review, and the next one follows from it. The two figures of [the-surface.md](the-surface.md) wait for the user's review.
+The storyline of the figures in [orchestration.md](orchestration.md) waits for the user.
 
 # Open threads
 

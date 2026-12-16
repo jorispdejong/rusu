@@ -11,14 +11,8 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
-import {
-  type Box,
-  type Reach,
-  type Row,
-  USER_LABEL,
-  routeInto,
-  rowIn,
-} from '@/visual/pages/thoughts-in-progress/parts';
+
+import { type Box, type Reach, type Row, USER_LABEL, routeInto, rowIn } from './parts';
 
 const LABEL =
   'One place on top of your projects. Three projects stand side by side: shop, a software project with Rusu in it, move abroad, a personal project, and errands, for one-off tasks. Each has to-dos. An agent can fix the export in shop and compare areas in move abroad. Only the user can sign the contract in shop, book an advisor in move abroad, and renew the passport in errands. Then orchestration appears above all three, with the surface on top of it. The three to-dos that only the user can do rise to the surface, and those of the agents stay in their projects. The user books the advisor and says when the appointment is: Tuesday 10:00. That goes into move abroad, where the to-do is done, and the item leaves the surface.';

@@ -242,17 +242,17 @@ describe('the parts of the docs', () => {
     const tree = buildTree([
       ...PARTED_FILES,
       { path: '90-thoughts-in-progress/index.md', source: '# Thoughts in progress\n' },
-      { path: '90-thoughts-in-progress/01-the-surface.md', source: '# The Surface\n' },
+      { path: '90-thoughts-in-progress/01-orchestration.md', source: '# Orchestration\n' },
     ]);
     const top = tree.byRoute.get('/thoughts-in-progress');
     if (!top) throw new Error('missing page');
 
-    expect(tree.byRoute.get('/thoughts-in-progress/the-surface')?.part).toBe('thoughts-in-progress');
+    expect(tree.byRoute.get('/thoughts-in-progress/orchestration')?.part).toBe('thoughts-in-progress');
     expect(outlinesOf(tree)['thoughts-in-progress']).toEqual([
       { title: 'Thoughts in progress', route: '/thoughts-in-progress', children: [] },
-      { title: 'The Surface', route: '/thoughts-in-progress/the-surface', children: [] },
+      { title: 'Orchestration', route: '/thoughts-in-progress/orchestration', children: [] },
     ]);
-    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/thoughts-in-progress/the-surface']);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/thoughts-in-progress/orchestration']);
   });
 
   test('outlines no pages for humans while the docs hold no page at /for-humans', () => {

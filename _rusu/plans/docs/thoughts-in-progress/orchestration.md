@@ -10,7 +10,7 @@ How one project works is held by [for-humans/](../for-humans/README.md). The pla
 
 ## Approach
 
-The design is the page at `/thoughts-in-progress/orchestration`, from `apps/docs/content/90-thoughts-in-progress/02-orchestration.md`. The page says of itself that nothing of it is built. Its figures hide their narrated line. What holds for every design is held by the [README](README.md) of its folder.
+The design is the page at `/thoughts-in-progress/orchestration`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration.md`. The page says of itself that nothing of it is built. Its figures hide their narrated line. What holds for every design is held by the [README](README.md) of its folder.
 
 The page starts from the very basics, which is why a user might want something on top of several projects. The mechanics come after the idea stands. The user steers in small steps after seeing each result, so a figure is built and shown before the next one is shaped.
 
