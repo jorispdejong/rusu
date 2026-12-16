@@ -1,6 +1,6 @@
 # How agents use it
 
-Four moments in which an agent needs your schedule. This page is a design in progress, and nothing of it is built.
+Four moments in which an agent needs your schedule, and how many agents share it. This page is a design in progress, and nothing of it is built.
 
 ## You say something
 
@@ -13,5 +13,9 @@ The agent always reads back what it understood, so a mistake shows at once.
 What is not done stays open. When it keeps failing, it comes to you.
 
 ## An agent comes back later
+
+## Many agents, one schedule
+
+Changes go in one after another. An agent that comes second hears what changed, and looks again.
 
 ## Whose idea was it
