@@ -3,11 +3,11 @@
     "cli/src/plans/cleanup.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/cleanup_mark.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/cleanup_status.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/plans_cleanup.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
+    "cli/tests/plans_cleanup.rs": "f26b3ddc367079197bc18f234d121f286cd416b1556c4d5dd02e743d1b1f1799"
   },
   "lint.md": {
-    "cli/src/plans/doc_lint.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/plans_cleanup.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
+    "cli/src/plans/doc_lint.rs": "f26b3ddc367079197bc18f234d121f286cd416b1556c4d5dd02e743d1b1f1799",
+    "cli/tests/plans_cleanup.rs": "f26b3ddc367079197bc18f234d121f286cd416b1556c4d5dd02e743d1b1f1799"
   },
   "passes.md": {
     "engine/docs/recursive-planning/cleanup/CODE.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
