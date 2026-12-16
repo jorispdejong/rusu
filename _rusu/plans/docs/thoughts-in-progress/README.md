@@ -27,7 +27,7 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 
 The figures of [orchestration.md](orchestration.md) wait for the user's review.
 
-The figures of [scheduling.md](scheduling.md) wait for the user's review.
+The open threads of [scheduling.md](scheduling.md) and [how-agents-use-it.md](how-agents-use-it.md) are next, before scheduling is built.
 
 # Open threads
 

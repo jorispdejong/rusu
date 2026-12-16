@@ -17,7 +17,7 @@ This holds for the design.
 - **Agents reach it through MCP, and how they use it is designed before anything is built on it.** It is held by [how-agents-use-it.md](how-agents-use-it.md). A calendar comes after that.
 
 - **There is one calendar for everything,** for the user and for every agent in every project and one-off. Agents and the user share the understanding that everything goes in it, so nobody keeps a list of their own.
-- **The calendar stands on the data model, which is kept in a database.** The user named "something like Supabase". A database also makes changes go in one after another, as [how-agents-use-it.md](how-agents-use-it.md) asks.
+- **The calendar stands on the data model, which is kept in a database.** The database is Supabase, and it runs on the machine of the user "for now". So the calendar of the user stays on that machine, and nothing reads it while the machine sleeps. A database also makes changes go in one after another, as [how-agents-use-it.md](how-agents-use-it.md) asks.
 - **The user sees and changes it on the surface.** The surface shows the same calendar, and what the user changes goes into it. The surface is held by [the-surface.md](the-surface.md).
 - **Separate agents remind the user.** They run at set times, such as every morning or every few hours, read the calendar and bring what matters to the surface.
 
@@ -32,11 +32,13 @@ The figures of the page are these, in its order.
 - [x] Design the data structure, held by [data-model.md](data-model.md).
 - [~] Design how agents use it, held by [how-agents-use-it.md](how-agents-use-it.md).
 - [x] Draw the idea as a whole on the page.
-- [ ] The user reviews the figures.
-- [ ] Choose the database and where it runs.
+- [x] The user reviews the figures.
+- [x] Choose the database and where it runs.
+- [ ] Settle the open threads, here and in [how-agents-use-it.md](how-agents-use-it.md).
 
 ## Open threads
 
-- Whether the database runs on the machine of the user or outside it, such as at Supabase. On the machine nothing leaves it and no login is needed, but nothing reminds the user while the machine sleeps. Outside it, the calendar is reachable at any time, and it needs a login and holds private things of the user elsewhere.
 - What starts the agents that read the calendar, such as a clock on the machine of the user or something like OpenClaw.
 - How the user is reminded at an exact minute, which an agent that runs every few hours misses.
+- Whether appointments in another calendar of the user, such as Google Calendar, come into this one. An agent that does not see them takes a day to be free when it is not.
+- How the calendar and the work it refers to stay in step, such as a to-do that is ticked off or removed in its project.
