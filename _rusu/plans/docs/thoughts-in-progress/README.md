@@ -22,7 +22,7 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 
 # Cursor
 
-The storyline of the figures in [orchestration.md](orchestration.md) waits for the user.
+The figures of [orchestration.md](orchestration.md) wait for the user's review.
 
 The kinds of recurrence in [recurrence.md](recurrence.md) wait for the user.
 

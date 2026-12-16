@@ -12,7 +12,7 @@ How one project works is held by [for-humans/](../for-humans/README.md). The pla
 
 The design is the page at `/thoughts-in-progress/orchestration`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration.md`. The page says of itself that nothing of it is built. Its figures hide their narrated line. What holds for every design is held by the [README](README.md) of its folder.
 
-The page starts from the very basics, which is why a user might want something on top of several projects. The mechanics come after the idea stands. The user steers in small steps after seeing each result, so a figure is built and shown before the next one is shaped.
+The page tells one story, from many things in a life to one place where the user looks. Its figures share one cast: the projects `shop/` and `move-abroad/`, and one-offs such as a passport and an idea for a booking app.
 
 These hold for the design.
 
@@ -49,13 +49,19 @@ These hold for the design.
 - **A software project is assumed to have Rusu, and not every project is software.** When the user tells orchestration that they want to start a new project, it sets the project up with Rusu by default.
 - **The user can still work in one project directly,** with agents in that project.
 
-The first figure shows a software project with Rusu in it, a personal project and errands, the name the page gives to one-offs. Each has to-dos, in ink when only the user can do them and in coral when an agent can. Orchestration appears above them, with the surface on top of it. The to-dos of the user rise to the surface, and those of the agents stay. The user books an advisor and says when the appointment is. That goes into the project, and the item leaves the surface.
+These are the figures, in the order of the page.
+
+- **One assistant for everything in your life.** Small tasks, bigger plans and big projects stand side by side, with orchestration on top of all of them. The user asks for a shop and a new project is set up, and orchestration reminds the user of the dentist. Projects are only a part of what the assistant does, so this figure never shows projects alone. The user sees it as the place "through which I communicate to all my agents that handle small tasks and big projects".
+- **One folder holds it all.** `orchestration/` stands in `Development/` beside the projects. An agent walks through `_rusu/`, `projects/`, `one-offs/` and `surface/`, and each small file in `projects/` leads to its project.
+- **Every thought finds its place.** The user has three thoughts. One goes to the shop, one becomes a decided one-off, and one an undecided one-off.
+- **Agents do the work.** Orchestration starts an agent in the shop. Its question goes to the surface with a recommendation, and the answer of the user goes into the plan.
+- **Only what needs you reaches you.** The to-dos only the user can do rise to the surface, beside a short status of each project. The outcome of one goes back into its project.
+- **A one-off becomes a project.** The user presses one button. The idea gets a project beside the others, and its file goes along as the first plan.
 
 ## Steps
 
-- [x] Build the page with its first figure.
-- [ ] The user reviews the first figure.
-- [ ] Show one-offs as a part of orchestration on the page and in its first figure, which draw them as a project named errands.
+- [x] Build the page with its figures.
+- [ ] The user reviews the figures.
 
 ## Open threads
 
