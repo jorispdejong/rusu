@@ -115,3 +115,24 @@ fn a_worktree_sends_a_new_user_to_the_main_checkout() {
     repo.write("_rusu/USER.md", "me\n");
     assert!(init(&tree).unwrap().contains("\nlinked _rusu/USER.md"));
 }
+
+#[test]
+fn a_worktree_links_again_after_the_main_checkout_moved() {
+    let repo = project();
+    repo.write("_rusu/USER.md", "me\n");
+    let tree = worktree(&repo);
+    init(&tree).unwrap();
+    let moved = repo.root.with_extension("moved");
+    std::fs::rename(&repo.root, &moved).unwrap();
+    support::git_in(&moved, &["worktree", "repair", &tree.display().to_string()]);
+    let details = tree.join("_rusu/user");
+    let stale = details.is_symlink() && !details.exists();
+    let out = init(&tree);
+    let read = std::fs::read_to_string(tree.join("_rusu/USER.md"));
+    let linked = details.is_dir();
+    std::fs::rename(&moved, &repo.root).unwrap();
+    assert!(stale);
+    assert!(out.unwrap().contains("\nlinked _rusu/USER.md"));
+    assert_eq!(read.unwrap(), "me\n");
+    assert!(linked);
+}
