@@ -18,6 +18,8 @@ The workflow builds the binary for Windows, macOS and Linux, each on x86-64 and 
 
 The tests run on one target per operating system before its build. A failing test or build stops the whole release.
 
+The check workflow runs the same tests on Windows, macOS and Linux at every push to `main`. It runs every test file even after one fails, so one run shows every failure. A version tag is pushed only on a commit whose check passed, because a number is spent the moment its tag is pushed.
+
 Each binary is packed alone into `rusu_<os>_<arch>.tar.gz`, with `darwin`, `linux` or `windows` as the system and `amd64` or `arm64` as the chip. The name carries no version, so the address of a file differs between releases only in the tag.
 
 A `checksums.txt` lists the SHA-256 of every archive. The release is published on the tag with the archives and the checksums, and its notes are generated from the commits.
@@ -25,6 +27,7 @@ A `checksums.txt` lists the SHA-256 of every archive. The release is published o
 ## Steps
 
 - [x] The workflow file
+- [x] The check workflow
 - [x] A release run on GitHub
 
 ## Open threads
