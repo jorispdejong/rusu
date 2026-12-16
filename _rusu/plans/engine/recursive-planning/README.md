@@ -30,7 +30,7 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 
 - [x] [shared-code.md](shared-code.md) -> the code the commands of the plan system share, as modules of the binary
 - [x] [coverage.md](coverage.md) -> the record that ties a plan to its code files, the boundary, and the commands that write both
-- [x] [drift.md](drift.md) -> the detector, the drift report and the hook that runs it after every commit
+- [x] [drift.md](drift.md) -> the detector and the drift report
 - [x] [plan-search.md](plan-search.md) -> the command that maps a request's terms to the plans that cover matching files
 - [x] [manuals.md](manuals.md) -> the agent manual and its linked manuals
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement

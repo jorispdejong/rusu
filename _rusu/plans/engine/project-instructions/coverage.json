@@ -1,6 +1,7 @@
 {
   "conventions.md": {
-    "engine/docs/CREATE_NEW_CONVENTIONS.md": "b57cc9898bd817283e77f77b9614f1f4e7011cb3d6d95458f66d785586bede28"
+    "engine/docs/CREATE_NEW_CONVENTIONS.md": "b57cc9898bd817283e77f77b9614f1f4e7011cb3d6d95458f66d785586bede28",
+    "starter-files/PROJECT.md": "00c282ee3b612211e0fae44e3a303fbce1e8a415edd9f373ece4e7296bc108b2"
   },
   "project-md.md": {
     "engine/docs/HOW_TO_WRITE_PROJECT_MD.md": "b57cc9898bd817283e77f77b9614f1f4e7011cb3d6d95458f66d785586bede28"

@@ -16,3 +16,7 @@ The lint is a floor. It cannot see a false claim about a name that still exists.
 ## Steps
 
 - [x] Broken links and names with no match
+
+## Open threads
+
+- The lint cuts a name at each hyphen. So `set-up-project.md` in a code span is reported as a missing `project.md`, although the file is tracked.

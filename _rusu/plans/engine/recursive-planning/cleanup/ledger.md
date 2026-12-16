@@ -4,9 +4,13 @@
 
 A cleanup covers the tree over many runs. Each run starts cold. A run cannot tell a settled slice from an untouched one, or from one that changed after it was settled.
 
-What a slice is belongs to [the cleanup README](README.md).
+Why a pass works slice by slice belongs to [the cleanup README](README.md).
 
 ## Approach
+
+### The files of a slice
+
+A slice is a plan folder, which is a folder with a `README.md`. It holds the folder's own tracked `.md` files, every file its `coverage.json` names, and that `coverage.json`. The generated drift report is not part of it. A child folder whose name starts with an underscore or a dot is not scanned.
 
 ### The record
 
@@ -21,7 +25,7 @@ A slice with no entry reads as never cleaned. The ledger describes the current t
 
 ### Reading the state
 
-A slice is in one of these states: never cleaned, stale, clean or deferred.
+Each slice has one of the states "never cleaned", "stale", "clean" and "deferred".
 
 `rusu cleanup status` prints how many slices are in each state, over the whole scan and per area. An area is a top-level folder of the plan tree. The root folder's own slice is counted on its own, outside every area. The areas with the most slices that are never cleaned or stale come first. `--verbose` also lists every slice under its area. `--under <folder>` limits the scan to one folder of the tree.
 
@@ -41,4 +45,4 @@ A mark says the slice is settled, so it is refused while one of these holds.
 
 `--defer` needs a note. `--undefer` lifts a deferral at the folder it was set on. `--reopen` withdraws a verdict, and the slice reads as never cleaned again.
 
-The ledger is written like the coverage files. The command prints the commit lines for it.
+How the ledger is written, and the commit lines the command prints for it, belong to [shared-code.md](../shared-code.md).

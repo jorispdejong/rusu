@@ -17,13 +17,13 @@ An agent becomes aware of a needed update in these ways.
 - **Caused.** The agent's own work makes a statement in the instructions false.
 - **Found.** The agent reads a statement in the instructions that is already false.
 
-Maintenance of the instructions is always delegated. The agent that becomes aware of a needed update never makes the update itself. It spawns a subagent the moment it becomes aware, tells the subagent what it saw, and goes on with its own task. The diagnosis belongs to the subagent, because the agent is the one that was corrected. So maintenance never clutters the task at hand. No agent weighs whether an update is worth its attention.
+Maintenance of the instructions is always delegated. The agent that becomes aware of a needed update never makes the update itself. It spawns a subagent the moment it becomes aware, tells the subagent what it saw, and goes on with its own task. So maintenance never clutters the task at hand. No agent weighs whether an update is worth its attention. The diagnosis belongs to the subagent, because the agent is the one that was corrected.
 
 The subagent never saw the session. Understanding a problem can mean following what an agent did. So the manual tells its reader that the sessions of an agent are usually recorded on the local machine, and to read one when it helps. Where a session is recorded belongs to the agent tool and changes with it. So the manual names no path.
 
 The subagent follows `SELF_MAINTENANCE.md`, a manual of the engine. The manual splits `_rusu/` into two kinds of knowledge. The plan folders say what the project is. The instructions say how to work in it. The manual is about keeping the instructions true, whoever reads it and however that reader came to it. It treats the instructions as one designed system, so every edit to them is system design. It sends its reader to the manual on how to write instructions.
 
-The runbook of the project stands in `_rusu/docs/`, beside the manuals of the engine. The manual states that the runbook is the project's own.
+The manual states that the runbook of the project is the project's own, although it stands beside the manuals of the engine. Where the runbook stands belongs to [project-md.md](../project-instructions/project-md.md).
 
 Remembering is an update like any other. An update is an edit to an instruction the project already holds. Its home follows its reader.
 
@@ -36,7 +36,7 @@ A statement is put where the agent who needs it is already reading, and it is pu
 
 What an agent remembers lives in `_rusu/`, never in the memory its own tool keeps. That memory sits on one machine, and the next agent never sees it. The entry file and the manual both state this. So the agent that is told to remember reads it, and so does the subagent that writes the update. Where the tool turns that memory on by default, the settings the engine installs switch it off. [entry-files.md](../entry-files.md) owns those settings.
 
-The manual has this order. It opens on why Rusu exists and on what an agent is. Then it states what Rusu is in a project, as two kinds of knowledge with the engine at the base of the instructions. Then it states what always holds between the project instructions and the user instructions. It gives the test for a statement that could belong to either. The reader works out from that which side a statement belongs to, and the manual gives no procedure for it. Then it states how the instructions lead an agent from file to file, and what a good system looks like. Last it states how the system is changed, and how a change is written and committed.
+The manual has this order. It opens on why Rusu exists and on what an agent is. Then it states what Rusu is in a project, as two kinds of knowledge with the engine at the base of the instructions. Then it states what always holds between the project instructions and the user instructions. It gives the test for a statement that could belong to either. From that test the reader works out by its own judgement which side a statement belongs to. Then it states how the instructions lead an agent from file to file, and what a good system looks like. Last it states how the system is changed, and how a change is written and committed.
 
 An update starts with understanding the problem. That means knowing where the problem happens, what causes it and where it sits in the system. The subagent reads the files the problem touches and the files that send an agent to them. Writing nothing is a valid end. The test is whether the next agent would make the same mistake. In doubt the small change is made, because a small change that is wrong is easy to fix later.
 

@@ -8,7 +8,7 @@ When each project invents these for itself, they differ per project and decay wi
 
 ## Approach
 
-The engine is the fixed part of Rusu. It comes the same to every project. A project may rewrite its copy, and an upgrade merges those edits with the new version. It has these parts.
+The engine is the fixed part of Rusu. It comes the same to every project. A project may rewrite its copy. An upgrade merges those edits with the new version. The engine has these parts.
 
 - **The entry files** put every agent into the system at the start of a session, whichever agent tool it runs in.
 - **Recursive planning** stores what a project knows as a tree of plans, binds each plan to the code it describes, and flags a plan when that code changes. It also states how a session enters the tree and how it leaves.
@@ -20,7 +20,7 @@ The entry file sends an agent to each of the other parts. So an agent reaches th
 
 The source of the engine is the `engine/` folder at the repository root. It holds the manuals and a folder that mirrors the root of a project. That folder is the source of the files with a fixed place in a project. These are the entry file with its import, the settings of an agent tool and the ignore file of `_rusu/`.
 
-An install places the manuals in a project as `_rusu/docs/`, and places the root files at the root. A project's own files, such as the project manual and the conventions, sit outside that folder. The runbook of the project is the one exception. It stands in `_rusu/docs/` beside the manuals. An install and an upgrade leave it as the project holds it. The commands the manuals call belong to the `rusu` binary. The binary lives outside every project, and [the cli](../cli/README.md) holds it.
+An install places the manuals in a project as `_rusu/docs/`, and places the root files at the root. A project's own files, such as the project manual and the conventions, sit outside that folder. The runbook of the project is the one exception, as [project-md.md](project-instructions/project-md.md) holds. The commands the manuals call belong to the `rusu` binary. The binary lives outside every project. [The cli](../cli/README.md) holds it.
 
 A link or a path inside the engine is written for the installed position. So a link from `engine/` to the project manual or to the plan tree resolves only once the engine is installed. The folders of `engine/` mirror where their files land in a project, not the parts of this plan tree. So an install and an upgrade copy them as they stand.
 

@@ -13,7 +13,7 @@ The engine brings one git hook, the post-commit hook. It refreshes the drift rep
 # Plans
 
 - [x] [rules.md](rules.md) -> what recursive planning needs from git, what a project chooses, and the merge manuals
-- [x] [hooks.md](hooks.md) -> the hook installer and the stale-hook check
+- [x] [hooks.md](hooks.md) -> the post-commit hook, its installer and the stale-hook check
 
 # Cursor
 

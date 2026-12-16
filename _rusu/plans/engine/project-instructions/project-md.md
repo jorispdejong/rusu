@@ -20,17 +20,17 @@ The structure of the project manual is free, apart from these fixed parts.
 
 A project with no checks or no conventions says so in the section concerned.
 
-`HOW_TO_WRITE_PROJECT_MD.md` in the manuals of the engine states this to an agent that writes or rewrites the project manual. It sends the agent to the manual on how to write instructions. It adds only where the project manual differs from every other manual. The project manual differs in being read by every session and in having this structure.
+`HOW_TO_WRITE_PROJECT_MD.md` in the manuals of the engine states this to an agent that writes or rewrites the project manual. It sends the agent to the manual on how to write instructions. It adds only where the project manual differs from every other manual. The project manual differs in being read by every session and in having this structure. The manual also states what the runbook is, and that a change to what a fresh clone needs updates it.
 
 An agent reaches that manual through self-maintenance, which sends it there before it edits the project manual, as [updates.md](../self-maintenance/updates.md) holds.
 
 ### The runbook
 
-`_rusu/docs/SET_UP_THIS_PROJECT.md` is the runbook of the project. It takes a user from a fresh clone, or a machine where the project is not set up, to a project they can work on. It holds the steps in order, such as the tools to install, the services to start and the env file to fill in. Every step is true for every user. What is true for one user only is in `USER.md`. The install of the `rusu` command is one of the steps. The user chose the runbook as its place: "_rusu/PROJECT.md should point to a file called 'SET_UP_THIS_PROJECT.md' in _rusu/docs/, which is a runbook of how to set up the project." `PROJECT.md` sends the agent to the runbook when the project is not set up on this machine or in this clone.
+`_rusu/docs/SET_UP_THIS_PROJECT.md` is the runbook of the project. It takes a user from a fresh clone, or a machine where the project is not set up, to a project they can work on. It holds the steps in order, such as the tools to install, the services to start and the env file to fill in. Every step is true for every user. What is true for one user only is in `USER.md`. The install of the `rusu` command is one of the steps. `PROJECT.md` sends the agent to the runbook when the project is not set up on this machine or in this clone.
 
 The runbook belongs to the project, although it stands in the folder of the manuals of the engine. A project that has none gets one the first time there is a step to write down.
 
-It goes stale unnoticed, because nobody who has set up the project reads it again. The user asked that "everywhere where anything related to those things is mentioned as updated, we need to add quick sentence like 'also update SET_UP_THIS_PROJECT.md if necessary'." So that sentence stands wherever the instructions say to change what a fresh clone needs. These are the places.
+It goes stale unnoticed, because nobody who has set up the project reads it again. So wherever the instructions change what a fresh clone needs, a short sentence says to update the runbook too. It stands in these places.
 
 - The manual on writing the project manual.
 - The manual on creating a convention.

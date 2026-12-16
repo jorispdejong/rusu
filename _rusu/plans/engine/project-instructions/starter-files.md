@@ -8,7 +8,7 @@ What the project manual holds once it is written belongs to [project-md.md](proj
 
 ## Approach
 
-The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. Its first line holds placeholders for the name of the project and the one sentence that says what it is. It links to the runbook of the project, which [project-md.md](project-md.md) holds. It has a section on the practices for working a plan. Its Checks and Conventions sections say the project has none.
+The files a new project receives have their source in `starter-files/` at the repository root. The project manual there is the one a project starts with. Its title is a placeholder for the name of the project. Under it stand a placeholder for the one sentence that says what the project is and a link to the root plan. The manual also links to the runbook of the project, which [project-md.md](project-md.md) holds. It has a section on the practices for working a plan. Its Checks and Conventions sections say the project has none.
 
 The runbook a project starts with is `docs/SET_UP_THIS_PROJECT.md` among the starter files. Its steps are to install the `rusu` command and to set up the user with `rusu init`. It says the project needs nothing else yet.
 
@@ -16,7 +16,7 @@ The Conventions section a project starts with also raises a formatter. When a la
 
 A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
 
-Beside the project manual and the runbook, a new project receives the blank root plan, `plans/README.md` with its `plans/MEMORY.md`. Its README is the empty `README.md` of the templates manual, with every section a README keeps and nothing filled in. Its memory file holds only its heading. None of them is part of the engine. A project starts with no `USER.md`, because each user is set up one way, as [user-setup.md](../user-instructions/user-setup.md) holds.
+Beside the project manual and the runbook, a new project receives the blank root plan, `plans/README.md` with its `plans/MEMORY.md`. Its README is the empty `README.md` of the templates manual, with every section a README keeps and nothing filled in. Its memory file holds only its heading. None of them is part of the engine. A project starts with no `USER.md`, because every user is set up the same way, as [user-setup.md](../user-instructions/user-setup.md) holds.
 
 ## Steps
 
