@@ -23,6 +23,7 @@ These hold for the design.
 - **A board is fully free.** The user asks for any board they want to see, about anything in a project, and no fixed set of building blocks limits it.
 - **Every project has a short status,** so the user sees at a glance where each one stands.
 - **It runs on the machine of the user,** as orchestration does, so it needs no deployment and no authentication.
+- **It is a self-contained app in the folder of orchestration, and it can be changed on demand.** It is a project template of its own that is tied to orchestration. The user can change anything in it, such as its layout or what it holds beside items and boards.
 - **It is a full personal app.** The user has a Next.js app in mind, like `apps/docs`, with server routes as its backend.
 - **It grows with use.** More is needed later than can be predicted.
 
@@ -41,6 +42,7 @@ The user steers in small steps after seeing each result, so a figure is built an
 ## Open threads
 
 - Which parts the surface has, and which of them asks for the attention of the user.
+- What ties the surface to orchestration, so it can change freely and orchestration still reaches the user.
 - How a free board is made and shown, so a broken one leaves the rest of the surface working.
 - How the user reaches the surface away from the machine.
 - Where the numbers behind a board are kept, so it shows progress over time.

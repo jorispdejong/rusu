@@ -18,6 +18,8 @@ These hold for the design.
 
 - **Orchestration is one layer on top of several projects.** It is initialized in a folder of its own and manages the folders the user picks, wherever they are on the computer. So the user keeps any structure for their projects, and no project has to stand inside the folder of orchestration. It uses many ideas of Rusu and leaves out what it does not need.
 - **It is a stripped down and customized version of a Rusu project.** Errands, the projects it manages and recurring tasks all belong to it.
+- **It is an opinionated project template.** From the moment it is copied onto the machine of the user it grows organically, like any Rusu project, and it is free to do whatever is necessary. It gives the base and keeps the growth on good terms, so it takes much of its example from Rusu.
+- **The surface is a folder in it,** `surface/`, held by [the-surface.md](the-surface.md).
 - **It lives on the machine of the user, and agents come and go in it.** Every agent comes in through `AGENTS.md` and is pointed to the correct places, as in a Rusu project.
 - **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
 - **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
@@ -53,8 +55,9 @@ The first figure shows a software project with Rusu in it, a personal project an
 - Where a thought goes that the user does not want started yet.
 - How many agents work in one project at once.
 - What orchestration does with a software project that does not have Rusu yet.
-- How the folder of orchestration is laid out.
-- Whether agents reach the surface through commands, the way the `rusu` binary handles coverage and drift. The user leans towards it.
+- How the folder of orchestration is laid out on the machine of the user. How it is structured in the repository of Rusu comes later.
+- Whether orchestration is a full Rusu project with something added, or a variant of its own.
+- Whether agents reach the surface through commands, the way the `rusu` binary handles coverage and drift, and whether those commands belong to the surface itself. The user leans towards commands.
 - What orchestration remembers beside errands, its projects and recurring tasks.
 - What wakes orchestration when the user answers on the surface, when an agent finishes or when a recurring task is due.
 - Which parts of Rusu it uses and which it leaves out.
