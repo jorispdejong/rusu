@@ -2,7 +2,7 @@
 
 ## What & why
 
-This repository is the source of Rusu and also a project that runs on it. Its agents follow an installed copy of the engine while they change the source of that engine. The copy has no record of a version, so nothing says which engine the agents follow. `rusu upgrade` finds no record and refuses. `rusu init` sees a project without Rusu. It replaces `_rusu/docs/` whole, and the runbook of this repository goes with it.
+This repository is the source of Rusu and also a project that runs on it. Its agents follow an installed copy of the engine while they change the source of that engine. Without a record of a version, nothing says which engine the agents follow. `rusu upgrade` then finds no record and refuses. `rusu init` sees a project without Rusu and replaces `_rusu/docs/` whole, and the runbook of this repository goes with it.
 
 The `rusu` command on a machine can be a build of the source or a release. The manuals call that command, so a command and a copy of different versions can disagree.
 
@@ -35,16 +35,16 @@ A release comes in this order, because each step needs the one before it.
 
 Every release has a number of its own, higher than the one before it. A published number is never used again, because an upgrade compares version numbers and nothing else. A release made again under a number this repository holds would read as `up to date`. The next release would then find a copy that differs from the old version, and open a merge although nobody edited the copy.
 
-### The first record
+### The record
 
-The first record is written by hand, because `rusu init` would replace the runbook. The copy is first made equal to the engine of the release the record names. The release `v0.1.0` at commit `54c7f65` cannot be that release, because its command has no commands for the plans, the hooks or the library. The tag `v0.1.1` cannot be it either, because it has no published binaries.
+The record `_rusu/rusu.toml` is committed, so every clone of this repository knows its version. While it stands, `rusu init` never installs over the copy.
 
 ## Steps
 
-- [ ] A release that holds the engine and the commands this repository uses
-- [ ] The released command on the path, and the first record
-- [ ] The project manual, the runbook and the README state that this repository upgrades from a release
-- [ ] An upgrade of this repository to the release after that one
+- [x] A release that holds the engine and the commands this repository uses
+- [x] The released command on the path, and the record
+- [x] The project manual, the runbook and the README state that this repository upgrades from a release
+- [ ] An upgrade of this repository to a newer release
 
 ## Open threads
 

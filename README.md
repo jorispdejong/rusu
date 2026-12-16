@@ -55,7 +55,7 @@ Any system design of Rusu is done in [`apps/docs/`](apps/docs/), brainstormed an
 
 ## Changing the engine
 
-Edit the source in `engine/`. The installed copy in `_rusu/` and the entry files at the root change only when the source is installed again.
+Edit the source in `engine/`. The installed copy in `_rusu/` and the entry files at the root change only when this repository upgrades to a release, with `rusu upgrade`. The release it holds is in [`_rusu/rusu.toml`](_rusu/rusu.toml).
 
 ## Checking the binary
 

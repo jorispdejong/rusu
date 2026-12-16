@@ -33,7 +33,7 @@ The upgrade is not mature, on purpose, and [upgrade.md](upgrade.md) says when it
 
 # Cursor
 
-The first release for [this-repository.md](this-repository.md) is next.
+The first upgrade of this repository, in [this-repository.md](this-repository.md), is next. It waits for a release newer than the one the record names.
 
 # Open threads
 
