@@ -227,7 +227,6 @@ fn opens_an_install_for_the_files_the_project_holds_and_changes_none() {
     assert!(project.0.join("_rusu/docs").is_dir());
     assert!(!project.0.join("_rusu/PROJECT.md").exists());
     assert!(!is_installed(&project));
-    git(&project.0, &["check-ignore", "--quiet", "_rusu/.init/rusu/AGENTS.md"]);
 }
 
 #[test]
@@ -371,8 +370,9 @@ fn an_install_opens_the_setup_and_points_the_entry_at_it() {
         .map(|entry| entry.unwrap().file_name().into_string().unwrap())
         .collect();
     held.sort();
-    assert_eq!(held, [".gitignore", "progress.md", "set-up-project.md"]);
-    git(&project.0, &["check-ignore", "--quiet", "_rusu/.init/progress.md"]);
+    assert_eq!(held, ["progress.md", "set-up-project.md"]);
+    git(&project.0, &["add", "--all"]);
+    git(&project.0, &["ls-files", "--error-unmatch", "_rusu/.init/progress.md", "_rusu/.init/set-up-project.md"]);
 }
 
 #[test]

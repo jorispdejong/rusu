@@ -194,7 +194,6 @@ fn hook_path(project: &Path) -> Result<PathBuf, Error> {
 }
 
 fn open(workspace: &Path, conflicts: &[Conflict], clone: &Path, target: &Record) -> Result<(), Error> {
-    files::write(&workspace.join(".gitignore"), b"*\n")?;
     for conflict in conflicts {
         files::write(&workspace.join(UNSETTLED).join(&conflict.name), &conflict.needed)?;
         if let Some(present) = &conflict.present {

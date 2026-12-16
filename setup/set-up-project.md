@@ -42,4 +42,4 @@ Before you write anything into a file, verify with the user what you intend to w
 
 [progress.md](progress.md) lists the parts of the setup. Update the mark of a part the moment it changes, because a setup that stops halfway goes on from this list.
 
-Once every part is written down or skipped, run `rusu init --finish` in the top folder of the project. It ends the setup.
+Once every part is written down or skipped, read everything you wrote once more and check it against what the user told you. Then run `rusu init --finish` in the top folder of the project. It ends the setup. Commit the result.

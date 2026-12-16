@@ -22,4 +22,4 @@ The folder `_rusu/.init/` exists until the setup is done. It keeps track of whic
 
 ## Ready to work
 
-When every part has its answer, the agent checks the whole setup. Then it runs `rusu init --finish`, which removes the folder `_rusu/.init/` and the line in `AGENTS.md`. The command refuses while a part has no answer, so a setup never ends half done. From here on, every session starts with what you told it.
+When every part has its answer, the agent checks the whole setup. Then it runs `rusu init --finish`, which removes the folder `_rusu/.init/` and the line in `AGENTS.md`. The command refuses while a part has no answer, so a setup never ends half done. Last, the agent commits the project. From here on, every session starts with what you told it.
