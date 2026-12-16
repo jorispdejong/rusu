@@ -9,11 +9,12 @@ use crate::plans::paths::{self, covered_by};
 use crate::plans::plan_md;
 use crate::plans::tree::{self, Boundary, Entries};
 
-pub const USAGE: &str = "usage: rusu coverage add <plan.md> <path...>\n\nCover these paths under <plan.md>, stamped at HEAD. Run it again on reviewed files to reconcile them. The named files are merged in and every other file is left alone. A folder stands for the files git tracks under it. The add is all-or-nothing.";
+pub const USAGE: &str = "usage: rusu coverage add <plan.md> <path...>\n\nCover these paths under <plan.md>, stamped at HEAD. Run it again on reviewed files to reconcile them. The named files are merged in and every other file is left alone. A folder stands for the files git tracks and does not ignore under it. The add is all-or-nothing.";
 
 struct Expanded {
     files: Vec<String>,
     untracked: Vec<String>,
+    ignored: Vec<String>,
     barren: Vec<String>,
 }
 
@@ -40,6 +41,12 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     let expanded = expand_to_files(&rels, &root)?;
     if !expanded.untracked.is_empty() {
         return Err(refusal("these files are not git-tracked; commit them first, then cover them:", &expanded.untracked));
+    }
+    if !expanded.ignored.is_empty() {
+        return Err(refusal(
+            "git ignores these files, so the boundary never holds them, also when git tracks them; nothing was covered (the add is all-or-nothing). Leave them out, or stop ignoring them. `rusu coverage remove` drops one the plan already covers:",
+            &expanded.ignored,
+        ));
     }
     if !expanded.barren.is_empty() {
         return Err(refusal(
@@ -105,12 +112,19 @@ fn expand_to_files(rels: &[String], root: &Path) -> Result<Expanded, Error> {
             untracked.insert(rel.clone());
         }
     }
-    let files: Vec<String> = tracked.union(&untracked).filter(|file| !covered_by(file, &[tree::RUSU_DIR])).cloned().collect();
+    let out_of_reach: BTreeSet<String> = git::ignored_tracked_files(root, rels)?.into_iter().collect();
+    let ignored: BTreeSet<String> = rels.iter().filter(|rel| out_of_reach.contains(*rel)).cloned().collect();
+    let files: Vec<String> = tracked
+        .union(&untracked)
+        .filter(|file| !covered_by(file, &[tree::RUSU_DIR]) && !out_of_reach.contains(*file))
+        .cloned()
+        .collect();
     untracked.retain(|file| !covered_by(file, &[tree::RUSU_DIR]));
     let barren: BTreeSet<String> = rels.iter().filter(|rel| !files.iter().any(|file| covered_by(file, &[rel.as_str()]))).cloned().collect();
     Ok(Expanded {
         files,
         untracked: untracked.into_iter().collect(),
+        ignored: ignored.into_iter().collect(),
         barren: barren.into_iter().collect(),
     })
 }

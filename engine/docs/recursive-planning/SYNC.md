@@ -59,6 +59,7 @@ It refuses these.
 - An untracked file under a named path. Commit it first.
 - A file with uncommitted changes. Commit first, then stamp.
 - A file outside the boundary. The refusal prints the `rusu boundary set --include` command that widens it. Nothing is covered, not even the files inside the boundary.
+- A file that git ignores, also when git tracks it. A folder named to the command leaves such a file out.
 - A path inside `_rusu/`. Coverage points at the work of the project, never at its plans, manuals or conventions.
 - A path that does not exist, or one holding no file git knows.
 - A `coverage.json` holding a key for a plan `.md` file that is gone. The refusal prints the `rusu coverage remove` command that drops the key.
@@ -70,7 +71,7 @@ It drops the named paths from the plan's coverage. This is the only way a file l
 
 It refuses these.
 
-- A path that covers nothing under that plan.
+- A path that covers nothing under that plan. Nothing is dropped, not even the paths that cover something.
 - A deleted plan named with paths, or a present plan named without them.
 - A plan that is gone and has no coverage.
 

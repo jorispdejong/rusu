@@ -16,14 +16,10 @@ The Conventions section a project starts with also raises a formatter. When a la
 
 A rule every project starts with is a default. The project owns the text from its first session, and it rewrites or removes a section that does not fit it.
 
-Beside the project manual and the runbook, a new project receives the blank root plan, `plans/README.md` with its `plans/MEMORY.md`. Its README holds the Intent and Plans sections with nothing filled in. Its memory file holds only its heading. None of them is part of the engine. A project starts with no `USER.md`, because each user is set up one way, as [user-instructions.md](../user-instructions.md) holds.
+Beside the project manual and the runbook, a new project receives the blank root plan, `plans/README.md` with its `plans/MEMORY.md`. Its README is the empty `README.md` of the templates manual, with every section a README keeps and nothing filled in. Its memory file holds only its heading. None of them is part of the engine. A project starts with no `USER.md`, because each user is set up one way, as [user-instructions.md](../user-instructions.md) holds.
 
 ## Steps
 
 - [x] The project manual a new project starts with
 - [x] The runbook a new project starts with
 - [x] The blank root plan
-
-## Open threads
-
-- Whether the blank root plan holds every section of a README waits on an answer in [QUESTIONS.md](QUESTIONS.md).

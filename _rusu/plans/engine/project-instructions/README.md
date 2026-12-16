@@ -24,7 +24,7 @@ The engine holds no rule of a project. It holds the manuals an agent follows to 
 
 # Cursor
 
-[QUESTIONS.md](QUESTIONS.md) waits for an answer on the blank root plan. The open thread of [project-setup.md](project-setup.md) is next.
+The open thread of [project-setup.md](project-setup.md) is next.
 
 # Open threads
 

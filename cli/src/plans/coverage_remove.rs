@@ -8,7 +8,7 @@ use crate::plans::paths::{self, covered_by};
 use crate::plans::plan_md;
 use crate::plans::tree::{self, Entries};
 
-pub const USAGE: &str = "usage: rusu coverage remove <plan.md> [path...]\n\nDrop these paths from the coverage of <plan.md>. It is the only way a file leaves a plan, so no call drops coverage silently. A folder drops every covered file under it. With no paths and a deleted <plan.md>, it drops the whole orphaned key.";
+pub const USAGE: &str = "usage: rusu coverage remove <plan.md> [path...]\n\nDrop these paths from the coverage of <plan.md>. It is the only way a file leaves a plan, so no call drops coverage silently. A folder drops every covered file under it. A path that covers nothing under the plan refuses the whole call. With no paths and a deleted <plan.md>, it drops the whole orphaned key.";
 
 pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     let parsed = command::parse(args, &[], &[], USAGE)?;
@@ -57,13 +57,18 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
         targets.push(paths::relative(&paths::resolve_arg(raw, start, &root)?, &root)?);
     }
     targets.sort();
-    let (dropped, kept): (Entries, Entries) = md_map.into_iter().partition(|(file, _)| covered_by(file, &targets));
-    if dropped.is_empty() {
+    let strays: Vec<&str> = targets
+        .iter()
+        .map(String::as_str)
+        .filter(|target| !md_map.iter().any(|(file, _)| covered_by(file, &[*target])))
+        .collect();
+    if !strays.is_empty() {
         return Err(Error::Refused(format!(
-            "none of the given paths cover anything under {md_name}:\n  {}\n(wrong .md, or a path that was never added)",
-            targets.join("\n  ")
+            "these paths cover nothing under {md_name}; nothing was dropped (the remove is all-or-nothing):\n  {}\n(wrong .md, or a path that was never added)",
+            strays.join("\n  ")
         )));
     }
+    let (dropped, kept): (Entries, Entries) = md_map.into_iter().partition(|(file, _)| covered_by(file, &targets));
 
     manifest.retain(|(name, _)| *name != md_name);
     if !kept.is_empty() {

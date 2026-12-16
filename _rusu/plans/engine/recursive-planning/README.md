@@ -40,7 +40,7 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 
 # Cursor
 
-[QUESTIONS.md](QUESTIONS.md) waits for answers on [coverage.md](coverage.md). The open thread on when an agent asks the user directly is next.
+The open thread on when an agent asks the user directly is next.
 
 # Open threads
 

@@ -21,7 +21,7 @@ rusu coverage add <plan.md> <path...>      cover these files under this plan, or
 rusu coverage remove <plan.md> <path...>   drop these files from this plan
 ```
 
-`<path...>` is one or more files or folders. A folder stands for every tracked file under it. Paths are relative to the repository root and resolve the same from any directory.
+`<path...>` is one or more files or folders. A folder stands for every tracked file under it that git does not ignore. Paths are relative to the repository root and resolve the same from any directory.
 
 A file may be covered by more than one plan. `rusu plans find <path>` lists the plans that cover a changed file. Stamp the file under each plan whose prose you checked against the change.
 

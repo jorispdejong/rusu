@@ -182,6 +182,30 @@ fn add_refuses_an_ignored_file_named_on_its_own() {
     assert_eq!(repo.coverage(FOLDER), None);
 }
 
+fn with_a_tracked_file_git_ignores() -> Repo {
+    let repo = planned();
+    repo.write("src/made.gen", "x");
+    repo.commit("add a generated file");
+    repo.write(".gitignore", "*.gen\n");
+    repo.commit("ignore generated files");
+    repo
+}
+
+#[test]
+fn add_refuses_a_tracked_file_that_git_ignores() {
+    let repo = with_a_tracked_file_git_ignores();
+    let message = refusal(add(&repo, &[PLAN, "src/made.gen", "src/a.py"]));
+    assert!(message.contains("git ignores these files") && message.contains("src/made.gen") && !message.contains("src/a.py"));
+    assert_eq!(repo.coverage(FOLDER), None);
+}
+
+#[test]
+fn add_of_a_folder_leaves_out_a_tracked_file_that_git_ignores() {
+    let repo = with_a_tracked_file_git_ignores();
+    add(&repo, &[PLAN, "src"]).unwrap();
+    assert_eq!(covered_files(&repo, "p.md"), vec!["src/a.py", "src/b.py"]);
+}
+
 #[test]
 fn add_refuses_a_file_with_uncommitted_changes() {
     let repo = planned();
@@ -436,8 +460,16 @@ fn remove_refuses_a_path_the_plan_does_not_cover() {
     repo.commit("add c");
     assert_eq!(
         refusal(remove(&repo, &[PLAN, "src/c.py"])),
-        "none of the given paths cover anything under p.md:\n  src/c.py\n(wrong .md, or a path that was never added)"
+        "these paths cover nothing under p.md; nothing was dropped (the remove is all-or-nothing):\n  src/c.py\n(wrong .md, or a path that was never added)"
     );
+}
+
+#[test]
+fn remove_drops_nothing_when_one_path_is_not_covered() {
+    let repo = covered();
+    let message = refusal(remove(&repo, &[PLAN, "src/a.py", "src/typo.py"]));
+    assert!(message.contains("src/typo.py") && !message.contains("src/a.py"));
+    assert_eq!(covered_files(&repo, "p.md"), vec!["src/a.py", "src/sub/b.py"]);
 }
 
 #[test]

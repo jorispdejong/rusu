@@ -24,12 +24,13 @@ Whatever the boundary includes, it never holds the `_rusu/` folder or a file tha
 
 ### Adding
 
-`rusu coverage add <plan> <path...>` covers the named paths under the plan and stamps them at `HEAD`. A folder expands to the tracked files under it, leaving out every file inside the `_rusu/` folder. So the repository root can be named. A folder that holds only files inside `_rusu/` is refused as holding no file git knows about. The named files are merged into the plan's entry, which keeps its other files. Running it again on a reviewed file moves that file's stamp, which is how a plan is reconciled.
+`rusu coverage add <plan> <path...>` covers the named paths under the plan and stamps them at `HEAD`. A folder expands to the tracked files under it, leaving out every file inside the `_rusu/` folder and every file that git ignores. So the repository root can be named. A folder that holds only files inside `_rusu/` is refused as holding no file git knows about. The named files are merged into the plan's entry, which keeps its other files. Running it again on a reviewed file moves that file's stamp, which is how a plan is reconciled.
 
 An add is all or nothing. Every refusal happens before anything is written. An add is refused when one of these holds.
 
 - A path resolves to nothing on disk, or holds no file git knows about.
 - A file is not tracked by git.
+- A file named on its own is ignored by git, also when git tracks it. The boundary never holds such a file, so the refusal prints no command that widens it.
 - A file falls outside every include, or under an exclude. The refusal prints the `rusu boundary set` command that widens the boundary. It names an `--include` for each file outside every include, and a `--remove-exclude` for each exclude that holds one of the files.
 - A file has uncommitted changes. The stamp records `HEAD`, so a stamp taken before the commit reads as drift the moment the file is committed.
 - A path lies inside the `_rusu/` folder, because coverage points at the work of the project and never at its plans, manuals or conventions.
@@ -37,10 +38,6 @@ An add is all or nothing. Every refusal happens before anything is written. An a
 
 ### Removing
 
-`rusu coverage remove <plan> <path...>` is the only way a file leaves a plan's coverage. A folder drops every covered file under it. An entry left empty is removed. A call whose paths cover nothing under the plan is refused. So is a call on a plan that has no entry.
+`rusu coverage remove <plan> <path...>` is the only way a file leaves a plan's coverage. A folder drops every covered file under it. An entry left empty is removed. A remove is all or nothing. It is refused when one of its paths covers nothing under the plan, and the refusal names that path, so a mistyped path never goes unnoticed. A call on a plan that has no entry is refused too.
 
 A deleted plan's key is dropped whole, with no path arguments. It is the one command whose target does not exist on disk.
-
-## Open threads
-
-- What an add does with a tracked file that git ignores, and what a remove does when only some of its paths match, wait on answers in [QUESTIONS.md](QUESTIONS.md).
