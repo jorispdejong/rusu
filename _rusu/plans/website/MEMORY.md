@@ -10,7 +10,11 @@ The figures and the structure of a home page carry it, and its text is short. A 
 
 ## The hero is one living mark that agents shape
 
-The hero holds one large mark beside the headline, which agents come in to shape, step by step, and leave ready for the next. **Why:** the user chose it from five heroes built in code, over many marks of projects standing around the headline, the same mark changing form with no agents, the agents around a smaller mark centred between headline and prompt, a new mark growing for every `rusu init`, and an endless flight through the mark nested in itself. **Mistake it prevents:** bringing back the field of marks around the headline, or rebuilding the hero from the design of the home page.
+The hero holds one large mark beside the headline, which agents come in to shape, step by step, and leave ready for the next. **Why:** the user chose it from five heroes built in code. It won over many marks of projects standing around the headline, the same mark changing form with no agents, the agents around a smaller mark centred between headline and prompt, a new mark growing for every `rusu init`, and an endless flight through the mark nested in itself. **Mistake it prevents:** bringing back the field of marks around the headline, or rebuilding the hero from the design of the home page.
+
+## The problem and the idea are one section
+
+"What the project holds" explains the problem and the idea of Rusu in one section. **Why:** in the words of the user, "The problem and the idea are part of the same thing to convey". **Mistake it prevents:** splitting the section into a section on the problem and a section on the idea.
 
 ## Rusu is explained without a comparison
 
@@ -18,11 +22,11 @@ A section that explains Rusu shows Rusu at work once. It holds no without and wi
 
 ## Asking an agent is the default way to install
 
-The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on the home page as secondary actions. The closing section of the home page holds the same prompt with Install and Docs below it, as the user asked. **Why:** the user wants an agent to do the whole installation for the person, with docs.rusu.app written for exactly that, and still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
+The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on the home page as secondary actions. The closing section of the home page holds the same prompt with Install and Docs below it, as the user asked. **Why:** the user wants an agent to do the whole installation for the person. docs.rusu.app is written for exactly that. The user still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
 
 ## The label of the prompt is a folder tab on the box of the prompt
 
-The label "Tell your agent" sits on a folder tab joined without a seam to the top left of the box of the prompt, in the colour of the box, so label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it, rejected the label as a chip inside the box beside the prompt with "No. On the left above.", rejected a blue chip overlapping the border of the box with "No, can't we expand the pill?", and, shown the label inside an expanded box above the prompt, asked "Maybe more like a tab?" **Mistake it prevents:** setting the label as a free line above the box, inside the box beside the prompt, or as a coloured chip laid over the border of the box, and reading the rejected blue chip as a rejection of every tab.
+The label "Tell your agent" sits on a folder tab joined without a seam to the top left of the box of the prompt, in the colour of the box. Label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it. The user rejected the label as a chip inside the box beside the prompt with "No. On the left above." A blue chip overlapping the border of the box drew "No, can't we expand the pill?" Shown the label inside an expanded box above the prompt, the user asked "Maybe more like a tab?" **Mistake it prevents:** setting the label as a free line above the box, inside the box beside the prompt, or as a coloured chip laid over the border of the box, and reading the rejected blue chip as a rejection of every tab.
 
 ## The install page jokingly says to ask an agent
 
@@ -30,7 +34,11 @@ The install page tells a person, with a light joke, to just ask their agent. It 
 
 ## How it works shows one binary and many projects
 
-The section "How it works" conveys one `rusu` binary on a machine from which many projects are made, with `rusu init` as how a project comes to be. `rusu upgrade` is not a core part of it, and may appear in the section on the three parts. **Why:** the user wants to convey "that there is a single binary cli that is then used to create many projects with rusu", and does not want to mention `rusu upgrade` as a core part. **Mistake it prevents:** presenting the cli as a list of commands such as `init`, `upgrade` and `self update`, or as numbered steps of an install.
+The section "How it works" conveys one `rusu` binary on a machine from which many projects are made, with `rusu init` as how a project comes to be. `rusu upgrade` stays out of its core and may appear in "In the box", the section on the three parts. **Why:** the user wants to convey "that there is a single binary cli that is then used to create many projects with rusu", and does not want to mention `rusu upgrade` as a core part. **Mistake it prevents:** presenting the cli as a list of commands such as `init`, `upgrade` and `self update`, or as numbered steps of an install.
+
+## How it works teaches no install
+
+"How it works" has no numbered steps and does not explain installing. **Why:** the hero leads with the prompt, and installing has a page of its own. **Mistake it prevents:** turning the section into the steps of an install, which repeats the hero and the install page.
 
 ## How it works holds no card
 
@@ -38,7 +46,11 @@ The section "How it works" stands on the page ground, with no rounded panel, gra
 
 ## The install has a page of its own
 
-The home page offers Install and Docs both in the hero and in the header. In the header the theme switch follows Docs, as the user asked. Install leads to an install page that holds the install commands, and in the hero it carries an arrow pointing right. Docs carries an arrow pointing up and to the right, because it opens in a new tab. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, an install page, and a right arrow on Install. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the header.
+The install commands stand on the install page, and the hero and the header lead there through Install. The navigation of the header holds only Install, Docs and the theme switch. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, and an install page. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the header.
+
+## The install page has no footer
+
+The footer ends the home page, and the install page ends without it. **Why:** asked whether the install page should carry the footer, the user answered "Not now". **Mistake it prevents:** adding the footer to the install page so every page ends the same way.
 
 ## The footer is one row
 
