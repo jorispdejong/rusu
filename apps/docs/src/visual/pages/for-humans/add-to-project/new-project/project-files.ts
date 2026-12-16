@@ -6,12 +6,13 @@ export type FilesLayout = {
   rusu: Box;
   copied: Row[];
   record: Row;
+  init: Row;
   templates: { outline: Box; rows: Row[] };
 };
 
 export const PROJECT = 'my-project';
 export const RUSU = '_rusu/';
-export const PROMPTS = 'prompts/';
+export const INIT = '.init/';
 export const RECORD = 'rusu.toml';
 export const EXISTING = 'CLAUDE.md';
 
@@ -20,7 +21,7 @@ export const COPIED: { name: string; owner: 'engine' }[] = [
   { name: '.claude/settings.json', owner: 'engine' },
   { name: '.git/hooks/post-commit', owner: 'engine' },
   { name: 'docs/', owner: 'engine' },
-  { name: PROMPTS, owner: 'engine' },
+  { name: 'prompts/', owner: 'engine' },
   { name: '.gitignore', owner: 'engine' },
 ];
 
@@ -39,11 +40,12 @@ export const WIDE_FILES: FilesLayout = {
     { x: 650, y: 64, width: 180 },
     { x: 390, y: 64, width: 240 },
     { x: 390, y: 108, width: 240 },
-    { x: 408, y: 216, width: 130 },
-    { x: 408, y: 262, width: 130 },
-    { x: 408, y: 308, width: 130 },
+    { x: 408, y: 212, width: 130 },
+    { x: 408, y: 253, width: 130 },
+    { x: 408, y: 294, width: 130 },
   ],
-  record: { x: 408, y: 354, width: 130 },
+  record: { x: 408, y: 335, width: 130 },
+  init: { x: 408, y: 376, width: 130 },
   templates: {
     outline: { x: 556, y: 226, width: 326, height: 164 },
     rows: [
@@ -63,11 +65,12 @@ export const TALL_FILES: FilesLayout = {
     { x: 22, y: 474, width: 130 },
     { x: 22, y: 562, width: 240 },
     { x: 22, y: 606, width: 240 },
-    { x: 38, y: 710, width: 138 },
-    { x: 184, y: 710, width: 138 },
+    { x: 38, y: 710, width: 88 },
+    { x: 134, y: 710, width: 96 },
     { x: 38, y: 756, width: 138 },
   ],
   record: { x: 184, y: 756, width: 138 },
+  init: { x: 238, y: 710, width: 84 },
   templates: {
     outline: { x: 34, y: 822, width: 292, height: 220 },
     rows: [

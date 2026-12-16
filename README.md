@@ -47,7 +47,7 @@ irm https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.ps1 | i
 
 ## Putting Rusu in a project
 
-In the top folder of a project, `rusu init` places the newest version of the engine and the prompts of the library, with the blank files a project starts with, and records the version. It creates the git repository when there is none. When the project already holds one of the files Rusu needs outside `_rusu/`, the command lists it, and `rusu init --finish` ends the install once each is settled. `rusu library list` prints the templates of the library, and `rusu library show <name>` prints one. `rusu upgrade` brings the project to a newer version later. Where the project edited its copy of the engine, an agent merges the two, following the manual the command writes.
+In the top folder of a project, `rusu init` places the newest version of the engine and the prompts of the library, with the blank files a project starts with, and records the version. It creates the git repository when there is none. When the project already holds one of the files Rusu needs outside `_rusu/`, the command lists it, and running `rusu init` again goes on once each is settled. The command then opens the setup, in which an agent fills in the blank files with the user. `rusu init --finish` ends it. `rusu library list` prints the templates of the library, and `rusu library show <name>` prints one. `rusu upgrade` brings the project to a newer version later. Where the project edited its copy of the engine, an agent merges the two, following the manual the command writes.
 
 ## Designing Rusu
 

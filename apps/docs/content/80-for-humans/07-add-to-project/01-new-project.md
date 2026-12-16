@@ -8,14 +8,14 @@ The message is all you type. The agent reads the docs written for it, installs `
 
 ## Everything is placed
 
-`rusu init` copies the files of Rusu into the project. In an empty folder nothing stands in the way, so it places the templates in the same run. When one of the files [outside `_rusu/`](/for-humans/add-to-project#every-file) is already there, the command leaves it alone. It puts what Rusu needs in `_rusu/.install/`, beside a copy of yours, and the agent settles each one with you.
+`rusu init` copies the files of Rusu into the project. In an empty folder nothing stands in the way, so it places the templates in the same run. When one of the files [outside `_rusu/`](/for-humans/add-to-project#every-file) is already there, the command leaves it alone. It puts what Rusu needs in `_rusu/.init/`, beside a copy of yours, and the agent settles each one with you.
 
-Once nothing is left to settle, the agent runs `rusu init --finish`, which places the templates. They are blank, because only you know what goes in them. Git ignores `USER.md`, so it stays yours. The record, `_rusu/rusu.toml`, is written last, so an install that stopped halfway is seen and completed.
+Once nothing is left to settle, the agent runs `rusu init` again, which places the templates. They are blank, because only you know what goes in them. Git ignores `USER.md`, so it stays yours. The record, `_rusu/rusu.toml`, is written last, so an install that stopped halfway is seen and completed.
 
 ## The setup
 
-The same chat goes on. The agent reads the prompt `_rusu/prompts/set-up-project.md`, which leads the setup. It gets to know the project first. A high-level idea is enough, and you see how it would write that down before it goes into a file.
+The same chat goes on. The agent reads the prompt `_rusu/.init/set-up-project.md`, which leads the setup. It gets to know the project first. A high-level idea is enough, and you see how it would write that down before it goes into a file.
 
 The rest is optional: the stack, the way of working, you, and the first plan. The agent offers them in one question, and you pick what you know already. What you skip is no loss, because Rusu keeps the files up to date as the project is worked on.
 
-`PROJECT.md` says the project is not set up until the setup is done. Every session reads it, so when a setup stops halfway the next agent goes on from what is already written.
+The folder `_rusu/.init/` exists until the setup is done. It keeps track of which parts are written down and which are skipped, and a line in `AGENTS.md` sends every new session to it. So when a setup stops halfway, the next agent goes on from there. At the end the agent runs `rusu init --finish`, which removes the folder and the line.

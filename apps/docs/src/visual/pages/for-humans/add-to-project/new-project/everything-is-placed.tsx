@@ -26,6 +26,7 @@ import {
   COPIED,
   EXISTING,
   type FilesLayout,
+  INIT,
   PROJECT,
   RECORD,
   RUSU,
@@ -46,17 +47,17 @@ type Layout = {
 };
 
 const LABEL =
-  'Everything is placed. On the left the chat with agent a7f2 goes on from the one message of the user, scrolled down, and on the right is the project, which already holds a CLAUDE.md of the user. a7f2 runs rusu init. The files of Rusu are copied into the project: AGENTS.md, .claude/settings.json and the git hook, and in _rusu/ the folders docs/ and prompts/ and a .gitignore. CLAUDE.md is already there, so it is left alone. The CLAUDE.md of Rusu and a copy of the one of the user wait in _rusu/.install/. a7f2 asks in the chat whether it can add the line of Rusu to the file. The user says yes, and a7f2 adds it and clears the conflict. It runs rusu init --finish. The folder .install/ is gone, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md stand in _rusu/ with the record rusu.toml. Every file is there.';
+  'Everything is placed. On the left the chat with agent a7f2 goes on from the one message of the user, scrolled down, and on the right is the project, which already holds a CLAUDE.md of the user. a7f2 runs rusu init. The files of Rusu are copied into the project: AGENTS.md, .claude/settings.json and the git hook, and in _rusu/ the folders docs/ and prompts/ and a .gitignore. CLAUDE.md is already there, so it is left alone. The CLAUDE.md of Rusu and a copy of the one of the user wait in _rusu/.init/. a7f2 asks in the chat whether it can add the line of Rusu to the file. The user says yes, and a7f2 adds it and clears the conflict. It runs rusu init again, and the command goes on from there. The templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md stand in _rusu/ with the record rusu.toml. The folder .init/ stays, and holds the prompt of the setup. Every file is there.';
 
 const SUMMARY = 'the agent copies the files, settles what was already there with the user, and places the templates';
 
 const STEPS: FigureStep[] = [
   { text: 'the project already holds a CLAUDE.md' },
   { agent: 'a7f2', text: 'runs rusu init, and the files of Rusu are copied into the project' },
-  { agent: 'a7f2', text: 'finds that CLAUDE.md was already there, and its conflict waits in _rusu/.install/' },
+  { agent: 'a7f2', text: 'finds that CLAUDE.md was already there, and its conflict waits in _rusu/.init/' },
   { agent: 'a7f2', text: 'asks the user what to do with it' },
   { agent: 'a7f2', text: 'adds the line Rusu needs, and the conflict is settled' },
-  { agent: 'a7f2', text: 'runs rusu init --finish, .install/ is gone and the templates are placed' },
+  { agent: 'a7f2', text: 'runs rusu init again, and the templates are placed' },
   { agent: 'a7f2', text: 'tells the user that every file is there' },
 ];
 
@@ -73,8 +74,6 @@ const AT_EXISTING = 3;
 const AT_FINISH = 4;
 const AT_TEMPLATES = 5;
 const STEP_STOPS = [ABSENT, AT_INIT, AT_INSTALL, AT_QUESTION, AT_EXISTING, AT_FINISH, AT_TEMPLATES];
-
-const INSTALL = '.install/';
 
 const CONFLICT: { name: string; owner: 'engine' | 'project' }[] = [
   { name: 'rusu/CLAUDE.md', owner: 'engine' },
@@ -178,7 +177,7 @@ const Conflict = ({ layout }: { layout: Layout['install'] }) => (
         className='fill-coral/6 stroke-coral'
       />
       <FigureText x={layout.outline.x + 20} y={layout.outline.y + 28} kind='path'>
-        {INSTALL}
+        {INIT}
       </FigureText>
       <StepGate
         from={SETTLE_STEP}
@@ -211,6 +210,7 @@ const Templates = ({ layout }: { layout: Layout }) => (
       />
     ))}
     <Block {...layout.files.record} name={RECORD} owner='engine' delay={TRAVEL_MS + 500} steps={[FINISH_STEP]} />
+    <Block {...layout.files.init} name={INIT} owner='engine' delay={300} steps={[FINISH_STEP]} />
   </>
 );
 

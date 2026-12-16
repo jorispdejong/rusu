@@ -23,5 +23,6 @@ export const SETUP_CHAT: ChatEntry[] = [
   { kind: 'user', lines: ['Yes, exactly'], step: AGREED_STEP },
   { kind: 'agent', lines: ['Which of these do you', 'know already?'], step: OFFER_STEP },
   { kind: 'user', lines: ['The stack and the first plan'], step: PICK_STEP },
+  { kind: 'command', verb: 'Running', name: 'rusu init --finish', step: DONE_STEP },
   { kind: 'work', text: 'Your project is set up', step: DONE_STEP },
 ];

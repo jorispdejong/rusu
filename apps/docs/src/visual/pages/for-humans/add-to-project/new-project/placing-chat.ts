@@ -12,6 +12,6 @@ export const PLACING_CHAT: ChatEntry[] = [
   { kind: 'command', verb: 'Running', name: 'rusu init', step: COPY_STEP },
   { kind: 'agent', lines: ['You already have a CLAUDE.md.', 'Can I add one line to it?'], step: ASK_STEP },
   { kind: 'user', lines: ['Yes, go ahead'], step: SETTLE_STEP },
-  { kind: 'command', verb: 'Running', name: 'rusu init --finish', step: FINISH_STEP },
+  { kind: 'command', verb: 'Running', name: 'rusu init', step: FINISH_STEP },
   { kind: 'work', text: 'Every file is in place', step: DONE_STEP },
 ];

@@ -8,6 +8,7 @@ use crate::engine;
 use crate::error::Error;
 use crate::files;
 use crate::record::{self, Record};
+use crate::setup;
 use crate::source;
 use crate::version::Version;
 
@@ -43,6 +44,9 @@ pub fn open(start: &Path, binary: Option<Version>) -> Result<String, Error> {
     if workspace.join(TARGET).is_file() {
         let target = record::read(&workspace.join(TARGET))?.version;
         return Ok(format!("an upgrade to {target} is open: read {WORKSPACE}/UPGRADE.md"));
+    }
+    if setup::is_open(&project) {
+        return Err(Error::Upgrade("the setup of the project is not done: run `rusu init`".to_string()));
     }
     files::remove_tree(&workspace);
     let record = record::read(&record_path)?;

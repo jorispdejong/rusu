@@ -8,9 +8,11 @@ pub const MANUALS: &str = "engine/docs";
 pub const FOLDERS: [(&str, &str); 2] = [(MANUALS, "_rusu/docs"), ("engine/scripts", "_rusu/_scripts")];
 pub const ROOT: &str = "engine/root";
 pub const ENTRY: &str = "AGENTS.md";
+pub const ENTRY_TITLE: &str = "# This project runs on Rusu";
 pub const IMPORT: &str = "CLAUDE.md";
 pub const PROMPTS: (&str, &str) = ("library/prompts", "_rusu/prompts");
 pub const STARTERS: (&str, &str) = ("starter-files", "_rusu");
+pub const SETUP: (&str, &str) = ("setup", "_rusu/.init");
 
 pub fn require(clone: &Path, address: &str, version: Version) -> Result<(), Error> {
     if clone.join(MANUALS).is_dir() {

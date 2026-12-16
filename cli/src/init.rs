@@ -1,17 +1,18 @@
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use crate::engine::{self, PROMPTS, ROOT, STARTERS};
+use crate::engine::{self, PROMPTS, ROOT, SETUP, STARTERS};
 use crate::error::Error;
 use crate::files;
 use crate::hooks::install::{self, HOOK};
 use crate::plans::json::{self, Value};
 use crate::record::{self, Record};
+use crate::setup;
 use crate::source;
 use crate::version::Version;
 
 pub const USAGE: &str = "usage: rusu init [--source <address> | --finish]";
-pub const WORKSPACE: &str = "_rusu/.install";
+pub const WORKSPACE: &str = SETUP.1;
 
 const TARGET: &str = "rusu.toml";
 const UNSETTLED: &str = "rusu";
@@ -45,11 +46,15 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
     }
     let record_path = project.join(record::RECORD_PATH);
     if record_path.is_file() {
+        if setup::is_open(project) {
+            setup::place_pointer(project)?;
+            return setup::status(project);
+        }
         return Err(Error::Installed(record::read(&record_path)?.version.to_string()));
     }
     let workspace = project.join(WORKSPACE);
     if workspace.join(TARGET).is_file() {
-        return status(project, &workspace);
+        return go_on(project, &workspace);
     }
     files::remove_tree(&workspace);
     let version = source::newest(address)?;
@@ -72,17 +77,22 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
 
 pub fn finish(project: &Path) -> Result<String, Error> {
     let workspace = project.join(WORKSPACE);
-    if !workspace.join(TARGET).is_file() {
-        return Err(Error::Refused(format!("no install is open in {}", project.display())));
+    if project.join(record::RECORD_PATH).is_file() {
+        if setup::is_open(project) {
+            return setup::finish(project);
+        }
+    } else if workspace.join(TARGET).is_file() {
+        return Err(Error::Refused(status(project, &workspace)?));
     }
-    let names = unsettled(&workspace)?;
-    if !names.is_empty() {
-        return Err(Error::Refused(format!("these files are not settled:{}\n{}", listed(project, &names)?, instruction())));
+    Err(Error::Refused(format!("no setup is open in {}", project.display())))
+}
+
+fn go_on(project: &Path, workspace: &Path) -> Result<String, Error> {
+    if !unsettled(workspace)?.is_empty() {
+        setup::place_pointer(project)?;
+        return status(project, workspace);
     }
-    let target = record::read(&workspace.join(TARGET))?;
-    let text = complete(project, &workspace.join(TEMPLATES), &target, Vec::new())?;
-    files::remove_tree(&workspace);
-    Ok(text)
+    complete(project, workspace, Vec::new())
 }
 
 fn install(clone: &Path, project: &Path, target: &Record) -> Result<String, Error> {
@@ -95,11 +105,12 @@ fn install(clone: &Path, project: &Path, target: &Record) -> Result<String, Erro
             install::run(project, &[])?;
         }
     }
-    if conflicts.is_empty() {
-        return complete(project, &clone.join(STARTERS.0), target, left);
-    }
     let workspace = project.join(WORKSPACE);
-    open(&workspace, &conflicts, &clone.join(STARTERS.0), target)?;
+    open(&workspace, &conflicts, clone, target)?;
+    if conflicts.is_empty() {
+        return complete(project, &workspace, left);
+    }
+    setup::place_pointer(project)?;
     Ok(format!("{}{}", status(project, &workspace)?, kept(&left)))
 }
 
@@ -182,7 +193,7 @@ fn hook_path(project: &Path) -> Result<PathBuf, Error> {
     Ok(install::hooks_dir(project)?.join(HOOK.name))
 }
 
-fn open(workspace: &Path, conflicts: &[Conflict], templates: &Path, target: &Record) -> Result<(), Error> {
+fn open(workspace: &Path, conflicts: &[Conflict], clone: &Path, target: &Record) -> Result<(), Error> {
     files::write(&workspace.join(".gitignore"), b"*\n")?;
     for conflict in conflicts {
         files::write(&workspace.join(UNSETTLED).join(&conflict.name), &conflict.needed)?;
@@ -190,21 +201,35 @@ fn open(workspace: &Path, conflicts: &[Conflict], templates: &Path, target: &Rec
             files::write(&workspace.join(ORIGINALS).join(&conflict.name), present)?;
         }
     }
-    files::copy_tree(templates, &workspace.join(TEMPLATES))?;
+    files::copy_tree(&clone.join(STARTERS.0), &workspace.join(TEMPLATES))?;
+    files::copy_tree(&clone.join(SETUP.0), workspace)?;
     record::write(&workspace.join(TARGET), target)
 }
 
-fn complete(project: &Path, templates: &Path, target: &Record, mut left: Vec<String>) -> Result<String, Error> {
-    left.extend(place_absent(templates, project, Path::new(STARTERS.1))?);
-    record::write(&project.join(record::RECORD_PATH), target)?;
-    Ok(format!("installed: Rusu {} from {}{}", target.version, target.source, kept(&left)))
+fn complete(project: &Path, workspace: &Path, mut left: Vec<String>) -> Result<String, Error> {
+    let target = record::read(&workspace.join(TARGET))?;
+    left.extend(place_absent(&workspace.join(TEMPLATES), project, Path::new(STARTERS.1))?);
+    let installed = format!("installed: Rusu {} from {}{}", target.version, target.source, kept(&left));
+    if !setup::is_open(project) {
+        record::write(&project.join(record::RECORD_PATH), &target)?;
+        files::remove_tree(workspace);
+        return Ok(installed);
+    }
+    setup::place_pointer(project)?;
+    record::write(&project.join(record::RECORD_PATH), &target)?;
+    for folder in [UNSETTLED, ORIGINALS, TEMPLATES] {
+        files::remove_tree(&workspace.join(folder));
+    }
+    let held = workspace.join(TARGET);
+    std::fs::remove_file(&held).map_err(|cause| files::io(&held, cause))?;
+    Ok(format!("{installed}\n{}", setup::status(project)?))
 }
 
 fn status(project: &Path, workspace: &Path) -> Result<String, Error> {
     let version: Version = record::read(&workspace.join(TARGET))?.version;
     let names = unsettled(workspace)?;
     if names.is_empty() {
-        return Ok(format!("an install of Rusu {version} is open, and every file is settled: run `rusu init --finish`"));
+        return Ok(format!("an install of Rusu {version} is open, and every file is settled: run `rusu init`"));
     }
     Ok(format!(
         "an install of Rusu {version} is open, because the project already holds these files:{}\n{}",
@@ -230,7 +255,7 @@ fn listed(project: &Path, names: &[String]) -> Result<String, Error> {
 
 fn instruction() -> String {
     format!(
-        "{WORKSPACE}/{UNSETTLED}/ holds what Rusu needs in each, and {WORKSPACE}/{ORIGINALS}/ holds a copy of what the project had.\nSettle each file with the user in the project itself, then delete it from {WORKSPACE}/{UNSETTLED}/. Run `rusu init --finish` when none is left."
+        "{WORKSPACE}/{UNSETTLED}/ holds what Rusu needs in each, and {WORKSPACE}/{ORIGINALS}/ holds a copy of what the project had.\nSettle each file with the user in the project itself, then delete it from {WORKSPACE}/{UNSETTLED}/. Run `rusu init` when none is left."
     )
 }
 

@@ -23,8 +23,8 @@ import {
   COPIED,
   EXISTING,
   type FilesLayout,
+  INIT,
   PROJECT,
-  PROMPTS,
   RECORD,
   RUSU,
   TALL_FILES,
@@ -46,7 +46,7 @@ type Layout = {
 };
 
 const LABEL =
-  'The setup. The chat with agent a7f2 goes on from the moment every file is in place, scrolled down. On the right is the project with all its files: the files of Rusu, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md, which are still blank. a7f2 reads the prompt set-up-project.md from _rusu/prompts/, and carries it to the top. There it becomes the label Set up project, and the files of the project fade out, so only the setup is left. The steps of the setup appear under the label one by one. a7f2 first reads the manuals and the blank files it needs. It asks what the project is, and the user says: a shop for handmade ceramics. a7f2 shows how it would write that down, the user agrees, and it goes into plans/README.md and PROJECT.md. Then it offers the rest in one question: the stack, the way of working, the user and the first plan. The user picks the stack and the first plan, which they know already, and the others are skipped. a7f2 writes down what was picked, and the project is set up.';
+  'The setup. The chat with agent a7f2 goes on from the moment every file is in place, scrolled down. On the right is the project with all its files: the files of Rusu, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md, which are still blank. a7f2 reads the prompt set-up-project.md from _rusu/.init/, and carries it to the top. There it becomes the label Set up project, and the files of the project fade out, so only the setup is left. The steps of the setup appear under the label one by one. a7f2 first reads the manuals and the blank files it needs. It asks what the project is, and the user says: a shop for handmade ceramics. a7f2 shows how it would write that down, the user agrees, and it goes into plans/README.md and PROJECT.md. Then it offers the rest in one question: the stack, the way of working, the user and the first plan. The user picks the stack and the first plan, which they know already, and the others are skipped. a7f2 writes down what was picked and runs rusu init --finish, and the project is set up.';
 
 const SUMMARY = 'the agent gets to know the project, and writes down what the user knows already';
 
@@ -61,7 +61,7 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'writes it in plans/README.md and PROJECT.md, once the user agrees' },
   { agent: 'a7f2', text: 'offers the rest, which is optional, in one question' },
   { text: 'the user picks what they know already, and skips the rest' },
-  { agent: 'a7f2', text: 'writes down what was picked, and the project is set up' },
+  { agent: 'a7f2', text: 'writes down what was picked and runs rusu init --finish, and the project is set up' },
 ];
 
 const PROMPT = 'set-up-project.md';
@@ -156,6 +156,7 @@ const PlacedFiles = ({ layout }: { layout: FilesLayout }) => (
       <Block key={name} {...layout.copied[index]!} name={name} owner={owner} delay={300} />
     ))}
     <Block {...layout.record} name={RECORD} owner='engine' delay={300} />
+    <Block {...layout.init} name={INIT} owner='engine' delay={300} />
     <OwnerOutline {...layout.templates.outline} owner='project' label='templates' delay={300} />
     {TEMPLATES.map(({ name, owner }, index) => (
       <Block key={name} {...layout.templates.rows[index]!} name={name} owner={owner} delay={300} />
@@ -163,22 +164,18 @@ const PlacedFiles = ({ layout }: { layout: FilesLayout }) => (
   </Part>
 );
 
-const Prompt = ({ layout }: { layout: Layout }) => {
-  const folder = layout.files.copied[COPIED.findIndex(({ name }) => name === PROMPTS)]!;
-
-  return (
-    <Part steps={[READ_STEP]} until={SETUP_STEP}>
-      <Carried from={SETUP_STEP} by={carryOf(layout)}>
-        <Travel from={folder} to={layout.prompt}>
-          <Block {...layout.prompt} name={PROMPT} owner='engine' />
-        </Travel>
-        <OnArrival actor={AGENT} stop={AT_PROMPT}>
-          <ReadSweep {...blockBox(layout.prompt)} corner={BLOCK_CORNER} delay={1300} />
-        </OnArrival>
-      </Carried>
-    </Part>
-  );
-};
+const Prompt = ({ layout }: { layout: Layout }) => (
+  <Part steps={[READ_STEP]} until={SETUP_STEP}>
+    <Carried from={SETUP_STEP} by={carryOf(layout)}>
+      <Travel from={layout.files.init} to={layout.prompt}>
+        <Block {...layout.prompt} name={PROMPT} owner='engine' />
+      </Travel>
+      <OnArrival actor={AGENT} stop={AT_PROMPT}>
+        <ReadSweep {...blockBox(layout.prompt)} corner={BLOCK_CORNER} delay={1300} />
+      </OnArrival>
+    </Carried>
+  </Part>
+);
 
 const drawingOf = (layout: Layout) => (
   <>

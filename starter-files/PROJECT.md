@@ -1,6 +1,6 @@
 # <project name>
 
-This project is not set up. Follow [set-up-project.md](prompts/set-up-project.md) to set it up with the user. See [plans/README.md](plans/README.md).
+<one sentence that says what the project is>. See [plans/README.md](plans/README.md).
 
 ## Working a plan
 

@@ -20,7 +20,7 @@ Inside `_rusu/` nothing can be in the way, because only Rusu writes there. Its o
 - **`.claude/settings.json`** turns off the memory of Claude Code, which stays on one machine where the next agent never sees it. A project may hold settings of its own there.
 - **`.git/hooks/post-commit`** checks the plans against the code after every commit. Git never commits it, so each clone installs its own. A project may already have a hook there.
 
-All four are needed for Rusu to work well. `rusu init` changes none that is already there. It keeps the install open and lists them, and puts in `_rusu/.install/` what Rusu needs in each, with a copy of what the project had. The agent settles each one with you. You can decline, and the agent first says what you lose. Once every file is settled, `rusu init --finish` completes the install.
+All four are needed for Rusu to work well. `rusu init` changes none that is already there. It lists them, and puts in `_rusu/.init/` what Rusu needs in each, with a copy of what the project had. The agent settles each one with you. You can decline, and the agent first says what you lose. Once every file is settled, `rusu init` goes on and completes the install.
 
 ## In depth
 

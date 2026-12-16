@@ -3,7 +3,7 @@ mod support;
 use std::path::Path;
 
 use rusu::error::Error;
-use support::{git, put, text, Folder};
+use support::{git, put, refusal, text, Folder};
 
 fn commit(folder: &Path, tag: &str) {
     git(folder, &["add", "--all"]);
@@ -181,6 +181,10 @@ fn open(files: &[(&str, &str)]) -> (Folder, String) {
     (project, out)
 }
 
+fn go_on(project: &Folder) -> String {
+    rusu::init::execute(&project.0, "an address nobody reads").unwrap()
+}
+
 fn settle(project: &Folder, name: &str) {
     std::fs::remove_file(project.0.join(rusu::init::WORKSPACE).join("rusu").join(name)).unwrap();
 }
@@ -216,20 +220,20 @@ fn opens_an_install_for_the_files_the_project_holds_and_changes_none() {
         let name = path.trim_start_matches(".git/hooks/");
         assert!(out.contains(&format!("\n  {name}")), "{out}");
         assert_eq!(text(&project.0, path), content);
-        assert_eq!(text(&project.0, &format!("_rusu/.install/project/{name}")), content);
+        assert_eq!(text(&project.0, &format!("_rusu/.init/project/{name}")), content);
     }
-    assert_eq!(text(&project.0, "_rusu/.install/rusu/AGENTS.md"), "entry\n");
-    assert_eq!(text(&project.0, "_rusu/.install/rusu/CLAUDE.md"), "@AGENTS.md\n");
+    assert_eq!(text(&project.0, "_rusu/.init/rusu/AGENTS.md"), "entry\n");
+    assert_eq!(text(&project.0, "_rusu/.init/rusu/CLAUDE.md"), "@AGENTS.md\n");
     assert!(project.0.join("_rusu/docs").is_dir());
     assert!(!project.0.join("_rusu/PROJECT.md").exists());
     assert!(!is_installed(&project));
-    git(&project.0, &["check-ignore", "--quiet", "_rusu/.install/rusu/AGENTS.md"]);
+    git(&project.0, &["check-ignore", "--quiet", "_rusu/.init/rusu/AGENTS.md"]);
 }
 
 #[test]
 fn a_hook_to_merge_carries_no_marker_and_a_merged_hook_is_never_replaced() {
     let (project, _) = open(&[(".git/hooks/post-commit", "echo own\n")]);
-    let needed = text(&project.0, "_rusu/.install/rusu/post-commit");
+    let needed = text(&project.0, "_rusu/.init/rusu/post-commit");
     assert!(needed.contains("rusu drift check"));
     assert!(!needed.contains(rusu::hooks::install::HOOK.marker));
     put(&project.0, ".git/hooks/post-commit", &format!("{needed}echo own\n"));
@@ -238,19 +242,17 @@ fn a_hook_to_merge_carries_no_marker_and_a_merged_hook_is_never_replaced() {
 }
 
 #[test]
-fn finishes_only_when_every_file_is_settled() {
+fn goes_on_only_when_every_file_is_settled() {
     let (project, _) = open(&[("AGENTS.md", "own entry\n"), ("CLAUDE.md", "own rules\n")]);
     put(&project.0, "AGENTS.md", "entry\n\nown entry\n");
     settle(&project, "AGENTS.md");
-    let Err(Error::Refused(cause)) = rusu::init::finish(&project.0) else {
-        panic!("an unsettled install was finished");
-    };
+    let cause = refusal(rusu::init::finish(&project.0));
     assert!(cause.contains("\n  CLAUDE.md") && !cause.contains("\n  AGENTS.md"), "{cause}");
     assert!(!is_installed(&project));
     assert!(!project.0.join("_rusu/PROJECT.md").exists());
 
     settle(&project, "CLAUDE.md");
-    let out = rusu::init::finish(&project.0).unwrap();
+    let out = go_on(&project);
     assert!(out.starts_with("installed: Rusu 0.3.0 from "), "{out}");
     assert_eq!(text(&project.0, "AGENTS.md"), "entry\n\nown entry\n");
     assert_eq!(text(&project.0, "CLAUDE.md"), "own rules\n");
@@ -264,11 +266,8 @@ fn finishes_only_when_every_file_is_settled() {
 fn a_second_run_shows_what_is_left_and_restores_nothing() {
     let (project, _) = open(&[("AGENTS.md", "own entry\n"), ("CLAUDE.md", "own rules\n")]);
     settle(&project, "AGENTS.md");
-    let out = rusu::init::execute(&project.0, "an address nobody reads").unwrap();
+    let out = go_on(&project);
     assert!(out.contains("\n  CLAUDE.md") && !out.contains("\n  AGENTS.md"), "{out}");
-    settle(&project, "CLAUDE.md");
-    let out = rusu::init::execute(&project.0, "an address nobody reads").unwrap();
-    assert_eq!(out, "an install of Rusu 0.3.0 is open, and every file is settled: run `rusu init --finish`");
 }
 
 #[test]
@@ -329,4 +328,122 @@ fn a_link_from_the_import_to_the_entry_is_no_conflict() {
     std::os::unix::fs::symlink("AGENTS.md", project.0.join("CLAUDE.md")).unwrap();
     assert_eq!(install(&project), "installed: Rusu 0.3.0 from <source>");
     assert!(project.0.join("CLAUDE.md").is_symlink());
+}
+
+const ENTRY: &str = "# This project runs on Rusu\n\nentry\n";
+const PARTS: &str = "- `[-]` is skipped.\n\n## Parts\n\n- [ ] The project\n- [ ] The stack\n";
+
+fn open_setup(files: &[(&str, &str)]) -> (Folder, String) {
+    let source = source_with_an_import();
+    put(&source.0, "engine/root/AGENTS.md", ENTRY);
+    put(&source.0, "setup/set-up-project.md", "the prompt\n");
+    put(&source.0, "setup/progress.md", PARTS);
+    commit(&source.0, "v0.4.0");
+    let project = project();
+    for (path, content) in files {
+        put(&project.0, path, content);
+    }
+    let out = rusu::init::execute(&project.0, &source.0.display().to_string()).unwrap();
+    (project, out)
+}
+
+fn pointed(entry: &str) -> String {
+    format!("{}\n\n{entry}", rusu::setup::POINTER)
+}
+
+fn answer(project: &Folder, parts: &str) {
+    put(&project.0, "_rusu/.init/progress.md", &format!("## Parts\n\n{parts}"));
+}
+
+#[test]
+fn an_install_opens_the_setup_and_points_the_entry_at_it() {
+    let (project, out) = open_setup(&[]);
+    assert!(out.starts_with("installed: Rusu 0.4.0 from "), "{out}");
+    assert!(
+        out.ends_with("\nthe setup is open: read _rusu/.init/set-up-project.md and follow it\nthese parts are not done:\n  The project\n  The stack"),
+        "{out}"
+    );
+    assert!(is_installed(&project));
+    assert_eq!(text(&project.0, "AGENTS.md"), pointed(ENTRY));
+    assert_eq!(text(&project.0, "_rusu/PROJECT.md"), "starter manual\n");
+    let mut held: Vec<String> = std::fs::read_dir(project.0.join(rusu::init::WORKSPACE))
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+        .collect();
+    held.sort();
+    assert_eq!(held, [".gitignore", "progress.md", "set-up-project.md"]);
+    git(&project.0, &["check-ignore", "--quiet", "_rusu/.init/progress.md"]);
+}
+
+#[test]
+fn a_run_during_the_setup_names_what_is_left_and_keeps_one_pointer() {
+    let (project, _) = open_setup(&[]);
+    answer(&project, "- [x] The project\n- [~] The stack\n");
+    let out = go_on(&project);
+    assert!(out.ends_with("these parts are not done:\n  The stack"), "{out}");
+    assert_eq!(text(&project.0, "AGENTS.md"), pointed(ENTRY));
+    answer(&project, "- [x] The project\n- [-] The stack\n");
+    assert_eq!(go_on(&project), "every part of the setup has its answer: run `rusu init --finish`");
+}
+
+#[test]
+fn the_setup_ends_only_when_every_part_has_its_answer() {
+    let (project, _) = open_setup(&[]);
+    answer(&project, "- [x] The project\n- [~] The stack\n");
+    let cause = refusal(rusu::init::finish(&project.0));
+    assert!(cause.contains("\n  The stack") && !cause.contains("The project"), "{cause}");
+    answer(&project, "");
+    refusal(rusu::init::finish(&project.0));
+    assert!(has_workspace(&project));
+
+    answer(&project, "- [x] The project\n- [-] The stack\n");
+    assert_eq!(rusu::init::finish(&project.0), Ok("the setup is done".to_string()));
+    assert_eq!(text(&project.0, "AGENTS.md"), ENTRY);
+    assert!(!has_workspace(&project));
+    assert_eq!(rusu::init::execute(&project.0, "an address nobody reads"), Err(Error::Installed("0.4.0".to_string())));
+}
+
+#[test]
+fn a_settled_entry_is_pointed_at_the_setup_and_keeps_its_own_lines() {
+    let (project, _) = open_setup(&[("AGENTS.md", "own rules\r\n")]);
+    assert_eq!(text(&project.0, "AGENTS.md"), "own rules\r\n");
+    let merged = "own rules\r\n\r\n# This project runs on Rusu\r\n\r\nentry\r\n\r\nmore rules\r\n";
+    put(&project.0, "AGENTS.md", merged);
+    settle(&project, "AGENTS.md");
+    go_on(&project);
+    let expected = merged.replace("# This", &format!("{}\r\n\r\n# This", rusu::setup::POINTER));
+    assert_eq!(text(&project.0, "AGENTS.md"), expected);
+    answer(&project, "- [x] The project\n");
+    rusu::init::finish(&project.0).unwrap();
+    assert_eq!(text(&project.0, "AGENTS.md"), merged);
+}
+
+#[test]
+fn an_entry_without_the_text_of_rusu_gets_no_pointer() {
+    let (project, _) = open_setup(&[("AGENTS.md", "own rules\n")]);
+    settle(&project, "AGENTS.md");
+    go_on(&project);
+    assert_eq!(text(&project.0, "AGENTS.md"), "own rules\n");
+    answer(&project, "- [x] The project\n");
+    rusu::init::finish(&project.0).unwrap();
+    assert_eq!(text(&project.0, "AGENTS.md"), "own rules\n");
+}
+
+#[test]
+fn an_upgrade_waits_for_the_setup() {
+    let (project, _) = open_setup(&[]);
+    assert!(matches!(rusu::upgrade::open(&project.0, None), Err(Error::Upgrade(_))));
+}
+
+#[test]
+fn the_source_holds_the_title_and_the_parts_the_setup_relies_on() {
+    let repository = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    assert!(text(repository, "engine/root/AGENTS.md").lines().any(|line| line == rusu::engine::ENTRY_TITLE));
+    let project = project();
+    put(&project.0, "_rusu/.init/progress.md", &text(repository, "setup/progress.md"));
+    let out = rusu::setup::status(&project.0).unwrap();
+    assert!(
+        out.ends_with("\n  The project\n  The stack\n  The project's way of working\n  The user's way of working\n  The first plan"),
+        "{out}"
+    );
 }
