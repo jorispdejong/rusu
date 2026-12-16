@@ -5,8 +5,7 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-
-import { Arc, Dot, DotLabel, Lane, OpenDot } from './lane';
+import { Arc, Dot, DotLabel, Lane, OpenDot } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane';
 import {
   type LanePlace,
   TALL_WIDTH,
@@ -16,8 +15,8 @@ import {
   spotOn,
   tallLane,
   wideLane,
-} from './lane-layout';
-import { NowLine } from './now-line';
+} from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout';
+import { NowLine } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line';
 
 const LABEL =
   'What being late does to the next time. The rent and a haircut are both due, and both are done late. By the calendar, the next rent stays on 1 April. Since last time, the next haircut moves along, because the 6 weeks count from the day it was done.';

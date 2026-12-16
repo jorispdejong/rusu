@@ -4,8 +4,7 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FADE, at } from '@/figure/look/motion';
-
-import { Dot, DotLabel, Lane } from './lane';
+import { Dot, DotLabel, Lane } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane';
 import {
   type LanePlace,
   type Span,
@@ -18,8 +17,8 @@ import {
   spotOn,
   tallLane,
   wideLane,
-} from './lane-layout';
-import { NowLine } from './now-line';
+} from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout';
+import { NowLine } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line';
 
 const LABEL =
   'When something can be done, in four forms. At a moment: the yoga class, on Tuesday at 19:00. From a date, which is a reminder: change the water filter, any time from 1 May on. Before a date, which is a deadline: pay the rent, any time up to the 1st. Between two dates: file the tax return, from 1 March to 1 May.';

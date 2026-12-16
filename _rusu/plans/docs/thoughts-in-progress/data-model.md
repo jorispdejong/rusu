@@ -2,7 +2,7 @@
 
 ## What & why
 
-A calendar, an alarm, the surface and the agents of the user all ask when something has to happen. If each kept its own answer, the answers would disagree. This plan holds the one structure they all read, for the forms that [scheduling.md](scheduling.md) holds.
+A calendar, an alarm, the surface and the agents of the user all ask when something has to happen. If each kept its own answer, the answers would disagree. This plan holds the one structure they all read, for the forms that [intuition.md](intuition.md) holds.
 
 ## Approach
 
@@ -75,7 +75,7 @@ The structure is tested by writing it as throwaway code and running 43 situation
 
 ### The page
 
-The design is the page at `/thoughts-in-progress/orchestration/scheduling/the-data-model`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling/01-the-data-model.md`. It looks as the page of [scheduling.md](scheduling.md) does, and its figures use the same lines of time.
+The design is the page at `/thoughts-in-progress/orchestration/scheduling/the-data-model`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling/02-the-data-model.md`. It looks as the page of [intuition.md](intuition.md) does, and its figures use the same lines of time.
 
 - **Two things are stored.** A card holds the rule of a haircut. Under it stand a line with what happened and a line with what comes next. Each haircut that is done gives the next date. The last one is moved, and only the move is written down.
 - **Three building blocks.** On dates, by a pattern and after something each hold two of the six ways to know when. Then the service of a car combines two of them, and whichever comes first counts.

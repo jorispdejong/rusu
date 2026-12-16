@@ -38,10 +38,11 @@ Many agents use one schedule at the same time.
 - **There is a single schedule, and everything planned stands on it.** The user wants "a single calendar on which every scheduled thing is put". With one per project, no agent sees that a day is already taken.
 - **Looking is free, and changes go in one after another.** Any number of agents look at once, and no agent reserves anything while it thinks.
 - **A change that rests on an old look is refused.** When the days it touches changed since the agent looked, the agent hears what changed, looks again and chooses again. So two agents never take the same day without knowing it.
+- **An agent never pushes the plan of another aside.** When something important finds its day taken, the agent asks the user on the surface.
 
 ### The page
 
-The design is the page at `/thoughts-in-progress/orchestration/scheduling/how-agents-use-it`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling/02-how-agents-use-it.md`. What the user says stands in ink, and what an agent says has a coral edge. The agent walks between the conversation and the line of time.
+The design is the page at `/thoughts-in-progress/orchestration/scheduling/how-agents-use-it`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling/03-how-agents-use-it.md`. What the user says stands in ink, and what an agent says has a coral edge. The agent walks between the conversation and the line of time.
 
 - **You say something.** The user wants a haircut every 6 weeks. The agent reads back 12 April, the user says that is too soon, and every 8 weeks gives 26 April.
 - **An agent looks first.** The user asks when they can help Sam move. The agent finds Saturday free and plans it only after the user says yes.
@@ -55,7 +56,7 @@ The design is the page at `/thoughts-in-progress/orchestration/scheduling/how-ag
 - [x] Settle the moments and who may do what.
 - [x] Build the page.
 - [x] The user reviews the figures of the moments and of whose idea it was.
-- [ ] The user reviews the figure of many agents.
+- [x] The user reviews the figure of many agents.
 - [ ] Design what each action takes and answers.
 
 ## Open threads

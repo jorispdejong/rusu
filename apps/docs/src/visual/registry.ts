@@ -32,6 +32,7 @@ import { ORCHESTRATION_FIGURES } from './pages/thoughts-in-progress/orchestratio
 import { SCHEDULING_AGENTS_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/agents/figures';
 import { DATA_MODEL_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/data-model/figures';
 import { SCHEDULING_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/figures';
+import { INTUITION_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/intuition/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -70,6 +71,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${ADD_TO_PROJECT}/upgrade`]: UPGRADE_PAGE_FIGURES,
   '/thoughts-in-progress/orchestration': ORCHESTRATION_FIGURES,
   '/thoughts-in-progress/orchestration/scheduling': SCHEDULING_FIGURES,
+  '/thoughts-in-progress/orchestration/scheduling/intuition': INTUITION_FIGURES,
   '/thoughts-in-progress/orchestration/scheduling/the-data-model': DATA_MODEL_FIGURES,
   '/thoughts-in-progress/orchestration/scheduling/how-agents-use-it': SCHEDULING_AGENTS_FIGURES,
 };

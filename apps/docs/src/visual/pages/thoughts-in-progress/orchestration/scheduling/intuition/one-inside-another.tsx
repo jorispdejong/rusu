@@ -5,8 +5,7 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { APPEAR, FADE, at } from '@/figure/look/motion';
 import { Part } from '@/figure/player/part';
-
-import { Arc, DotLabel, Dots, Lane } from './lane';
+import { Arc, DotLabel, Dots, Lane } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane';
 import {
   type LanePlace,
   TALL_WIDTH,
@@ -16,8 +15,8 @@ import {
   lanesHeight,
   tallLane,
   wideLane,
-} from './lane-layout';
-import { NowLine } from './now-line';
+} from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout';
+import { NowLine } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line';
 
 const LABEL =
   'One schedule inside another. A medicated shampoo is used in a round that comes back every 6 months. One round opens up, and inside it stands a schedule of its own: every day, for 14 days. Then nothing happens until the next round.';

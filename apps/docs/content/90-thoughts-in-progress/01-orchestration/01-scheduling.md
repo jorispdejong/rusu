@@ -1,17 +1,11 @@
 # Scheduling
 
-Everything that happens at some time, once or again and again. This page is a design in progress, and nothing of it is built.
+One calendar for everything that happens at some time, in all your projects. This page is a design in progress, and nothing of it is built.
 
-## Six ways to know when
+## One calendar
 
-## When you are late
+Your agents and you work in the same calendar, so nobody keeps a list of their own.
 
-The rent stays on its date. The haircut moves along.
+## Who reminds you
 
-## One schedule inside another
-
-## When it can be done
-
-A reminder opens the time, and a deadline closes it.
-
-## When it is missed
+Separate agents read the calendar at set times, and bring what matters to the surface.

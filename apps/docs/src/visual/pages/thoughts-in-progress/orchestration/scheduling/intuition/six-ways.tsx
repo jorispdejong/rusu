@@ -6,8 +6,7 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { APPEAR, DRAW, at, drawable } from '@/figure/look/motion';
-
-import { Arc, Dot, DotLabel, Dots, Lane } from './lane';
+import { Arc, Dot, DotLabel, Dots, Lane } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane';
 import {
   type LanePlace,
   TALL_LANE,
@@ -20,8 +19,8 @@ import {
   spotOn,
   tallLane,
   wideLane,
-} from './lane-layout';
-import { NowLine } from './now-line';
+} from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout';
+import { NowLine } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line';
 
 const LABEL =
   'Six ways to know when something happens, each on its own line of time. Once: the dentist, on 14 March at 9:00. By the calendar: the rent, on the first of every month. Since last time: a haircut, 6 weeks after the one before, whenever that was. When something happens: the plants get water each time the soil is dry. When somebody says so: the bins go out on the days of a list that arrives. A number of times: the gym, 3 times in every week, on any day.';

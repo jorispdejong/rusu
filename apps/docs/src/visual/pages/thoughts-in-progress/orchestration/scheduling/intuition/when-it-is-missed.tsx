@@ -4,8 +4,7 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { APPEAR, at } from '@/figure/look/motion';
 import { Part } from '@/figure/player/part';
-
-import { Dot, DotLabel, Dots, Lane, OpenDot } from './lane';
+import { Dot, DotLabel, Dots, Lane, OpenDot } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane';
 import {
   type LanePlace,
   TALL_LANE,
@@ -17,8 +16,8 @@ import {
   spotOn,
   tallLane,
   wideLane,
-} from './lane-layout';
-import { NowLine } from './now-line';
+} from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/lane-layout';
+import { NowLine } from '@/visual/pages/thoughts-in-progress/orchestration/scheduling/now-line';
 
 const LABEL =
   'What happens to what was missed. Vitamins, a backup by an agent and the rent each come back on fixed days. For a while nothing can be done, and three times of each pass. The missed vitamins are skipped. The backup is made once to catch up. Every missed rent still has to be paid.';
