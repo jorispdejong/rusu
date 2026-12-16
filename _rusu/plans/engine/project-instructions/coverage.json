@@ -6,8 +6,10 @@
     "engine/docs/HOW_TO_WRITE_PROJECT_MD.md": "35abe23fb655ce5ee24b13e8be9bfac2d049d4540936150eff86967848750db1"
   },
   "project-setup.md": {
-    "library/prompts/set-up-project.md": "5fd6806f419cc38a0b23226415de0a61db06c20261b8ac678dbf3839a9cebf09",
-    "starter-files/PROJECT.md": "8ea30b43425beeb9950b58daadcc4411e146791e71cadb01c76ac045aa7b9da4",
+    "cli/src/setup.rs": "8f29548df48c9477a67035c79bca572b58b4afc0b021e80f91b4f61cb56f0f79",
+    "setup/progress.md": "8f29548df48c9477a67035c79bca572b58b4afc0b021e80f91b4f61cb56f0f79",
+    "setup/set-up-project.md": "8f29548df48c9477a67035c79bca572b58b4afc0b021e80f91b4f61cb56f0f79",
+    "starter-files/PROJECT.md": "8f29548df48c9477a67035c79bca572b58b4afc0b021e80f91b4f61cb56f0f79",
     "starter-files/plans/MEMORY.md": "8e7c9089aff648ab510d92d5c1e8a6e951a0c844d3d54abd88631eedcf15700f",
     "starter-files/plans/README.md": "8e7c9089aff648ab510d92d5c1e8a6e951a0c844d3d54abd88631eedcf15700f"
   }

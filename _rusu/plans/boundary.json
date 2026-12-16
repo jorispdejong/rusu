@@ -71,6 +71,7 @@
     "packages/config",
     "packages/ui",
     "packages/utils",
+    "setup",
     "starter-files",
     "turbo.json"
   ],
