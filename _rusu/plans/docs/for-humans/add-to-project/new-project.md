@@ -16,7 +16,7 @@ Every figure has the chat with the agent at the left, as a place named "chat wit
 
 ### One message
 
-The user types "Read docs.rusu.app/for-agents and add it to my project". The chat then says "Reading the docs", "Installing Rusu", "Checking your machine" and "Starting in a new folder", one per step. `a7f2` walks from the chat to the docs, a place outside the machine named `docs.rusu.app/for-agents`, and light reads its three pages: install Rusu, check the machine and a new project. It walks to the place "your machine", where the block `rusu` is added and flashes. It walks to the tools of the user, `git`, `curl` and `tar`, and each gets a check. Then the folder `my-project` is added inside the machine with the chip `rusu init`, which flashes when `a7f2` comes to it. At the end `a7f2` goes back to the chat.
+The user types the prompt of the website, "Read docs.rusu.app/for-agents and add Rusu to my project". The chat then says "Reading the docs", "Installing Rusu", "Checking your machine" and "Starting in a new folder", one per step. `a7f2` walks from the chat to the docs, a place outside the machine named `docs.rusu.app/for-agents`, and light reads its three pages: install the command, new project and existing project. It walks to the place "your machine", where the block `rusu` is added and flashes. It walks to the tools of the user, `git`, `curl` and `tar`, and each gets a check. Then the folder `my-project` is added inside the machine with the chip `rusu init`, which flashes when `a7f2` comes to it. At the end `a7f2` goes back to the chat.
 
 The prose says the agent makes a folder for the project or takes the one the user names, and that `rusu init` creates the git repository when there is none. The figure draws the new folder alone.
 
@@ -61,4 +61,4 @@ All four figures take their earlier messages and the files of the project from s
 
 ## Open threads
 
-- The message in the chat is "Read docs.rusu.app/for-agents and add it to my project". The prompt of the website and of `packages/utils/src/install.ts` is "Read docs.rusu.app and add Rusu to my project".
+No open threads yet.

@@ -6,6 +6,8 @@ import remarkGfm from 'remark-gfm';
 
 import { ExternalLink } from '@rusu/ui/external-link';
 
+import { pageAddressOf } from '@/content-tree/markdown-address';
+
 import type { Heading } from './headings';
 import { linkKind } from './link-kind';
 import './prose.css';
@@ -47,7 +49,7 @@ export const Markdown = ({ source, headings, figures }: MarkdownProps) => {
           ),
           a: ({ href = '', children }) => {
             const kind = linkKind(href);
-            if (kind === 'in-site') return <Link href={href}>{children}</Link>;
+            if (kind === 'in-site') return <Link href={pageAddressOf(href)}>{children}</Link>;
             if (kind === 'in-page') return <a href={href}>{children}</a>;
             return <ExternalLink href={href}>{children}</ExternalLink>;
           },

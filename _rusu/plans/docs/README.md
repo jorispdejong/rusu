@@ -12,7 +12,7 @@ The user maintains Rusu and designs its systems by seeing them drawn. A system t
 
 The docs at `docs.rusu.app` are split into three parts, one per purpose. A page stands in exactly one of them. The plans, the code and the content carry the names of the parts.
 
-- **For agents** tells an agent all it needs to do everything for a person, as text. It starts at `/for-agents`.
+- **For agents** tells an agent, as text, all it needs to bring Rusu to a project for a person, up to where the project itself takes over. It starts at `/for-agents`.
 - **For humans** explains the whole of Rusu through figures, to the public and to the user. It starts at `/for-humans`.
 - **Thoughts in progress** is where the user designs through figures a system that is in progress or only an idea. It starts at `/thoughts-in-progress`. The header names it only by a link that is invisible until it is hovered or focused.
 
@@ -31,7 +31,7 @@ The three parts are one site, a Next.js app in `apps/docs`, held by [site/](site
 
 # Cursor
 
-What the pages for agents say waits for the user, who takes it up later, in [for-agents/](for-agents/README.md). Figures in [for-humans/](for-humans/README.md) and in [thoughts-in-progress/](thoughts-in-progress/README.md) wait for the user's review.
+The pages for agents wait for a release and for the docs to go online, in [for-agents/](for-agents/README.md). Figures in [for-humans/](for-humans/README.md) and in [thoughts-in-progress/](thoughts-in-progress/README.md) wait for the user's review.
 
 # Open threads
 

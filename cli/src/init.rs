@@ -264,7 +264,7 @@ fn listed(project: &Path, names: &[String]) -> Result<String, Error> {
 
 fn instruction() -> String {
     format!(
-        "{WORKSPACE}/{UNSETTLED}/ holds what Rusu needs in each, and {WORKSPACE}/{ORIGINALS}/ holds a copy of what the project had.\nSettle each file with the user in the project itself, then delete it from {WORKSPACE}/{UNSETTLED}/. Run `rusu init` when none is left."
+        "{WORKSPACE}/{UNSETTLED}/ holds what Rusu needs in each, and {WORKSPACE}/{ORIGINALS}/ holds a copy of what the project had.\nWhat Rusu needs is added to the file, and the project's own content stays in it. CLAUDE.md needs one line, @AGENTS.md, beside its own lines. The text of Rusu stands above the rest in AGENTS.md, and below the rest in the git hook.\nSettle each file with the user in the project itself, then delete it from {WORKSPACE}/{UNSETTLED}/. Run `rusu init` when none is left."
     )
 }
 

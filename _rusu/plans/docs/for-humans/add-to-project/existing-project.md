@@ -8,7 +8,7 @@ Rusu requires code that is modular and the intention behind that code. Both are 
 
 Adding Rusu to an existing project is one of the hardest parts of the whole Rusu ecosystem, and the user skips it for now. The focus is on setting up a new project, held by [new-project.md](new-project.md).
 
-The page says so in prose: the process is highly manual today, why it is, and that it is skipped for now. It leads the reader to New project. It has no figure, because the user asked only for this statement.
+The page says so in prose: the process is highly manual today, why it is, and that it is skipped for now. It leads the reader to New project. What an agent tells a user who wants it anyway is held by [pages.md](../../for-agents/pages.md). It has no figure, because the user asked only for this statement.
 
 ## Steps
 

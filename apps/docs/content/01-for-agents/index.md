@@ -1,17 +1,28 @@
 # Rusu
 
-Rusu is a repository layout for projects built mostly by AI agents. An agent starts every session with no context. Rusu stores what an agent needs as a tree of plans, binds each plan to the code it describes, and flags a plan the moment that code changes.
+An agent starts every session with no context, so what it needs to know about a project has to stand in the project. Rusu is a folder, `_rusu/`, that holds this: what each part of the project is and why, and how the user wants the work done. Agents read it when they start and keep it true while they work.
 
-## Start here
+These pages bring you to the moment a project holds that folder. From there the `rusu` command prints each next step, and the manuals in `_rusu/docs/` say how to work.
 
-Read [Install](/for-agents/install) to put Rusu in a project.
+## Where the project stands
 
-## How Rusu works
+Look at the project before you install anything. What it holds decides what you do.
 
-To see how Rusu works, read [How Rusu works](/for-humans). It is written for a person, and shows Rusu through figures.
+- **It holds `_rusu/rusu.toml`.** It already runs on Rusu. Follow [A project that already runs on Rusu](#a-project-that-already-runs-on-rusu).
+- **It holds `_rusu/.init/` and no `_rusu/rusu.toml`.** An install was started and not finished. Read [Install the command](/for-agents/install.md) when `rusu --version` gives no answer, and then run `rusu init` in the top folder of the project.
+- **It holds code.** It is an existing project. Read [Existing project](/for-agents/existing-project.md) before you install anything, because the user has a decision to make first.
+- **It is empty, or holds only the first files of a project,** such as a README, notes or an untouched scaffold. It is a new project. Read [Install the command](/for-agents/install.md), then [New project](/for-agents/new-project.md).
 
-- [What a project holds](/for-humans/what-a-project-holds) shows the components: the engine, the plan folders, the project instructions and the user instructions.
-- [Using it](/for-humans/using-it) shows what an agent reads, and [Maintaining it](/for-humans/maintaining-it) what an agent writes and how it stays true.
-- [A session](/for-humans/a-session) shows one agent doing both in one run.
-- [Installation](/for-humans/installation) shows how the `rusu` command reaches a machine.
-- [Add to project](/for-humans/add-to-project) shows what Rusu adds to a project, how it gets there, and how it is upgraded.
+A project that could be either new or existing counts as existing. That page changes nothing before the user has decided.
+
+When no project is open and the user named none, ask which folder it is.
+
+## A project that already runs on Rusu
+
+The `AGENTS.md` in its top folder says how to work in it, and takes over from these pages. The machine needs the `rusu` command, so read [Install the command](/for-agents/install.md) when `rusu --version` gives no answer. Then run `rusu init` in the top folder of the project. It goes on with whatever is not set up yet, for the project or for this user. When it answers that the project already holds Rusu, nothing is left to set up.
+
+`rusu upgrade` brings in a newer version of Rusu. Run it only when the user asks for it.
+
+## When the user wants to know what Rusu is
+
+Read [How Rusu works](/for-humans.md) and the pages it leads to, and answer from them. Send the user to `docs.rusu.app/for-humans`, which shows the same through figures.

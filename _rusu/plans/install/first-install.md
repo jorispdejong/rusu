@@ -52,7 +52,7 @@ Every install writes the folder `_rusu/.init/`. It carries the project from the 
 
 `rusu/` lists only what needs a decision from the user. Everything mechanical belongs to the command.
 
-The agent settles each file with the user in the project itself. It then deletes the file from `rusu/`. These hold for a settled file.
+The agent settles each file with the user in the project itself. It then deletes the file from `rusu/`. The list the command prints says that the project's own content stays in a settled file and where the part of Rusu goes, because an agent otherwise takes the file in `rusu/` for the whole of what the file may hold. These hold for a settled file.
 
 - **`AGENTS.md`** keeps the project's own rules below the text of Rusu. The setup moves them to `PROJECT.md`, as [project-setup.md](../engine/project-instructions/project-setup.md) holds.
 - **The post-commit hook** that holds the project's own part carries no marker of Rusu, so `rusu hooks install` never replaces it. Rusu's part stands last, because it exits early.

@@ -28,7 +28,7 @@ type Layout = {
 };
 
 const LABEL =
-  'One message. In the chat with their agent the user types: read docs.rusu.app/for-agents and add it to my project. Agent a7f2 does the rest, and the chat says what it is doing. It reads the docs, which hold how to install Rusu, what the machine needs and how a new project starts. It installs rusu on the machine of the user. It checks that the machine has git, curl and tar. It makes a new folder, my-project, and runs rusu init in it.';
+  'One message. In the chat with their agent the user types: read docs.rusu.app/for-agents and add Rusu to my project. Agent a7f2 does the rest, and the chat says what it is doing. It reads the docs, which hold how to install the command, how a new project starts and what an existing project asks. It installs rusu on the machine of the user. It checks that the machine has git, curl and tar. It makes a new folder, my-project, and runs rusu init in it.';
 
 const SUMMARY = 'one message from the user, and the agent does everything up to rusu init';
 
@@ -50,7 +50,7 @@ const STEP_STOPS = [ABSENT, AT_DOCS, AT_RUSU, AT_TOOLS, AT_CHIP];
 const FIRST_WORK = 1;
 
 const DOCS = 'docs.rusu.app/for-agents';
-const PAGES = ['install Rusu', 'check the machine', 'a new project'];
+const PAGES = ['install the command', 'new project', 'existing project'];
 const TOOLS = ['git', 'curl', 'tar'];
 const INIT = 'rusu init';
 
@@ -61,9 +61,9 @@ const WIDE: Layout = {
   docs: {
     place: { x: 370, y: 14, width: 550, height: 110 },
     pages: [
-      { x: 390, y: 68, width: 160 },
-      { x: 560, y: 68, width: 170 },
-      { x: 740, y: 68, width: 160 },
+      { x: 390, y: 68, width: 186 },
+      { x: 586, y: 68, width: 142 },
+      { x: 738, y: 68, width: 162 },
     ],
     agent: { x: 884, y: 40 },
   },
@@ -89,9 +89,9 @@ const TALL: Layout = {
   docs: {
     place: { x: 6, y: 312, width: 348, height: 154 },
     pages: [
-      { x: 22, y: 364, width: 152 },
-      { x: 182, y: 364, width: 156 },
-      { x: 22, y: 410, width: 316 },
+      { x: 22, y: 364, width: 316 },
+      { x: 22, y: 410, width: 152 },
+      { x: 182, y: 410, width: 156 },
     ],
     agent: { x: 326, y: 338 },
   },

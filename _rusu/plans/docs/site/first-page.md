@@ -8,7 +8,7 @@ A person sends their agent to `docs.rusu.app`, and a person opens the same addre
 
 The page asks one question, "Are you an agent or a human?", above two panels that are its answers. A small line under the question says "Or are you dancer?". The user asked for it as a nod to the song Human by The Killers, so its missing "a" is meant. The line links to the song on YouTube in a new tab. It reads as plain text until the pointer or the keyboard focus is on it, and then shows an underline and the arrow of an outside link. The user wants the link to be a find and not obvious, so a touch screen shows no sign of it. The Markdown for an agent leaves the line out. Each panel is one link. "I'm an agent" leads to `/for-agents` and says "Text you can act on." "I'm a human" leads to `/for-humans` and says "Visuals that show how Rusu works." The page stands in no part, so it has the header and no tree of pages. It does not name Thoughts in progress.
 
-Each panel shows what its part is made of. The panel for an agent shows the opening of the page Install as plain Markdown, which fades out. The panel for a human shows a mark that agents take apart, on a soft gradient of the brand. The panels stand side by side from the width `md` and are stacked below it. The question and the panels rise in as the page loads, and a panel lifts under the pointer.
+Each panel shows what its part is made of. The panel for an agent shows the opening of the page Install the command as plain Markdown, which fades out. The panel for a human shows a mark that agents take apart, on a soft gradient of the brand. The panels stand side by side from the width `md` and are stacked below it. The question and the panels rise in as the page loads, and a panel lifts under the pointer.
 
 ### The mark in the panel for a human
 
@@ -22,7 +22,7 @@ The forms have three, four, five and six slim lobes, and the round after six lob
 
 ### What an agent reads
 
-An agent is answered with the Markdown of the page and not with the page itself, as [markdown.md](../for-agents/markdown.md) holds. That Markdown is `content/index.md`. It is written for an agent alone and stays a few lines long, because every agent that is sent to the docs pays for it. It says in one sentence what Rusu does, and then leads to Install, to the top of For agents and to For humans. It links to the pages for agents at their Markdown addresses, so any tool that follows a link gets Markdown.
+An agent is answered with the Markdown of the page and not with the page itself, as [markdown.md](../for-agents/markdown.md) holds. That Markdown is `content/index.md`. It is written for an agent alone and stays a few lines long, because every agent that is sent to the docs pays for it. It says in one sentence what Rusu does, and then leads an agent to the top of For agents and a human to For humans. It leads to no page below the top, because what the project holds decides which page an agent needs. It links to For agents at its Markdown address, so any tool that follows the link gets Markdown.
 
 An agent whose tool takes the rendered page reads the question and the two links. The Markdown in the panel is decoration and would read as a page cut short. So its text stands in the stylesheet and not in the HTML, and the picture of a panel is hidden from assistive technology. The answer of a panel stands before its picture in the HTML.
 
