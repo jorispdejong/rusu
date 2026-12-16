@@ -169,13 +169,15 @@ Some crossroads are not the agent's to settle. These are reshaping a tree whose 
 
 `QUESTIONS.md` solves this. The agent parks the question in the file. The user answers when it suits them. A later agent picks the work up from the answer.
 
-- **A plan question is never put to the user directly.** Wherever a manual says "confirm", "ask" or "raise", it means to write it in `QUESTIONS.md` and to stop pursuing what it blocks.
+- **A plan question is always written down.** Wherever a manual says "confirm", "ask" or "raise", it means to write it in `QUESTIONS.md` and to stop pursuing what it blocks. This holds also when the user is in the chat, because a question asked only there is gone when the session ends.
+- **The end of your reply names each question you raised.** A user who is there can then answer in the chat. An answer in the chat counts as an answer in the file.
 - **Ease is not permission to answer it.** A crossroad stays blocking when one of its directions looks cheap to build, locally compatible or easy to undo. Taking that direction to keep the work moving silently answers a question that was the user's.
 - **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none.
 - **Raising a question.** Write it into the `QUESTIONS.md` beside the plan, set the blocked step to `[!]` with a note pointing there, propagate the marker upward, and continue on any work the question does not block.
 - **An unanswered question closes the work it blocks.** Do not start that work, do not improvise the decision, and do not route around it. Report that the plan hinges on the answer.
 - **A resolved question is removed.** What it settled moves into the Approach. The file is deleted once it is empty.
-- **A request that has no place in the tree yet is asked directly**, because no plan exists to hold the question.
+- **A question that no plan can hold is asked directly.** It is about a request that has no place in the tree yet, about how to work in the project, or about this user alone. `QUESTIONS.md` is committed for every user, so what one user has to answer for themselves never goes there.
+- **A direct question with no user there to answer it is reported.** Finish the work that does not need the answer, leave the rest undone, and name the missing answer in your final report. A subagent reports it to the agent that started it.
 
 The file format, an example, how to write the problem statement and how to resume from an answer are in [files/QUESTIONS.md](files/QUESTIONS.md). Read it before raising or resuming a question.
 
