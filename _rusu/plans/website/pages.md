@@ -2,7 +2,7 @@
 
 ## What & why
 
-A person who lands on the website decides in a few seconds whether Rusu is for them. The home page has to say what Rusu is, and the install page has to get Rusu into a project. This plan holds what the header, the footer and each page hold, and why. How they look is held by their designs in Paper, which follow the [brand system](../brand/system.md). How the site is built is held by [app.md](app.md).
+A person who lands on the website decides in a few seconds whether Rusu is for them. The home page has to say what Rusu is, and the install page has to get Rusu into a project. This plan holds what the header, the footer and each page hold, and why. How they look is held by their designs in Paper, which follow the [brand system](../brand/system.md). How the pages are built is held by the plans beside this one.
 
 ## Approach
 
@@ -45,4 +45,4 @@ An address the site does not have shows a page that says so, with the headline "
 
 ## Open threads
 
-- The designs show the desktop width only. The narrow widths have no design.
+No open threads yet.

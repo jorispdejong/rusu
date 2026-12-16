@@ -37,7 +37,7 @@ export const InTheBox = () => (
             height={440}
             className='pointer-events-none absolute -top-[90px] -right-[90px] size-[300px] max-w-none animate-turn opacity-90 xl:-top-[110px] xl:-right-[120px] xl:size-[440px]'
           />
-          <p className={`relative text-mint dark:text-cyan ${PART_NAME}`}>engine</p>
+          <p className={cn('relative text-mint dark:text-cyan', PART_NAME)}>engine</p>
           <h3 className='relative font-display text-[28px] leading-[34px] font-medium tracking-[-0.02em] lg:text-[34px] lg:leading-10'>
             The part that is the same in every project
           </h3>
@@ -55,7 +55,7 @@ export const InTheBox = () => (
             )}
           >
             <div className='flex flex-col gap-3 xl:w-[300px] xl:shrink-0'>
-              <p className={`text-coral ${PART_NAME}`}>cli</p>
+              <p className={cn('text-coral', PART_NAME)}>cli</p>
               <h3 className={PART_TITLE}>One binary, rusu</h3>
               <p className='text-body text-ink/84'>Puts Rusu in a project and brings it to newer versions.</p>
             </div>
@@ -84,7 +84,7 @@ export const InTheBox = () => (
               className='pointer-events-none absolute -top-[60px] -right-[88px] hidden max-w-none animate-turn opacity-70 xl:block'
             />
             <div className='relative flex max-w-[420px] flex-col gap-3'>
-              <p className={`text-blue ${PART_NAME}`}>library</p>
+              <p className={cn('text-blue', PART_NAME)}>library</p>
               <h3 className={PART_TITLE}>Somewhere to start from</h3>
               <p className='text-body text-ink/90'>Conventions and prompts a project can start from.</p>
             </div>

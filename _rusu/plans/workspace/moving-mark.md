@@ -2,7 +2,7 @@
 
 ## What & why
 
-Both sites show a mark that agents work on, each with a story of its own. The user wanted the docs to be a variation with a different theme throughout, and not the same animation twice. What the two share is how a mark is drawn and moved, and two copies of that would drift apart. This plan holds the shared drawing. The stories are held by [app.md](../website/app.md) for the hero of the website and by [first-page.md](../docs/site/first-page.md) for the first page of the docs.
+Both sites show a mark that agents work on, each with a story of its own. The user wanted the docs to be a variation with a different theme throughout, and not the same animation twice. What the two share is how a mark is drawn and moved, and two copies of that would drift apart. This plan holds the shared drawing. The stories are held by [hero-mark.md](../website/hero-mark.md) for the hero of the website and by [first-page.md](../docs/site/first-page.md) for the first page of the docs.
 
 ## Approach
 

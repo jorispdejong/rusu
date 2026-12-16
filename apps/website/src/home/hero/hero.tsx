@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { cn } from '@rusu/ui/class-names';
 import { SceneCanvas } from '@rusu/ui/scene/scene-canvas';
 
-import { createHeroScene } from '@/home/hero-scene';
+import { createHeroScene } from '@/home/hero/scene';
 import { PromptActions } from '@/prompt/prompt-actions';
 import { Pool } from '@/section/pool';
 import { Stress } from '@/section/stress';

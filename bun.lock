@@ -41,6 +41,7 @@
     "apps/website": {
       "name": "@rusu/website",
       "dependencies": {
+        "@rusu/brand": "workspace:*",
         "@rusu/ui": "workspace:*",
         "@rusu/utils": "workspace:*",
         "next": "catalog:",
