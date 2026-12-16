@@ -156,9 +156,23 @@
       "apps/docs/tests/figure/player/view-share.test.ts"
     ]
   },
+  "engine": {
+    "verdict": "cleaned",
+    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
+    "date": "2026-12-16",
+    "files": [
+      "_rusu/plans/engine/MEMORY.md",
+      "_rusu/plans/engine/README.md",
+      "_rusu/plans/engine/coverage.json",
+      "_rusu/plans/engine/entry-files.md",
+      "engine/root/.claude/settings.json",
+      "engine/root/AGENTS.md",
+      "engine/root/CLAUDE.md"
+    ]
+  },
   "engine/project-instructions": {
     "verdict": "cleaned",
-    "at": "e97c773e8d8dd9252adf817b61a03d4cc60940fb3051576d7e84dba17fdbe4e3",
+    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/project-instructions/MEMORY.md",
@@ -181,7 +195,7 @@
   },
   "engine/recursive-planning": {
     "verdict": "cleaned",
-    "at": "e97c773e8d8dd9252adf817b61a03d4cc60940fb3051576d7e84dba17fdbe4e3",
+    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/recursive-planning/MEMORY.md",
@@ -257,7 +271,7 @@
   },
   "engine/recursive-planning/git": {
     "verdict": "cleaned",
-    "at": "5cffed71e6be980224b5e44ad2b55021ec215ae635cc2e1387250ebe2e89d93f",
+    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/recursive-planning/git/MEMORY.md",
@@ -276,7 +290,7 @@
   },
   "engine/self-maintenance": {
     "verdict": "cleaned",
-    "at": "5cffed71e6be980224b5e44ad2b55021ec215ae635cc2e1387250ebe2e89d93f",
+    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
     "date": "2026-12-16",
     "files": [
       "_rusu/plans/engine/self-maintenance/MEMORY.md",
@@ -286,6 +300,22 @@
       "_rusu/plans/engine/self-maintenance/updates.md",
       "engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md",
       "engine/docs/SELF_MAINTENANCE.md"
+    ]
+  },
+  "engine/user-instructions": {
+    "verdict": "cleaned",
+    "at": "197956f7344b8d744c4486fbba8a369791d1424a8aa7338fa8826b5c25175d45",
+    "date": "2026-12-16",
+    "files": [
+      "_rusu/plans/engine/user-instructions/MEMORY.md",
+      "_rusu/plans/engine/user-instructions/README.md",
+      "_rusu/plans/engine/user-instructions/coverage.json",
+      "_rusu/plans/engine/user-instructions/user-md.md",
+      "_rusu/plans/engine/user-instructions/user-setup.md",
+      "cli/src/user.rs",
+      "cli/tests/user.rs",
+      "engine/docs/SET_UP_USER.md",
+      "engine/root/_rusu/.gitignore"
     ]
   }
 }
