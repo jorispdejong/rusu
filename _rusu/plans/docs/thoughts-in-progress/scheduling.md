@@ -14,6 +14,7 @@ This holds for the design.
 
 - **Scheduling of something in a one-off or a project differs from scheduling of the agents that work in orchestration.** The second needs something that starts an agent, and the first might not.
 - **Scheduling is one underlying data structure, and everything else hooks onto it.** It is modular, and it is exposed to the user and to agents alike. It holds nothing more and nothing less than scheduling needs, with no redundancy and a single source of truth for each fact. It is held by [data-model.md](data-model.md). Alarms, a UI or anything else is connected once the structure is complete. The user called it "partly" a calendar, "but different".
+- **Agents reach it through MCP, and how they use it is designed before anything is built on it.** The user said "The hard part is to think through HOW we want the agents to use it". A calendar comes after that.
 
 Every figure draws time as a line from left to right. What is scheduled is a dot on its line, in ink for the user and in coral for an agent. Each example has a line of its own, with its form as the title and the example under it. At rest a line marked "now" moves over all of them again and again, and a dot lights up in mint as it passes. The narrated line of every figure is hidden.
 
@@ -27,12 +28,17 @@ Every figure draws time as a line from left to right. What is scheduled is a dot
 
 - [x] Build the page with figures that propose the forms of scheduling.
 - [x] The user settles the forms of scheduling.
-- [~] Design the data structure, held by [data-model.md](data-model.md).
+- [x] Design the data structure, held by [data-model.md](data-model.md).
+- [~] Design how agents use it.
 - [ ] Design where it stands and what keeps the schedule.
 
 ## Open threads
 
 - Whether something that needs two conditions at once is drawn, such as a tax return that needs both its season and a statement.
 - Whether the page shows when something that comes back ends, such as never, after a number of times or once something is reached.
+- What an agent may change by itself, and what it has to ask the user first.
+- How a rule an agent misunderstood is noticed before its date passes.
+- Whether an agent schedules its own follow-ups, and what ends them.
+- What happens when the work of an agent fails or never comes back.
 - Whether the rule of something that comes back stands with its work, in its project or its one-off.
 - Whether one alarm on the machine of the user reads all the dates, or something like OpenClaw starts the agents.

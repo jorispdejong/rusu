@@ -87,7 +87,7 @@ The design is the page at `/thoughts-in-progress/orchestration/scheduling/the-da
 
 - [x] Design the structure and test it.
 - [x] Build the page.
-- [ ] The user reviews the structure.
+- [x] The user reviews the structure.
 
 ## Open threads
 
