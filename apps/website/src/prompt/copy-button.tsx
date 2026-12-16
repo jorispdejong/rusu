@@ -13,13 +13,11 @@ const MESSAGES: Record<CopyStatus, string> = {
 interface CopyButtonProps {
   text: string;
   subject: string;
-  copiedMessage?: string;
   className?: string;
 }
 
-export const CopyButton = ({ text, subject, copiedMessage, className }: CopyButtonProps) => {
+export const CopyButton = ({ text, subject, className }: CopyButtonProps) => {
   const { status, copy } = useCopy(text);
-  const message = status === 'copied' && copiedMessage ? copiedMessage : MESSAGES[status];
 
   const handleCopy = () => {
     void copy();
@@ -63,7 +61,7 @@ export const CopyButton = ({ text, subject, copiedMessage, className }: CopyButt
         data-visible={status === 'idle' ? undefined : ''}
         className='pointer-events-none absolute right-0 bottom-full z-10 mb-2.5 translate-y-1.5 rounded-full bg-ink px-3.5 py-1.5 text-small leading-5 font-semibold whitespace-nowrap text-ground opacity-0 shadow-[0_8px_20px] shadow-night/20 transition-[translate,opacity] duration-300 ease-settle data-visible:translate-y-0 data-visible:opacity-100'
       >
-        {message}
+        {MESSAGES[status]}
       </span>
     </span>
   );

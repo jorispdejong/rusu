@@ -22,6 +22,7 @@
     "./theme-script": "./src/theme-script.ts",
     "./theme-switch": "./src/theme-switch.tsx",
     "./external-link": "./src/external-link.tsx",
+    "./github-link": "./src/github-link.tsx",
     "./motion/motion.css": "./src/motion/motion.css",
     "./motion/reveal": "./src/motion/reveal.tsx",
     "./motion/rise": "./src/motion/rise.ts"

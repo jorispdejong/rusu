@@ -2,7 +2,7 @@
 
 ## What & why
 
-A person who reads the prompt may want to install by hand or read the docs first. A person needs to tell a link that stays on the site from one that opens another site. This plan holds the links Install and Docs that stand below the prompt, and the arrow link that leads within the site. Where they stand is held by [prompt.md](prompt.md).
+A person who reads the prompt may want to know more about installing, or read the docs first. A person needs to tell a link that stays on the site from one that opens another site. This plan holds the links Install and Docs that stand below the prompt, and the arrow link that leads within the site. Where they stand is held by [prompt.md](prompt.md).
 
 ## Approach
 

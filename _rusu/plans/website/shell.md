@@ -8,7 +8,7 @@ Every page needs the same way to the install page, the docs and the repository. 
 
 The header is the `SiteHeader` of `@rusu/ui`. Its logo leads to the home page. Its navigation holds Install, Docs and the theme switch of `@rusu/ui`. Install is a link inside the site. Docs opens `docs.rusu.app` in a new tab. Install is marked as the current page while the install page is open. At a phone width the navigation gives way to the menu of the header. The menu holds Home, Install, Docs, GitHub and the labelled theme switch. In it Docs and GitHub open a new tab, and the link of the open page is blue.
 
-The footer is rendered by the home page alone, after its `main`. It holds the gradient rule of the brand, the logo beside the description of the site, and a navigation named "Footer". The rule flows slowly and is hidden from assistive technology. The navigation holds Install, Docs and the GitHub icon. The GitHub icon opens the repository in a new tab and is named "GitHub (opens in a new tab)" for a screen reader. A text link in the header or the footer turns blue on hover. A blue line then grows under it from the left. The line stays under the link of the open page.
+The footer is rendered by the home page alone, after its `main`. It holds the gradient rule of the brand, the logo beside the description of the site, and a navigation named "Footer". The rule flows slowly and is hidden from assistive technology. The navigation holds Install, Docs and the GitHub icon. The GitHub icon is the `GitHubLink` of `@rusu/ui` and leads to the repository. A text link in the header or the footer turns blue on hover. A blue line then grows under it from the left. The line stays under the link of the open page.
 
 ## Steps
 
@@ -17,4 +17,4 @@ The footer is rendered by the home page alone, after its `main`. It holds the gr
 
 ## Open threads
 
-- Whether the GitHub icon is shared with the docs waits for the answer to Q3 in [QUESTIONS.md](QUESTIONS.md).
+No open threads yet.

@@ -1,9 +1,10 @@
+import { GitHubLink } from '@rusu/ui/github-link';
 import { Logo } from '@rusu/ui/logo';
 import { ThemeSwitch } from '@rusu/ui/theme-switch';
+import { GITHUB_URL } from '@rusu/utils/site-links';
 
 import { getOutlines } from '@/content-tree/tree';
 
-import { GitHubLink } from './github-link';
 import { Menu } from './menu/menu';
 import { SectionLinks } from './section-links';
 
@@ -17,7 +18,7 @@ export const Header = () => (
         <SectionLinks />
       </nav>
       <div className='hidden items-center justify-self-end gap-5 lg:flex'>
-        <GitHubLink />
+        <GitHubLink href={GITHUB_URL} />
         <ThemeSwitch />
       </div>
       <Menu outlines={getOutlines()} />

@@ -30,7 +30,7 @@ A route file only sets its metadata and renders the component of its page. The c
 
 The page title of the home page is "Rusu, the project engine for agents". Every other page is titled with its own name, followed by "| Rusu".
 
-The summary of the site is the description of the home page and of the page not found. It says that Rusu keeps a project ready for agents, and that each agent comes in cold, does its part and leaves the project ready for the next. The install page has a description of its own, which offers the agent first and the one command second. The home page and the install page each name their own address as canonical.
+The summary of the site is the description of the home page and of the page not found. It says that Rusu keeps a project ready for agents, and that each agent comes in cold, does its part and leaves the project ready for the next. The install page has a description of its own, which says that Rusu is made for agents and that a person asks theirs to add it. The home page and the install page each name their own address as canonical.
 
 A shared link of any page shows the preview of the home page. Its title is the headline "The project engine for agents", its text is the summary of the site, and its address is that of the home page. The preview asks for a large picture and names none.
 

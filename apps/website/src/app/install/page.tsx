@@ -5,7 +5,7 @@ import { INSTALL_ROUTE } from '@/shell/site';
 
 export const metadata: Metadata = {
   title: 'Install',
-  description: 'Ask your agent to add Rusu to your project, or install it by hand with one command.',
+  description: 'Rusu is made for agents. Ask yours to add it to your project.',
   alternates: { canonical: INSTALL_ROUTE },
 };
 

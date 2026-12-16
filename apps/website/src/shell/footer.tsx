@@ -1,8 +1,8 @@
 import { ExternalLink } from '@rusu/ui/external-link';
+import { GitHubLink } from '@rusu/ui/github-link';
 import { Logo } from '@rusu/ui/logo';
-import { DOCS_URL } from '@rusu/utils/site-links';
+import { DOCS_URL, GITHUB_URL } from '@rusu/utils/site-links';
 
-import { GithubLink } from '@/shell/github-link';
 import { BAR_LINK } from '@/shell/link-styles';
 import { NavLink } from '@/shell/nav-link';
 import { INSTALL_ROUTE, SITE_DESCRIPTION } from '@/shell/site';
@@ -25,7 +25,7 @@ export const Footer = () => (
         <ExternalLink href={DOCS_URL} className={BAR_LINK}>
           Docs
         </ExternalLink>
-        <GithubLink />
+        <GitHubLink href={GITHUB_URL} />
       </nav>
     </div>
   </footer>

@@ -22,15 +22,15 @@ A section that explains Rusu shows Rusu at work once. It holds no without and wi
 
 ## Asking an agent is the default way to install
 
-The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app and add Rusu to my project", with a button that copies it. Install and Docs stay on the home page as secondary actions. The closing section of the home page holds the same prompt with Install and Docs below it, as the user asked. **Why:** the user wants an agent to do the whole installation for the person. docs.rusu.app is written for exactly that. The user still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
+The hero and the install page lead with one prompt for a person to give their agent, "Read docs.rusu.app/for-agents and add Rusu to my project", with a button that copies it. Install and Docs stay on the home page as secondary actions. The closing section of the home page holds the same prompt with Install and Docs below it, as the user asked. **Why:** the user wants an agent to do the whole installation for the person. docs.rusu.app/for-agents is written for exactly that. The user still wants Install and Docs shown somewhere. **Mistake it prevents:** making Install or Docs the main action again, or dropping them because the prompt replaces them.
 
 ## The label of the prompt is a folder tab on the box of the prompt
 
 The label "Tell your agent" sits on a folder tab joined without a seam to the top left of the box of the prompt, in the colour of the box. Label and prompt read as one object. **Why:** the user found the prompt separate from a label standing above it. The user rejected the label as a chip inside the box beside the prompt with "No. On the left above." A blue chip overlapping the border of the box drew "No, can't we expand the pill?" Shown the label inside an expanded box above the prompt, the user asked "Maybe more like a tab?" **Mistake it prevents:** setting the label as a free line above the box, inside the box beside the prompt, or as a coloured chip laid over the border of the box, and reading the rejected blue chip as a rejection of every tab.
 
-## The install page jokingly says to ask an agent
+## The install page is for agents and holds no command
 
-The install page tells a person, with a light joke, to just ask their agent. It keeps the commands for a person who really wants to install by hand. **Why:** the user wants the page to say "more jokingly to just ask an agent unless they really want to do it themselves". **Mistake it prevents:** writing the install page as a plain list of commands, or as dry instructions on prompting an agent.
+The install page tells a person, with a light joke, to just ask their agent, and then speaks to the agent itself. It shows no install command. Its last section sends a person who really wants to install by hand to docs.rusu.app. **Why:** the user wants the page "to convey that rusu is not meant for humans, but for agents", in place of the install commands. The user also asked for a final section that sends a person who "really wants to install it themselves" to docs.rusu.app. **Mistake it prevents:** bringing the shell command, the PowerShell command or a list of `rusu` commands back to the install page, or writing it as dry instructions on prompting an agent.
 
 ## How it works shows one binary and many projects
 
@@ -46,7 +46,7 @@ The section "How it works" stands on the page ground, with no rounded panel, gra
 
 ## The install has a page of its own
 
-The install commands stand on the install page, and the hero and the header lead there through Install. The navigation of the header holds only Install, Docs and the theme switch. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, and an install page. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the header.
+Installing stands on the install page, and the hero and the header lead there through Install. The navigation of the header holds only Install, Docs and the theme switch. **Why:** the user asked for Install and Docs in the hero, the same two as text links at the right of the navigation, and an install page. **Mistake it prevents:** placing the install command in the hero in place of Install, or adding links beside Install and Docs in the header.
 
 ## The install page has no footer
 

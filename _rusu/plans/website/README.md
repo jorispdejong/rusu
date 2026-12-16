@@ -31,4 +31,4 @@ Next are the reviews by the user in [pages.md](pages.md). [QUESTIONS.md](QUESTIO
 
 # Open threads
 
-- Where the site is hosted, and when it goes online, waits for the answer to Q1 in [QUESTIONS.md](QUESTIONS.md).
+No open threads yet.

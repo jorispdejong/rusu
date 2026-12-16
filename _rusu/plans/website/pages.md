@@ -32,7 +32,11 @@ The home page is lean. Its figures and its structure carry it, and its paragraph
 
 ### The install page
 
-The install page tells a person, with a light joke, to ask their agent, and holds the prompt. Below it stands a part for a person who really wants to install by hand. It holds the shell command, the PowerShell command and what `rusu init`, `rusu upgrade` and `rusu self update` do.
+The install page conveys that Rusu is made for agents and not for people. It holds no command.
+
+- **The opening** holds the headline "Don't install it. Ask your agent to." and the prompt.
+- **The letter** tells the person "You can stop reading here. The rest is for your agent." Below it stands a short letter written to the agent. The letter says that an agent starts every session knowing nothing, and that Rusu is a folder that catches it up. It names what the folder holds, and asks the agent to leave it true for the next one.
+- **By hand** asks "Really want to do it yourself?" and sends that person to `docs.rusu.app`, which holds the commands.
 
 ### The page not found
 
