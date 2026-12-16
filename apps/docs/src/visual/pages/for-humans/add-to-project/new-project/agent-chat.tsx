@@ -15,9 +15,19 @@ import type { Box } from '@/visual/pages/for-humans/parts';
 
 import { Scrolled } from './scrolled';
 
+type ChatOption = { name: string; isPicked: boolean };
+
 export type ChatEntry =
   | { kind: 'user'; lines: string[]; step: number }
   | { kind: 'agent'; lines: string[]; step: number }
+  | {
+      kind: 'options';
+      title: string;
+      question: string;
+      options: ChatOption[];
+      step: number;
+      pickStep: number;
+    }
   | { kind: 'work'; text: string; step: number }
   | { kind: 'command'; verb: string; name: string; step: number };
 
@@ -47,10 +57,15 @@ const USER_ROOM = 48;
 const USER_RADIUS = 20;
 const TYPING_DELAY_MS = 500;
 const STAND_GAP = 20;
+const OPTIONS_HEAD = 56;
+const OPTION_HEIGHT = 27;
+const OPTION_INSET = 26;
+const SKIPPED_OPACITY = 0.45;
 
 const entryHeight = (entry: ChatEntry): number => {
   if (entry.kind === 'work') return WORK_HEIGHT;
   if (entry.kind === 'command') return COMMAND_HEIGHT;
+  if (entry.kind === 'options') return OPTIONS_HEAD + entry.options.length * OPTION_HEIGHT + BUBBLE_PAD_Y;
   return entry.lines.length * LEADING + BUBBLE_PAD_Y * 2;
 };
 
@@ -68,6 +83,9 @@ export const chatEntryBox = ({ box, gap, earlierRoom = 0 }: ChatLayout, entries:
   const height = entryHeight(entry);
   if (entry.kind === 'work') return { ...left, width: box.width - INSET * 2, height };
   if (entry.kind === 'command') return { ...left, width: COMMAND_INSET + commandWidth(entry.name), height };
+  if (entry.kind === 'options') {
+    return { ...left, width: OPTION_INSET + bubbleWidth(entry.options.map(({ name }) => name)), height };
+  }
   const width = bubbleWidth(entry.lines);
   if (entry.kind === 'agent') return { ...left, width, height };
   return { ...left, x: box.x + box.width - USER_ROOM - width, width, height };
@@ -111,6 +129,57 @@ const AgentBubble = ({ box, lines }: { box: Box; lines: string[] }) => (
       </FigureText>
     ))}
   </g>
+);
+
+const OptionRow = ({ x, y, option, pickStep }: Point & { option: ChatOption; pickStep: number }) => {
+  const mark = { x: x + 8, y };
+  const name = (
+    <FigureText x={x + OPTION_INSET} y={y + 5}>
+      <tspan className='text-[14.5px] font-medium'>{option.name}</tspan>
+    </FigureText>
+  );
+  const openMark = <circle cx={mark.x} cy={mark.y} r='7.5' fill='none' strokeWidth='1.5' className='stroke-ink/35' />;
+  const offered = (
+    <>
+      {openMark}
+      {name}
+    </>
+  );
+
+  return (
+    <StepGate from={pickStep} otherwise={offered}>
+      {option.isPicked ? <HoldsCheck {...mark} /> : <g opacity={SKIPPED_OPACITY}>{openMark}</g>}
+      <g opacity={option.isPicked ? 1 : SKIPPED_OPACITY}>{name}</g>
+    </StepGate>
+  );
+};
+
+type OptionsEntry = Extract<ChatEntry, { kind: 'options' }>;
+
+const OptionsBubble = ({ box, entry, pickStep }: { box: Box; entry: OptionsEntry; pickStep: number }) => (
+  <>
+    <g className={APPEAR} style={at(150)}>
+      <rect {...box} rx={BUBBLE_CORNER} strokeWidth='1.2' className='fill-coral/12 stroke-coral/45' />
+      <FigureText x={box.x + BUBBLE_PAD_X} y={box.y + BUBBLE_BASELINE}>
+        {entry.title}
+      </FigureText>
+      <FigureText x={box.x + BUBBLE_PAD_X} y={box.y + BUBBLE_BASELINE + LEADING} kind='note'>
+        {entry.question}
+      </FigureText>
+      {entry.options.map((option, index) => (
+        <OptionRow
+          key={option.name}
+          x={box.x + BUBBLE_PAD_X}
+          y={box.y + OPTIONS_HEAD + (index + 0.5) * OPTION_HEIGHT}
+          option={option}
+          pickStep={pickStep}
+        />
+      ))}
+    </g>
+    <StepGate from={pickStep}>
+      <User x={box.x + box.width + USER_ROOM / 2} y={box.y + box.height - USER_RADIUS} />
+    </StepGate>
+  </>
 );
 
 const WorkMark = ({ x, y }: Point) => (
@@ -177,6 +246,9 @@ const Entry = ({ entry, box, isEarlier = false }: { entry: ChatEntry; box: Box; 
   const step = isEarlier ? 0 : entry.step;
   if (entry.kind === 'user') return <UserBubble box={box} lines={entry.lines} isSent={isEarlier} />;
   if (entry.kind === 'agent') return <AgentBubble box={box} lines={entry.lines} />;
+  if (entry.kind === 'options') {
+    return <OptionsBubble box={box} entry={entry} pickStep={isEarlier ? 0 : entry.pickStep} />;
+  }
   if (entry.kind === 'work') return <WorkLine box={box} text={entry.text} step={step} />;
   return <CommandLine box={box} verb={entry.verb} name={entry.name} step={step} />;
 };

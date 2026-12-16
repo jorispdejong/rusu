@@ -11,6 +11,7 @@ export type FilesLayout = {
 };
 
 export const PROJECT = 'my-project';
+export const SETUP = 'Set up project';
 export const RUSU = '_rusu/';
 export const INIT = '.init/';
 export const RECORD = 'rusu.toml';

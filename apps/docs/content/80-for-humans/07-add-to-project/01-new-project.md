@@ -18,4 +18,8 @@ The same chat goes on. The agent reads the prompt `_rusu/.init/set-up-project.md
 
 The rest is optional: the stack, the way of working, you, and the first plan. The agent offers them in one question, and you pick what you know already. What you skip is no loss, because Rusu keeps the files up to date as the project is worked on.
 
-The folder `_rusu/.init/` exists until the setup is done. It keeps track of which parts are written down and which are skipped, and a line in `AGENTS.md` sends every new session to it. So when a setup stops halfway, the next agent goes on from there. At the end the agent runs `rusu init --finish`, which removes the folder and the line.
+The folder `_rusu/.init/` exists until the setup is done. It keeps track of which parts are written down and which are skipped, and a line in `AGENTS.md` sends every new session to it. So when a setup stops halfway, the next agent goes on from there.
+
+## Ready to work
+
+When every part has its answer, the agent checks the whole setup. Then it runs `rusu init --finish`, which removes the folder `_rusu/.init/` and the line in `AGENTS.md`. The command refuses while a part has no answer, so a setup never ends half done. From here on, every session starts with what you told it.
