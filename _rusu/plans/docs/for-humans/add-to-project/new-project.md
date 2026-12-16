@@ -6,13 +6,13 @@ A new project holds no code, no plans and no instructions, and nobody has writte
 
 ## Approach
 
-The user asks their agent to add Rusu, and the agent does the rest. The user said the page must "start from a user typing something in their agent's chat". It goes on in two moments, as the user shaped them. The first is to "place everything with the blank files and template files for PROJECT.md and USER.md". In the second "the agent sets it up with you", led by a prompt of the library. The page has one figure for the message and one for each moment.
+The user asks their agent to add Rusu, and the agent does the rest. The user said the page must "start from a user typing something in their agent's chat". It goes on in two moments, as the user shaped them. The first is to "place everything with the blank files and template files for PROJECT.md and USER.md". In the second "the agent sets it up with you", led by a prompt. The page has one figure for the message, one for each moment, and a last one in which the setup ends and the project is ready to work in.
 
 What the command places is held by [first-install.md](../../../install/first-install.md), and the setup by [project-setup.md](../../../engine/project-instructions/project-setup.md).
 
 ### The chat
 
-Every figure has the chat with the agent at the left, as a place named "chat with your agent". Of the first two the user said "In both figures, it must be clear that an agent is handling it all." So what the agent does shows in the chat, and the agent `a7f2` walks from the chat to what it touches. The chat scrolls as entries come, so the newest stays in view, and the messages of the figures before stand above it, sent and checked, faded at the top. The chat holds four kinds of entry, one at a time per step. A message of the user is a dark bubble at the right that types itself, with the user beside it. A message of the agent is a coral bubble at the left. A line of work has a coral mark that pings while its step runs and turns to a check after. A command the agent runs, or a prompt it reads, is a line of work too. A verb such as "Running" or "Reading" stands before its name in a coral pill. The user asked to "make the `rusu init` look more like it's a command the agent runs rather than the user", because that "makes it clear that the user needs to do almost nothing".
+Every figure has the chat with the agent at the left, as a place named "chat with your agent". Of the first two the user said "In both figures, it must be clear that an agent is handling it all." So what the agent does shows in the chat, and the agent `a7f2` walks from the chat to what it touches. The chat scrolls as entries come, so the newest stays in view, and the messages of the figures before stand above it, sent and checked, faded at the top. The chat holds four kinds of entry, one at a time per step. A message of the user is a dark bubble at the right that types itself, with the user beside it. A message of the agent is a coral bubble at the left. A line of work has a coral mark that pings while its step runs and turns to a check after. A command the agent runs, or a prompt it reads, is a line of work too. A verb such as "Running" or "Reading" stands before its name in a coral pill. A choice the agent offers is a coral bubble with a title, a question and an open circle per option. Once the user picks, the user stands beside it, the picked options get a check and the rest fade. The user asked to "make the `rusu init` look more like it's a command the agent runs rather than the user", because that "makes it clear that the user needs to do almost nothing".
 
 ### One message
 
@@ -36,20 +36,27 @@ The user asked that the figure "again starts from the previous chat, scrolls up 
 
 Then the setup takes the place of the project. The user asked that the agent "takes the small box set-up-project.md and moves it to the top, replaces it with a label called "Set up project" and then it fades out the rest of my-project". So `a7f2` carries the prompt to the top of the panel, where the name `my-project` stood. The name, the files and the prompt fade out, and the panel keeps the title "Set up project".
 
-Under the title the steps of the setup appear one by one, each as an outline, and `a7f2` walks to each in turn while the chat carries the conversation. What they show is held by [project-setup.md](../../../engine/project-instructions/project-setup.md).
+The panel then stays empty and fills up from the chat. The user asked to "keep the whole block of "Set up project" empty", and to add a bullet point each time an answer is written down. A point names the file with what happened to it, such as `PROJECT.md` "updated", and the text that went in under it. `a7f2` walks to each point as it is added. What the setup does is held by [project-setup.md](../../../engine/project-instructions/project-setup.md).
 
-- **Read first** holds `HOW_TO_WRITE_PROJECT_MD.md`, `INSTRUCTIONS.md`, `plans/README.md`, `PROJECT.md` and `USER.md`, and light reads them. The chat says "Reading what the setup needs".
-- **The project.** `a7f2` asks "What is this project?", and the user answers "A shop for handmade ceramics". The outline shows that sentence as a draft, while `a7f2` asks "I would write it down like this. Is that right?". The user answers "Yes, exactly", and the outline gets a check and the note "in plans/README.md and PROJECT.md".
-- **What you know already** holds the stack, the way of working, you and the first plan, each with an open circle. `a7f2` asks "Which of these do you know already?", and the user answers "The stack and the first plan". Those two get a check, and the other two fade with the note "skipped". The chat says "Running" with `rusu init --finish` in its pill and then "Your project is set up", and the two picked rows get their notes, `PROJECT.md` and `plans/`.
+- The chat says "Reading what the setup needs". `a7f2` asks "What is this project?", and the user answers "A shop for handmade ceramics". The first point says `PROJECT.md` is updated with that sentence.
+- The chat shows the options as a bubble titled "Optional", which asks "What do you know already?". It lists the stack, the project's way of working, your way of working and the first plan, each with an open circle. The user picks the stack and the first plan, which get a check, and the other two fade.
+- `a7f2` asks "What is the stack?", and the user answers "Next.js and Supabase". A second point says `PROJECT.md` is updated with it.
+- `a7f2` asks "What gets built first?", and the user answers "The page of one product". A third point says `plans/product-page.md` is added.
 
-The prose says the same in a few sentences. It adds that `_rusu/.init/` exists until the setup is done and tracks which parts are written down or skipped, that a line in `AGENTS.md` sends every new session to it, and that `rusu init --finish` removes both. The figure leaves the line in `AGENTS.md` and the stop out.
+The figure stops before `rusu init --finish`, as the user asked. The prose says the same in a few sentences. It adds that `_rusu/.init/` exists until the setup is done and tracks which parts are written down or skipped, and that a line in `AGENTS.md` sends every new session to it. The figure leaves the line and the stop out.
 
-All three figures take their earlier messages and the files of the project from shared lists, so a later figure shows exactly what the one before it left.
+### Ready to work
+
+The user asked for "a new figure that starts from the end of the previous figure". The chat goes on below the messages of all the figures before, and "Set up project" stands with its three points. The chat says "Checking the whole setup", and `a7f2` reads the points, which each get a check. It runs `rusu init --finish`. The panel is `my-project` again, with all its files and the new plan among them, and the templates under the outline "yours". The row `.init/` stands in `_rusu/`, is struck as a dotted coral outline, and is gone. The chat says "Your project is ready", and `a7f2` stays at the name of the project.
+
+The prose says that the agent checks the whole setup and then runs `rusu init --finish`, which removes `_rusu/.init/` and the line in `AGENTS.md`. It says the command refuses while a part has no answer.
+
+All four figures take their earlier messages and the files of the project from shared lists, so a later figure shows exactly what the one before it left.
 
 ## Steps
 
 - [x] Draw the message and the first moment, and write their prose.
-- [x] Draw the setup and write its prose.
+- [x] Draw the setup and its end, and write their prose.
 - [ ] The user reviews the page.
 
 ## Open threads

@@ -39,7 +39,7 @@ The user wanted the setup to show it is in progress "completely outside any of t
 - **The end.** `rusu init --finish` refuses while a part has no answer, and names each one. It also refuses a list without parts. Otherwise it removes the pointer, with the blank line after it, and the folder. The user asked that "the one line in AGENTS.md should somehow be removed when the init is done."
 - **An upgrade waits.** `rusu upgrade` refuses while the setup is open, and says to run `rusu init`.
 
-Git ignores `_rusu/.init/`, so another clone or worktree does not see an open setup. The user accepted that.
+Git ignores `_rusu/.init/`, so another clone or worktree does not see an open setup.
 
 ## Steps
 
@@ -51,5 +51,6 @@ Git ignores `_rusu/.init/`, so another clone or worktree does not see an open se
 ## Open threads
 
 - Setting a user up at the start. The first session of a user without user instructions goes through what the project needs from that user, so later work is not interrupted. The agent has to find every need the project states. The `USER.md` a project starts with links to this setup once it exists. A need met later without an answer belongs to [user-instructions.md](../user-instructions.md).
+- Another clone or worktree does not see an open setup, because git ignores `_rusu/.init/`. The user was told of this limit and has not answered it.
 - Whether what the setup writes is committed once it is written. Uncommitted answers do not reach another worktree or clone.
 - Rules of the project's own that stand in `AGENTS.md` beside the text of Rusu belong in `PROJECT.md`, and the prompt does not move them.
