@@ -27,9 +27,10 @@ These hold for the design.
 - **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
 - **Errands is the to-do list of orchestration itself,** for the one-off tasks that belong to no project. It is a part of orchestration and not a managed project, so orchestration writes in it. It has no `_rusu/` and no repository of its own.
 - **An idea that belongs to no project goes into `ideas/`,** one file per idea, such as a business idea. An errand is something to do and ends when it is done. An idea is something to find out and ends when the user decides.
-- **An idea is only researched and written about, and nothing is built in `ideas/`.** It becomes a Rusu project once something has to be built, and its file goes along as the first plan of that project.
+- **An idea is only researched and written about, and nothing is built in `ideas/`.** When the user makes it a project, its file goes along as the first plan of that project.
 - **An idea ends as a project, as one or more errands, in an existing project, or dropped.** An errand links to the idea it came from. The file of an idea that did not become a project stays in `ideas/`, closed, with what the user decided. An open idea can also need an errand, and the outcome of that errand goes back into the idea.
-- **One errand can hold several subtasks that are done one after another.** So neither the number of steps nor their order makes something a project. Something can be a project when nothing is built, such as moving to a different country.
+- **One errand can hold several subtasks that are done one after another.**
+- **Something is a project because the user says so.** The user has a handful of projects, and everything else is an errand or an idea. So no test on size, steps or order makes something a project, and orchestration never starts one by itself. Something can be a project when nothing is built, such as moving to a different country.
 - **The instructions of orchestration define what an idea, an errand and a project are, and not how one becomes another.** An agent finds the way itself from what is true of each, as [HOW_TO_WRITE_INSTRUCTIONS.md](../../../../engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md) asks of any manual.
 - **Orchestration sorts what the user throws at it.** The user never has to choose between an errand, an idea and a project.
 - **`projects/` holds one small file for each managed project.** The file says where the project is, what it is about and how it stands. The project itself stands elsewhere, so it lies outside the folder an agent of orchestration works in. Orchestration writes the small file and only reads the project.
@@ -61,7 +62,8 @@ The first figure shows a software project with Rusu in it, a personal project an
 - What a personal project without code holds in its plan folders.
 - How orchestration keeps track of work it has delegated and that has not come back.
 - How far an agent goes on a thought of the user before it comes back.
-- The exact definitions of an idea, an errand and a project, each with a test and a default for when it is unclear.
+- The exact definitions of an idea and an errand.
+- Whether orchestration suggests that something becomes a project, and when.
 - How many agents work in one project at once.
 - What orchestration does with a software project that does not have Rusu yet.
 - How the folder of orchestration is laid out on the machine of the user. How it is structured in the repository of Rusu comes later.
