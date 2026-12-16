@@ -2,6 +2,8 @@
 
 Rusu is a dependable engine for AI-native software projects. See [plans/README.md](plans/README.md).
 
+When the project is not set up on this machine or in this clone yet, follow [SET_UP_THIS_PROJECT.md](docs/SET_UP_THIS_PROJECT.md).
+
 ## Working a plan
 
 These practices cover how a solution is designed, built and verified.
@@ -29,6 +31,8 @@ A plan with a `TBD` Approach starts with context gathering, research, brainstorm
 
 `_rusu/docs/` and the entry files at the repository root are an installed copy of `engine/`. An install replaces them, so an edit made there is lost. A fix to `_rusu/docs/SELF_MAINTENANCE.md` is made in `engine/docs/SELF_MAINTENANCE.md`, also when it is one word.
 
+The one exception is the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md`. It belongs to this project and has no source in `engine/`, so it is edited in place, and an install keeps it.
+
 The engine is installed only when the user asks for it.
 
 ## Git
@@ -43,7 +47,7 @@ The first version is not settled, so every release is `v0.1.0`. The tag is delet
 
 Rust runs through `cargo`, from `cli/`.
 
-The JavaScript side is one Bun workspace, run through Turborepo. `bun install` at the root fetches everything, and no other package manager is run. A fresh clone runs it once before its first commit, because it installs the Lefthook pre-commit hook that formats the staged files, with the Prettier that hook runs. A commit in a clone without it is not formatted. The workspace holds the apps in `apps/` and the packages in `packages/`.
+The JavaScript side is one Bun workspace, run through Turborepo. `bun install` at the root fetches everything, and no other package manager is run. The workspace holds the apps in `apps/` and the packages in `packages/`.
 
 - `apps/website` is the public site, and `apps/docs` is the site at `docs.rusu.app`. Both are Next.js apps.
 - `packages/brand` holds the tokens and the logo. Its scripts run through `node`, which strips the types and runs a `.ts` file directly, with no build step.
