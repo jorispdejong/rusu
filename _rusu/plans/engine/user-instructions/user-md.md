@@ -31,7 +31,7 @@ A tool only some users have is such a need. The user designs in Paper first. "Ot
 
 ### A need without an answer
 
-A need can have no answer yet. The project may state a need it did not state before. The agent that meets such a need asks the user for the answer at that moment. The answer is saved in the user instructions, so the need is asked about once. The user is asked only for what the work in front of the agent needs.
+A need can have no answer yet. The project may state a need it did not state before. The agent that meets such a need asks the user for the answer at that moment. The answer is saved in the user instructions, so the need is asked about once. The user is asked only for what the work in front of the agent needs. When no user is there to answer, the agent reports the missing answer, as [manuals.md](../recursive-planning/manuals.md) holds.
 
 ### A secret
 
@@ -49,7 +49,8 @@ Where a user instruction and a project instruction disagree, the user instructio
 - [x] The ignore file of `_rusu/` that keeps the user instructions out of git
 - [x] What an agent does when a need has no answer, stated in [entry-files.md](../entry-files.md)
 - [x] The templates of the library send a user's own value to the user instructions, with a pointer for a secret, and keep a project's value in the project manual
+- [+] Reusing what is true of a person across their projects
 
 ## Open threads
 
-- What an agent does when a need has no answer and no user is there to ask. It is one case of when an agent asks the user directly, which is an open thread of [recursive-planning/](../recursive-planning/README.md).
+No open threads yet.

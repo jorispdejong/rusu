@@ -39,6 +39,16 @@ A clear, mechanical reshape is the agent's to make. A reshape that is a real dec
 
 "Confirm", "ask" and "raise" have one meaning in every manual, which is to write the question in `QUESTIONS.md`.
 
+### How an agent asks the user
+
+What the question is about decides how it is asked. Whether the user is in the chat does not.
+
+- **A question about a plan** is always written in `QUESTIONS.md`, so it survives the session. The agent also names it at the end of its reply. A user who is there can answer in the chat, and that answer counts as one in the file.
+- **A question no plan can hold** is asked directly. It is about a request with no place in the tree, about how to work in the project, or about one user alone. `QUESTIONS.md` is committed, so a question for one user there would reach every user.
+- **A direct question with no user there to answer it** is reported. This is the case in an unattended run and for a subagent. The agent finishes the work that does not need the answer, leaves the rest undone, and names the missing answer in its final report. A subagent reports it to the agent that started it.
+
+The setup of a project is the one exception. The user is present throughout, so its prompt has the agent ask everything directly, as [project-setup.md](../project-instructions/project-setup.md) holds.
+
 ### Examples
 
 The manuals name no project. Their examples draw on a web application that stores files, with uploads, folders, a trash and a search.

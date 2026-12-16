@@ -54,10 +54,11 @@ The options are the plausible directions, stated neutrally. "How should chat his
 3. Propagate the marker to the parent, and keep walking up while the change is visible.
 4. Point the cursor of the plan folder at `QUESTIONS.md`.
 5. Continue on any work the question does not block.
+6. Name the question at the end of your reply, in the same neutral words, so a user who is there can answer in the chat.
 
 ## Resuming a blocked step
 
-Read `QUESTIONS.md` and handle each question.
+Read `QUESTIONS.md` and handle each question. An answer the user gives in the chat is handled like one written in the file.
 
 - **Answered.** Act on it. Remove the question from the file and leave any open ones. Fold what it settled into the plan: the decision into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. When this unblocks the step, flip `[!]` to `[~]` and propagate.
 - **Unanswered.** The work it blocks stays closed. Do not start it, do not improvise the decision, and do not route around it to another part of the same step. Report that the plan hinges on the answer.

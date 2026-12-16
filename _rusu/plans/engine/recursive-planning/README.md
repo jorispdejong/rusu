@@ -40,12 +40,8 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 
 # Cursor
 
-The open thread on when an agent asks the user directly is next.
+No cursor yet.
 
 # Open threads
 
-- When an agent asks the user directly, and when it asks through `QUESTIONS.md`. Each of these places settles part of it.
-    - The manuals send every plan question to `QUESTIONS.md`, as [manuals.md](manuals.md) holds. Intake asks directly about a request with no place in the tree, as [entering-and-leaving.md](entering-and-leaving.md) holds.
-    - The Conventions section of the project manual, `UPGRADE.md` and `cleanup/CODE.md` each ask the user directly, the first two through the question tool.
-    - A need without an answer in the [user instructions](../user-instructions/README.md) is asked directly. Such an answer belongs to one user, while `QUESTIONS.md` is committed for all of them.
-    - A user is not always there to answer a direct question, such as in an unattended run or for a subagent. `SET_UP_USER.md` has a subagent report a missing user setup to the agent that started it. What an agent does in the other cases is part of this thread.
+No open threads yet.

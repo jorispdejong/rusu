@@ -18,13 +18,13 @@ A user without a `USER.md` is set up once, before any other work, through `rusu 
 
 # Plans
 
-- [~] [user-md.md](user-md.md) -> `USER.md` and its folder, what belongs to the user, and how a user instruction meets a project instruction
+- [x] [user-md.md](user-md.md) -> `USER.md` and its folder, what belongs to the user, and how a user instruction meets a project instruction
 - [x] [user-setup.md](user-setup.md) -> how a user who is not set up is reported, and how `rusu init` and `SET_UP_USER.md` set them up
 
 # Cursor
 
-[user-md.md](user-md.md) waits on its open thread.
+No cursor yet.
 
 # Open threads
 
-- Reusing what is true of a person across their projects is a later step. The user said "definitely not for now".
+No open threads yet.
