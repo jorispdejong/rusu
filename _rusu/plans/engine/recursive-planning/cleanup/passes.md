@@ -10,7 +10,7 @@ The record a run leaves belongs to [ledger.md](ledger.md).
 
 A cleanup pass takes one of these forms. The agent manual names them in one line.
 
-- **The run** is recurring and unattended. Its manual is `cleanup/RUN.md`. An agent cleans one area of the tree and its code slice by slice, marks each slice it settles, and stops at a budget. The next run resumes where the last one stopped, because the marks are its memory. A run never asks a question about a slice directly. A crossroad goes into the slice's `QUESTIONS.md`, and the run cleans around it.
+- **The run** is recurring and unattended. Its manual is `cleanup/RUN.md`. An agent cleans one area of the tree and its code slice by slice, marks each slice it settles, and goes on until the area is clean. The number of slices has no limit. A run that stops early is resumed by the next one, because the marks are its memory. A run never asks a question about a slice directly. A crossroad goes into the slice's `QUESTIONS.md`, and the run cleans around it.
 - **The sweep** is a one-off campaign over code and structure. Its manual is `cleanup/CODE.md`. It brings the code back to the conventions, reconciles it against what the plans intend, and then asks whether the code and the plan tree are shaped right. It keeps a campaign folder with a ledger of its own. The folder dissolves when the sweep lands.
 - **Cleaning one plan folder** fixes how its docs are written and never touches code. Its phases are shape, intent, placement, slots and staleness, and prose. `cleanup/plan/` holds one manual for each. One subagent runs each phase, and the edits of all phases land in one commit.
 
