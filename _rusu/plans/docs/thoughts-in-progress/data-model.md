@@ -91,4 +91,5 @@ The design is the page at `/thoughts-in-progress/orchestration/scheduling/the-da
 
 ## Open threads
 
+- Whether a rule holds `lasts`, how long an occurrence takes. With it the occurrence is an event that fills its time, such as a dentist appointment from 14:00 to 15:00, and it is settled by itself once it is over. Without it the occurrence is a to-do, which stays open until it is done. Now the length stands with the work, so the calendar alone cannot say when the user is busy.
 - Whether skipping one day of a round inside another schedule makes the round a day longer, which the structure does not hold. The round ends on its last day as planned.

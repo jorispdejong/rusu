@@ -24,13 +24,13 @@ These hold for every use.
 - **An agent never works out a date.** It passes on the rule, and the structure gives the dates, because a language model is unreliable at counting dates.
 - **Every change answers in plain words.** The answer says what the rule now is, when the next date is and what happens when it is missed. The agent reads it back to the user, so a misunderstanding shows at once.
 - **An agent asks only when it makes a difference.** The rent is paid with one rent open is clear, and with two open the agent asks which one.
-- **Work that fails stays open.** Without a fact that it was done, it is still owed. After a few failed tries the question goes to the surface.
+- **Work that fails stays open.** Without a fact that it was done, it is still owed. After three failed tries the question goes to the surface.
 
 Whose idea a change was decides who may make it.
 
 - **What the user says is done right away,** and read back.
 - **An idea of an agent about the time of the user is a question on the surface.** So the schedule of the user never changes unseen.
-- **An agent plans its own work by itself,** and always with an end, so it never goes on forever.
+- **An agent plans its own work by itself,** and always with an end, so it never goes on forever. When the user names no end, it looks three times at most and then asks the user.
 - **Only the user says that something of the user is done.** An agent that sees proof, such as a receipt, asks whether to tick it off.
 
 Many agents use one schedule at the same time.
@@ -39,6 +39,14 @@ Many agents use one schedule at the same time.
 - **Looking is free, and changes go in one after another.** Any number of agents look at once, and no agent reserves anything while it thinks.
 - **A change that rests on an old look is refused.** When the days it touches changed since the agent looked, the agent hears what changed, looks again and chooses again. So two agents never take the same day without knowing it.
 - **An agent never pushes the plan of another aside.** When something important finds its day taken, the agent asks the user on the surface.
+
+### What each action takes and answers
+
+- **Ask** takes one of three questions: what is due now, what stands between two dates, or everything about one schedule. The last one gives its rule, what happened and its next dates. Every answer says how far the calendar had come when it was read.
+- **Plan** takes the work and its rule, or a schedule and what changes in it. A change counts from a date, and a pause and an end are changes too. It answers with the rule in plain words, the next three dates, what happens when one is missed, and what else stands on those dates.
+- **Tell** takes what it is about and what happened: done, skipped, moved to a new date, a signal, or a fact that was wrong. It answers with what that changed, such as the next date.
+
+Plan and Tell also take how far the calendar had come when the agent looked. When the days they touch changed since then, nothing is written, and the answer is what changed.
 
 ### The page
 
@@ -57,11 +65,8 @@ The design is the page at `/thoughts-in-progress/orchestration/scheduling/how-ag
 - [x] Build the page.
 - [x] The user reviews the figures of the moments and of whose idea it was.
 - [x] The user reviews the figure of many agents.
-- [ ] Design what each action takes and answers.
+- [x] Design what each action takes and answers.
 
 ## Open threads
 
-- How many tries an agent gets before the question goes to the surface.
-- What keeps two agents from doing the same due work at once, and how work that never comes back is noticed. The structure holds no fact for work that has started.
-- Which end an agent gives its own follow-ups when the user names none.
-- Whether an agent in a project sees the whole schedule of the user or only what belongs to its project.
+No open threads yet.

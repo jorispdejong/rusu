@@ -20,6 +20,12 @@ This holds for the design.
 - **The calendar stands on the data model, which is kept in a database.** The database is Supabase, and it runs on the machine of the user "for now". So the calendar of the user stays on that machine, and nothing reads it while the machine sleeps. A database also makes changes go in one after another, as [how-agents-use-it.md](how-agents-use-it.md) asks.
 - **The user sees and changes it on the surface.** The surface shows the same calendar, and what the user changes goes into it. The surface is held by [the-surface.md](the-surface.md).
 - **Separate agents remind the user.** They run at set times, such as every morning or every few hours, read the calendar and bring what matters to the surface.
+- **A to-do that is due stands in the part of the surface that says what needs the user.** An example is "book dentist appointment". The user said "That is notification enough".
+- **Nothing sends a notification to the phone of the user.** It would have to come from the machine of the user, and the phone would likely block it.
+- **An event takes time, and every agent sees it.** An example is "Dentist appointment 14:00-15:00". Agents of every project see it in full, because the user said "No need to cut them off from the information".
+- **No other calendar is connected.** The user has none.
+- **One small program on the machine of the user starts the agents whose work is due.** It is no agent. It gives each job to one agent, so two never do the same one. It knows which job is under way and notices one that never comes back. The calendar holds none of that, because it is about agents and not about time.
+- **The calendar only points to the work, and whoever finishes or removes the work tells the calendar.** A regular check finds what was forgotten, such as a to-do that is ticked off in its project and still open in the calendar.
 
 The figures of the page are these, in its order.
 
@@ -38,7 +44,4 @@ The figures of the page are these, in its order.
 
 ## Open threads
 
-- What starts the agents that read the calendar, such as a clock on the machine of the user or something like OpenClaw.
-- How the user is reminded at an exact minute, which an agent that runs every few hours misses.
-- Whether appointments in another calendar of the user, such as Google Calendar, come into this one. An agent that does not see them takes a day to be free when it is not.
-- How the calendar and the work it refers to stay in step, such as a to-do that is ticked off or removed in its project.
+- Whether the surface reads what is due from the calendar by itself, so a to-do needs no agent to reach "Needs you". The figure of who reminds the user shows agents that bring it.
