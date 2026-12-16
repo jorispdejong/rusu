@@ -1,9 +1,9 @@
 {
   "coverage.md": {
     "cli/src/plans/boundary.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/coverage_add.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
-    "cli/src/plans/coverage_remove.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/plans_coverage.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c"
+    "cli/src/plans/coverage_add.rs": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717",
+    "cli/src/plans/coverage_remove.rs": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717",
+    "cli/tests/plans_coverage.rs": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717"
   },
   "drift.md": {
     "cli/src/hooks/post-commit": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
@@ -17,7 +17,7 @@
     "cli/tests/plans_history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "entering-and-leaving.md": {
-    "engine/docs/recursive-planning/CLOSE_OUT.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
+    "engine/docs/recursive-planning/CLOSE_OUT.md": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717",
     "engine/docs/recursive-planning/INTAKE.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47"
   },
   "manuals.md": {
@@ -32,7 +32,7 @@
     "cli/tests/plans_find.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "reconciling.md": {
-    "engine/docs/recursive-planning/SYNC.md": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
+    "engine/docs/recursive-planning/SYNC.md": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717",
     "engine/docs/recursive-planning/drift/CODE.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
     "engine/docs/recursive-planning/drift/LARGE.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
     "engine/docs/recursive-planning/drift/MARKERS.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47"
