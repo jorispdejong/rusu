@@ -8,11 +8,12 @@ This plan holds scheduling in full. It is a part of Orchestration, which is held
 
 ## Approach
 
-The design is the page at `/thoughts-in-progress/orchestration/scheduling`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling.md`. The page says of itself that nothing of it is built. The user wants the design visualized and not written as text, so its figures carry it and its prose is at most a line under a heading. The page proposes what forms of scheduling exist, and the user has not settled them. The forms are defined before anything else of scheduling is designed.
+The design is the page at `/thoughts-in-progress/orchestration/scheduling`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling.md`. The page says of itself that nothing of it is built. The user wants the design visualized and not written as text, so its figures carry it and its prose is at most a line under a heading. Its figures show the forms of scheduling, which the user has settled.
 
 This holds for the design.
 
 - **Scheduling of something in a one-off or a project differs from scheduling of the agents that work in orchestration.** The second needs something that starts an agent, and the first might not.
+- **Scheduling is one underlying data structure, and everything else hooks onto it.** It is modular, and it is exposed to the user and to agents alike. It holds nothing more and nothing less than scheduling needs, with no redundancy and a single source of truth for each fact. Alarms, a UI or anything else is connected once the structure is complete. The user called it "partly" a calendar, "but different".
 
 Every figure draws time as a line from left to right. What is scheduled is a dot on its line, in ink for the user and in coral for an agent. Each example has a line of its own, with its form as the title and the example under it. At rest a line marked "now" moves over all of them again and again, and a dot lights up in mint as it passes. The narrated line of every figure is hidden.
 
@@ -25,8 +26,9 @@ Every figure draws time as a line from left to right. What is scheduled is a dot
 ## Steps
 
 - [x] Build the page with figures that propose the forms of scheduling.
-- [ ] The user settles the forms of scheduling.
-- [ ] Design how something scheduled is written down, where it stands and what keeps its schedule.
+- [x] The user settles the forms of scheduling.
+- [~] Design the data structure.
+- [ ] Design where it stands and what keeps the schedule.
 
 ## Open threads
 

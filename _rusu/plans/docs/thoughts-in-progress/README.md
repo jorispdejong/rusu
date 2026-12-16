@@ -24,7 +24,7 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 
 The figures of [orchestration.md](orchestration.md) wait for the user's review.
 
-The forms of scheduling in [scheduling.md](scheduling.md) wait for the user.
+The data structure in [scheduling.md](scheduling.md) is being designed.
 
 # Open threads
 
