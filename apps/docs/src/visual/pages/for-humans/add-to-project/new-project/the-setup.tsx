@@ -4,19 +4,19 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { Place } from '@/figure/drawings/place';
+import { Place, PlaceName } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { StepGate } from '@/figure/player/step-gate';
 import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project';
 import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 import { AgentChat, type ChatEntry, type ChatLayout, EarlierChat, besideEntry, chatEntryBox } from './agent-chat';
+import { Carried } from './carried';
 import { FIRST_MESSAGE } from './first-message';
 import { PLACING_CHAT } from './placing-chat';
 import {
@@ -39,22 +39,27 @@ type Layout = {
   files: FilesLayout;
   prompt: Row;
   atPrompt: Point;
+  label: Point;
 };
 
 const LABEL =
-  'The setup. The chat with agent a7f2 goes on from the moment every file is in place, scrolled down. On the right is the project with all its files: the files of Rusu, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md, which are still blank. a7f2 reads the prompt set-up-project.md from _rusu/prompts/.';
+  'The setup. The chat with agent a7f2 goes on from the moment every file is in place, scrolled down. On the right is the project with all its files: the files of Rusu, and the templates PROJECT.md, USER.md, plans/README.md and plans/MEMORY.md, which are still blank. a7f2 reads the prompt set-up-project.md from _rusu/prompts/, and carries it to the top. There it becomes the label Set up project, and the files of the project fade out, so only the setup is left.';
 
-const SUMMARY = 'every file is there, and the agent reads the prompt that leads the setup';
+const SUMMARY =
+  'every file is there, and the agent reads the prompt that leads the setup, which takes the place of the project';
 
 const STEPS: FigureStep[] = [
   { text: 'every file is in the project, and the templates are blank' },
   { agent: 'a7f2', text: 'reads the prompt set-up-project.md' },
+  { agent: 'a7f2', text: 'starts the setup of the project' },
 ];
 
 const PLACED_STEP = 1;
 const READ_STEP = 2;
+const SETUP_STEP = 3;
 
 const PROMPT = 'set-up-project.md';
+const SETUP = 'Set up project';
 
 const EARLIER: ChatEntry[] = [...FIRST_MESSAGE, ...PLACING_CHAT];
 const CHAT: ChatEntry[] = [{ kind: 'command', verb: 'Reading', name: PROMPT, step: READ_STEP }];
@@ -62,7 +67,8 @@ const READ_ENTRY = 0;
 
 const AGENT = 'agent';
 const AT_PROMPT = 0;
-const STEP_STOPS = [ABSENT, AT_PROMPT];
+const AT_LABEL = 1;
+const STEP_STOPS = [ABSENT, AT_PROMPT, AT_LABEL];
 
 const WIDE: Layout = {
   width: 940,
@@ -82,6 +88,7 @@ const WIDE: Layout = {
   },
   prompt: { x: 568, y: 366, width: 220 },
   atPrompt: { x: 812, y: 384 },
+  label: { x: 386, y: 24 },
 };
 
 const TALL: Layout = {
@@ -95,17 +102,29 @@ const TALL: Layout = {
   },
   prompt: { x: 48, y: 1058, width: 214 },
   atPrompt: { x: 286, y: 1076 },
+  label: { x: 22, y: 432 },
 };
 
-const agentRoute = (layout: Layout): Route => {
-  const desk = besideEntry(chatEntryBox(layout.chat, CHAT, READ_ENTRY));
+const carryOf = ({ prompt, label }: Layout): Point => ({ x: label.x - prompt.x, y: label.y - prompt.y });
 
-  return { from: desk, legs: [{ to: layout.atPrompt, tag: 'right' }], exit: desk };
+const agentRoute = (layout: Layout): Route => {
+  const { atPrompt } = layout;
+  const carry = carryOf(layout);
+  const halfway = { x: atPrompt.x + carry.x / 2, y: atPrompt.y + carry.y / 2 };
+  const atLabel = { x: atPrompt.x + carry.x, y: atPrompt.y + carry.y };
+
+  return {
+    from: besideEntry(chatEntryBox(layout.chat, CHAT, READ_ENTRY)),
+    legs: [
+      { to: atPrompt, tag: 'right' },
+      { to: atLabel, via: halfway, tag: 'right' },
+    ],
+  };
 };
 
 const PlacedFiles = ({ layout }: { layout: FilesLayout }) => (
-  <Part steps={[PLACED_STEP]}>
-    <Place {...layout.project} name={PROJECT} delay={100} />
+  <Part steps={[PLACED_STEP]} until={SETUP_STEP}>
+    <PlaceName {...layout.project} name={PROJECT} delay={100} />
     <FolderCard {...layout.rusu} name={RUSU} delay={200} />
     <Block {...layout.existing} name={EXISTING} owner='project' delay={300} />
     {COPIED.map(({ name, owner }, index) => (
@@ -121,15 +140,17 @@ const PlacedFiles = ({ layout }: { layout: FilesLayout }) => (
 
 const Prompt = ({ layout }: { layout: Layout }) => {
   const folder = layout.files.copied[COPIED.findIndex(({ name }) => name === PROMPTS)]!;
-  const prompt = <Block {...layout.prompt} name={PROMPT} owner='engine' />;
 
   return (
-    <Part steps={[READ_STEP]}>
-      <StepGate at={[READ_STEP]} otherwise={prompt}>
+    <Part steps={[READ_STEP]} until={SETUP_STEP}>
+      <Carried from={SETUP_STEP} by={carryOf(layout)}>
         <Travel from={folder} to={layout.prompt}>
-          {prompt}
+          <Block {...layout.prompt} name={PROMPT} owner='engine' />
         </Travel>
-      </StepGate>
+        <OnArrival actor={AGENT} stop={AT_PROMPT}>
+          <ReadSweep {...blockBox(layout.prompt)} corner={BLOCK_CORNER} delay={1300} />
+        </OnArrival>
+      </Carried>
     </Part>
   );
 };
@@ -140,12 +161,13 @@ const drawingOf = (layout: Layout) => (
     <Pool cx={layout.files.project.x + 280} cy={layout.files.project.y + 200} r={270} colour='cyan' />
     <AgentChat layout={layout.chat} entries={CHAT} />
     <EarlierChat layout={layout.chat} entries={EARLIER} scrollsAt={READ_STEP} />
+    <Place {...layout.files.project} delay={100} steps={[PLACED_STEP]} />
     <PlacedFiles layout={layout.files} />
     <Prompt layout={layout} />
-    <OnArrival actor={AGENT} stop={AT_PROMPT}>
-      <ReadSweep {...blockBox(layout.prompt)} corner={BLOCK_CORNER} delay={1300} />
-    </OnArrival>
-    <Actor id={AGENT} route={agentRoute(layout)} stepStops={STEP_STOPS} names={['a7f2']} />
+    <Part steps={[SETUP_STEP]}>
+      <PlaceName {...layout.files.project} name={SETUP} />
+    </Part>
+    <Actor id={AGENT} route={agentRoute(layout)} stepStops={STEP_STOPS} rest='stay' names={['a7f2']} />
   </>
 );
 

@@ -11,12 +11,25 @@ import { Part } from '@/figure/player/part';
 const NAME_INSET_X = 24;
 const NAME_INSET_Y = 34;
 
+interface PlaceNameProps {
+  x: number;
+  y: number;
+  name: string;
+  delay?: number;
+}
+
+export const PlaceName = ({ x, y, name, delay = 0 }: PlaceNameProps) => (
+  <FigureText x={x + NAME_INSET_X} y={y + NAME_INSET_Y} kind='title' delay={delay}>
+    {name}
+  </FigureText>
+);
+
 interface PlaceProps {
   x: number;
   y: number;
   width: number;
   height: number;
-  name: string;
+  name?: string;
   isOutside?: boolean;
   delay?: number;
   steps?: number[];
@@ -41,9 +54,7 @@ export const Place = ({ x, y, width, height, name, isOutside = false, delay = 0,
         strokeDasharray={isOutside ? OUTSIDE_DASH : undefined}
         style={at(delay)}
       />
-      <FigureText x={x + NAME_INSET_X} y={y + NAME_INSET_Y} kind='title' delay={delay}>
-        {name}
-      </FigureText>
+      {name && <PlaceName x={x} y={y} name={name} delay={delay} />}
     </Part>
   );
 };
