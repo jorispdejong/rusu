@@ -27,7 +27,7 @@ The address of the site is `https://rusu.app`.
 
 # Cursor
 
-Next are the reviews by the user in [pages.md](pages.md). [QUESTIONS.md](QUESTIONS.md) waits for the user.
+Next are the reviews by the user in [pages.md](pages.md).
 
 # Open threads
 

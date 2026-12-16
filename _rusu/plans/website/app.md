@@ -32,14 +32,21 @@ The page title of the home page is "Rusu, the project engine for agents". Every 
 
 The summary of the site is the description of the home page and of the page not found. It says that Rusu keeps a project ready for agents, and that each agent comes in cold, does its part and leaves the project ready for the next. The install page has a description of its own, which says that Rusu is made for agents and that a person asks theirs to add it. The home page and the install page each name their own address as canonical.
 
-A shared link of any page shows the preview of the home page. Its title is the headline "The project engine for agents", its text is the summary of the site, and its address is that of the home page. The preview asks for a large picture and names none.
+A shared link shows a preview of the page it leads to, with a title, a text, an address and a large picture of its own. A page added to the site gets all four.
+
+- **The home page** has the headline "The project engine for agents" as its title and the summary of the site as its text. Its picture shows that headline beside the mark of Rusu.
+- **The install page** has the title "Install Rusu" and its own description as its text. Its picture shows the headline of the page above the prompt.
+- **The page not found** shows the preview of the home page.
+
+Each picture is designed in Paper in the light theme, at 1200 by 630 pixels, and holds no button. The site serves it as a JPEG in sRGB at twice that size, kept under 500 kilobytes, because some chat apps leave out a heavier picture. A picture in the wider colour space of a Mac screen looks dull where its colour profile is dropped. It lies beside the route as `opengraph-image.jpg`, with the text that describes it in `opengraph-image.alt.txt`. A change to a headline or to the prompt changes the picture that shows it.
 
 The tab shows the mark of the [kit](../brand/logo/kit.md). The browser colours its bar in the ground colour of the theme the system prefers.
 
 ## Steps
 
 - [x] Stand up the app with its setup, its root layout and its routes.
+- [x] Give each page a preview of its own for a shared link.
 
 ## Open threads
 
-- What a shared link shows waits for the answer to Q2 in [QUESTIONS.md](QUESTIONS.md).
+No open threads yet.

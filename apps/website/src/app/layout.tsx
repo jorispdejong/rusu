@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   icons: { icon: { url: mark.src, type: 'image/svg+xml' } },
   openGraph: { type: 'website', siteName: SITE_NAME, title: SITE_DESCRIPTION, description: SITE_SUMMARY, url: '/' },
-  twitter: { card: 'summary_large_image', title: SITE_DESCRIPTION, description: SITE_SUMMARY },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
