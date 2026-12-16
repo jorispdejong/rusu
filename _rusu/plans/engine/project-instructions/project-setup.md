@@ -18,7 +18,7 @@ A new project receives its starter files beside each other at the top of its `_r
 
 ### The prompt
 
-A prompt of the library, `set-up-project.md`, leads the setup. An install places it in `_rusu/prompts/` with the others. It is written in the voice of the user, who is present during the setup. So the agent asks the user directly, never through a `QUESTIONS.md`, and writes the files itself instead of delegating them.
+A prompt of the library, `set-up-project.md`, leads the setup. An install places it in `_rusu/prompts/` with the others. It speaks to the agent and names the user in the third person, because the user asked to "Remove the first-person from it". The user is present during the setup. So the agent asks the user directly, never through a `QUESTIONS.md`, and writes the files itself instead of delegating them.
 
 The agent starts by reading what the setup writes with and into. The user named these files: the manual of the plan folders, `HOW_TO_WRITE_PROJECT_MD.md`, the root plan, `PROJECT.md` and `USER.md`. The agent shows the user the text it intends to write before it goes into a file, so the user can check that it says what they mean.
 
