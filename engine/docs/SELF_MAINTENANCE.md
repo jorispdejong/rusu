@@ -21,7 +21,7 @@ The folder holds two kinds of knowledge.
 **How to work in it.** These are the instructions on how to work with the content of the project, and this manual is about keeping them true.
 
 - **The engine** is the same in every project.
-    - The manuals in `_rusu/docs/` say how to work.
+    - The manuals in `_rusu/docs/` say how to work. One file there is the project's own, the runbook [SET_UP_THIS_PROJECT.md](SET_UP_THIS_PROJECT.md).
     - The `rusu` commands do the mechanical work.
     - The git hook runs a command after every commit.
 - **The project instructions** say how this project wants its work done, for every user of the project. They are committed. `PROJECT.md` is read in every session. A convention covers one kind of work, and `PROJECT.md` says when to read it.
@@ -90,5 +90,6 @@ Everything in `_rusu/` is an instruction that a later agent follows. Writing one
 
 - Before you write a statement anywhere, read [HOW_TO_WRITE_INSTRUCTIONS.md](HOW_TO_WRITE_INSTRUCTIONS.md).
 - Before you edit `PROJECT.md`, read [HOW_TO_WRITE_PROJECT_MD.md](HOW_TO_WRITE_PROJECT_MD.md).
+- When you change `PROJECT.md` or a convention, also update [SET_UP_THIS_PROJECT.md](SET_UP_THIS_PROJECT.md) if necessary.
 
 A change is committed the way every change in the project is. The git rules are in [the manual of the plan folders](recursive-planning/INSTRUCTIONS.md), under Working with git. Other agents work in the same tree, so never restore it. `git checkout -- <path>`, `git restore`, `git reset --hard`, `git clean` and `git stash` undo their uncommitted work.

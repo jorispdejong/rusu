@@ -20,9 +20,9 @@ The Intent of the root plan, `plans/README.md`, holds the description. `PROJECT.
 
 The rest is optional. Offer all of these parts in one question where the user can pick several. Ask which ones the user knows already and wants to set up now.
 
-- **The stack.** What the project is built with. It goes into `PROJECT.md` and the conventions. The Conventions section of `PROJECT.md` says how a convention is added.
-- **The project's way of working.** The rules and workflows specific to the project, such as how git is used, how work is checked and formatted, and which external tools are used. They go into `PROJECT.md`.
-- **The user's way of working.** The rules and workflows specific to the user, such as machine-specific information, accounts and communication style. They go into `USER.md`.
+- **The stack.** What the project is built with. It goes into `PROJECT.md` and the conventions. The Conventions section of `PROJECT.md` says how a convention is added. Also update [SET_UP_THIS_PROJECT.md](../docs/SET_UP_THIS_PROJECT.md) if necessary.
+- **The project's way of working.** The rules and workflows specific to the project, such as how git is used, how work is checked and formatted, and which external tools are used. They go into `PROJECT.md`. Also update [SET_UP_THIS_PROJECT.md](../docs/SET_UP_THIS_PROJECT.md) if necessary.
+- **The user's way of working.** The rules and workflows specific to the user, such as machine-specific information, accounts and communication style. They go into `USER.md`. When the user skips this part, write in `USER.md` that they did, so that no later agent asks again.
 - **The first plan.** What gets built first. It goes into a plan under `plans/`.
 
 Any of these parts can be left out of the setup. What is not set up now, Rusu will bring up to date as the project is worked on.

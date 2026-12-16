@@ -5,7 +5,7 @@ A project runs on Rusu once it holds four components. This page shows what has t
 ## What Rusu adds
 
 - **The engine** is the same in every project: the front door `AGENTS.md`, the manuals, the git hook, the prompts, and the record, `_rusu/rusu.toml`, which names the version.
-- **The project instructions** say how this project wants its work done. They are `PROJECT.md`, and the conventions its stack needs.
+- **The project instructions** say how this project wants its work done. They are `PROJECT.md`, the conventions its stack needs, and `docs/SET_UP_THIS_PROJECT.md`, the runbook that takes a user from a fresh clone to a project they can work on.
 - **The user instructions** hold what is true for one user, in `USER.md`. Git ignores them, so each user has their own.
 - **The plan folders** say what each part of the project is, and why. They start as one root plan.
 

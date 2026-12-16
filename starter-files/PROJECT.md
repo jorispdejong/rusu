@@ -2,6 +2,8 @@
 
 <one sentence that says what the project is>. See [plans/README.md](plans/README.md).
 
+When the project is not set up on this machine or in this clone yet, follow [SET_UP_THIS_PROJECT.md](docs/SET_UP_THIS_PROJECT.md).
+
 ## Working a plan
 
 These practices cover how a solution is designed, built and verified.
@@ -27,7 +29,7 @@ A plan with a `TBD` Approach starts with context gathering, research, brainstorm
 
 ## Checks
 
-The project has no checks.
+The project has no checks. When a check is added or changed, also update [SET_UP_THIS_PROJECT.md](docs/SET_UP_THIS_PROJECT.md) if necessary.
 
 ## Conventions
 
@@ -38,5 +40,7 @@ The conventions follow the stack of the project. Each change below is put to the
 - **A language, framework or tool that no line here names.** Before writing code in it, run `rusu library list`. When a template fits, ask whether to take it, with the templates it needs. `rusu library show <name>` prints a template. When no template fits, ask whether a convention is researched and written, and on a yes read [CREATE_NEW_CONVENTIONS.md](docs/CREATE_NEW_CONVENTIONS.md).
 - **A language that has a formatter, and no commit runs it.** Ask whether commits are formatted automatically. On a yes, set it up in the pre-commit hook with a tool that fits the stack and that installs the hook in each clone. The hook formats and stages only the files of that commit, because other agents work in the same tree.
 - **A convention whose part of the stack is gone.** Ask whether to remove it. Its file and its line here go together.
+
+With each of these changes, also update [SET_UP_THIS_PROJECT.md](docs/SET_UP_THIS_PROJECT.md) if necessary.
 
 A convention is one file in `conventions/` with one line here. Read [HOW_TO_WRITE_INSTRUCTIONS.md](docs/HOW_TO_WRITE_INSTRUCTIONS.md) before you write one.

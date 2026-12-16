@@ -337,3 +337,29 @@ fn removes_a_root_file_the_new_version_lacks() {
     assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.3.0".to_string()));
     assert!(!world.project.0.join(".claude").exists());
 }
+
+#[test]
+fn leaves_the_runbook_of_the_project_out_of_an_upgrade() {
+    let world = world();
+    put(&world.project.0, rusu::engine::RUNBOOK, "install the tools\n");
+    commit(&world.project.0, "write the runbook");
+    assert_eq!(open(&world), Ok("upgraded: 0.1.0 -> 0.2.0".to_string()));
+    assert_eq!(text(&world.project.0, rusu::engine::RUNBOOK), "install the tools\n");
+}
+
+#[test]
+fn keeps_the_runbook_through_a_merge_of_the_engine() {
+    let world = world();
+    put(&world.project.0, "_rusu/docs/MANUAL.md", "zero\none\ntwo\nthree\n");
+    put(&world.project.0, rusu::engine::RUNBOOK, "install the tools\n");
+    commit(&world.project.0, "edit the engine");
+    put(&world.project.0, rusu::engine::RUNBOOK, "install more tools\n");
+    commit(&world.project.0, "grow the runbook");
+    open(&world).unwrap();
+    let workspace = world.project.0.join(rusu::upgrade::WORKSPACE);
+    assert!(!workspace.join("local").join(rusu::engine::RUNBOOK).exists());
+    assert!(!text(&workspace, "project-commits.txt").contains("grow the runbook"));
+    put(&world.project.0, rusu::engine::RUNBOOK, "changed during the upgrade\n");
+    assert_eq!(rusu::upgrade::finish(&world.project.0), Ok("upgraded: 0.1.0 -> 0.2.0".to_string()));
+    assert_eq!(text(&world.project.0, rusu::engine::RUNBOOK), "changed during the upgrade\n");
+}

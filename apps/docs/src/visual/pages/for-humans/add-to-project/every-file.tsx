@@ -53,7 +53,7 @@ const GIT_STEP = 6;
 const CARE_STEP = 7;
 
 const INSIDE: PlacedFile[] = [
-  { name: 'docs/', owner: 'engine', note: 'copied, 27 files', step: COPY_STEP },
+  { name: 'docs/', owner: 'engine', note: 'copied, 28 files', step: COPY_STEP },
   { name: 'prompts/', owner: 'engine', note: 'copied', step: COPY_STEP },
   { name: '.gitignore', owner: 'engine', note: 'keeps USER.md out', step: COPY_STEP },
   { name: 'rusu.toml', owner: 'engine', note: 'written last', step: COPY_STEP },

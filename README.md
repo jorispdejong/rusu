@@ -15,7 +15,7 @@ The product is these folders.
 - [`library/`](library/) holds what a project can start from. [`library/index.toml`](library/index.toml) says when a project takes each template.
     - [`library/conventions/`](library/conventions/) holds templates. A template is a quick way to start one convention of a project.
     - [`library/prompts/`](library/prompts/) keeps reusable prompts. A user sends one by naming its file.
-- [`starter-files/`](starter-files/) holds the files a new project starts with, such as its project manual.
+- [`starter-files/`](starter-files/) holds the files a new project starts with, such as its project manual and the runbook that sets up a clone.
 - [`apps/docs/`](apps/docs/) is the documentation of Rusu, the site at `docs.rusu.app`. It has three parts. For agents is text for an agent, so a developer only tells their agent to read the docs and add Rusu to the project. For humans teaches a person how Rusu works through figures. Miscellaneous holds figures of systems that are in progress or only an idea. The last two are where the system of Rusu is designed, as [Designing Rusu](#designing-rusu) states.
 
 The project is these folders.

@@ -76,7 +76,7 @@ pub fn finish(start: &Path) -> Result<String, Error> {
     let before = record::read(&record_path)?.version;
     let local = read_tree(&workspace.join("local"))?;
     let mut merged = read_tree(&workspace.join("merged"))?;
-    merged.retain(|path, _| !is_local_state(path));
+    merged.retain(|path, _| !belongs_to_project(path));
     let new = read_tree(&workspace.join("new"))?;
     for (_, folder) in engine::FOLDERS {
         let within = |tree: &Tree| tree.keys().any(|path| path.starts_with(&format!("{folder}/")));
@@ -203,7 +203,7 @@ fn snapshot(project: &Path, roots: &BTreeSet<String>) -> Result<Tree, Error> {
     let mut tree = Tree::new();
     for path in listing.split('\0').filter(|path| !path.is_empty()).map(str::to_string).chain(roots.iter().cloned()) {
         let on_disk = project.join(&path);
-        if on_disk.is_file() && !is_local_state(&path) {
+        if on_disk.is_file() && !belongs_to_project(&path) {
             tree.insert(path, files::read(&on_disk)?);
         }
     }
@@ -214,8 +214,8 @@ fn snapshot(project: &Path, roots: &BTreeSet<String>) -> Result<Tree, Error> {
     Ok(tree)
 }
 
-fn is_local_state(path: &str) -> bool {
-    path.split('/').any(|part| LOCAL_STATE.contains(&part) || part.ends_with(".egg-info"))
+fn belongs_to_project(path: &str) -> bool {
+    path == engine::RUNBOOK || path.split('/').any(|part| LOCAL_STATE.contains(&part) || part.ends_with(".egg-info"))
 }
 
 fn read_tree(folder: &Path) -> Result<Tree, Error> {
@@ -270,7 +270,12 @@ fn project_commits(project: &Path, roots: &BTreeSet<String>) -> Result<String, E
     if point.is_empty() {
         return Ok(String::new());
     }
-    let paths: Vec<String> = engine::FOLDERS.iter().map(|(_, folder)| folder.to_string()).chain(roots.iter().cloned()).collect();
+    let paths: Vec<String> = engine::FOLDERS
+        .iter()
+        .map(|(_, folder)| folder.to_string())
+        .chain(roots.iter().cloned())
+        .chain([format!(":(exclude){}", engine::RUNBOOK)])
+        .collect();
     let since = source::log(project, &format!("{point}..HEAD"), &paths)?;
     let before = source::log(project, point, &paths)?;
     Ok(format!("{SINCE}\n\n{}\n\n{BEFORE}\n\n{}\n", since.trim_end(), before.trim_end()))

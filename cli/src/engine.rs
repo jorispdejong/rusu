@@ -7,6 +7,7 @@ use crate::version::Version;
 pub const MANUALS: &str = "engine/docs";
 pub const FOLDERS: [(&str, &str); 2] = [(MANUALS, "_rusu/docs"), ("engine/scripts", "_rusu/_scripts")];
 pub const ROOT: &str = "engine/root";
+pub const RUNBOOK: &str = "_rusu/docs/SET_UP_THIS_PROJECT.md";
 pub const ENTRY: &str = "AGENTS.md";
 pub const ENTRY_TITLE: &str = "# This project runs on Rusu";
 pub const IMPORT: &str = "CLAUDE.md";
