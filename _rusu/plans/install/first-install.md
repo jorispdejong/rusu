@@ -10,6 +10,8 @@ Bringing a project that holds Rusu to a newer version belongs to [upgrade.md](up
 
 ## Approach
 
+The agent that installs reads the docs first, as [for-agents/](../docs/for-agents/README.md) holds.
+
 ### The command
 
 `rusu init` runs in the top folder of a project and places the newest version of the source there. `--source <address>` names another source than the Rusu repository.
@@ -79,7 +81,6 @@ A folder without `.git` that lies inside another repository is refused, and noth
 - [x] The ignore file of `_rusu/`, the import in `CLAUDE.md` and the git hook
 - [x] The files a project starts with
 - [x] The folder `_rusu/.init/` for the files the project already holds, and the run that goes on from it
-- [!] The instructions for the agent that installs, on the pages of [for-agents/](../docs/for-agents/README.md). Awaiting answer in QUESTIONS.md
 
 ## Open threads
 

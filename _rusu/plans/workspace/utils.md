@@ -10,7 +10,7 @@ Both sites name the same addresses and the same install texts. The website links
 
 `site-links.ts` holds the address of the website, `https://rusu.app`, of the docs, `https://docs.rusu.app`, and of the repository on GitHub. `absoluteUrl` joins the address of a site and a path into a full address. The path `/` gives the address of the site itself, without a slash at its end.
 
-`install.ts` holds the texts of an install, each exactly as a person uses it. They are the prompt a person gives their agent, "Read docs.rusu.app and add Rusu to my project", the shell command that fetches and runs the install script, and the PowerShell command that does the same. The scripts they name are held by [install/](../install/README.md).
+`install.ts` holds the texts of an install, each exactly as a person uses it. They are the prompt a person gives their agent, "Read docs.rusu.app and add Rusu to my project", the shell command that fetches and runs the install script, and the PowerShell command that does the same. The scripts they name are held by [reaching-a-machine.md](../cli/reaching-a-machine.md).
 
 ## Steps
 

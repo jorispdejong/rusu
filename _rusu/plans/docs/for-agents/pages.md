@@ -8,6 +8,8 @@ An agent that is sent to the docs has to find there what it needs to install Rus
 
 The part holds a top page at `/for-agents` and the page Install below it, both with placeholder content, enough to show the structure. The top page says what Rusu is, leads to Install, and lists the pages for humans for a person who wants to see how Rusu works.
 
+The pages lead an agent through an install. What an install does, and how a file the project already holds is settled, belongs to [first-install.md](../../install/first-install.md).
+
 What the pages say, page by page, is TBD.
 
 ## Steps

@@ -8,6 +8,8 @@ Finding out that a newer version exists belongs to [versions.md](versions.md).
 
 ## Approach
 
+The upgrade is not mature, on purpose. It lives mostly on edge cases, and the user does not spend on those yet. It is picked up again once someone other than the user runs Rusu, or the GitHub repository receives issues about it.
+
 ### The commands
 
 - **`rusu upgrade`** brings the project to the newest version of the source. It finishes alone when the project's copy is untouched. It opens a workspace when the copy is edited.
@@ -45,7 +47,7 @@ Two files that differ only in their line endings count as the same, because git 
 
 ### The two situations
 
-- **Untouched.** The project's diff is empty. The command swaps the new version in and writes the record, and no agent is needed.
+- **Untouched.** The project's diff is empty. The command swaps the new version in and writes the record, and no agent is needed. It prints the old and the new version and nothing more.
 - **Edited.** The project's diff holds any change, even in one file. The command writes nothing to the project's copy. It opens a workspace, and an agent builds the merged engine there.
 
 Both end in the same step. The command swaps a whole engine in and then writes the record.
@@ -99,9 +101,5 @@ A finished upgrade writes the new version into the record. The commit that chang
 
 - [x] The commands, the workspace and the two diffs
 - [x] The upgrade manual of the engine
-- [ ] An upgrade of a real project, merged by an agent from the report
-
-## Open threads
-
-- How an upgrade treats the runbook waits for an answer in [QUESTIONS.md](QUESTIONS.md).
-- What a project is told when a new version asks something of its own files waits for an answer in [QUESTIONS.md](QUESTIONS.md).
+- [+] An upgrade of a real project, merged by an agent from the report
+- [+] The edge cases of an upgrade

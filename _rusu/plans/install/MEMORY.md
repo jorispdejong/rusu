@@ -23,3 +23,7 @@ Git tracks `_rusu/.init/`, while the workspace of an upgrade ignores itself. **W
 ## The install follows the user's design of a new project
 
 [first-install.md](first-install.md) follows the design of a new project that the user shapes in [new-project.md](../docs/for-humans/add-to-project/new-project.md). **Why:** the user designs on that page how a new project receives Rusu. The install carries that design out. **Mistake it prevents:** changing what an install does in the plan or the code while the design on that page says otherwise.
+
+## The upgrade is left immature on purpose
+
+The upgrade keeps its gaps until someone other than the user runs Rusu, or the GitHub repository receives issues about it. An upgrade of an untouched copy prints only the two versions. It says nothing of what a new version asks of the project's own files. **Why:** the user does not want to spend on the edge cases an upgrade lives on while nobody else uses Rusu. **Mistake it prevents:** hardening the upgrade, adding release notes to it or trying it on a real project, because its gaps look like unfinished work.

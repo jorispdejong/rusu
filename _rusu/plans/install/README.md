@@ -8,7 +8,7 @@ A new project also lacks the files a project starts with. They are the project m
 
 ## Approach
 
-An agent carries out an install and an upgrade. So the interface is a manual an agent reads. A step that has to be exact is a command of [the cli](../cli/README.md).
+An agent carries out an install and an upgrade. So the interface is text an agent reads. For an install it is the docs, as [for-agents/](../docs/for-agents/README.md) holds. For an upgrade it is a manual of the engine. A step that has to be exact is a command of [the cli](../cli/README.md).
 
 Rusu is distributed from its git repository. A version is a tag of the form `v1.2.3` on a commit of that repository. The tag is the one home of the version number. A project holds a record that names the source and the version it took.
 
@@ -16,7 +16,7 @@ A project receives a copy of the manuals of the engine. It also receives the scr
 
 An install places the newest version and the files a project starts with in a project that holds no version. A file outside `_rusu/` that the project already holds stays as it is. The agent that installs settles each such file with the user.
 
-An upgrade is built from blocks that each stand alone.
+The upgrade is not mature, on purpose, and [upgrade.md](upgrade.md) says when it is picked up again. It is built from blocks that each stand alone.
 
 - **The check** compares the recorded version with the newest version of the source.
 - **The two diffs** both start at the recorded version of the source. One runs to the new version of the source. The other runs to the engine files in the project.
@@ -27,12 +27,12 @@ An upgrade is built from blocks that each stand alone.
 
 - [x] [versions.md](versions.md) -> what a version is, the record a project keeps, and the check
 - [x] [source.md](source.md) -> how the binary reaches the source, and where each part of the engine sits in it
-- [~] [upgrade.md](upgrade.md) -> the two diffs, the two situations, the workspace and the merge an agent makes
-- [!] [first-install.md](first-install.md) -> how a project receives Rusu for the first time, with its starter files. Awaiting answer in QUESTIONS.md
+- [+] [upgrade.md](upgrade.md) -> the two diffs, the two situations, the workspace and the merge an agent makes. Built, not mature, and parked on purpose
+- [x] [first-install.md](first-install.md) -> how a project receives Rusu for the first time, with its starter files
 
 # Cursor
 
-Next in [first-install.md](first-install.md) are the instructions for the agent that installs, which wait for an answer in [QUESTIONS.md](QUESTIONS.md). Next in [upgrade.md](upgrade.md) is an upgrade of a real project. [QUESTIONS.md](QUESTIONS.md) also holds the open choices about versions and upgrades.
+No cursor yet.
 
 # Open threads
 

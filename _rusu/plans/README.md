@@ -22,7 +22,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 - [x] [engine/](engine/README.md) -> the part of Rusu that is the same in every project
 - [~] [library/](library/README.md) -> the templates a project starts a convention from
-- [~] [install/](install/README.md) -> the way a project receives Rusu and keeps it current
+- [x] [install/](install/README.md) -> the way a project receives Rusu and keeps it current. The upgrade is not mature, on purpose
 - [x] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
 - [~] [website/](website/README.md) -> a public face for Rusu
 - [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet
@@ -31,7 +31,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-Inside [install/](install/README.md), the first install and the choices about versions and upgrades wait for answers in its `QUESTIONS.md`, and the upgrade waits for a real project. Inside [docs/](docs/README.md), the figures wait for the review of the user, and what the pages for agents say is not designed. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [library/](library/README.md), the rewrite of the templates is next.
+Inside [docs/](docs/README.md), the figures wait for the review of the user, and what the pages for agents say is not designed. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [library/](library/README.md), the rewrite of the templates is next.
 
 # Open threads
 

@@ -19,7 +19,7 @@ In the source, a version is a tag made of `v` and the version, such as `v0.4.0`.
 A project records what it holds in `_rusu/rusu.toml`. The file has two lines, each a key and a quoted value.
 
 - **`source`** is the address of the Rusu repository, as git reads it. It is a local path or a URL.
-- **`version`** is the version the project took.
+- **`version`** is the version the project took. A project only ever holds a numbered release, so a branch or a commit is never recorded.
 
 A command finds the record by walking up from the current folder. A folder with no record above it is not a project. A line that breaks the format or holds another key is refused with its line number. An empty line is skipped. A record that lacks one of the two values is refused. A backslash or a quote inside a value stands behind a backslash. The record is written to a sibling temporary file and moved into place.
 
@@ -30,7 +30,3 @@ A command finds the record by walking up from the current folder. A folder with 
 `--source <address>` checks another source than the recorded one.
 
 When the binary is older than the version the project records, the check adds a line that says so and names `rusu self update`.
-
-## Open threads
-
-- Whether an upgrade may target a ref that is no version waits for an answer in [QUESTIONS.md](QUESTIONS.md).
