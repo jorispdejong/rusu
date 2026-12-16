@@ -16,13 +16,13 @@ Part of the folder is the same in every project, and a project receives it throu
 
 Everything else in the repository is the work the folder describes, and it need not be code.
 
-This repository holds the product, and Rusu manages it. The product sits at the root, one folder per part, such as `engine/` for the source of the engine and `library/` for the templates. The sites live in `apps/` and what they share in `packages/`. The `_rusu/` folder at the root runs this repository as it runs any project, and its engine is an installed copy of the source. Work on the engine happens in the source. The installed copy changes only when the source is installed again, so the system that manages the work holds still while the work changes it.
+This repository holds the product, and Rusu manages it. The product sits at the root, one folder per part, such as `engine/` for the source of the engine and `library/` for the templates. The sites live in `apps/` and what they share in `packages/`. The `_rusu/` folder at the root runs this repository as it runs any project, and its engine is an installed copy of the source. Work on the engine happens in the source. The installed copy changes only when this repository upgrades to a release, so the system that manages the work holds still while the work changes it.
 
 # Plans
 
 - [x] [engine/](engine/README.md) -> the part of Rusu that is the same in every project
 - [~] [library/](library/README.md) -> the templates a project starts a convention from
-- [x] [install/](install/README.md) -> the way a project receives Rusu and keeps it current. The upgrade is not mature, on purpose
+- [~] [install/](install/README.md) -> the way a project receives Rusu and keeps it current. The upgrade is not mature, on purpose
 - [x] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
 - [~] [website/](website/README.md) -> a public face for Rusu
 - [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet
@@ -31,7 +31,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-Inside [docs/](docs/README.md), the figures wait for the review of the user, and the pages for agents for a release and the docs to go online. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [library/](library/README.md), the rewrite of the templates is next. Inside [install/](install/README.md), the first release this repository takes is next.
+Inside [docs/](docs/README.md), the figures wait for the review of the user, and the pages for agents for a release and the docs to go online. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [library/](library/README.md), the rewrite of the templates is next. Inside [install/](install/README.md), the first upgrade of this repository waits for a newer release.
 
 # Open threads
 
