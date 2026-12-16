@@ -7,13 +7,13 @@
   },
   "drift.md": {
     "cli/src/hooks/post-commit": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
-    "cli/src/plans/detector.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/detector.rs": "52154c793f2c7480481578d48c0e348bdd5f794a418be8bc8b7a735c1c401bd6",
     "cli/src/plans/drift_check.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/drift_file.rs": "18ecfd43fa508f4fe556b2d0dff89f31fbcef9d1a75c2368db1c6d1c8a1d85aa",
     "cli/src/plans/history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/history_reads.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/tests/hooks.rs": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
-    "cli/tests/plans_drift.rs": "18ecfd43fa508f4fe556b2d0dff89f31fbcef9d1a75c2368db1c6d1c8a1d85aa",
+    "cli/tests/plans_drift.rs": "52154c793f2c7480481578d48c0e348bdd5f794a418be8bc8b7a735c1c401bd6",
     "cli/tests/plans_history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "entering-and-leaving.md": {
