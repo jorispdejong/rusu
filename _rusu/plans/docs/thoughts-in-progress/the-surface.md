@@ -14,6 +14,8 @@ The Surface is the page at `/thoughts-in-progress/the-surface`, from `apps/docs/
 
 The surface is one place where everything that needs the user arrives, and from which the user reaches every project. [Orchestration](orchestration.md) manages it: it brings what needs the user onto the surface and takes the answer back. The surface itself does not start, resume or manage the sessions of agents. The user said of an earlier design that it went "a bit overboard when it came to tying agent sessions into the mix".
 
+The user wants it to be a full dashboard, "the single place through which I interact". It is more than a list of what needs the user.
+
 The page tells the idea in two directions, with one scene shared by both figures: projects with an agent in each, the surface, and the user.
 
 - **Every agent reaches you in one place.** What three agents in three projects need from the user travels onto the surface, each naming the project it came from. The user answers there, and each answer travels back to its project.
@@ -28,6 +30,10 @@ The user steers in small steps after seeing each result, so a figure is built an
 
 ## Open threads
 
+- Which parts the dashboard has, and which of them asks for the attention of the user.
+- Whether the surface is also the memory of orchestration, so orchestration keeps no state of its own.
+- How a question reaches the surface when an agent that orchestration did not start raises it.
+- The figures and the text of the page show a list of items and not a dashboard.
 - What an item on the surface is: its form, its turns and its outcome.
 - Where an item lives while it is in motion. What came of it goes into its project.
 - How orchestration knows which project a thought belongs to.
