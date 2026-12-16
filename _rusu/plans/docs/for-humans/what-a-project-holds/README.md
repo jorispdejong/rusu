@@ -17,11 +17,11 @@ The figures of a page below live in a folder under `src/visual/pages/for-humans/
 - [~] [engine/](engine/README.md) -> the part of Rusu that is the same in every project, with the manuals, the git hook and the commands below it
 - [x] [plan-folders/](plan-folders/README.md) -> why the plan folders exist and what they are, with one plan close up below it
 - [~] [project-instructions/](project-instructions/README.md) -> how this project wants its work done, with the conventions below it
-- [~] [user-instructions.md](user-instructions.md) -> what holds for one user only, the three kinds of instructions, and how each user is set up once
+- [x] [user-instructions.md](user-instructions.md) -> what holds for one user only, the three kinds of instructions, and how each user is set up once
 
 # Cursor
 
-The figures of [engine/](engine/README.md), of [project-instructions/](project-instructions/README.md) and the figure Three kinds of instructions of [user-instructions.md](user-instructions.md) wait for the user's review.
+The figures of [engine/](engine/README.md) and of [project-instructions/](project-instructions/README.md) wait for the user's review.
 
 # Open threads
 

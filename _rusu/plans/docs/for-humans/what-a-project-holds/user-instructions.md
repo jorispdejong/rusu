@@ -46,7 +46,7 @@ At rest the agent stays by the command. In the wide composition user B, the proj
 - [x] Build the figure of the three kinds of instructions.
 - [x] Build the figure Set up once.
 - [x] The user reviews the figure Set up once.
-- [ ] The user reviews the figure Three kinds of instructions.
+- [x] The user reviews the figure Three kinds of instructions.
 
 ## Open threads
 
