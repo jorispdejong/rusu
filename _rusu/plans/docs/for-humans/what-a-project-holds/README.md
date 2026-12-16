@@ -21,7 +21,7 @@ The figures of a page below live in a folder under `src/visual/pages/for-humans/
 
 # Cursor
 
-The figures of [engine/](engine/README.md), of [project-instructions/](project-instructions/README.md) and of [user-instructions.md](user-instructions.md) wait for the user's review.
+The figures of [engine/](engine/README.md), of [project-instructions/](project-instructions/README.md) and the figure Three kinds of instructions of [user-instructions.md](user-instructions.md) wait for the user's review.
 
 # Open threads
 
