@@ -13,6 +13,8 @@ Your turn is one list with every item on which it is the turn of the user, from 
 - **An item is a representation of what happens inside orchestration.** It is handled inside the app, in `surface/`. The user expects items to get a data model, stand in a database and be managed through an MCP server or something like it.
 - **An item asks the user to decide, to do or to look.** A decision is a question with a recommended answer. Something to do is what only the user can do. Something to look at is a design, research or finished work.
 - **An item names the project or the one-off it comes from.**
+- **An item can come from a reminder in the calendar.** It then stays here until it is done, as [calendar.md](calendar.md) says.
+- **The user presses "Done" and can write what came of it,** such as the time of an appointment. The item is then no longer the turn of the user, and an agent works out what was written.
 - **The user starts something new with a "New" button.** It makes an item with the first turn by the user, and orchestration takes the next turn. A separate box for a thought is no part of the surface, because the user sees it as treating a symptom of a surface that is not clear enough.
 
 These are the figures, in the order of the page.

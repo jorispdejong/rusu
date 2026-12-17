@@ -31,7 +31,7 @@ Ideas is at `/ideas`, from `apps/docs/content/90-ideas/`. Each design is a page 
 
 The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
 
-The boundary between the calendar and the to-dos on the surface is next, as [calendar.md](calendar.md) says. The set in [problem.md](problem.md) waits for the user's check. A lean data model follows from it and replaces the one in [data-model.md](data-model.md), which is not built.
+The figure from reminder to done in [calendar.md](calendar.md) waits for the user's review. The set in [problem.md](problem.md) waits for the user's check. A lean data model follows from it and replaces the one in [data-model.md](data-model.md), which is not built.
 
 # Open threads
 

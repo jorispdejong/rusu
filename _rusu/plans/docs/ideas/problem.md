@@ -57,6 +57,14 @@ The last two columns need nothing of their own.
 - **A missed to-do is still owed or is too late.** The rent of March and that of April are both owed. The bins of last week are gone. A backup that was missed three nights is made once.
 - **One time of a repetition can be moved or cancelled without the rest,** and the repetition itself can change from a day on.
 
+### What the calendar holds of it
+
+The set is everything that depends on time. The calendar holds a part of it, as [calendar.md](calendar.md) says.
+
+- **A to-do, for the user or for an agent, stands in the calendar as a reminder.** Whether it is done, missed or late is known where it goes when the reminder comes due. So a missed rent is an item that is still open, and the calendar does not know it.
+- **What takes time, and what is to know, stands in the calendar as an event.** Something to know blocks no time.
+- **What has to come back some time after it was done gets a new reminder then.** An agent sets it when it works out what the user wrote with "Done", such as the next haircut in 6 weeks.
+
 ## Steps
 
 - [x] Define what the calendar is for.
@@ -65,4 +73,4 @@ The last two columns need nothing of their own.
 
 ## Open threads
 
-- Whether "6 weeks after the last time", such as a haircut, is simple repetition. It is common, and when the user ticks it off on the surface no agent is there to put in the next date.
+No open threads yet.
