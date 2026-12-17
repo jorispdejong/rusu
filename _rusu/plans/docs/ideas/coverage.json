@@ -1,4 +1,10 @@
 {
+  "briefing.md": {
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/figures.ts": "84493a7161af3f89849b1a8ed2f04a3431f670ccdd85d79b3fa12c0e30a4418d",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/one-appointment.tsx": "84493a7161af3f89849b1a8ed2f04a3431f670ccdd85d79b3fa12c0e30a4418d",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/three-days.tsx": "84493a7161af3f89849b1a8ed2f04a3431f670ccdd85d79b3fa12c0e30a4418d",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/what-is-stored.tsx": "84493a7161af3f89849b1a8ed2f04a3431f670ccdd85d79b3fa12c0e30a4418d"
+  },
   "calendar.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/agent-card.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/calendar.css": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
