@@ -4,13 +4,13 @@
 
 Orchestration is one layer on top of several projects, through which a user reaches all of them. It is no part of Rusu. The user designs it by seeing it drawn, and the docs of Rusu hold the kit that draws. This plan holds what the drawings show.
 
-The design itself is held by a project of its own, `orchestration`, on the machine of the maintainer.
+The design itself is held by a project of its own, `headquarters`, on the machine of the maintainer. Orchestration is one layer of that project. The drawings call its folder `orchestration/`.
 
 ## Approach
 
 The pages are under `/ideas/orchestration`, from `apps/docs/content/90-ideas/01-orchestration.md` and the folder beside it. A page says of itself that nothing of the design is built. The figures hide their narrated line. What holds for every design is held by the [README](README.md) of this folder.
 
-**The project `orchestration` decides what the design is, and a figure follows it.** So a change to what a figure means starts there. A contributor without that project leaves the meaning of a figure as it is.
+**The project `headquarters` decides what the design is, and a figure follows it.** So a change to what a figure means starts there. A contributor without that project leaves the meaning of a figure as it is.
 
 The figures share one cast: the projects `shop/` and `move-abroad/`, and one-offs such as a passport and an idea for a booking app. The figures of each page are listed in its order.
 
