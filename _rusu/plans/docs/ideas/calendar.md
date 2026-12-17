@@ -55,5 +55,5 @@ The figures of the page are these, in its order.
 
 ## Open threads
 
-- When an event is picked up. At its start is too late to notify the user. The proposal is the start of its day, so the events of today stand in Your turn in the morning, and a reminder of its own serves who wants to know earlier.
+- Whether "picked up" is the right idea. The user is "not really sure" about it and keeps it as it is for now. It depends on what [your-turn.md](your-turn.md) is for. When warnings of an event are written fresh from the calendar, an event is never handed over, and only a reminder to act on is.
 - Whether the calendar stands beside the surface or is one of its parts.

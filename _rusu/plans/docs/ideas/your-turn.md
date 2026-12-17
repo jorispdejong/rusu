@@ -37,4 +37,6 @@ These are the figures, in the order of the page.
 - What the user can do with an item beside answering it, such as postponing it, asking for more, handing it back or dropping it.
 - Whether finished work asks for the approval of the user only when the user wanted to see it or it cannot be undone, and otherwise only stands in the ledger.
 - In which order the items stand.
-- How a section for reminders and nothing else works. The user expects one, because a reminder "should be simply acknowledged rather than fully acted upon". Events from the calendar may belong there too, because they also ask only to be acknowledged. Its details are left for later.
+- How the two purposes that meet here are kept apart. One is that the user acts on things, "more like a todo list for me". The other is a warning of what is coming, "more like a personal assistant checking in on me", such as a dentist appointment a week before, the day before and on the morning itself. The user sees the two as conflicting.
+    - The proposal is that a warning is no item. It stands in a briefing beside Your turn, which is a board as [the-surface.md](the-surface.md) defines one: an agent writes it anew from the calendar and from Your turn, and an old one is gone without a click. Your turn then holds only what the user has to act on.
+    - A reminder at an exact moment, such as medicine at 20:00, fits neither well, because the surface only helps when the user looks at it.
