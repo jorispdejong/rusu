@@ -20,26 +20,26 @@ import { DAYS, type Day, shareOf } from '@/visual/pages/ideas/orchestration/cale
 import { Card } from './card';
 
 const LABEL =
-  'One time of it. The orders are checked every day at 8:00, and that is one entry. Monday and Tuesday are picked up. Wednesday is moved to 12:00, and Thursday is cancelled. Only those four days are written down. Friday, Saturday and Sunday follow from the entry, so nothing is written for them.';
+  'One time of it. The orders are checked every day at 8:00, and that is one entry. Monday and Tuesday are done. Wednesday is moved to 12:00, and Thursday is cancelled. Only those four days are written down. Friday, Saturday and Sunday follow from the entry, so nothing is written for them.';
 
 const SUMMARY = 'only a time on which something happened is written down';
 
 const STEPS: FigureStep[] = [
   { text: 'one entry gives every day' },
-  { text: 'a day that is picked up is written down' },
+  { text: 'a day that is done is written down' },
   { text: 'one day can be moved' },
   { text: 'or cancelled, and the rest stays' },
 ];
 
-const PICKED_STEP = 2;
+const DONE_STEP = 2;
 const MOVED_STEP = 3;
 const CANCELLED_STEP = 4;
 
 type Written = { day: Day; what: string; step: number };
 
 const WRITTEN: Written[] = [
-  { day: 'Mon', what: 'picked up', step: PICKED_STEP },
-  { day: 'Tue', what: 'picked up', step: PICKED_STEP },
+  { day: 'Mon', what: 'done', step: DONE_STEP },
+  { day: 'Tue', what: 'done', step: DONE_STEP },
   { day: 'Wed', what: 'moved to 12:00', step: MOVED_STEP },
   { day: 'Thu', what: 'cancelled', step: CANCELLED_STEP },
 ];
@@ -47,7 +47,7 @@ const WRITTEN: Written[] = [
 const MOVED_SHIFT = 14;
 
 const Mark = ({ step, spot }: { step: number; spot: Point }) => {
-  if (step === PICKED_STEP) return <PopCheck {...spot} delay={200} />;
+  if (step === DONE_STEP) return <PopCheck {...spot} delay={200} />;
   if (step === CANCELLED_STEP) return <OpenDot {...spot} owner='agent' delay={200} />;
   return <Dot x={spot.x + MOVED_SHIFT} y={spot.y} owner='agent' delay={200} />;
 };
@@ -71,7 +71,7 @@ const drawingOf = ({ lane, card, rowAt, whatAt }: Layout, pools: PoolSpot[]) => 
         );
       })}
     </Lane>
-    <Card box={card} name='Written down' steps={[PICKED_STEP]} />
+    <Card box={card} name='Written down' steps={[DONE_STEP]} />
     {WRITTEN.map(({ day, what, step }, index) => {
       const row = rowAt(index);
       return (

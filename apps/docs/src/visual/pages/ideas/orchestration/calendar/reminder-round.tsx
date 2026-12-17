@@ -15,14 +15,14 @@ import { Dot, OpenDot } from './lane';
 import { type Box, TALL_WIDTH, WIDE_WIDTH } from './lane-layout';
 
 const LABEL =
-  'From reminder to done. On Tuesday at 10:00 the reminder to book the dentist comes due. An agent puts it in Your turn, and then marks the reminder in the calendar as picked up. Another agent looks in the calendar and finds nothing to pick up. In Your turn the item stays until you have booked. You press Done and write Thursday 14:00. An agent takes that and puts the appointment in the calendar, on Thursday from 14:00 to 15:00. The item is gone from Your turn.';
+  'From reminder to done. On Tuesday at 10:00 the reminder to book the dentist comes due. An agent puts it in Your turn, and the item links to the reminder. So another agent that looks in the calendar finds nothing due. In Your turn the item stays until you have booked. You press Done and write Thursday 14:00. An agent takes that and puts the appointment in the calendar, on Thursday from 14:00 to 15:00. The item is gone from Your turn.';
 
-const SUMMARY = 'a reminder is picked up once, and Your turn knows whether it is done';
+const SUMMARY = 'a reminder reaches you once, and Your turn knows whether it is done';
 
 const STEPS: FigureStep[] = [
   { text: 'a reminder comes due' },
-  { text: 'an agent puts it in Your turn, then marks it as picked up' },
-  { text: 'so another agent finds nothing to pick up' },
+  { text: 'an agent puts it in Your turn' },
+  { text: 'so another agent finds nothing due' },
   { text: 'you book it, press Done and say when' },
   { text: 'an agent puts the appointment in the calendar' },
 ];
@@ -80,7 +80,7 @@ const CalendarRows = ({ box }: { box: Box }) => {
       <Part steps={[HAND_STEP]}>
         <OpenDot {...mark} delay={1300} />
         <FigureText x={textX} y={box.y + ROWS_DROP + NOTE_DROP} kind='note' delay={1300}>
-          picked up
+          in Your turn
         </FigureText>
       </Part>
       <Part steps={[BACK_STEP]}>

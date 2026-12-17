@@ -8,7 +8,7 @@ import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestra
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
 
 const LABEL =
-  'What is stored. One database holds the calendar, the briefings and the items of Your turn. A line of a briefing holds when it was written, what it says and what it is about, which is an entry in the calendar or an item. An item holds its name, its project, the entry it came from if there is one, its deadline if it has one, when it was done and what you answered. Both link to one time of an entry in the calendar.';
+  'What is stored. One database holds the calendar, the briefings and the items of Your turn. A line of a briefing holds when it was written, what it says and what it is about, which is an entry in the calendar or an item. An item holds its name, its project, the entry it came from if there is one, its deadline if it has one, and when it ended. Both link to one time of an entry in the calendar.';
 
 const SUMMARY = 'a briefing and an item both link back to the calendar';
 
@@ -38,8 +38,7 @@ const ITEM: Field[] = [
   { name: 'project', value: 'where it belongs' },
   { name: 'from', value: 'an entry, if any' },
   { name: 'deadline', value: 'if it has one' },
-  { name: 'done', value: 'at what moment' },
-  { name: 'answer', value: 'what you wrote' },
+  { name: 'ended', value: 'at what moment' },
 ];
 
 const DROP = 86;

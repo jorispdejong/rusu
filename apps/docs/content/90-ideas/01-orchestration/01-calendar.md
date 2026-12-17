@@ -8,4 +8,4 @@ A reminder is a moment, and an event blocks time. Your agents and you work in th
 
 ## From reminder to done
 
-Picked up means that Your turn has it now. There it stays until you have acted on it.
+Once Your turn has it, the calendar is done with it. There it stays until you have acted on it.

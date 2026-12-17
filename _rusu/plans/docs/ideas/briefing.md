@@ -24,7 +24,7 @@ The design is the page at `/ideas/orchestration/the-surface/briefing`, from `app
 This is a proposal. The database is the one of the calendar, so a link can never point to an entry that does not exist.
 
 - **One line of a briefing** holds when it was written, what it says and what it is about. That is one time of an entry in the calendar, or an item. The lines written at the same moment are one briefing.
-- **One item** holds what it is, its project or one-off, the time of an entry it came from if there is one, its deadline if it has one, when it was done and what the user answered.
+- **One item** is held by [your-turn.md](your-turn.md). It links to the time of an entry it came from.
 
 ### The page
 
@@ -36,8 +36,7 @@ This is a proposal. The database is the one of the calendar, so a link can never
 
 - [x] Separate what the user should know from what the user has to act on.
 - [x] Build the page with its figures.
-- [ ] The user reviews the page.
-- [ ] Settle what is stored, together with the item of [your-turn.md](your-turn.md).
+- [x] The user reviews the page.
 
 ## Open threads
 

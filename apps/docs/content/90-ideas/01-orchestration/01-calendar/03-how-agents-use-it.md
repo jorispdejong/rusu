@@ -14,7 +14,7 @@ The agent always reads back the date, so a mistake shows at once.
 
 ## A reminder is due
 
-An agent does the work first and marks the reminder last.
+An agent marks a reminder only after the work.
 
 ## An agent comes back later
 

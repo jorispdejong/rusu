@@ -10,8 +10,8 @@ Two tables hold everything: an entry, and one time of an entry when something ha
 
 ### Entry
 
-- `what`: its name. A last day stands in it, such as "renew the passport, by 1 May". The agent that picks up the reminder makes it the deadline of the item, as [your-turn.md](your-turn.md) says.
-- `for`: an agent, unless it is set to the user. An agent picks up every entry and does it if it can. The user is set when it is certain that only the user can do it, so the agent does not try and passes it on to Your turn.
+- `what`: its name. A last day stands in it, such as "renew the passport, by 1 May". The agent that brings the reminder to Your turn makes it the deadline of the item, as [your-turn.md](your-turn.md) says.
+- `for`: an agent, unless it is set to the user. An agent takes every entry and does it if it can. The user is set when it is certain that only the user can do it, so the agent does not try and passes it on to Your turn.
 - `starts`: a date and a time, as a clock in its time zone shows them. So a reminder at 8:00 stays at 8:00 when summer time begins.
 - `ends`: the same, and only an event has it.
 - `whole day`: the entry has no time. Such a reminder is due from the start of that day.
@@ -24,9 +24,9 @@ Two tables hold everything: an entry, and one time of an entry when something ha
 | | For an agent, the default | For the user |
 |---|---|---|
 | Without an end, a reminder | an agent does it, and passes it on to Your turn when it cannot | goes straight to Your turn |
-| With an end, an event | blocks nothing, and an agent works it or tells the user | blocks the time of the user, and goes to Your turn |
+| With an end, an event | blocks nothing, and an agent works it when there is something to do | blocks the time of the user, and the [briefing](briefing.md) tells of it |
 
-A reminder and an event are both picked up, as [calendar.md](calendar.md) says. What has to be done well before an event is a reminder of its own, such as the present for a birthday.
+What has to be done well before an event is a reminder of its own, such as the present for a birthday.
 
 ### One time of an entry
 
@@ -35,18 +35,18 @@ It is written only when something happened with that time. Every other time foll
 - `entry` and `time`: which entry, and the time the entry gave.
 - `starts` and `ends`: the new ones, when this time is moved or lasts longer or shorter. A moved event keeps its length when only `starts` is given.
 - `cancelled`: this time does not happen.
-- `picked up`: the moment at which the calendar was done with it: it stands in Your turn, or an agent has done the work. A time that is cancelled is never picked up.
+- `done`: the moment at which an agent had done the work by itself. What went to Your turn has no mark here, because its item links to this time of the entry.
 
 ### What holds for both
 
 - **An entry that comes once is changed itself.** Only a time of a repetition is moved in the second table.
 - **A change from a day on ends the entry and starts a new one.** The old one gets a last day, so what it gave before stays as it was, and what was still due stays due.
-- **A time that is moved is no longer picked up.** When the dentist moves after the user was notified, the new time comes to Your turn as well.
-- **An entry is due when its time has come and it is neither picked up nor cancelled.** So one that came due while the machine slept is still found.
-- **The times of one entry that are due together are picked up together,** as one. So three nights without a check of the orders give one check. Only the times that were due when the agent read them are marked, so one that came due during the work stays due.
+- **A time that is moved is due again.** It loses its `done`, and an item counts only for the moment it was made for.
+- **An entry is due when its time has come, and it is not done, not cancelled and has no item in Your turn.** An item that ended still counts. An event for the user is never due. One that came due while the machine slept is still found.
+- **The times of one entry that are due together are handled together,** as one. So three nights without a check of the orders give one check, and an item stands for its own time and every earlier one that was due. Only the times that were due when the agent read them are marked, so one that came due during the work stays due.
 - **Time of the user that is taken is refused.** The calendar checks this while it writes an event for the user, and writes go in one after another. So two agents that choose the same time at once never both get it. An agent that means to plan over something says so. An event that is not for the user is never refused.
 - **A last day, a delay or a wait is no field.** An agent handles those and puts in a plain reminder, as [problem.md](problem.md) says.
-- **The calendar never knows whether something is done.** That is known where the item is, as [calendar.md](calendar.md) says.
+- **The calendar never knows whether the user has done something.** That is known where the item is, as [calendar.md](calendar.md) says.
 
 ### The four questions
 
@@ -57,7 +57,7 @@ It is written only when something happened with that time. Every other time foll
 
 ### How it is checked
 
-The two tables ran in Postgres, the database under Supabase, with a trial of the rules above. All 45 checks came out right. The trial picked up reminders and no events. They cover the examples of [examples.md](examples.md), summer time, a flight across time zones, a machine that slept for three nights, work that stopped halfway, and two agents that want the same time at once, 50 times in a row. Four faults that were put in on purpose were each caught. The trial is not kept, because it is no part of what is built.
+The two tables ran in Postgres, the database under Supabase, with a trial of the rules above. All 45 checks came out right. The trial marked what went to Your turn in the calendar itself, and had no items that link to an entry, so that rule is not tried yet. The checks cover the examples of [examples.md](examples.md), summer time, a flight across time zones, a machine that slept for three nights, work that stopped halfway, and two agents that want the same time at once, 50 times in a row. Four faults that were put in on purpose were each caught. The trial is not kept, because it is no part of what is built.
 
 The trial showed that a repetition on the 31st skips every month without one. "The last day of the month" is a repetition of its own. An agent sees the difference in the next dates that the calendar answers with.
 
@@ -68,7 +68,7 @@ The design is the page at `/ideas/orchestration/calendar/the-data-model`, from `
 - **Four kinds of entry.** Four cards hold the same fields: a reminder, a reminder for the user, an event to know about and an event for the user.
 - **Who it is for.** An agent checks the orders. An agent cannot cancel the gym, because that needs a signature, so it passes it on to Your turn. The passport is for the user and goes straight there.
 - **How it repeats.** Four repetitions each stand on a line with their next three dates: every 2 weeks, the last Friday of the month, the last day of the month, and one that ends.
-- **One time of it.** The orders are checked every day. Two days are picked up, one is moved and one is cancelled, and only those four are written down.
+- **One time of it.** The orders are checked every day. Two days are done, one is moved and one is cancelled, and only those four are written down.
 - **A change from a day on.** The rent is due on the 1st, and from June on the 5th. The old entry ends in May and a new one starts in June.
 - **The whole model.** The two tables stand as cards with their fields. The four questions stand in a dashed card, because their answers are not stored.
 
@@ -79,7 +79,8 @@ The design is the page at `/ideas/orchestration/calendar/the-data-model`, from `
 - [x] Work it out in full and run it on the examples.
 - [x] Build the page.
 - [x] The user reviews the page.
+- [ ] Try the rule that an item in Your turn makes an entry no longer due, once the surface has its database.
 
 ## Open threads
 
-- When an event is due, which [calendar.md](calendar.md) holds as a question.
+No open threads yet.

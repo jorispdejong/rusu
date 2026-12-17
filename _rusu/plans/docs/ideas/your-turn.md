@@ -14,28 +14,44 @@ Your turn is one list with every item on which it is the turn of the user, from 
 - **An item asks the user to decide, to do or to look.** A decision is a question with a recommended answer. Something to do is what only the user can do. Something to look at is a design, research or finished work.
 - **Only what the user has to act on stands here.** What the user should only know stands in the briefing, held by [briefing.md](briefing.md).
 - **An item names the project or the one-off it comes from.**
-- **Items are stored in a database and kept after they are done,** so the user can look back. An item links to the calendar entry it came from. What is stored is proposed in [briefing.md](briefing.md).
-- **An item can come from a reminder or an event in the calendar.** It then stays here until the user has acted on it, as [calendar.md](calendar.md) says.
+- **Items are stored in a database and kept after they are done,** so the user can look back. An item links to the calendar entry it came from. The tables stand under [What is stored](#what-is-stored).
+- **An item can come from a reminder in the calendar.** It then stays here until the user has acted on it, as [calendar.md](calendar.md) says.
 - **An item can have a deadline.** It is optional. The calendar has no field for it: an agent reads it from the reminder, such as "by 1 May", and puts it on the item. Of a reminder that repeats, each item gets its own.
 - **An item stays after its deadline.** Nothing removes it on its own. What stands in Your turn is the responsibility of the user, and so is a deadline that is missed.
-- **The user presses "Done" and can write what came of it,** such as the time of an appointment. The item is then no longer the turn of the user, and an agent works out what was written.
+- **Every item has one button for the usual answer and a field for anything else.** To decide, the buttons are the answers, with the recommended one first. To do, the button is "Done". To look, it is "Looks good". The item is then no longer the turn of the user, and an agent works out what was written, such as the time of an appointment.
+- **Later, dropping an item and handing it back have no button.** The user says it in the field and an agent works it out. "Ask me again on Monday" becomes a reminder in the calendar, so an item needs no date of its own to come back. A button is added once the user finds they write the same thing again and again.
+- **An item is kept as a conversation.** It goes back and forth, and each time the user or an agent says something is one turn of it.
 - **The user starts something new with a "New" button.** It makes an item with the first turn by the user, and orchestration takes the next turn. A separate box for a thought is no part of the surface, because the user sees it as treating a symptom of a surface that is not clear enough.
+
+### What is stored
+
+This is a proposal. The tables stand in the database of the calendar and the briefing.
+
+- **An item** holds what it is, whether it asks to decide, to do or to look, its project or one-off, the time of a calendar entry it came from if there is one, its deadline if it has one, and when it ended.
+- **One turn of an item** holds which item, whether an agent or the user spoke, when, what was said, and the answers to choose from if there are any.
+- **Whose turn it is follows from the last turn** and is not stored. An agent spoke last, so it is the turn of the user.
+- **An item ends only once an agent has worked out the answer.** Until then it is the turn of orchestration, so an answer that is unclear comes back as a question.
+
+### The page
 
 These are the figures, in the order of the page.
 
 - **One list, from everywhere.** The shop, the move abroad and the one-offs each have an item for the user, and the items come together in one list. The user decides on one. The answer goes into the shop and the item leaves the list.
+- **How you answer.** Three items stand side by side, one to decide, one to do and one to look at. Each has its button and the same field.
+- **In your own words.** The user says four things of one item, and each becomes something else: the item ends and an event is planned, it comes back on Monday, an agent works first, or it is dropped.
 - **You start something new.** The user presses "New" and asks whether to switch databases. The item goes to orchestration, and an agent works it out in the shop. It comes back with a recommended answer, and the answer of the user settles the plan.
+- **What an item is made of.** The two tables stand as cards. What follows from them stands in a dashed card.
 
 ## Steps
 
 - [x] Build the page with its figures.
 - [ ] The user reviews the figures.
-- [ ] Design the data model of an item.
+- [x] Work out an item, how the user answers it and what is stored.
+- [ ] The user reviews how an item is answered and what is stored.
 
 ## Open threads
 
 - What an item holds of a question that stands in a project, so the item and the question never disagree.
 - How a question reaches the surface when an agent that orchestration did not start raises it.
-- What the user can do with an item beside answering it, such as postponing it, asking for more, handing it back or dropping it.
 - Whether finished work asks for the approval of the user only when the user wanted to see it or it cannot be undone, and otherwise only stands in the ledger.
-- In which order the items stand.
+- In which order the items stand. The proposal is the nearest deadline first, and then the oldest.

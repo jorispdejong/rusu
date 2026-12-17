@@ -6,7 +6,7 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { Card } from '@/visual/pages/ideas/orchestration/calendar/data-model/card';
-import { Dot, DotLabel, Dots, Lane } from '@/visual/pages/ideas/orchestration/calendar/lane';
+import { Dot, DotLabel, Dots, Lane, OpenDot } from '@/visual/pages/ideas/orchestration/calendar/lane';
 import {
   type Box,
   type LanePlace,
@@ -21,7 +21,7 @@ import { NowLine } from '@/visual/pages/ideas/orchestration/calendar/now-line';
 import { Bubble, bubbleSize, onCard, walkThrough } from './talk';
 
 const LABEL =
-  'A reminder is due. A backup is planned for every night. On Monday it is due, so an agent makes it and then marks Monday as picked up. On Tuesday the agent stops halfway, so Tuesday is never marked and is still due. Another agent picks it up and finds that the disk is full. It puts that question in Your turn, and then marks Tuesday as picked up.';
+  'A reminder is due. A backup is planned for every night. On Monday it is due, so an agent makes it and then marks Monday as done. On Tuesday the agent stops halfway, so Tuesday is never marked and is still due. Another agent tries it and finds that the disk is full. It puts that question in Your turn, so Tuesday is no longer due.';
 
 const SUMMARY = 'marking comes last, so what stopped halfway is still due';
 
@@ -31,9 +31,9 @@ const SECOND_AGENT = '8a4f';
 const STEPS: FigureStep[] = [
   { text: 'a backup is due every night' },
   { text: 'makes the backup', agent: AGENT },
-  { text: 'marks Monday as picked up', agent: AGENT },
+  { text: 'marks Monday as done', agent: AGENT },
   { text: 'stops halfway on Tuesday, so it is still due', agent: AGENT },
-  { text: 'cannot do it either, so it asks you, and then marks it', agent: SECOND_AGENT },
+  { text: 'cannot do it either, so it asks you in Your turn', agent: SECOND_AGENT },
 ];
 
 const PLAN_STEP = 1;
@@ -104,7 +104,8 @@ const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
         <DotLabel x={tuesday.x} y={track.y - 42} text='still due' delay={600} />
       </Part>
       <Part steps={[ASK_STEP]}>
-        <PopCheck {...tuesday} delay={1800} />
+        <OpenDot {...tuesday} owner='agent' delay={1300} />
+        <DotLabel x={tuesday.x} y={track.y - 42} text='in Your turn' delay={1300} />
       </Part>
       <Card box={surface} name='Your turn' steps={[ASK_STEP]}>
         <Bubble
@@ -130,8 +131,8 @@ const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
       />
       <Actor
         id={SECOND_AGENT}
-        route={walkThrough({ x: width + 50, y: atSurface.y }, [atSurface, atLane])}
-        stepStops={[-1, -1, -1, -1, 1]}
+        route={walkThrough({ x: width + 50, y: atSurface.y }, [atSurface])}
+        stepStops={[-1, -1, -1, -1, 0]}
         names={[SECOND_AGENT]}
         delay={0}
       />

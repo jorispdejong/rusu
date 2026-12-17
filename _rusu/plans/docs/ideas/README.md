@@ -18,7 +18,7 @@ The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each 
 
 - [~] [orchestration.md](orchestration.md) -> Orchestration, one layer on top of several projects, through which the user reaches all of them
 - [~] [the-surface.md](the-surface.md) -> the surface, the part of Orchestration through which it and the user reach each other
-- [~] [briefing.md](briefing.md) -> the part of the surface that tells the user what is coming, written anew from the calendar and Your turn
+- [x] [briefing.md](briefing.md) -> the part of the surface that tells the user what is coming, written anew from the calendar and Your turn
 - [~] [your-turn.md](your-turn.md) -> the list of the surface with everything that needs the user
 - [~] [dashboard.md](dashboard.md) -> the part of the surface that shows how every project and one-off stands
 - [~] [ledger.md](ledger.md) -> the history behind the dashboard, with what happened in each project day by day
@@ -32,7 +32,7 @@ The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each 
 
 The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
 
-The page of [briefing.md](briefing.md) waits for the user's review. Then the item of [your-turn.md](your-turn.md) is designed.
+The item on the page of [your-turn.md](your-turn.md) waits for the user's review.
 
 # Open threads
 

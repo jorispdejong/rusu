@@ -10,16 +10,16 @@ Agents reach the structure through MCP, with three actions.
 
 - **Ask** reads, and changes nothing. It takes one of three questions: what is due now, what stands between two dates, or everything about one project or one-off.
 - **Plan** changes what is in the calendar. It puts in a new entry, moves or cancels one time, changes an entry from a day on, or ends it. It answers with the next three dates and with what else stands on them.
-- **Pick up** marks a reminder or an event once Your turn has it or the work is done. It takes the entry and the moment at which the agent read it.
+- **Done** marks a reminder or an event whose work the agent did by itself. It takes the entry and the moment at which the agent read it. What the agent puts in Your turn needs no mark, because the item links to the entry.
 
 These hold for every use.
 
 - **An agent never works out a date.** It passes on the repetition, or a time from now such as "in 6 weeks", and the calendar gives the date, because a language model is unreliable at counting dates.
 - **The agent reads the next date back to the user,** so a misunderstanding shows at once.
-- **Pick up is always the last step.** The agent first puts the item in Your turn or does the work. What stopped halfway is still due, as [calendar.md](calendar.md) says.
-- **An agent tries everything that is not for the user.** What is for the user it puts in Your turn at once.
+- **Done is always the last step.** What stopped halfway is still due, as [calendar.md](calendar.md) says.
+- **An agent tries everything that is not for the user.** A reminder for the user it puts in Your turn at once.
 - **An agent sets an entry to the user only when it is certain that no agent can do it,** or when the user asks to be reminded. An event that takes time of the user is always for the user, and the agent reads back that it blocks the time.
-- **An agent that cannot do its work puts that in Your turn,** and then picks up the reminder. So the reminder does not come back while the user decides.
+- **An agent that cannot do its work puts that in Your turn.** The item links to the reminder, so the reminder does not come back while the user decides.
 - **An agent plans one reminder at a time when the next one depends on the last.** When a landlord has not answered, the agent that looks plans the next look. After three looks it asks the user, and how often it looked stands in the project.
 
 Whose idea a change was decides who may make it.
@@ -39,11 +39,11 @@ Many agents use one calendar at the same time.
 
 The design is the page at `/ideas/orchestration/calendar/how-agents-use-it`, from `apps/docs/content/90-ideas/01-orchestration/01-calendar/03-how-agents-use-it.md`. What the user says stands in ink, and what an agent says has a coral edge. The agent walks between what it works on and the line of time.
 
-- **Three actions.** Ask, Plan and Pick up stand as cards with what each can take.
+- **Three actions.** Ask, Plan and Done stand as cards with what each can take.
 - **You say something.** The user wants a haircut every 6 weeks. The agent plans one reminder and reads back 12 April. The user says that is too soon, and every 8 weeks gives 26 April.
 - **An agent looks first.** The user asks when they can help Sam move. The agent finds Saturday free and plans it only after the user says yes.
 - **Two agents want the same time.** Agents in `passport.md`, `shop/` and `move-abroad/` look at one week at once, and two of them want Saturday at 10:00. The shop gets it. The agent in `move-abroad/` is refused, looks again and takes Sunday.
-- **A reminder is due.** A backup is due every night. On Monday an agent makes it and marks Monday as picked up. On Tuesday it stops halfway, so Tuesday is still due. Another agent finds the disk full, asks the user in Your turn and then marks Tuesday.
+- **A reminder is due.** A backup is due every night. On Monday an agent makes it and marks Monday as done. On Tuesday it stops halfway, so Tuesday is still due. Another agent finds the disk full, asks the user in Your turn, so Tuesday is no longer due.
 - **An agent comes back later.** An agent waits for a landlord and plans a reminder for Friday. Without an answer on Friday it plans Monday. The answer is there on Monday, so it plans nothing more.
 - **Whose idea was it.** Three cases each lead from what is said to who decides.
 
