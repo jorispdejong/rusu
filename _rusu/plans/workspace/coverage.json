@@ -15,7 +15,7 @@
     "apps/website/src/app/missing/route.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
     "packages/ui/src/not-found/formations.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
     "packages/ui/src/not-found/lost-control.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
-    "packages/ui/src/not-found/lost-page.tsx": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "packages/ui/src/not-found/lost-page.tsx": "a4713930d595352d5f88ffc42030f20114b0d9bc580f768aac88011ae80dbd02",
     "packages/ui/src/not-found/lost-scene.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
     "packages/ui/src/not-found/missing-page.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
     "packages/ui/src/not-found/paint-lost.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",

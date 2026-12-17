@@ -54,7 +54,7 @@
   },
   "prompt.md": {
     "apps/website/src/prompt/agent-prompt.tsx": "bb9a3c8be5491a0ca3406990669d74b3d19e23e81855c1188da435f9fd3bf7ab",
-    "apps/website/src/prompt/copy-button.tsx": "bb9a3c8be5491a0ca3406990669d74b3d19e23e81855c1188da435f9fd3bf7ab",
+    "apps/website/src/prompt/copy-button.tsx": "a4713930d595352d5f88ffc42030f20114b0d9bc580f768aac88011ae80dbd02",
     "apps/website/src/prompt/prompt-actions.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/prompt/use-copy.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf"
   },
