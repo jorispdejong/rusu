@@ -343,11 +343,10 @@
   },
   "website": {
     "verdict": "cleaned",
-    "at": "b8b6c1fb482d1db2ce0cf472f42e017d43221f9bb80eed3653bb6f6c82aa35b1",
+    "at": "7c60904ff1b8ab771a544ba278784b1389714b6d63ad20f16f96771589905589",
     "date": "2026-12-17",
     "files": [
       "_rusu/plans/website/MEMORY.md",
-      "_rusu/plans/website/QUESTIONS.md",
       "_rusu/plans/website/README.md",
       "_rusu/plans/website/app.md",
       "_rusu/plans/website/coverage.json",
