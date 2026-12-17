@@ -1,0 +1,22 @@
+name: Idea
+description: Something Rusu should do, or do differently.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you run into?
+      description: Describe what happens in your project today. The problem matters more than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would solve it?
+      description: Leave this empty when you do not know yet.
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Building it
+      options:
+        - label: I would like to build this myself, once it is agreed on.
