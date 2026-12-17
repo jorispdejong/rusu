@@ -30,7 +30,7 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 
 The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
 
-The figures of [data-model.md](data-model.md) wait for the user's review. Building scheduling is next.
+Defining the problem that scheduling solves is next, as [scheduling.md](scheduling.md) says. The structure in [data-model.md](data-model.md) is not built before that.
 
 # Open threads
 
