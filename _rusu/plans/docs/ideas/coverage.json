@@ -64,28 +64,32 @@
   },
   "orchestration.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/agents-do-the-work.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/becomes-a-project.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
+    "apps/docs/src/visual/pages/ideas/orchestration/becomes-a-project.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
     "apps/docs/src/visual/pages/ideas/orchestration/every-thought-a-place.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
     "apps/docs/src/visual/pages/ideas/orchestration/figures.ts": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
     "apps/docs/src/visual/pages/ideas/orchestration/one-assistant.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/only-what-needs-you.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
+    "apps/docs/src/visual/pages/ideas/orchestration/only-what-needs-you.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
     "apps/docs/src/visual/pages/ideas/orchestration/parts.ts": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
     "apps/docs/src/visual/pages/ideas/orchestration/press-button.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/what-is-inside.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/what-needs-you-layout.ts": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68"
+    "apps/docs/src/visual/pages/ideas/orchestration/what-is-inside.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
+    "apps/docs/src/visual/pages/ideas/orchestration/what-needs-you-layout.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd"
   },
   "questions.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/item-cards.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/figures.ts": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/from-every-project.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/figures.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/from-every-project.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/from-everywhere.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/start-something-new.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/what-a-question-brings.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8"
+  },
+  "queue.md": {
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/back-and-forth.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/figures.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/start-something-new.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd"
   },
   "the-surface.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/answer-from-anywhere.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/figures.ts": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/kept-the-same-way.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/figures.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/one-conversation.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/within-reach.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8"
   }
 }
