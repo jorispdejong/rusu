@@ -41,11 +41,14 @@ The `rusu` command on the path is a release. A build of the source reports the v
 
 ## Git
 
-Work is committed on `main` directly. The remote is `origin`, at `https://github.com/jorispdejong/rusu`. `main` is pushed when a session ends, after the coverage stamp.
+The repository at `https://github.com/jorispdejong/rusu` has one maintainer, who alone has write access and merges every pull request. Anyone else is a contributor and works from a fork. Work reaches `main` differently for the two, so `USER.md` says which one the user is.
+
+- **The maintainer** commits on `main` directly. The remote is `origin`, at `https://github.com/jorispdejong/rusu`. `main` is pushed when a session ends, after the coverage stamp.
+- **A contributor** commits on a branch in their fork, never on `main`, and the work reaches `main` only through a pull request that the maintainer merges. The branch is pushed to the fork when a session ends, after the coverage stamp. A change larger than a small fix waits for the maintainer to agree in an issue before it is built. Read [CONTRIBUTING.md](../CONTRIBUTING.md) before you build anything for a contributor. Opening a pull request accepts the license that `CONTRIBUTING.md` names, so it is opened only when the contributor says so.
 
 Rulesets on GitHub hold the history, and nobody can bypass them. `main` takes a direct push and refuses a force-push or its deletion. A pull request merges only with a merge commit, and its branch is deleted once it is merged.
 
-A release is a version tag, pushed to `origin`. Pushing one publishes binaries. A version tag is pushed only on a commit whose check workflow on GitHub passed, because a number is spent the moment its tag is pushed.
+A release is a version tag, pushed to `jorispdejong/rusu` by the maintainer. Pushing one publishes binaries. A version tag is pushed only on a commit whose check workflow on GitHub passed, because a number is spent the moment its tag is pushed.
 
 Every release gets a new version number, and a published number is never used again. So a published tag is never deleted or made again on another commit, and GitHub refuses to move or delete a tag that matches `v*` and locks a published release. An upgrade compares version numbers and nothing else, and a project that holds a reused number reads as up to date.
 
