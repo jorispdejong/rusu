@@ -10,7 +10,7 @@ Keeping it current belongs to [self-update.md](self-update.md). Building and pub
 
 A machine holds one binary, and it serves every project on that machine. It is the newest release, and a newer binary works on a project that records an older version.
 
-Two install scripts sit beside the crate, and each is fetched from the repository and run. `install.sh` serves Linux, macOS and a POSIX shell on Windows. `install.ps1` serves PowerShell on Windows. Both do the same things in the same order.
+Two install scripts sit beside the crate. Every release publishes both, and a machine fetches one from the newest release and runs it. So a change to a script reaches a machine only through a release, and never through a push to `main`. `install.sh` serves Linux, macOS and a POSIX shell on Windows. `install.ps1` serves PowerShell on Windows. Both do the same things in the same order.
 
 - They pick the archive of the machine by its system and its chip.
 - They download the archive and `checksums.txt` from the newest release. A version as the first argument selects that release.
