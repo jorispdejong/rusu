@@ -4,7 +4,7 @@ This is the runbook for a machine or a clone where the project is not set up yet
 
 ## 1. Install the `rusu` command
 
-It is one binary per machine. When `rusu --version` finds no command, install it as [the README of Rusu](https://github.com/jorispdejong/rusu#installing-the-cli) says.
+It is one binary per machine. When `rusu --version` finds no command, install it as [Install the command](https://docs.rusu.app/for-agents/install.md) says.
 
 ## 2. Set up the user
 

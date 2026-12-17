@@ -3,6 +3,8 @@ import Link from 'next/link';
 
 import mark from '@rusu/brand/logo/mark-clear.svg';
 
+import { Wordmark } from '#wordmark.tsx';
+
 const MARK_SIZE = 38;
 
 interface LogoProps {
@@ -19,6 +21,6 @@ export const Logo = ({ href }: LogoProps) => (
       priority
       className='transition-transform duration-700 ease-out group-hover/logo:rotate-90 motion-reduce:transition-none'
     />
-    <span className='font-display text-[24px] leading-[30px] font-semibold tracking-[-0.03em]'>rusu</span>
+    <Wordmark className='h-[15px] w-auto' />
   </Link>
 );

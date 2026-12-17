@@ -24,7 +24,7 @@ The footer ends the home page with the ways onward of the header and a way to th
 
 The home page is lean. Its figures and its structure carry it, and its paragraphs are short.
 
-- **The hero** holds the headline "The project engine for agents", the prompt a person gives their agent, and Install and Docs below the prompt. Beside them stands one large living mark that agents shape, as [hero-mark.md](hero-mark.md) holds. It shows that agents come and go while the project remains and grows.
+- **The hero** holds the name "rusu" very large, the headline "The project engine for agents" below it, the prompt a person gives their agent, and Install and Docs below the prompt. Beside them stands one large living mark that agents shape, as [hero-mark.md](hero-mark.md) holds. It shows that agents come and go while the project remains and grows.
 - **What the project holds** explains what Rusu is. A project that runs on Rusu holds what an agent needs, and Rusu keeps it ready. Each agent comes in cold, does its part and leaves the project ready for the next. Agents come one after another or many at once. The figure is the mark opened up, with agents arriving into it. Its four named parts are how to work here, what is true here, where the work stands and how it is built. The first comes from the engine, the middle two from the project and the last from the library.
 - **How it works** shows one `rusu` binary on a machine and the many projects that come from it, each one different, with `rusu init` as how a project comes to be.
 - **In the box** names the three parts of Rusu that travel together. They are the engine, which is the same in every project, the `rusu` binary with its commands, and the library a project starts from.

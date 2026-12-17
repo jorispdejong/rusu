@@ -34,6 +34,10 @@ For each attempt, a number of loops is picked from 3, 4, 4, 5, 5, 6 and 7. Then 
 
 For each project mark the kit holds the mark shaded in the light look without bridges (`var-`), solid ink with gaps (`var-solid-`), solid ground without gaps (`var-solid-paper-`), outlines in ink (`var-line-`) and in the ground colour (`var-line-paper-`), and rings (`var-rings-`). Rings fill each lobe with the ground colour and draw its contour lines in the ring ink of its loop. Sheets lay project marks in cells of 200 pixels, each scaled to its view, 2.5 apart. `vars-grid` holds all twenty shaded, five to a row, and also as outlines and as solid ink. `vars-row` holds the first eight shaded in a row, and `vars-row-line` the next eight as outlines.
 
+### The wordmark
+
+`wordmark-` followed by a colour of the palette is the [wordmark](wordmark.md) in that colour, on no ground, at its own proportions.
+
 ## Open threads
 
 No open threads yet.

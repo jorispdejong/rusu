@@ -17,7 +17,7 @@
     "packages/brand/logo/draw/place.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
     "packages/brand/logo/draw/shaded.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
     "packages/brand/logo/draw/shadow.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
-    "packages/brand/package.json": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
+    "packages/brand/package.json": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b",
     "packages/brand/tsconfig.json": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb"
   },
   "explorations.md": {
@@ -41,7 +41,7 @@
     "packages/brand/logo/geometry/rim.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb"
   },
   "kit.md": {
-    "packages/brand/logo/kit/files.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
+    "packages/brand/logo/kit/files.ts": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b",
     "packages/brand/logo/kit/mark-files.ts": "e37b8c88351480c497d85c9042bd41969e1dd00d0d68d1a78871d944c20d85b3",
     "packages/brand/logo/kit/palette.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
     "packages/brand/logo/kit/project-files.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb",
@@ -56,5 +56,9 @@
     "packages/brand/logo/mark/settings.json": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "packages/brand/logo/mark/settings.ts": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "packages/brand/logo/mark/visible-arc.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb"
+  },
+  "wordmark.md": {
+    "packages/brand/logo/wordmark/files.ts": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b",
+    "packages/brand/logo/wordmark/letters.ts": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b"
   }
 }

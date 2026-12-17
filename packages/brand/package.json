@@ -9,6 +9,7 @@
   "exports": {
     "./tokens.css": "./tokens/tokens.css",
     "./tokens.json": "./tokens/tokens.json",
+    "./wordmark": "./logo/wordmark/letters.ts",
     "./logo/apple-icon.png": "./logo/files/icon/apple-icon.png",
     "./logo/*.svg": "./logo/files/kit/*.svg",
     "./logo/explorations/*.svg": "./logo/files/explorations/*.svg"

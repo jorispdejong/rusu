@@ -2,7 +2,7 @@
 
 ## What & why
 
-The logo is the mark of Rusu. It is drawn many times over, as a filled mark, an outline, in one colour, flat, in two colours, as an app icon, and later in motion. Each of these is derived from the mark. A mark that is only a picture is redrawn by eye for every variation. The variations then drift apart. This plan ends at the mark, its variations, the ideas drawn from it and the files its designs place. The rest of the brand is held by [system.md](../system.md).
+The logo is the mark of Rusu. It is drawn many times over, as a filled mark, an outline, in one colour, flat, in two colours, as an app icon, and later in motion. Each of these is derived from the mark. A mark that is only a picture is redrawn by eye for every variation. The variations then drift apart. This plan ends at the mark, its variations, the ideas drawn from it, the wordmark and the files its designs place. The rest of the brand is held by [system.md](../system.md).
 
 ## Approach
 
@@ -25,7 +25,7 @@ The mark is built from one ellipse, the loop, repeated at four quarter turns.
 
 The mark has a family of variations. Each is built by the same rule from one loop, with three to seven loops in place of four and with its own offset, swing, radii and twist. In the brand a variation stands for a project. It does so in the figure "Every project its own" of the brand system, described in [system.md](../system.md). It does so too in the figure of "How it works" on the home page, described in [pages.md](../../website/pages.md). The logo itself stays the one mark with four loops.
 
-Every file the designs place is drawn by the TypeScript scripts in `packages/brand/logo/`, from the settings of the mark. One run draws three sets of files into `packages/brand/logo/files/`. The construction set holds the steps and the variations of the reconstruction. The explorations set holds the ideas of the explorations. The kit holds the mark in the palette of the brand, for the brand system and the pages of the website. The files are committed beside the scripts, and a run of the scripts reproduces them byte for byte.
+Every file the designs place is drawn by the TypeScript scripts in `packages/brand/logo/`, from the settings of the mark. One run draws three sets of files into `packages/brand/logo/files/`. The construction set holds the steps and the variations of the reconstruction. The explorations set holds the ideas of the explorations. The kit holds the mark and the wordmark in the palette of the brand, for the brand system and the pages of the website. The files are committed beside the scripts, and a run of the scripts reproduces them byte for byte.
 
 # Plans
 
@@ -34,7 +34,8 @@ Every file the designs place is drawn by the TypeScript scripts in `packages/bra
 - [x] [drawing.md](drawing.md) -> the run of the scripts and the parts every set draws with, among them the shading of the mark
 - [x] [construction.md](construction.md) -> the steps and variations of the reconstruction
 - [x] [explorations.md](explorations.md) -> the ideas of the explorations
-- [x] [kit.md](kit.md) -> the mark and the project marks in the palette of the brand
+- [x] [kit.md](kit.md) -> the mark, the project marks and the wordmark in the palette of the brand
+- [x] [wordmark.md](wordmark.md) -> the drawn letters of the name "rusu" and the files that carry them
 
 # Cursor
 

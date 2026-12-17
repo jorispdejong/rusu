@@ -7,7 +7,7 @@ import { markdownAddressOf } from '@/content-tree/markdown-address';
 import sharePicture from './share-picture.jpg';
 import { SITE_NAME } from './site';
 
-const SHARE_PICTURE_TEXT = 'The words "Docs for agents and humans" beside the mark of Rusu.';
+const SHARE_PICTURE_TEXT = 'The name "rusu" above the words "Docs for agents and humans", beside the mark of Rusu.';
 
 export const OPEN_GRAPH = {
   type: 'website',

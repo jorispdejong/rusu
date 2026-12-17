@@ -20,6 +20,7 @@
     "./not-found/lost-page": "./src/not-found/lost-page.tsx",
     "./not-found/missing-page": "./src/not-found/missing-page.ts",
     "./logo": "./src/logo.tsx",
+    "./wordmark": "./src/wordmark.tsx",
     "./site-name": "./src/site-name.tsx",
     "./site-header": "./src/site-header.tsx",
     "./script-failure": "./src/script-failure.ts",
