@@ -33,8 +33,8 @@ Every colour is a brand token, named by what it is.
 - `coral` is for actions, and is kept to a small warm touch. A page holds few coral things.
 - `mint` and `cyan` make the large soft pools of light. `mint`, `cyan` and `blue` make the gradients behind a figure.
 - `surface` lifts a box or a card off the page, such as the prompt or a terminal window.
-- `night` is the ground of a block of code and the colour of a shadow. It stays dark in both themes.
-- `white` carries text on a coral button, on `night` and on a card in the blue gradient, where ink would not hold its contrast. It stays white in both themes.
+- `night` is the ground of a block of code, the colour of a shadow and the text on a coral button. It stays dark in both themes. White on coral has a contrast of 2.8, too low to read.
+- `white` carries text on `night` and on a card in the blue gradient, where ink would not hold its contrast. It stays white in both themes.
 - **No section, band or panel stands on a dark ground in the light theme,** except a block of code.
 
 The site has a light and a dark theme, and a switch in the header moves between them. The dark theme is the same page with the dark values of the tokens. A part that does not hold in those values, such as the blue gradient of a card or a line drawing in ink, takes the `dark:` variant of Tailwind, still with tokens.
