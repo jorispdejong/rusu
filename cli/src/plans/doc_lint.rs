@@ -26,7 +26,7 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     let folder = paths::resolve_arg(folder_arg, start, &root)?;
     let folder_rel = cleanup::require_plan_folder(&folder, &root, folder_arg)?;
 
-    let tracked: BTreeSet<String> = git::tracked_files(&root, &[folder_rel.clone()])?.into_iter().collect();
+    let tracked: BTreeSet<String> = git::tracked_files(&root, std::slice::from_ref(&folder_rel))?.into_iter().collect();
     let slice = cleanup::build_slice(&folder, &root, &tracked, &cleanup::read_ledger(&root)?)?;
     let all_tracked = git::tracked_files(&root, &[".".to_string()])?;
     let pathspecs = search_pathspecs(&root)?;
