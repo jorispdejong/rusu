@@ -26,7 +26,7 @@ Two tables hold everything: an entry, and one time of an entry when something ha
 | Without an end, a reminder | an agent does it, and passes it on to Your turn when it cannot | goes straight to Your turn |
 | With an end, an event | is good to know, and blocks nothing | blocks the time of the user |
 
-Only a reminder is picked up. An event needs nobody to do something. What has to be done for it is a reminder of its own, such as the present for a birthday.
+Only a reminder is picked up. An event only stands there. What has to be done for it is a reminder of its own, such as the present for a birthday.
 
 ### One time of an entry
 
