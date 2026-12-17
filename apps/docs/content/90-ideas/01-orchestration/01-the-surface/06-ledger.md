@@ -1,6 +1,6 @@
 # Ledger
 
-How does everything stand? The ledger says what happened in each project, day by day. Entries are only ever added. This page is a design in progress, and nothing of it is built.
+What happened? The ledger says it for each project, day by day. Entries are only ever added. This page is a design in progress, and nothing of it is built.
 
 ## One entry for each day
 

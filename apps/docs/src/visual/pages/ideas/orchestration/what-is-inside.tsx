@@ -44,7 +44,7 @@ const INSIDE: Inside[] = [
     step: 4,
     children: ['renew-passport.md', 'plan-holiday/', 'booking-app.md'],
   },
-  { key: 'surface', name: 'surface/', owner: 'user', step: 5, children: ['what needs you', 'how it all stands'] },
+  { key: 'surface', name: 'surface/', owner: 'user', step: 5, children: ['what needs you', 'what happened'] },
 ];
 
 const PROJECTS_STEP = 3;

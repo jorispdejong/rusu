@@ -16,13 +16,14 @@ The surface is one place where everything that needs the user arrives, and from 
 
 The user wants it to be "the single place through which I interact". It is the place where the user looks to see what orchestration has been up to.
 
-The surface has five parts, and each answers one question of the user.
+The surface has six parts, and each answers one question of the user.
 
 - **What happens when?** The calendar answers it, held by [calendar.md](calendar.md).
 - **What should I know?** The briefing answers it, held by [briefing.md](briefing.md).
 - **What do I have to do?** Actions answers it, held by [actions.md](actions.md).
 - **What do agents need to hear from me?** Questions answers it, held by [questions.md](questions.md).
-- **How does everything stand?** The ledger answers it, held by [ledger.md](ledger.md).
+- **What waits for an agent?** The queue answers it, held by [queue.md](queue.md).
+- **What happened?** The ledger answers it, held by [ledger.md](ledger.md).
 
 These hold for the design.
 
@@ -33,23 +34,25 @@ These hold for the design.
 - **The user reaches it from a phone through Tailscale.** Tailscale joins the machine and the phone in one private network, and the surface has a fixed address in it. The surface is never on the public internet, so anyone outside the network reaches nothing.
 - **The phone shows the surface of the machine and holds nothing of its own.** An answer given on the phone goes into the project on the machine.
 - **The machine stays on and awake,** because the surface is out of reach while it sleeps.
-- **It is a self-contained app in the folder of orchestration, and it can be changed on demand.** It is a project template of its own that is tied to orchestration. It has no `_rusu/` and no repository of its own, so its plans stand in the `_rusu/` of orchestration. The user can change anything in it, such as its layout or what it holds beside its five parts.
+- **It is a self-contained app in the folder of orchestration, and it can be changed on demand.** It is a project template of its own that is tied to orchestration. It has no `_rusu/` and no repository of its own, so its plans stand in the `_rusu/` of orchestration. The user can change anything in it, such as its layout or what it holds beside its six parts.
 - **It is a full personal app.** The user has a Next.js app in mind, like `apps/docs`, with server routes as its backend.
+- **It shows no status of a project.** The user does not want one on it. How a project stands is in its small file in `projects/`.
 - **It grows with use.** More is needed later than can be predicted.
 
 Two directions run through it.
 
 - **Every agent reaches the user in one place.** What agents in several projects need from the user arrives on the surface, each naming the project it came from. The user answers there, and each answer travels back to its project.
-- **A thought goes the other way.** The user starts it with the "New" button in Questions. The project it belongs to takes it, and an agent there works it out in the plan folders as a plan that is not decided yet, asking nothing back. What it found comes back as a question, and the answer of the user goes into the plan.
+- **A thought goes the other way.** The user starts it with the "New" button in the queue. The project it belongs to takes it, and an agent there works it out in the plan folders as a plan that is not decided yet, asking nothing back. What it found comes back as a question, and the answer of the user goes into the plan.
 
-### How actions and questions are stored
+### How the three lists are stored
 
-This is a proposal. Both stand in the same two tables, in the database of the calendar and the briefing. They are kept after they end, so the user can look back.
+This is a proposal. Actions, Questions and the queue are one thing that is stored once, as a conversation. It stands in two tables, in the database of the calendar and the briefing. A conversation is kept after it ends, so the user can look back.
 
-- **An action or a question** holds what it is, which of the two it is, its project or one-off, the time of a calendar entry it came from if there is one, its deadline if it has one, and when it ended.
-- **One turn of it** holds which one, whether an agent or the user spoke, when, what was said, the answers to choose from if there are any, and what there is to look at if anything.
-- **Whose turn it is follows from the last turn** and is not stored. An agent spoke last, so it is the turn of the user.
-- **It ends only once an agent has worked out the answer.** Until then it is the turn of orchestration, so an answer that is unclear comes back as a question.
+- **A conversation** holds what it is about, its project or one-off, the time of a calendar entry it came from if there is one, its deadline if it has one, and when it ended.
+- **One turn of it** holds which conversation, whether an agent or the user spoke, when, and what was said. A turn of an agent also holds whether it asks the user to do something or to answer something, the answers to choose from if there are any, and what there is to look at if anything. A turn of the user also holds which agent picked it up, if any.
+- **The last turn says in which list a conversation stands,** so no list is stored. When an agent spoke last, it stands in Actions or in Questions. When the user spoke last, it stands in the queue.
+- **Whether something is an action or a question belongs to the turn and not to the conversation,** because it can change on the way. A question about a purchase can come back as the action to pay.
+- **It ends only once an agent has worked out the answer.** Until then it stands in the queue, so an answer that is unclear comes back as a question.
 
 ### The page
 
@@ -57,7 +60,7 @@ These are the figures, in the order of the page.
 
 - **Your machine, within reach.** The surface runs on the machine, inside `orchestration/`. Tailscale puts the machine and the phone in one network, and the phone opens the surface. The way of anyone else ends at a wall.
 - **You answer from anywhere.** An agent in `move-abroad/` has a question. It goes onto the surface and shows on the phone. The user answers there, the answer goes into the plan, and the question leaves the surface and the phone.
-- **Actions and questions are kept the same way.** The two tables stand as cards. What follows from them stands in a dashed card.
+- **One conversation, three lists.** The two tables stand as cards. In which list a conversation stands follows from them, in a dashed card.
 
 ## Steps
 

@@ -17,7 +17,7 @@ import { ASSISTANT, type Box, type Row, USER_LABEL, childRow, routeThrough, rowI
 import { PressButton } from './press-button';
 
 const LABEL =
-  'A one-off becomes a project. The idea for a booking app stands in the one-offs of orchestration, undecided, and shows on the surface with a button: make it a project. The user presses the button. An agent sets up a new project beside orchestration, booking-app, with Rusu in it. The file of the idea moves into it as its first plan. The folder projects gets a small file for it, and the surface shows its status in place of the idea.';
+  'A one-off becomes a project. The idea for a booking app stands in the one-offs of orchestration, undecided, and shows on the surface with a button: make it a project. The user presses the button. An agent sets up a new project beside orchestration, booking-app, with Rusu in it. The file of the idea moves into it as its first plan. The folder projects gets a small file for it, and the surface shows the new project in place of the idea.';
 
 const SUMMARY = 'one press gives an idea a project of its own, and nothing that was found out is lost';
 
@@ -26,7 +26,7 @@ const STEPS: FigureStep[] = [
   { text: 'the user says yes, and makes it a project' },
   { text: 'sets the project up beside orchestration, with Rusu', agent: ASSISTANT },
   { text: 'moves the file of the idea into it, as its first plan', agent: ASSISTANT },
-  { text: 'adds it to projects/, and the surface shows its status', agent: ASSISTANT },
+  { text: 'adds it to projects/, and the surface shows it', agent: ASSISTANT },
 ];
 
 const IDEA_STEP = 1;

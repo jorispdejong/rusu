@@ -23,7 +23,7 @@ import {
 } from '@/visual/pages/ideas/orchestration/parts';
 
 const LABEL =
-  'From every project. Agents work in shop, in move-abroad and on the one-offs. Each has a question for the user, and all of them come together in one list called questions. The shop asks: keep the old orders? That one brings answers. Move-abroad asks for the budget, and the user writes it. The one-offs ask whether the holiday plan is good, and bring the plan. The user answers yes to the shop. The answer goes into the shop, where the old orders are kept, and the question leaves the list. The other two still wait.';
+  'From every project. Agents work in shop, in move-abroad and on the one-offs. Each has a question for the user, and all of them come together in one list called questions. The shop asks: keep the old orders? That one brings answers. Move-abroad asks for the budget, and the user writes it. The one-offs ask whether the holiday plan is good, and bring the plan. The user answers yes to the shop. The question leaves the list, and an agent brings the answer into the shop, where the old orders are kept. The other two still wait.';
 
 const SUMMARY = 'every question comes together in one list, and leaves it once you answered';
 
@@ -32,7 +32,7 @@ const STEPS: FigureStep[] = [
   { text: 'their questions come together in one list' },
   { text: 'some bring answers or a plan, and some you write' },
   { text: 'you answer' },
-  { text: 'the answer goes into the project, and the question leaves the list' },
+  { text: 'the question leaves the list, and an agent brings your answer to the project' },
 ];
 
 const WORK_STEP = 1;

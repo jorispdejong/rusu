@@ -28,9 +28,9 @@ Orchestration starts an agent in the project. The agent works there by the rules
 
 ## Only what needs you reaches you
 
-Every to-do lives in the project or the one-off it belongs to. An agent does most of them, and those stay where they are. Some only you can do, such as signing a contract or booking an advisor. These rise to the surface, beside a short status of each project.
+Every to-do lives in the project or the one-off it belongs to. An agent does most of them, and those stay where they are. Some only you can do, such as signing a contract or booking an advisor. These rise to the surface.
 
-You book the advisor and say when the appointment is. Orchestration takes that into the project, and the item leaves the surface.
+You book the advisor and say when the appointment is. Orchestration takes that into the project, and the to-do leaves the surface.
 
 ## A one-off becomes a project
 

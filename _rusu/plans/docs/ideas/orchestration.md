@@ -41,8 +41,8 @@ These hold for the design.
 - **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).
 - **The surface asks the user only for what the user alone can do,** from every project and from every one-off. A to-do an agent can do never asks for the user, so a software project with many open to-dos does not clutter what does.
 - **The surface is only the channel between the user and orchestration.** Orchestration and the projects hold what is known, and the surface holds none of it as its own.
-- **What is settled goes into its project.** What came of an item goes into its project, and the item leaves the surface. A to-do that is done often has an outcome the project needs, such as the time of an appointment, and orchestration brings it there.
-- **An item asks for the user only while it is the turn of the user.** One that waits on somebody else stops asking, and it returns when the user can act on it.
+- **What is settled goes into its project.** What came of an action or a question goes into its project, and it leaves the surface. A to-do that is done often has an outcome the project needs, such as the time of an appointment, and orchestration brings it there.
+- **An action or a question asks for the user only while it is the turn of the user.** One that waits on somebody else stops asking, and it returns when the user can act on it.
 - **Orchestration recommends an answer and the user gives it.** When the user decided something before, the recommendation stands with the question on the surface. Orchestration never sends an answer of its own.
 - **Orchestration only reads a project and never writes in it.** Every project has its own rules to follow, so orchestration manages the agents that run in the project and does nothing there itself. Every managed project has Rusu.
 - **There are no tickets, because orchestration stands where a ticket system would.** The user throws a thought at it that would otherwise go into a backlog, such as "research if we should switch databases". It spawns an agent in the project for it. The agent comes back to the user through the surface with a question, or folds what it found into the plan folders of the project.
@@ -55,7 +55,7 @@ These are the figures, in the order of the page.
 - **One folder holds it all.** `orchestration/` stands in `Development/` beside the projects. An agent walks through `_rusu/`, `projects/`, `one-offs/` and `surface/`, and each small file in `projects/` leads to its project.
 - **Every thought finds its place.** The user has three thoughts. One goes to the shop, one becomes a decided one-off, and one an undecided one-off.
 - **Agents do the work.** Orchestration starts an agent in the shop. Its question goes to the surface with a recommendation, and the answer of the user goes into the plan.
-- **Only what needs you reaches you.** The to-dos only the user can do rise to the surface, beside a short status of each project. The outcome of one goes back into its project.
+- **Only what needs you reaches you.** The to-dos only the user can do rise to the surface. The outcome of one goes back into its project.
 - **A one-off becomes a project.** The user presses one button. The idea gets a project beside the others, and its file goes along as the first plan.
 
 ## Steps
@@ -68,7 +68,6 @@ These are the figures, in the order of the page.
 - Whether the user can claim a to-do that an agent could do.
 - Whether to-dos get a structure, and which.
 - What a personal project without code holds in its plan folders.
-- How orchestration keeps track of work it has delegated and that has not come back.
 - How far an agent goes on a thought of the user before it comes back.
 - How a one-off says whether it is decided, and what else its plan holds.
 - Whether orchestration suggests that something becomes a project, and when.

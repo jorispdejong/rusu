@@ -29,16 +29,16 @@ import {
 import { FIRST_ROW, type Layout, type Spot, TALL, WIDE } from './what-needs-you-layout';
 
 const LABEL =
-  'Only what needs you reaches you. Two projects, shop and move-abroad, stand beside the one-offs of orchestration. Each has to-dos. An agent can fix the export in shop, compare areas in move-abroad and look for a holiday in the one-offs. Only the user can sign the contract in shop, book an advisor in move-abroad and renew the passport. The surface appears on top, with a short status of each project. The three to-dos that only the user can do rise to it, and those of the agents stay where they are. The user books the advisor and says when the appointment is: Tuesday 10:00. That goes into move-abroad, where the to-do is done, and the item leaves the surface.';
+  'Only what needs you reaches you. Two projects, shop and move-abroad, stand beside the one-offs of orchestration. Each has to-dos. An agent can fix the export in shop, compare areas in move-abroad and look for a holiday in the one-offs. Only the user can sign the contract in shop, book an advisor in move-abroad and renew the passport. The surface appears on top. The three to-dos that only the user can do rise to it, and those of the agents stay where they are. The user books the advisor and says when the appointment is: Tuesday 10:00. That goes into move-abroad, where the to-do is done, and the to-do leaves the surface.';
 
 const SUMMARY = 'what only the user can do rises to the surface, and what came of it goes back';
 
 const STEPS: FigureStep[] = [
   { text: 'every project and every one-off has to-dos, for the user and for agents' },
-  { text: 'the surface stands on top, with a short status of each project' },
+  { text: 'the surface stands on top of all of them' },
   { text: 'what only the user can do rises to it, and the rest stays in its place' },
   { text: 'the user does one, and says what came of it' },
-  { text: 'that goes into the project, and the item leaves the surface' },
+  { text: 'that goes into the project, and the to-do leaves the surface' },
 ];
 
 const TODOS_STEP = 1;
@@ -53,7 +53,6 @@ const RISE_MS = 1500;
 type Source = {
   name: string;
   agent: string;
-  status?: string;
   forUser: string;
   forAgent: string;
   outcome?: string;
@@ -61,11 +60,10 @@ type Source = {
 };
 
 const SOURCES: Source[] = [
-  { name: 'shop/', agent: 'a7f2', status: 'opens in May', forUser: 'sign the contract', forAgent: 'fix the export' },
+  { name: 'shop/', agent: 'a7f2', forUser: 'sign the contract', forAgent: 'fix the export' },
   {
     name: 'move-abroad/',
     agent: '3c9e',
-    status: 'visa is in',
     forUser: 'book an advisor',
     forAgent: 'compare areas',
     outcome: 'Tuesday 10:00',
@@ -160,16 +158,6 @@ const SourceDrawing = ({ source, spot, order, isNamed, user }: SourceDrawingProp
           atHome
         )}
       </Part>
-      {spot.status && (
-        <FolderRow
-          {...spot.status}
-          name={source.name}
-          owner='project'
-          note={source.status}
-          delay={500 + order * 200}
-          steps={[SURFACE_STEP]}
-        />
-      )}
       <Flow {...spot.rises} owner='user' delay={RISE_MS + order * 220} steps={[RISE_STEP]} />
       <Part steps={[RISE_STEP, DONE_STEP]} until={source.outcome ? BACK_STEP : undefined}>
         <StepGate at={[RISE_STEP]} otherwise={shown}>

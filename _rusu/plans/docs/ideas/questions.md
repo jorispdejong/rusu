@@ -8,25 +8,24 @@ Agents in every project need input that only the user can give, and each asks in
 
 The design is the page at `/ideas/orchestration/the-surface/questions`, from `apps/docs/content/90-ideas/01-orchestration/01-the-surface/04-questions.md`. The page says of itself that nothing of it is built.
 
-Questions is one list, from every project and one-off. A question stands in it only while it is the turn of the user. What the user has to do is an action, held by [actions.md](actions.md), which also says how the two differ. Both are stored as [the-surface.md](the-surface.md) says.
+Questions is one list, from every project and one-off. A question stands in it only while it is the turn of the user. What the user has to do is an action, held by [actions.md](actions.md), which also says how the two differ. Both go into the [queue](queue.md) once the user answered, and both are stored as [the-surface.md](the-surface.md) says.
 
 - **A question names the project or the one-off it comes from.**
 - **Every difference between questions is what one brings along,** and no kind of its own. It can bring answers to choose from, something to look at, or neither. A permission, such as to send an email, is a question that shows exactly what will happen. One that is too big for one answer goes back and forth.
 - **A button gives the usual answer, and a field takes anything else.** There is a button for each answer the question brings, with the recommended one first, and "Looks good" when it brings something to look at. A question without answers has only the field.
 - **An agent turns a problem into an action or a question** before it reaches the user. What waits on somebody else is neither.
-- **The user starts something new with a "New" button.** The user takes the first turn and orchestration the next, so it comes back as a question. A separate box for a thought is no part of the surface, because the user sees it as treating a symptom of a surface that is not clear enough.
+- **What the user starts does not begin here.** It begins in the [queue](queue.md), and it comes back as a question. A separate box for a thought is no part of the surface, because the user sees it as treating a symptom of a surface that is not clear enough.
 
 These are the figures, in the order of the page.
 
-- **From every project.** The shop, the move abroad and the one-offs each have a question, and the questions come together in one list. The user answers one. The answer goes into the shop and the question leaves the list.
+- **From every project.** The shop, the move abroad and the one-offs each have a question, and the questions come together in one list. The user answers one. The question leaves the list, and an agent brings the answer into the shop.
 - **What a question brings.** Three questions stand as cards: one with answers to choose from, one without them, and one that brings a plan to look at.
-- **You start something new.** The user presses "New" and asks whether to switch databases. It goes to orchestration, and an agent works it out in the shop. It comes back with a recommended answer, and the answer of the user settles the plan.
 
 ## Steps
 
 - [x] Work out how the user answers a question.
 - [x] Build the page with its figures.
-- [ ] The user reviews the page.
+- [x] The user reviews the page.
 
 ## Open threads
 

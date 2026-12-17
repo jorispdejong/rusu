@@ -4,12 +4,8 @@ What do agents need to hear from me? You give your input, and an agent goes on w
 
 ## From every project
 
-A question names the project or the one-off it comes from. Once you have answered, it leaves the list.
+A question names the project or the one-off it comes from. Once you have answered, it goes into the [queue](/ideas/orchestration/the-surface/queue).
 
 ## What a question brings
 
 Some questions bring answers to choose from, and some bring something to look at. You can always write.
-
-## You start something new
-
-The "New" button works the other way around. You ask first, an agent works it out, and it comes back to you as a question.

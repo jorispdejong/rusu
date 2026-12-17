@@ -38,6 +38,7 @@ import { CALENDAR_FIGURES } from './pages/ideas/orchestration/the-surface/calend
 import { THE_SURFACE_FIGURES } from './pages/ideas/orchestration/the-surface/figures';
 import { LEDGER_FIGURES } from './pages/ideas/orchestration/the-surface/ledger/figures';
 import { SURFACE_QUESTIONS_FIGURES } from './pages/ideas/orchestration/the-surface/questions/figures';
+import { QUEUE_FIGURES } from './pages/ideas/orchestration/the-surface/queue/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -84,6 +85,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${THE_SURFACE}/briefing`]: BRIEFING_FIGURES,
   [`${THE_SURFACE}/actions`]: ACTIONS_FIGURES,
   [`${THE_SURFACE}/questions`]: SURFACE_QUESTIONS_FIGURES,
+  [`${THE_SURFACE}/queue`]: QUEUE_FIGURES,
   [`${THE_SURFACE}/ledger`]: LEDGER_FIGURES,
 };
 

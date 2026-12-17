@@ -4,7 +4,7 @@ What do I have to do? Only what an agent cannot or should not do stands here. Th
 
 ## Only you can do it
 
-You do it and press Done. If something came of it, you write that down.
+You do it and press Done. If something came of it, you write that down. Either way it goes into the [queue](/ideas/orchestration/the-surface/queue).
 
 ## In your own words
 
