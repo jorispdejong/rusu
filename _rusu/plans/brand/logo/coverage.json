@@ -56,5 +56,9 @@
     "packages/brand/logo/mark/settings.json": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "packages/brand/logo/mark/settings.ts": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "packages/brand/logo/mark/visible-arc.ts": "6d826b3589f1308b24273e3c818564e88a85fa33b5fee0e27de08104d88bc6bb"
+  },
+  "wordmark.md": {
+    "packages/brand/logo/wordmark/files.ts": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b",
+    "packages/brand/logo/wordmark/letters.ts": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b"
   }
 }
