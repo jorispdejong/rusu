@@ -11,7 +11,7 @@ The design is the page at `/ideas/orchestration/the-surface/questions`, from `ap
 Questions is one list, from every project and one-off. A question stands in it only while it is the turn of the user. What the user has to do is an action, held by [actions.md](actions.md), which also says how the two differ. Both go into the [queue](queue.md) once the user answered, and both are stored as [the-surface.md](the-surface.md) says.
 
 - **A question names the project or the one-off it comes from.**
-- **A question can be answered without opening anything.** It says in one line why it is asked, and its sources stand below it for when the user wants to know more. What a source is stands in [the-surface.md](the-surface.md).
+- **A question has three slots,** for its background, files and attachments, as [the-surface.md](the-surface.md) says.
 - **Every difference between questions is what one brings along,** and no kind of its own. It can bring answers to choose from, something to look at, or neither. A permission, such as to send an email, is a question that shows exactly what will happen. One that is too big for one answer goes back and forth.
 - **A button gives the usual answer, and a field takes anything else.** There is a button for each answer the question brings, with the recommended one first, and "Looks good" when it brings something to look at. A question without answers has only the field.
 - **An agent turns a problem into an action or a question** before it reaches the user. What waits on somebody else is neither.
@@ -21,13 +21,13 @@ These are the figures, in the order of the page.
 
 - **From every project.** The shop, the move abroad and the one-offs each have a question, and the questions come together in one list. The user answers one. The question leaves the list, and an agent brings the answer into the shop.
 - **What a question brings.** Three questions stand as cards: one with answers to choose from, one without them, and one that brings a plan to look at.
-- **Open what it is based on.** A question says in one line why it is asked, and shows its sources below. The user opens an email as it came in and a plan as it is now.
+- **Background, files and attachments.** A question shows its three slots: a plan, a screenshot of an email, and an empty background with a button. The user presses it, and an agent writes the background.
 
 ## Steps
 
 - [x] Work out how the user answers a question.
 - [x] Build the page with its figures.
-- [ ] The user reviews the figure of the sources.
+- [ ] The user reviews the figure of the three slots.
 
 ## Open threads
 

@@ -8,8 +8,8 @@ Actions and Questions wait for you, and the queue waits for an agent. You see wh
 
 ## An agent starts cold
 
-The agent that asked never waits for your answer. Before it asks, it writes what it found out into the project, so any other agent can go on from there.
+The agent that asked never waits for your answer. Before it asks, it writes what it found out into the plan. So a link to that plan is enough for any other agent to go on.
 
 ## You start something new
 
-The "New" button puts a thought straight into the queue. You never have to say which project it belongs to, and you can add a link, a photo or a file.
+The "New" button puts a thought straight into the queue. You never have to say which project it belongs to, and you can attach text or a file.

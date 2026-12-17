@@ -25,7 +25,7 @@ interface StoredModelProps {
 
 const DROP = 64;
 const ROW = 27;
-const FIELD_INSET = 92;
+const FIELD_INSET = 98;
 const ANSWER_STEP = 3;
 
 const EDGE = 16;

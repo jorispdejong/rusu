@@ -31,7 +31,7 @@ The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each 
 
 # Cursor
 
-The sources in [questions.md](questions.md), the cold agent in [queue.md](queue.md), and the figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md) and [ledger.md](ledger.md), wait for the user's review.
+The three slots in [questions.md](questions.md), the cold agent in [queue.md](queue.md), and the figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md) and [ledger.md](ledger.md), wait for the user's review.
 
 # Open threads
 

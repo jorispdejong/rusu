@@ -21,7 +21,7 @@ The user described the queue as "the queue in which both answered questions and 
 These are the figures, in the order of the page.
 
 - **Back and forth.** The user answers an action and a question, and both go into the queue. Two agents pick them up there. The question is settled and gone, and the action comes back to the user with three offers.
-- **An agent starts cold.** The answer of the user stands in the queue with the conversation and two sources. A new agent reads the conversation, the sources and then the Rusu of the project, and it writes the outcome into the plan.
+- **An agent starts cold.** The answer of the user stands in the queue with the conversation, a plan and an attachment. A new agent reads all of it and then the Rusu of the project, and it writes the outcome into the plan.
 - **You start something new.** The user presses "New" and asks whether to switch databases. An agent picks it up and works it out in the shop. It comes back as a question with a recommended answer, the answer goes into the queue, and the agent settles the plan.
 
 ## Steps

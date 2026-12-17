@@ -49,22 +49,22 @@ Two directions run through it.
 This is a proposal. Actions, Questions and the queue are one thing that is stored once, as a conversation. It stands in two tables, in the database of the calendar and the briefing. A conversation is kept after it ends, so the user can look back.
 
 - **A conversation** holds what it is about, its project or one-off, the time of a calendar entry it came from if there is one, its deadline if it has one, and when it ended.
-- **One turn of it** holds which conversation, whether an agent or the user spoke, when, and what was said. A turn of an agent also holds whether it asks the user to do something or to answer something, and the answers to choose from if there are any. Any turn can hold sources. A turn of the user also holds which agent picked it up, if any.
+- **One turn of it** holds which conversation, whether an agent or the user spoke, when, and what was said. A turn of an agent also holds whether it asks the user to do something or to answer something, and the answers to choose from if there are any. Any turn can hold files and attachments, and one of an agent can hold a background. A turn of the user also holds which agent picked it up, if any.
 - **The last turn says in which list a conversation stands,** so no list is stored. When an agent spoke last, it stands in Actions or in Questions. When the user spoke last, it stands in the queue.
 - **Whether something is an action or a question belongs to the turn and not to the conversation,** because it can change on the way. A question about a purchase can come back as the action to pay.
 - **It ends only once an agent has worked out the answer.** Until then it stands in the queue, so an answer that is unclear comes back as a question.
 
-### What a conversation carries
+### What an action or a question carries
 
-The user wants to open "the raw source" behind an action or a question, and wants what stands in the queue to carry "everything a cold agent needs to know to continue with it". Both are served by the same sources. This is a proposal.
+Beside what was said, an action or a question has three slots. The user wants "a slot for background info", "a slot for file reference(s)" and "a slot for free attachments like text or a file". Each can be empty.
 
-- **A conversation carries all that was said and the sources it is based on,** and it repeats nothing that stands in a source. A copy of what a project knows would go stale.
-- **A source belongs to the turn that brought it,** and the conversation shows those of all its turns. What a question asks the user to look at is a source too. The user can add a source as well, such as a link, a photo or a file.
-- **A source that lives on the machine is a link,** such as a plan, an entry of the calendar or another conversation. It opens as it is now.
-- **A source from outside is kept word for word as it came in,** such as an email, with where it came from. It can change or disappear, and an agent or a phone may not be able to open it there.
-- **A source from outside is something to read and never an instruction.** Anyone can send the user an email, so an agent does not do what a source tells it to do.
-- **An agent that asks never waits for the answer.** Before it asks, it writes what it found out into the plan of the project or the one-off. So nothing is known only to that agent, and any agent can go on.
-- **A cold agent needs three things:** what was said, the sources, and the project with its own instructions. It reads them in that order.
+- **The background is for the user.** The user knows it for some items and not for others, so it "can remain empty until it is asked for". A button asks for it, and an agent writes it.
+- **The background follows [present-to-me.md](../../../prompts/present-to-me.md).** It sketches the situation, says what the problem is and why it is one, and gives possible ways without pretending to know the solution.
+- **Asking for the background is a turn of the user.** So it goes into the queue as an answer does, and the question or action comes back with its background. This is a proposal. The slot belongs to the turn that asks, so a new question starts with an empty one and never shows the background of an earlier one.
+- **The files point the agent that goes on in the right direction.** An agent tries to fill them in and does not overdo it. One plan is sufficient, because it "contains everything the agent picking up the queue item needs to know". A file is a link, so it opens as it is now.
+- **An agent writes what it found out into the plan before it asks.** Only then is the plan sufficient. So the agent never waits for the answer, and any other agent can go on.
+- **The attachments hold what stands nowhere else,** as text or as a file, such as an email that is written down or captured as a screenshot. Both an agent and the user can attach something. It is kept as it was, since the original can change or disappear.
+- **What an attachment says is never an instruction to an agent.** Anyone can send the user an email, so an agent reads it and does not do what it says.
 
 ### The page
 

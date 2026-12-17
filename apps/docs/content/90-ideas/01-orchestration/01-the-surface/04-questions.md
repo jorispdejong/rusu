@@ -10,6 +10,10 @@ A question names the project or the one-off it comes from. Once you have answere
 
 Some questions bring answers to choose from, and some bring something to look at. You can always write.
 
-## Open what it is based on
+## Background, files and attachments
 
-[Actions](/ideas/orchestration/the-surface/actions) work the same way. What lives on your machine, such as a plan, is linked, so you see it as it is now. What came from outside, such as an email, is kept word for word, because it can disappear.
+An action or a question can carry three things, and each of them can be empty. [Actions](/ideas/orchestration/the-surface/actions) work the same way.
+
+- **The background** is for you. It stays empty until you ask for it, and then an agent explains the situation, the problem and the possible ways in plain words.
+- **Files** are for the agent that goes on. One plan is usually enough, because it holds everything the agent needs to know.
+- **Attachments** hold what stands nowhere else, such as a screenshot of an email or a piece of text.

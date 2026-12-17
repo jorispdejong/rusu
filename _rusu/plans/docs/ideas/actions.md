@@ -12,7 +12,7 @@ Actions is one list, from every project and one-off. What needs only the input o
 
 - **An action is what an agent cannot or should not do.**
 - **An action names the project or the one-off it comes from.** Any project has actions, from software as much as from a move abroad.
-- **An action shows its sources,** as a question does. What a source is stands in [the-surface.md](the-surface.md).
+- **An action has three slots,** for its background, files and attachments, as [the-surface.md](the-surface.md) says.
 - **An action can come from a reminder in the calendar.** It then stays here until the user has done it, as [calendar.md](calendar.md) says.
 - **An action can have a deadline.** It is optional. The calendar has no field for it: an agent reads it from the reminder, such as "by 1 May", and puts it on the action. Of a reminder that repeats, each action gets its own.
 - **An action stays after its deadline.** Nothing removes it on its own. What stands here is the responsibility of the user, and so is a deadline that is missed.

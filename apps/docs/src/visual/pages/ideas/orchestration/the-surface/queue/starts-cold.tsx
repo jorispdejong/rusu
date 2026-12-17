@@ -20,16 +20,16 @@ import {
 import { Bubble, bubbleSize } from '@/visual/pages/ideas/orchestration/the-surface/calendar/agents/talk';
 
 const LABEL =
-  'An agent starts cold. In the queue stands: move in on 1 June? With it stand the whole conversation and what it is based on. The agent asked: move in on 1 June? You said: yes, but after 14:00. It is based on an email from the landlord and the plan find-a-home.md in move-abroad. A new agent picks it up and knows nothing. It reads what was said and opens both sources. Then it goes to move-abroad and reads its Rusu first, as any agent there does. It goes on where the other agent stopped, and writes into the plan: move in on 1 June, 14:00.';
+  'An agent starts cold. In the queue stands: move in on 1 June? With it stand the whole conversation, a file and an attachment. The agent asked: move in on 1 June? You said: yes, but after 14:00. The file is the plan find-a-home.md in move-abroad, and the attachment is a screenshot of the email from the landlord. A new agent picks it up and knows nothing. It reads what was said and opens the plan and the email. Then it goes to move-abroad and reads its Rusu first, as any agent there does. It goes on where the other agent stopped, and writes into the plan: move in on 1 June, 14:00.';
 
 const SUMMARY = 'any agent can go on, because nothing is only in the head of the one that asked';
 
 const WORKER = '5e21';
 
 const STEPS: FigureStep[] = [
-  { text: 'the item carries all that was said, and what it is based on' },
+  { text: 'the item carries all that was said, a plan file and an attachment' },
   { text: 'a new agent picks it up, and knows nothing' },
-  { text: 'reads what was said, and opens the sources', agent: WORKER },
+  { text: 'reads what was said, and opens the plan and the attachment', agent: WORKER },
   { text: 'reads how the project works, as any agent does', agent: WORKER },
   { text: 'goes on, and writes into the plan what came of it', agent: WORKER },
 ];
@@ -41,7 +41,7 @@ const SETTLED_STEP = 5;
 const FIRST_ROW = 54;
 const ASKED_DROP = 108;
 const ANSWERED_DROP = 156;
-const SOURCES_DROP = 212;
+const CARRIED_DROP = 212;
 const ASKED = ['Move in on 1 June?'];
 const ANSWERED = ['Yes, but after 14:00.'];
 
@@ -83,8 +83,8 @@ const TALL: Layout = {
 
 const drawingOf = ({ queue, project, goes, pools }: Layout) => {
   const item = rowIn(queue, FIRST_ROW);
-  const email = rowIn(queue, SOURCES_DROP);
-  const plan = rowBelow(email, 1);
+  const plan = rowIn(queue, CARRIED_DROP);
+  const email = rowBelow(plan, 1);
   const rules = rowIn(project, FIRST_ROW);
   const planThere = rowBelow(rules, 1);
   const answered = bubbleSize(ANSWERED);
@@ -112,15 +112,8 @@ const drawingOf = ({ queue, project, goes, pools }: Layout) => {
         />
         <Bubble box={{ ...said, ...answered }} by='user' lines={ANSWERED} delay={750} />
       </Part>
-      <FolderRow
-        {...email}
-        name='email from the landlord'
-        owner='project'
-        nameKind='thing'
-        delay={1000}
-        steps={[ITEM_STEP]}
-      />
-      <FolderRow {...plan} name='find-a-home.md' owner='project' delay={1150} steps={[ITEM_STEP]} />
+      <FolderRow {...email} name='landlord.png' owner='user' note='attached' delay={1150} steps={[ITEM_STEP]} />
+      <FolderRow {...plan} name='find-a-home.md' owner='project' delay={1000} steps={[ITEM_STEP]} />
       <Place {...project} name='move-abroad/' steps={[PROJECT_STEP]} />
       <Flow {...goes} owner='agent' steps={[PROJECT_STEP]} />
       <FolderRow {...rules} name='_rusu/' owner='engine' delay={200} steps={[PROJECT_STEP]} />
@@ -138,8 +131,8 @@ const drawingOf = ({ queue, project, goes, pools }: Layout) => {
         route={routeThrough({ x: queue.x + queue.width / 2, y: queue.y + 24 }, [
           agentSpot(queue),
           { x: item.x + item.width - 26, y: queue.y + ASKED_DROP + 20 },
-          workSpot(email),
           workSpot(plan),
+          workSpot(email),
           workSpot(rules),
           workSpot(planThere),
         ])}
