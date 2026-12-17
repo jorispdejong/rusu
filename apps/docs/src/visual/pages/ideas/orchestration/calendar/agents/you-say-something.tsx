@@ -12,18 +12,18 @@ import { NowLine } from '@/visual/pages/ideas/orchestration/calendar/now-line';
 import { Conversation, type Saying, type Talk, besideSaying, onCard, talksOf, walkThrough } from './talk';
 
 const LABEL =
-  'You say something. The user had a haircut today and wants one every 6 weeks. The agent puts the rule in the calendar, and the calendar works out the next date, 12 April. The agent reads it back. The user hears that it is too soon and says every 8 weeks. The agent changes the rule, the next date becomes 26 April, and the agent reads that back too.';
+  'You say something. The user had a haircut today and wants one every 6 weeks. The agent plans one reminder, 6 weeks from now, and the calendar answers that this is 12 April. The agent reads it back. The user hears that it is too soon and says every 8 weeks. The agent moves the reminder to 26 April and reads that back too. The next reminder comes after the user pressed Done.';
 
-const SUMMARY = 'the agent passes on the rule, and reads back what comes out';
+const SUMMARY = 'the agent plans it, and reads back the date that comes out';
 
 const AGENT = 'd07b';
 
 const STEPS: FigureStep[] = [
   { text: 'the user wants a haircut every 6 weeks' },
-  { text: 'puts the rule in the calendar', agent: AGENT },
-  { text: 'reads back what comes out', agent: AGENT },
+  { text: 'plans a reminder, 6 weeks from now', agent: AGENT },
+  { text: 'reads back the date that comes out', agent: AGENT },
   { text: 'the user meant every 8 weeks' },
-  { text: 'changes the rule, and the date follows', agent: AGENT },
+  { text: 'moves the reminder, and the date follows', agent: AGENT },
   { text: 'reads it back again', agent: AGENT },
 ];
 
@@ -32,7 +32,7 @@ const CHANGE_STEP = 5;
 
 const SAYINGS: Saying[] = [
   { by: 'user', lines: ['I just had a haircut.', 'I want one every 6 weeks.'], step: 1 },
-  { by: 'agent', lines: ['The next one is 12 April.', 'It stays open if you miss it.'], step: 3 },
+  { by: 'agent', lines: ['I remind you on 12 April,', 'and again 6 weeks after that one.'], step: 3 },
   { by: 'user', lines: ['Too soon. Make it 8 weeks.'], step: 4 },
   { by: 'agent', lines: ['Then it is 26 April.'], step: 6 },
 ];
@@ -56,7 +56,7 @@ const drawingOf = (talk: Talk, pools: PoolSpot[]) => {
     <>
       <Pools pools={pools} />
       <Conversation talk={talk} />
-      <Lane place={lane} name='Haircut' example='counts from the last one' steps={[RULE_STEP]}>
+      <Lane place={lane} name='Haircut' example='one reminder at a time' steps={[RULE_STEP]}>
         <PopCheck {...spotOn(track, DONE)} delay={300} />
         <DotLabel x={spotOn(track, DONE).x} y={track.y + 4} text='today' delay={400} />
         <Part steps={[RULE_STEP]} until={CHANGE_STEP}>

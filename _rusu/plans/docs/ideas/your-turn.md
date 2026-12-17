@@ -37,3 +37,4 @@ These are the figures, in the order of the page.
 - What the user can do with an item beside answering it, such as postponing it, asking for more, handing it back or dropping it.
 - Whether finished work asks for the approval of the user only when the user wanted to see it or it cannot be undone, and otherwise only stands in the ledger.
 - In which order the items stand.
+- How a section for reminders and nothing else works. The user expects one, because a reminder "should be simply acknowledged rather than fully acted upon". Its details are left for later.

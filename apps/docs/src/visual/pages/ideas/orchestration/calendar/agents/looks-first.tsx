@@ -13,7 +13,7 @@ import { NowLine } from '@/visual/pages/ideas/orchestration/calendar/now-line';
 import { Conversation, type Saying, type Talk, besideSaying, onCard, talksOf, walkThrough } from './talk';
 
 const LABEL =
-  'An agent looks first. The user asks when they can help Sam move. The agent looks at the week of the user. Monday to Friday each hold something, and Saturday is free. The agent suggests Saturday. The user says yes, and only then the agent plans it.';
+  'An agent looks first. The user asks when they can help Sam move. The agent looks at the week of the user. Monday to Friday each hold something, and Saturday is free. The agent suggests Saturday. The user says yes, and only then the agent plans it as an event.';
 
 const SUMMARY = 'the agent looks at the week before it suggests a day';
 

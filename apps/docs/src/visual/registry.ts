@@ -32,7 +32,6 @@ import { CALENDAR_AGENTS_FIGURES } from './pages/ideas/orchestration/calendar/ag
 import { DATA_MODEL_FIGURES } from './pages/ideas/orchestration/calendar/data-model/figures';
 import { EXAMPLES_FIGURES } from './pages/ideas/orchestration/calendar/examples/figures';
 import { CALENDAR_FIGURES } from './pages/ideas/orchestration/calendar/figures';
-import { INTUITION_FIGURES } from './pages/ideas/orchestration/calendar/intuition/figures';
 import { ORCHESTRATION_FIGURES } from './pages/ideas/orchestration/figures';
 import { DASHBOARD_FIGURES } from './pages/ideas/orchestration/the-surface/dashboard/figures';
 import { LEDGER_FIGURES } from './pages/ideas/orchestration/the-surface/dashboard/ledger/figures';
@@ -77,10 +76,9 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${ADD_TO_PROJECT}/upgrade`]: UPGRADE_PAGE_FIGURES,
   '/ideas/orchestration': ORCHESTRATION_FIGURES,
   '/ideas/orchestration/calendar': CALENDAR_FIGURES,
-  '/ideas/orchestration/calendar/intuition': INTUITION_FIGURES,
+  '/ideas/orchestration/calendar/examples': EXAMPLES_FIGURES,
   '/ideas/orchestration/calendar/the-data-model': DATA_MODEL_FIGURES,
   '/ideas/orchestration/calendar/how-agents-use-it': CALENDAR_AGENTS_FIGURES,
-  '/ideas/orchestration/calendar/examples': EXAMPLES_FIGURES,
   [THE_SURFACE]: THE_SURFACE_FIGURES,
   [`${THE_SURFACE}/your-turn`]: YOUR_TURN_FIGURES,
   [`${THE_SURFACE}/dashboard`]: DASHBOARD_FIGURES,

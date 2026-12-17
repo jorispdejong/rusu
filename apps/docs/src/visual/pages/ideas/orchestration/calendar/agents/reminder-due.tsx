@@ -6,7 +6,7 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { Card } from '@/visual/pages/ideas/orchestration/calendar/data-model/card';
-import { Dot, DotLabel, Dots, Lane, OpenDot } from '@/visual/pages/ideas/orchestration/calendar/lane';
+import { Dot, DotLabel, Dots, Lane } from '@/visual/pages/ideas/orchestration/calendar/lane';
 import {
   type Box,
   type LanePlace,
@@ -21,24 +21,25 @@ import { NowLine } from '@/visual/pages/ideas/orchestration/calendar/now-line';
 import { Bubble, bubbleSize, onCard, walkThrough } from './talk';
 
 const LABEL =
-  'An agent is woken up. A backup is planned for every night. On Monday the alarm rings and an agent starts. It makes the backup and tells the calendar that it is done. On Tuesday it tries three times and fails, so Tuesday stays open. Then the question reaches the user on the surface: the disk is full, may it make room?';
+  'A reminder is due. A backup is planned for every night. On Monday it is due, so an agent makes it and then marks Monday as picked up. On Tuesday the agent stops halfway, so Tuesday is never marked and is still due. Another agent picks it up and finds that the disk is full. It puts that question in Your turn, and then marks Tuesday as picked up.';
 
-const SUMMARY = 'an agent does what is due, and what fails stays open';
+const SUMMARY = 'marking comes last, so what stopped halfway is still due';
 
 const AGENT = '3c9e';
+const SECOND_AGENT = '8a4f';
 
 const STEPS: FigureStep[] = [
-  { text: 'a backup is planned for every night, and the alarm rings' },
-  { text: 'starts and makes the backup', agent: AGENT },
-  { text: 'tells the calendar that it is done', agent: AGENT },
-  { text: 'fails on the next night, so it stays open', agent: AGENT },
-  { text: 'asks the user on the surface', agent: AGENT },
+  { text: 'a backup is due every night' },
+  { text: 'makes the backup', agent: AGENT },
+  { text: 'marks Monday as picked up', agent: AGENT },
+  { text: 'stops halfway on Tuesday, so it is still due', agent: AGENT },
+  { text: 'cannot do it either, so it asks you, and then marks it', agent: SECOND_AGENT },
 ];
 
 const PLAN_STEP = 1;
 const WORK_STEP = 2;
 const DONE_STEP = 3;
-const FAIL_STEP = 4;
+const STOP_STEP = 4;
 const ASK_STEP = 5;
 
 const NIGHTS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
@@ -64,7 +65,7 @@ const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
           <Ping {...monday} r={14} delay={1300} />
           <Ping {...monday} r={14} delay={1900} />
         </Part>
-        <Part steps={[PLAN_STEP, WORK_STEP, DONE_STEP]} until={FAIL_STEP}>
+        <Part steps={[PLAN_STEP, WORK_STEP, DONE_STEP, STOP_STEP]} until={ASK_STEP}>
           <Dot {...tuesday} owner='agent' delay={430} />
         </Part>
         <Dots track={track} shares={LATER} owner='agent' delay={560} />
@@ -79,25 +80,33 @@ const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
         ))}
       </Lane>
       <Card box={work} name='Your photos' note='what the agent works on' steps={[WORK_STEP]}>
-        <Part steps={[WORK_STEP, DONE_STEP]} until={FAIL_STEP}>
+        <Part steps={[WORK_STEP, DONE_STEP]} until={STOP_STEP}>
           <FigureText x={work.x + 18} y={work.y + 86} delay={500}>
             Copied, and checked
           </FigureText>
         </Part>
-        <Part steps={[FAIL_STEP]}>
+        <Part steps={[STOP_STEP]} until={ASK_STEP}>
           <FigureText x={work.x + 18} y={work.y + 86} delay={300}>
-            Tried 3 times, and failed
+            Copied half of them
+          </FigureText>
+        </Part>
+        <Part steps={[ASK_STEP]}>
+          <FigureText x={work.x + 18} y={work.y + 86} delay={300}>
+            The disk is full
           </FigureText>
         </Part>
       </Card>
       <Part steps={[DONE_STEP]}>
         <PopCheck {...monday} delay={200} />
       </Part>
-      <Part steps={[FAIL_STEP]}>
-        <OpenDot {...tuesday} owner='agent' delay={300} />
-        <DotLabel x={tuesday.x} y={track.y - 42} text='still open' delay={600} />
+      <Part steps={[STOP_STEP]} until={ASK_STEP}>
+        <Ping {...tuesday} r={14} delay={500} />
+        <DotLabel x={tuesday.x} y={track.y - 42} text='still due' delay={600} />
       </Part>
-      <Card box={surface} name='The surface' steps={[ASK_STEP]}>
+      <Part steps={[ASK_STEP]}>
+        <PopCheck {...tuesday} delay={1800} />
+      </Part>
+      <Card box={surface} name='Your turn' steps={[ASK_STEP]}>
         <Bubble
           box={{ x: surface.x + 18, y: surface.y + 44, ...bubbleSize(QUESTION) }}
           by='agent'
@@ -110,13 +119,20 @@ const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
         top={lane.card.y + 4}
         bottom={lane.card.y + lane.card.height + 4}
         stepCount={STEPS.length}
-        reached={[{ track, shares: [MONDAY, ...LATER] }]}
+        reached={[{ track, shares: [MONDAY, TUESDAY, ...LATER] }]}
       />
       <Actor
         id={AGENT}
-        route={walkThrough({ x: width + 50, y: atWork.y }, [atWork, atLane, atWork, atSurface])}
-        stepStops={[-1, 0, 1, 2, 3]}
+        route={walkThrough({ x: width + 50, y: atWork.y }, [atWork, atLane, atWork])}
+        stepStops={[-1, 0, 1, 2, -1]}
         names={[AGENT]}
+        delay={0}
+      />
+      <Actor
+        id={SECOND_AGENT}
+        route={walkThrough({ x: width + 50, y: atSurface.y }, [atSurface, atLane])}
+        stepStops={[-1, -1, -1, -1, 1]}
+        names={[SECOND_AGENT]}
         delay={0}
       />
     </>
@@ -160,7 +176,7 @@ const TALL: Layout = {
   ],
 };
 
-export const WokenUp = () => (
+export const ReminderDue = () => (
   <Figure
     label={LABEL}
     summary={SUMMARY}

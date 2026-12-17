@@ -21,27 +21,25 @@ import { NowLine } from '@/visual/pages/ideas/orchestration/calendar/now-line';
 import { onCard, walkThrough } from './talk';
 
 const LABEL =
-  'An agent comes back later. In the project move-abroad an agent asked the landlord something and has no answer yet. It plans to look again on Friday, Monday and Thursday, and no longer than that. On Friday there is no answer. On Monday there is, so the agent writes it in the project and Thursday falls away. The user had to remember nothing.';
+  'An agent comes back later. In the project move-abroad an agent asked the landlord something and has no answer yet. It plans a reminder for Friday. On Friday there is no answer, so the agent plans the next reminder, on Monday. On Monday there is an answer. The agent writes it in the project and plans nothing more. Each time it can be another agent, because the project says what it is about.';
 
-const SUMMARY = 'an agent plans its own return, and always with an end';
+const SUMMARY = 'each look plans the next one, until there is an answer';
 
 const AGENT = '5e21';
 
 const STEPS: FigureStep[] = [
   { text: 'waits for the landlord', agent: AGENT },
-  { text: 'plans to look again, 3 times at most', agent: AGENT },
-  { text: 'looks on Friday, and there is no answer', agent: AGENT },
-  { text: 'looks on Monday, and there is one', agent: AGENT },
-  { text: 'drops the rest', agent: AGENT },
+  { text: 'plans a reminder for Friday', agent: AGENT },
+  { text: 'finds no answer on Friday, and plans Monday', agent: AGENT },
+  { text: 'finds the answer on Monday, and plans nothing more', agent: AGENT },
 ];
 
 const WAIT_STEP = 1;
 const PLAN_STEP = 2;
 const FRIDAY_STEP = 3;
 const MONDAY_STEP = 4;
-const DROP_STEP = 5;
 
-const [TUESDAY, FRIDAY, MONDAY, THURSDAY] = [0.06, 0.34, 0.62, 0.9];
+const [TUESDAY, FRIDAY, MONDAY] = [0.08, 0.48, 0.88];
 
 const ROW_DROP = 64;
 
@@ -49,10 +47,10 @@ type Layout = { width: number; height: number; project: Box; lane: LanePlace; po
 
 const drawingOf = ({ width, project, lane, pools }: Layout) => {
   const { track } = lane;
-  const [friday, monday, thursday] = [FRIDAY, MONDAY, THURSDAY].map(share => spotOn(track, share));
+  const [friday, monday] = [FRIDAY, MONDAY].map(share => spotOn(track, share));
   const [atProject, atLane] = [onCard(project), onCard(lane.card)];
   const row = { x: project.x + 18, y: project.y + ROW_DROP };
-  if (!friday || !monday || !thursday) return null;
+  if (!friday || !monday) return null;
 
   return (
     <>
@@ -74,22 +72,18 @@ const drawingOf = ({ width, project, lane, pools }: Layout) => {
           </FigureText>
         </Part>
       </Card>
-      <Lane place={lane} name='Look again' example='until there is an answer' steps={[PLAN_STEP]}>
+      <Lane place={lane} name='Look again' example='one reminder at a time' steps={[PLAN_STEP]}>
         <OpenDot {...spotOn(track, TUESDAY)} owner='agent' delay={200} />
         <DotLabel x={spotOn(track, TUESDAY).x + 4} y={track.y + 4} text='asked' delay={200} />
         <Part steps={[PLAN_STEP]} until={FRIDAY_STEP}>
           <Dot {...friday} owner='agent' delay={500} />
         </Part>
-        <Part steps={[PLAN_STEP, FRIDAY_STEP]} until={MONDAY_STEP}>
-          <Dot {...monday} owner='agent' delay={700} />
-        </Part>
-        <Part steps={[PLAN_STEP, FRIDAY_STEP, MONDAY_STEP]} until={DROP_STEP}>
-          <Dot {...thursday} owner='agent' delay={900} />
+        <Part steps={[FRIDAY_STEP]} until={MONDAY_STEP}>
+          <Dot {...monday} owner='agent' delay={1100} />
         </Part>
         <DotLabel x={friday.x} y={track.y + 4} text='Friday' delay={500} />
-        <DotLabel x={monday.x} y={track.y + 4} text='Monday' delay={700} />
-        <Part steps={[PLAN_STEP, FRIDAY_STEP, MONDAY_STEP]} until={DROP_STEP}>
-          <DotLabel x={thursday.x} y={track.y + 4} text='Thursday' delay={900} />
+        <Part steps={[FRIDAY_STEP]}>
+          <DotLabel x={monday.x} y={track.y + 4} text='Monday' delay={1100} />
         </Part>
       </Lane>
       <Part steps={[FRIDAY_STEP]}>
@@ -97,10 +91,6 @@ const drawingOf = ({ width, project, lane, pools }: Layout) => {
       </Part>
       <Part steps={[MONDAY_STEP]}>
         <PopCheck {...monday} delay={300} />
-      </Part>
-      <Part steps={[DROP_STEP]}>
-        <OpenDot {...thursday} owner='user' delay={200} />
-        <DotLabel x={thursday.x - 6} y={track.y + 4} text='not needed' delay={300} />
       </Part>
       <NowLine
         track={track}
@@ -111,8 +101,8 @@ const drawingOf = ({ width, project, lane, pools }: Layout) => {
       />
       <Actor
         id={AGENT}
-        route={walkThrough({ x: width + 50, y: atProject.y }, [atProject, atLane, atProject, atLane])}
-        stepStops={[0, 1, 2, 2, 3]}
+        route={walkThrough({ x: width + 50, y: atProject.y }, [atProject, atLane, atLane, atProject])}
+        stepStops={[0, 1, 2, 3]}
         names={[AGENT]}
         delay={0}
       />

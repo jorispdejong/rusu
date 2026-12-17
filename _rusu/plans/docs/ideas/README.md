@@ -23,16 +23,15 @@ The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each 
 - [~] [ledger.md](ledger.md) -> the history behind the dashboard, with what happened in each project day by day
 - [~] [calendar.md](calendar.md) -> the one calendar of Orchestration, for everything that happens at some time, which agents and the user share
 - [x] [problem.md](problem.md) -> the problem the calendar solves: what the calendar is for and everything it has to capture
-- [x] [intuition.md](intuition.md) -> the forms of what the calendar holds, such as by the calendar or since last time
-- [x] [data-model.md](data-model.md) -> the data model of the calendar, the one structure the surface and the agents read
-- [~] [examples.md](examples.md) -> everything a user may say to the calendar, broken down into reminders and events
+- [x] [examples.md](examples.md) -> everything a user may say to the calendar, broken down into reminders and events
+- [~] [data-model.md](data-model.md) -> the data model of the calendar, the one structure the surface and the agents read
 - [~] [how-agents-use-it.md](how-agents-use-it.md) -> how agents use the calendar: the moments they need it, what they can do and what they ask the user first
 
 # Cursor
 
 The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
 
-The page of [examples.md](examples.md) waits for the user's review. Then [how-agents-use-it.md](how-agents-use-it.md) is brought in line with it.
+The pages of [data-model.md](data-model.md) and [how-agents-use-it.md](how-agents-use-it.md) wait for the user's review.
 
 # Open threads
 

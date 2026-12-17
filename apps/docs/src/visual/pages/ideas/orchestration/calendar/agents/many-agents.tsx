@@ -23,16 +23,16 @@ import { NowLine } from '@/visual/pages/ideas/orchestration/calendar/now-line';
 import { onCard, walkThrough } from './talk';
 
 const LABEL =
-  'Many agents, one calendar. Three agents work in three places: one on a passport, one in the shop and one in move-abroad. All three use the same calendar, and all three look at it at once. One wants Friday, and two want Saturday. The changes go in one after another, so the passport gets Friday and the shop gets Saturday. The third agent hears that Saturday was just taken. It looks again and takes Sunday.';
+  'Many agents, one calendar. Three agents work in three places: one on a passport, one in the shop and one in move-abroad. All three use the same calendar, and all three look at it at once. One wants Friday at 10:00, and two want Saturday at 10:00. The changes go in one after another, so the passport gets Friday and the shop gets Saturday. The calendar refuses the third, because that time is taken now. The agent looks again and takes Sunday.';
 
-const SUMMARY = 'everything stands on one calendar, and changes go in one after another';
+const SUMMARY = 'the calendar refuses a time of yours that is already taken';
 
 const STEPS: FigureStep[] = [
   { text: 'three agents in three places, and one calendar' },
-  { text: 'all three look at once, and two want the same day' },
+  { text: 'all three look at once, and two want the same time' },
   { text: 'the changes go in one after another' },
-  { text: 'who comes second hears that the day was just taken' },
-  { text: 'it looks again and takes the next free day' },
+  { text: 'who comes second is refused, because the time is taken' },
+  { text: 'it looks again and takes the next free time' },
 ];
 
 const START_STEP = 1;
@@ -60,8 +60,8 @@ const WORKERS: Worker[] = [
     name: 'passport.md',
     note: 'pick up the passport',
     lines: [
-      { text: 'Friday?', steps: [LOOK_STEP], until: PLAN_STEP },
-      { text: 'Friday it is', steps: [PLAN_STEP] },
+      { text: 'Friday at 10:00?', steps: [LOOK_STEP], until: PLAN_STEP },
+      { text: 'Friday at 10:00 it is', steps: [PLAN_STEP] },
     ],
     stops: [0, 1, 2, 2, 2],
     day: 4,
@@ -73,8 +73,8 @@ const WORKERS: Worker[] = [
     name: 'shop/',
     note: 'take the photos',
     lines: [
-      { text: 'Saturday?', steps: [LOOK_STEP], until: PLAN_STEP },
-      { text: 'Saturday it is', steps: [PLAN_STEP] },
+      { text: 'Saturday at 10:00?', steps: [LOOK_STEP], until: PLAN_STEP },
+      { text: 'Saturday at 10:00 it is', steps: [PLAN_STEP] },
     ],
     stops: [0, 1, 2, 2, 2],
     day: 5,
@@ -86,9 +86,9 @@ const WORKERS: Worker[] = [
     name: 'move-abroad/',
     note: 'visit a flat',
     lines: [
-      { text: 'Saturday?', steps: [LOOK_STEP, PLAN_STEP], until: TAKEN_STEP },
-      { text: 'Saturday was just taken', steps: [TAKEN_STEP], until: AGAIN_STEP },
-      { text: 'Sunday it is', steps: [AGAIN_STEP] },
+      { text: 'Saturday at 10:00?', steps: [LOOK_STEP, PLAN_STEP], until: TAKEN_STEP },
+      { text: 'Refused, it is taken', steps: [TAKEN_STEP], until: AGAIN_STEP },
+      { text: 'Sunday at 10:00 it is', steps: [AGAIN_STEP] },
     ],
     stops: [0, 1, 1, 2, 3],
     day: 6,

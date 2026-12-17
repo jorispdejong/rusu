@@ -1,5 +1,5 @@
 import { Breakdown } from './breakdown';
-import { type Example, forNobody, forYou, notThere } from './example';
+import { type Example, forYou, notThere, toKnow } from './example';
 
 const EXAMPLES: Example[] = [
   {
@@ -20,8 +20,8 @@ const EXAMPLES: Example[] = [
   },
   {
     says: ['The shop is closed on Friday'],
-    shows: 'what is only good to know is for nobody',
-    entries: [forNobody('The shop is closed', 'event, for nobody, Friday')],
+    shows: 'what is only good to know blocks no time',
+    entries: [toKnow('The shop is closed', 'event, Friday, blocks nothing')],
   },
   {
     says: ['Learn Spanish some day'],

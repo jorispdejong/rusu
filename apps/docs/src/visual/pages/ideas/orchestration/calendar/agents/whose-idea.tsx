@@ -13,7 +13,7 @@ import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestra
 import { Bubble, type Speaker, bubbleSize } from './talk';
 
 const LABEL =
-  'Whose idea was it. What you say is done right away and read back. An idea of an agent about your time becomes a question to you. An agent plans its own work by itself, and always with an end. When an agent sees that something of yours is done, it asks you, because only you tick it off.';
+  'Whose idea was it. What you say is done right away and read back. An idea of an agent about your time becomes a question in Your turn. An agent plans its own work by itself.';
 
 const SUMMARY = 'your word is done at once, and an idea of an agent about you is a question';
 
@@ -31,30 +31,22 @@ const CASES: Case[] = [
     name: 'An idea about your time',
     by: 'agent',
     says: 'You could run on Tuesdays.',
-    outcome: 'You decide',
+    outcome: 'A question in Your turn',
     isAsked: true,
   },
   {
     name: 'Its own work',
     by: 'agent',
     says: 'I look again on Friday.',
-    outcome: 'Done, with an end',
+    outcome: 'Done',
     isAsked: false,
-  },
-  {
-    name: 'Something of yours is done',
-    by: 'agent',
-    says: 'I see the rent is paid.',
-    outcome: 'You tick it off',
-    isAsked: true,
   },
 ];
 
 const STEPS: FigureStep[] = [
   { text: 'what you say is done at once' },
   { text: 'an idea about your time is a question' },
-  { text: 'its own work it plans itself, with an end' },
-  { text: 'only you tick off what is yours' },
+  { text: 'its own work it plans itself' },
 ];
 
 type Places = { box: Box; bubble: Point; from: Point; to: Point; mark: Point; choice: Point; outcome: Point };

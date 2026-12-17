@@ -24,7 +24,7 @@ What something is and who it is for give four kinds.
 - **A to-do for the user.**
 - **A to-do for an agent.**
 - **Something that takes time of the user.** An agent is never busy, because many run at the same time.
-- **Something to know.** It asks nothing of anyone, and everyone sees it. Something that is for nobody is always of this kind.
+- **Something to know.** It asks nothing of anyone, and everyone sees it.
 
 ### How its date is known
 

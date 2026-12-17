@@ -11,28 +11,43 @@ import { straight } from '@/visual/pages/ideas/orchestration/parts';
 import { Card } from './card';
 
 const LABEL =
-  'Who it is for. Every item in the calendar says who it is for. Book the dentist is for you, so it goes to Your turn on the surface. Check the database after the upgrade is for your agents, and one of them picks it up. The birthday of Sam is for nobody. It is only good to know, and it takes up no time.';
+  'Who it is for. An entry is for an agent, unless only you can do it. Check the orders is for an agent, and an agent does it. Cancel the gym is for an agent too. It cannot, because the gym wants a signature, so it puts that in Your turn. Renew the passport is for you, so no agent tries it first. It goes straight to Your turn.';
 
-const SUMMARY = 'what is for you comes to you, and what is for agents is picked up by one';
+const SUMMARY = 'for an agent, unless only you can do it';
 
 const STEPS: FigureStep[] = [
-  { text: 'what is for you comes to Your turn' },
-  { text: 'what is for your agents is picked up by one of them' },
-  { text: 'what is for nobody is only good to know' },
+  { text: 'an agent does what it can' },
+  { text: 'what it cannot do, it passes on to you' },
+  { text: 'what only you can do goes straight to you' },
 ];
 
-type Item = { name: string; note: string; goes: string; then: string; owner: Owner };
+type Item = { name: string; note: string; goes: string; then: string; owner: Owner; isYours: boolean };
 
 const ITEMS: Item[] = [
-  { name: 'Book the dentist', note: 'for you', goes: 'Your turn', then: 'until you press Done', owner: 'user' },
   {
-    name: 'Check the database',
-    note: 'for your agents',
-    goes: 'An agent picks it up',
-    then: 'and no other agent does',
+    name: 'Check the orders',
+    note: 'for an agent',
+    goes: 'An agent does it',
+    then: 'and you hear nothing of it',
     owner: 'agent',
+    isYours: false,
   },
-  { name: 'Birthday of Sam', note: 'for nobody', goes: 'Good to know', then: 'your day stays free', owner: 'engine' },
+  {
+    name: 'Cancel the gym',
+    note: 'for an agent',
+    goes: 'Your turn',
+    then: 'the gym wants your signature',
+    owner: 'agent',
+    isYours: true,
+  },
+  {
+    name: 'Renew the passport',
+    note: 'for you',
+    goes: 'Your turn',
+    then: 'no agent tries it first',
+    owner: 'user',
+    isYours: true,
+  },
 ];
 
 const USER_INSET = 34;
@@ -41,13 +56,11 @@ type Places = { items: Box[]; goes: Box[]; lines: Bend[] };
 
 const Destination = ({ item, box, step }: { item: Item; box: Box; step: number }) => {
   const shared = { box, name: item.goes, note: item.then, steps: [step], delay: 600 };
-  if (item.owner === 'agent') return <AgentCard {...shared} />;
+  if (!item.isYours) return <AgentCard {...shared} />;
   return (
     <>
-      <Card {...shared} isDerived={item.owner === 'engine'} />
-      {item.owner === 'user' && (
-        <User x={box.x + box.width - USER_INSET} y={box.y + box.height / 2} steps={[step]} delay={700} />
-      )}
+      <Card {...shared} />
+      <User x={box.x + box.width - USER_INSET} y={box.y + box.height / 2} steps={[step]} delay={700} />
     </>
   );
 };

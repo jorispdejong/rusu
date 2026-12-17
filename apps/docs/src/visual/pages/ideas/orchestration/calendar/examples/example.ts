@@ -1,4 +1,4 @@
-export type EntryKind = 'user' | 'agent' | 'nobody' | 'none';
+export type EntryKind = 'user' | 'agent' | 'everyone' | 'none';
 
 export type Entry = { kind: EntryKind; name: string; note: string };
 
@@ -9,14 +9,14 @@ const entryOf =
   (name: string, note: string): Entry => ({ kind, name, note });
 
 export const forYou = entryOf('user');
-export const forAgents = entryOf('agent');
-export const forNobody = entryOf('nobody');
+export const forAgent = entryOf('agent');
+export const toKnow = entryOf('everyone');
 export const notThere = entryOf('none');
 
 const WHO: Record<EntryKind, string> = {
   user: ', for you',
-  agent: ', for agents',
-  nobody: ', for nobody',
+  agent: ', for an agent',
+  everyone: ', to know about',
   none: '',
 };
 

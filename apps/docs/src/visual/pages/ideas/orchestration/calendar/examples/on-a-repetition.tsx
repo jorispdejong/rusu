@@ -1,5 +1,5 @@
 import { Breakdown } from './breakdown';
-import { type Example, forAgents, forNobody, forYou } from './example';
+import { type Example, forAgent, forYou, toKnow } from './example';
 
 const EXAMPLES: Example[] = [
   {
@@ -25,16 +25,16 @@ const EXAMPLES: Example[] = [
   },
   {
     says: ["Sam's birthday,", 'and buy a present'],
-    shows: 'the birthday is for nobody, and the present is for you',
+    shows: 'the birthday is good to know, and the present is for you',
     entries: [
-      forNobody("Sam's birthday", 'event, for nobody, yearly'),
+      toKnow("Sam's birthday", 'event, yearly, blocks nothing'),
       forYou('Buy a present', 'reminder, a week before'),
     ],
   },
   {
     says: ['Check the orders every morning'],
-    shows: 'agents have reminders as well',
-    entries: [forAgents('Check the orders', 'reminder, every day at 8:00')],
+    shows: 'what an agent can do is for an agent',
+    entries: [forAgent('Check the orders', 'reminder, every day at 8:00')],
   },
 ];
 

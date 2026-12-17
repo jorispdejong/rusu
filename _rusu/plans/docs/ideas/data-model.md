@@ -6,31 +6,44 @@ The surface and the agents read and write one calendar. This plan holds the stru
 
 ## Approach
 
-Two things are stored: an entry, and one time of an entry when something happened with it. Everything else is worked out. The shape of an entry and of its repetition is that of an event in Google Calendar.
+Two tables hold everything: an entry, and one time of an entry when something happened with it. Everything else is worked out. The shape of an entry and of its repetition is that of an event in Google Calendar.
 
 ### Entry
 
 - `what`: its name. A last day stands in it, such as "renew the passport, by 1 May". The agent that picks up the reminder makes it the deadline of the item, as [your-turn.md](your-turn.md) says.
-- `for`: the user, the agents or nobody. What is for nobody is only good to know and blocks no time. A reminder is never for nobody.
-- `starts`: a date, or a date with a time and its time zone. A reminder without a time is due from the start of that day.
-- `ends`: only an event has it. It has a time zone of its own, because a flight ends in another one. With it, the entry is an event and blocks time when it is for the user. Without it, it is a reminder.
+- `for`: an agent, unless it is set to the user. An agent picks up every reminder and does it if it can. The user is set when it is certain that only the user can do it, so the agent does not try and passes it on to Your turn.
+- `starts`: a date and a time, as a clock in its time zone shows them. So a reminder at 8:00 stays at 8:00 when summer time begins.
+- `ends`: the same, and only an event has it.
+- `whole day`: the entry has no time. Such a reminder is due from the start of that day.
+- `zone`: the time zone of `starts`. An `ends` in another zone has a zone of its own, because a flight ends elsewhere.
 - `repeats`: a repetition in the syntax of iCalendar (RRULE), with its last day when it has one.
 - `about`: the project or the one-off in which the to-do and its details stand. What no field holds stands there too, such as that the next haircut comes 6 weeks after the last.
+
+`for` and `ends` make four kinds.
+
+| | For an agent, the default | For the user |
+|---|---|---|
+| Without an end, a reminder | an agent does it, and passes it on to Your turn when it cannot | goes straight to Your turn |
+| With an end, an event | is good to know, and blocks nothing | blocks the time of the user |
+
+Only a reminder is picked up. An event needs nobody to do something. What has to be done for it is a reminder of its own, such as the present for a birthday.
 
 ### One time of an entry
 
 It is written only when something happened with that time. Every other time follows from the entry.
 
-- `entry` and `time`: which entry, and the time the entry gave. An entry that does not repeat has one time.
-- `moved`: the new time, and the new end of an event.
+- `entry` and `time`: which entry, and the time the entry gave.
+- `starts` and `ends`: the new ones, when this time is moved or lasts longer or shorter. A moved event keeps its length when only `starts` is given.
 - `cancelled`: this time does not happen.
-- `picked up`: the moment at which a reminder was dealt with: it stands in Your turn, or an agent has done the work. Only a reminder has it.
+- `picked up`: the moment at which a reminder was dealt with: it stands in Your turn, or an agent has done the work. A time that is cancelled is never picked up.
 
 ### What holds for both
 
-- **A change from a day on ends the entry and starts a new one.** The old one gets a last day, so what it gave before stays as it was.
+- **An entry that comes once is changed itself.** Only a time of a repetition is moved in the second table.
+- **A change from a day on ends the entry and starts a new one.** The old one gets a last day, so what it gave before stays as it was, and what was still due stays due.
 - **A reminder is due when its time has come and it is neither picked up nor cancelled.** So one that came due while the machine slept is still found.
-- **The times of one entry that are due together are picked up together,** as one. So three nights without a check of the orders give one check.
+- **The times of one entry that are due together are picked up together,** as one. So three nights without a check of the orders give one check. Only the times that were due when the agent read them are marked, so one that came due during the work stays due.
+- **Time of the user that is taken is refused.** The calendar checks this while it writes an event for the user, and writes go in one after another. So two agents that choose the same time at once never both get it. An agent that means to plan over something says so. An event that is not for the user is never refused.
 - **A last day, a delay or a wait is no field.** An agent handles those and puts in a plain reminder, as [problem.md](problem.md) says.
 - **The calendar never knows whether something is done.** That is known where the item is, as [calendar.md](calendar.md) says.
 
@@ -43,22 +56,28 @@ It is written only when something happened with that time. Every other time foll
 
 ### How it is checked
 
-Every cell of both tables in [problem.md](problem.md) and every example in [examples.md](examples.md) is reasoned through against the two structures, and each can be written. No code has run on it.
+The two tables ran in Postgres, the database under Supabase, with a trial of the rules above. All 45 checks came out right. They cover the examples of [examples.md](examples.md), summer time, a flight across time zones, a machine that slept for three nights, work that stopped halfway, and two agents that want the same time at once, 50 times in a row. Four faults that were put in on purpose were each caught. The trial is not kept, because it is no part of what is built.
+
+The trial showed that a repetition on the 31st skips every month without one. "The last day of the month" is a repetition of its own. An agent sees the difference in the next dates that the calendar answers with.
 
 ### The page
 
 The design is the page at `/ideas/orchestration/calendar/the-data-model`, from `apps/docs/content/90-ideas/01-orchestration/01-calendar/02-the-data-model.md`.
 
-- **One entry.** Three cards hold the same six fields: a reminder for the dentist, the appointment as an event, and a check of the orders every day.
-- **Who it is for.** Booking the dentist goes to Your turn. Checking the database is picked up by one agent. A birthday is only good to know.
+- **Four kinds of entry.** Four cards hold the same fields: a reminder, a reminder for the user, an event to know about and an event for the user.
+- **Who it is for.** An agent checks the orders. An agent cannot cancel the gym, because that needs a signature, so it passes it on to Your turn. The passport is for the user and goes straight there.
+- **How it repeats.** Four repetitions each stand on a line with their next three dates: every 2 weeks, the last Friday of the month, the last day of the month, and one that ends.
 - **One time of it.** The orders are checked every day. Two days are picked up, one is moved and one is cancelled, and only those four are written down.
-- **The whole model.** An entry and one time of it stand as cards with their fields. The four questions stand in a dashed card, because their answers are not stored.
+- **A change from a day on.** The rent is due on the 1st, and from June on the 5th. The old entry ends in May and a new one starts in June.
+- **The whole model.** The two tables stand as cards with their fields. The four questions stand in a dashed card, because their answers are not stored.
 
 ## Steps
 
 - [x] Derive the structure from the set.
-- [x] Build the page.
 - [x] The user reviews the structure.
+- [x] Work it out in full and run it on the examples.
+- [x] Build the page.
+- [ ] The user reviews the page.
 
 ## Open threads
 

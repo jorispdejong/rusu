@@ -1,21 +1,21 @@
 # How agents use it
 
-Four moments in which an agent needs your calendar, and how many agents share it. This page is a design in progress, and nothing of it is built.
+What an agent can do with your calendar, and the moments in which it needs it. This page is a design in progress, and nothing of it is built.
+
+## Three actions
 
 ## You say something
 
-The agent always reads back what it understood, so a mistake shows at once.
+The agent always reads back the date, so a mistake shows at once.
 
 ## An agent looks first
 
-## An agent is woken up
+## Two agents want the same time
 
-What is not done stays open. When it keeps failing, it comes to you.
+## A reminder is due
+
+An agent does the work first and marks the reminder last.
 
 ## An agent comes back later
-
-## Many agents, one calendar
-
-Changes go in one after another. An agent that comes second hears what changed, and looks again.
 
 ## Whose idea was it
