@@ -12,10 +12,10 @@ Two things are stored: an entry, and one time of an entry when something happene
 
 - `what`: its name. A last day stands in it, such as "renew the passport, by 1 May".
 - `for`: the user, the agents or nobody. What is for nobody is only good to know and blocks no time. A reminder is never for nobody.
-- `starts`: a date, or a date with a time and its time zone.
-- `ends`: only an event has it. With it, the entry is an event and blocks time when it is for the user. Without it, it is a reminder.
+- `starts`: a date, or a date with a time and its time zone. A reminder without a time is due from the start of that day.
+- `ends`: only an event has it. It has a time zone of its own, because a flight ends in another one. With it, the entry is an event and blocks time when it is for the user. Without it, it is a reminder.
 - `repeats`: a repetition in the syntax of iCalendar (RRULE), with its last day when it has one.
-- `about`: the project or the one-off in which the to-do and its details stand.
+- `about`: the project or the one-off in which the to-do and its details stand. What no field holds stands there too, such as that the next haircut comes 6 weeks after the last.
 
 ### One time of an entry
 
@@ -24,13 +24,13 @@ It is written only when something happened with that time. Every other time foll
 - `entry` and `time`: which entry, and the time the entry gave. An entry that does not repeat has one time.
 - `moved`: the new time, and the new end of an event.
 - `cancelled`: this time does not happen.
-- `picked up`: the moment at which a reminder became an item. Only a reminder has it.
+- `picked up`: the moment at which a reminder was dealt with: it stands in Your turn, or an agent has done the work. Only a reminder has it.
 
 ### What holds for both
 
 - **A change from a day on ends the entry and starts a new one.** The old one gets a last day, so what it gave before stays as it was.
 - **A reminder is due when its time has come and it is neither picked up nor cancelled.** So one that came due while the machine slept is still found.
-- **The times of one entry that are due together are picked up together,** as one item. So three nights without a check of the orders give one check.
+- **The times of one entry that are due together are picked up together,** as one. So three nights without a check of the orders give one check.
 - **A last day, a delay or a wait is no field.** An agent handles those and puts in a plain reminder, as [problem.md](problem.md) says.
 - **The calendar never knows whether something is done.** That is known where the item is, as [calendar.md](calendar.md) says.
 
@@ -43,7 +43,7 @@ It is written only when something happened with that time. Every other time foll
 
 ### How it is checked
 
-Every cell of both tables in [problem.md](problem.md) is reasoned through against the two structures, and each can be written. No code has run on it.
+Every cell of both tables in [problem.md](problem.md) and every example in [examples.md](examples.md) is reasoned through against the two structures, and each can be written. No code has run on it.
 
 ### The page
 
@@ -58,8 +58,8 @@ The design is the page at `/ideas/orchestration/calendar/the-data-model`, from `
 
 - [x] Derive the structure from the set.
 - [x] Build the page.
-- [ ] The user reviews the structure.
+- [x] The user reviews the structure.
 
 ## Open threads
 
-- Where the job of an agent stands after it is picked up. The proposal is that it becomes an item as well, on which it is the turn of an agent, so a job whose agent stops halfway is still known. [your-turn.md](your-turn.md) then shows only the items on which it is the turn of the user.
+No open threads yet.

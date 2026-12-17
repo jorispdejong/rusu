@@ -19,8 +19,9 @@ This holds for the design.
 - **There is one calendar for everything,** for the user and for every agent in every project and one-off. Agents and the user share the understanding that everything goes in it, so nobody keeps a list of their own.
 - **The calendar stands on the data model, which is kept in a database.** The database is Supabase, and it runs on the machine of the user "for now". So the calendar of the user stays on that machine, and nothing reads it while the machine sleeps. A database also makes changes go in one after another, as [how-agents-use-it.md](how-agents-use-it.md) asks.
 - **The calendar holds only reminders and events.** A reminder is a moment, and an event blocks time. Both come once or on a schedule.
-- **The calendar knows when, and nothing after that moment.** A reminder for the user that comes due becomes an item in [your-turn.md](your-turn.md), which holds it until it is done. A reminder for agents becomes a job. The to-do itself and its details stand in its project or one-off.
-- **A reminder is picked up once.** The item is made and the calendar marks the reminder as picked up in one step, so neither happens without the other. An agent only finds reminders that are due and not picked up, so no other agent takes it again. The mark says that it arrived and not that it is done.
+- **The calendar knows when, and nothing after that moment.** A reminder for the user that comes due becomes an item in [your-turn.md](your-turn.md), which holds it until it is done. A reminder for agents is work that one of them does. The to-do itself and its details stand in its project or one-off.
+- **A reminder is marked as picked up at the very end.** An agent first puts the item in Your turn, and then marks the reminder. When it stops in between, the reminder is still due and another agent puts the same item there again. The user sees that as "not bad", and the odds of it as very small, so nothing is built against it.
+- **Work of an agent goes the same way.** The agent does the work first and then marks the reminder, so work that stopped halfway is still due. It needs no item of its own. The program that starts the agents gives each job to one agent at a time.
 - **Of a reminder on a schedule, only the time that came due is picked up.** The next time comes due by itself, also when the item of the last one is still open.
 - **A reminder always arrives.** One that came due while the machine slept is picked up when the machine wakes.
 - **What the user writes with "Done" is worked out by an agent.** "Thursday 14:00" becomes an event in the calendar, and the outcome goes into the project. The item leaves Your turn the moment the user presses "Done", because it is no longer the turn of the user. It comes back with a question when the agent cannot work it out.
@@ -49,7 +50,8 @@ The figures of the page are these, in its order.
 - [x] Define the problem, held by [problem.md](problem.md).
 - [x] Settle the boundary between the calendar and the to-dos on the surface.
 - [x] The user reviews the figure from reminder to done.
-- [~] Derive a lean data model from that definition, held by [data-model.md](data-model.md).
+- [x] Derive a lean data model from that definition, held by [data-model.md](data-model.md).
+- [~] Break down everything a user may say, held by [examples.md](examples.md).
 - [ ] Build it.
 
 ## Open threads
