@@ -21,6 +21,7 @@ How an agent works in the workspace is stated in the convention [workspace.md](.
 - [x] [moving-mark.md](moving-mark.md) -> the canvas and the drawing behind the moving mark of each site
 - [x] [not-found.md](not-found.md) -> the page both sites show at an address they do not have, and the text an agent gets there
 - [x] [utils.md](utils.md) -> the addresses and the prompt both sites name, and the requests that come from an agent
+- [~] [hosting.md](hosting.md) -> where both sites run and how a change gets online
 
 # Cursor
 

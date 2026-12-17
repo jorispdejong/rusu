@@ -7,13 +7,13 @@ Rusu is one program, `rusu`. It is installed once on a machine, outside every pr
 The command needs `git`, `curl` and `tar`. On Linux, macOS, or Git Bash on Windows:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.sh | sh
+curl -fsSL https://rusu.app/install.sh | sh
 ```
 
 In PowerShell on Windows:
 
 ```
-irm https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.ps1 | iex
+irm https://rusu.app/install.ps1 | iex
 ```
 
 `rusu self update` replaces the program with its newest release. It changes no project. A project takes a newer version of the engine through [Upgrade](/for-humans/add-to-project/upgrade).
