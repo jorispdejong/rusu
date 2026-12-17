@@ -19,38 +19,35 @@
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/dashboard/savings-board.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68"
   },
   "data-model.md": {
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/card.tsx": "804ce362c182199b9805d579efecb77cfc5824e2c07ddbbd402adf66eb63dc70",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/fields.tsx": "804ce362c182199b9805d579efecb77cfc5824e2c07ddbbd402adf66eb63dc70",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/figures.ts": "804ce362c182199b9805d579efecb77cfc5824e2c07ddbbd402adf66eb63dc70",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/one-time.tsx": "804ce362c182199b9805d579efecb77cfc5824e2c07ddbbd402adf66eb63dc70",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/who-it-is-for.tsx": "804ce362c182199b9805d579efecb77cfc5824e2c07ddbbd402adf66eb63dc70",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/whole-model.tsx": "804ce362c182199b9805d579efecb77cfc5824e2c07ddbbd402adf66eb63dc70"
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/card.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/fields.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/figures.ts": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/four-kinds.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/from-a-day-on.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/how-it-repeats.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/one-time.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/who-it-is-for.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/whole-model.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c"
   },
   "examples.md": {
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/agent-in-between.tsx": "4ab1cc139a9e5d62a1a643d7eb8a2df65b9df2b95c1ef44d2c59a0cc38868a1f",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/breakdown.tsx": "4ab1cc139a9e5d62a1a643d7eb8a2df65b9df2b95c1ef44d2c59a0cc38868a1f",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/example.ts": "4ab1cc139a9e5d62a1a643d7eb8a2df65b9df2b95c1ef44d2c59a0cc38868a1f",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/figures.ts": "4ab1cc139a9e5d62a1a643d7eb8a2df65b9df2b95c1ef44d2c59a0cc38868a1f",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/on-a-repetition.tsx": "4ab1cc139a9e5d62a1a643d7eb8a2df65b9df2b95c1ef44d2c59a0cc38868a1f",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/once.tsx": "4ab1cc139a9e5d62a1a643d7eb8a2df65b9df2b95c1ef44d2c59a0cc38868a1f",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/something-changes.tsx": "4ab1cc139a9e5d62a1a643d7eb8a2df65b9df2b95c1ef44d2c59a0cc38868a1f"
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/agent-in-between.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/breakdown.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/example.ts": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/figures.ts": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/on-a-repetition.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/once.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/something-changes.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c"
   },
   "how-agents-use-it.md": {
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/comes-back.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/figures.ts": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/looks-first.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/many-agents.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/talk.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/whose-idea.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/you-say-something.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68"
-  },
-  "intuition.md": {
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/intuition/figures.ts": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/intuition/one-inside-another.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/intuition/six-ways.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/intuition/when-it-can-be-done.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/intuition/when-it-is-missed.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/intuition/when-you-are-late.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68"
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/comes-back.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/figures.ts": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/looks-first.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/many-agents.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/reminder-due.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/talk.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/three-actions.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/whose-idea.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/you-say-something.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c"
   },
   "ledger.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/dashboard/ledger/catching-up.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
