@@ -1,6 +1,6 @@
 {
   "contributing.md": {
-    ".github/ISSUE_TEMPLATE/bug.yml": "b1bb2ba714ed4737db35d8791ca1d77ad462c6eeb8285780fc44fb8bce518bdc",
+    ".github/ISSUE_TEMPLATE/bug.yml": "3a3cb268dbc3fe889cad2f6ca61a32afcdc37c4221bc7dc68ca50e839e9c54b2",
     ".github/ISSUE_TEMPLATE/config.yml": "b1bb2ba714ed4737db35d8791ca1d77ad462c6eeb8285780fc44fb8bce518bdc",
     ".github/ISSUE_TEMPLATE/idea.yml": "b1bb2ba714ed4737db35d8791ca1d77ad462c6eeb8285780fc44fb8bce518bdc"
   }

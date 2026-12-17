@@ -18,12 +18,12 @@
     "cli/install.sh": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579"
   },
   "release.md": {
-    ".github/workflows/check.yml": "020ca8ad4e9a02669551f16000fa274f05e617996ff0f28b1021ee46c2fba3e8",
-    ".github/workflows/release.yml": "020ca8ad4e9a02669551f16000fa274f05e617996ff0f28b1021ee46c2fba3e8"
+    ".github/workflows/check.yml": "3a3cb268dbc3fe889cad2f6ca61a32afcdc37c4221bc7dc68ca50e839e9c54b2",
+    ".github/workflows/release.yml": "3a3cb268dbc3fe889cad2f6ca61a32afcdc37c4221bc7dc68ca50e839e9c54b2"
   },
   "self-update.md": {
     "cli/src/sha256.rs": "0ae666a4312be225c016cb348cf205471ed1e48b601664a4a22dded724dd3c11",
     "cli/src/update.rs": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579",
-    "cli/tests/update.rs": "020ca8ad4e9a02669551f16000fa274f05e617996ff0f28b1021ee46c2fba3e8"
+    "cli/tests/update.rs": "3a3cb268dbc3fe889cad2f6ca61a32afcdc37c4221bc7dc68ca50e839e9c54b2"
   }
 }
