@@ -28,6 +28,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet
 - [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
 - [x] [workspace/](workspace/README.md) -> the one Bun workspace the sites and their shared packages live in
+- [x] [license.md](license.md) -> the license of Rusu and the permission for the files it places in a project
 
 # Cursor
 
@@ -35,4 +36,4 @@ Inside [docs/](docs/README.md), the figures wait for the review of the user, and
 
 # Open threads
 
-- Which branches of this repository are protected and who merges, for its project manual to state.
+No open threads yet.
