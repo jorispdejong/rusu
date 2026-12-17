@@ -43,9 +43,11 @@ The `rusu` command on the path is a release. A build of the source reports the v
 
 Work is committed on `main` directly. The remote is `origin`, at `https://github.com/jorispdejong/rusu`. `main` is pushed when a session ends, after the coverage stamp.
 
+Rulesets on GitHub hold the history, and nobody can bypass them. `main` takes a direct push and refuses a force-push or its deletion. A pull request merges only with a merge commit, and its branch is deleted once it is merged.
+
 A release is a version tag, pushed to `origin`. Pushing one publishes binaries. A version tag is pushed only on a commit whose check workflow on GitHub passed, because a number is spent the moment its tag is pushed.
 
-Every release gets a new version number, and a published number is never used again. So a published tag is never deleted or made again on another commit. An upgrade compares version numbers and nothing else, and a project that holds a reused number reads as up to date.
+Every release gets a new version number, and a published number is never used again. So a published tag is never deleted or made again on another commit, and GitHub refuses to move or delete a tag that matches `v*` and locks a published release. An upgrade compares version numbers and nothing else, and a project that holds a reused number reads as up to date.
 
 ## The stack
 
