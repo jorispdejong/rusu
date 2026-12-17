@@ -9,27 +9,55 @@ import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestra
 export type Item = { name: string; note: string; presses: string[]; shows?: string };
 
 const SHOWS_DROP = 52;
-const PRESS = { drop: 72, height: 36, gap: 8 };
+export const PRESS_HIGH = 36;
+const PRESS_DROP = 72;
+const PRESS_GAP = 8;
 const FIELD = { drop: 118, height: 36 };
 const TEXT_DROP = 23;
 const CARD_HIGH = 172;
 
-const pressBoxes = (box: Box, count: number): Box[] => {
-  const room = box.width - CARD_INSET * 2 - PRESS.gap * (count - 1);
+interface PressesProps {
+  box: Box;
+  drop: number;
+  presses: string[];
+  delay: number;
+}
+
+const pressBoxes = (box: Box, drop: number, count: number): Box[] => {
+  const room = box.width - CARD_INSET * 2 - PRESS_GAP * (count - 1);
   const first = count === 1 ? room : room * 0.7;
   const last = room - first;
   return Array.from({ length: count }, (_, index) => ({
-    x: box.x + CARD_INSET + index * (first + PRESS.gap),
-    y: box.y + PRESS.drop,
+    x: box.x + CARD_INSET + index * (first + PRESS_GAP),
+    y: box.y + drop,
     width: index === 0 ? first : last,
-    height: PRESS.height,
+    height: PRESS_HIGH,
   }));
 };
+
+export const Presses = ({ box, drop, presses, delay }: PressesProps) =>
+  pressBoxes(box, drop, presses.length).map((press, index) => {
+    const text = presses[index];
+    const isUsual = index === 0;
+    return (
+      <g key={text} className={FADE} style={at(delay + index * 150)}>
+        <rect {...press} rx='18' className={isUsual ? 'fill-ink' : 'fill-surface stroke-ink/30'} />
+        <FigureText
+          x={press.x + press.width / 2}
+          y={press.y + TEXT_DROP}
+          anchor='middle'
+          className={isUsual ? 'fill-surface' : undefined}
+        >
+          {text}
+        </FigureText>
+      </g>
+    );
+  });
 
 const ItemCard = ({ item, box, step }: { item: Item; box: Box; step: number }) => {
   const { name, note, presses, shows } = item;
   const isWritten = presses.length === 0;
-  const fieldDrop = isWritten ? PRESS.drop : FIELD.drop;
+  const fieldDrop = isWritten ? PRESS_DROP : FIELD.drop;
   const right = box.x + box.width - CARD_INSET;
   const field = {
     x: box.x + CARD_INSET,
@@ -45,23 +73,7 @@ const ItemCard = ({ item, box, step }: { item: Item; box: Box; step: number }) =
           {shows}
         </FigureText>
       )}
-      {pressBoxes(box, presses.length).map((press, index) => {
-        const text = presses[index];
-        const isUsual = index === 0;
-        return (
-          <g key={text} className={FADE} style={at(400 + index * 150)}>
-            <rect {...press} rx='18' className={isUsual ? 'fill-ink' : 'fill-surface stroke-ink/30'} />
-            <FigureText
-              x={press.x + press.width / 2}
-              y={press.y + TEXT_DROP}
-              anchor='middle'
-              className={isUsual ? 'fill-surface' : undefined}
-            >
-              {text}
-            </FigureText>
-          </g>
-        );
-      })}
+      <Presses box={box} drop={PRESS_DROP} presses={presses} delay={400} />
       <g className={FADE} style={at(700)}>
         <rect {...field} rx='10' className='fill-surface stroke-ink/15' />
         <FigureText x={field.x + 12} y={field.y + TEXT_DROP} kind='note'>
