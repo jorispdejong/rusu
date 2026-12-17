@@ -21,7 +21,7 @@ It has three actions, one for each part of the structure.
 
 These hold for every use.
 
-- **An agent never works out a date.** It passes on the rule, and the structure gives the dates, because a language model is unreliable at counting dates.
+- **An agent never works out the dates of a repetition.** It passes on the rule, and the structure gives the dates, because a language model is unreliable at counting dates.
 - **Every change answers in plain words.** The answer says what the rule now is, when the next date is and what happens when it is missed. The agent reads it back to the user, so a misunderstanding shows at once.
 - **An agent asks only when it makes a difference.** The rent is paid with one rent open is clear, and with two open the agent asks which one.
 - **A deadline needs a start.** When the user names only a deadline, the agent suggests from when it shows and reads that back. Otherwise it shows on the last day.

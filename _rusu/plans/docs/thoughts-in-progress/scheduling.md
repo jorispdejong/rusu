@@ -41,7 +41,7 @@ The figures of the page are these, in its order.
 - [x] Draw the idea as a whole on the page.
 - [x] The user reviews the figures.
 - [x] Choose the database and where it runs.
-- [ ] Define the problem: what the calendar is asked, and the complete set of what it has to capture. The user doubts that the structure in [data-model.md](data-model.md) is lean, because it grew by repairing failed situations.
+- [~] Define the problem, held by [problem.md](problem.md). The user doubts that the structure in [data-model.md](data-model.md) is lean, because it grew by repairing failed situations.
 - [ ] Derive a lean data model from that definition.
 - [ ] Build it.
 
