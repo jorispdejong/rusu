@@ -23,15 +23,15 @@ import {
 } from '@/visual/pages/ideas/orchestration/parts';
 
 const LABEL =
-  'One list, from everywhere. Agents work in shop, in move-abroad and on the one-offs. Each has something for the user, and all of it comes together in one list called your turn. The shop asks to decide: keep the old orders? Move-abroad asks to do something: book an advisor. The one-offs ask to look at a holiday plan. The user decides yes. The answer goes into the shop, where the old orders are kept, and the item leaves the list. The other two still wait.';
+  'One list, from everywhere. Agents work in shop, in move-abroad and on the one-offs. Each has something for the user, and all of it comes together in one list called your turn. The shop asks: keep the old orders? Move-abroad has something to do: book an advisor. The one-offs ask whether the holiday plan is good. The user answers yes to the shop. The answer goes into the shop, where the old orders are kept, and the item leaves the list. The other two still wait.';
 
 const SUMMARY = 'what needs you comes together in one list, and leaves it once you answered';
 
 const STEPS: FigureStep[] = [
   { text: 'agents work in every project and on every one-off' },
   { text: 'what needs you comes together in one list' },
-  { text: 'an item asks you to decide, to do or to look' },
-  { text: 'you decide' },
+  { text: 'an item asks for your input, or is yours to do' },
+  { text: 'you answer' },
   { text: 'the answer goes into the project, and the item leaves the list' },
 ];
 
@@ -50,9 +50,9 @@ const CHOICE_INSET = 92;
 type Source = { name: string; agent: string; item: string; kind: string; outcome?: string };
 
 const SOURCES: Source[] = [
-  { name: 'shop/', agent: 'a7f2', item: 'keep the old orders?', kind: 'decide', outcome: 'old orders kept' },
+  { name: 'shop/', agent: 'a7f2', item: 'keep the old orders?', kind: 'ask', outcome: 'old orders kept' },
   { name: 'move-abroad/', agent: '3c9e', item: 'book an advisor', kind: 'do' },
-  { name: 'one-offs/', agent: 'd07b', item: 'the holiday plan', kind: 'look' },
+  { name: 'one-offs/', agent: 'd07b', item: 'holiday plan good?', kind: 'ask' },
 ];
 
 type Layout = {

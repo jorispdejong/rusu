@@ -3,7 +3,7 @@ import type { Field } from '@/visual/pages/ideas/orchestration/calendar/data-mod
 import { StoredModel } from '@/visual/pages/ideas/orchestration/calendar/data-model/stored-model';
 
 const LABEL =
-  'What an item is made of. Two tables. An item says what it is, whether it asks you to decide, to do or to look, which project it belongs to, which entry of the calendar it came from if there is one, its deadline if it has one, and when it ended. One turn of it says which item, whether an agent or you spoke, when, what was said, and which answers there are to choose from, with one recommended. From those two follow whose turn it is, what stands in your list, and everything that was ever said.';
+  'What an item is made of. Two tables. An item says what it is, whether it is something to do or asks for your input, which project it belongs to, which entry of the calendar it came from if there is one, its deadline if it has one, and when it ended. One turn of it says which item, whether an agent or you spoke, when, what was said, which answers there are to choose from, with one recommended, and what there is to look at. From those two follow whose turn it is, what stands in your list, and everything that was ever said.';
 
 const SUMMARY = 'an item is a conversation, and the last turn says who is next';
 
@@ -15,7 +15,7 @@ const STEPS: FigureStep[] = [
 
 const ITEM: Field[] = [
   { name: 'what', value: 'such as book the movers' },
-  { name: 'asks', value: 'decide, do or look' },
+  { name: 'kind', value: 'do or ask' },
   { name: 'project', value: 'where it belongs' },
   { name: 'from', value: 'a calendar entry, if any' },
   { name: 'deadline', value: 'if it has one' },
@@ -28,6 +28,7 @@ const TURN: Field[] = [
   { name: 'when', value: 'at what moment' },
   { name: 'says', value: 'a question or an answer' },
   { name: 'answers', value: 'to choose from, if any' },
+  { name: 'shows', value: 'what to look at, if any' },
 ];
 
 const ANSWERS = ['Whose turn is it?', 'What is in your list?', 'What was said before?'];

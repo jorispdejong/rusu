@@ -7,24 +7,34 @@ import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/calendar/da
 import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/calendar/lane-layout';
 
 const LABEL =
-  'How you answer. Three items. The shop asks you to decide: keep the old orders? You choose yes, which is recommended, or no. Move-abroad asks you to do something: book the movers, with deadline 12 March. You press Done. The one-offs ask you to look at the holiday plan. You press Looks good. Under every item stands the same field, in which you can write something else.';
+  'Do or ask. Four items, and each is one of two kinds. Book an advisor is something to do, with deadline 12 March, and you press Done. The other three ask for your input. Keep the old orders? comes with answers: yes, which is recommended, or no. What is your budget? comes with nothing to choose from, so you write the answer. Is the holiday plan good? comes with the plan to look at, and you press Looks good. Where there is a button, you can write something else too.';
 
-const SUMMARY = 'one press for the usual answer, and a field for anything else';
+const SUMMARY = 'you do it yourself, or you say something and an agent goes on';
 
 const STEPS: FigureStep[] = [
-  { text: 'to decide, you choose an answer' },
-  { text: 'to do, you press Done' },
-  { text: 'to look, you say that it is good' },
+  { text: 'do: only you can or should do it' },
+  { text: 'ask: you give your input, and an agent goes on' },
+  { text: 'without answers to choose from, you write' },
+  { text: 'and it can bring something to look at' },
 ];
 
-type Item = { name: string; note: string; presses: string[] };
+type Item = { kind: 'do' | 'ask'; name: string; note: string; presses: string[]; shows?: string };
 
 const ITEMS: Item[] = [
-  { name: 'Keep the old orders?', note: 'shop/', presses: ['Yes, recommended', 'No'] },
-  { name: 'Book the movers', note: 'move-abroad/, deadline 12 March', presses: ['Done'] },
-  { name: 'The holiday plan', note: 'one-offs/', presses: ['Looks good'] },
+  { kind: 'do', name: 'Book an advisor', note: 'move-abroad/, deadline 12 March', presses: ['Done'] },
+  { kind: 'ask', name: 'Keep the old orders?', note: 'shop/', presses: ['Yes, recommended', 'No'] },
+  { kind: 'ask', name: 'What is your budget?', note: 'move-abroad/', presses: [] },
+  {
+    kind: 'ask',
+    name: 'Is the holiday plan good?',
+    note: 'one-offs/',
+    presses: ['Looks good'],
+    shows: 'holiday-plan.md',
+  },
 ];
 
+const KIND_DROP = 30;
+const SHOWS_DROP = 52;
 const PRESS = { drop: 72, height: 36, gap: 8 };
 const FIELD = { drop: 118, height: 36 };
 const TEXT_DROP = 23;
@@ -42,16 +52,28 @@ const pressBoxes = (box: Box, count: number): Box[] => {
   }));
 };
 
-const ItemCard = ({ item: { name, note, presses }, box, step }: { item: Item; box: Box; step: number }) => {
+const ItemCard = ({ item, box, step }: { item: Item; box: Box; step: number }) => {
+  const { kind, name, note, presses, shows } = item;
+  const isWritten = presses.length === 0;
+  const fieldDrop = isWritten ? PRESS.drop : FIELD.drop;
+  const right = box.x + box.width - CARD_INSET;
   const field = {
     x: box.x + CARD_INSET,
-    y: box.y + FIELD.drop,
+    y: box.y + fieldDrop,
     width: box.width - CARD_INSET * 2,
-    height: FIELD.height,
+    height: FIELD.drop + FIELD.height - fieldDrop,
   };
 
   return (
     <Card box={box} name={name} note={note} steps={[step]}>
+      <FigureText x={right} y={box.y + KIND_DROP} anchor='end' className='fill-blue' delay={200}>
+        {kind}
+      </FigureText>
+      {shows && (
+        <FigureText x={right} y={box.y + SHOWS_DROP} kind='path' anchor='end' delay={300}>
+          {shows}
+        </FigureText>
+      )}
       {pressBoxes(box, presses.length).map((press, index) => {
         const text = presses[index];
         const isUsual = index === 0;
@@ -72,7 +94,7 @@ const ItemCard = ({ item: { name, note, presses }, box, step }: { item: Item; bo
       <g className={FADE} style={at(700)}>
         <rect {...field} rx='10' className='fill-surface stroke-ink/15' />
         <FigureText x={field.x + 12} y={field.y + TEXT_DROP} kind='note'>
-          Or write something else
+          {isWritten ? 'Write your answer' : 'Or write something else'}
         </FigureText>
       </g>
     </Card>
@@ -91,42 +113,38 @@ const drawingOf = (boxes: Box[], pools: PoolSpot[]) => (
 
 const EDGE = 16;
 const GAP = 12;
-const WIDE_CARD = (WIDE_WIDTH - EDGE * 2 - GAP * 2) / ITEMS.length;
+const WIDE_CARD = (WIDE_WIDTH - EDGE * 2 - GAP) / 2;
+const ROW_STEP = CARD_HIGH + GAP;
 
-export const HowYouAnswer = () => (
+export const DoOrAsk = () => (
   <Figure
     label={LABEL}
     summary={SUMMARY}
     steps={STEPS}
     wide={{
       width: WIDE_WIDTH,
-      height: CARD_HIGH + EDGE * 2,
+      height: EDGE * 2 + CARD_HIGH + ROW_STEP,
       drawing: drawingOf(
         ITEMS.map((_, index) => ({
-          x: EDGE + index * (WIDE_CARD + GAP),
-          y: EDGE,
+          x: EDGE + (index % 2) * (WIDE_CARD + GAP),
+          y: EDGE + Math.floor(index / 2) * ROW_STEP,
           width: WIDE_CARD,
           height: CARD_HIGH,
         })),
         [
-          { at: { x: 660, y: 100 }, r: 250, colour: 'mint' },
-          { at: { x: 200, y: 120 }, r: 220, colour: 'cyan' },
+          { at: { x: 660, y: 140 }, r: 260, colour: 'mint' },
+          { at: { x: 200, y: 240 }, r: 230, colour: 'cyan' },
         ],
       ),
     }}
     tall={{
       width: TALL_WIDTH,
-      height: EDGE * 2 + ITEMS.length * (CARD_HIGH + GAP) - GAP,
+      height: EDGE * 2 + ITEMS.length * ROW_STEP - GAP,
       drawing: drawingOf(
-        ITEMS.map((_, index) => ({
-          x: 6,
-          y: EDGE + index * (CARD_HIGH + GAP),
-          width: TALL_WIDTH - 12,
-          height: CARD_HIGH,
-        })),
+        ITEMS.map((_, index) => ({ x: 6, y: EDGE + index * ROW_STEP, width: TALL_WIDTH - 12, height: CARD_HIGH })),
         [
-          { at: { x: 180, y: 140 }, r: 200, colour: 'mint' },
-          { at: { x: 180, y: 420 }, r: 200, colour: 'cyan' },
+          { at: { x: 180, y: 180 }, r: 210, colour: 'mint' },
+          { at: { x: 180, y: 560 }, r: 210, colour: 'cyan' },
         ],
       ),
     }}

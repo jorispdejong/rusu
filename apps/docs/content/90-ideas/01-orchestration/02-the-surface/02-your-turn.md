@@ -4,11 +4,11 @@ What needs me? One list holds everything that waits for you. This page is a desi
 
 ## One list, from everywhere
 
-An item asks you to decide something, to do something or to look at something. It names the project or the one-off it comes from. Once you have answered, it leaves the list.
+An item names the project or the one-off it comes from. Once you have answered, it leaves the list.
 
-## How you answer
+## Do or ask
 
-Every item has one button for the usual answer and a field for anything else.
+What only you can or should do is yours to do. Everything else is a question, and an agent goes on with your answer.
 
 ## In your own words
 
