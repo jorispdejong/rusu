@@ -11,7 +11,7 @@ The brand system is designed in Paper. Its design shows only the light theme of 
 The luminous shaded mark carries a page, among frosted panels and large soft shapes of light.
 
 - **Palette.** The ground, navy ink, blue, cyan, mint, coral for actions, and white. The gradient of the brand runs from blue through cyan and mint to coral. The sea gradient runs from navy through blue, cyan and mint to the ground.
-- **Type.** Sora for display, in Medium for headlines, titles and headings, and in SemiBold for the wordmark. Manrope for text, JetBrains Mono for code.
+- **Type.** Sora for display, in Medium for headlines, titles and headings. The name "rusu" is set in no typeface, because it is drawn as the [wordmark](logo/wordmark.md). Manrope for text, JetBrains Mono for code.
 - **Text sizes.** Body text, small text and labels each have one size everywhere. Body is running text and a link that stands on its own. Small is navigation, buttons, notes and tables. A label is the short line in spaced capitals above a headline or a name. A headline takes the size its page needs, and so does the lead paragraph under it. Code and the text inside a figure keep sizes of their own.
 - **Voice.** Warm and forward-looking, and concrete at the end of every thought.
 

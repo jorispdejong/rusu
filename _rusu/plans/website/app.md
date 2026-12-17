@@ -35,7 +35,7 @@ The summary of the site is the description of the home page and of the page not 
 
 A shared link shows a preview of the page it leads to, with a title, a text, an address and a large picture of its own. A page added to the site gets all four.
 
-- **The home page** has the headline "The project engine for agents" as its title and the summary of the site as its text. Its picture shows that headline beside the mark of Rusu.
+- **The home page** has the headline "The project engine for agents" as its title and the summary of the site as its text. Its picture shows the name "rusu" very large above that headline, beside the mark of Rusu.
 - **The install page** has the title "Install Rusu" and its own description as its text. Its picture shows the headline of the page above the prompt.
 - **The page not found** shows the preview of the home page.
 

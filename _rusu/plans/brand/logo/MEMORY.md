@@ -19,3 +19,7 @@ The construction draws its files with the layered shading of [construction.md](c
 ## The project marks discard draws of their random numbers
 
 Each project mark that is kept draws one more random number, and one per loop, that nothing reads. **Why:** these draws picked colours in palettes beside the brand, and the twenty shapes of the kit follow from the whole sequence of draws. **Mistake it prevents:** removing the unread draws as dead code, which changes every project mark after the first.
+
+## The wordmark is drawn from one arch
+
+The name "rusu" is drawn as geometric letters that share one arch, in one colour. **Why:** the user chose it from eight designs. It won over Sora in SemiBold, Unbounded, Fraunces, JetBrains Mono and Bricolage Grotesque, over the same letters overlapping and shaded like the ribbon of the mark, and over a thinner version whose last three letters run on as one line. **Mistake it prevents:** typing the name in the display typeface again, shading the letters like the mark, or joining them.

@@ -8,6 +8,10 @@ The home page reads as the site of a product. **Why:** the user rejected directi
 
 The figures and the structure of a home page carry it, and its text is short. A small note that does not fit the section it sits in, such as a line on session hooks for Claude and Codex, is left out. **Why:** the user liked the figures and structures of their favourite direction, but found a bit too much text in it and small notes that did not fit. **Mistake it prevents:** filling a home page with side paragraphs, subtitles, taglines and small notes on platforms or mechanisms.
 
+## The name comes first
+
+The name "rusu" is the first and largest thing a person sees in the hero, in the picture of a shared link and in the README. The headline stands below it. **Why:** the user noticed that "Rusu" was shown very small and said "Let's make it the things that people see first." **Mistake it prevents:** making the headline the largest text again, or leaving the name to the small logo in the header.
+
 ## The hero is one living mark that agents shape
 
 The hero holds one large mark beside the headline, which agents come in to shape, step by step, and leave ready for the next. **Why:** the user chose it from five heroes built in code. It won over many marks of projects standing around the headline, the same mark changing form with no agents, the agents around a smaller mark centred between headline and prompt, a new mark growing for every `rusu init`, and an endless flight through the mark nested in itself. **Mistake it prevents:** bringing back the field of marks around the headline, or rebuilding the hero from the design of the home page.
