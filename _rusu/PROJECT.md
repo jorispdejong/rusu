@@ -43,12 +43,12 @@ The `rusu` command on the path is a release. A build of the source reports the v
 
 The repository at `https://github.com/jorispdejong/rusu` has one maintainer, who alone has write access and merges every pull request. Anyone else is a contributor and works from a fork. Work reaches `main` differently for the two, so `USER.md` says which one the user is.
 
-- **The maintainer** commits on `main` directly. The remote is `origin`, at `https://github.com/jorispdejong/rusu`. `main` is pushed when a session ends, after the coverage stamp.
+- **The maintainer** commits on `main` directly. The remote is `origin`, at `https://github.com/jorispdejong/rusu`. `main` is pushed when a session ends, after the coverage stamp and once the checks of every area the session touched pass. A push to `main` puts both sites online right away, as they stand in that commit, without waiting for the check workflow on GitHub. So "the workflow will catch it" catches nothing before the sites change.
 - **A contributor** commits on a branch in their fork, never on `main`, and the work reaches `main` only through a pull request that the maintainer merges. The branch is pushed to the fork when a session ends, after the coverage stamp. A change larger than a small fix waits for the maintainer to agree in an issue before it is built. Read [CONTRIBUTING.md](../CONTRIBUTING.md) before you build anything for a contributor. Opening a pull request accepts the license that `CONTRIBUTING.md` names, so it is opened only when the contributor says so.
 
 Rulesets on GitHub hold the history, and nobody can bypass them. `main` takes a direct push and refuses a force-push or its deletion. A pull request merges only with a merge commit, and its branch is deleted once it is merged.
 
-A release is a version tag, pushed to `jorispdejong/rusu` by the maintainer. Pushing one publishes binaries. A version tag is pushed only on a commit whose check workflow on GitHub passed, because a number is spent the moment its tag is pushed.
+A release is a version tag, pushed to `jorispdejong/rusu` by the maintainer. Pushing one publishes the binaries and the install scripts `cli/install.sh` and `cli/install.ps1`. A new user gets the scripts only from the newest release, through `https://rusu.app/install.sh` and `https://rusu.app/install.ps1`, so a change to a script reaches nobody through a push to `main`, only through the next release. A version tag is pushed only on a commit whose check workflow on GitHub passed, because a number is spent the moment its tag is pushed.
 
 Every release gets a new version number, and a published number is never used again. So a published tag is never deleted or made again on another commit, and GitHub refuses to move or delete a tag that matches `v*` and locks a published release. An upgrade compares version numbers and nothing else, and a project that holds a reused number reads as up to date.
 
@@ -58,7 +58,7 @@ Rust runs through `cargo`, from `cli/`.
 
 The JavaScript side is one Bun workspace, run through Turborepo. `bun install` at the root fetches everything, and no other package manager is run. The workspace holds the apps in `apps/` and the packages in `packages/`.
 
-- `apps/website` is the public site, and `apps/docs` is the site at `docs.rusu.app`. Both are Next.js apps.
+- `apps/website` is the public site at `rusu.app`, and `apps/docs` is the site at `docs.rusu.app`. Both are Next.js apps, and Vercel hosts both.
 - `packages/brand` holds the tokens and the logo. Its scripts run through `node`, which strips the types and runs a `.ts` file directly, with no build step.
 - `packages/config`, `packages/ui` and `packages/utils` hold what the apps share.
 
