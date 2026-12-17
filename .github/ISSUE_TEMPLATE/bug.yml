@@ -20,7 +20,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: What `rusu --version` prints.
+      description: What `rusu --version` prints, or "not installed" when the install itself fails.
     validations:
       required: true
   - type: dropdown

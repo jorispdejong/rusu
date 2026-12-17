@@ -46,7 +46,7 @@ fn release(version: &str, content: &str, checksum: Option<&str>) -> Folder {
     std::fs::create_dir_all(&tagged).unwrap();
     std::fs::write(tagged.join(binary_name()), content).unwrap();
     let archive = archive_name();
-    let packed = [binary_name(), "LICENSE", "NOTICE"];
+    let packed = [binary_name(), "LICENSE", "NOTICE", "INSTALLED-FILES.md", "LOGO.md"];
     for name in &packed[1..] {
         std::fs::write(tagged.join(name), "terms").unwrap();
     }

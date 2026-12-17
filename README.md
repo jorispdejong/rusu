@@ -67,4 +67,4 @@ Rusu is licensed under the [Apache License 2.0](LICENSE). Copyright 2026 Joris d
 
 The files Rusu places in your project come with an [additional permission](INSTALLED-FILES.md). You can use, change and share them as part of that project without crediting Rusu. The license applies in full when you share them on their own or in something made to give them to others, such as a starter template. What you write in your own project is yours.
 
-The license does not cover the name and the logo of Rusu, as [NOTICE](NOTICE) states.
+The license does not cover the name and the logo of Rusu, as [LOGO.md](LOGO.md) states.

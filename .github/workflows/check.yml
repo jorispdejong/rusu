@@ -25,7 +25,11 @@ jobs:
           git clone "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
           git fetch origin "$GITHUB_SHA"
           git checkout --quiet --detach "$GITHUB_SHA"
+      - name: Check the format
+        working-directory: cli
+        run: cargo fmt --check
       - name: Lint
+        if: ${{ !cancelled() }}
         working-directory: cli
         run: cargo clippy --all-targets -- -D warnings
       - name: Test
@@ -41,7 +45,7 @@ jobs:
           git clone "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
           git fetch origin "$GITHUB_SHA"
           git checkout --quiet --detach "$GITHUB_SHA"
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
       - name: Install the packages
         run: bun install --frozen-lockfile
       - name: Check the types

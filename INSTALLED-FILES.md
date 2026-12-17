@@ -8,7 +8,7 @@ Rusu is licensed under the [Apache License 2.0](LICENSE). This is an additional 
 
 ## What you may do
 
-You may use, copy, change and distribute the Installed Files as part of a project that uses Rusu to manage its own work. When you do, you do not have to meet the conditions of section 4 of the Apache License 2.0 for them. So you do not have to include the license, keep a copyright notice, credit Rusu or mark the files you changed. This holds for public and private projects alike.
+You may use, copy, change and distribute the Installed Files as part of a project that uses Rusu, or has used it, to manage its own work. When you do, you do not have to meet the conditions of section 4 of the Apache License 2.0 for them. So you do not have to include the license, keep a copyright notice, credit Rusu or mark the files you changed. This holds for public and private projects alike.
 
 This permission is perpetual, worldwide, free of charge and irrevocable. It reaches everyone who receives the Installed Files as part of such a project, such as a person who clones or forks it.
 
@@ -16,7 +16,7 @@ The plans, the instructions and everything else you write for your own project a
 
 ## What it does not cover
 
-The Apache License 2.0 applies in full, without this permission, when you distribute the Installed Files on their own, or in something whose purpose is to give them to others for use in their own projects, such as a starter template or a competing tool. A project that only runs on Rusu itself is not such a thing, also when it is public.
+The Apache License 2.0 applies in full, without this permission, when you distribute the Installed Files on their own, or in something whose purpose is to give them to others for use in their own projects, such as a starter template or a competing tool. A project that only uses Rusu for its own work is not such a thing, also when it is public.
 
 This permission covers no other part of Rusu, such as the source or the binary of the `rusu` command. It grants no right to the name or the logo of Rusu. The disclaimer of warranty and the limitation of liability of the Apache License 2.0 also apply to the Installed Files.
 
