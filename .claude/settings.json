@@ -1,9 +1,5 @@
 {
     "autoMemoryEnabled": false,
-    "outputStyle": "Action points",
-    "env": {
-        "CLAUDE_CODE_SUBAGENT_MODEL": "opus[1m]"
-    },
     "permissions": {
         "allow": ["Bash(find:*)", "Bash(mkdir:*)", "Bash(cat:*)", "Bash(uv run:*)"],
         "deny": ["Bash(python:*)", "Bash(pip:*)"],
