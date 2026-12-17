@@ -8,6 +8,20 @@ Thank you for helping. Rusu is at an early stage and has one maintainer, so a li
 - **Anything bigger**, such as a new command, a change to the manuals of the engine or a new template, starts with [an issue](https://github.com/jorispdejong/rusu/issues/new/choose). Wait for an answer before you build it. A large pull request without an issue may be closed, however good it is.
 - **A security problem** is reported privately, as [SECURITY.md](SECURITY.md) says.
 
+## Find your way
+
+This repository holds the product, and it is itself a project that Rusu manages.
+
+The product is these folders.
+
+- [`engine/`](engine/) is the part of Rusu that is the same in every project: the manuals in `engine/docs/` and the files a project receives at its root in `engine/root/`.
+- [`cli/`](cli/) is the source of the `rusu` command and its install scripts.
+- [`library/`](library/) holds the templates for conventions and the reusable prompts.
+- [`starter-files/`](starter-files/) and [`setup/`](setup/) hold the files a new project starts with and the prompt that leads its setup.
+- [`apps/`](apps/) holds the website and the docs, and [`packages/`](packages/) holds what they share, such as the brand.
+
+[`_rusu/`](_rusu/) is how the project itself is run. [`_rusu/PROJECT.md`](_rusu/PROJECT.md) says how work is done here, and [`_rusu/plans/`](_rusu/plans/README.md) says what each part is and why.
+
 ## Set up
 
 Follow [the runbook](_rusu/docs/SET_UP_THIS_PROJECT.md). Rusu manages this repository, so an agent you work with reads `AGENTS.md` and finds its way from there.

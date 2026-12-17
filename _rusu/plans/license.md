@@ -14,7 +14,7 @@ Rusu is licensed under the Apache License 2.0. The copyright holder is Joris de 
 
 The name and the logo are covered by neither the license nor the permission, and `LOGO.md` reserves them. Anyone may refer to Rusu by name, and copy or show the logo unchanged with a copy of the repository or in something that is about Rusu or says that a project uses it. The scripts that draw the logo are under the license, and what they draw of it is reserved. A fork published as a product of its own carries a name and a logo of its own. The reservation stands outside `NOTICE`, because the license says that the text of `NOTICE` never changes its terms.
 
-The README states all of this in short and links to the files.
+The README names the license and the copyright holder, and leads to the files for the rest.
 
 ## Steps
 
