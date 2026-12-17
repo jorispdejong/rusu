@@ -2,18 +2,19 @@
   "app.md": {
     "apps/website/AGENTS.md": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/eslint.config.mjs": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
-    "apps/website/next.config.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "apps/website/next.config.ts": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/website/package.json": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/postcss.config.mjs": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
+    "apps/website/src/app/favicon.ico": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/website/src/app/globals.css": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/app/install/opengraph-image.alt.txt": "b557c16cd1d71fa0c7c755608c531d42e4ea8d278aafa080fa3012d651ac2783",
     "apps/website/src/app/install/opengraph-image.jpg": "b557c16cd1d71fa0c7c755608c531d42e4ea8d278aafa080fa3012d651ac2783",
     "apps/website/src/app/install/page.tsx": "b557c16cd1d71fa0c7c755608c531d42e4ea8d278aafa080fa3012d651ac2783",
-    "apps/website/src/app/layout.tsx": "2eb7f724d0e98e6d7f21e7e0627dec3a66a5c148b831abc562c9584bff5b76e4",
+    "apps/website/src/app/layout.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/website/src/app/not-found.tsx": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
     "apps/website/src/app/opengraph-image.alt.txt": "b557c16cd1d71fa0c7c755608c531d42e4ea8d278aafa080fa3012d651ac2783",
     "apps/website/src/app/opengraph-image.jpg": "b557c16cd1d71fa0c7c755608c531d42e4ea8d278aafa080fa3012d651ac2783",
-    "apps/website/src/app/page.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
+    "apps/website/src/app/page.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/website/src/app/robots.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/app/sitemap.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/shell/site.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
@@ -30,7 +31,7 @@
     "apps/website/src/home/hero/scene.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf"
   },
   "home.md": {
-    "apps/website/src/home/closing.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
+    "apps/website/src/home/closing.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/website/src/home/hero/hero.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/home/home.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/home/how-it-works/how-it-works.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
@@ -38,7 +39,7 @@
     "apps/website/src/home/how-it-works/projects.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/home/how-it-works/terminal.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/home/how-it-works/threads.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
-    "apps/website/src/home/in-the-box.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
+    "apps/website/src/home/in-the-box.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/website/src/home/project-holds.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf"
   },
   "install.md": {
@@ -60,7 +61,7 @@
   "section.md": {
     "apps/website/src/section/label.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/section/pool.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
-    "apps/website/src/section/stress.tsx": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf"
+    "apps/website/src/section/stress.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63"
   },
   "shell.md": {
     "apps/website/src/shell/footer.tsx": "bb9a3c8be5491a0ca3406990669d74b3d19e23e81855c1188da435f9fd3bf7ab",

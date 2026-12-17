@@ -7,7 +7,7 @@
     "apps/docs/src/figure/acts/typed-line.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "agent.md": {
-    "apps/docs/src/figure/agent/actor.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/figure/agent/actor.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/docs/src/figure/agent/agent-body.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/agent/arrival-count.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/agent/arrivals.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
@@ -44,17 +44,17 @@
   "frame.md": {
     "apps/docs/src/figure/frame/canvas-bounds.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/frame/canvas-edge.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
-    "apps/docs/src/figure/frame/figure.css": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/figure/frame/figure.css": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/docs/src/figure/frame/figure.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/frame/in-canvas.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/frame/narration.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/frame/rail-fit.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/frame/stage.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
-    "apps/docs/src/figure/frame/step-rail.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/figure/frame/step-rail.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/docs/tests/figure/frame/canvas-edge.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "look.md": {
-    "apps/docs/src/figure/frame/figure.css": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/figure/frame/figure.css": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/docs/src/figure/look/depth.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/look/figure-text.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/look/motion.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
@@ -63,7 +63,7 @@
     "apps/docs/src/figure/look/text-width.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "player.md": {
-    "apps/docs/src/figure/player/figure-player.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/figure/player/figure-player.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/docs/src/figure/player/hydration.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/part.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/player-context.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
@@ -77,7 +77,7 @@
     "apps/docs/tests/figure/player/view-share.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "together.md": {
-    "apps/docs/src/figure/together/figure-story.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/figure/together/figure-story.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "apps/docs/src/figure/together/figure-turns.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/together/story-store.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   }
