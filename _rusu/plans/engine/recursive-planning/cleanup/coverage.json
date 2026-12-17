@@ -6,7 +6,7 @@
     "cli/tests/plans_cleanup.rs": "f26b3ddc367079197bc18f234d121f286cd416b1556c4d5dd02e743d1b1f1799"
   },
   "lint.md": {
-    "cli/src/plans/doc_lint.rs": "f26b3ddc367079197bc18f234d121f286cd416b1556c4d5dd02e743d1b1f1799",
+    "cli/src/plans/doc_lint.rs": "0ae666a4312be225c016cb348cf205471ed1e48b601664a4a22dded724dd3c11",
     "cli/tests/plans_cleanup.rs": "f26b3ddc367079197bc18f234d121f286cd416b1556c4d5dd02e743d1b1f1799"
   },
   "passes.md": {

@@ -22,7 +22,7 @@
     ".github/workflows/release.yml": "020ca8ad4e9a02669551f16000fa274f05e617996ff0f28b1021ee46c2fba3e8"
   },
   "self-update.md": {
-    "cli/src/sha256.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a",
+    "cli/src/sha256.rs": "0ae666a4312be225c016cb348cf205471ed1e48b601664a4a22dded724dd3c11",
     "cli/src/update.rs": "53a971108ad1372bd3188da09f96bce70ad90e92949d927c5750a0f432672579",
     "cli/tests/update.rs": "020ca8ad4e9a02669551f16000fa274f05e617996ff0f28b1021ee46c2fba3e8"
   }
