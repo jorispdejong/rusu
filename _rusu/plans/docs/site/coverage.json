@@ -74,7 +74,7 @@
   },
   "visual-page.md": {
     "apps/docs/src/visual/bind-figures.ts": "985b871fbe4807fe7ee3173346457b3fc5383b3a97282b8c5d09043338c8bd26",
-    "apps/docs/src/visual/registry.ts": "4ab1cc139a9e5d62a1a643d7eb8a2df65b9df2b95c1ef44d2c59a0cc38868a1f",
+    "apps/docs/src/visual/registry.ts": "c0f51e557a3b3f04a0d86045f99e2f192fcb63c1090c9d04ecaa321ba3c4ca1d",
     "apps/docs/src/visual/routed-page.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/visual-page.tsx": "61643cac9e07be8fd84a95b15283a5581a0bde3eb51b892fd839b994a911a553",
     "apps/docs/tests/visual/bind-figures.test.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140"
