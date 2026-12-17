@@ -78,7 +78,7 @@ jobs:
           merge-multiple: true
       - name: Add the install scripts of the tag
         run: |
-          git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${{ github.token }}.com/${{ github.repository }}.git" source
+          git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" source
           cp source/cli/install.sh source/cli/install.ps1 dist/
       - name: Write the checksums
         working-directory: dist
