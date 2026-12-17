@@ -28,11 +28,11 @@ import { PLAN_FOLDERS_FIGURES } from './pages/for-humans/what-a-project-holds/pl
 import { CONVENTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/conventions/figures';
 import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/figures';
 import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/user-instructions/figures';
+import { CALENDAR_AGENTS_FIGURES } from './pages/thoughts-in-progress/orchestration/calendar/agents/figures';
+import { DATA_MODEL_FIGURES } from './pages/thoughts-in-progress/orchestration/calendar/data-model/figures';
+import { CALENDAR_FIGURES } from './pages/thoughts-in-progress/orchestration/calendar/figures';
+import { INTUITION_FIGURES } from './pages/thoughts-in-progress/orchestration/calendar/intuition/figures';
 import { ORCHESTRATION_FIGURES } from './pages/thoughts-in-progress/orchestration/figures';
-import { SCHEDULING_AGENTS_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/agents/figures';
-import { DATA_MODEL_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/data-model/figures';
-import { SCHEDULING_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/figures';
-import { INTUITION_FIGURES } from './pages/thoughts-in-progress/orchestration/scheduling/intuition/figures';
 import { DASHBOARD_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/dashboard/figures';
 import { LEDGER_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/dashboard/ledger/figures';
 import { THE_SURFACE_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/figures';
@@ -75,10 +75,10 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${ADD_TO_PROJECT}/existing-project`]: EXISTING_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/upgrade`]: UPGRADE_PAGE_FIGURES,
   '/thoughts-in-progress/orchestration': ORCHESTRATION_FIGURES,
-  '/thoughts-in-progress/orchestration/scheduling': SCHEDULING_FIGURES,
-  '/thoughts-in-progress/orchestration/scheduling/intuition': INTUITION_FIGURES,
-  '/thoughts-in-progress/orchestration/scheduling/the-data-model': DATA_MODEL_FIGURES,
-  '/thoughts-in-progress/orchestration/scheduling/how-agents-use-it': SCHEDULING_AGENTS_FIGURES,
+  '/thoughts-in-progress/orchestration/calendar': CALENDAR_FIGURES,
+  '/thoughts-in-progress/orchestration/calendar/intuition': INTUITION_FIGURES,
+  '/thoughts-in-progress/orchestration/calendar/the-data-model': DATA_MODEL_FIGURES,
+  '/thoughts-in-progress/orchestration/calendar/how-agents-use-it': CALENDAR_AGENTS_FIGURES,
   [THE_SURFACE]: THE_SURFACE_FIGURES,
   [`${THE_SURFACE}/your-turn`]: YOUR_TURN_FIGURES,
   [`${THE_SURFACE}/dashboard`]: DASHBOARD_FIGURES,

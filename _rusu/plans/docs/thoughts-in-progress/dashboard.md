@@ -24,5 +24,5 @@ The figure is **Everything at a glance.** The shop and the move abroad each show
 - How many entries show by default, and over how many days.
 - How a free board is made and shown, so a broken one leaves the rest of the surface working.
 - Where the numbers behind a board are kept, so it shows progress over time.
-- Whether the dashboard shows what is coming up, from [scheduling.md](scheduling.md).
+- Whether the dashboard shows what is coming up, from [calendar.md](calendar.md).
 - How a one-off shows that it waits for a yes of the user.

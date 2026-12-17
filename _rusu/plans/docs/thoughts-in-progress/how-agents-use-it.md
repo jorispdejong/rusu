@@ -1,4 +1,4 @@
-# How agents use scheduling
+# How agents use the calendar
 
 ## What & why
 
@@ -9,7 +9,7 @@ The structure in [data-model.md](data-model.md) is of little use to an agent as 
 Agents reach the structure through MCP. An agent needs it in four moments.
 
 - **The user says something.** The agent turns the words of the user into a rule or a fact.
-- **An agent looks first.** It answers a question about the schedule, or it looks at the week of the user before it suggests a day.
+- **An agent looks first.** It answers a question about the calendar, or it looks at the week of the user before it suggests a day.
 - **An agent is woken up.** Its work is due, so it does the work and tells what came of it.
 - **An agent comes back later.** It plans its own return, such as to see whether a landlord has answered. An agent cannot wait, so without this every follow-up depends on the user.
 
@@ -31,13 +31,13 @@ These hold for every use.
 Whose idea a change was decides who may make it.
 
 - **What the user says is done right away,** and read back.
-- **An idea of an agent about the time of the user is a question on the surface.** So the schedule of the user never changes unseen.
+- **An idea of an agent about the time of the user is a question on the surface.** So the calendar of the user never changes unseen.
 - **An agent plans its own work by itself,** and always with an end, so it never goes on forever. When the user names no end, it looks three times at most and then asks the user.
 - **Only the user says that something of the user is done.** An agent that sees proof, such as a receipt, asks whether to tick it off.
 
-Many agents use one schedule at the same time.
+Many agents use one calendar at the same time.
 
-- **There is a single schedule, and everything planned stands on it.** The user wants "a single calendar on which every scheduled thing is put". With one per project, no agent sees that a day is already taken.
+- **There is a single calendar, and everything planned stands on it.** The user wants "a single calendar on which every scheduled thing is put". With one per project, no agent sees that a day is already taken.
 - **Looking is free, and changes go in one after another.** Any number of agents look at once, and no agent reserves anything while it thinks.
 - **A change that rests on an old look is refused.** When the days it touches changed since the agent looked, the agent hears what changed, looks again and chooses again. So two agents never take the same day without knowing it.
 - **An agent never pushes the plan of another aside.** When something important finds its day taken, the agent asks the user on the surface.
@@ -52,13 +52,13 @@ Plan and Tell also take how far the calendar had come when the agent looked, and
 
 ### The page
 
-The design is the page at `/thoughts-in-progress/orchestration/scheduling/how-agents-use-it`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling/03-how-agents-use-it.md`. What the user says stands in ink, and what an agent says has a coral edge. The agent walks between the conversation and the line of time.
+The design is the page at `/thoughts-in-progress/orchestration/calendar/how-agents-use-it`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-calendar/03-how-agents-use-it.md`. What the user says stands in ink, and what an agent says has a coral edge. The agent walks between the conversation and the line of time.
 
 - **You say something.** The user wants a haircut every 6 weeks. The agent reads back 12 April, the user says that is too soon, and every 8 weeks gives 26 April.
 - **An agent looks first.** The user asks when they can help Sam move. The agent finds Saturday free and plans it only after the user says yes.
 - **An agent is woken up.** A backup is planned for every night. Monday is done. Tuesday fails three times and stays open, and the question comes to the surface.
 - **An agent comes back later.** An agent waits for a landlord and looks again on Friday, Monday and Thursday at most. The answer is there on Monday, so Thursday falls away.
-- **Many agents, one schedule.** Agents in `passport.md`, `shop/` and `move-abroad/` look at one week at once, and two of them want Saturday. The shop gets it. The agent in `move-abroad/` hears that Saturday was just taken, looks again and takes Sunday.
+- **Many agents, one calendar.** Agents in `passport.md`, `shop/` and `move-abroad/` look at one week at once, and two of them want Saturday. The shop gets it. The agent in `move-abroad/` hears that Saturday was just taken, looks again and takes Sunday.
 - **Whose idea was it.** Four cases each lead from what is said to who decides.
 
 ## Steps

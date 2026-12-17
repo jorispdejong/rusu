@@ -1,0 +1,55 @@
+@keyframes calendar-now {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+
+  4%,
+  96% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: var(--now-reach) 0;
+    opacity: 0;
+  }
+}
+
+@keyframes calendar-reached {
+  0% {
+    opacity: 0.95;
+    scale: 1;
+  }
+
+  14%,
+  100% {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
+@keyframes calendar-zoom {
+  from {
+    transform: var(--zoom-from);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-zoom] {
+    transition: scale 700ms var(--ease-settle);
+  }
+
+  [data-part='gone'] > g > [data-zoom] {
+    scale: var(--zoom-into, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-zoom] > [data-act] {
+    animation: none !important;
+  }
+}

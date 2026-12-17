@@ -1,12 +1,12 @@
-# The forms of scheduling
+# The forms of what the calendar holds
 
 ## What & why
 
-What happens at some time does so in many forms, and the rest of scheduling stands on them. This plan holds those forms, which the user has settled. Scheduling as a whole is held by [scheduling.md](scheduling.md), and the structure that covers the forms by [data-model.md](data-model.md).
+What happens at some time does so in many forms, and the calendar stands on them. This plan holds those forms, which the user has settled. The calendar as a whole is held by [calendar.md](calendar.md), and the structure that covers the forms by [data-model.md](data-model.md).
 
 ## Approach
 
-The design is the page at `/thoughts-in-progress/orchestration/scheduling/intuition`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling/01-intuition.md`. It is the first page under Scheduling, so a reader has a feeling for the forms before the structure. The user named it "Intuition".
+The design is the page at `/thoughts-in-progress/orchestration/calendar/intuition`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-calendar/01-intuition.md`. It is the first page under Calendar, so a reader has a feeling for the forms before the structure. The user named it "Intuition".
 
 Every figure draws time as a line from left to right. What is scheduled is a dot on its line, in ink for the user and in coral for an agent. Each example has a line of its own, with its form as the title and the example under it. At rest a line marked "now" moves over all of them again and again, and a dot lights up in mint as it passes. The narrated line of every figure is hidden.
 
@@ -18,8 +18,8 @@ Every figure draws time as a line from left to right. What is scheduled is a dot
 
 ## Steps
 
-- [x] Build the page with figures that propose the forms of scheduling.
-- [x] The user settles the forms of scheduling.
+- [x] Build the page with figures that propose the forms.
+- [x] The user settles the forms.
 
 ## Open threads
 

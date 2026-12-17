@@ -1,4 +1,4 @@
-# The data model of scheduling
+# The data model of the calendar
 
 ## What & why
 
@@ -120,7 +120,7 @@ The structure is written as throwaway code, and situations are run on it, each w
 
 ### The page
 
-The design is the page at `/thoughts-in-progress/orchestration/scheduling/the-data-model`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-scheduling/02-the-data-model.md`. It looks as the page of [intuition.md](intuition.md) does, and its figures use the same lines of time.
+The design is the page at `/thoughts-in-progress/orchestration/calendar/the-data-model`, from `apps/docs/content/90-thoughts-in-progress/01-orchestration/01-calendar/02-the-data-model.md`. It looks as the page of [intuition.md](intuition.md) does, and its figures use the same lines of time.
 
 - **Two things are stored.** A card holds the rule of a haircut. Under it stand a line with what happened and a line with what comes next. Each haircut that is done gives the next date. The last one is moved, and only the move is written down.
 - **A to-do or an event.** Booking the dentist stays open from Monday until it is done. The appointment fills its hour and is over by itself.
@@ -129,7 +129,7 @@ The design is the page at `/thoughts-in-progress/orchestration/scheduling/the-da
 - **A rule grows part by part.** The rule of the rent gains a part at each step, and the line of time above it changes along. The parts are when, open, missed and a change from June.
 - **Before a deadline.** The tax return has to be in by 1 May and shows from 10 April. Four lines show it in time, planned on a Saturday, waiting for a bank statement, and late.
 - **The whole model.** Three cards hold the fields of a rule: what it is, when it is, and what only a to-do has. A fourth holds a fact. What is worked out from them stands in a dashed card, because it is not stored. The `id` and `written` fields are left out.
-- **What hooks onto it.** A calendar, an agent that plans, the part of the surface that needs the user, and the agents that look for work each ask their own question of the same schedules. What the user and the agents do comes back as a fact.
+- **What hooks onto it.** A calendar, an agent that plans, the part of the surface that needs the user, and the agents that look for work each ask their own question of the same calendar. What the user and the agents do comes back as a fact.
 
 ## Steps
 

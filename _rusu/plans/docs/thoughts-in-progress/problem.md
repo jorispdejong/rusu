@@ -1,8 +1,8 @@
-# The problem of scheduling
+# The problem the calendar solves
 
 ## What & why
 
-A data model fits only when the problem it solves is defined. This plan holds what the calendar is for and the complete set of what it has to capture. The data model follows from it. The calendar as a whole is held by [scheduling.md](scheduling.md).
+A data model fits only when the problem it solves is defined. This plan holds what the calendar is for and the complete set of what it has to capture. The data model follows from it. The calendar as a whole is held by [calendar.md](calendar.md).
 
 ## Approach
 

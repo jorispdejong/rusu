@@ -21,17 +21,17 @@ Thoughts in progress is at `/thoughts-in-progress`, from `apps/docs/content/90-t
 - [~] [your-turn.md](your-turn.md) -> the list of the surface with everything that needs the user
 - [~] [dashboard.md](dashboard.md) -> the part of the surface that shows how every project and one-off stands
 - [~] [ledger.md](ledger.md) -> the history behind the dashboard, with what happened in each project day by day
-- [~] [scheduling.md](scheduling.md) -> scheduling, the one calendar of Orchestration for everything that happens at some time, which agents and the user share
-- [~] [problem.md](problem.md) -> the problem that scheduling solves: what the calendar is for and everything it has to capture
-- [x] [intuition.md](intuition.md) -> the forms that scheduling takes, such as by the calendar or since last time
-- [~] [data-model.md](data-model.md) -> the data model of scheduling, the one structure a calendar, the surface and the agents all read
-- [~] [how-agents-use-it.md](how-agents-use-it.md) -> how agents use scheduling: the moments they need it, what they can do and what they ask the user first
+- [~] [calendar.md](calendar.md) -> the one calendar of Orchestration, for everything that happens at some time, which agents and the user share
+- [~] [problem.md](problem.md) -> the problem the calendar solves: what the calendar is for and everything it has to capture
+- [x] [intuition.md](intuition.md) -> the forms of what the calendar holds, such as by the calendar or since last time
+- [~] [data-model.md](data-model.md) -> the data model of the calendar, the one structure the surface and the agents read
+- [~] [how-agents-use-it.md](how-agents-use-it.md) -> how agents use the calendar: the moments they need it, what they can do and what they ask the user first
 
 # Cursor
 
 The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
 
-The set in [problem.md](problem.md) waits for the user's check. A lean data model follows from it and replaces the one in [data-model.md](data-model.md), which is not built.
+The boundary between the calendar and the to-dos on the surface is next, as [calendar.md](calendar.md) says. The set in [problem.md](problem.md) waits for the user's check. A lean data model follows from it and replaces the one in [data-model.md](data-model.md), which is not built.
 
 # Open threads
 
