@@ -13,25 +13,15 @@ The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each 
 - **A design can move to For humans.** The user said "maybe it will later be easy to copy it directly into for-humans". So the figures of a design stand together in one folder, and its content in one file or folder. They move together, and the entry in `src/visual/registry.ts` takes the new address.
 - **A page says how far its design is.** A reader who reaches it by its address never takes it for a part of Rusu.
 - **A figure is designed directly in its code and never in Paper,** as a figure of For humans is.
+- **A design that has a project of its own is held there.** This folder then holds only what its figures show, so the design stands in one place.
 
 # Plans
 
-- [~] [orchestration.md](orchestration.md) -> Orchestration, one layer on top of several projects, through which the user reaches all of them
-- [~] [the-surface.md](the-surface.md) -> the surface, the part of Orchestration through which it and the user reach each other
-- [~] [calendar.md](calendar.md) -> the one calendar of Orchestration, for everything that happens at some time, which agents and the user share
-- [x] [problem.md](problem.md) -> the problem the calendar solves: what the calendar is for and everything it has to capture
-- [x] [examples.md](examples.md) -> everything a user may say to the calendar, broken down into reminders and events
-- [x] [data-model.md](data-model.md) -> the data model of the calendar, the one structure the surface and the agents read
-- [x] [how-agents-use-it.md](how-agents-use-it.md) -> how agents use the calendar: the moments they need it, what they can do and what they ask the user first
-- [x] [briefing.md](briefing.md) -> the part of the surface that tells the user what is coming, written anew from the calendar, the actions and the questions
-- [x] [actions.md](actions.md) -> the part of the surface with everything only the user can or should do
-- [x] [questions.md](questions.md) -> the part of the surface with everything agents need to hear from the user
-- [~] [queue.md](queue.md) -> the part of the surface with everything that waits for an agent: what the user answered and what the user started
-- [~] [ledger.md](ledger.md) -> the part of the surface that says what happened in each project day by day
+- [~] [orchestration.md](orchestration.md) -> the drawings of Orchestration, one layer on top of several projects, through which the user reaches all of them
 
 # Cursor
 
-The cold agent in [queue.md](queue.md), and the figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md) and [ledger.md](ledger.md), wait for the user's review.
+The figures named in the steps of [orchestration.md](orchestration.md) wait for the user's review.
 
 # Open threads
 

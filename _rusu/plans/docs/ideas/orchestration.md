@@ -2,54 +2,21 @@
 
 ## What & why
 
-A user runs several projects at once. Each project knows only itself, and an agent in one knows nothing of the others. So nothing sees all of them but the user.
+Orchestration is one layer on top of several projects, through which a user reaches all of them. It is no part of Rusu. The user designs it by seeing it drawn, and the docs of Rusu hold the kit that draws. This plan holds what the drawings show.
 
-Orchestration is an idea the user is working out, and it is no part of Rusu yet. The user described it as "a place through which I can communicate to all of my projects at once", and as "almost like a personal assistant that manages my projects".
-
-How one project works is held by [for-humans/](../for-humans/README.md). The place where the user meets all of it is held by [the-surface.md](the-surface.md).
+The design itself is held by a project of its own, `orchestration`, on the machine of the maintainer.
 
 ## Approach
 
-The design is the page at `/ideas/orchestration`, from `apps/docs/content/90-ideas/01-orchestration.md`. The page says of itself that nothing of it is built. Its figures hide their narrated line. What holds for every design is held by the [README](README.md) of its folder.
+The pages are under `/ideas/orchestration`, from `apps/docs/content/90-ideas/01-orchestration.md` and the folder beside it. A page says of itself that nothing of the design is built. The figures hide their narrated line. What holds for every design is held by the [README](README.md) of this folder.
 
-The page tells one story, from many things in a life to one place where the user looks. Its figures share one cast: the projects `shop/` and `move-abroad/`, and one-offs such as a passport and an idea for a booking app.
+**The project `orchestration` decides what the design is, and a figure follows it.** So a change to what a figure means starts there. A contributor without that project leaves the meaning of a figure as it is.
 
-These hold for the design.
+The figures share one cast: the projects `shop/` and `move-abroad/`, and one-offs such as a passport and an idea for a booking app. The figures of each page are listed in its order.
 
-- **Orchestration is one layer on top of several projects.** It is initialized in a folder of its own and manages the folders the user picks, wherever they are on the computer. So the user keeps any structure for their projects outside that folder.
-- **The folder of orchestration never holds another Rusu project.** This is enforced and not merely advised, so its consequences never have to be dealt with. A remote of the outer repository holds only a pointer to a repository inside it and none of its files. An agent tool such as Claude Code also reads the instructions of the folders above a project, so an agent in a project inside would be told that it is orchestration too.
-- **A new project is created beside orchestration,** in the folder that holds `orchestration/`, such as `Development/`. It is a local git repository until it earns a remote.
-- **It is a full Rusu project with a template on top.** It has `_rusu/` like any other project, and what it is about is managing the projects of the user. One-offs, the projects it manages and recurring tasks all belong to it.
-- **It is an opinionated project template.** From the moment it is copied onto the machine of the user it grows organically, like any Rusu project, and it is free to do whatever is necessary. It gives the base and keeps the growth on good terms, so it takes much of its example from Rusu.
-- **The surface is a folder in it,** `surface/`, held by [the-surface.md](the-surface.md).
-- **It lives on the machine of the user, and agents come and go in it.** Every agent comes in through `AGENTS.md` and is pointed to the correct places, as in a Rusu project.
-- **It is a personal AI assistant that manages the projects of the user.** A project can be software, up to a full company SaaS. It can also be personal, such as moving to a different country or building a career.
-- **A to-do lives in its own project.** Booking a mortgage advisor stays in the move to a different country, where its context is.
-- **A one-off is a small plan that has no project of its own yet.** It stands in `one-offs/`, as a file such as `register-at-x.md` or as a folder such as `apply-for-visa/`, so it becomes a project with little work.
-- **An idea is a one-off the user has not decided on yet,** such as a business idea. Ideas have no folder of their own. Every one-off says whether it is decided, so nothing moves when the user decides. The surface can show the two apart.
-- **An undecided one-off is only researched and written about.** It ends as undecided when the user says yes to it or drops it. A dropped one stays, closed, with what the user decided.
-- **A one-off can need another one-off.** The two link to each other, and the outcome goes back into the one that needed it.
-- **One one-off can hold several subtasks that are done one after another.**
-- **`one-offs/` is not the list of what the user has to do.** A to-do is one step in a plan, and it stays in the project or the one-off of that plan. What a project produces, such as the many small tasks of moving to a different country, is managed in that project alone and never becomes a one-off.
-- **`one-offs/` belongs to orchestration itself,** for what belongs to no project. It is a part of orchestration and not a managed project, so orchestration writes in it. It has no `_rusu/` and no repository of its own.
-- **Something is a project because the user says so.** The user has a handful of projects, and everything else is a one-off. So no test on size, steps or order makes something a project, and orchestration never starts one by itself. Something can be a project when nothing is built, such as moving to a different country.
-- **The user upgrades a one-off to a project with one button on the surface.** The one-off goes along as the first plan of the project.
-- **The instructions of orchestration define what a one-off and a project are, and not how one becomes the other.** An agent finds the way itself from what is true of each, as [HOW_TO_WRITE_INSTRUCTIONS.md](../../../../engine/docs/HOW_TO_WRITE_INSTRUCTIONS.md) asks of any manual.
-- **The calendar is a core part of orchestration,** for what happens once and for what comes back. It is held by [calendar.md](calendar.md).
-- **Orchestration sorts what the user throws at it.** A thought that belongs to a project goes to that project, and any other becomes a one-off. The user never has to choose the place.
-- **`projects/` holds one small file for each managed project.** The file says where the project is, what it is about and how it stands. The project itself stands elsewhere, so it lies outside the folder an agent of orchestration works in. Orchestration writes the small file and only reads the project.
-- **The surface is where the user is needed, and orchestration manages it.** The user looks at the surface, orchestration does the work behind it, and the projects stand below. The surface itself is held by [the-surface.md](the-surface.md).
-- **The surface asks the user only for what the user alone can do,** from every project and from every one-off. A to-do an agent can do never asks for the user, so a software project with many open to-dos does not clutter what does.
-- **The surface is only the channel between the user and orchestration.** Orchestration and the projects hold what is known, and the surface holds none of it as its own.
-- **What is settled goes into its project.** What came of an action or a question goes into its project, and it leaves the surface. A to-do that is done often has an outcome the project needs, such as the time of an appointment, and orchestration brings it there.
-- **An action or a question asks for the user only while it is the turn of the user.** One that waits on somebody else stops asking, and it returns when the user can act on it.
-- **Orchestration recommends an answer and the user gives it.** When the user decided something before, the recommendation stands with the question on the surface. Orchestration never sends an answer of its own.
-- **Orchestration only reads a project and never writes in it.** Every project has its own rules to follow, so orchestration manages the agents that run in the project and does nothing there itself. Every managed project has Rusu.
-- **There are no tickets, because orchestration stands where a ticket system would.** The user throws a thought at it that would otherwise go into a backlog, such as "research if we should switch databases". It spawns an agent in the project for it. The agent comes back to the user through the surface with a question, or folds what it found into the plan folders of the project.
-- **A software project is assumed to have Rusu, and not every project is software.** When the user tells orchestration that they want to start a new project, it sets the project up with Rusu by default.
-- **The user can still work in one project directly,** with agents in that project.
+### Orchestration
 
-These are the figures, in the order of the page.
+The page tells one story, from many things in a life to one place where the user looks.
 
 - **One assistant for everything in your life.** Small tasks, bigger plans and big projects stand side by side, with orchestration on top of all of them. The user asks for a shop and a new project is set up, and orchestration reminds the user of the dentist. Projects are only a part of what the assistant does, so this figure never shows projects alone. The user sees it as the place "through which I communicate to all my agents that handle small tasks and big projects".
 - **One folder holds it all.** `orchestration/` stands in `Development/` beside the projects. An agent walks through `_rusu/`, `projects/`, `one-offs/` and `surface/`, and each small file in `projects/` leads to its project.
@@ -58,24 +25,87 @@ These are the figures, in the order of the page.
 - **Only what needs you reaches you.** The to-dos only the user can do rise to the surface. The outcome of one goes back into its project.
 - **A one-off becomes a project.** The user presses one button. The idea gets a project beside the others, and its file goes along as the first plan.
 
+### The surface
+
+The page at `/the-surface` shows how the user reaches the surface away from the machine, and leads to the pages of its parts. What the surface does within orchestration is drawn on the page above it.
+
+- **Your machine, within reach.** The surface runs on the machine, inside `orchestration/`. Tailscale puts the machine and the phone in one network, and the phone opens the surface. The way of anyone else ends at a wall.
+- **You answer from anywhere.** An agent in `move-abroad/` has a question. It goes onto the surface and shows on the phone. The user answers there, the answer goes into the plan, and the question leaves the surface and the phone.
+- **One conversation, three lists.** The two tables stand as cards. In which list a conversation stands follows from them, in a dashed card.
+
+### Calendar
+
+The user wants the design of the calendar visualized and not written as text. So the figures carry its pages, and the prose is at most a line under a heading. The page at `/the-surface/calendar` shows the idea as a whole.
+
+- **One calendar.** The calendar is first the data model in a database, and then the same data as the year 2027. March opens up into a month, and the week of 8 to 14 March opens up out of that. A row at the top keeps the way that was taken. In the week stands a reminder that comes once, then one that comes every day and is for an agent, and then two events. A reminder is a dot at one moment, in ink for the user and in coral for an agent. An event is a block that fills its time.
+- **From reminder to done.** The reminder to book the dentist comes due on Tuesday. An agent puts it in Actions, so another agent finds nothing due. The user presses "Done" and writes "Thu 14:00". An agent puts the appointment in the calendar as an event, and nothing needs the user any more.
+
+### The examples of the calendar
+
+The page at `/the-surface/calendar/examples` has a figure for what comes once, what repeats, what needs an agent in between, and what changes. Each has a choice of examples.
+
+In every figure the sentence of the user stands on the left, and the entries it becomes stand on the right. The user or an agent on a card says who the entry is for, and a card without either is an event that blocks nothing. A line in coral between two cards says that an agent makes the second out of the first. A dashed card is something that is not in the calendar, or no longer.
+
+### The data model of the calendar
+
+- **Four kinds of entry.** Four cards hold the same fields: a reminder, a reminder for the user, an event to know about and an event for the user.
+- **Who it is for.** An agent checks the orders. An agent cannot cancel the gym, because that needs a signature, so it passes it on to Actions. The passport is for the user and goes straight there.
+- **How it repeats.** Four repetitions each stand on a line with their next three dates: every 2 weeks, the last Friday of the month, the last day of the month, and one that ends.
+- **One time of it.** The orders are checked every day. Two days are done, one is moved and one is cancelled, and only those four are written down.
+- **A change from a day on.** The rent is due on the 1st, and from June on the 5th. The old entry ends in May and a new one starts in June.
+- **The whole model.** The two tables stand as cards with their fields. The four questions stand in a dashed card, because their answers are not stored.
+
+### How agents use the calendar
+
+What the user says stands in ink, and what an agent says has a coral edge. The agent walks between what it works on and the line of time.
+
+- **Ask, plan, done.** Ask, Plan and Done stand as cards with what each can take.
+- **You say something.** The user wants a haircut every 6 weeks. The agent plans one reminder and reads back 12 April. The user says that is too soon, and every 8 weeks gives 26 April.
+- **An agent looks first.** The user asks when they can help Sam move. The agent finds Saturday free and plans it only after the user says yes.
+- **Two agents want the same time.** Agents in `passport.md`, `shop/` and `move-abroad/` look at one week at once, and two of them want Saturday at 10:00. The shop gets it. The agent in `move-abroad/` is refused, looks again and takes Sunday.
+- **A reminder is due.** A backup is due every night. On Monday an agent makes it and marks Monday as done. On Tuesday it stops halfway, so Tuesday is still due. Another agent finds the disk full, asks the user, so Tuesday is no longer due.
+- **An agent comes back later.** An agent waits for a landlord and plans a reminder for Friday. Without an answer on Friday it plans Monday. The answer is there on Monday, so it plans nothing more.
+- **Whose idea was it.** Three cases each lead from what is said to who decides.
+
+### Briefing
+
+The page stands between the calendar a briefing reads and the actions it warns of.
+
+- **A briefing tells, an action stays.** The briefing and Actions stand side by side on three days. The briefing is new each day. The user presses "Done" on the movers, so that action leaves, and the passport stays.
+- **Linked to your calendar.** Three lines from three days each link to the one entry of the dentist.
+- **What is stored.** A line of a briefing, and an action or a question, stand as cards with their fields, and both link to the calendar between them.
+
+### Actions
+
+- **Only you can do it.** Three actions stand as cards, each with "Done" and a field: one an agent cannot do, one it should not do and one that needs the user to go somewhere.
+- **In your own words.** The user says four things of one action, and each becomes something else: it ends and an event is planned, it comes back on Monday, an agent works first, or it is dropped.
+
+### Questions
+
+- **From every project.** The shop, the move abroad and the one-offs each have a question, and the questions come together in one list. The user answers one. The question leaves the list, and an agent brings the answer into the shop.
+- **What a question brings.** Three questions stand as cards: one with answers to choose from, one without them, and one that brings a plan to look at.
+- **Background, files and attachments.** A question shows its three slots: a plan, a screenshot of an email, and an empty background with a button. The user presses it, and an agent writes the background.
+
+### Queue
+
+- **Back and forth.** The user answers an action and a question, and both go into the queue. Two agents pick them up there. The question is settled and gone, and the action comes back to the user with three offers.
+- **An agent starts cold.** The answer of the user stands in the queue with the conversation, a plan and an attachment. A new agent reads all of it and then the Rusu of the project, and it writes the outcome into the plan.
+- **You start something new.** The user presses "New" and asks whether to switch databases. An agent picks it up and works it out in the shop. It comes back as a question with a recommended answer, the answer goes into the queue, and the agent settles the plan.
+
+### Ledger
+
+Both figures set two projects against the days from Monday to Friday, with a mint line for until when the ledger was checked.
+
+- **One entry for each day.** An agent goes from day to day. The move abroad has no entry on Wednesday and Thursday, which shows as a gap.
+- **Catching up.** The machine sleeps from Tuesday to Thursday. The next run starts at Tuesday and takes each day on its own.
+
 ## Steps
 
-- [x] Build the page with its figures.
-- [ ] The user reviews the figures.
+- [x] Build the pages with their figures.
+- [ ] The user reviews the figures of Orchestration, The surface and Ledger.
+- [ ] The user reviews the redrawn figure of one calendar.
+- [ ] The user reviews the figure of an agent that starts cold, in Queue.
 
 ## Open threads
 
-- Whether the user can claim a to-do that an agent could do.
-- Whether to-dos get a structure, and which.
-- What a personal project without code holds in its plan folders.
-- How far an agent goes on a thought of the user before it comes back.
-- How a one-off says whether it is decided, and what else its plan holds.
-- Whether orchestration suggests that something becomes a project, and when.
-- How many agents work in one project at once.
-- What orchestration does with a software project that does not have Rusu yet.
-- How the folder of orchestration is laid out on the machine of the user. How it is structured in the repository of Rusu comes later.
-- What enforces that the folder of orchestration holds no other Rusu project, and whether the rule holds for every Rusu project.
-- When a project earns a remote, and what protects its files until then.
-- Whether agents reach the surface through commands, the way the `rusu` binary handles coverage and drift, and whether those commands belong to the surface itself. The user leans towards commands.
-- What orchestration remembers beside one-offs, its projects and recurring tasks.
-- What wakes orchestration when the user answers on the surface, when an agent finishes or when a recurring task is due.
+No open threads yet.
