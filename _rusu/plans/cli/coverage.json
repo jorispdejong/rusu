@@ -19,7 +19,7 @@
   },
   "release.md": {
     ".github/workflows/check.yml": "71bfbb0badee209f19e16b883cc1d8e261615dc9d79791163ed34bf6f63361b4",
-    ".github/workflows/release.yml": "c910c664a921b224886ce093846e53d0d413cf62b08183e09dd4af16a4b4f4af"
+    ".github/workflows/release.yml": "3358d53139d71bcfe28485c656a96cbb456ac7b8efeb52209112321327aca380"
   },
   "self-update.md": {
     "cli/src/sha256.rs": "73ad5b26872f0dca2a8ea0f2bcf3c72bd46365bd52896777a60bd3a4cacdec8a",
