@@ -2,7 +2,7 @@
 
 ## The root settings file holds more than its engine source
 
-The settings file at the root of this repository holds more than its source under `engine/root/`. The source holds one setting, which turns the tool's own memory off. The root file also selects an output style, sets an environment variable and holds permission lists. **Why:** those extra settings are this repository's own, and the engine is the same in every project. **Mistake it prevents:** copying them into the engine source, or deleting them from the root file to make it match the source.
+The settings file at the root of this repository holds more than its source under `engine/root/`. The source holds one setting, which turns the tool's own memory off. The root file also holds permission lists. A setting one person prefers, such as an output style, stands in `.claude/settings.local.json`, which git ignores. **Why:** those extra settings are this repository's own, and the engine is the same in every project. **Mistake it prevents:** copying them into the engine source, or deleting them from the root file to make it match the source.
 
 ## The entry reaches every agent tool without a hook
 
