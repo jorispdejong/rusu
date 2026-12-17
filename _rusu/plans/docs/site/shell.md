@@ -59,7 +59,7 @@ The fade is a view transition of React, in `src/shell/page-fade.tsx`. It wraps t
 ### What a crawler reads
 
 - `/robots.txt` allows every crawler, keeps it out of the internal path that serves the Markdown, the first page at `/raw` included, and names the sitemap.
-- `/sitemap.xml` lists every page of the tree under `https://docs.rusu.app`.
+- `/sitemap.xml` lists every page of the tree under `https://docs.rusu.app`, the pages of Thoughts in progress included. The user has no objection to a search engine showing them.
 - The address of a page with `.md` added, `/index.md` and `/llms.txt` are rewritten to the route of [markdown.md](../for-agents/markdown.md). So is the plain address of a page when an agent asks for it, as that plan states. This rewrite runs before the built pages are looked up.
 - The server keeps the answer to an address that names no page in memory only, through `isrFlushToDisk`. Written to disk, every mistyped address would leave a file behind for good.
 
@@ -72,7 +72,6 @@ The fade is a view transition of React, in `src/shell/page-fade.tsx`. It wraps t
 - [x] Lead to Thoughts in progress from a link in the header that shows on hover and slides the sections to the centre while the part is open, and through its pages with a row of tabs.
 - [x] Fade the old page out and the new page in on every move between pages.
 - [x] Below the width `lg`, lead through every part from one menu in the header.
-- [!] Settle whether search engines show the pages of Thoughts in progress. Awaiting answer in QUESTIONS.md.
 
 ## Open threads
 

@@ -18,7 +18,7 @@ After 11.5 seconds the agents leave the number and wander through the window, an
 
 ### Searching harder
 
-The first search has 404 agents. The button doubles them, to 808, 1,616 and 3,232. Each press sends a wave through the page, shakes the scene, hurries the tunnel and takes the mark apart. The mark comes back with another number of lobes. At 3,232 agents the search gives up. The agents form a shrug with the mark as its face, and stay. The button then calls them off, and the search starts over at 404.
+The first search has 404 agents. The button, coral with its text in night, doubles them, to 808, 1,616 and 3,232. Each press sends a wave through the page, shakes the scene, hurries the tunnel and takes the mark apart. The mark comes back with another number of lobes. At 3,232 agents the search gives up. The agents form a shrug with the mark as its face, and stay. The button then calls them off, and the search starts over at 404.
 
 The first remark after each press names the address the person asked for. The remarks after it change every 3.2 seconds. A screen reader hears the headline when it changes, and not the remarks.
 

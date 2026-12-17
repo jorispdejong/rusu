@@ -31,7 +31,7 @@ export const CopyButton = ({ text, subject, className }: CopyButtonProps) => {
         data-status={status}
         aria-label={`Copy ${subject}`}
         className={cn(
-          'group/copy relative cursor-pointer overflow-clip rounded-full bg-coral font-bold whitespace-nowrap text-white transition-[background-color,scale] duration-300 hover:bg-coral/85 active:scale-95 data-[status=copied]:bg-mint data-[status=copied]:text-ink',
+          'group/copy relative cursor-pointer overflow-clip rounded-full bg-coral font-bold whitespace-nowrap text-night transition-[background-color,scale] duration-300 hover:bg-coral/85 active:scale-95 data-[status=copied]:bg-mint data-[status=copied]:text-ink',
           className,
         )}
       >

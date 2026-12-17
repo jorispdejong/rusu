@@ -66,7 +66,7 @@ export const LostPage = ({ wayBack }: LostPageProps) => {
           <button
             type='button'
             onClick={searchHarder}
-            className='cursor-pointer rounded-full bg-coral px-[26px] py-3 text-body font-bold text-white transition-[background-color,scale] duration-300 hover:scale-105 hover:bg-coral/85 active:scale-90'
+            className='cursor-pointer rounded-full bg-coral px-[26px] py-3 text-body font-bold text-night transition-[background-color,scale] duration-300 hover:scale-105 hover:bg-coral/85 active:scale-90'
           >
             {action}
           </button>

@@ -43,3 +43,7 @@ Nothing in the brand reads as made for children. **Why:** the user called the ro
 ## The brand is uncrowded
 
 A board or a page holds one idea per section, with few elements and much empty space. A panel, a caption or a figure that a section works without is left out. **Why:** the user found their favourite direction a little too crowded. **Mistake it prevents:** filling a section with panels, captions, figures or walls of marks because empty space looks unfinished.
+
+## The text on coral is night
+
+The text on a coral button is night, a dark navy, in both themes. **Why:** white on coral has a contrast of 2.8, which is hard to read, and the user chose "Dark navy" over a darker coral. **Mistake it prevents:** setting white text on coral because it looks fresher, or darkening coral to carry white.

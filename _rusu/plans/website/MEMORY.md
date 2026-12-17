@@ -63,3 +63,7 @@ After the last form of its ladder, the mark of the hero grows by layers that zoo
 ## The log of the hero reads as milestones of a project
 
 The lines of the log under the mark of the hero read as high-level milestones of a real software project that grows. **Why:** the user asked for the lines to read that way, not as small chores of Rusu. **Mistake it prevents:** writing the work of an agent in the log as a task of Rusu, such as rewriting a plan, stamping coverage or growing a layer.
+
+## No control pauses the motion
+
+The website has no button that pauses its motion, and the motion does not come to rest by itself. Only the setting of the device for reduced motion stops it. **Why:** shown that the accessibility standard asks for a way to pause, and offered a pause button or motion that settles, the user chose "No change". **Mistake it prevents:** adding a pause control or an end to the loops because an accessibility audit flags them.
