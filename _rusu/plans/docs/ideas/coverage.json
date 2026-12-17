@@ -32,7 +32,7 @@
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/calendar/data-model/from-a-day-on.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/calendar/data-model/how-it-repeats.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/calendar/data-model/one-time.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/calendar/data-model/stored-model.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/calendar/data-model/stored-model.tsx": "1b2a0df687d25037e01c2881de451f00558c6990b3ac519ce214a4a616f955ee",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/calendar/data-model/who-it-is-for.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/calendar/data-model/whole-model.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8"
   },
@@ -76,22 +76,22 @@
   },
   "questions.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/item-cards.tsx": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/figures.ts": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/figures.ts": "1b2a0df687d25037e01c2881de451f00558c6990b3ac519ce214a4a616f955ee",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/from-every-project.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/from-everywhere.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/what-a-question-brings.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/what-it-is-based-on.tsx": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b"
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/three-slots.tsx": "1b2a0df687d25037e01c2881de451f00558c6990b3ac519ce214a4a616f955ee",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/what-a-question-brings.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8"
   },
   "queue.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/back-and-forth.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/figures.ts": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/start-something-new.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/starts-cold.tsx": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b"
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/starts-cold.tsx": "1b2a0df687d25037e01c2881de451f00558c6990b3ac519ce214a4a616f955ee"
   },
   "the-surface.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/answer-from-anywhere.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/figures.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/one-conversation.tsx": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/one-conversation.tsx": "1b2a0df687d25037e01c2881de451f00558c6990b3ac519ce214a4a616f955ee",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/within-reach.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8"
   }
 }
