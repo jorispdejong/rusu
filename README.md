@@ -1,20 +1,30 @@
 <h1><a href="https://rusu.app"><img src="apps/website/src/app/opengraph-image.jpg" alt="Rusu, the project engine for agents"></a></h1>
 
-**To see what Rusu is and how it works,** open [docs.rusu.app/for-humans](https://docs.rusu.app/for-humans). It explains everything visually.
+Rusu avoids duplication of information, so this README.md is just a bunch of pointers.
 
-**To add Rusu to your project,** tell your agent:
+## How Rusu works
+
+See [docs.rusu.app/for-humans](https://docs.rusu.app/for-humans).
+
+## Add Rusu to your project
+
+Tell your agent:
 
 ```
 Read docs.rusu.app/for-agents and add Rusu to my project
 ```
 
-**To look inside a project that runs on Rusu,** open [`_rusu/`](_rusu/). This repository is one.
-
-**To report a problem or change Rusu,** read [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ## Installing the cli
 
-Your agent does this for you. To do it yourself, follow [Installation](https://docs.rusu.app/for-humans/installation).
+Your agent should do this for you. To do it yourself, follow [Installation](https://docs.rusu.app/for-humans/installation).
+
+## See a real project
+
+This repository runs on Rusu itself. Open [`_rusu/`](_rusu/) to look inside.
+
+## Contributing
+
+To report a problem or change Rusu, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
