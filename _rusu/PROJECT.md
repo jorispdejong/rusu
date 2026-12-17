@@ -19,6 +19,8 @@ The scope of the design depends on the altitude.
 
 A plan with a `TBD` Approach starts with context gathering, research, brainstorming or design.
 
+A solution follows from a problem that is fully understood and defined. So the problem is thought through before the solution is built. A data model, for example, is built after a complete set of everything it must capture, and is built to fit that set. A solution that is incomplete or wrong usually means the problem was not yet understood or defined. When a test case turns out missing or wrong, it is corrected, and the first action is to work out why it was missing or wrong. "Version 4 of the model also passes the new case" is a patch on a problem still not understood, and the next missing case brings version 5. Once the problem is clear, the solution is reasoned out from it.
+
 ### Building and verifying
 
 - **Design to production-ready, not minimum-viable.**
