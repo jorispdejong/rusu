@@ -80,11 +80,11 @@
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/within-reach.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68"
   },
   "your-turn.md": {
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/figures.ts": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/from-everywhere.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/how-you-answer.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/in-your-own-words.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/start-something-new.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/what-it-is-made-of.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3"
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/do-or-ask.tsx": "a0c343f5cacae7493c33e31f5fb2c8f27eb83052e12a13568f85e310ad92038c",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/figures.ts": "a0c343f5cacae7493c33e31f5fb2c8f27eb83052e12a13568f85e310ad92038c",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/from-everywhere.tsx": "a0c343f5cacae7493c33e31f5fb2c8f27eb83052e12a13568f85e310ad92038c",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/in-your-own-words.tsx": "a0c343f5cacae7493c33e31f5fb2c8f27eb83052e12a13568f85e310ad92038c",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/start-something-new.tsx": "a0c343f5cacae7493c33e31f5fb2c8f27eb83052e12a13568f85e310ad92038c",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/what-it-is-made-of.tsx": "a0c343f5cacae7493c33e31f5fb2c8f27eb83052e12a13568f85e310ad92038c"
   }
 }
