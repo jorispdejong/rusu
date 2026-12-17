@@ -75,21 +75,23 @@
     "apps/docs/src/visual/pages/ideas/orchestration/what-needs-you-layout.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd"
   },
   "questions.md": {
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/item-cards.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/figures.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/item-cards.tsx": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/figures.ts": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/from-every-project.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/from-everywhere.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/what-a-question-brings.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8"
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/what-a-question-brings.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/questions/what-it-is-based-on.tsx": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b"
   },
   "queue.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/back-and-forth.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/figures.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/start-something-new.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd"
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/figures.ts": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/start-something-new.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/queue/starts-cold.tsx": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b"
   },
   "the-surface.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/answer-from-anywhere.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/figures.ts": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/one-conversation.tsx": "2094eb5fdd68c02dea193f0986c3de4a8a37d8e3194ca53d88ef9142d735e7cd",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/one-conversation.tsx": "aa9aa27489a35c6b2c148d788c2850f79fb034be8d5689c1636c3e37c15dab8b",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/within-reach.tsx": "217e3f398573af0b961726656889586fb6375d2fa81a08617b1123bbff9adda8"
   }
 }
