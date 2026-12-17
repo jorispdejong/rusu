@@ -43,12 +43,12 @@
   },
   "ui.md": {
     "packages/ui/eslint.config.mjs": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
-    "packages/ui/package.json": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
+    "packages/ui/package.json": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b",
     "packages/ui/src/class-names.ts": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "packages/ui/src/external-link.tsx": "2178db305a9b74ad677705d2ee91d781621dc6a75ef7346b3452d27b53fe7100",
     "packages/ui/src/fonts.ts": "cb6bdd66c06a3b7977eec27c07b5cafbba74de3cf90a47a09c9ac8e3c4687140",
     "packages/ui/src/github-link.tsx": "bb9a3c8be5491a0ca3406990669d74b3d19e23e81855c1188da435f9fd3bf7ab",
-    "packages/ui/src/logo.tsx": "e37b8c88351480c497d85c9042bd41969e1dd00d0d68d1a78871d944c20d85b3",
+    "packages/ui/src/logo.tsx": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b",
     "packages/ui/src/motion/motion.css": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "packages/ui/src/motion/reveal.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "packages/ui/src/motion/rise.ts": "4f7601ed1273c416651b8ba65646c13d82b52a0460ad7a131658897edbf06190",
@@ -60,6 +60,7 @@
     "packages/ui/src/theme-script.ts": "1672bdf45a2171e024b1c924ad4ad56d59ec7065b686ff61c67e02e520f61b25",
     "packages/ui/src/theme-switch.tsx": "1672bdf45a2171e024b1c924ad4ad56d59ec7065b686ff61c67e02e520f61b25",
     "packages/ui/src/use-is-scrolled.ts": "1672bdf45a2171e024b1c924ad4ad56d59ec7065b686ff61c67e02e520f61b25",
+    "packages/ui/src/wordmark.tsx": "cd56bf2518038de4e2808d4be7470b4ea6f65de669881b3dbfde66aa52363e3b",
     "packages/ui/tests/class-names.test.ts": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "packages/ui/tests/styles/theme.test.ts": "e88288e63b14f0be00ec2054c8a8d0180862639f81ce285e7e07ba70cb817663",
     "packages/ui/tsconfig.json": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e"
