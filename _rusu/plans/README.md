@@ -27,7 +27,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [~] [website/](website/README.md) -> a public face for Rusu
 - [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet
 - [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
-- [~] [workspace/](workspace/README.md) -> the one Bun workspace the sites and their shared packages live in
+- [x] [workspace/](workspace/README.md) -> the one Bun workspace the sites and their shared packages live in
 - [x] [license.md](license.md) -> the license of Rusu and the permission for the files it places in a project
 - [x] [contributing.md](contributing.md) -> how people outside the project report a problem, propose an idea and send a change
 

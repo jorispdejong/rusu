@@ -12,12 +12,12 @@ Vercel hosts both sites, each as a project of its own that reads this repository
 
 A push to `main` puts both sites online as they stand in that commit. It does not wait for the check workflow.
 
-The website answers at `https://rusu.app` and the docs at `https://docs.rusu.app`. The domain is registered at Namecheap, whose name servers hold the records that point to Vercel.
+The website answers at `https://rusu.app`, where `www.rusu.app` leads, and the docs at `https://docs.rusu.app`. The domain is registered at Namecheap, whose name servers hold the records that point to Vercel.
 
 ## Steps
 
 - [x] The two projects and their domains
-- [ ] `www.rusu.app` leads to `rusu.app`, the address every page names as its own
+- [x] `www.rusu.app` leads to `rusu.app`, the address every page names as its own
 
 ## Open threads
 
