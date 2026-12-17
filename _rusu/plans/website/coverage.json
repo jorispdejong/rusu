@@ -26,9 +26,9 @@
     "apps/website/src/home/hero/ladder.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/home/hero/milestones.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/home/hero/paint-growth.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
-    "apps/website/src/home/hero/pose.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
+    "apps/website/src/home/hero/pose.ts": "94607ddab2c380d85765858b874cfa40e774a2b4cca2adbc3a3daccc38a3609a",
     "apps/website/src/home/hero/ripple.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
-    "apps/website/src/home/hero/scene.ts": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf"
+    "apps/website/src/home/hero/scene.ts": "94607ddab2c380d85765858b874cfa40e774a2b4cca2adbc3a3daccc38a3609a"
   },
   "home.md": {
     "apps/website/src/home/closing.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
