@@ -3,7 +3,7 @@
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/figures.ts": "84493a7161af3f89849b1a8ed2f04a3431f670ccdd85d79b3fa12c0e30a4418d",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/one-appointment.tsx": "84493a7161af3f89849b1a8ed2f04a3431f670ccdd85d79b3fa12c0e30a4418d",
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/three-days.tsx": "84493a7161af3f89849b1a8ed2f04a3431f670ccdd85d79b3fa12c0e30a4418d",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/what-is-stored.tsx": "84493a7161af3f89849b1a8ed2f04a3431f670ccdd85d79b3fa12c0e30a4418d"
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/briefing/what-is-stored.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3"
   },
   "calendar.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/agent-card.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
@@ -15,7 +15,7 @@
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/month-grid.ts": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/now-line.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/one-calendar.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/reminder-round.tsx": "b73e17f6bcca785820a41181f544312567e85282d244c1c066d0b308fe4251a0",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/reminder-round.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/week.ts": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/zoom.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68"
   },
@@ -31,9 +31,10 @@
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/four-kinds.tsx": "751c6f479a37a056743391315f4f8a0d2935fdc16727e2ee7c9986ede330c52d",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/from-a-day-on.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/how-it-repeats.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/one-time.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/one-time.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/stored-model.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/who-it-is-for.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/whole-model.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c"
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/data-model/whole-model.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3"
   },
   "examples.md": {
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/examples/agent-in-between.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
@@ -49,9 +50,9 @@
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/figures.ts": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/looks-first.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/many-agents.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/reminder-due.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/reminder-due.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/talk.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
-    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/three-actions.tsx": "751c6f479a37a056743391315f4f8a0d2935fdc16727e2ee7c9986ede330c52d",
+    "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/three-actions.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/whose-idea.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c",
     "apps/docs/src/visual/pages/ideas/orchestration/calendar/agents/you-say-something.tsx": "07aa059f2956d6e4223424587de724d23cfcc65325b1b5e61a99597691f1a26c"
   },
@@ -79,8 +80,11 @@
     "apps/docs/src/visual/pages/ideas/orchestration/the-surface/within-reach.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68"
   },
   "your-turn.md": {
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/figures.ts": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/from-everywhere.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68",
-    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/start-something-new.tsx": "463640f8c793eee90bfdc37a6ff5acbe75d49f76593a93cea4870803c54d6e68"
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/figures.ts": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/from-everywhere.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/how-you-answer.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/in-your-own-words.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/start-something-new.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3",
+    "apps/docs/src/visual/pages/ideas/orchestration/the-surface/your-turn/what-it-is-made-of.tsx": "c774631ed7cea88c0560e1083cd0e171703dc592e8a098ac3f104f0ed46f65e3"
   }
 }
