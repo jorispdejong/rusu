@@ -1,6 +1,9 @@
 @custom-variant waiting {
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    &:where([data-reveal]:not([data-shown]), [data-reveal]:not([data-shown]) *) {
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    &:where(
+      :root:not([data-scripts='failed']) [data-reveal='waiting'],
+      :root:not([data-scripts='failed']) [data-reveal='waiting'] *
+    ) {
       @slot;
     }
   }
@@ -96,6 +99,10 @@
   html {
     scroll-padding-top: var(--site-header-height);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-away] * {
+    animation-play-state: paused !important;
   }
 
   @media (prefers-reduced-motion: reduce) {

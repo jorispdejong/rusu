@@ -28,7 +28,7 @@ type NodeState = 'plain' | 'upcoming' | 'current' | 'done';
 const NODE_LOOK: Record<NodeState, string> = {
   plain: 'bg-surface text-ink/65 ring-1 ring-ink/20',
   upcoming: 'bg-surface text-ink/55 ring-1 ring-ink/15',
-  current: 'bg-blue text-white ring-4 ring-blue/15',
+  current: 'bg-blue text-white ring-4 dark:text-ground ring-blue/15',
   done: 'bg-mint text-ink ring-1 ring-mint',
 };
 

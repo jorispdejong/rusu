@@ -21,7 +21,7 @@ A figure without steps goes from waiting straight to rest. While a figure is out
 
 ### The entrance
 
-The player marks itself as a reveal, in the way the `Reveal` of [ui.md](../../../workspace/ui.md) does, and marks itself shown once a fifth of it is in view. Until then the variant `waiting` holds each drawing where it starts, and the drawings that act wait. Without a script or with reduced motion, every drawing stands in its finished state from the start. The ways a drawing moves into place are held by [look.md](look.md).
+The player marks itself as a reveal, in the way the `Reveal` of [ui.md](../../../workspace/ui.md) does, and marks itself shown once a fifth of it is in view. Until then the variant `waiting` holds each drawing where it starts, and the drawings that act wait. Without a script, with a script that failed to load or with reduced motion, every drawing stands in its finished state from the start. The ways a drawing moves into place are held by [look.md](look.md).
 
 ### Steps
 

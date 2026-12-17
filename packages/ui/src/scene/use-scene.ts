@@ -6,6 +6,9 @@ import type { Frame, Scene } from '#scene/scene.ts';
 
 const PREFERS_STILLNESS = '(prefers-reduced-motion: reduce)';
 const MAX_PIXEL_RATIO = 2;
+const STRAINED_PIXEL_RATIO = 1.25;
+const STRAINED_FRAME_SECONDS = 1 / 45;
+const STRAINED_FRAMES = 60;
 const MAX_DELTA_SECONDS = 0.05;
 const STILL_STEPS = 300;
 const STILL_DELTA_SECONDS = 1 / 30;
@@ -30,6 +33,8 @@ export const useScene = (createScene: () => Scene, onNote?: (text: string) => vo
     let seconds = 0;
     let lastTime = 0;
     let request = 0;
+    let slowFrames = 0;
+    let maxPixelRatio = MAX_PIXEL_RATIO;
 
     const frameOf = (delta: number): Frame => ({
       context,
@@ -47,11 +52,20 @@ export const useScene = (createScene: () => Scene, onNote?: (text: string) => vo
       scene.draw(frameOf(delta));
     };
 
+    const easeStrain = (delta: number) => {
+      if (maxPixelRatio === STRAINED_PIXEL_RATIO) return;
+      slowFrames = delta > STRAINED_FRAME_SECONDS ? slowFrames + 1 : 0;
+      if (slowFrames < STRAINED_FRAMES) return;
+      maxPixelRatio = STRAINED_PIXEL_RATIO;
+      resize();
+    };
+
     const tick = (time: number) => {
       const delta = Math.min(Math.max((time - lastTime) / 1000, 0), MAX_DELTA_SECONDS);
       lastTime = time;
       seconds += delta;
       paint(delta);
+      easeStrain(delta);
       request = requestAnimationFrame(tick);
     };
 
@@ -68,7 +82,7 @@ export const useScene = (createScene: () => Scene, onNote?: (text: string) => vo
 
     const resize = () => {
       const box = element.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
+      const ratio = Math.min(window.devicePixelRatio, maxPixelRatio);
       width = box.width;
       height = box.height;
       element.width = Math.round(width * ratio);

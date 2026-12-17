@@ -27,11 +27,11 @@ The three parts are one site, a Next.js app in `apps/docs`, held by [site/](site
 - [~] [for-agents/](for-agents/README.md) -> the pages an agent reads and acts on, as Markdown, and how a page hands its Markdown out
 - [~] [for-humans/](for-humans/README.md) -> the pages that explain the whole of Rusu through figures, one level at a time, and where the user designs it
 - [~] [thoughts-in-progress/](thoughts-in-progress/README.md) -> the pages on which the user designs a system that is in progress or only an idea
-- [x] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the three parts
+- [!] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the three parts
 
 # Cursor
 
-The pages for agents wait for a release and for the docs to go online, in [for-agents/](for-agents/README.md). Figures in [for-humans/](for-humans/README.md) and in [thoughts-in-progress/](thoughts-in-progress/README.md) wait for the user's review.
+A decision waits for the user in [site/QUESTIONS.md](site/QUESTIONS.md). The pages for agents wait for a release and for the docs to go online, in [for-agents/](for-agents/README.md). Figures in [for-humans/](for-humans/README.md) and in [thoughts-in-progress/](thoughts-in-progress/README.md) wait for the user's review.
 
 # Open threads
 

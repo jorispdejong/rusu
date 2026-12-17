@@ -8,13 +8,13 @@ A page that exists only as a design reaches nobody. A person needs a site to ope
 
 `apps/website` is a Next.js app with the App Router, the package `@rusu/website`. Every page is built ahead of time, since nothing on the site differs per reader. In development it listens on port 3000.
 
-The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of `@rusu/ui`, and holds nothing else. It compiles the packages of the workspace it imports.
+The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of `@rusu/ui`, and holds nothing else. It compiles the packages of the workspace it imports. Every image is a vector file or a file made at its final size, so the app switches off the image optimiser of Next.js. The security headers and the caching of pages are shared with the docs, as [utils.md](../workspace/utils.md) holds.
 
 ### The root layout
 
 The root layout sets the language to English, loads the fonts of `@rusu/ui` and renders the header above the page. Each page renders its own `main`. The body is at least as tall as the screen.
 
-The root layout also runs the theme script of `@rusu/ui` in the head, before the page paints.
+The root layout also runs the theme script and the watch for failed scripts of `@rusu/ui` in the head, before the page paints.
 
 ### The routes
 
@@ -30,7 +30,7 @@ A route file only sets its metadata and renders the component of its page. The c
 
 The page title of the home page is "Rusu | The project engine for agents". Every other page is titled with its own name, followed by "| Rusu".
 
-The summary of the site is the description of the home page and of the page not found. It says that Rusu keeps a project ready for agents, and that each agent comes in cold, does its part and leaves the project ready for the next. The install page has a description of its own, which says that Rusu is made for agents and that a person asks theirs to add it. The home page and the install page each name their own address as canonical.
+The summary of the site is the description of the home page and of the page not found. It says that Rusu keeps a project ready for agents, and that each agent comes in cold, does its part and leaves the project ready for the next. The install page has a description of its own, which says that Rusu is made for agents and that a person asks theirs to add it. The home page and the install page each name their own address as canonical. The page not found names none. The home page also states the name of the site, "Rusu", as structured data, which a search engine shows above a result.
 
 A shared link shows a preview of the page it leads to, with a title, a text, an address and a large picture of its own. A page added to the site gets all four.
 
@@ -40,7 +40,7 @@ A shared link shows a preview of the page it leads to, with a title, a text, an 
 
 Each picture is designed in Paper in the light theme, at 1200 by 630 pixels, and holds no button. The site serves it as a JPEG in sRGB at twice that size, kept under 500 kilobytes, because some chat apps leave out a heavier picture. A picture in the wider colour space of a Mac screen looks dull where its colour profile is dropped. It lies beside the route as `opengraph-image.jpg`, with the text that describes it in `opengraph-image.alt.txt`. A change to a headline or to the prompt changes the picture that shows it.
 
-The tab shows the mark of the [kit](../brand/logo/kit.md). The browser colours its bar in the ground colour of the theme the system prefers.
+The tab shows the mark of the [kit](../brand/logo/kit.md). `/favicon.ico` holds it for a reader that takes no vector file, and the icon of a phone's home screen is the apple icon of the kit. The browser colours its bar in the ground colour of the theme the system prefers.
 
 ## Steps
 

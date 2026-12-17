@@ -46,6 +46,7 @@ An address the site does not have shows a page that says so. It is the page both
 
 - [x] Design the home page and the install page in Paper with the brand.
 - [x] Design the header and the footer apart from the home page and the install page.
+- [!] Settle the contrast of the Copy button and whether a reader can pause the motion. Awaiting answer in QUESTIONS.md.
 - [ ] The user reviews the header, the footer and the theme switch.
 - [ ] The user reviews the home page and the install page, the hero and the closing section.
 

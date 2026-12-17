@@ -13,7 +13,7 @@ An agent rarely knows that the `.md` address exists, and a rendered page costs i
 - The request says it accepts `text/markdown`. A browser does not ask for it, so only a tool that prefers Markdown does.
 - The request comes from `curl` or `wget`, which an agent runs in a shell and which name no form they want.
 
-Every other request gets the rendered page, so a search engine and a preview of a shared link read the page a person sees. The Markdown answered at a plain address tells a cache, through `Vary`, that the answer depends on the request. An address with a file extension, such as `/sitemap.xml`, is never answered this way. The rewrites that lead to the route are held by [shell.md](../site/shell.md).
+Every other request gets the rendered page, so a search engine and a preview of a shared link read the page a person sees. The Markdown answered at a plain address tells a cache, through `Vary`, that the answer depends on the request. Next.js drops that word from a rendered page. So every answer also asks a cache to check with the site before each use, as [utils.md](../../workspace/utils.md) holds, and no cache hands the Markdown to a person. An address with a file extension, such as `/sitemap.xml`, is never answered this way. The rewrites that lead to the route are held by [shell.md](../site/shell.md).
 
 A page for agents also offers its Markdown through a control at the top right, beside the title. The control holds "Copy page" and "View as Markdown". "Copy page" copies the source to the clipboard, reads "Copied" for a moment and announces the change. A failed copy is logged and leaves the label as it was. "View as Markdown" opens the Markdown address in a new tab.
 

@@ -16,7 +16,7 @@ The root holds what runs over the whole repository as its own dev dependencies: 
 
 ### The tasks
 
-`turbo.json` names the tasks. The root has one script per task, and each runs the task in every package that has a script of that name.
+`turbo.json` names the tasks and the one environment variable the code reads, `NODE_ENV`. The root has one script per task, and each runs the task in every package that has a script of that name.
 
 - `check-types` runs after the `check-types` of the packages a package depends on.
 - `lint` and `test` do the same with their own task.

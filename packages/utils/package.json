@@ -5,7 +5,9 @@
   "exports": {
     "./site-links": "./src/site-links.ts",
     "./install": "./src/install.ts",
-    "./agent-requests": "./src/agent-requests.ts"
+    "./agent-requests": "./src/agent-requests.ts",
+    "./page-caching": "./src/page-caching.ts",
+    "./security-headers": "./src/security-headers.ts"
   },
   "scripts": {
     "check-types": "tsc -p .",
@@ -13,6 +15,7 @@
   },
   "devDependencies": {
     "@rusu/config": "workspace:*",
+    "@types/node": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:"
   }

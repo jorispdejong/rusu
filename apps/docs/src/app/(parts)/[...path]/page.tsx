@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getPage, getPages } from '@/content-tree/tree';
-import { addressMetadata } from '@/shell/address-metadata';
 import { PageFade } from '@/shell/page-fade';
+import { pageMetadata } from '@/shell/page-metadata';
 import { assertVisualRoutes } from '@/visual/bind-figures';
 import { picturedRoutes } from '@/visual/pages/for-humans/in-depth/pictures';
 import { visualRoutes } from '@/visual/registry';
@@ -27,9 +27,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: DocRouteProps): Promise<Metadata> {
   const { path } = await params;
   const page = getPage(path);
-  if (!page) return {};
-
-  return { title: page.title, ...addressMetadata(page.route) };
+  return page ? pageMetadata(page) : {};
 }
 
 export default async function DocRoute({ params }: DocRouteProps) {

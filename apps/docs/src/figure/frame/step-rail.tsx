@@ -119,7 +119,7 @@ export const StepRail = ({ steps }: StepRailProps) => {
                   className={cn(
                     'group/step relative grid h-8 cursor-pointer place-items-center overflow-clip rounded-full font-code text-[13px] transition-[width,background-color,color] duration-500 ease-settle',
                     isCurrent
-                      ? cn('bg-blue font-semibold text-white', fit.current)
+                      ? cn('bg-blue font-semibold text-white dark:text-ground', fit.current)
                       : cn('text-ink/55 hover:bg-ink/6 hover:text-ink', fit.step),
                   )}
                 >

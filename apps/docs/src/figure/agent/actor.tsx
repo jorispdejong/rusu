@@ -345,7 +345,7 @@ export const Actor = ({
       const state = sim.current;
       if (now - state.checkedAt > VISIBILITY_CHECK_MS) {
         state.checkedAt = now;
-        state.isShown = bodyRef.current?.ownerSVGElement?.checkVisibility() ?? false;
+        state.isShown = bodyRef.current?.ownerSVGElement?.checkVisibility?.() ?? true;
       }
       if (state.isShown) {
         advance(now, last === null ? 0 : Math.min(now - last, 50));

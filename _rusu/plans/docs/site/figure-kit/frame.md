@@ -24,7 +24,7 @@ The narrated line stands directly under the drawing, inside the stage, centred a
 
 A figure with steps has a step rail under its narrated line. The rail is a floating pill in the surface colour with a soft shadow. It holds Previous, a numbered button for each step, Next and Replay, on one row at every width. Where the numbered buttons do not fit, they become dots, and Replay keeps its name for a screen reader only.
 
-- The button of the target step widens and fills in blue, and is announced as the current step. During the story a lighter fill grows across it over the time of the step.
+- The button of the target step widens and fills in blue, with its number in white and in the ground colour in the dark theme, and is announced as the current step. During the story a lighter fill grows across it over the time of the step.
 - Choosing a step stops the story.
 - Next and Previous move one step and stop at either end. With no step chosen, Next goes to the first step and Previous to the last.
 - The arrow keys move the same way while the rail has focus. Home and End go to the first and the last step, and Escape returns to rest.

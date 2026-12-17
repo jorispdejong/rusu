@@ -26,7 +26,7 @@ For a reader who asked for reduced motion, the agents stand in place, nothing sh
 
 ### What an agent reads
 
-An agent gets a few lines of Markdown with status 404. They say that the address does not exist and name where to go on. The website names its own address and the pages for agents. The docs name their first page and the pages for agents, each at its Markdown address. Which requests count as those of an agent is the same for both sites. It is stated by [markdown.md](../docs/for-agents/markdown.md), and the list lives in `packages/utils`, as [utils.md](utils.md) holds. The answer asks search engines not to index it and asks caches not to keep it, so a page added later is found at once.
+An agent gets a few lines of Markdown with status 404. They say that the address does not exist and name where to go on. The website names its own address and the pages for agents. The docs name their first page and the pages for agents, each at its Markdown address. Which requests count as those of an agent is the same for both sites. It is stated by [markdown.md](../docs/for-agents/markdown.md), and the list lives in `packages/utils`, as [utils.md](utils.md) holds. The answer asks search engines not to index it and asks caches to check again before each use, so a page added later is found at once.
 
 The website answers this way after it has looked up its own pages, so its pages answer an agent as they answer a person. The docs answer it from the route that serves the Markdown of every page.
 

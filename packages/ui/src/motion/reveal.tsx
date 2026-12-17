@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
-const VISIBLE_SHARE = 0.2;
+const LINE_OF_SIGHT = '0px 0px -15% 0px';
 
 interface RevealProps {
   className?: string;
@@ -11,27 +11,38 @@ interface RevealProps {
 
 export const Reveal = ({ className, children }: RevealProps) => {
   const element = useRef<HTMLDivElement>(null);
-  const [isShown, setIsShown] = useState(false);
+  const [isWaiting, setIsWaiting] = useState(false);
+  const [isAway, setIsAway] = useState(false);
 
   useEffect(() => {
     const target = element.current;
     if (!target) return;
 
-    const observer = new IntersectionObserver(
+    const arrival = new IntersectionObserver(
       entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        setIsShown(true);
-        observer.disconnect();
+        const isBelow = entries.every(entry => !entry.isIntersecting && entry.boundingClientRect.top > 0);
+        setIsWaiting(isBelow);
+        if (!isBelow) arrival.disconnect();
       },
-      { threshold: VISIBLE_SHARE },
+      { rootMargin: LINE_OF_SIGHT },
     );
-    observer.observe(target);
+    const presence = new IntersectionObserver(entries => setIsAway(!entries.at(-1)?.isIntersecting));
+    arrival.observe(target);
+    presence.observe(target);
 
-    return () => observer.disconnect();
+    return () => {
+      arrival.disconnect();
+      presence.disconnect();
+    };
   }, []);
 
   return (
-    <div ref={element} data-reveal='' data-shown={isShown ? '' : undefined} className={className}>
+    <div
+      ref={element}
+      data-reveal={isWaiting ? 'waiting' : 'shown'}
+      data-away={isAway ? '' : undefined}
+      className={className}
+    >
       {children}
     </div>
   );

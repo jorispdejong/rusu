@@ -6,13 +6,17 @@ A reader who lands on one page of the docs has to see what else the docs hold an
 
 ## Approach
 
-The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of `@rusu/ui`. It compiles the packages of the workspace it imports. In development it listens on port 3001.
+The app takes its TypeScript, ESLint and PostCSS setup from `@rusu/config`. Its stylesheet imports Tailwind, the theme of `@rusu/ui` and the motion of `@rusu/ui`. It compiles the packages of the workspace it imports. The image optimiser of Next.js is off, since no page needs it. The security headers and the caching of pages are shared with the website, as [utils.md](../../workspace/utils.md) holds. In development it listens on port 3001.
 
 ### The layout
 
-The root layout sets the language to English, loads the fonts of `@rusu/ui`, runs the theme script of `@rusu/ui` in the head, and renders the header above the page. Every page but the [first](first-page.md) stands in a row beside the tree of pages. The row keeps one content edge of at most 1440 pixels. On a page of [For humans](../for-humans/README.md) or of [Thoughts in progress](../thoughts-in-progress/README.md) the tabs of its part stand between the header and the row, from the width `lg` up.
+The root layout sets the language to English, loads the fonts of `@rusu/ui`, runs the theme script and the watch for failed scripts of `@rusu/ui` in the head, and renders the header above the page. Every page but the [first](first-page.md) stands in a row beside the tree of pages. The row keeps one content edge of at most 1440 pixels. On a page of [For humans](../for-humans/README.md) or of [Thoughts in progress](../thoughts-in-progress/README.md) the tabs of its part stand between the header and the row, from the width `lg` up.
 
-The tab shows the mark of `@rusu/brand`, and the browser colours its bar in the ground colour of the theme the system prefers. A shared link reads the docs as a website named "Rusu Docs", shown as a summary card. Every page names its own address under `https://docs.rusu.app` both as canonical and as the address of a shared link.
+The tab shows the mark of `@rusu/brand`, with `/favicon.ico` for a reader that takes no vector file and the apple icon for the home screen of a phone, and the browser colours its bar in the ground colour of the theme the system prefers. The title of a page is its own name, the label of its part and "Rusu Docs", joined by pipes, such as "New project | For agents | Rusu Docs". Pages of two parts share a name, and the part tells their tabs apart. The top page of a part is titled with the label of the part alone, and the first page with "Rusu Docs". The description of a page is the start of its first paragraph, in whole sentences up to 200 characters. A page without a paragraph, and the first page, take the description of the site.
+
+A shared link reads the docs as a website named "Rusu Docs", with the title and the description of its page. Every page shares one picture, "Docs for agents and humans" beside the mark of Rusu. It is a JPEG in sRGB of 2400 by 1260 pixels, in the look of the [pictures of the website](../../website/app.md), and lies in `src/shell/share-picture.jpg`. The first page also states the name of the site as structured data, which a search engine shows above a result.
+
+Every page names its own address under `https://docs.rusu.app` both as canonical and as the address of a shared link.
 
 ### The header
 
@@ -57,6 +61,7 @@ The fade is a view transition of React, in `src/shell/page-fade.tsx`. It wraps t
 - `/robots.txt` allows every crawler, keeps it out of the internal path that serves the Markdown, the first page at `/raw` included, and names the sitemap.
 - `/sitemap.xml` lists every page of the tree under `https://docs.rusu.app`.
 - The address of a page with `.md` added, `/index.md` and `/llms.txt` are rewritten to the route of [markdown.md](../for-agents/markdown.md). So is the plain address of a page when an agent asks for it, as that plan states. This rewrite runs before the built pages are looked up.
+- The server keeps the answer to an address that names no page in memory only, through `isrFlushToDisk`. Written to disk, every mistyped address would leave a file behind for good.
 
 ## Steps
 
@@ -67,6 +72,7 @@ The fade is a view transition of React, in `src/shell/page-fade.tsx`. It wraps t
 - [x] Lead to Thoughts in progress from a link in the header that shows on hover and slides the sections to the centre while the part is open, and through its pages with a row of tabs.
 - [x] Fade the old page out and the new page in on every move between pages.
 - [x] Below the width `lg`, lead through every part from one menu in the header.
+- [!] Settle whether search engines show the pages of Thoughts in progress. Awaiting answer in QUESTIONS.md.
 
 ## Open threads
 

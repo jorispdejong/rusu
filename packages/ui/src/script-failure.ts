@@ -1,0 +1,1 @@
+export const SCRIPT_FAILURE_WATCH = `addEventListener('error',function(e){if(e.target instanceof HTMLScriptElement&&document.readyState!=='complete')document.documentElement.dataset.scripts='failed'},true)`;

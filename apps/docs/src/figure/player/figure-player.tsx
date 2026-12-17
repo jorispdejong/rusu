@@ -252,8 +252,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
           <ArrivalsContext value={arrivals.counts}>
             <div
               ref={root}
-              data-reveal=''
-              data-shown={isShown ? '' : undefined}
+              data-reveal={isShown ? 'shown' : 'waiting'}
               data-step={step ?? undefined}
               data-phase={shownPhase}
               data-paused={isPaused ? '' : undefined}
