@@ -37,7 +37,7 @@ A page answers three questions at all times: what the docs hold, where this page
 - The section of the current part has a soft pill behind it. Its text is never bold and reads the same whether its part is open or not.
 - The first page stands in no part. It has the header with no section marked, and no tree of pages, outline or previous and next.
 - The tree of pages stands beside the content, holds only the part of the current page, and marks the current page with the pill of the header. In For agents, the top page of the part is listed under its own title.
-- On a wide screen, For humans and Ideas each have a row of tabs below the header, one for the top page of the part and one for each of its sections. The tree of pages then holds only the open section, with the page of that section listed as its overview at the same level as the pages one level below it. The user asked for the tabs to behave like the subheader of their 7Scholar learn app, with the tabs centred, the underline of the open tab exactly as wide as its text, and a muted ground, and for their text to be slightly smaller than the small text of the header. The user chose short labels for the tabs, such as Usage for Using it, and chose to keep the titles and addresses of the pages as they are.
+- On a wide screen, For humans and Ideas each have a row of tabs below the header, one for the top page of the part, where it has one, and one for each of its sections. The tree of pages then holds only the open section, with the page of that section listed as its overview at the same level as the pages one level below it. The user asked for the tabs to behave like the subheader of their 7Scholar learn app, with the tabs centred, the underline of the open tab exactly as wide as its text, and a muted ground, and for their text to be slightly smaller than the small text of the header. The user chose short labels for the tabs, such as Usage for Using it, and chose to keep the titles and addresses of the pages as they are.
 - An outline of the page's sections follows the reader of a page for agents on a wide screen, and marks the section being read. A page for a person has no outline, so its figures span the main area.
 - A page names its parent above its title, as a link, when the parent stands in the same part.
 - Every page of a part ends with the previous and the next page in reading order. They stay inside their part, so they never lead from one part into another.
@@ -85,7 +85,7 @@ The docs speak plainly, to a reader who wants to act. A sentence states one fact
 
 ## The pages for a person
 
-For humans lives at `/for-humans` and Ideas at `/ideas`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
+For humans lives at `/for-humans` and the designs of Ideas under `/ideas`. Both are made of pages that show a person an idea through figures. Their bar is the website, which is high. A figure is meant to impress, and to feel alive the way the website does. Read [website-ui.md](website-ui.md) as well before you design one, with the `MEMORY.md` of [the website](../plans/website/MEMORY.md) and of [the docs](../plans/docs/MEMORY.md).
 
 ### The page
 

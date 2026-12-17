@@ -10,13 +10,12 @@ const LIBRARY = { title: 'Library', route: '/for-humans/library', children: [] }
 const FIELD_GUIDE = { title: 'For agents', route: '/for-agents', children: [] };
 const INSTALL = { title: 'Install', route: '/for-agents/install', children: [] };
 
-const IDEAS = { title: 'Ideas', route: '/ideas', children: [] };
 const ORCHESTRATION = { title: 'Orchestration', route: '/ideas/orchestration', children: [] };
 
 const OUTLINES: PartOutlines = {
   'for-agents': [FIELD_GUIDE, INSTALL],
   'for-humans': [OVERVIEW, USING, LIBRARY],
-  ideas: [IDEAS, ORCHESTRATION],
+  ideas: [ORCHESTRATION],
 };
 
 describe('openSectionOf', () => {

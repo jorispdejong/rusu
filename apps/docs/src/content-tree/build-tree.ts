@@ -25,7 +25,7 @@ function place(file: ContentFile): Placed {
 
   const slugs = located.map(name => name.replace(ORDER_PREFIX, ''));
   return {
-    sortKey: located.at(-1) ?? '',
+    sortKey: located.join('/'),
     page: {
       title: title[1].trim(),
       route: routeOf(slugs),
@@ -37,6 +37,14 @@ function place(file: ContentFile): Placed {
       children: [],
     },
   };
+}
+
+function parentOf(page: DocPage, root: DocPage, byRoute: Map<string, DocPage>): DocPage {
+  const folder = routeOf(page.slugs.slice(0, -1));
+  const parent = byRoute.get(folder);
+  if (parent) return parent;
+  if (page.part && folder === routeOfPart(page.part)) return root;
+  throw new Error(`The folder of ${page.route} holds an index.md`);
 }
 
 function readingOrder(page: DocPage): DocPage[] {
@@ -57,8 +65,7 @@ export function buildTree(files: ContentFile[]): DocTree {
   const ordered = placed.toSorted((a, b) => a.sortKey.localeCompare(b.sortKey, ORDER_LOCALE, { numeric: true }));
   for (const { page } of ordered) {
     if (page === root) continue;
-    const parent = byRoute.get(routeOf(page.slugs.slice(0, -1)));
-    if (!parent) throw new Error(`The folder of ${page.route} holds an index.md`);
+    const parent = parentOf(page, root, byRoute);
     if (!page.part) throw new Error(`Every page but the first stands in a part: ${page.route}`);
     page.parent = { title: parent.title, route: parent.route };
     parent.children.push(page);
@@ -73,7 +80,8 @@ export function outlineOf(page: DocPage): OutlineEntry {
 
 function partOutline(tree: DocTree, part: Part): OutlineEntry[] {
   const top = tree.byRoute.get(routeOfPart(part));
-  return top ? [{ title: top.title, route: top.route, children: [] }, ...top.children.map(outlineOf)] : [];
+  if (!top) return tree.root.children.filter(page => page.part === part).map(outlineOf);
+  return [{ title: top.title, route: top.route, children: [] }, ...top.children.map(outlineOf)];
 }
 
 export function outlinesOf(tree: DocTree): PartOutlines {

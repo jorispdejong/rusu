@@ -17,10 +17,6 @@ describe('tabLabelOf', () => {
     ]);
   });
 
-  test('names the top page of Ideas as its overview', () => {
-    expect(tabLabelOf({ title: 'Ideas', route: '/ideas' })).toBe('Overview');
-  });
-
   test('falls back to the title of a section without a short label', () => {
     expect(tabLabelOf({ title: 'Glossary', route: '/for-humans/glossary' })).toBe('Glossary');
   });

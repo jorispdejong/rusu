@@ -14,7 +14,7 @@ The docs at `docs.rusu.app` are split into three parts, one per purpose. A page 
 
 - **For agents** tells an agent, as text, all it needs to bring Rusu to a project for a person, up to where the project itself takes over. It starts at `/for-agents`.
 - **For humans** explains the whole of Rusu through figures, to the public and to the user. It starts at `/for-humans`.
-- **Ideas** is where the user designs through figures a system that is in progress or only an idea. It starts at `/ideas`. The header names it only by a link that is invisible until it is hovered or focused.
+- **Ideas** is where the user designs through figures a system that is in progress or only an idea. Its pages are under `/ideas`, and it starts at its first design. The header names it only by a link that is invisible until it is hovered or focused.
 
 The address `docs.rusu.app` itself asks whether its reader is an agent or a human and sends each to their part, as [first-page.md](site/first-page.md) holds.
 

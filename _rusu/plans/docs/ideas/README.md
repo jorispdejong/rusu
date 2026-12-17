@@ -6,7 +6,7 @@ The user designs a system by seeing it drawn. A system that is in progress or on
 
 ## Approach
 
-Ideas is at `/ideas`, from `apps/docs/content/90-ideas/`. Each design is a page of its own under it, or a folder of pages. The first page says what the part is and links to each design with a short line. This README holds that page, because it only leads to the pages below it.
+The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each design is a page of its own, or a folder of pages. The part has no top page, because the user wants no overview in it. So the part starts at its first design, and the address `/ideas` names no page.
 
 - **The part has no visible section in the header, and a link that shows on hover.** The user said "This will hide the page from the public well enough. We're not hiding the work-in-progress contents anyway. It's just not to clutter the docs public-facing website." Later the user said "I want to make it easier for me to go to that part of the docs without having to go to a specific path". So from the width `lg` up the header holds a link to Ideas that is invisible until it is hovered or focused, and shows while a page of the part is open. Its pages have a row of tabs, as the pages of For humans do. Both are held by [shell.md](../site/shell.md).
 - **A design uses the machinery of For humans.** Each page is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit/](../site/figure-kit/README.md) and live in `src/visual/pages/ideas/`, in the folder of the design.

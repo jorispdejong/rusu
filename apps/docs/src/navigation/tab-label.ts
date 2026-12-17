@@ -6,7 +6,6 @@ const SHORT_LABELS = new Map([
   ['/for-humans/maintaining-it', 'Maintenance'],
   ['/for-humans/a-session', 'Session'],
   ['/for-humans/library', 'Library'],
-  ['/ideas', 'Overview'],
 ]);
 
 export function tabLabelOf(section: PageRef): string {

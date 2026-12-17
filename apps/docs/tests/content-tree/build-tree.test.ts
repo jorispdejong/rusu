@@ -99,10 +99,10 @@ describe('buildTree', () => {
   test('refuses a page whose folder has no index', () => {
     const files = [
       { path: 'index.md', source: '# Home\n' },
-      { path: 'for-agents/init.md', source: '# Init\n' },
+      { path: 'for-agents/reference/init.md', source: '# Init\n' },
     ];
 
-    expect(() => buildTree(files)).toThrow('/for-agents/init');
+    expect(() => buildTree(files)).toThrow('/for-agents/reference/init');
   });
 
   test('refuses a page without a title for humans too', () => {
@@ -238,24 +238,36 @@ describe('the parts of the docs', () => {
     });
   });
 
-  test('puts the pages at /ideas and under it in their own part, outlined on their own', () => {
+  test('starts a part without a top page at the first page under its address', () => {
     const tree = buildTree([
-      ...PARTED_FILES,
-      { path: '90-ideas/index.md', source: '# Ideas\n' },
+      { path: '90-ideas/02-garden.md', source: '# Garden\n' },
       { path: '90-ideas/01-orchestration.md', source: '# Orchestration\n' },
+      { path: '90-ideas/01-orchestration/01-calendar.md', source: '# Calendar\n' },
+      ...PARTED_FILES,
     ]);
-    const top = tree.byRoute.get('/ideas');
-    if (!top) throw new Error('missing page');
+    const first = tree.byRoute.get('/ideas/orchestration');
+    if (!first) throw new Error('missing page');
 
-    expect(tree.byRoute.get('/ideas/orchestration')?.part).toBe('ideas');
-    expect(outlinesOf(tree)['ideas']).toEqual([
-      { title: 'Ideas', route: '/ideas', children: [] },
-      { title: 'Orchestration', route: '/ideas/orchestration', children: [] },
+    expect(first.part).toBe('ideas');
+    expect(first.parent).toEqual({ title: 'Home', route: '/' });
+    expect(tree.byRoute.has('/ideas')).toBe(false);
+    expect(outlinesOf(tree).ideas).toEqual([
+      {
+        title: 'Orchestration',
+        route: '/ideas/orchestration',
+        children: [{ title: 'Calendar', route: '/ideas/orchestration/calendar', children: [] }],
+      },
+      { title: 'Garden', route: '/ideas/garden', children: [] },
     ]);
-    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/ideas/orchestration']);
+    expect(routesOf(Object.values(neighboursOf(tree, first)))).toEqual([null, '/ideas/orchestration/calendar']);
+    expect(tree.pages.slice(-3).map(page => page.route)).toEqual([
+      '/ideas/orchestration',
+      '/ideas/orchestration/calendar',
+      '/ideas/garden',
+    ]);
   });
 
-  test('outlines no pages for humans while the docs hold no page at /for-humans', () => {
+  test('outlines no pages for humans while the docs hold no page for humans', () => {
     expect(outlinesOf(buildTree(FILES))['for-humans']).toEqual([]);
   });
 });
