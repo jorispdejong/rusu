@@ -18,9 +18,11 @@ The workflow builds the binary for Windows, macOS and Linux, each on x86-64 and 
 
 The tests run on one target per operating system before its build. A failing test or build stops the whole release.
 
-The check workflow runs the same tests on Windows, macOS and Linux at every push to `main`. It runs every test file even after one fails, so one run shows every failure. A version tag is pushed only on a commit whose check passed, because a number is spent the moment its tag is pushed.
+The check workflow runs at every push to `main` and on every pull request, where it checks the pull request merged into `main`. On Windows, macOS and Linux it runs `clippy`, with every warning an error, and the same tests. On Linux it also runs the type check, the lint, the tests and the build of the [workspace](../workspace/README.md). A failed check does not stop the ones after it, so one run shows every failure. No check is required for a push to `main`, because a required check would refuse every direct push.
 
-Each binary is packed alone into `rusu_<os>_<arch>.tar.gz`, with `darwin`, `linux` or `windows` as the system and `amd64` or `arm64` as the chip. The name carries no version, so the address of a file differs between releases only in the tag.
+The code of an outside contributor runs only after the user approves the run. Each action of another repository is named by its commit, because a tag can be moved to other code. A version tag is pushed only on a commit whose check passed, because a number is spent the moment its tag is pushed.
+
+Each binary is packed with `LICENSE` and `NOTICE` into `rusu_<os>_<arch>.tar.gz`, so whoever passes the archive on passes the terms on. The archive is named with `darwin`, `linux` or `windows` as the system and `amd64` or `arm64` as the chip. The name carries no version, so the address of a file differs between releases only in the tag.
 
 A `checksums.txt` lists the SHA-256 of every archive. The release is published on the tag with the archives and the checksums, and its notes are generated from the commits.
 

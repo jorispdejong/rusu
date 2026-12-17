@@ -46,8 +46,14 @@ fn release(version: &str, content: &str, checksum: Option<&str>) -> Folder {
     std::fs::create_dir_all(&tagged).unwrap();
     std::fs::write(tagged.join(binary_name()), content).unwrap();
     let archive = archive_name();
-    run(&tagged, "tar", &["-czf", &archive, binary_name()]);
-    std::fs::remove_file(tagged.join(binary_name())).unwrap();
+    let packed = [binary_name(), "LICENSE", "NOTICE"];
+    for name in &packed[1..] {
+        std::fs::write(tagged.join(name), "terms").unwrap();
+    }
+    run(&tagged, "tar", &[["-czf", &archive].as_slice(), &packed].concat());
+    for name in packed {
+        std::fs::remove_file(tagged.join(name)).unwrap();
+    }
     let real = rusu::sha256::hex(&std::fs::read(tagged.join(&archive)).unwrap());
     std::fs::write(tagged.join("checksums.txt"), format!("{}  {archive}\n", checksum.unwrap_or(&real))).unwrap();
     folder
