@@ -6,7 +6,7 @@ A status says where a project stands now and not how it got there. The user want
 
 ## Approach
 
-The design is the page at `/ideas/orchestration/the-surface/dashboard/ledger`, from `apps/docs/content/90-ideas/01-orchestration/02-the-surface/02-dashboard/01-ledger.md`. The page says of itself that nothing of it is built.
+The design is the page at `/ideas/orchestration/the-surface/dashboard/ledger`, from `apps/docs/content/90-ideas/01-orchestration/02-the-surface/03-dashboard/01-ledger.md`. The page says of itself that nothing of it is built.
 
 - **The ledger is append-only, with its entries per project.** The dashboard shows the newest entries by default, and the user can open the whole history. A scheduled agent writes the ledger.
 - **The ledger is written in intervals of 24 hours.** It keeps until when it was last checked, apart from its entries. A run starts there and handles each interval of 24 hours since then on its own. So a machine that slept for 3 days gets an entry for each of those days in which something happened.

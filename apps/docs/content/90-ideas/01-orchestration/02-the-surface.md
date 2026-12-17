@@ -2,7 +2,7 @@
 
 The surface is the one place where you see and answer everything. It runs on your own machine, and you reach it from your phone, wherever you are. This page is a design in progress, and nothing of it is built.
 
-[Your turn](/ideas/orchestration/the-surface/your-turn) holds what needs you. The [dashboard](/ideas/orchestration/the-surface/dashboard) shows how everything stands.
+The [briefing](/ideas/orchestration/the-surface/briefing) tells you what is coming. [Your turn](/ideas/orchestration/the-surface/your-turn) holds what needs you. The [dashboard](/ideas/orchestration/the-surface/dashboard) shows how everything stands.
 
 ## Your machine, within reach
 

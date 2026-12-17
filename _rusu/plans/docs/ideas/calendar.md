@@ -42,7 +42,7 @@ The figures of the page are these, in its order.
 
 ## Steps
 
-- [~] Design how agents use it, held by [how-agents-use-it.md](how-agents-use-it.md).
+- [x] Design how agents use it, held by [how-agents-use-it.md](how-agents-use-it.md).
 - [x] Draw the idea as a whole on the page.
 - [~] The user reviews the figures. The figure of one calendar is redrawn.
 - [x] Choose the database and where it runs.
@@ -55,5 +55,5 @@ The figures of the page are these, in its order.
 
 ## Open threads
 
-- Whether "picked up" is the right idea. The user is "not really sure" about it and keeps it as it is for now. It depends on what [your-turn.md](your-turn.md) is for. When warnings of an event are written fresh from the calendar, an event is never handed over, and only a reminder to act on is.
+- Whether "picked up" is the right idea. The user is "not really sure" about it and keeps it as it is for now. An event needs no handover, because [briefing.md](briefing.md) only reads the calendar. A reminder that became an item has an item that links to it, so that link says the same as the mark. Only work that an agent did itself would still need one.
 - Whether the calendar stands beside the surface or is one of its parts.

@@ -16,16 +16,17 @@ The surface is one place where everything that needs the user arrives, and from 
 
 The user wants it to be a full dashboard, "the single place through which I interact". It is the place where the user looks to see what orchestration has been up to.
 
-The surface answers two questions of the user.
+The surface answers three questions of the user.
 
+- **What should I know?** The briefing answers it, held by [briefing.md](briefing.md).
 - **What needs me?** Your turn answers it, held by [your-turn.md](your-turn.md).
 - **How does everything stand?** The dashboard answers it, held by [dashboard.md](dashboard.md). The history under it is held by [ledger.md](ledger.md).
 
 These hold for the design.
 
 - **A question of a project stays in that project,** because orchestration only reads a project.
-- **The surface is the communication channel between the user and orchestration.** It is not the memory of orchestration.
-- **Everything on it is an item or a board.** An item goes back and forth, such as a question, a request or a to-do. It is asynchronous, and it ends when it is settled. A board goes from orchestration to the user, such as a dashboard or a status update. It stays, and it is renewed on a schedule, such as daily, or on demand.
+- **The surface is the communication channel between the user and orchestration.** It is not the memory of orchestration. It keeps what was said on it, so the user can look back, and what came of it goes into the project.
+- **Everything on it is an item or a board.** An item goes back and forth, such as a question, a request or a to-do. It is asynchronous, and it ends when it is settled. A board goes from orchestration to the user, such as a briefing, a dashboard or a status update. It stays, and it is renewed on a schedule, such as daily, or on demand.
 - **It runs on the machine of the user,** as orchestration does, so it needs no deployment and no authentication.
 - **The user reaches it from a phone through Tailscale.** Tailscale joins the machine and the phone in one private network, and the surface has a fixed address in it. The surface is never on the public internet, so anyone outside the network reaches nothing.
 - **The phone shows the surface of the machine and holds nothing of its own.** An answer given on the phone goes into the project on the machine.

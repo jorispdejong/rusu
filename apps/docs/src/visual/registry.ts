@@ -33,6 +33,7 @@ import { DATA_MODEL_FIGURES } from './pages/ideas/orchestration/calendar/data-mo
 import { EXAMPLES_FIGURES } from './pages/ideas/orchestration/calendar/examples/figures';
 import { CALENDAR_FIGURES } from './pages/ideas/orchestration/calendar/figures';
 import { ORCHESTRATION_FIGURES } from './pages/ideas/orchestration/figures';
+import { BRIEFING_FIGURES } from './pages/ideas/orchestration/the-surface/briefing/figures';
 import { DASHBOARD_FIGURES } from './pages/ideas/orchestration/the-surface/dashboard/figures';
 import { LEDGER_FIGURES } from './pages/ideas/orchestration/the-surface/dashboard/ledger/figures';
 import { THE_SURFACE_FIGURES } from './pages/ideas/orchestration/the-surface/figures';
@@ -80,6 +81,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/ideas/orchestration/calendar/the-data-model': DATA_MODEL_FIGURES,
   '/ideas/orchestration/calendar/how-agents-use-it': CALENDAR_AGENTS_FIGURES,
   [THE_SURFACE]: THE_SURFACE_FIGURES,
+  [`${THE_SURFACE}/briefing`]: BRIEFING_FIGURES,
   [`${THE_SURFACE}/your-turn`]: YOUR_TURN_FIGURES,
   [`${THE_SURFACE}/dashboard`]: DASHBOARD_FIGURES,
   [`${THE_SURFACE}/dashboard/ledger`]: LEDGER_FIGURES,

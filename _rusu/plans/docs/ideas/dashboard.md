@@ -6,7 +6,7 @@ The user runs several projects and one-offs at once, and each is known only wher
 
 ## Approach
 
-The design is the page at `/ideas/orchestration/the-surface/dashboard`, from `apps/docs/content/90-ideas/01-orchestration/02-the-surface/02-dashboard.md`. The page says of itself that nothing of it is built.
+The design is the page at `/ideas/orchestration/the-surface/dashboard`, from `apps/docs/content/90-ideas/01-orchestration/02-the-surface/03-dashboard.md`. The page says of itself that nothing of it is built.
 
 - **Every project and every one-off has a short status.** It says where the project or the one-off stands now. The agent that writes the ledger renews the status of the projects.
 - **Under the status stand the newest entries of the ledger,** the newest on top.

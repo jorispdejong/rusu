@@ -51,7 +51,7 @@ The design is the page at `/ideas/orchestration/calendar/how-agents-use-it`, fro
 
 - [x] Settle the moments and who may do what.
 - [x] Bring the actions and the page in line with the data model.
-- [ ] The user reviews the page.
+- [x] The user reviews the page.
 
 ## Open threads
 

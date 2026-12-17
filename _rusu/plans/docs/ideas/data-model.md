@@ -78,7 +78,7 @@ The design is the page at `/ideas/orchestration/calendar/the-data-model`, from `
 - [x] The user reviews the structure.
 - [x] Work it out in full and run it on the examples.
 - [x] Build the page.
-- [ ] The user reviews the page.
+- [x] The user reviews the page.
 
 ## Open threads
 
