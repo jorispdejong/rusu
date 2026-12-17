@@ -4,11 +4,11 @@
 
 Much of what a user does happens at some time, once or again and again. The user called this "a core part of the orchestrator", which "requires some care, because it comes in so many different flavours". Something is done before a deadline or after a reminder. It repeats daily, weekly, monthly, yearly or in a combination, such as every day for 2 weeks every 6 months. Its dates can also be unknown beforehand. An event that happens once, at a moment in the future, is scheduled too.
 
-This plan holds the calendar in full. The user renamed it from "Scheduling" to "Calendar". It is a part of Orchestration, which is held by [orchestration.md](orchestration.md).
+This plan holds the calendar in full. The user renamed it from "Scheduling" to "Calendar". It is the first part of the surface, which is held by [the-surface.md](the-surface.md).
 
 ## Approach
 
-The design is the page at `/ideas/orchestration/calendar`, from `apps/docs/content/90-ideas/01-orchestration/01-calendar.md`. The page says of itself that nothing of it is built. The user wants the design visualized and not written as text, so its figures carry it and its prose is at most a line under a heading. The page shows the idea as a whole.
+The design is the page at `/ideas/orchestration/the-surface/calendar`, from `apps/docs/content/90-ideas/01-orchestration/01-the-surface/01-calendar.md`. The page says of itself that nothing of it is built. The user wants the design visualized and not written as text, so its figures carry it and its prose is at most a line under a heading. The page shows the idea as a whole.
 
 This holds for the design.
 
@@ -18,14 +18,14 @@ This holds for the design.
 - **There is one calendar for everything,** for the user and for every agent in every project and one-off. Agents and the user share the understanding that everything goes in it, so nobody keeps a list of their own.
 - **The calendar stands on the data model, which is kept in a database.** The database is Supabase, and it runs on the machine of the user "for now". So the calendar of the user stays on that machine, and nothing reads it while the machine sleeps. A database also makes changes go in one after another, as [how-agents-use-it.md](how-agents-use-it.md) asks.
 - **The calendar holds only reminders and events.** A reminder is a moment, and an event blocks time. Both come once or on a schedule.
-- **The calendar knows when, and nothing after that moment.** A reminder for the user that comes due becomes an item in [your-turn.md](your-turn.md), which holds it until it is done. Any other reminder is done by an agent, which puts it in Your turn when it cannot. The to-do itself and its details stand in its project or one-off.
-- **An item in Your turn takes over from the calendar.** The item links to the time of the entry it came from, so that time is no longer due and other agents see that the user has it. From then on the item stays in Your turn until the user has acted on it, and the calendar has nothing more to do with it. It is one step, so nothing can stop halfway.
+- **The calendar knows when, and nothing after that moment.** A reminder for the user that comes due becomes an action in [actions.md](actions.md), which holds it until it is done. Any other reminder is done by an agent, which puts it in Actions when it cannot, or in [Questions](questions.md) when it needs input. The to-do itself and its details stand in its project or one-off.
+- **An action or a question takes over from the calendar.** It links to the time of the entry it came from, so that time is no longer due and other agents see that the user has it. From then on it stays there until the user has acted on it, and the calendar has nothing more to do with it. It is one step, so nothing can stop halfway.
 - **An event for the user is never handed over.** The [briefing](briefing.md) reads it in the calendar and tells the user in time.
-- **Work that an agent did by itself is marked as done.** It makes no item, so the calendar has to hold it. The agent does the work first and marks it last, so work that stopped halfway is still due. The program that starts the agents gives each job to one agent at a time.
-- **Of an entry on a schedule, only the time that came due is handled.** The next time comes due by itself, also when the item of the last one is still open.
+- **Work that an agent did by itself is marked as done.** It makes no action, so the calendar has to hold it. The agent does the work first and marks it last, so work that stopped halfway is still due. The program that starts the agents gives each job to one agent at a time.
+- **Of an entry on a schedule, only the time that came due is handled.** The next time comes due by itself, also when the action of the last one is still open.
 - **An entry always arrives.** One that came due while the machine slept is still due when the machine wakes.
-- **What the user writes with "Done" is worked out by an agent.** "Thursday 14:00" becomes an event in the calendar, and the outcome goes into the project. The item leaves Your turn the moment the user presses "Done", because it is no longer the turn of the user. It comes back with a question when the agent cannot work it out.
-- **Everything is for an agent, unless only the user can do it.** The user said that the calendar "is not only for me, but also for my agents". An agent takes every entry and works it if it can, such as "Check database health after upgrade". A reminder that is for the user goes straight to Your turn, so no agent spends work on it.
+- **What the user writes with "Done" is worked out by an agent.** "Thursday 14:00" becomes an event in the calendar, and the outcome goes into the project. The action leaves the list the moment the user presses "Done", because it is no longer the turn of the user. It comes back with a question when the agent cannot work it out.
+- **Everything is for an agent, unless only the user can do it.** The user said that the calendar "is not only for me, but also for my agents". An agent takes every entry and works it if it can, such as "Check database health after upgrade". A reminder that is for the user goes straight to Actions, so no agent spends work on it.
 - **The user sees and changes it on the surface.** The surface shows the same calendar, and what the user changes goes into it. The surface is held by [the-surface.md](the-surface.md).
 - **Separate agents remind the user.** They run at set times, such as every morning or every few hours, read the calendar and bring what matters to the surface. The surface does not bring a due to-do to the user by itself.
 - **A to-do that is due stands in the part of the surface that says what needs the user.** An example is "book dentist appointment". The user said "That is notification enough".
@@ -38,7 +38,7 @@ This holds for the design.
 The figures of the page are these, in its order.
 
 - **One calendar.** The calendar is first the data model in a database, and then the same data as the year 2027. March opens up into a month, and the week of 8 to 14 March opens up out of that. A row at the top keeps the way that was taken. In the week stands a reminder that comes once, then one that comes every day and is for an agent, and then two events. A reminder is a dot at one moment, in ink for the user and in coral for an agent. An event is a block that fills its time.
-- **From reminder to done.** The reminder to book the dentist comes due on Tuesday. An agent puts it in Your turn, so another agent finds nothing due. The user presses "Done" and writes "Thu 14:00". An agent puts the appointment in the calendar as an event, and nothing needs the user any more.
+- **From reminder to done.** The reminder to book the dentist comes due on Tuesday. An agent puts it in Actions, so another agent finds nothing due. The user presses "Done" and writes "Thu 14:00". An agent puts the appointment in the calendar as an event, and nothing needs the user any more.
 
 ## Steps
 
@@ -55,4 +55,4 @@ The figures of the page are these, in its order.
 
 ## Open threads
 
-- Whether the calendar stands beside the surface or is one of its parts.
+No open threads yet.

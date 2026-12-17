@@ -18,21 +18,19 @@ The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each 
 
 - [~] [orchestration.md](orchestration.md) -> Orchestration, one layer on top of several projects, through which the user reaches all of them
 - [~] [the-surface.md](the-surface.md) -> the surface, the part of Orchestration through which it and the user reach each other
-- [x] [briefing.md](briefing.md) -> the part of the surface that tells the user what is coming, written anew from the calendar and Your turn
-- [~] [your-turn.md](your-turn.md) -> the list of the surface with everything that needs the user
-- [~] [dashboard.md](dashboard.md) -> the part of the surface that shows how every project and one-off stands
-- [~] [ledger.md](ledger.md) -> the history behind the dashboard, with what happened in each project day by day
 - [~] [calendar.md](calendar.md) -> the one calendar of Orchestration, for everything that happens at some time, which agents and the user share
 - [x] [problem.md](problem.md) -> the problem the calendar solves: what the calendar is for and everything it has to capture
 - [x] [examples.md](examples.md) -> everything a user may say to the calendar, broken down into reminders and events
 - [x] [data-model.md](data-model.md) -> the data model of the calendar, the one structure the surface and the agents read
 - [x] [how-agents-use-it.md](how-agents-use-it.md) -> how agents use the calendar: the moments they need it, what they can do and what they ask the user first
+- [x] [briefing.md](briefing.md) -> the part of the surface that tells the user what is coming, written anew from the calendar, the actions and the questions
+- [~] [actions.md](actions.md) -> the part of the surface with everything only the user can or should do
+- [~] [questions.md](questions.md) -> the part of the surface with everything agents need to hear from the user
+- [~] [ledger.md](ledger.md) -> the part of the surface that says what happened in each project day by day
 
 # Cursor
 
-The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
-
-The item on the page of [your-turn.md](your-turn.md) waits for the user's review.
+The pages of [actions.md](actions.md) and [questions.md](questions.md), and the figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md) and [ledger.md](ledger.md), wait for the user's review.
 
 # Open threads
 

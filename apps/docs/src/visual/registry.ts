@@ -28,16 +28,16 @@ import { PLAN_FOLDERS_FIGURES } from './pages/for-humans/what-a-project-holds/pl
 import { CONVENTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/conventions/figures';
 import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/figures';
 import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/user-instructions/figures';
-import { CALENDAR_AGENTS_FIGURES } from './pages/ideas/orchestration/calendar/agents/figures';
-import { DATA_MODEL_FIGURES } from './pages/ideas/orchestration/calendar/data-model/figures';
-import { EXAMPLES_FIGURES } from './pages/ideas/orchestration/calendar/examples/figures';
-import { CALENDAR_FIGURES } from './pages/ideas/orchestration/calendar/figures';
 import { ORCHESTRATION_FIGURES } from './pages/ideas/orchestration/figures';
+import { ACTIONS_FIGURES } from './pages/ideas/orchestration/the-surface/actions/figures';
 import { BRIEFING_FIGURES } from './pages/ideas/orchestration/the-surface/briefing/figures';
-import { DASHBOARD_FIGURES } from './pages/ideas/orchestration/the-surface/dashboard/figures';
-import { LEDGER_FIGURES } from './pages/ideas/orchestration/the-surface/dashboard/ledger/figures';
+import { CALENDAR_AGENTS_FIGURES } from './pages/ideas/orchestration/the-surface/calendar/agents/figures';
+import { DATA_MODEL_FIGURES } from './pages/ideas/orchestration/the-surface/calendar/data-model/figures';
+import { EXAMPLES_FIGURES } from './pages/ideas/orchestration/the-surface/calendar/examples/figures';
+import { CALENDAR_FIGURES } from './pages/ideas/orchestration/the-surface/calendar/figures';
 import { THE_SURFACE_FIGURES } from './pages/ideas/orchestration/the-surface/figures';
-import { YOUR_TURN_FIGURES } from './pages/ideas/orchestration/the-surface/your-turn/figures';
+import { LEDGER_FIGURES } from './pages/ideas/orchestration/the-surface/ledger/figures';
+import { SURFACE_QUESTIONS_FIGURES } from './pages/ideas/orchestration/the-surface/questions/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -76,15 +76,15 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${ADD_TO_PROJECT}/existing-project`]: EXISTING_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/upgrade`]: UPGRADE_PAGE_FIGURES,
   '/ideas/orchestration': ORCHESTRATION_FIGURES,
-  '/ideas/orchestration/calendar': CALENDAR_FIGURES,
-  '/ideas/orchestration/calendar/examples': EXAMPLES_FIGURES,
-  '/ideas/orchestration/calendar/the-data-model': DATA_MODEL_FIGURES,
-  '/ideas/orchestration/calendar/how-agents-use-it': CALENDAR_AGENTS_FIGURES,
   [THE_SURFACE]: THE_SURFACE_FIGURES,
+  [`${THE_SURFACE}/calendar`]: CALENDAR_FIGURES,
+  [`${THE_SURFACE}/calendar/examples`]: EXAMPLES_FIGURES,
+  [`${THE_SURFACE}/calendar/the-data-model`]: DATA_MODEL_FIGURES,
+  [`${THE_SURFACE}/calendar/how-agents-use-it`]: CALENDAR_AGENTS_FIGURES,
   [`${THE_SURFACE}/briefing`]: BRIEFING_FIGURES,
-  [`${THE_SURFACE}/your-turn`]: YOUR_TURN_FIGURES,
-  [`${THE_SURFACE}/dashboard`]: DASHBOARD_FIGURES,
-  [`${THE_SURFACE}/dashboard/ledger`]: LEDGER_FIGURES,
+  [`${THE_SURFACE}/actions`]: ACTIONS_FIGURES,
+  [`${THE_SURFACE}/questions`]: SURFACE_QUESTIONS_FIGURES,
+  [`${THE_SURFACE}/ledger`]: LEDGER_FIGURES,
 };
 
 export function figuresOf(route: string): PageFigures | null {

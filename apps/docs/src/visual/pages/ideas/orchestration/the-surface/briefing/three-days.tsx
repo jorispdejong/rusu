@@ -6,16 +6,16 @@ import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/calendar/data-model/card';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/calendar/lane-layout';
+import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
+import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 const LABEL =
-  'It tells, and Your turn asks. On Friday 5 March the briefing says that you have the dentist in a week and that the birthday of Sam is on Tuesday. Your turn holds two items: book the movers before 12 March, and renew the passport before 1 May. On Thursday 11 March there is a new briefing. It says that the dentist is tomorrow, and that the movers have to be booked by tomorrow. You press Done on the movers. On Friday 12 March the briefing says that the dentist is today, and that the movers come in 10 days. Your turn holds only the passport.';
+  'A briefing tells, an action stays. On Friday 5 March the briefing says that you have the dentist in a week and that the birthday of Sam is on Tuesday. Actions holds two: book the movers before 12 March, and renew the passport before 1 May. On Thursday 11 March there is a new briefing. It says that the dentist is tomorrow, and that the movers have to be booked by tomorrow. You press Done on the movers. On Friday 12 March the briefing says that the dentist is today, and that the movers come in 10 days. Actions holds only the passport.';
 
 const SUMMARY = 'a briefing ends by itself, and an item ends when you act';
 
 const STEPS: FigureStep[] = [
-  { text: 'the briefing looks ahead, and Your turn holds what you must do' },
+  { text: 'the briefing looks ahead, and Actions holds what you must do' },
   { text: 'a new briefing replaces the old one, and the items stay' },
   { text: 'you book the movers and press Done' },
   { text: 'that item is gone, and the briefing moved on by itself' },
@@ -117,13 +117,13 @@ const Items = ({ box }: { box: Box }) => {
   );
 };
 
-const drawingOf = (briefing: Box, yourTurn: Box, pools: PoolSpot[]) => (
+const drawingOf = (briefing: Box, actions: Box, pools: PoolSpot[]) => (
   <>
     <Pools pools={pools} />
     <Card box={briefing} name='Briefing' steps={[FIRST_STEP]} />
     <BriefingLines box={briefing} />
-    <Card box={yourTurn} name='Your turn' note='stays until you act' steps={[FIRST_STEP]} />
-    <Items box={yourTurn} />
+    <Card box={actions} name='Actions' note='stays until you act' steps={[FIRST_STEP]} />
+    <Items box={actions} />
   </>
 );
 

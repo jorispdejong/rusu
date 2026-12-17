@@ -2,13 +2,17 @@ import { type Bend, Flow } from '@/figure/drawings/flow';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import { Card } from '@/visual/pages/ideas/orchestration/calendar/data-model/card';
-import { type Field, Fields, fieldsHigh } from '@/visual/pages/ideas/orchestration/calendar/data-model/fields';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/calendar/lane-layout';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
+import { Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
+import {
+  type Field,
+  Fields,
+  fieldsHigh,
+} from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/fields';
+import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 const LABEL =
-  'What is stored. One database holds the calendar, the briefings and the items of Your turn. A line of a briefing holds when it was written, what it says and what it is about, which is an entry in the calendar or an item. An item holds its name, its project, the entry it came from if there is one, its deadline if it has one, and when it ended. Both link to one time of an entry in the calendar.';
+  'What is stored. One database holds the calendar, the briefings and your actions and questions. A line of a briefing holds when it was written, what it says and what it is about, which is an entry in the calendar, an action or a question. An action or a question holds its name, its project, the entry it came from if there is one, its deadline if it has one, and when it ended. Both link to one time of an entry in the calendar.';
 
 const SUMMARY = 'a briefing and an item both link back to the calendar';
 
@@ -25,7 +29,7 @@ const ITEM_STEP = 3;
 const LINE: Field[] = [
   { name: 'written', value: 'at what moment' },
   { name: 'says', value: 'dentist tomorrow' },
-  { name: 'about', value: 'an entry or an item' },
+  { name: 'about', value: 'an entry or an action' },
 ];
 
 const CALENDAR: Field[] = [
@@ -59,7 +63,7 @@ const drawingOf = ({ line, calendar, item, lineLink, itemLink }: Places, pools: 
       <Fields box={line} fields={LINE} drop={DROP} inset={INSET} />
     </Card>
     <Flow {...lineLink} owner='engine' steps={[LINE_STEP]} delay={700} />
-    <Card box={item} name='Your turn' note='one item' steps={[ITEM_STEP]}>
+    <Card box={item} name='Actions and questions' note='one of them' steps={[ITEM_STEP]}>
       <Fields box={item} fields={ITEM} drop={DROP} inset={INSET} />
     </Card>
     <Flow {...itemLink} owner='engine' steps={[ITEM_STEP]} delay={900} />

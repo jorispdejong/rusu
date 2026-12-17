@@ -61,7 +61,7 @@ The last two columns need nothing of their own.
 
 The set is everything that depends on time. The calendar holds a part of it, as [calendar.md](calendar.md) says.
 
-- **A to-do, for the user or for an agent, stands in the calendar as a reminder.** Whether it is done, missed or late is known where it goes when the reminder comes due. So a missed rent is an item that is still open, and the calendar does not know it.
+- **A to-do, for the user or for an agent, stands in the calendar as a reminder.** Whether it is done, missed or late is known where it goes when the reminder comes due. So a missed rent is an action that is still open, and the calendar does not know it.
 - **What takes time, and what is to know, stands in the calendar as an event.** Something to know blocks no time.
 - **What has to come back some time after it was done gets a new reminder then.** An agent sets it when it works out what the user wrote with "Done", such as the next haircut in 6 weeks.
 

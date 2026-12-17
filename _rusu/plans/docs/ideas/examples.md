@@ -13,7 +13,7 @@ A user says what they want in their own words, and the calendar knows only remin
 | What the user says | What stands in the calendar |
 |---|---|
 | Remind me to book the dentist on Tuesday | reminder for the user, Tuesday |
-| Renew the passport, by 1 May | reminder for the user, 10 April, "renew the passport, by 1 May". Its item in Your turn gets the deadline 1 May |
+| Renew the passport, by 1 May | reminder for the user, 10 April, "renew the passport, by 1 May". Its action gets the deadline 1 May |
 | Dentist on Thursday from 14:00 to 15:00 | event for the user |
 | And remind me the day before | a second entry: reminder for the user, Wednesday |
 | I will do my taxes on Saturday morning | event for the user, Saturday 10:00 to 12:00 |
@@ -28,7 +28,7 @@ A user says what they want in their own words, and the calendar knows only remin
 | What the user says | What stands in the calendar |
 |---|---|
 | Pay the rent on the 1st | reminder for the user, every month on day 1 |
-| Put the bins out every other Tuesday | reminder for the user, every 2 weeks on Tuesday. Each item in Your turn gets that Tuesday as its deadline |
+| Put the bins out every other Tuesday | reminder for the user, every 2 weeks on Tuesday. Each action gets that Tuesday as its deadline |
 | Report on the last Friday of the month | reminder for the user, every month on the last Friday |
 | Antibiotics at 8:00 and 20:00, for 7 days | reminder for the user, every day at both times, with a last day |
 | Yoga on Monday from 19:00 to 20:00 | event for the user, every week |
@@ -47,7 +47,7 @@ A user says what they want in their own words, and the calendar knows only remin
 | Check the database after the upgrade | whoever does the upgrade puts in a reminder for an agent, the next day |
 | Return the keys a week after the move | reminder for the user, a week after the date of the move |
 | The bins, from the list the city sends in January | reminder for an agent in January to find the list. The agent then puts in the dates |
-| Tell me when the tickets are for sale | reminder for an agent, every day. When they are for sale, the agent puts it in Your turn and ends its own reminder |
+| Tell me when the tickets are for sale | reminder for an agent, every day. When they are for sale, the agent puts it in Actions and ends its own reminder |
 
 ### When something changes
 
@@ -57,7 +57,7 @@ A user says what they want in their own words, and the calendar knows only remin
 | No yoga this Monday | that one time is cancelled |
 | From June the rent is due on the 5th | the old reminder ends in May, and a new one starts on 5 June |
 | No gym in July | the old reminder ends in June, and a new one starts in August |
-| Not now, remind me on Friday | a new reminder on Friday, and the item leaves Your turn |
+| Not now, remind me on Friday | a new reminder on Friday, and the action leaves the list |
 | Stop reminding me of this | the reminder ends |
 
 ### What the list shows
@@ -68,7 +68,7 @@ A user says what they want in their own words, and the calendar knows only remin
 
 ### The page
 
-The design is the page at `/ideas/orchestration/calendar/examples`, from `apps/docs/content/90-ideas/01-orchestration/01-calendar/01-examples.md`. It is the first page under Calendar. It has one figure for each table above, with a choice of its examples.
+The design is the page at `/ideas/orchestration/the-surface/calendar/examples`, from `apps/docs/content/90-ideas/01-orchestration/01-the-surface/01-calendar/01-examples.md`. It is the first page under Calendar. It has one figure for each table above, with a choice of its examples.
 
 In every figure the sentence of the user stands on the left, and the entries it becomes stand on the right. The user or an agent on a card says who the entry is for, and a card without either is an event that blocks nothing. A line in coral between two cards says that an agent makes the second out of the first. A dashed card is something that is not in the calendar, or no longer.
 

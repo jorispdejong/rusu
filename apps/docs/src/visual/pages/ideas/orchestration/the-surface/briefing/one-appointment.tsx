@@ -5,9 +5,9 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { FADE, at } from '@/figure/look/motion';
 import { Part } from '@/figure/player/part';
-import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/calendar/data-model/card';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/calendar/lane-layout';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
+import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
+import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 const LABEL =
   'Linked to your calendar. The dentist stands in the calendar once, on Friday 12 March from 14:00 to 15:00. Three briefings speak of it: a week before, the day before and on the day itself. Each of them links to that one entry, and all three are kept.';
