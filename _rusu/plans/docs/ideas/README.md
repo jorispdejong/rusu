@@ -22,7 +22,7 @@ Ideas is at `/ideas`, from `apps/docs/content/90-ideas/`. Each design is a page 
 - [~] [dashboard.md](dashboard.md) -> the part of the surface that shows how every project and one-off stands
 - [~] [ledger.md](ledger.md) -> the history behind the dashboard, with what happened in each project day by day
 - [~] [calendar.md](calendar.md) -> the one calendar of Orchestration, for everything that happens at some time, which agents and the user share
-- [~] [problem.md](problem.md) -> the problem the calendar solves: what the calendar is for and everything it has to capture
+- [x] [problem.md](problem.md) -> the problem the calendar solves: what the calendar is for and everything it has to capture
 - [x] [intuition.md](intuition.md) -> the forms of what the calendar holds, such as by the calendar or since last time
 - [~] [data-model.md](data-model.md) -> the data model of the calendar, the one structure the surface and the agents read
 - [~] [how-agents-use-it.md](how-agents-use-it.md) -> how agents use the calendar: the moments they need it, what they can do and what they ask the user first
@@ -31,7 +31,7 @@ Ideas is at `/ideas`, from `apps/docs/content/90-ideas/`. Each design is a page 
 
 The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
 
-The figure from reminder to done in [calendar.md](calendar.md) waits for the user's review. The set in [problem.md](problem.md) waits for the user's check. A lean data model follows from it and replaces the one in [data-model.md](data-model.md), which is not built.
+The lean model in [data-model.md](data-model.md) waits for the user's review. Then [how-agents-use-it.md](how-agents-use-it.md) is brought in line with it.
 
 # Open threads
 

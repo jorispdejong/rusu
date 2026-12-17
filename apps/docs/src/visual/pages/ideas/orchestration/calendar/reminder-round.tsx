@@ -15,9 +15,9 @@ import { Dot, OpenDot } from './lane';
 import { type Box, TALL_WIDTH, WIDE_WIDTH } from './lane-layout';
 
 const LABEL =
-  'From reminder to done. On Tuesday at 10:00 the reminder to book the dentist comes due. An agent puts it in Your turn, and in the same moment the calendar marks the reminder as handed over. Another agent looks in the calendar and finds nothing to pick up. In Your turn the item stays until you have booked. You press Done and write Thursday 14:00. An agent takes that and puts the appointment in the calendar, on Thursday from 14:00 to 15:00. The item is gone from Your turn.';
+  'From reminder to done. On Tuesday at 10:00 the reminder to book the dentist comes due. An agent puts it in Your turn, and in the same moment the calendar marks the reminder as picked up. Another agent looks in the calendar and finds nothing to pick up. In Your turn the item stays until you have booked. You press Done and write Thursday 14:00. An agent takes that and puts the appointment in the calendar, on Thursday from 14:00 to 15:00. The item is gone from Your turn.';
 
-const SUMMARY = 'a reminder is handed over once, and Your turn knows whether it is done';
+const SUMMARY = 'a reminder is picked up once, and Your turn knows whether it is done';
 
 const STEPS: FigureStep[] = [
   { text: 'a reminder comes due' },
@@ -80,7 +80,7 @@ const CalendarRows = ({ box }: { box: Box }) => {
       <Part steps={[HAND_STEP]}>
         <OpenDot {...mark} delay={500} />
         <FigureText x={textX} y={box.y + ROWS_DROP + NOTE_DROP} kind='note' delay={500}>
-          handed over
+          picked up
         </FigureText>
       </Part>
       <Part steps={[BACK_STEP]}>

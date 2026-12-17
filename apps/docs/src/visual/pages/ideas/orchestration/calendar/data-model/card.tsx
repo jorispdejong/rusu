@@ -52,22 +52,3 @@ export const Card = ({ box, name, note, steps, delay = 0, isDerived = false, chi
     </Part>
   );
 };
-
-interface ChipProps {
-  box: Box;
-  name: string;
-  note: string;
-  delay?: number;
-}
-
-export const Chip = ({ box, name, note, delay = 0 }: ChipProps) => (
-  <g>
-    <rect {...box} rx='14' className={cn('fill-blue/10', FADE)} style={at(delay)} />
-    <FigureText x={box.x + 14} y={box.y + 23} delay={delay}>
-      {name}
-    </FigureText>
-    <FigureText x={box.x + 14} y={box.y + 43} kind='note' delay={delay}>
-      {note}
-    </FigureText>
-  </g>
-);

@@ -8,8 +8,4 @@ A reminder is a moment, and an event blocks time. Your agents and you work in th
 
 ## From reminder to done
 
-The calendar hands a reminder over once. Your turn holds it until it is done.
-
-## Who reminds you
-
-Separate agents read the calendar at set times, and bring what matters to the surface.
+A reminder is picked up once. Your turn holds it until it is done.

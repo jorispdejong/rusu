@@ -2,24 +2,14 @@
 
 What the calendar is made of. This page is a design in progress, and nothing of it is built.
 
-## Two things are stored
+## One entry
 
-You write the rule, and you tell what happened. The next date always follows from those two.
-
-## A to-do or an event
-
-An event has a length. A to-do has none.
+A reminder is a moment. An event has an end too, and both can repeat.
 
 ## Who it is for
 
-## Three building blocks
+## One time of it
 
-## A rule grows part by part
-
-## Before a deadline
-
-Planning a day never moves the deadline.
+An entry gives every time by itself. Only a time on which something happened is written down.
 
 ## The whole model
-
-## What hooks onto it

@@ -11,12 +11,12 @@ import { straight } from '@/visual/pages/ideas/orchestration/parts';
 import { Card } from './card';
 
 const LABEL =
-  'Who it is for. Every item in the calendar says who it is for. Book the dentist is for you, so it goes to the part of the surface that needs you. Check the database after the upgrade is for your agents, and one of them picks it up. The birthday of Sam is for nobody. It is only good to know, and it takes up no time.';
+  'Who it is for. Every item in the calendar says who it is for. Book the dentist is for you, so it goes to Your turn on the surface. Check the database after the upgrade is for your agents, and one of them picks it up. The birthday of Sam is for nobody. It is only good to know, and it takes up no time.';
 
 const SUMMARY = 'what is for you comes to you, and what is for agents is picked up by one';
 
 const STEPS: FigureStep[] = [
-  { text: 'what is for you comes to the part that needs you' },
+  { text: 'what is for you comes to Your turn' },
   { text: 'what is for your agents is picked up by one of them' },
   { text: 'what is for nobody is only good to know' },
 ];
@@ -24,7 +24,7 @@ const STEPS: FigureStep[] = [
 type Item = { name: string; note: string; goes: string; then: string; owner: Owner };
 
 const ITEMS: Item[] = [
-  { name: 'Book the dentist', note: 'for you', goes: 'Needs you', then: 'until you tick it off', owner: 'user' },
+  { name: 'Book the dentist', note: 'for you', goes: 'Your turn', then: 'until you press Done', owner: 'user' },
   {
     name: 'Check the database',
     note: 'for your agents',

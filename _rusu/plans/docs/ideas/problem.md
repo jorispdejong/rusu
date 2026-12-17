@@ -69,7 +69,7 @@ The set is everything that depends on time. The calendar holds a part of it, as 
 
 - [x] Define what the calendar is for.
 - [x] Fill in the set.
-- [ ] The user checks the set.
+- [x] The user checks the set.
 
 ## Open threads
 
