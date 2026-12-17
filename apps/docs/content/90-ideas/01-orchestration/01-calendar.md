@@ -8,4 +8,4 @@ A reminder is a moment, and an event blocks time. Your agents and you work in th
 
 ## From reminder to done
 
-A reminder is picked up once. Your turn holds it until it is done.
+Picked up means that Your turn has it now. There it stays until you have acted on it.

@@ -19,8 +19,8 @@ const SUMMARY = 'with an end or without, and for you or not';
 const STEPS: FigureStep[] = [
   { text: 'an agent does a reminder, if it can' },
   { text: 'a reminder for you goes straight to Your turn' },
-  { text: 'an event is good to know' },
-  { text: 'an event for you also blocks your time' },
+  { text: 'an event blocks nothing' },
+  { text: 'unless it is for you, and then it blocks your time' },
 ];
 
 const NONE = 'none';

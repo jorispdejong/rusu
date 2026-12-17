@@ -13,7 +13,7 @@ Your turn is one list with every item on which it is the turn of the user, from 
 - **An item is a representation of what happens inside orchestration.** It is handled inside the app, in `surface/`. The user expects items to get a data model, stand in a database and be managed through an MCP server or something like it.
 - **An item asks the user to decide, to do or to look.** A decision is a question with a recommended answer. Something to do is what only the user can do. Something to look at is a design, research or finished work.
 - **An item names the project or the one-off it comes from.**
-- **An item can come from a reminder in the calendar.** It then stays here until it is done, as [calendar.md](calendar.md) says.
+- **An item can come from a reminder or an event in the calendar.** It then stays here until the user has acted on it, as [calendar.md](calendar.md) says.
 - **An item can have a deadline.** It is optional. The calendar has no field for it: an agent reads it from the reminder, such as "by 1 May", and puts it on the item. Of a reminder that repeats, each item gets its own.
 - **An item stays after its deadline.** Nothing removes it on its own. What stands in Your turn is the responsibility of the user, and so is a deadline that is missed.
 - **The user presses "Done" and can write what came of it,** such as the time of an appointment. The item is then no longer the turn of the user, and an agent works out what was written.
@@ -37,4 +37,4 @@ These are the figures, in the order of the page.
 - What the user can do with an item beside answering it, such as postponing it, asking for more, handing it back or dropping it.
 - Whether finished work asks for the approval of the user only when the user wanted to see it or it cannot be undone, and otherwise only stands in the ledger.
 - In which order the items stand.
-- How a section for reminders and nothing else works. The user expects one, because a reminder "should be simply acknowledged rather than fully acted upon". Its details are left for later.
+- How a section for reminders and nothing else works. The user expects one, because a reminder "should be simply acknowledged rather than fully acted upon". Events from the calendar may belong there too, because they also ask only to be acknowledged. Its details are left for later.

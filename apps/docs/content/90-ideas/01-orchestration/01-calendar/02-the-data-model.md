@@ -8,7 +8,7 @@ A reminder is a moment. An event has an end too.
 
 ## Who it is for
 
-An agent picks up every reminder, and passes on what it cannot do.
+An agent picks up everything, and passes on what it cannot do.
 
 ## How it repeats
 

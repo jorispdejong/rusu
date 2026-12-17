@@ -6,14 +6,14 @@ import { type Field, Fields, fieldsHigh } from '@/visual/pages/ideas/orchestrati
 import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/calendar/lane-layout';
 
 const LABEL =
-  'Three actions. An agent can ask, plan and pick up, and nothing else. Ask reads what is due, what stands between two dates, or everything of one project. Plan puts in a reminder or an event, moves or cancels one time, changes an entry from a day on, or ends it, and answers with the next three dates. Pick up marks a reminder once it is dealt with.';
+  'Three actions. An agent can ask, plan and pick up, and nothing else. Ask reads what is due, what stands between two dates, or everything of one project. Plan puts in a reminder or an event, moves or cancels one time, changes an entry from a day on, or ends it, and answers with the next three dates. Pick up marks a reminder or an event once Your turn has it or the work is done.';
 
 const SUMMARY = 'an agent can ask, plan and pick up';
 
 const STEPS: FigureStep[] = [
   { text: 'ask reads, and changes nothing' },
   { text: 'plan changes what is in the calendar' },
-  { text: 'pick up says that a reminder is dealt with' },
+  { text: 'pick up says that Your turn has it, or that it is done' },
 ];
 
 type Action = { name: string; note: string; fields: Field[] };
@@ -42,7 +42,7 @@ const ACTIONS: Action[] = [
     name: 'Pick up',
     note: 'always the last step',
     fields: [
-      { name: 'which', value: 'the reminder' },
+      { name: 'which', value: 'a reminder or an event' },
       { name: 'until', value: 'the moment it was read' },
     ],
   },
