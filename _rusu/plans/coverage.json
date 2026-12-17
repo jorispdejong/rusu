@@ -1,0 +1,7 @@
+{
+  "contributing.md": {
+    ".github/ISSUE_TEMPLATE/bug.yml": "b1bb2ba714ed4737db35d8791ca1d77ad462c6eeb8285780fc44fb8bce518bdc",
+    ".github/ISSUE_TEMPLATE/config.yml": "b1bb2ba714ed4737db35d8791ca1d77ad462c6eeb8285780fc44fb8bce518bdc",
+    ".github/ISSUE_TEMPLATE/idea.yml": "b1bb2ba714ed4737db35d8791ca1d77ad462c6eeb8285780fc44fb8bce518bdc"
+  }
+}
