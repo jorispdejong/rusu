@@ -46,4 +46,4 @@ A board or a page holds one idea per section, with few elements and much empty s
 
 ## The text on coral is night
 
-The text on a coral button is night, a dark navy, in both themes. **Why:** white on coral has a contrast of 2.8, which is hard to read, and the user chose "Dark navy" over a darker coral. **Mistake it prevents:** setting white text on coral because it looks fresher, or darkening coral to carry white.
+The text on a coral button is night in both themes, which is dark navy in the light theme and close to black in the dark theme. **Why:** white on coral has a contrast of 2.8, which is hard to read, and the user chose "Dark navy" over a darker coral. **Mistake it prevents:** setting white text on coral because it looks fresher, or darkening coral to carry white.
