@@ -36,7 +36,6 @@ export const poseOf = (
   seconds: number,
 ): Pose => {
   const loops = loopsOf(moment.form.member);
-  const { count } = moment.form.member;
   const depth = moment.layerShares.reduce((sum, share) => sum + share, 0);
   const outerScale = LAYER_RATIO ** depth;
   const base = (Math.min(width, height) * MARK_SHARE) / HOME_REACH;
@@ -58,8 +57,8 @@ export const poseOf = (
   };
 
   const orbit = (lobe: number, along: number): Point => {
-    const point = pointOn(loops[lobe % count]!, along, ORBIT_SCALE);
-    const push = pushOf(lobe % count);
+    const point = pointOn(loops[lobe]!, along, ORBIT_SCALE);
+    const push = pushOf(lobe);
     const x = point.x + push.x;
     const y = point.y + push.y;
 

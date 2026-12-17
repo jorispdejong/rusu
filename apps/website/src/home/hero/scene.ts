@@ -41,7 +41,7 @@ export const createHeroScene = (): Scene => {
       const pose = poseOf(moment, spread, width, height, seconds);
 
       if (seconds >= nextArrival && agents.length < MAX_AGENTS + layers && !growth.isSeeding()) {
-        agents.push(createAgent(seconds, MOST_LOBES));
+        agents.push(createAgent(seconds, moment.form.member.count));
         nextArrival = seconds + secondsToNextArrival(layers);
       }
 
@@ -49,7 +49,7 @@ export const createHeroScene = (): Scene => {
       for (const agent of agents) {
         const visit = visitOf(agent, pose, seconds);
         if (visit.phase === 'working') {
-          working[agent.lobe % moment.form.member.count] = true;
+          working[agent.lobe] = true;
           if (!agent.hasArrived) {
             agent.hasArrived = true;
             note(`agent ${agent.name}  joined and read the plans`);
