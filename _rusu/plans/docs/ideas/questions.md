@@ -27,7 +27,7 @@ These are the figures, in the order of the page.
 
 - [x] Work out how the user answers a question.
 - [x] Build the page with its figures.
-- [ ] The user reviews the figure of the three slots.
+- [x] The user reviews the figure of the three slots.
 
 ## Open threads
 

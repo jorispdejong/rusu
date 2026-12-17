@@ -25,13 +25,13 @@ The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each 
 - [x] [how-agents-use-it.md](how-agents-use-it.md) -> how agents use the calendar: the moments they need it, what they can do and what they ask the user first
 - [x] [briefing.md](briefing.md) -> the part of the surface that tells the user what is coming, written anew from the calendar, the actions and the questions
 - [x] [actions.md](actions.md) -> the part of the surface with everything only the user can or should do
-- [~] [questions.md](questions.md) -> the part of the surface with everything agents need to hear from the user
+- [x] [questions.md](questions.md) -> the part of the surface with everything agents need to hear from the user
 - [~] [queue.md](queue.md) -> the part of the surface with everything that waits for an agent: what the user answered and what the user started
 - [~] [ledger.md](ledger.md) -> the part of the surface that says what happened in each project day by day
 
 # Cursor
 
-The three slots in [questions.md](questions.md), the cold agent in [queue.md](queue.md), and the figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md) and [ledger.md](ledger.md), wait for the user's review.
+The cold agent in [queue.md](queue.md), and the figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md) and [ledger.md](ledger.md), wait for the user's review.
 
 # Open threads
 

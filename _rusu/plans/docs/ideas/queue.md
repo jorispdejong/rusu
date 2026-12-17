@@ -10,7 +10,7 @@ The design is the page at `/ideas/orchestration/the-surface/queue`, from `apps/d
 
 The user described the queue as "the queue in which both answered questions and actions are pushed for an agent to pick up". Actions and Questions hold what waits for the user, and the queue holds what waits for an agent. So everything that goes back and forth stands in one of the three, and never in two. How that follows from what is stored is held by [the-surface.md](the-surface.md).
 
-- **Every answer goes into the queue,** from [actions.md](actions.md) and from [questions.md](questions.md), also one that only says "Done". An agent works out what it means for the project.
+- **Every answer goes into the queue,** from [actions.md](actions.md) and from [questions.md](questions.md), also one that only says "Done" or asks for the background. An agent works out what it means for the project.
 - **The user starts something new with a "New" button in the queue.** The user said that it is "a thought that should be picked up by an agent to go back into the system". The user never has to say which project it belongs to, because orchestration finds the place.
 - **A new thought is neither an action nor a question.** It becomes one only when an agent comes back with something for the user.
 - **What an agent picked up stays in the queue while the agent works on it,** and shows which agent that is. So two agents never take the same thing, and work that never came back stays visible.
