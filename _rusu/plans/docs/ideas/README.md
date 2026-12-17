@@ -32,7 +32,7 @@ Ideas is at `/ideas`, from `apps/docs/content/90-ideas/`. Each design is a page 
 
 The figures of [orchestration.md](orchestration.md), [the-surface.md](the-surface.md), [your-turn.md](your-turn.md), [dashboard.md](dashboard.md) and [ledger.md](ledger.md) wait for the user's review.
 
-The list in [examples.md](examples.md) waits for the user's check. Then [how-agents-use-it.md](how-agents-use-it.md) is brought in line with it.
+The page of [examples.md](examples.md) waits for the user's review. Then [how-agents-use-it.md](how-agents-use-it.md) is brought in line with it.
 
 # Open threads
 

@@ -10,7 +10,7 @@ Two things are stored: an entry, and one time of an entry when something happene
 
 ### Entry
 
-- `what`: its name. A last day stands in it, such as "renew the passport, by 1 May".
+- `what`: its name. A last day stands in it, such as "renew the passport, by 1 May". The agent that picks up the reminder makes it the deadline of the item, as [your-turn.md](your-turn.md) says.
 - `for`: the user, the agents or nobody. What is for nobody is only good to know and blocks no time. A reminder is never for nobody.
 - `starts`: a date, or a date with a time and its time zone. A reminder without a time is due from the start of that day.
 - `ends`: only an event has it. It has a time zone of its own, because a flight ends in another one. With it, the entry is an event and blocks time when it is for the user. Without it, it is a reminder.

@@ -14,6 +14,8 @@ Your turn is one list with every item on which it is the turn of the user, from 
 - **An item asks the user to decide, to do or to look.** A decision is a question with a recommended answer. Something to do is what only the user can do. Something to look at is a design, research or finished work.
 - **An item names the project or the one-off it comes from.**
 - **An item can come from a reminder in the calendar.** It then stays here until it is done, as [calendar.md](calendar.md) says.
+- **An item can have a deadline.** It is optional. The calendar has no field for it: an agent reads it from the reminder, such as "by 1 May", and puts it on the item. Of a reminder that repeats, each item gets its own.
+- **An item stays after its deadline.** Nothing removes it on its own. What stands in Your turn is the responsibility of the user, and so is a deadline that is missed.
 - **The user presses "Done" and can write what came of it,** such as the time of an appointment. The item is then no longer the turn of the user, and an agent works out what was written.
 - **The user starts something new with a "New" button.** It makes an item with the first turn by the user, and orchestration takes the next turn. A separate box for a thought is no part of the surface, because the user sees it as treating a symptom of a surface that is not clear enough.
 

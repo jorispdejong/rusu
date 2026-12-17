@@ -30,6 +30,7 @@ import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-pro
 import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/user-instructions/figures';
 import { CALENDAR_AGENTS_FIGURES } from './pages/ideas/orchestration/calendar/agents/figures';
 import { DATA_MODEL_FIGURES } from './pages/ideas/orchestration/calendar/data-model/figures';
+import { EXAMPLES_FIGURES } from './pages/ideas/orchestration/calendar/examples/figures';
 import { CALENDAR_FIGURES } from './pages/ideas/orchestration/calendar/figures';
 import { INTUITION_FIGURES } from './pages/ideas/orchestration/calendar/intuition/figures';
 import { ORCHESTRATION_FIGURES } from './pages/ideas/orchestration/figures';
@@ -79,6 +80,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/ideas/orchestration/calendar/intuition': INTUITION_FIGURES,
   '/ideas/orchestration/calendar/the-data-model': DATA_MODEL_FIGURES,
   '/ideas/orchestration/calendar/how-agents-use-it': CALENDAR_AGENTS_FIGURES,
+  '/ideas/orchestration/calendar/examples': EXAMPLES_FIGURES,
   [THE_SURFACE]: THE_SURFACE_FIGURES,
   [`${THE_SURFACE}/your-turn`]: YOUR_TURN_FIGURES,
   [`${THE_SURFACE}/dashboard`]: DASHBOARD_FIGURES,

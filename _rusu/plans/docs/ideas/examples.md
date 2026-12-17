@@ -13,7 +13,7 @@ A user says what they want in their own words, and the calendar knows only remin
 | What the user says | What stands in the calendar |
 |---|---|
 | Remind me to book the dentist on Tuesday | reminder for the user, Tuesday |
-| Renew the passport, by 1 May | reminder for the user, 10 April, "renew the passport, by 1 May" |
+| Renew the passport, by 1 May | reminder for the user, 10 April, "renew the passport, by 1 May". Its item in Your turn gets the deadline 1 May |
 | Dentist on Thursday from 14:00 to 15:00 | event for the user |
 | And remind me the day before | a second entry: reminder for the user, Wednesday |
 | I will do my taxes on Saturday morning | event for the user, Saturday 10:00 to 12:00 |
@@ -28,7 +28,7 @@ A user says what they want in their own words, and the calendar knows only remin
 | What the user says | What stands in the calendar |
 |---|---|
 | Pay the rent on the 1st | reminder for the user, every month on day 1 |
-| Put the bins out every other Tuesday | reminder for the user, every 2 weeks on Tuesday |
+| Put the bins out every other Tuesday | reminder for the user, every 2 weeks on Tuesday. Each item in Your turn gets that Tuesday as its deadline |
 | Report on the last Friday of the month | reminder for the user, every month on the last Friday |
 | Antibiotics at 8:00 and 20:00, for 7 days | reminder for the user, every day at both times, with a last day |
 | Yoga on Monday from 19:00 to 20:00 | event for the user, every week |
@@ -66,13 +66,19 @@ A user says what they want in their own words, and the calendar knows only remin
 - **Entries that belong together share their `about`.** When the dentist moves, the agent looks for the other entries with the same `about` and moves the reminder too.
 - **A rule that no field holds stands where `about` points.** There an agent reads that the next haircut comes 6 weeks after the last.
 
+### The page
+
+The design is the page at `/ideas/orchestration/calendar/examples`, from `apps/docs/content/90-ideas/01-orchestration/01-calendar/04-examples.md`. It has one figure for each table above, with a choice of its examples.
+
+In every figure the sentence of the user stands on the left, and the entries it becomes stand on the right. The user or an agent on a card says who the entry is for, and a card without either is for nobody. A line in coral between two cards says that an agent makes the second out of the first. A dashed card is something that is not in the calendar, or no longer.
+
 ## Steps
 
 - [x] Break down the list.
-- [ ] The user checks the list.
-- [ ] Draw the examples on a page.
+- [x] The user checks the list.
+- [x] Draw the examples on a page.
+- [ ] The user reviews the page.
 
 ## Open threads
 
-- How Your turn shows that an item has a last day, such as the passport by 1 May. The reminder comes once, so nothing in the calendar warns again.
-- What happens in Your turn with an item that is too late, such as the bins of last Tuesday.
+No open threads yet.
