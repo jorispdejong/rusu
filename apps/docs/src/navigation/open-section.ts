@@ -3,7 +3,7 @@ import type { OutlineEntry, Part, PartOutlines } from '@/content-tree/types';
 
 export const TABBED_PARTS = new Map<Part, string>([
   ['for-humans', 'For humans'],
-  ['thoughts-in-progress', 'Thoughts in progress'],
+  ['ideas', 'Ideas'],
 ]);
 
 const SECTION_PAGE_LABEL = 'Overview';

@@ -4,7 +4,7 @@
 
 A person who opens the docs to learn how Rusu works may never have thought about how an agent works in a repository. A page that explains one part of the system reads as a standalone part. A reader who knows nothing has no way in from the start. This plan holds For humans, the part of the docs that explains the whole system of Rusu to that person, from nothing.
 
-The user maintains Rusu, and explaining it to the public explains it to the user as well. So the user designs the systems of Rusu in the same place, and the design the user settles on is the page a person reads. The user said "Whatever the result of my system design visualization is exactly how other developers will see it too." A system that is not part of Rusu is designed in [thoughts-in-progress/](../thoughts-in-progress/README.md). The site is held by [site/](../site/README.md), and how a figure looks and moves by [docs-ui.md](../../../conventions/docs-ui.md).
+The user maintains Rusu, and explaining it to the public explains it to the user as well. So the user designs the systems of Rusu in the same place, and the design the user settles on is the page a person reads. The user said "Whatever the result of my system design visualization is exactly how other developers will see it too." A system that is not part of Rusu is designed in [ideas/](../ideas/README.md). The site is held by [site/](../site/README.md), and how a figure looks and moves by [docs-ui.md](../../../conventions/docs-ui.md).
 
 ## Approach
 

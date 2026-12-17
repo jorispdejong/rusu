@@ -9,7 +9,7 @@ export const SECTIONS: Section[] = [
 ];
 
 export const HIDDEN_SECTION: Section = {
-  part: 'thoughts-in-progress',
-  label: 'Thoughts in progress',
-  route: routeOfPart('thoughts-in-progress'),
+  part: 'ideas',
+  label: 'Ideas',
+  route: routeOfPart('ideas'),
 };

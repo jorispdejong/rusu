@@ -17,8 +17,8 @@ describe('tabLabelOf', () => {
     ]);
   });
 
-  test('names the top page of Thoughts in progress as its overview', () => {
-    expect(tabLabelOf({ title: 'Thoughts in progress', route: '/thoughts-in-progress' })).toBe('Overview');
+  test('names the top page of Ideas as its overview', () => {
+    expect(tabLabelOf({ title: 'Ideas', route: '/ideas' })).toBe('Overview');
   });
 
   test('falls back to the title of a section without a short label', () => {

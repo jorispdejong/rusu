@@ -28,15 +28,15 @@ import { PLAN_FOLDERS_FIGURES } from './pages/for-humans/what-a-project-holds/pl
 import { CONVENTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/conventions/figures';
 import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/figures';
 import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/user-instructions/figures';
-import { CALENDAR_AGENTS_FIGURES } from './pages/thoughts-in-progress/orchestration/calendar/agents/figures';
-import { DATA_MODEL_FIGURES } from './pages/thoughts-in-progress/orchestration/calendar/data-model/figures';
-import { CALENDAR_FIGURES } from './pages/thoughts-in-progress/orchestration/calendar/figures';
-import { INTUITION_FIGURES } from './pages/thoughts-in-progress/orchestration/calendar/intuition/figures';
-import { ORCHESTRATION_FIGURES } from './pages/thoughts-in-progress/orchestration/figures';
-import { DASHBOARD_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/dashboard/figures';
-import { LEDGER_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/dashboard/ledger/figures';
-import { THE_SURFACE_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/figures';
-import { YOUR_TURN_FIGURES } from './pages/thoughts-in-progress/orchestration/the-surface/your-turn/figures';
+import { CALENDAR_AGENTS_FIGURES } from './pages/ideas/orchestration/calendar/agents/figures';
+import { DATA_MODEL_FIGURES } from './pages/ideas/orchestration/calendar/data-model/figures';
+import { CALENDAR_FIGURES } from './pages/ideas/orchestration/calendar/figures';
+import { INTUITION_FIGURES } from './pages/ideas/orchestration/calendar/intuition/figures';
+import { ORCHESTRATION_FIGURES } from './pages/ideas/orchestration/figures';
+import { DASHBOARD_FIGURES } from './pages/ideas/orchestration/the-surface/dashboard/figures';
+import { LEDGER_FIGURES } from './pages/ideas/orchestration/the-surface/dashboard/ledger/figures';
+import { THE_SURFACE_FIGURES } from './pages/ideas/orchestration/the-surface/figures';
+import { YOUR_TURN_FIGURES } from './pages/ideas/orchestration/the-surface/your-turn/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -44,7 +44,7 @@ const HOLDS = '/for-humans/what-a-project-holds';
 const USING = '/for-humans/using-it';
 const MAINTAINING = '/for-humans/maintaining-it';
 const ADD_TO_PROJECT = '/for-humans/add-to-project';
-const THE_SURFACE = '/thoughts-in-progress/orchestration/the-surface';
+const THE_SURFACE = '/ideas/orchestration/the-surface';
 
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/for-humans': FOR_HUMANS_FIGURES,
@@ -74,11 +74,11 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${ADD_TO_PROJECT}/new-project`]: NEW_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/existing-project`]: EXISTING_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/upgrade`]: UPGRADE_PAGE_FIGURES,
-  '/thoughts-in-progress/orchestration': ORCHESTRATION_FIGURES,
-  '/thoughts-in-progress/orchestration/calendar': CALENDAR_FIGURES,
-  '/thoughts-in-progress/orchestration/calendar/intuition': INTUITION_FIGURES,
-  '/thoughts-in-progress/orchestration/calendar/the-data-model': DATA_MODEL_FIGURES,
-  '/thoughts-in-progress/orchestration/calendar/how-agents-use-it': CALENDAR_AGENTS_FIGURES,
+  '/ideas/orchestration': ORCHESTRATION_FIGURES,
+  '/ideas/orchestration/calendar': CALENDAR_FIGURES,
+  '/ideas/orchestration/calendar/intuition': INTUITION_FIGURES,
+  '/ideas/orchestration/calendar/the-data-model': DATA_MODEL_FIGURES,
+  '/ideas/orchestration/calendar/how-agents-use-it': CALENDAR_AGENTS_FIGURES,
   [THE_SURFACE]: THE_SURFACE_FIGURES,
   [`${THE_SURFACE}/your-turn`]: YOUR_TURN_FIGURES,
   [`${THE_SURFACE}/dashboard`]: DASHBOARD_FIGURES,

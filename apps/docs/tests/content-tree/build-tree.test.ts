@@ -234,25 +234,25 @@ describe('the parts of the docs', () => {
         },
         { title: 'Installation', route: '/for-humans/installation', children: [] },
       ],
-      'thoughts-in-progress': [],
+      ideas: [],
     });
   });
 
-  test('puts the pages at /thoughts-in-progress and under it in their own part, outlined on their own', () => {
+  test('puts the pages at /ideas and under it in their own part, outlined on their own', () => {
     const tree = buildTree([
       ...PARTED_FILES,
-      { path: '90-thoughts-in-progress/index.md', source: '# Thoughts in progress\n' },
-      { path: '90-thoughts-in-progress/01-orchestration.md', source: '# Orchestration\n' },
+      { path: '90-ideas/index.md', source: '# Ideas\n' },
+      { path: '90-ideas/01-orchestration.md', source: '# Orchestration\n' },
     ]);
-    const top = tree.byRoute.get('/thoughts-in-progress');
+    const top = tree.byRoute.get('/ideas');
     if (!top) throw new Error('missing page');
 
-    expect(tree.byRoute.get('/thoughts-in-progress/orchestration')?.part).toBe('thoughts-in-progress');
-    expect(outlinesOf(tree)['thoughts-in-progress']).toEqual([
-      { title: 'Thoughts in progress', route: '/thoughts-in-progress', children: [] },
-      { title: 'Orchestration', route: '/thoughts-in-progress/orchestration', children: [] },
+    expect(tree.byRoute.get('/ideas/orchestration')?.part).toBe('ideas');
+    expect(outlinesOf(tree)['ideas']).toEqual([
+      { title: 'Ideas', route: '/ideas', children: [] },
+      { title: 'Orchestration', route: '/ideas/orchestration', children: [] },
     ]);
-    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/thoughts-in-progress/orchestration']);
+    expect(routesOf(Object.values(neighboursOf(tree, top)))).toEqual([null, '/ideas/orchestration']);
   });
 
   test('outlines no pages for humans while the docs hold no page at /for-humans', () => {

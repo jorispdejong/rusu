@@ -19,7 +19,7 @@ A page is a Markdown file under `content/`, at any depth. A file that does not e
 
 Every page but the first has a parent, the page at the address one part shorter. The children of a page stand in the order of their names as written. A number in a name counts as a number, so `10-` comes after `2-`. The reading order of the site is the tree walked depth first, a page before its children.
 
-The docs are split into the three parts of [the docs](../README.md). Each part starts at its top address, which is the name of the part, such as `/for-agents`. The pages at that address and under it are the pages of the part. The part of an address is read from its first piece alone, which is the whole name, so `/thoughts-in-progress-notes` is in no part. Each page knows its part. The first page is the only page in no part. One module gives the top address of a part and reads the part of an address, so the tree and the header of [shell.md](shell.md) never disagree on a part. The previous and the next page of a page are its neighbours in reading order among the pages of its own part, so they never lead from one part into another.
+The docs are split into the three parts of [the docs](../README.md). Each part starts at its top address, which is the name of the part, such as `/for-agents`. The pages at that address and under it are the pages of the part. The part of an address is read from its first piece alone, which is the whole name, so `/ideas-notes` is in no part. Each page knows its part. The first page is the only page in no part. One module gives the top address of a part and reads the part of an address, so the tree and the header of [shell.md](shell.md) never disagree on a part. The previous and the next page of a page are its neighbours in reading order among the pages of its own part, so they never lead from one part into another.
 
 Building the tree fails, with the path or the address in the message, in these cases.
 
@@ -48,7 +48,7 @@ The folder is read once per build of a page, however many components ask.
 
 - [x] Build the tree from the files, with its refusals and its tests.
 - [x] Keep previous and next inside the part of a page, and outline each part on its own.
-- [x] Split the pages into For agents, For humans and Thoughts in progress.
+- [x] Split the pages into For agents, For humans and Ideas.
 
 ## Open threads
 
