@@ -10,7 +10,7 @@ How a binary gets from the release onto a machine belongs to [reaching-a-machine
 
 Pushing a version tag starts the workflow. A tag that is no version starts nothing.
 
-Each build job clones the repository at the tag with git itself. The job that publishes holds no copy of the repository and names it to the release command.
+Each build job clones the repository at the tag with git itself. The job that publishes clones it the same way, only for the install scripts, and names the repository to the release command.
 
 A tag is a version. GitHub refuses to move or delete a pushed version tag, and it locks the files and the tag of a published release. The workflow only creates a release, so a run for a tag that already holds one fails. A release that fails is fixed under a new version number.
 
@@ -24,7 +24,7 @@ The code of an outside contributor runs only after the user approves the run. Ea
 
 Each binary is packed with `LICENSE`, `NOTICE`, `INSTALLED-FILES.md` and `LOGO.md` into `rusu_<os>_<arch>.tar.gz`, so whoever passes the archive on passes the terms on. The archive is named with `darwin`, `linux` or `windows` as the system and `amd64` or `arm64` as the chip. The name carries no version, so the address of a file differs between releases only in the tag.
 
-A `checksums.txt` lists the SHA-256 of every archive. The release is published on the tag with the archives and the checksums, and its notes are generated from the commits.
+A `checksums.txt` lists the SHA-256 of every archive. The release is published on the tag with the archives, the checksums and the two install scripts, and its notes are generated from the commits.
 
 ## Steps
 

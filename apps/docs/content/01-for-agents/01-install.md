@@ -13,13 +13,13 @@ The user's request to add Rusu covers this install. The script puts a program on
 On Linux, macOS, or Git Bash on Windows:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.sh | sh
+curl -fsSL https://rusu.app/install.sh | sh
 ```
 
 In PowerShell on Windows:
 
 ```
-irm https://raw.githubusercontent.com/jorispdejong/rusu/main/cli/install.ps1 | iex
+irm https://rusu.app/install.ps1 | iex
 ```
 
 When the script fails, give the user its message. A checksum that does not match means the download is not the published program, so it is never installed another way.

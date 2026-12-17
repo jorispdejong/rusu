@@ -71,7 +71,7 @@
     "packages/utils/src/install.ts": "bb9a3c8be5491a0ca3406990669d74b3d19e23e81855c1188da435f9fd3bf7ab",
     "packages/utils/src/page-caching.ts": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
     "packages/utils/src/security-headers.ts": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
-    "packages/utils/src/site-links.ts": "8cc81a985ba26862b4b1e1112e50a37a56022f48205a39f9edf6d8bd44358e1e",
+    "packages/utils/src/site-links.ts": "56e4e0d1706d22d5e45a26ce1ba4ff13052540f39c9fbc19900d0286ae392a77",
     "packages/utils/tsconfig.json": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63"
   }
 }

@@ -2,7 +2,7 @@
   "app.md": {
     "apps/website/AGENTS.md": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/eslint.config.mjs": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
-    "apps/website/next.config.ts": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
+    "apps/website/next.config.ts": "56e4e0d1706d22d5e45a26ce1ba4ff13052540f39c9fbc19900d0286ae392a77",
     "apps/website/package.json": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/postcss.config.mjs": "9a1aa023036a760874ed95602bd57e6e519ae7039f9a0dca8bc6bd348d3fe4cf",
     "apps/website/src/app/favicon.ico": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",

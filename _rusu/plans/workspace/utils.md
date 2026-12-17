@@ -8,7 +8,7 @@ Both sites name the same addresses. The website links to the docs and the docs l
 
 `packages/utils` is the package `@rusu/utils`. It holds plain TypeScript that needs no other package to run, and each file is one entry in its `exports`.
 
-`site-links.ts` holds the address of the website, `https://rusu.app`, of the docs, `https://docs.rusu.app`, and of the repository on GitHub. `absoluteUrl` joins the address of a site and a path into a full address. The path `/` gives the address of the site itself, without a slash at its end.
+`site-links.ts` holds the address of the website, `https://rusu.app`, of the docs, `https://docs.rusu.app`, and of the repository on GitHub. It also holds the address of the files of the newest release and the names of the two install scripts among them. `absoluteUrl` joins the address of a site and a path into a full address. The path `/` gives the address of the site itself, without a slash at its end.
 
 `install.ts` holds the prompt a person gives their agent, "Read docs.rusu.app/for-agents and add Rusu to my project", exactly as a person uses it.
 

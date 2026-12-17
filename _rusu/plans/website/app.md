@@ -20,6 +20,7 @@ The root layout also runs the theme script and the watch for failed scripts of `
 
 - `/` is the home page.
 - `/install` is the install page.
+- `/install.sh` and `/install.ps1` lead to the install script of that name in the newest release on GitHub. The redirect is temporary, so a browser asks again each time and the scripts can move. The site never serves a script itself, because a push to `main` would then change what a new user runs.
 - `/robots.txt` allows every crawler and names the sitemap.
 - `/sitemap.xml` lists both pages under `https://rusu.app`.
 - Any other address shows the page not found, which the sitemap leaves out. An agent gets its text there instead, from the route `/missing`.
