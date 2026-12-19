@@ -80,6 +80,12 @@ The commands never touch a plan. The agent that raises a question with a path se
 ## Steps
 
 - [x] Build the two stores and the five commands, with the usage text of the binary and tests for every refusal.
+- [ ] A store is checked when it is read, by every rule a question is checked by when it is raised. An entry that breaks a rule, an entry with a key a store does not hold, and an answer that fits its question in no way are refused, with the shape of a store entry as the fix.
+- [ ] An `id` that stands twice is refused when a store is read, both twice in one store and once in each store. The refusal names both places and states the fix.
+- [ ] A command that writes a store holds a lock on it from its read to its write, so two commands that write at the same moment both land. A lock that a dead command left behind is named in the refusal, with the fix.
+- [ ] The labels of a question differ whatever their case in any script. A `header` is one line. No part holds a control character. A `question` is more than its question mark.
+- [ ] A `path` that is a link leading nowhere counts as gone.
+- [ ] Every refusal states its fix, also for a store that is no JSON and for `--under` with a path outside the repository.
 
 ## Open threads
 

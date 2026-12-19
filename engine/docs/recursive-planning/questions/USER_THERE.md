@@ -1,10 +1,10 @@
 # Asking the user who is there
 
-[INSTRUCTIONS.md](../INSTRUCTIONS.md) states the rules of asking the user. This manual holds how a question is asked while the user is there.
+A user who is in the chat answers within the session, so the work goes on from the answer at once. The rules of asking the user are in [INSTRUCTIONS.md](../INSTRUCTIONS.md), under Asking the user, which every session reads. This manual adds what holds while the user is there.
 
 ## Asking
 
-Ask the question in the chat the moment you reach the crossroad. Give it its shape from the agent manual: the problem, the question and the neutral options. A question tool of your harness serves when it has one.
+Ask the question in the chat the moment you reach the crossroad. State the problem, then the question, then the neutral options.
 
 For example:
 
@@ -15,16 +15,16 @@ For example:
 
 ## The answer
 
-Fold the answer into the plan at once. The decision goes into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then carry on with the work it unblocks.
+Fold the answer into the plan at once, the way an answered question is resumed. Then carry on with the work it unblocks.
 
-An answer that holds for this user alone is saved in the user instructions, as the entry file says.
+An answer about how to work in the project, or about this user alone, belongs to no plan. `AGENTS.md` at the repository root says how it is saved.
 
 ## An unanswered question
 
-A question the user leaves unanswered is not raised. The user left it unanswered for a reason. Leave the work it blocks undone, and name that work at the end of your reply. A later agent that reaches the same crossroad asks again.
+The user left the question unanswered for a reason, so it is not stored with `rusu questions raise`. The step it blocks takes `[!]`, with a note that names the decision it waits for. Name that work at the end of your reply. A later agent that reaches the same crossroad asks again.
 
 ## A question that waits from an earlier session
 
-A question can wait from a session in which the user was away. You meet it when you read the questions of the plan you enter. An answered one is acted on as the agent manual says.
+A question can wait from a session in which the user was away. You meet it when you list the questions of the plan you enter.
 
 Put an open one to the user in the chat, in its own words. Once its answer is in the plan, resolve it with `rusu questions resolve <id>`. A waiting question the user leaves unanswered stays as it is.

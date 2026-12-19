@@ -164,24 +164,24 @@ The entry format, what never belongs in the file, and a worked example are in [f
 
 ## Asking the user
 
-Some crossroads are not the agent's to settle. These are reshaping a tree whose right shape is not obvious, placing an ambiguous request, choosing between solution directions that truly diverge, reconciling drift whose correct side is unclear, and the design forks a large concern exposes the moment it is framed. Such a decision goes to the user as a question.
+An agent at a crossroad either decides or asks. The agent decides by default. A decision whose right outcome the work itself cannot show is the user's, and it goes to the user as a question. Reshaping a tree whose right shape is not obvious is such a decision. So are placing an ambiguous request, choosing between solution directions that truly diverge, and reconciling drift whose correct side is unclear. A large concern has such decisions the moment it is framed.
 
 A question reaches the user in the chat, or it waits for them behind the `rusu questions` commands. Which of the two it takes follows from whether the user is there. What the question is about does not decide it.
 
 - **The user is there unless the prompt of the session says they are away.** An agent cannot sense whether the user is there, so the prompt declares it. A prompt for unattended work, such as the one that starts a cleanup run, says the user is away.
-- **A subagent is never with the user.** It reports its question to the agent that started it, and that agent asks it.
-- **Each case has its own manual.** When the user is there, read [questions/USER_THERE.md](questions/USER_THERE.md) before you ask. When the user is away, read [questions/USER_AWAY.md](questions/USER_AWAY.md) before you raise. Read only the manual of your case.
+- **A subagent is never with the user.** It reports its question to the agent that started it, and that agent puts it to the user.
+- **Each case has its own manual.** Before you put a question to the user, read [questions/USER_THERE.md](questions/USER_THERE.md) when the user is there, and [questions/USER_AWAY.md](questions/USER_AWAY.md) when the user is away. Read only the manual of your case.
 - **"Confirm", "ask" and "raise" have one meaning in every manual.** Each puts the question to the user the way the case of the session says.
 
 These rules hold in both cases.
 
-- **Ease is not permission to answer it.** A crossroad stays the user's when one of its directions looks cheap to build, locally compatible or easy to undo. Taking that direction to keep the work moving silently answers a question that was the user's.
-- **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none.
-- **A question has one shape.** A short header names it. The problem states the situation in plain words, for a reader who lacks the context of the concern, so it uses no terminology. One sentence asks the question. The options are the plausible directions, each with a label and a description. A question has no option, or two or more.
-- **A question that no plan can hold has no path.** It is about a request that has no place in the tree yet, about how to work in the project, or about one user. It stands alone, so its problem also says what each answer leads to.
-- **A question about one user is that user's own.** The questions of the project are committed for every user, so a question about one user stays out of git.
-- **An unanswered question closes the work it blocks.** Do not start that work, do not improvise the decision, and do not route around it to another part of the same step. Report that the plan hinges on the answer.
-- **A plan is resumed from its questions.** On entering a plan, list the questions that point at it with `rusu questions list --under <path>`, and read one in full with `rusu questions show <id>`. Act on each answered one. Move what it settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then resolve it with `rusu questions resolve <id>`. When nothing else blocks the step, flip `[!]` to `[~]` and propagate.
+- **Ease is not permission to answer a question.** A crossroad stays the user's when one of its directions looks cheap to build, locally compatible or easy to undo. Taking that direction to keep the work moving silently answers a question that was the user's.
+- **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none, because a recommendation is solutioning nobody asked for.
+- **A question has one shape.** The problem states the situation in plain words, for a reader who lacks the context of the concern. One sentence asks the question. The options are the plausible directions, each with a label and a description. A question has no option, or two or more.
+- **A question that no plan can hold stands alone.** It is about a request that has no place in the tree yet, about how to work in the project, or about one user. No plan gives its reader the context, so its problem also says what each answer leads to.
+- **A question about one user stays out of git.** The questions of a project are committed for every user, so a question about one user is kept apart from them.
+- **An unanswered question blocks the work that hangs on it.** That work is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it. The report says that the plan hinges on the answer.
+- **A plan is resumed from its questions.** On entering a plan, list the questions that point at it with `rusu questions list --under <path>`, and read one in full with `rusu questions show <id>`. Act on each answered one. Move what it settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then resolve it with `rusu questions resolve <id>`. Resolving removes the question with its answer, so the plan holds the answer first. When nothing else blocks the step, flip `[!]` to `[~]` and propagate.
 - **The commands never commit.** Commit `_rusu/questions.json` by its path, with the plan whose question you raised or resolved.
 
 ## Open threads, memory and questions

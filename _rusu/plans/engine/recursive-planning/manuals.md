@@ -46,14 +46,14 @@ Some decisions are the user's. An agent reaches the user in the chat, or through
 
 **Each case has a manual of its own.** The user said "those should probably be two separate instruction files as to not give unnecessary information when in one of the two scenarios." The agent manual says which of the two to read, and an agent reads only that one.
 
-- **The user is there.** The agent asks in the chat, in the shape of a question: the problem, the question and the neutral options. It folds the answer into the plan at once. A question the user leaves unanswered is not raised. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason." A question that waits from an earlier session is put to the user in the chat, and is resolved once its answer is in the plan.
+- **The user is there.** The agent asks in the chat, in the shape of a question: the problem, the question and the neutral options. It folds the answer into the plan at once. A question the user leaves unanswered is not stored. The step it blocks takes `[!]` with a note that names the decision, as any blocked step does, and a later agent that reaches the crossroad asks again. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason." A question that waits from an earlier session is put to the user in the chat, and is resolved once its answer is in the plan.
 - **The user is away.** The agent raises the question with `rusu questions raise`. When the question blocks a plan, the agent sets the `[!]` marker with the note that names the question, propagates it, and points the cursor at it. It goes on with the work the question does not block, and names each question it raised in its final report.
 
 **The agent manual holds what both cases share.**
 
-- What counts as the user's decision: reshaping a tree whose right shape is not obvious, placing an ambiguous request, choosing between directions that truly diverge, reconciling drift whose correct side is unclear, and the design forks of a large concern.
+- What counts as the user's decision. The agent decides by default, and one boundary marks what goes to the user: a decision whose right outcome the work itself cannot show. The manual names the common ones as examples, such as reshaping a tree whose right shape is not obvious and choosing between directions that truly diverge.
 - Ease is no permission to answer. A crossroad stays the user's when one direction looks cheap or easy to undo.
-- How a question is written. It is neutral and recommends no option. Its problem is in plain words, for a reader who lacks the context. A question without a path stands alone, so its problem says what each answer leads to.
+- How a question is written. It is neutral and recommends no option. Its problem is in plain words, for a reader who lacks the context. A question without a path stands alone, so its problem says what each answer leads to. The header belongs to a question that waits, because it names the question in a list, so the manual of the user who is away holds it.
 - A question about one user is raised as the user's own, so it stays out of git.
 - An unanswered question closes the work it blocks.
 - How an agent resumes. It reads the questions of the plan it enters with `rusu questions list --under`. It acts on an answered one, moves what it settled into the Approach, resolves the question and flips `[!]` to `[~]`.
