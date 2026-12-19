@@ -83,6 +83,5 @@ The commands never touch a plan. The agent that raises a question with a path se
 
 ## Open threads
 
-- A project that upgrades can hold `QUESTIONS.md` files with open questions. What becomes of them is undecided.
 - A command reads a store, changes it and writes it whole. Two commands that write one store at the same moment can lose the change of one of them. Whether a store takes a lock is undecided.
 - Two branches can each generate the same `id`. A merge that keeps both then holds one key twice, and a store keeps one question per key.
