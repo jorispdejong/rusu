@@ -4,7 +4,7 @@ Some decisions are the user's. The user is in the chat at some moments and away 
 
 ## In the chat or parked
 
-When the user is in the chat, the agent asks there, and the answer goes into the plan folders at once. When the user is away, the agent parks the question and goes on with the work it does not block. The user answers when it suits them, and a later agent picks the work up from the answer. That agent arrives cold, so the plan folders and the parked questions always say where the work stands.
+When the user is in the chat, the agent asks there, and the answer goes into the plan folders at once. A question the user leaves unanswered there is not parked. When the user is away, the agent parks the question and goes on with the work it does not block. The user answers when it suits them, and a later agent picks the work up from the answer. That agent arrives cold, so the plan folders and the parked questions always say where the work stands.
 
 An agent cannot see whether the user is there, so it is told. The user is there unless the prompt says they are away. Each of the two cases has a manual of its own, and an agent reads only the one for its case.
 
@@ -40,7 +40,7 @@ An agent raises, reads and removes a question through the `rusu` command, and ne
 Five commands manage the questions, and each can print its result as JSON.
 
 - `rusu questions raise` reads the parts of a question as one JSON object on standard input, checks them, stores the question and prints its new `id`. It refuses a question that misses a part or names a path that is no plan.
-- `rusu questions list` lists the questions, open and answered, for the whole project or under one path.
-- `rusu questions show` prints one question in full.
+- `rusu questions list` lists the questions, open and answered, for the whole project or under one path. It marks a question whose path no longer exists.
+- `rusu questions show` prints one question in full. When the path of the question no longer exists, it says so.
 - `rusu questions answer` stores the answer of the user. The user runs it, or whatever the user builds around the questions does.
 - `rusu questions resolve` removes a question once an agent has acted on its answer.

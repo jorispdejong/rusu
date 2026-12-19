@@ -61,11 +61,13 @@ The commands are the only door to the questions, so they are the design an agent
 
 Every command can print JSON, because that is what the user builds around.
 
+A question whose path no longer exists stays as it is. The command that shows it adds a note that the path is gone. The user said "That can be done mechanically and it will only be relevant when the questions is looked at anyway."
+
 ### The manuals
 
 The rules that hold in both cases stay in the main manual of recursive planning. They are what counts as the user's decision, how a question is written, and how an agent resumes from an answered question. Each of the two instruction files holds only what differs.
 
-- **The user is there.** The agent asks in the chat and folds the answer into the plan at once.
+- **The user is there.** The agent asks in the chat and folds the answer into the plan at once. A question the user leaves unanswered in the chat is not parked. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason."
 - **The user is away.** The agent raises the question with the command, marks the plan `[!]`, goes on with the work the question does not block, and names the questions it raised in its final report.
 
 ### The figures
@@ -80,8 +82,6 @@ The page has its list of figures in `src/visual/pages/for-humans/maintaining-it/
 
 ## Open threads
 
-- A question whose path no longer exists, because its plan moved, has to surface to the agent that moved the plan.
-- Whether an agent that asked in the chat and got no answer parks the question before its session ends.
 - One file for the whole project is written by every agent and merged across branches. Whether that needs one file per question is settled when the commands are built.
 - Whether this page takes the place of the page Questions once the engine follows it.
 - The engine and the binary are framed as plans of their own once the store and the agent's work are designed.
