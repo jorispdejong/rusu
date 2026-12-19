@@ -1,7 +1,7 @@
 {
   "prompts.md": {
-    "library/prompts/cleanup.md": "18ecfd43fa508f4fe556b2d0dff89f31fbcef9d1a75c2368db1c6d1c8a1d85aa",
-    "library/prompts/present-questions.md": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333",
+    "library/prompts/cleanup.md": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5",
+    "library/prompts/present-questions.md": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5",
     "library/prompts/present-to-me.md": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333"
   },
   "reach.md": {
@@ -10,7 +10,7 @@
     "library/index.toml": "456122077993cc0edb788fdcd8d2b7d91981af84faa106c098f01f5821582b08"
   },
   "templates.md": {
-    "library/conventions/issues.md": "18ecfd43fa508f4fe556b2d0dff89f31fbcef9d1a75c2368db1c6d1c8a1d85aa",
+    "library/conventions/issues.md": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5",
     "library/conventions/langsmith.md": "18ecfd43fa508f4fe556b2d0dff89f31fbcef9d1a75c2368db1c6d1c8a1d85aa",
     "library/conventions/linear.md": "456122077993cc0edb788fdcd8d2b7d91981af84faa106c098f01f5821582b08",
     "library/conventions/playwright.md": "18ecfd43fa508f4fe556b2d0dff89f31fbcef9d1a75c2368db1c6d1c8a1d85aa",
