@@ -34,3 +34,13 @@ A question without a path blocks no plan. It is about the project, such as "Shou
 ## Where a question is kept
 
 An agent raises, reads and removes a question through the `rusu` command, and never opens the store itself. So the store can be one file for the whole project. A question about one user is marked as such when it is raised. It goes into a second file that git ignores, so it never reaches another user.
+
+## The commands
+
+Five commands manage the questions, and each can print its result as JSON.
+
+- `rusu questions raise` reads the parts of a question as one JSON object on standard input, checks them, stores the question and prints its new `id`. It refuses a question that misses a part or names a path that is no plan.
+- `rusu questions list` lists the questions, open and answered, for the whole project or under one path.
+- `rusu questions show` prints one question in full.
+- `rusu questions answer` stores the answer of the user. The user runs it, or whatever the user builds around the questions does.
+- `rusu questions resolve` removes a question once an agent has acted on its answer.

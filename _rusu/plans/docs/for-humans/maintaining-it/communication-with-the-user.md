@@ -49,6 +49,25 @@ An agent manages questions through the `rusu` command alone. The user said "Idea
 
 A question about one user is kept, in a file of its own that git ignores. The user said it "should stay in, but gitignored", and that such questions "should go in a separate file and be marked through the cli somehow as user-specific". So the agent marks the question as the user's own when it raises it.
 
+### The commands
+
+The commands are the only door to the questions, so they are the design an agent meets.
+
+- **`rusu questions raise`** is the agent's. It reads the parts of a question as one JSON object on standard input, checks them, stores the question and prints the new `id`. The part `user` marks the question as the user's own. The user left the form to "whatever you think works best for agents". An agent raises a question in one call this way, and the prose of a question passes through a quoted heredoc untouched. As flags, every apostrophe in the prose needs shell quoting. As a named file, the agent writes a file first, and two agents that pick the same file name overwrite each other. It refuses a question that misses a part or whose path is no plan folder and no plan file.
+- **`rusu questions list`** lists the open and the answered questions, for the whole project or under one path.
+- **`rusu questions show`** prints one question in full.
+- **`rusu questions answer`** stores the chosen options, the written words, or both. The user runs it, or what the user builds does.
+- **`rusu questions resolve`** is the agent's. It removes a question once the agent has acted on its answer.
+
+Every command can print JSON, because that is what the user builds around.
+
+### The manuals
+
+The rules that hold in both cases stay in the main manual of recursive planning. They are what counts as the user's decision, how a question is written, and how an agent resumes from an answered question. Each of the two instruction files holds only what differs.
+
+- **The user is there.** The agent asks in the chat and folds the answer into the plan at once.
+- **The user is away.** The agent raises the question with the command, marks the plan `[!]`, goes on with the work the question does not block, and names the questions it raised in its final report.
+
 ### The figures
 
 The page has its list of figures in `src/visual/pages/for-humans/maintaining-it/communication-with-the-user/`, and the list is empty. Its entry in the contents list of Maintaining it has a picture, as [in-depth.md](../in-depth.md) holds. It shows the user and the agent outside the project, with an arrow from each to the other.
@@ -56,12 +75,13 @@ The page has its list of figures in `src/visual/pages/for-humans/maintaining-it/
 ## Steps
 
 - [x] Write the page with the two ways to reach the user, the shape of a question, what a question blocks and where a question is kept.
-- [ ] Design the commands an agent manages questions with, with the user.
-- [ ] Design what each of the two instruction files tells an agent, with the user.
+- [ ] Design what each of the two instruction files tells an agent in full, with the user.
 - [ ] Design and build the figures of the page.
 
 ## Open threads
 
+- A question whose path no longer exists, because its plan moved, has to surface to the agent that moved the plan.
+- Whether an agent that asked in the chat and got no answer parks the question before its session ends.
 - One file for the whole project is written by every agent and merged across branches. Whether that needs one file per question is settled when the commands are built.
 - Whether this page takes the place of the page Questions once the engine follows it.
 - The engine and the binary are framed as plans of their own once the store and the agent's work are designed.
