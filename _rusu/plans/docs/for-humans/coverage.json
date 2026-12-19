@@ -14,7 +14,7 @@
     "apps/docs/src/visual/pages/for-humans/in-depth/first-page-pictures.tsx": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
     "apps/docs/src/visual/pages/for-humans/in-depth/in-depth.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
     "apps/docs/src/visual/pages/for-humans/in-depth/lift-entries.ts": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
-    "apps/docs/src/visual/pages/for-humans/in-depth/maintaining-it-pictures.tsx": "dc5a56056b5be5e8446110565cb540d9c09b29cd4922fe9d7a9ac2a8cd948956",
+    "apps/docs/src/visual/pages/for-humans/in-depth/maintaining-it-pictures.tsx": "6ec26fef941a2c7b565807a64e2752e076371735c66180059664968d4f92738d",
     "apps/docs/src/visual/pages/for-humans/in-depth/map/around-project.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
     "apps/docs/src/visual/pages/for-humans/in-depth/map/inside-engine.tsx": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
     "apps/docs/src/visual/pages/for-humans/in-depth/map/inside-plan-folder.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
@@ -26,7 +26,7 @@
     "apps/docs/src/visual/pages/for-humans/in-depth/using-it-pictures.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
     "apps/docs/src/visual/pages/for-humans/in-depth/what-a-project-holds-pictures.tsx": "780aab0c2d752454b14c0d17c5303f049f4ceae66ff345f2b31e963d443f7686",
     "apps/docs/tests/visual/pages/for-humans/in-depth/lift-entries.test.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/tests/visual/pages/for-humans/in-depth/pictures.test.ts": "dc5a56056b5be5e8446110565cb540d9c09b29cd4922fe9d7a9ac2a8cd948956"
+    "apps/docs/tests/visual/pages/for-humans/in-depth/pictures.test.ts": "6ec26fef941a2c7b565807a64e2752e076371735c66180059664968d4f92738d"
   },
   "installation.md": {
     "apps/docs/src/visual/pages/for-humans/installation/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084"
