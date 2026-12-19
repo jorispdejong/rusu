@@ -14,6 +14,10 @@ The page is a design of Rusu that is ahead of the engine, as the [README](../REA
 
 The user said "If the user is there, the agent can ask everything directly in the chat, whereas if the user is not there it should ask in the mechanical questions and plan folders and make sure the plan folders and questions are always up to date for cold agents." So the page shows two ways to reach the user, and which one an agent takes follows from whether the user is there.
 
+Presence is declared and never detected, because an agent cannot sense whether the user is there. The user said "The default can be that a user is there and other it is mentioned in the prompt that the user is not there."
+
+Each case has an instruction file of its own. The user said "those should probably be two separate instruction files as to not give unnecessary information when in one of the two scenarios." So an agent reads what to do when the user is there, or what to do when the user is away, and never both.
+
 ### The shape of a question
 
 The user asked for "the same format as your AskUser tool for the title, question, options, and answer". A question has these parts.
@@ -39,7 +43,11 @@ A question with a path blocks that plan. The agent that raises the question sets
 
 A question without a path blocks no plan. It is about the project, such as the user's example "Should I add convention for Rust?", or about one user. Its reader has no plan to take the context from, so its `problem` says what each answer leads to.
 
-A question about one user is stored where git ignores it. The user said it "should stay in, but gitignored".
+### The store
+
+An agent manages questions through the `rusu` command alone. The user said "Ideally, the agent would use the rusu cli for managing questions, in which case we don't really care how we store it and it can be a single json for the whole project for example." So the store is an implementation detail behind the command, and no agent reads or writes it directly.
+
+A question about one user is kept, in a file of its own that git ignores. The user said it "should stay in, but gitignored", and that such questions "should go in a separate file and be marked through the cli somehow as user-specific". So the agent marks the question as the user's own when it raises it.
 
 ### The figures
 
@@ -47,14 +55,13 @@ The page has its list of figures in `src/visual/pages/for-humans/maintaining-it/
 
 ## Steps
 
-- [x] Write the page with the two ways to reach the user, the shape of a question and what a question blocks.
-- [ ] Design where a question is stored and what the store holds, with the user.
-- [ ] Design how an agent works with a question, with the user.
+- [x] Write the page with the two ways to reach the user, the shape of a question, what a question blocks and where a question is kept.
+- [ ] Design the commands an agent manages questions with, with the user.
+- [ ] Design what each of the two instruction files tells an agent, with the user.
 - [ ] Design and build the figures of the page.
 
 ## Open threads
 
-- How an agent knows whether the user is there.
-- Where the questions about one user are stored, so that git ignores them.
+- One file for the whole project is written by every agent and merged across branches. Whether that needs one file per question is settled when the commands are built.
 - Whether this page takes the place of the page Questions once the engine follows it.
 - The engine and the binary are framed as plans of their own once the store and the agent's work are designed.

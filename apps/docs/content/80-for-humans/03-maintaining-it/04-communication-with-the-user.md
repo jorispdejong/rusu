@@ -6,6 +6,8 @@ Some decisions are the user's. The user is in the chat at some moments and away 
 
 When the user is in the chat, the agent asks there, and the answer goes into the plan folders at once. When the user is away, the agent parks the question and goes on with the work it does not block. The user answers when it suits them, and a later agent picks the work up from the answer. That agent arrives cold, so the plan folders and the parked questions always say where the work stands.
 
+An agent cannot see whether the user is there, so it is told. The user is there unless the prompt says they are away. Each of the two cases has a manual of its own, and an agent reads only the one for its case.
+
 ## A question
 
 A parked question is data, and every question has the same parts.
@@ -29,4 +31,6 @@ A question with a path blocks that plan. The agent that raises it marks the plan
 
 A question without a path blocks no plan. It is about the project, such as "Should Rust get a convention?", or about one user. No plan gives its reader the context, so its problem says what each answer leads to.
 
-A question about one user is kept out of git, so it never reaches another user.
+## Where a question is kept
+
+An agent raises, reads and removes a question through the `rusu` command, and never opens the store itself. So the store can be one file for the whole project. A question about one user is marked as such when it is raised. It goes into a second file that git ignores, so it never reaches another user.

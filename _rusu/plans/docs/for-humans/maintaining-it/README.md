@@ -28,7 +28,7 @@ The figures of a page live in `src/visual/pages/for-humans/maintaining-it/` in t
 
 # Cursor
 
-The figures of [keeping-the-instructions-true/](keeping-the-instructions-true/README.md) wait for the user's review. The design of [communication-with-the-user.md](communication-with-the-user.md) goes on with the user, at where a question is stored.
+The figures of [keeping-the-instructions-true/](keeping-the-instructions-true/README.md) wait for the user's review. The design of [communication-with-the-user.md](communication-with-the-user.md) goes on with the user, at the commands an agent manages questions with.
 
 # Open threads
 
