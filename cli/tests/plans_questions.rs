@@ -2,10 +2,12 @@ mod support;
 
 use std::io::Write;
 use std::process::Stdio;
+use std::time::Duration;
 
 use rusu::error::Error;
 use rusu::plans::json::{self, Value};
 use rusu::plans::questions::{is_id, PROJECT_STORE, USER_STORE};
+use rusu::plans::questions_lock;
 use rusu::plans::questions_raise;
 use rusu::user;
 use support::{refusal, stdout, Repo};
@@ -398,11 +400,263 @@ fn a_store_that_is_no_store_of_questions_is_refused_with_its_path() {
         ("{", "is not valid JSON"),
         (r#"{"7f3a": {}}"#, "the key is no id"),
         (r#"{"q-7f3a": {"header": "h", "problem": "p"}}"#, "`question` is not a string"),
-        (r#"{"q-7f3a": {"header": "h", "problem": "p", "question": "q?", "answer": {"selected": []}}}"#, "`answer` is not"),
+        (
+            r#"{"q-7f3a": {"header": "h", "problem": "p", "question": "q?", "options": [], "multiSelect": false, "answer": {"selected": []}}}"#,
+            "`answer` is not",
+        ),
     ] {
         repo.write(PROJECT_STORE, text);
         let cause = refusal(run(&repo, &["list"]));
         assert!(cause.contains(PROJECT_STORE) && cause.contains(expected), "{text}: {cause}");
+    }
+}
+
+fn entry(extra: &str) -> String {
+    let base = r#""header": "h", "problem": "p", "question": "q?", "options": [], "multiSelect": false"#;
+    let parts = if extra.is_empty() { base.to_string() } else { format!("{base}, {extra}") };
+    format!(r#"{{"q-7f3a": {{{parts}}}}}"#)
+}
+
+const TWO: &str = r#""options": [{"label": "A", "description": "a"}, {"label": "B", "description": "b"}]"#;
+
+#[test]
+fn a_store_is_checked_by_every_rule_of_a_question_when_it_is_read() {
+    let repo = tree();
+    let with = |options: &str, rest: &str| format!(r#"{{"q-7f3a": {{"header": "h", "problem": "p", "question": "q?", "options": {options}, "multiSelect": false{rest}}}}}"#);
+    let pair = r#"[{"label": "A", "description": "a"}, {"label": "B", "description": "b"}]"#;
+    let cases = [
+        (
+            r#"{"q-7f3a": {"header": " ", "problem": "p", "question": "q?", "options": [], "multiSelect": false}}"#.to_string(),
+            "`header` is empty",
+        ),
+        (
+            r#"{"q-7f3a": {"header": "a\nb", "problem": "p", "question": "q?", "options": [], "multiSelect": false}}"#.to_string(),
+            "`header` holds a line break",
+        ),
+        (
+            r#"{"q-7f3a": {"header": "h", "problem": "a\tb", "question": "q?", "options": [], "multiSelect": false}}"#.to_string(),
+            "holds a control character",
+        ),
+        (
+            r#"{"q-7f3a": {"header": "h", "problem": "p", "question": "q", "options": [], "multiSelect": false}}"#.to_string(),
+            "does not end in a question mark",
+        ),
+        (
+            r#"{"q-7f3a": {"header": "h", "problem": "p", "question": " ? ", "options": [], "multiSelect": false}}"#.to_string(),
+            "only a question mark",
+        ),
+        (
+            r#"{"q-7f3a": {"header": "h", "problem": "p", "question": "q?", "options": [], "multiSelect": true}}"#.to_string(),
+            "has no options",
+        ),
+        (with(r#"[{"label": "A", "description": "a"}]"#, ""), "holds one option"),
+        (with(r#"[{"label": "A", "description": "a"}, {"label": "other", "description": "b"}]"#, ""), "labelled Other"),
+        (with(r#"[{"label": "Straße", "description": "a"}, {"label": "STRASSE", "description": "b"}]"#, ""), "share the label"),
+        (with(r#"[{"label": "A", "description": ""}, {"label": "B", "description": "b"}]"#, ""), "that are not empty"),
+        (
+            with(r#"[{"label": "A", "description": "a", "x": 1}, {"label": "B", "description": "b"}]"#, ""),
+            "`options` holds an option that is not",
+        ),
+        (entry(r#""path": "src/a.rs""#), "is no plan folder and no plan file"),
+        (entry(r#""path": "_rusu/plans/files/README.md""#), "is no plan folder and no plan file"),
+        (entry(r#""path": "_rusu/plans/files/_docs/source.md""#), "is no plan folder and no plan file"),
+        (entry(r#""id": "q-7f3a""#), "the key `id` is unknown to a store"),
+        (entry(r#""header": "again""#), "the key `header` stands twice"),
+        (
+            r#"{"q-7f3a": {"header": "h", "problem": "p", "question": "q?", "multiSelect": false}}"#.to_string(),
+            "`options` is not a list",
+        ),
+        (
+            r#"{"q-7f3a": {"header": "h", "problem": "p", "question": "q?", "options": []}}"#.to_string(),
+            "`multiSelect` is not true or false",
+        ),
+        (entry(r#""answer": {"selected": [], "text": ""}"#), "no selected label and no text"),
+        (entry(r#""answer": {"selected": [], "text": "a\rb"}"#), "holds a control character"),
+        (entry(r#""answer": {"selected": ["A"], "text": ""}"#), "has no options"),
+        (entry(r#""answer": {"selected": [], "text": "t", "extra": 1}"#), "`answer` is not"),
+        (with(pair, r#", "answer": {"selected": ["a"], "text": ""}"#), "no option has that label"),
+        (with(pair, r#", "answer": {"selected": ["A", "B"], "text": ""}"#), "takes one"),
+    ];
+    for (text, expected) in cases {
+        repo.write(PROJECT_STORE, &text);
+        let cause = refusal(run(&repo, &["list"]));
+        assert!(
+            cause.contains(PROJECT_STORE) && cause.contains(expected) && cause.contains("the shape of a store entry"),
+            "{text}: {cause}"
+        );
+        repo.write(USER_STORE, &text);
+        std::fs::remove_file(repo.path(PROJECT_STORE)).unwrap();
+        let cause = refusal(run(&repo, &["show", "q-7f3a"]));
+        assert!(cause.contains(USER_STORE) && cause.contains(expected), "{text}: {cause}");
+        std::fs::remove_file(repo.path(USER_STORE)).unwrap();
+    }
+    repo.write(
+        PROJECT_STORE,
+        &format!(
+            r#"{{"q-7f3a": {{"path": "_rusu/plans/gone.md", "header": "h", "problem": "one\ntwo", "question": "q?", {TWO}, "multiSelect": true, "answer": {{"selected": ["A", "B"], "text": ""}}}}}}"#
+        ),
+    );
+    assert!(run(&repo, &["show", "q-7f3a"]).unwrap().contains("note: this question's path no longer exists"));
+}
+
+#[test]
+fn a_store_that_is_no_json_object_is_refused_with_the_fix() {
+    let repo = tree();
+    for text in ["{", "[]"] {
+        repo.write(PROJECT_STORE, text);
+        let cause = refusal(run(&repo, &["list"]));
+        assert!(cause.contains(PROJECT_STORE) && cause.contains("mend it to one JSON object"), "{text}: {cause}");
+    }
+}
+
+#[test]
+fn an_id_that_stands_twice_is_refused_with_both_places_and_a_free_id() {
+    let repo = tree();
+    let twice = r#"{
+  "q-7f3a": {"header": "First", "problem": "p", "question": "q?", "options": [], "multiSelect": false},
+  "q-7f3a": {"header": "Second", "problem": "p", "question": "q?", "options": [], "multiSelect": false}
+}"#;
+    repo.write(PROJECT_STORE, twice);
+    let cause = refusal(run(&repo, &["list"]));
+    assert!(
+        cause.contains(&format!("{PROJECT_STORE} holds the id `q-7f3a` twice")) && cause.contains("`First`") && cause.contains("`Second`") && cause.contains("rename one of them to `q-"),
+        "{cause}"
+    );
+    assert!(!cause.contains("`q-7f3a`, an id no store holds"), "{cause}");
+    let once = r#"{"q-7f3a": {"header": "Project", "problem": "p", "question": "q?", "options": [], "multiSelect": false}}"#;
+    repo.write(PROJECT_STORE, once);
+    repo.write(USER_STORE, &once.replace("Project", "Mine"));
+    for args in [vec!["list"], vec!["show", "q-7f3a"], vec!["resolve", "q-7f3a"], vec!["answer", "q-7f3a", "--text", "x"]] {
+        let cause = refusal(run(&repo, &args));
+        assert!(
+            cause.contains(&format!("stands in {PROJECT_STORE}, as the question `Project`, and in {USER_STORE}, as the question `Mine`")) && cause.contains("rename one of them"),
+            "{args:?}: {cause}"
+        );
+    }
+    assert!(refusal(raise_from(&repo, "", &[], ASK)).contains("stands in"));
+    assert_eq!(repo.read(PROJECT_STORE).as_deref(), Some(once));
+}
+
+#[test]
+fn raise_refuses_prose_that_breaks_the_rules_of_its_characters() {
+    let repo = tree();
+    let cases = [
+        (r#"{"header": "two\nlines", "problem": "p", "question": "q?"}"#, "`header` holds a line break"),
+        (r#"{"header": "a\u2028b", "problem": "p", "question": "q?"}"#, "`header` holds a line break"),
+        (r#"{"header": "h", "problem": "a\tb", "question": "q?"}"#, "`problem` holds a control character"),
+        (r#"{"header": "h", "problem": "p", "question": "a\u0007b?"}"#, "`question` holds a control character"),
+        (r#"{"header": "h", "problem": "p", "question": "?"}"#, "only a question mark"),
+        (r#"{"header": "h", "problem": "p", "question": " ?? "}"#, "only a question mark"),
+    ];
+    for (input, expected) in cases {
+        let cause = refusal(raise_from(&repo, "", &[], input));
+        assert!(cause.contains(expected), "{input}: {cause}");
+    }
+    for options in [
+        r#"[{"label": "Straße", "description": "a"}, {"label": "STRASSE", "description": "b"}]"#,
+        r#"[{"label": "Ärger", "description": "a"}, {"label": "äRGER", "description": "b"}]"#,
+        r#"[{"label": "ΟΔΟΣ", "description": "a"}, {"label": "οδοσ", "description": "b"}]"#,
+    ] {
+        let cause = refusal(raise_from(&repo, "", &[], &ask(&format!(r#""options": {options}"#))));
+        assert!(cause.contains("share the label"), "{options}: {cause}");
+    }
+    let cause = refusal(raise_from(
+        &repo,
+        "",
+        &[],
+        &ask(r#""options": [{"label": "A\tB", "description": "a"}, {"label": "C", "description": "b"}]"#),
+    ));
+    assert!(cause.contains("holds a control character"), "{cause}");
+    assert_eq!(stores(&repo), (None, None));
+    let id = raise(&repo, r#"{"header": "h", "problem": "one\ntwo", "question": "Which one?"}"#);
+    assert!(run(&repo, &["show", &id]).unwrap().contains("problem: one\ntwo"));
+    let cause = refusal(run(&repo, &["answer", &id, "--text", "a\tb"]));
+    assert!(cause.contains("holds a control character"), "{cause}");
+}
+
+#[test]
+fn commands_that_write_at_the_same_moment_all_land() {
+    let repo = tree();
+    let children: Vec<_> = (0..24)
+        .map(|_| {
+            let mut child = repo
+                .binary("", &["questions", "raise"])
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .spawn()
+                .unwrap();
+            child.stdin.take().unwrap().write_all(ASK.as_bytes()).unwrap();
+            child
+        })
+        .collect();
+    let mut ids: Vec<String> = children
+        .into_iter()
+        .map(|child| {
+            let output = child.wait_with_output().unwrap();
+            assert!(output.status.success(), "{}", support::stderr(&output));
+            stdout(&output).trim().to_string()
+        })
+        .collect();
+    ids.sort();
+    let stored: Vec<String> = repo.json(PROJECT_STORE).unwrap().as_object().unwrap().iter().map(|(key, _)| key.clone()).collect();
+    assert_eq!(stored, ids);
+    let answers: Vec<_> = ids
+        .iter()
+        .map(|id| repo.binary("", &["questions", "answer", id, "--text", "yes"]).stdout(Stdio::piped()).spawn().unwrap())
+        .collect();
+    for child in answers {
+        assert!(child.wait_with_output().unwrap().status.success());
+    }
+    let answered = json::parse(&run(&repo, &["list", "--answered", "--json"]).unwrap()).unwrap();
+    assert_eq!(answered.as_list().map(Vec::len), Some(ids.len()));
+    assert!(repo.read(questions_lock::LOCK).is_none());
+}
+
+#[test]
+fn a_lock_left_behind_is_named_with_the_fix_and_reading_needs_no_lock() {
+    let repo = tree();
+    let id = raise(&repo, ASK);
+    repo.write(questions_lock::LOCK, "4242\n");
+    let cause = match questions_lock::hold_waiting(&repo.root, Duration::from_millis(50)) {
+        Err(Error::Refused(cause)) => cause,
+        _ => panic!("the lock was taken"),
+    };
+    assert!(
+        cause.contains(questions_lock::LOCK) && cause.contains("process 4242") && cause.contains(&format!("delete {}", questions_lock::LOCK)),
+        "{cause}"
+    );
+    assert!(run(&repo, &["show", &id]).is_ok());
+    assert!(run(&repo, &["list"]).is_ok());
+    std::fs::remove_file(repo.path(questions_lock::LOCK)).unwrap();
+    assert!(refusal(run(&repo, &["answer", &id, "--select", "A"])).contains("has no options"));
+    assert!(refusal(raise_from(&repo, "", &[], "{}")).contains("is missing"));
+    assert!(repo.read(questions_lock::LOCK).is_none());
+    let bare = Repo::new();
+    assert!(refusal(run(&bare, &["resolve", "q-0000"])).contains("does not run on Rusu"));
+}
+
+#[cfg(unix)]
+#[test]
+fn a_path_that_is_a_link_leading_nowhere_counts_as_gone() {
+    let repo = tree();
+    let id = raise(&repo, &ask(r#""path": "_rusu/plans/files/ingest.md""#));
+    let missing = |repo: &Repo| json::parse(&run(repo, &["show", &id, "--json"]).unwrap()).unwrap().get("pathMissing").cloned();
+    std::fs::remove_file(repo.path("_rusu/plans/files/ingest.md")).unwrap();
+    std::os::unix::fs::symlink("nowhere.md", repo.path("_rusu/plans/files/ingest.md")).unwrap();
+    assert_eq!(missing(&repo), Some(Value::Bool(true)));
+    std::fs::remove_file(repo.path("_rusu/plans/files/ingest.md")).unwrap();
+    std::os::unix::fs::symlink("README.md", repo.path("_rusu/plans/files/ingest.md")).unwrap();
+    assert_eq!(missing(&repo), Some(Value::Bool(false)));
+}
+
+#[test]
+fn list_refuses_a_path_outside_the_repository_with_the_fix() {
+    let repo = tree();
+    let outside = repo.root.parent().unwrap().to_string_lossy().to_string();
+    for raw in [outside.as_str(), "../.."] {
+        let cause = refusal(run(&repo, &["list", "--under", raw]));
+        assert!(cause.contains("lies outside the repository") && cause.contains("give a plan folder or plan file"), "{raw}: {cause}");
     }
 }
 

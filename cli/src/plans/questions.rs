@@ -7,7 +7,8 @@ use crate::error::Error;
 use crate::files;
 use crate::plans::json::{self, Value};
 use crate::plans::plan_md::README_FILENAME;
-use crate::plans::tree::{self, Entries};
+use crate::plans::questions_rules as rules;
+use crate::plans::tree::{self, Entries, RUSU_DIR};
 
 pub const PROJECT_STORE: &str = "_rusu/questions.json";
 pub const USER_STORE: &str = "_rusu/user/questions.json";
@@ -16,6 +17,8 @@ const ID_PREFIX: &str = "q-";
 const ID_DIGITS: usize = 4;
 const ID_SPACE: u32 = 1 << 16;
 const PATH_MISSING_NOTE: &str = "this question's path no longer exists";
+const STORE_KEYS: [&str; 7] = ["path", "header", "problem", "question", "options", "multiSelect", "answer"];
+const ENTRY_SHAPE: &str = r#""q-7f3a": {"path": "_rusu/plans/files", "header": "...", "problem": "...", "question": "...?", "options": [{"label": "...", "description": "..."}, {"label": "...", "description": "..."}], "multiSelect": false, "answer": {"selected": ["..."], "text": "..."}}, where `path` and `answer` are optional and `options` is [] or holds two or more"#;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Store {
@@ -71,16 +74,26 @@ pub fn is_id(text: &str) -> bool {
         .is_some_and(|digits| digits.len() == ID_DIGITS && digits.chars().all(|c| c.is_ascii_digit() || ('a'..='f').contains(&c)))
 }
 
-pub fn read_store(root: &Path, store: Store) -> Result<Vec<Question>, Error> {
-    let path = store.path(root);
-    let entries = tree::read_json(&path, "a store of questions")?;
-    entries.iter().map(|(id, value)| question_from(id, value).map_err(|what| malformed(store, id, &what))).collect()
+pub fn require_rusu(root: &Path) -> Result<(), Error> {
+    if root.join(RUSU_DIR).is_dir() {
+        return Ok(());
+    }
+    Err(Error::Refused(format!(
+        "{} holds no {RUSU_DIR}/ folder, so it does not run on Rusu: run `rusu init` first",
+        root.display()
+    )))
 }
 
 pub fn read_all(root: &Path) -> Result<Vec<Stored>, Error> {
+    let project = raw_entries(root, Store::Project)?;
+    let user = raw_entries(root, Store::User)?;
+    refuse_an_id_twice(&project, &user)?;
     let mut all = Vec::new();
-    for store in [Store::Project, Store::User] {
-        all.extend(read_store(root, store)?.into_iter().map(|question| Stored { question, store }));
+    for (store, entries) in [(Store::Project, &project), (Store::User, &user)] {
+        for (id, value) in entries {
+            let question = question_from(id, value).map_err(|what| malformed(store, id, &what))?;
+            all.push(Stored { question, store });
+        }
     }
     all.sort_by(|a, b| a.question.id.cmp(&b.question.id));
     Ok(all)
@@ -118,7 +131,10 @@ pub fn unknown(id: &str) -> Error {
 }
 
 pub fn new_id(all: &[Stored]) -> Result<String, Error> {
-    let taken: BTreeSet<&str> = all.iter().map(|stored| stored.question.id.as_str()).collect();
+    free_id(&all.iter().map(|stored| stored.question.id.as_str()).collect())
+}
+
+fn free_id(taken: &BTreeSet<&str>) -> Result<String, Error> {
     let start = random_number() % ID_SPACE;
     (0..ID_SPACE)
         .map(|step| format!("{ID_PREFIX}{:04x}", (start + step) % ID_SPACE))
@@ -131,7 +147,7 @@ pub fn new_id(all: &[Stored]) -> Result<String, Error> {
 }
 
 pub fn path_missing(question: &Question, root: &Path) -> bool {
-    question.path.as_ref().is_some_and(|path| !files::holds(&root.join(path)))
+    question.path.as_ref().is_some_and(|path| !root.join(path).exists())
 }
 
 pub fn shown_value(stored: &Stored, root: &Path) -> Value {
@@ -239,50 +255,115 @@ fn question_entries(question: &Question) -> Entries {
     entries
 }
 
+fn raw_entries(root: &Path, store: Store) -> Result<Entries, Error> {
+    let path = store.path(root);
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+    let text = std::fs::read_to_string(&path).map_err(|cause| files::io(&path, cause))?;
+    let value = json::parse_keeping_duplicates(&text).map_err(|cause| broken_store(store, &format!("is not valid JSON ({cause})")))?;
+    match value {
+        Value::Object(entries) => Ok(entries),
+        _ => Err(broken_store(store, "is not a JSON object")),
+    }
+}
+
+fn refuse_an_id_twice(project: &Entries, user: &Entries) -> Result<(), Error> {
+    let taken: BTreeSet<&str> = project.iter().chain(user).map(|(id, _)| id.as_str()).collect();
+    let fix = || {
+        let free = free_id(&taken).map(|id| format!("`{id}`")).unwrap_or_else(|_| "an id no store holds".to_string());
+        format!("when the two are one question, delete one of them; otherwise rename one of them to {free}, an id no store holds")
+    };
+    for (store, entries) in [(Store::Project, project), (Store::User, user)] {
+        for (index, (id, value)) in entries.iter().enumerate() {
+            if let Some((_, twin)) = entries[index + 1..].iter().find(|(other, _)| other == id) {
+                return Err(Error::Refused(format!(
+                    "{} holds the id `{id}` twice, as the question {} and as the question {}. A merge that kept a question of each branch under one id leaves this: {}",
+                    store.rel(),
+                    header_of(value),
+                    header_of(twin),
+                    fix()
+                )));
+            }
+        }
+    }
+    if let Some((id, value)) = project.iter().find(|(id, _)| user.iter().any(|(other, _)| other == id)) {
+        let twin = user.iter().find(|(other, _)| other == id).map(|(_, twin)| twin).unwrap_or(value);
+        return Err(Error::Refused(format!(
+            "the id `{id}` stands in {PROJECT_STORE}, as the question {}, and in {USER_STORE}, as the question {}. No two questions share an id across both stores: {}",
+            header_of(value),
+            header_of(twin),
+            fix()
+        )));
+    }
+    Ok(())
+}
+
+fn header_of(value: &Value) -> String {
+    value
+        .get("header")
+        .and_then(Value::as_text)
+        .map(|header| format!("`{header}`"))
+        .unwrap_or_else(|| "without a header".to_string())
+}
+
 fn question_from(id: &str, value: &Value) -> Result<Question, String> {
     if !is_id(id) {
         return Err("the key is no id such as q-7f3a".to_string());
     }
-    if value.as_object().is_none() {
+    let Some(entries) = value.as_object() else {
         return Err("it is not a JSON object".to_string());
+    };
+    for (index, (key, _)) in entries.iter().enumerate() {
+        if !STORE_KEYS.contains(&key.as_str()) {
+            return Err(format!("the key `{key}` is unknown to a store"));
+        }
+        if entries[..index].iter().any(|(earlier, _)| earlier == key) {
+            return Err(format!("the key `{key}` stands twice"));
+        }
     }
     let text = |key: &str| value.get(key).and_then(Value::as_text).map(str::to_string).ok_or_else(|| format!("`{key}` is not a string"));
+    let (header, problem, asked) = (text("header")?, text("problem")?, text("question")?);
     let path = match value.get("path") {
         None => None,
         Some(Value::Text(path)) => Some(path.clone()),
         Some(_) => return Err("`path` is not a string".to_string()),
     };
     let options = match value.get("options") {
-        None => Vec::new(),
         Some(Value::List(items)) => items
             .iter()
             .map(choice_from)
             .collect::<Option<Vec<_>>>()
-            .ok_or("`options` holds an option that is not a label and a description")?,
-        Some(_) => return Err("`options` is not a list".to_string()),
+            .ok_or("`options` holds an option that is not a `label` and a `description`")?,
+        _ => return Err("`options` is not a list".to_string()),
     };
     let multi_select = match value.get("multiSelect") {
-        None => false,
         Some(Value::Bool(flag)) => *flag,
-        Some(_) => return Err("`multiSelect` is not true or false".to_string()),
+        _ => return Err("`multiSelect` is not true or false".to_string()),
     };
     let answer = match value.get("answer") {
         None => None,
         Some(answer) => Some(answer_from(answer).ok_or("`answer` is not `selected` and `text`")?),
     };
-    Ok(Question {
+    let question = Question {
         id: id.to_string(),
         path,
-        header: text("header")?,
-        problem: text("problem")?,
-        question: text("question")?,
+        header,
+        problem,
+        question: asked,
         options,
         multi_select,
         answer,
-    })
+    };
+    rules::check(&question)?;
+    if let Some(answer) = &question.answer {
+        rules::check_answer(&question, answer)?;
+    }
+    Ok(question)
 }
 
 fn choice_from(value: &Value) -> Option<Choice> {
+    exactly(value, &["label", "description"])?;
     Some(Choice {
         label: value.get("label")?.as_text()?.to_string(),
         description: value.get("description")?.as_text()?.to_string(),
@@ -290,6 +371,7 @@ fn choice_from(value: &Value) -> Option<Choice> {
 }
 
 fn answer_from(value: &Value) -> Option<Answer> {
+    exactly(value, &["selected", "text"])?;
     let selected = value.get("selected")?.as_list()?.iter().map(|label| label.as_text().map(str::to_string)).collect::<Option<Vec<_>>>()?;
     Some(Answer {
         selected,
@@ -297,9 +379,22 @@ fn answer_from(value: &Value) -> Option<Answer> {
     })
 }
 
+fn exactly(value: &Value, keys: &[&str]) -> Option<()> {
+    let entries = value.as_object()?;
+    let names: Vec<&str> = entries.iter().map(|(key, _)| key.as_str()).collect();
+    (names.len() == keys.len() && keys.iter().all(|key| names.contains(key))).then_some(())
+}
+
+fn broken_store(store: Store, what: &str) -> Error {
+    Error::Refused(format!(
+        "{} {what}. Only the rusu questions commands write it, so a merge by hand left it broken: mend it to one JSON object that holds each question under its id, as {ENTRY_SHAPE}",
+        store.rel()
+    ))
+}
+
 fn malformed(store: Store, id: &str, what: &str) -> Error {
     Error::Refused(format!(
-        "{} holds an entry `{id}` that is no question: {what}. Only the rusu questions commands write the file, so mend the entry by hand, such as after a merge, to the shape `rusu questions show --json` prints",
+        "{} holds an entry `{id}` that is no question: {what}. Only the rusu questions commands write the file, so a merge by hand left it broken: mend the entry to the shape of a store entry, {ENTRY_SHAPE}",
         store.rel()
     ))
 }

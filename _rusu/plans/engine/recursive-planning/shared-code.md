@@ -32,7 +32,7 @@ A prefix covers a path when the two are equal or the path sits in a folder below
 
 ### JSON
 
-The binary uses the standard library alone, so it holds its own JSON reader and writer. The reader keeps the keys of an object in the order of the file, and a key given twice keeps its last value. The writer prints an indent of two spaces, the keys in the order given, characters outside ASCII as they are, and a line feed at the end.
+The binary uses the standard library alone, so it holds its own JSON reader and writer. The reader keeps the keys of an object in the order of the file, and a key given twice keeps its last value. A second reader keeps every value of a key given twice, in the order of the file, for a file where a key that stands twice is an error to refuse, such as [a store of questions](questions.md). The writer prints an indent of two spaces, the keys in the order given, characters outside ASCII as they are, and a line feed at the end.
 
 A file that is absent reads as an empty object. A file that is not JSON, or whose top value is not an object, is refused with its path.
 

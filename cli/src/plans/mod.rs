@@ -18,8 +18,10 @@ pub mod plan_md;
 pub mod questions;
 pub mod questions_answer;
 pub mod questions_list;
+pub mod questions_lock;
 pub mod questions_raise;
 pub mod questions_resolve;
+pub mod questions_rules;
 pub mod questions_show;
 pub mod tree;
 

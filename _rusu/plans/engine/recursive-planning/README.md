@@ -34,7 +34,7 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 - [x] [coverage.md](coverage.md) -> the record that ties a plan to its code files, the boundary, and the commands that write both
 - [x] [drift.md](drift.md) -> the detector and the drift report
 - [x] [plan-search.md](plan-search.md) -> the command that maps a request's terms to the plans that cover matching files
-- [~] [questions.md](questions.md) -> the questions that wait for the user, their stores and the commands that manage them
+- [x] [questions.md](questions.md) -> the questions that wait for the user, their stores and the commands that manage them
 - [x] [manuals.md](manuals.md) -> the agent manual and its linked manuals
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
 - [x] [entering-and-leaving.md](entering-and-leaving.md) -> the manuals for placing a request and for closing out
@@ -43,7 +43,7 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 
 # Cursor
 
-The open steps of [questions.md](questions.md) are next.
+No cursor yet.
 
 # Open threads
 

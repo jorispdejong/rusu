@@ -19,7 +19,7 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     }
     let root = git::repo_root(start)?;
     let under = match parsed.value("--under") {
-        Some(raw) => Some(questions::without_readme(&paths::relative(&paths::resolve_arg(raw, start, &root)?, &root)?)),
+        Some(raw) => Some(under(raw, start, &root)?),
         None => None,
     };
     let all = questions::read_all(&root)?;
@@ -39,4 +39,15 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
         return Ok(if all.is_empty() { "no questions".to_string() } else { "no question matches".to_string() });
     }
     Ok(questions::listed_text(&shown, &root))
+}
+
+fn under(raw: &str, start: &Path, root: &Path) -> Result<String, Error> {
+    let resolved = paths::resolve_arg(raw, start, root)?;
+    if !paths::is_within(&resolved, root) {
+        return Err(Error::Refused(format!(
+            "--under {raw} lies outside the repository ({}): give a plan folder or plan file of this repository, such as _rusu/plans/files",
+            root.display()
+        )));
+    }
+    Ok(questions::without_readme(&paths::relative(&resolved, root)?))
 }

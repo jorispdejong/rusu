@@ -40,7 +40,19 @@ pub fn text(value: &str) -> Value {
 }
 
 pub fn parse(text: &str) -> Result<Value, String> {
-    let mut reader = Reader { chars: text.chars().collect(), at: 0 };
+    read(text, false)
+}
+
+pub fn parse_keeping_duplicates(text: &str) -> Result<Value, String> {
+    read(text, true)
+}
+
+fn read(text: &str, keep_duplicates: bool) -> Result<Value, String> {
+    let mut reader = Reader {
+        chars: text.chars().collect(),
+        at: 0,
+        keep_duplicates,
+    };
     reader.skip_space();
     let value = reader.value()?;
     reader.skip_space();
@@ -59,6 +71,7 @@ pub fn render(value: &Value) -> String {
 struct Reader {
     chars: Vec<char>,
     at: usize,
+    keep_duplicates: bool,
 }
 
 impl Reader {
@@ -123,8 +136,8 @@ impl Reader {
             self.skip_space();
             let value = self.value()?;
             match entries.iter_mut().find(|(name, _)| *name == key) {
-                Some(entry) => entry.1 = value,
-                None => entries.push((key, value)),
+                Some(entry) if !self.keep_duplicates => entry.1 = value,
+                _ => entries.push((key, value)),
             }
             self.skip_space();
             match self.peek() {
@@ -322,7 +335,7 @@ fn write_string(text: &str, out: &mut String) {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse, render, text, Value};
+    use super::{parse, parse_keeping_duplicates, render, text, Value};
 
     #[test]
     fn reads_every_kind_of_value() {
@@ -340,6 +353,14 @@ mod tests {
     #[test]
     fn keeps_the_last_value_of_a_key_given_twice() {
         assert_eq!(parse(r#"{"a": 1, "b": 2, "a": 3}"#).unwrap(), parse(r#"{"a": 3, "b": 2}"#).unwrap());
+    }
+
+    #[test]
+    fn keeps_every_value_of_a_key_given_twice_when_asked() {
+        let number = |digits: &str| Value::Number(digits.to_string());
+        let inner = Value::Object(vec![("c".to_string(), number("4")), ("c".to_string(), number("5"))]);
+        let expected = Value::Object(vec![("a".to_string(), number("1")), ("a".to_string(), number("3")), ("b".to_string(), inner)]);
+        assert_eq!(parse_keeping_duplicates(r#"{"a": 1, "a": 3, "b": {"c": 4, "c": 5}}"#), Ok(expected));
     }
 
     #[test]
