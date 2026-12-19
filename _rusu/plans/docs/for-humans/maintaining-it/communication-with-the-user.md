@@ -1,0 +1,60 @@
+# Communication with the user
+
+## What & why
+
+An agent reaches the user in the chat, through the question tool, through `QUESTIONS.md` and in its final report. Which of them an agent takes is spread over several manuals. A question in `QUESTIONS.md` is prose an agent writes and reads by hand, so nothing can list the open questions, and the user can build nothing around them. This plan holds the page at `/for-humans/maintaining-it/communication-with-the-user`, from `content/80-for-humans/03-maintaining-it/04-communication-with-the-user.md`. The page is the design of how an agent working in Rusu communicates with the user. The channel as the manuals hold it is explained by [questions.md](questions.md).
+
+## Approach
+
+The user said "I want to make it more mechanical", because "a mechanical way of questions will streamline the communication of agents working in rusu with the user". So a question is data in one fixed shape, and the user reads it through whatever is built around that data. The user said "I won't need markdown to read the questions. Once it's mechanical, I can easily build something around it."
+
+The page is a design of Rusu that is ahead of the engine, as the [README](../README.md) of the section allows. The manuals and the binary follow it.
+
+### In the chat or parked
+
+The user said "If the user is there, the agent can ask everything directly in the chat, whereas if the user is not there it should ask in the mechanical questions and plan folders and make sure the plan folders and questions are always up to date for cold agents." So the page shows two ways to reach the user, and which one an agent takes follows from whether the user is there.
+
+### The shape of a question
+
+The user asked for "the same format as your AskUser tool for the title, question, options, and answer". A question has these parts.
+
+- **`id`** names the question. It is generated when the question is raised, and the agent never chooses it. It is unique across the plan tree, so a question whose plan moves keeps its name.
+- **`path`** is the plan folder or the plan file the question blocks. It is optional.
+- **`header`** is a short label.
+- **`problem`** is the situation in plain words, for a reader who does not know the concern. The user said it is "a necessary addition to the question".
+- **`question`** is one sentence that ends in a question mark.
+- **`options`** are the directions, each with a label and a description. A question can have none, and its answer is then written.
+- **`multiSelect`** says whether several options can be chosen.
+- **`answer`** holds the chosen options, the user's own words, or both. It is absent while the question is open.
+
+These rules hold for every question.
+
+- **A question stays neutral.** It recommends no option. The user said "Let's keep the neutral rule."
+- **The user can always write.** "Other" is added by whatever shows the question, and is never stored as an option.
+- **A question has no status.** It has an answer or it has none, and an answered question is removed once an agent has acted on it. The user said "Questions are not retained".
+
+### What a question blocks
+
+A question with a path blocks that plan. The agent that raises the question sets the `[!]` marker and propagates it, by hand. The user said the plan files "are still prose in the end and prose is prone to inconsistencies, so it cannot automatically block the plan".
+
+A question without a path blocks no plan. It is about the project, such as the user's example "Should I add convention for Rust?", or about one user. Its reader has no plan to take the context from, so its `problem` says what each answer leads to.
+
+A question about one user is stored where git ignores it. The user said it "should stay in, but gitignored".
+
+### The figures
+
+The page has its list of figures in `src/visual/pages/for-humans/maintaining-it/communication-with-the-user/`, and the list is empty. Its entry in the contents list of Maintaining it has a picture, as [in-depth.md](../in-depth.md) holds. It shows the user and the agent outside the project, with an arrow from each to the other.
+
+## Steps
+
+- [x] Write the page with the two ways to reach the user, the shape of a question and what a question blocks.
+- [ ] Design where a question is stored and what the store holds, with the user.
+- [ ] Design how an agent works with a question, with the user.
+- [ ] Design and build the figures of the page.
+
+## Open threads
+
+- How an agent knows whether the user is there.
+- Where the questions about one user are stored, so that git ignores them.
+- Whether this page takes the place of the page Questions once the engine follows it.
+- The engine and the binary are framed as plans of their own once the store and the agent's work are designed.

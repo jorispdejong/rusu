@@ -9,6 +9,7 @@ import { UPGRADE_PAGE_FIGURES } from './pages/for-humans/add-to-project/upgrade/
 import { FOR_HUMANS_FIGURES } from './pages/for-humans/figures';
 import { INSTALLATION_PAGE_FIGURES } from './pages/for-humans/installation/figures';
 import { LIBRARY_PAGE_FIGURES } from './pages/for-humans/library/figures';
+import { COMMUNICATION_WITH_THE_USER_PAGE_FIGURES } from './pages/for-humans/maintaining-it/communication-with-the-user/figures';
 import { KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/figures';
 import { HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures';
 import { DRIFT_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/drift/figures';
@@ -68,6 +69,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${MAINTAINING}/keeping-the-instructions-true`]: KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES,
   [`${MAINTAINING}/keeping-the-instructions-true/how-to-write-instructions`]: HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES,
   [`${MAINTAINING}/questions`]: QUESTIONS_PAGE_FIGURES,
+  [`${MAINTAINING}/communication-with-the-user`]: COMMUNICATION_WITH_THE_USER_PAGE_FIGURES,
   [`${MAINTAINING}/sharing-the-project`]: GIT_PAGE_FIGURES,
   '/for-humans/a-session': SESSION_PAGE_FIGURES,
   '/for-humans/library': LIBRARY_PAGE_FIGURES,

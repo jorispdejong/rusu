@@ -12,7 +12,7 @@ describe('pictureOf', () => {
   test('gives every pictured address a picture', () => {
     const routes = picturedRoutes();
 
-    expect(routes).toHaveLength(30);
+    expect(routes).toHaveLength(31);
     expect(routes.map(pictureOf).every(Boolean)).toBe(true);
   });
 });

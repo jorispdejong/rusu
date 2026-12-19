@@ -1,0 +1,32 @@
+# Communication with the user
+
+Some decisions are the user's. The user is in the chat at some moments and away at others. So an agent has two ways to reach the user, and a question has one fixed shape.
+
+## In the chat or parked
+
+When the user is in the chat, the agent asks there, and the answer goes into the plan folders at once. When the user is away, the agent parks the question and goes on with the work it does not block. The user answers when it suits them, and a later agent picks the work up from the answer. That agent arrives cold, so the plan folders and the parked questions always say where the work stands.
+
+## A question
+
+A parked question is data, and every question has the same parts.
+
+- `id` is the name of the question. It is generated when the question is raised, and no other question in the plan tree has it.
+- `path` is the plan folder or the plan file the question blocks. A question can stand without one.
+- `header` is a short label.
+- `problem` is the situation in plain words, for a reader who does not know the concern.
+- `question` is one sentence that ends in a question mark.
+- `options` are the directions to choose from, each with a label and a description. A question can have none.
+- `multiSelect` says whether the user can choose several options.
+- `answer` holds the options the user chose, the words the user wrote, or both. It is absent until the user answers.
+
+The options are neutral, and a question recommends none of them. The user can always write an answer of their own. Whatever shows the question adds "Other" for that, so "Other" is never stored as an option.
+
+A question has no status. It is open until it has an answer, and it is removed once an agent has acted on the answer.
+
+## What a question blocks
+
+A question with a path blocks that plan. The agent that raises it marks the plan `[!]` itself, and the marker travels up the tree.
+
+A question without a path blocks no plan. It is about the project, such as "Should Rust get a convention?", or about one user. No plan gives its reader the context, so its problem says what each answer leads to.
+
+A question about one user is kept out of git, so it never reaches another user.

@@ -43,6 +43,25 @@ export const MAINTAINING_PICTURES: Record<string, ReactNode> = {
       <MapAgent x={224} y={54} />
     </AroundOpenRusu>
   ),
+  [`${MAINTAINING}/communication-with-the-user`]: (
+    <AroundOpenRusu>
+      <circle cx='30' cy='66' r='12' className='fill-ink' />
+      <Name x={30} y={46} kind='thing'>
+        user
+      </Name>
+      <Pointer path='M204 56 C150 40 96 44 50 60 m8 -6 l-8 6 l9 3' owner='agent' />
+      <Pointer path='M48 78 C96 96 150 94 204 72 m-9 0 l9 0 l-4 8' owner='user' />
+      <Tail
+        points={[
+          { x: 280, y: 68 },
+          { x: 268, y: 60 },
+          { x: 256, y: 55 },
+          { x: 242, y: 53 },
+        ]}
+      />
+      <MapAgent x={224} y={54} />
+    </AroundOpenRusu>
+  ),
   [`${MAINTAINING}/sharing-the-project`]: (
     <AroundLitRusu work='lit'>
       <Tail

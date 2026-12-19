@@ -55,6 +55,7 @@ The tree has these pages, each under `/for-humans`. A folder of `content/80-for-
   - `/keeping-the-plans-true`, with `/what-is-true-now`, `/memory` and `/drift` below it, held by [keeping-the-plans-true/](maintaining-it/keeping-the-plans-true/README.md).
   - `/keeping-the-instructions-true`, with `/how-to-write-instructions` below it, held by [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md).
   - `/questions`, held by [questions.md](maintaining-it/questions.md).
+  - `/communication-with-the-user`, held by [communication-with-the-user.md](maintaining-it/communication-with-the-user.md).
   - `/sharing-the-project`, held by [sharing-the-project.md](maintaining-it/sharing-the-project.md).
 - `/a-session`, held by [a-session.md](a-session.md).
 - `/library`, held by [library.md](library.md).
@@ -96,7 +97,7 @@ The user steers in small steps, after seeing each result. So a page is built and
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
 - [~] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions
 - [~] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work
-- [~] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, questions, and sharing the project
+- [~] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, questions, communication with the user, and sharing the project
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
 - [~] [library.md](library.md) -> the conventions a project can take
 - [~] [installation.md](installation.md) -> the `rusu` command, installed once on a machine
