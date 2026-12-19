@@ -42,7 +42,7 @@ An agent that finds a convention whose part of the stack the repository no longe
 
 ### The questions
 
-Taking a template, researching a convention and removing a convention all go to the user through the question tool, and never through `QUESTIONS.md`. Each question is answered with a yes or a no in one click, so the user spends no more than a glance on it.
+Taking a template, researching a convention and removing a convention are each asked of the user as one question with a yes and a no. A question about how to work in the project has no plan to hold it, so when the user is away it is raised without a path, as [manuals.md](../recursive-planning/manuals.md) holds. When the user is there, it is answered in one click, so the user spends no more than a glance on it.
 
 A no is written nowhere, so the same question can return in a later session. A no the user means to last is a matter for [self-maintenance](../self-maintenance/updates.md), which judges whether it is written.
 

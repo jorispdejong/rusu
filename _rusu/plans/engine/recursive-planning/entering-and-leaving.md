@@ -13,11 +13,11 @@ The steps themselves belong to the agent manual, which [manuals.md](manuals.md) 
 `INTAKE.md` takes a request that says nothing about where it belongs. It does two things in order.
 
 - **Place.** The agent searches coverage and the plan prose for the terms of the request, then confirms a candidate by reading concerns from the top of the tree down. A request with several concerns lands in several places and is never forced under one plan.
-- **Frame.** The request becomes a new child plan with its What & why stated and its Approach `TBD`. A small part becomes a plan `.md` file, and a large one becomes a plan folder. A large concern has its design forks raised in its `QUESTIONS.md` at framing.
+- **Frame.** The request becomes a new child plan with its What & why stated and its Approach `TBD`. A small part becomes a plan `.md` file, and a large one becomes a plan folder. A large concern has its design forks raised at framing, as questions about its folder.
 
 Intake states the problem and stops. It proposes no approach unless the user asks for one.
 
-An obvious place is taken and reported. An ambiguous place among known candidates is a question in the `QUESTIONS.md` of the likeliest one. A request with no place at all is asked of the user directly, because no plan exists to hold the question.
+An obvious place is taken and reported. An ambiguous place among known candidates is a question about the likeliest one. A request with no place at all is a question without a path, because no plan exists to hold it.
 
 ### Close-out
 

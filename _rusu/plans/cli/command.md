@@ -20,13 +20,15 @@ Some commands complete and still report something to act on, such as drift or a 
 
 A command that fails returns an error. The binary prints it to standard error as `rusu: <message>` and exits with one.
 
-A command on the plans ends its text or its findings with a notice when the user of the project is not set up, as [user-setup.md](../engine/user-instructions/user-setup.md) holds.
+A command on the plans ends its text or its findings with a notice when the user of the project is not set up, as [user-setup.md](../engine/user-instructions/user-setup.md) holds. A command called with `--help` or `--json` before a bare `--` prints no notice, so its usage and its JSON stay whole.
 
 ### The modules of a command
 
 A command of the engine is one module with a `run` function. The commands of the plan system are modules under `cli/src/plans/`, and the hook commands are modules under `cli/src/hooks/`. The code that several commands share sits beside them, and [shared-code.md](../engine/recursive-planning/shared-code.md) owns it.
 
 The binary reads the current directory of the process once, and hands it to the command as the folder it starts from. A command never reads the current directory itself. So the tests of the crate run side by side in one process.
+
+A command that reads standard input takes the reading as a function, and the binary hands it the one function of the crate that reads standard input. That function reads nothing when standard input is a terminal, so the command can refuse instead of waiting. A test hands the command a function that returns its text.
 
 A group of the engine's commands is dispatched by one helper. A group called with no command, or with a command it lacks, answers with the usage of the group as an error. `--help` as the command prints the usage of the group. `--help` among the arguments of a command, before a bare `--`, prints the usage of that command and runs nothing.
 

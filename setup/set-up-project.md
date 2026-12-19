@@ -9,7 +9,7 @@ Rusu is placed in this project and needs to be set up with the user. First, to u
 
 Second, read the rest of the files in this project, if there are any, to get to know its current state.
 
-The objective is to understand the project and update `_rusu/`. The user is present during the setup. So you ask directly and never through a `QUESTIONS.md`. You write the files yourself instead of delegating them.
+The objective is to understand the project and update `_rusu/`. The user is present throughout the setup. So you ask them everything directly, and raise no question for later. You write the files yourself instead of delegating them.
 
 ## What to understand
 

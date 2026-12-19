@@ -26,7 +26,7 @@ Pickup is the moment an agent starts to work an issue. It is the one crossing fr
 
 - **Pickup is intake, with the issue as the request.** Read [INTAKE.md](../docs/recursive-planning/INTAKE.md) before you pick up an issue. The issue is placed and framed as a plan like any other request.
 - **The description is then rewritten to two parts.** The first states the problem in a few sentences. The second names the plan folders that now hold it. Everything else the description held lives in those plans from here on.
-- **Pickup is no decision to build.** An issue that is an idea is picked up to be weighed. Its plan states the idea as a question, such as "Whether exports carry page numbers, because long exports are hard to cite". Whether it is pursued is a question for the user in the `QUESTIONS.md` of that plan, and the research lives in the plan until it is answered.
+- **Pickup is no decision to build.** An issue that is an idea is picked up to be weighed. Its plan states the idea as a question, such as "Whether exports carry page numbers, because long exports are hard to cite". Whether it is pursued is a question to the user about that plan, and the research lives in the plan until it is answered.
 - **An idea the user turns down leaves the plan folders.** Its plan and its line in the parent are removed, and the issue is dropped in the tracker. A reason the next agent would otherwise trip over is one entry in the `MEMORY.md` of the parent.
 - **An issue that cannot be placed is not picked up.** Nothing is written in the tracker or the plan folders. Tell the user why.
 
@@ -34,7 +34,7 @@ Pickup is the moment an agent starts to work an issue. It is the one crossing fr
 
 After pickup the issue is a ticket in a queue. It says which status the work is in and where the work lives.
 
-- **Where the work stands is read in the plan.** The approach, the steps, the cursor and the open questions are there. A question for the user goes into `QUESTIONS.md` and never into the issue.
+- **Where the work stands is read in the plan.** The approach, the steps, the cursor and the open questions are there. A question for the user is asked as the agent manual says, and never in the issue.
 - **An issue changes only when its work changes.** A session that ends, a step that completes and a plan that is refined all leave the issue as it is.
 - **The issue names plan folders that exist.** When a plan it names is moved, the description is corrected by whoever finds it.
 

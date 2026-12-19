@@ -124,6 +124,7 @@ pub fn run_in(start: &Path, args: &[&str]) -> Result<String, Error> {
         "drift" => rusu::plans::drift(start, &words[1..]),
         "plans" => rusu::plans::plans(start, &words[1..]),
         "cleanup" => rusu::plans::cleanup(start, &words[1..]),
+        "questions" => rusu::plans::questions(start, &words[1..]),
         "hooks" => rusu::hooks::run(start, &words[1..]),
         other => panic!("no group named {other}"),
     }

@@ -27,14 +27,14 @@ A link or a path inside the engine is written for the installed position. So a l
 # Plans
 
 - [x] [entry-files.md](entry-files.md) -> the entry file, its import and the setting that put an agent into the system
-- [~] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
+- [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
 - [x] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
 - [x] [self-maintenance/](self-maintenance/README.md) -> how the instructions of a project stay true, and the manual on writing an instruction
 - [x] [user-instructions/](user-instructions/README.md) -> what holds for one user only, kept out of git, and how each user is set up
 
 # Cursor
 
-[recursive-planning/](recursive-planning/README.md) builds the questions that wait for the user.
+No cursor yet.
 
 # Open threads
 
