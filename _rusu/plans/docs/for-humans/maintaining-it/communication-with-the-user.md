@@ -72,13 +72,49 @@ The rules that hold in both cases stay in the main manual of recursive planning.
 
 ### The figures
 
-The page has its list of figures in `src/visual/pages/for-humans/maintaining-it/communication-with-the-user/`, and the list is empty. Its entry in the contents list of Maintaining it has a picture, as [in-depth.md](../in-depth.md) holds. It shows the user and the agent outside the project, with an arrow from each to the other.
+The figures live in `src/visual/pages/for-humans/maintaining-it/communication-with-the-user/`, one under each heading of the page. They tell one story about the example question of the section, "a refund limit?" at refunds, which the agent `a7f2` meets and `e41b` picks up. The question is `q-7f3a`, with the header Refund limit and the options "no limit" and "a limit per refund", and the user chooses "a limit per refund". A question is coral, because it calls for an agent. What the user builds and the rusu program stand outside the project, in dashed ink. Every figure hides its narrated line.
+
+The entry of the page in the contents list of Maintaining it has a picture, as [in-depth.md](../in-depth.md) holds. It shows the user and the agent outside the project, with an arrow from each to the other.
+
+#### In the chat or parked
+
+Two figures in turns, named The user is there and The user is away. Each is one canvas of 400 by 440 units, the same on a phone. Both share their upper half. A dashed prompt stands on the left, and the outline of the manuals on the right holds two blocks of the engine, "the user is there" and "the user is away". Below the prompt stands the sheet `refunds.md` with its marker `[~]` and the line "store credit".
+
+- **The user is there.** The prompt reads only "work on refunds". `a7f2` reads it, reads the manual for the user who is there, and the other manual dims. At refunds a dashed coral "a refund limit?" appears. A dashed place named chat stands on the right, with the user under it. `a7f2` asks, and a coral bubble pops into the chat with the question and its two options behind empty rings. The user's answer travels from the user into the chat as a bubble, and the chosen option gets a check. `a7f2` carries the answer into `refunds.md` at once, and the marker stays `[~]`. At rest the user's answer travels into the chat again and again.
+- **The user is away.** The prompt reads "work on refunds" and, strong, "the user is away". `a7f2` reads the manual for the user who is away, and the other manual dims. A coral outline named parked stands on the right, empty, and `account.md` stands under `refunds.md`. The crossroad travels into the parked outline as the card `q-7f3a`, with its question and a dashed, empty answer. `refunds.md` turns `[!]`, and `a7f2` goes on with `account.md`. The user appears only then, under the parked outline, and the answer travels from the user into the empty answer. `e41b` carries it into `refunds.md`, which turns `[~]`, and the card is struck and fades. At rest the parked outline is empty, and agent after agent arrives.
+
+**New:** presence that the prompt declares, one manual per case.
+
+#### A question
+
+The question is a coral sheet with the caps "question". Its parts stand one under the other, each a key in faded mono with its value. `a7f2` writes the path, the header, the problem and the question, then the options, each a label with its description, and `multiSelect`, `false`. The id `q-7f3a` pops into its empty place, because the command generates it. The answer is a dashed, empty field. A dashed place named what the user builds appears beside it, with the user under it. It shows the header, the question and both options, and "Other" pops in under them behind a dashed ring, while the sheet keeps its two options. The user chooses, the option gets a check, and "a limit per refund" travels into the answer of the sheet. At rest it travels again and again. The wide composition sets the sheet on the left and the view on the right. The phone composition stacks them and wraps the path and the problem.
+
+**New:** the parts of a question, the generated id, "Other" that is never stored.
+
+#### What a question blocks
+
+The tree of plans from the figure of Memory stands on the left, in progress with sign-in done, as [the-memory.md](keeping-the-plans-true/the-memory.md) holds. The card `q-7f3a` stands on the right with its question and its path, `_rusu/plans/payments/refunds.md`, and a coral flow runs from it to refunds. `a7f2` marks refunds blocked, then payments turns blocked. The root stays in progress, and `a7f2` circles account. The card `q-2b91`, "Should Rust get a convention?", pops in under the first. Its path is a dashed, empty field, no flow leaves it, and the tree stays as it is. Its problem reads "if yes, a convention is written for Rust" and "if no, Rust follows no convention". The phone composition stacks the tree above the cards.
+
+**New:** a question without a path.
+
+#### Where a question is kept
+
+The dashed place the rusu program holds the chip `rusu questions raise`. The project holds `_rusu/` with the sheets `questions.json` and `user/questions.json`, and the note "git ignores it" stands under the second. `a7f2` stands at the chip. `q-7f3a`, Refund limit, travels from the chip into `questions.json`. `q-5e20`, Test account, travels from the chip into `user/questions.json`, as the user's own. A second project appears with another user, and `questions.json` travels into its `_rusu/` with `q-7f3a`. Nothing travels from `user/questions.json`. The agent never reaches a sheet. The phone composition stacks the program, the project and the second project.
+
+**New:** the two stores, the command as the only door to them.
+
+#### The commands
+
+The dashed place the rusu program holds the five commands as chips, in the order of the page. Each command that names a question names `q-7f3a`. `a7f2` runs raise, and the sheet `_rusu/questions.json` pops in under the program with "q-7f3a open". The dashed place what the user builds stands on the right with the user under it. Dashed flows run from it to list and show, and it types "q-7f3a open" with the header, the question and both options. A dashed flow runs from the user to answer, and "open" is struck and rewritten "answered", in the store and in the view. `e41b` runs list, and a read sweeps the store. It runs resolve, and the store is struck and fades, because the last question is gone and the file with it. The view empties. At rest agent after agent runs list and resolve. The phone composition stacks the program, the store and the view, and has no flows. A command the user runs flashes in ink, and one an agent runs in coral.
+
+**New:** who runs which command, the store that exists only while it holds a question.
 
 ## Steps
 
 - [x] Write the page with the two ways to reach the user, the shape of a question, what a question blocks and where a question is kept.
-- [ ] Design and build the figures of the page.
+- [x] Design and build the figures of the page.
 
 ## Open threads
 
 - Whether this page takes the place of the page Questions once the engine follows it.
+- The prose makes points that no figure draws: a question left unanswered in the chat is not parked, an answer can hold the user's own words, `raise` refuses a question that misses a part or names no plan, and `list` and `show` note a path that is gone.
