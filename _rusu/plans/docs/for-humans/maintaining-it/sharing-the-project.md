@@ -2,7 +2,7 @@
 
 ## What & why
 
-The pages before this one show one agent at work at a time. In a real project several agents work at once, in one working tree and one history, and one agent can lose the work of another or break the stamps the plans rely on. This plan holds the page at `/for-humans/maintaining-it/sharing-the-project`, from `content/80-for-humans/03-maintaining-it/05-sharing-the-project.md`. The manuals it explains are `engine/docs/recursive-planning/INSTRUCTIONS.md` under Working with git, with `git/WORKFLOW.md` and `git/MERGE.md`. The stamp is held by [drift.md](keeping-the-plans-true/drift.md), and a single session by [a-session.md](../a-session.md).
+The pages before this one show one agent at work at a time. In a real project several agents work at once, in one working tree and one history, and one agent can lose the work of another or break the stamps the plans rely on. This plan holds the page at `/for-humans/maintaining-it/sharing-the-project`, from `content/80-for-humans/03-maintaining-it/04-sharing-the-project.md`. The manuals it explains are `engine/docs/recursive-planning/INSTRUCTIONS.md` under Working with git, with `git/WORKFLOW.md` and `git/MERGE.md`. The stamp is held by [drift.md](keeping-the-plans-true/drift.md), and a single session by [a-session.md](../a-session.md).
 
 ## Approach
 

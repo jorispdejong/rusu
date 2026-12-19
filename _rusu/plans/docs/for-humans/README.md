@@ -35,7 +35,7 @@ The tree is cut by the two roles of an agent. The front door tells every agent t
 - **Installation** stands at the root, and covers installing the `rusu` command on a machine. The user named it Installation, and said "where installation remains to be installing Rusu".
 - **Add to project** stands at the root, beside Installation. The user asked for "a new section in the subheader called "Add to project", which is where we will talk about how to add Rusu to a project". Upgrade stands under it.
 
-Memory and Questions are two pages. The user said "the memory is just to write down landmines of things for the subsequent agents to avoid", and that questions are "the boundary between the agent and the user outside the chat", "a way for the agents to continue their work without being blocked by anything", "an asynchronous channel". So Memory stands under Keeping the plans true, and Questions stands directly under Maintaining it.
+Memory and Communication with the user are two pages. The user said "the memory is just to write down landmines of things for the subsequent agents to avoid", and that questions are "the boundary between the agent and the user outside the chat", "a way for the agents to continue their work without being blocked by anything", "an asynchronous channel". So Memory stands under Keeping the plans true, and Communication with the user stands directly under Maintaining it.
 
 The tools outside a project have no page of their own. A tool that a convention requires is told on Conventions, and a tool that one user has on The user instructions.
 
@@ -54,7 +54,6 @@ The tree has these pages, each under `/for-humans`. A folder of `content/80-for-
 - `/maintaining-it`, held by [maintaining-it/](maintaining-it/README.md).
   - `/keeping-the-plans-true`, with `/what-is-true-now`, `/memory` and `/drift` below it, held by [keeping-the-plans-true/](maintaining-it/keeping-the-plans-true/README.md).
   - `/keeping-the-instructions-true`, with `/how-to-write-instructions` below it, held by [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md).
-  - `/questions`, held by [questions.md](maintaining-it/questions.md).
   - `/communication-with-the-user`, held by [communication-with-the-user.md](maintaining-it/communication-with-the-user.md).
   - `/sharing-the-project`, held by [sharing-the-project.md](maintaining-it/sharing-the-project.md).
 - `/a-session`, held by [a-session.md](a-session.md).
@@ -97,7 +96,7 @@ The user steers in small steps, after seeing each result. So a page is built and
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
 - [~] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions
 - [~] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work
-- [~] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, questions, communication with the user, and sharing the project
+- [~] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, communication with the user, and sharing the project
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
 - [~] [library.md](library.md) -> the conventions a project can take
 - [~] [installation.md](installation.md) -> the `rusu` command, installed once on a machine
@@ -110,4 +109,4 @@ No skeleton page is left. The figures of the pages built in the new tree wait fo
 
 # Open threads
 
-- The user said "the plan folders live inside the project". The figures of A plan, of the pages under Keeping the plans true, of Questions and of Sharing the project draw them as a box beside the project, outside it.
+- The user said "the plan folders live inside the project". The figures of A plan, of the pages under Keeping the plans true and of Sharing the project draw them as a box beside the project, outside it.

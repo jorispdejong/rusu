@@ -5,7 +5,7 @@ import { Mark } from '@/figure/acts/flip';
 import { AroundLitRusu, AroundOpenRusu } from './map/around-project';
 import { MemoryInFolder, PlanAndCode, PlanInFolder } from './map/inside-plan-folder';
 import { InsideRusu, STACK_UNDER_OPEN_FILE } from './map/inside-rusu';
-import { Lines, LitPart, MapAgent, Name, NamedPart, Pointer, Tail } from './map/shapes';
+import { Lines, LitPart, MapAgent, Name, Pointer, Tail } from './map/shapes';
 import { MAINTAINING } from './routes';
 
 const OPEN_FILE = { x: 192, y: 62, width: 88, height: 76 };
@@ -23,25 +23,6 @@ export const MAINTAINING_PICTURES: Record<string, ReactNode> = {
       <MapAgent x={188} y={116} />
       <Mark x={280} y={102} kind='holds' />
     </InsideRusu>
-  ),
-  [`${MAINTAINING}/questions`]: (
-    <AroundOpenRusu>
-      <NamedPart x={95} y={116} width={96} height={30} owner='agent' name='QUESTIONS.md' nameKind='file' />
-      <circle cx='30' cy='66' r='12' className='fill-ink' />
-      <Name x={30} y={46} kind='thing'>
-        user
-      </Name>
-      <Pointer path='M90 131 C62 131 42 116 33 86 m-3 7 l3 -7 l7 4' owner='user' />
-      <Tail
-        points={[
-          { x: 280, y: 68 },
-          { x: 268, y: 60 },
-          { x: 256, y: 55 },
-          { x: 242, y: 53 },
-        ]}
-      />
-      <MapAgent x={224} y={54} />
-    </AroundOpenRusu>
   ),
   [`${MAINTAINING}/communication-with-the-user`]: (
     <AroundOpenRusu>

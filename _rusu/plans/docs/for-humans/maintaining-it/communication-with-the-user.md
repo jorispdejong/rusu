@@ -2,7 +2,7 @@
 
 ## What & why
 
-An agent reaches the user in the chat, through the question tool, through `QUESTIONS.md` and in its final report. Which of them an agent takes is spread over several manuals. A question in `QUESTIONS.md` is prose an agent writes and reads by hand, so nothing can list the open questions, and the user can build nothing around them. This plan holds the page at `/for-humans/maintaining-it/communication-with-the-user`, from `content/80-for-humans/03-maintaining-it/04-communication-with-the-user.md`. The page is the design of how an agent working in Rusu communicates with the user. The channel as the manuals hold it is explained by [questions.md](questions.md).
+Some decisions are the user's, and the user is not always in the chat. An agent that waits for an answer stops its work, and an agent that decides alone takes a decision that was not its own. A person who has seen an agent keep the plans true does not yet see how it reaches the user, or what waits for the user while it works on. This plan holds the page at `/for-humans/maintaining-it/communication-with-the-user`, from `content/80-for-humans/03-maintaining-it/03-communication-with-the-user.md`. The manuals it explains are `engine/docs/recursive-planning/INSTRUCTIONS.md`, under Asking the user, with `questions/USER_THERE.md` and `questions/USER_AWAY.md`.
 
 ## Approach
 
@@ -116,5 +116,4 @@ The dashed place the rusu program holds the five commands as chips, in the order
 
 ## Open threads
 
-- Whether this page takes the place of the page Questions once the engine follows it.
 - The prose makes points that no figure draws: a question left unanswered in the chat is not parked, an answer can hold the user's own words, `raise` refuses a question that misses a part or names no plan, and `list` and `show` note a path that is gone.

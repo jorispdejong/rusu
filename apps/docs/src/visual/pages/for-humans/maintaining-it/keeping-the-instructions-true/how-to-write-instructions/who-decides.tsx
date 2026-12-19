@@ -28,9 +28,9 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'came to a crossroad, and took the call itself' },
   { agent: 'a7f2', text: 'came to another, and took that call too' },
   { agent: 'a7f2', text: 'met a choice whose right outcome the work cannot show' },
-  { agent: 'a7f2', text: 'parked the question in QUESTIONS.md, and the work waits' },
-  { text: 'the user answered the question in QUESTIONS.md' },
-  { agent: 'e41b', text: 'read the answer in QUESTIONS.md' },
+  { agent: 'a7f2', text: 'raised the question q-7f3a, and the work waits' },
+  { text: 'the user answered the question q-7f3a' },
+  { agent: 'e41b', text: 'read the answer to q-7f3a' },
   { agent: 'e41b', text: 'resumed the work from the answer, at the choice' },
 ];
 
@@ -38,7 +38,7 @@ const WORKER_STOPS = [0, 1, 2, 3, ABSENT, ABSENT, ABSENT];
 
 const LATER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, 0, 2];
 
-const QUESTIONS = 'QUESTIONS.md';
+const QUESTION = 'q-7f3a';
 
 const CARD_HEIGHT = 44;
 
@@ -137,7 +137,7 @@ const CrossroadMark = ({ crossroad, isDown, delay }: CrossroadMarkProps) => {
 
 const WIDE_CARD = { x: 600, y: 300 };
 
-const WIDE_DOCK = { x: WIDE_CARD.x - fileWidth(QUESTIONS) / 2 - 26, y: WIDE_CARD.y + CARD_HEIGHT / 2 };
+const WIDE_DOCK = { x: WIDE_CARD.x - fileWidth(QUESTION) / 2 - 26, y: WIDE_CARD.y + CARD_HEIGHT / 2 };
 
 const WIDE: Layout = {
   width: 940,
@@ -173,7 +173,7 @@ const WIDE: Layout = {
   user: { x: 836, y: 190 },
   answer: {
     from: { x: 820, y: 214 },
-    to: { x: WIDE_CARD.x + fileWidth(QUESTIONS) / 2 + 10, y: WIDE_CARD.y + CARD_HEIGHT / 2 },
+    to: { x: WIDE_CARD.x + fileWidth(QUESTION) / 2 + 10, y: WIDE_CARD.y + CARD_HEIGHT / 2 },
     via: { x: 820, y: 322 },
   },
   answerNote: { at: { x: 836, y: 350 }, rows: ['the answer'], anchor: 'middle' },
@@ -208,7 +208,7 @@ const WIDE: Layout = {
 
 const TALL_CARD = { x: 236, y: 500 };
 
-const TALL_DOCK = { x: TALL_CARD.x - fileWidth(QUESTIONS) / 2 - 24, y: TALL_CARD.y + CARD_HEIGHT / 2 };
+const TALL_DOCK = { x: TALL_CARD.x - fileWidth(QUESTION) / 2 - 24, y: TALL_CARD.y + CARD_HEIGHT / 2 };
 
 const TALL: Layout = {
   width: 360,
@@ -275,7 +275,7 @@ const TALL: Layout = {
 
 const drawingOf = (layout: Layout) => {
   const { boundary, card } = layout;
-  const cardWidth = fileWidth(QUESTIONS);
+  const cardWidth = fileWidth(QUESTION);
   const cardLeft = card.x - cardWidth / 2;
   const badge = { x: cardLeft + cardWidth - 4, y: card.y };
 
@@ -318,7 +318,7 @@ const drawingOf = (layout: Layout) => {
           delay={0}
         />
       </Part>
-      <FileCard x={cardLeft} y={card.y} name={QUESTIONS} owner='project' delay={900} steps={[4, 5, 6]} />
+      <FileCard x={cardLeft} y={card.y} name={QUESTION} owner='project' delay={900} steps={[4, 5, 6]} />
       <Part steps={[4, 5, 6]}>
         <NoteRows note={layout.cardNote} delay={1000} />
         <StepGate from={0} until={6}>
