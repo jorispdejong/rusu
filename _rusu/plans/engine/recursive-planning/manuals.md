@@ -27,7 +27,7 @@ Each topic sits at one of these levels.
 ### The linked manuals
 
 - `CODE_BINDING.md` holds why coverage exists, the split between code and plan, where a fact lives, one concern per file, stamping, and the finished bar of a plan that describes code.
-- `files/` holds the format of each file of a plan folder. `TEMPLATES.md` holds the empty files, `MEMORY.md` the entry format and what stays out, and `QUESTIONS.md` the file format and how a question is raised and resumed.
+- `files/` holds the format of each file of a plan folder. `TEMPLATES.md` holds the empty files, and `MEMORY.md` the entry format and what stays out.
 
 A plan that is the work itself has no manual of its own. Its section in the agent manual holds what differs for it. A plan is of that kind when it has no entry in a `coverage.json`.
 
@@ -37,18 +37,38 @@ The manuals describe the system an agent works in and leave the way of working t
 
 A clear, mechanical reshape is the agent's to make. A reshape that is a real decision is raised as a question. Intake, drift and cleanup follow this one rule.
 
-"Confirm", "ask" and "raise" have one meaning in every manual, which is to write the question in `QUESTIONS.md`.
-
 ### How an agent asks the user
 
-What the question is about decides how it is asked. Whether the user is in the chat does not.
+Some decisions are the user's. An agent reaches the user in the chat, or through a question that waits, as [questions.md](questions.md) holds. Which of the two it takes follows from whether the user is there. What the question is about does not decide it.
 
-- **A question about a plan** is always written in `QUESTIONS.md`, so it survives the session. The agent also names it at the end of its reply. A user who is there can answer in the chat, and that answer counts as one in the file.
-- **A question no plan can hold** is asked directly. It is about a request with no place in the tree, about how to work in the project, or about one user alone. `QUESTIONS.md` is committed, so a question for one user there would reach every user.
-- **A direct question with no user there to answer it** is reported. This is the case in an unattended run and for a subagent. The agent finishes the work that does not need the answer, leaves the rest undone, and names the missing answer in its final report. A subagent reports it to the agent that started it.
+**Presence is declared.** An agent cannot sense whether the user is there. The user is there unless the prompt of the session says they are away. The user said "The default can be that a user is there and other it is mentioned in the prompt that the user is not there." A prompt for unattended work, such as the one that starts a cleanup run, says the user is away. A subagent is never with the user. It reports its question to the agent that started it, and that agent asks or raises.
+
+**Each case has a manual of its own.** The user said "those should probably be two separate instruction files as to not give unnecessary information when in one of the two scenarios." The agent manual says which of the two to read, and an agent reads only that one.
+
+- **The user is there.** The agent asks in the chat, in the shape of a question: the problem, the question and the neutral options. It folds the answer into the plan at once. A question the user leaves unanswered is not raised. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason." A question that waits from an earlier session is put to the user in the chat, and is resolved once its answer is in the plan.
+- **The user is away.** The agent raises the question with `rusu questions raise`. When the question blocks a plan, the agent sets the `[!]` marker with the note that names the question, propagates it, and points the cursor at it. It goes on with the work the question does not block, and names each question it raised in its final report.
+
+**The agent manual holds what both cases share.**
+
+- What counts as the user's decision: reshaping a tree whose right shape is not obvious, placing an ambiguous request, choosing between directions that truly diverge, reconciling drift whose correct side is unclear, and the design forks of a large concern.
+- Ease is no permission to answer. A crossroad stays the user's when one direction looks cheap or easy to undo.
+- How a question is written. It is neutral and recommends no option. Its problem is in plain words, for a reader who lacks the context. A question without a path stands alone, so its problem says what each answer leads to.
+- A question about one user is raised as the user's own, so it stays out of git.
+- An unanswered question closes the work it blocks.
+- How an agent resumes. It reads the questions of the plan it enters with `rusu questions list --under`. It acts on an answered one, moves what it settled into the Approach, resolves the question and flips `[!]` to `[~]`.
+
+"Confirm", "ask" and "raise" have one meaning in every manual, which is to put the question to the user the way the case of the session says. So a manual never names the chat or the command itself.
+
+A question that a manual sends to the user directly follows the same two cases. Such a question is about a request with no place in the tree, about how to work in the project, such as taking a convention, or about one user. When the user is away it is raised without a path.
 
 The setup of a project is the one exception. The user is present throughout, so its prompt has the agent ask everything directly, as [project-setup.md](../project-instructions/project-setup.md) holds.
+
+A cleanup run reads the answered questions of its area with `rusu questions list --answered --under` when it starts, and acts on each before it cleans.
 
 ### Examples
 
 The manuals name no project. Their examples draw on a web application that stores files, with uploads, folders, a trash and a search.
+
+## Steps
+
+- [ ] Rewrite the agent manual to the two cases and write the manual of each case. Bring every manual, prompt and template of `engine/`, `library/` and `setup/` that names `QUESTIONS.md` in line, with the plans that hold them.

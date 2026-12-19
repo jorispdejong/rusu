@@ -16,7 +16,9 @@ A plan is written in the timeless present. It states what the concern is, never 
 
 A plan either describes code or is the work itself, such as research or a design. Both kinds follow every rule except how they are verified, so a concern moves from research to code without changing place. A plan that describes code is bound to its files in a `coverage.json`, with the commit at which the two last agreed. A later commit to one of those files puts the plan in the drift report, and an agent reconciles it. Code holds no comments and no docstrings, because the plan carries the intent.
 
-A plan folder also holds `MEMORY.md` and `QUESTIONS.md`. `MEMORY.md` holds what the next agent gets wrong without being told. `QUESTIONS.md` holds the decisions that are the user's. An agent parks a question there, and the user answers when it suits them. Such a decision then waits for the user without holding up the work it does not block.
+A plan folder also holds `MEMORY.md`, which holds what the next agent gets wrong without being told.
+
+Some decisions are the user's. An agent asks them in the chat when the user is there. When the user is away it raises a question through the `rusu questions` commands, and the user answers when it suits them. Such a decision then waits for the user without holding up the work it does not block.
 
 The shape of the tree changes as the work reveals itself. Reshaping it is part of the work.
 
@@ -32,7 +34,8 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 - [x] [coverage.md](coverage.md) -> the record that ties a plan to its code files, the boundary, and the commands that write both
 - [x] [drift.md](drift.md) -> the detector and the drift report
 - [x] [plan-search.md](plan-search.md) -> the command that maps a request's terms to the plans that cover matching files
-- [x] [manuals.md](manuals.md) -> the agent manual and its linked manuals
+- [ ] [questions.md](questions.md) -> the questions that wait for the user, their stores and the commands that manage them
+- [~] [manuals.md](manuals.md) -> the agent manual and its linked manuals
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
 - [x] [entering-and-leaving.md](entering-and-leaving.md) -> the manuals for placing a request and for closing out
 - [x] [git/](git/README.md) -> what recursive planning needs from git, and the git hook of the engine
@@ -40,7 +43,7 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 
 # Cursor
 
-No cursor yet.
+[questions.md](questions.md) is next, with the step of [manuals.md](manuals.md) that follows it.
 
 # Open threads
 

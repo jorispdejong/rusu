@@ -8,7 +8,7 @@ An agent reaches the user in the chat, through the question tool, through `QUEST
 
 The user said "I want to make it more mechanical", because "a mechanical way of questions will streamline the communication of agents working in rusu with the user". So a question is data in one fixed shape, and the user reads it through whatever is built around that data. The user said "I won't need markdown to read the questions. Once it's mechanical, I can easily build something around it."
 
-The page is a design of Rusu that is ahead of the engine, as the [README](../README.md) of the section allows. The manuals and the binary follow it.
+The commands and the stores are held by [questions.md](../../../engine/recursive-planning/questions.md), and the manuals by [manuals.md](../../../engine/recursive-planning/manuals.md). This plan holds what the page shows of them.
 
 ### In the chat or parked
 
@@ -77,11 +77,8 @@ The page has its list of figures in `src/visual/pages/for-humans/maintaining-it/
 ## Steps
 
 - [x] Write the page with the two ways to reach the user, the shape of a question, what a question blocks and where a question is kept.
-- [ ] Design what each of the two instruction files tells an agent in full, with the user.
 - [ ] Design and build the figures of the page.
 
 ## Open threads
 
-- One file for the whole project is written by every agent and merged across branches. Whether that needs one file per question is settled when the commands are built.
 - Whether this page takes the place of the page Questions once the engine follows it.
-- The engine and the binary are framed as plans of their own once the store and the agent's work are designed.
