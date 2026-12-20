@@ -21,14 +21,13 @@ Where two manuals differ, the agent manual holds and the other is rewritten to m
 Each topic sits at one of these levels.
 
 - **In full,** when every plan needs it. These are what a plan is, the timeless present, the writing style, the README, the plan `.md` file, the comparison of open threads, memory and questions, the lifecycle, navigation, restructuring, a plan that is the work itself, and the start and the end of a session.
-- **A rule with a link,** when missing it causes silent or irreversible damage, or when its moment is a judgement the agent can fail to make. These are the memory file, asking the user, coverage, the split between code and plan, the drift report and git.
+- **A rule with a link,** when missing it causes silent or irreversible damage, or when its moment is a judgement the agent can fail to make. These are the memory file, questions about a plan, coverage, the split between code and plan, the drift report and git.
 - **A link alone,** when the situation is rare and its moment is visible in the folder. These are a very large drift report, markers that disagree, a cleanup pass and the setup of a clone.
 
 ### The linked manuals
 
 - `CODE_BINDING.md` holds why coverage exists, the split between code and plan, where a fact lives, one concern per file, stamping, and the finished bar of a plan that describes code.
 - `files/` holds the format of each file of a plan folder. `TEMPLATES.md` holds the empty files, and `MEMORY.md` the entry format and what stays out.
-- `questions/` holds the manual of each case of asking the user. `USER_THERE.md` holds asking in the chat, folding the answer in, and a question that waits from an earlier session. `USER_AWAY.md` holds raising a question with its keys and a worked example, and the marker it sets.
 
 A plan that is the work itself has no manual of its own. Its section in the agent manual holds what differs for it. A plan is of that kind when it has no entry in a `coverage.json`.
 
@@ -61,5 +60,5 @@ The manuals name no project. Their examples draw on a web application that store
 
 ## Steps
 
-- [x] Rewrite the agent manual to the two cases and write the manual of each case. Bring every manual, prompt and template of `engine/`, `library/` and `setup/` that names `QUESTIONS.md` in line, with the plans that hold them.
-- [ ] Rewrite the section on asking the user of the agent manual into the bridge, "Questions about a plan", and keep the order at the start of a session in Starting a session. Point the merge manual at communication for how a store merges.
+- [x] The agent manual names no `QUESTIONS.md`, and neither does any manual, prompt or template of `engine/`, `library/` and `setup/`.
+- [x] The agent manual holds the bridge, "Questions about a plan", and Starting a session holds the order at the start of a session. The merge manual points at communication for how a store merges.

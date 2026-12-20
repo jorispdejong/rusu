@@ -104,7 +104,7 @@ The status markers are these.
 [ ] not started
 [~] in progress
 [x] done
-[!] blocked, with a one-line note on what blocks it. When a question to the user blocks it, the note names the question, as "awaiting answer to q-7f3a"
+[!] blocked, with a one-line note on what blocks it. When a question to the user blocks it, the note follows Questions about a plan
 [+] future improvement. An optional extra outside the planned scope. A plan whose only open items are [+] is done
 ```
 
@@ -118,7 +118,7 @@ The details live inside the children. The cursor points at what is next and does
 
 Open threads are notes-to-self for the agents. They are the unknowns that shape the work, such as a thing to research, a decision the work itself settles, or something a later step reveals. "Backoff tolerance unknown; test before step 3" is one.
 
-An open thread never blocks. The plan keeps moving while it sits there, and doing the work closes it. An item lives here only while open. Once resolved it leaves, and its reasoning moves to `MEMORY.md` only when it clears the memory bar. A thread that cannot be settled without the user becomes a question to the user.
+An open thread never blocks. The plan keeps moving while it sits there, and doing the work closes it. An item lives here only while open. Once resolved it leaves, and its reasoning moves to `MEMORY.md` only when it clears the memory bar. A thread that cannot be settled without the user is raised as a question.
 
 ### Supporting docs
 
@@ -162,28 +162,17 @@ Every entry names a specific wrong action and stops it. Every entry states the c
 
 The entry format, what never belongs in the file, and a worked example are in [files/MEMORY.md](files/MEMORY.md). Read it before writing an entry.
 
-## Asking the user
+## Questions about a plan
 
-An agent at a crossroad either decides or asks. The agent decides by default. A decision whose right outcome the work itself cannot show is the user's, and it goes to the user as a question. Reshaping a tree whose right shape is not obvious is such a decision. So are placing an ambiguous request, choosing between solution directions that truly diverge, and reconciling drift whose correct side is unclear. A large concern has such decisions the moment it is framed.
+How a question reaches the user is not a matter of plans. When a decision is the user's, whether the user is there and which manual to read before you ask are in [AGENTS.md](../../../AGENTS.md) at the root of the project, under Asking the user. This section holds what a question means to a plan.
 
-A question reaches the user in the chat, or it waits for them behind the `rusu questions` commands. Which of the two it takes follows from whether the user is there. What the question is about does not decide it.
-
-- **The user is there unless the prompt of the session says they are away.** An agent cannot sense whether the user is there, so the prompt declares it. A prompt for unattended work, such as the one that starts a cleanup run, says the user is away.
-- **A subagent is never with the user.** It reports its question to the agent that started it, and that agent puts it to the user.
-- **Each case has its own manual.** Before you put a question to the user, read [questions/USER_THERE.md](questions/USER_THERE.md) when the user is there, and [questions/USER_AWAY.md](questions/USER_AWAY.md) when the user is away. Read only the manual of your case.
-- **"Confirm", "ask" and "raise" have one meaning in every manual.** Each puts the question to the user the way the case of the session says.
-
-These rules hold in both cases.
-
-- **Ease is not permission to answer a question.** A crossroad stays the user's when one of its directions looks cheap to build, locally compatible or easy to undo. Taking that direction to keep the work moving silently answers a question that was the user's.
-- **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none, because a recommendation is solutioning nobody asked for.
-- **A question has one shape.** The problem states the situation in plain words, for a reader who lacks the context of the concern. One sentence asks the question. The options are the plausible directions, each with a label and a description. A question has no option, or two or more.
-- **A question that no plan can hold stands alone.** It is about a request that has no place in the tree yet, about how to work in the project, or about one user. No plan gives its reader the context, so its problem also says what each answer leads to.
-- **A question about one user stays out of git.** The questions of a project are committed for every user, so a question about one user is kept apart from them.
-- **An unanswered question blocks the work that hangs on it.** That work is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it. The report says that the plan hinges on the answer.
-- **A plan is resumed from its questions.** On entering a plan, list the questions that point at it with `rusu questions list --under <path>`, and read one in full with `rusu questions show <id>`. Act on each answered one. Move what it settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then resolve it with `rusu questions resolve <id>`. Resolving removes the question with its answer, so the plan holds the answer first. When nothing else blocks the step, flip `[!]` to `[~]` and propagate.
-- **A question without a path is met at the start of a session.** No plan leads to it, so no agent meets it by entering a plan. Run `rusu questions list --no-path` at the start of every session. When it lists a question and the user is there, name each one to the user and ask whether to pick them up now. On a yes, act on each answered one and resolve it, and put each open one to the user. On a no, and while the user is away, they stay as they are.
-- **The commands never commit.** Commit `_rusu/questions.json` by its path, with the plan whose question you raised or resolved.
+- **These crossroads of plan work are the user's.** Reshaping a tree whose right shape is not obvious is one. So are placing an ambiguous request, choosing between solution directions that truly diverge, and reconciling drift whose correct side is unclear. A large concern has such crossroads the moment it is framed. They are examples of the one boundary in `AGENTS.md`, and never a second boundary.
+- **A question about a plan carries the path of that plan.** The path is the plan folder or the plan `.md` file the question is about, and the question usually blocks that plan. A question that spans several plans carries their nearest common parent. A question about no plan carries no path.
+- **A question marks the step it blocks.** The step takes `[!]`. That is the step in the plan `.md` file, or the line of the plan in the Plans list of its parent. While the user is away, the note names the question, as `awaiting answer to q-7f3a`, and the cursor of the folder that holds the marked line points at it. When the user is there and leaves the question unanswered, the note names the decision it waits for. The marker travels up as any marker does.
+- **A question that blocks no open step sits in the Open threads of its plan,** named with its id. A cleanup run raises such a question when it suspects a slice it does not block.
+- **A plan is resumed from its questions.** On entering a plan, list the questions that point at it with `rusu questions list --under <path>`, and read one in full with `rusu questions show <id>`. Act on each answered one. Move what it settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then resolve it with `rusu questions resolve <id>`. Resolving removes the question with its answer, so the plan holds the answer first. When nothing else blocks the step, flip `[!]` to `[~]` and propagate. An answer given in the chat is folded in the same way.
+- **The questions without a path are met at the start of a session,** as [Starting a session](#starting-a-session) states.
+- **Commit `_rusu/questions.json` by its path,** with the plan whose question you raised or resolved.
 
 ## Open threads, memory and questions
 
@@ -268,13 +257,13 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 - **Restructure to the shape you would carve today,** with everything now known. A half-fixed structure is one the next agent fixes again.
 - **Restructuring is never a detour.** It is the work. When the reshape spans several plan folders, do all of them.
 - **Leave no trace of the old shape.** Afterwards the tree reads as though it was always this way. No "moved from", no note explaining the split, no memory entry about the reorganization. Coverage travels with the plan `.md` files it belongs to.
-- **A clear, mechanical reshape is yours to make. A reshape that is a real decision is a question to the user.**
+- **A clear, mechanical reshape is yours to make. A reshape that is a real decision is raised.**
 
 ## Starting a session
 
 Drift comes before the request, as [The `DRIFT.md`](#the-driftmd) states.
 
-The questions without a path come next, as [Asking the user](#asking-the-user) states.
+The questions without a path come next. No plan leads to such a question, so no agent meets it by entering a plan, and an answered one would wait unseen. Run `rusu questions list --no-path`. When it lists a question and the user is there, name each one to the user and ask whether to pick them up now. On a yes, act on each answered one and resolve it, and put each open one to the user. On a no, and while the user is away, they stay as they are.
 
 The plans of the request are found before any work on it starts.
 
@@ -282,7 +271,7 @@ The plans of the request are found before any work on it starts.
 - Search the prose of the plan `.md` files for the same terms, because a plan that is the work itself has no coverage.
 - When no plan holds the request, place it with [INTAKE.md](INTAKE.md).
 
-A plan is read together with its folder, as [Navigation](#navigation) states, and with its questions, as [Asking the user](#asking-the-user) states.
+A plan is read together with its folder, as [Navigation](#navigation) states, and with its questions, as [Questions about a plan](#questions-about-a-plan) states.
 
 ## Ending a session
 

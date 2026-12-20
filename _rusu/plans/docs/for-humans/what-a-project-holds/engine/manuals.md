@@ -27,4 +27,4 @@ The tree shows a part of the manuals and not all of them.
 
 ## Open threads
 
-No open threads yet.
+- The text says the front door leads to three manuals, and the figure draws two. The manual of asking the user is a change to what a person sees, so it is designed first.

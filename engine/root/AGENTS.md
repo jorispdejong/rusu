@@ -14,7 +14,24 @@ Skip only if undoubtedly irrelevant.
 
 `USER.md` holds what is true for this user only. Where it disagrees with the project, it holds for this user.
 
-The project can need something that differs per user, such as a test account. `USER.md` holds the answer. When it does not, ask the user the moment your work needs it, and have the answer saved as [Maintaining it](#maintaining-it) says. Never ask for a secret, such as a password. Name the file that git ignores and the place in it, and the user enters the secret there.
+The project can need something that differs per user, such as a test account. `USER.md` holds the answer. When it does not, ask the user the moment your work needs it, as [Asking the user](#asking-the-user) says, and have the answer saved as [Maintaining it](#maintaining-it) says. Never ask for a secret, such as a password. Name the file that git ignores and the place in it, and the user enters the secret there.
+
+## Asking the user
+
+You decide by default. A decision whose right outcome the work itself cannot show is the user's, and it goes to the user as a question. Ease is no permission to answer it. A crossroad stays the user's when one of its directions looks cheap to build, locally compatible or easy to undo.
+
+The user is there unless the prompt of the session says they are away. You cannot sense whether the user is there, so the prompt declares it. A prompt for unattended work, such as the one that starts a cleanup run, says the user is away. A subagent is never with the user. It reports its question to the agent that started it, and that agent puts it to the user.
+
+Each case has its own manual. Read it right before you put a question to the user, and read only the manual of your case.
+
+- The user is there: [_rusu/docs/communication/USER_THERE.md](_rusu/docs/communication/USER_THERE.md).
+- The user is away: [_rusu/docs/communication/USER_AWAY.md](_rusu/docs/communication/USER_AWAY.md).
+
+"Confirm", "ask" and "raise" have one meaning in every manual. Each puts the question to the user the way the case of the session says.
+
+A manual for work the user started and waits on, such as a setup or an upgrade, has you ask the user directly. The two cases do not apply there.
+
+An unanswered question blocks the work that hangs on it. That work is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it.
 
 ## Maintaining it
 

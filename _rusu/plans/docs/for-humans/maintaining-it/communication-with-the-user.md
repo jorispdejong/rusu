@@ -8,7 +8,7 @@ Some decisions are the user's, and the user is not always in the chat. An agent 
 
 The user said "I want to make it more mechanical", because "a mechanical way of questions will streamline the communication of agents working in rusu with the user". So a question is data in one fixed shape, and the user reads it through whatever is built around that data. The user said "I won't need markdown to read the questions. Once it's mechanical, I can easily build something around it."
 
-The commands and the stores are held by [questions.md](../../../engine/communication/questions.md), and the manuals by [manuals.md](../../../engine/recursive-planning/manuals.md). This plan holds what the page shows of them.
+The commands and the stores are held by [questions.md](../../../engine/communication/questions.md), and the manuals by [asking.md](../../../engine/communication/asking.md). This plan holds what the page shows of them.
 
 ### In the chat or parked
 
@@ -65,7 +65,7 @@ A question whose path no longer exists stays as it is. The command that shows it
 
 ### The manuals
 
-The rules that hold in both cases stay in the main manual of recursive planning. They are what counts as the user's decision, how a question is written, and how an agent resumes from an answered question. Each of the two instruction files holds only what differs.
+Communication is a part of the engine of its own, beside recursive planning. The entry file holds what counts as the user's decision and that presence is declared. Each of the two instruction files holds how a question is written and what differs in its case. What a question means to a plan, such as its marker and how an agent resumes from an answer, stays in the main manual of recursive planning.
 
 - **The user is there.** The agent asks in the chat and folds the answer into the plan at once. A question the user leaves unanswered in the chat is not parked. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason."
 - **The user is away.** The agent raises the question with the command, marks the plan `[!]`, goes on with the work the question does not block, and names the questions it raised in its final report.

@@ -13,7 +13,7 @@ The manual has one section per part of that design. Each section ends with a che
 - **The reader** is an agent that arrives cold and reads only the file it was pointed at.
 - **The world** is the objects, their states and what always holds. A sentence is a wall and never a step.
 - **The home of a fact** is one file, the one its readers open first. What holds in every project is kept apart from what one project chooses.
-- **Who decides** is the agent by default, with one boundary that marks what goes to the user.
+- **Who decides** is the agent by default, with one boundary that marks what goes to the user. A manual that parks a decision is written after the rules of asking in the entry file and the manual of the user who is away. A manual of work the user started says "ask the user directly" and names no tool of a harness.
 - **The rule** is a property with its reason, the wrong action quoted, a test, and the likely excuse closed.
 - **Staying true** means the manual holds only what its writer knows, does not age, and is checked by tooling where tooling can. Whoever finds a wrong sentence fixes it. The manual obeys its own rules.
 - **The prose** states facts, opens a section on its problem and holds its terms fixed.

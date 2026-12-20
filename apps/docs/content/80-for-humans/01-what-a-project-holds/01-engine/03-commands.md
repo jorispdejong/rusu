@@ -8,6 +8,7 @@ The `rusu` program is installed once on a machine. Every project on it calls the
 
 - **The project.** `rusu init` places Rusu in a project, leads it through its setup, and sets up each user who works in it. `rusu upgrade` brings it to a newer version.
 - **The plans.** `rusu coverage`, `rusu boundary`, `rusu drift`, `rusu plans` and `rusu cleanup` tie the plans to the code and check them.
+- **The questions.** `rusu questions` holds the questions that wait for you while you are away, and takes your answers.
 - **The git hook.** `rusu hooks` writes the git hook into a clone, and checks whether the one there is current.
 - **The library.** `rusu library` lists the templates a project can take, and prints one.
 - **The program itself.** `rusu self update` replaces the program with its newest release, for every project at once.

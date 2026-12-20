@@ -10,7 +10,7 @@ The files a new project starts with belong to [starter-files.md](starter-files.m
 
 ### The prompt
 
-The prompt `set-up-project.md` leads the setup. Its source is `setup/` at the repository root, beside the list of the parts of the setup. An install places both in `_rusu/.init/`. It speaks to the agent and names the user in the third person. The user is present during the setup. So the agent asks the user everything directly and raises no question for later. It writes the files itself instead of delegating them.
+The prompt `set-up-project.md` leads the setup. Its source is `setup/` at the repository root, beside the list of the parts of the setup. An install places both in `_rusu/.init/`. It speaks to the agent and names the user in the third person. The user is present during the setup. So the agent asks the user everything directly, and the two cases of asking do not apply. It writes the files itself instead of delegating them.
 
 The agent starts by reading the manual of the plan folders, `HOW_TO_WRITE_PROJECT_MD.md`, the root plan and `PROJECT.md`. Then it reads the rest of the files in the project, if there are any, to know its current state.
 

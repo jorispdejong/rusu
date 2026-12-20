@@ -29,7 +29,7 @@ The user said "those should probably be two separate instruction files as to not
 
 ### An operation the user started is asked directly
 
-Some work exists only because the user started it and waits on it: setting up a project, setting up a user, upgrading a project, and merging a family of clones. The user is present throughout, by what the work is. Its manual has the agent ask directly, and the two cases do not apply. A manual of this kind says "ask the user directly", and names no tool of a harness.
+Some work exists only because the user started it and waits on it: setting up a project, setting up a user, upgrading a project, and merging a family of clones. The user is present throughout, by what the work is. Its manual has the agent ask directly, and the two cases do not apply. A manual of this kind says "ask the user directly", and names no tool of a harness. The entry file says in one sentence that such a manual exists, so the words mean something to an agent that meets them.
 
 ### How a question is written
 
@@ -56,13 +56,13 @@ When a session looks at the questions is not stated here either. Recursive plann
 
 ### Where the manuals sit
 
-The two case manuals are `communication/USER_THERE.md` and `communication/USER_AWAY.md` in the manuals of the engine. The manual of the user who is away also holds the call of `rusu questions raise` with its keys, and how a store merges, which [questions.md](questions.md) decides.
+The two case manuals are `communication/USER_THERE.md` and `communication/USER_AWAY.md` in the manuals of the engine. The manual of the user who is away also holds the call of `rusu questions raise` with its keys. How a store merges has a manual of its own, `communication/STORE_AFTER_MERGE.md`, because a merge happens in either case and an agent reads only the manual of its case. The merge manual of recursive planning links it. The keys and the merge are decided by [questions.md](questions.md).
 
 ## Steps
 
-- [ ] Move the two case manuals to `engine/docs/communication/`, take the marker out of them, and give each the rules of how a question is written.
-- [ ] Write the section "Asking the user" of `engine/root/AGENTS.md`.
-- [ ] Bring every manual that asks directly in line: `UPGRADE.md`, `SET_UP_USER.md`, `recursive-planning/git/FAMILY.md` and `setup/set-up-project.md`. Point `HOW_TO_WRITE_INSTRUCTIONS.md` at the new home of the rules.
+- [x] The two case manuals sit in the folder `communication/` of the engine's manuals. Each holds the rules of how a question is written and names no marker.
+- [x] `AGENTS.md` holds the section "Asking the user".
+- [x] Every manual of work the user started says "ask the user directly" and names no tool of a harness. `HOW_TO_WRITE_INSTRUCTIONS.md` sends a writer who parks a decision to the entry file and the manual of the user who is away.
 
 ## Open threads
 

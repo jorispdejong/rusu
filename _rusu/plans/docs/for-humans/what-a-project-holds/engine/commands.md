@@ -32,4 +32,4 @@ In the wide composition the program stands right of the project. In the tall com
 
 ## Open threads
 
-No open threads yet.
+- The text names the group of the questions, and the figure of the one program draws no row for it yet. The row is a change to what a person sees, so it is designed first.

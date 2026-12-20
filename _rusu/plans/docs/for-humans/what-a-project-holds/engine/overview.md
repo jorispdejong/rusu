@@ -36,4 +36,4 @@ The figure shows two projects side by side. Each holds the same engine band at i
 
 ## Open threads
 
-No open threads yet.
+- The figure of what the engine holds draws one block per manual of the engine, and none for communication yet. The block is a change to what a person sees, so it is designed first.
