@@ -2,7 +2,7 @@
 
 ## What & why
 
-Some decisions are the user's, and the user is not always in the chat. An agent that waits for an answer stops its work, and an agent that decides alone takes a decision that was not its own. A person who has seen an agent keep the plans true does not yet see how it reaches the user, or what waits for the user while it works on. This plan holds the page at `/for-humans/maintaining-it/communication-with-the-user`, from `content/80-for-humans/03-maintaining-it/03-communication-with-the-user.md`. The manuals it explains are `engine/docs/recursive-planning/INSTRUCTIONS.md`, under Asking the user, with `questions/USER_THERE.md` and `questions/USER_AWAY.md`.
+Some decisions are the user's, and the user is not always in the chat. An agent that waits for an answer stops its work, and an agent that decides alone takes a decision that was not its own. A person who has seen an agent keep the plans true does not yet see how it reaches the user, or what waits for the user while it works on. This plan holds the page at `/for-humans/maintaining-it/communication-with-the-user`, from `content/80-for-humans/03-maintaining-it/03-communication-with-the-user.md`.
 
 ## Approach
 
@@ -65,7 +65,7 @@ A question whose path no longer exists stays as it is. The command that shows it
 
 ### The manuals
 
-Communication is a part of the engine of its own, beside recursive planning. The entry file sends every session to one of two instruction files, by whether the user is there. Each file stands alone, with what counts as the user's decision and how a question is put in its case. What a question means to a plan, such as its marker and how an agent resumes from an answer, stays in the main manual of recursive planning.
+Communication is a part of the engine of its own, beside recursive planning. One manual of communication holds what an agent does with a question, and what it does while the user is away. A second, short one holds how a question is put to a user who is there. What a question means to a plan, such as its marker and how an agent resumes from an answer, stays in the main manual of recursive planning.
 
 - **The user is there.** The agent asks in the chat and folds the answer into the plan at once. A question the user leaves unanswered in the chat is not parked. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason."
 - **The user is away.** The agent raises the question with the command, marks the plan `[!]`, goes on with the work the question does not block, and names the questions it raised in its final report.

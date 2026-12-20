@@ -10,7 +10,7 @@ Asking the user is not a matter of plans. An agent asks while it sets up a user,
 
 Communication is the part of the engine that says how an agent reaches the user. It stands beside recursive planning and knows nothing of plans. The user said communication with the user should become "almost a part of rusu on its own", with "only a clear bridge" to recursive planning.
 
-- **Asking** is when a decision is the user's and how the question reaches them. The user is there by default. The user is away when another agent spawned the session, or when the user sent a prompt and left. Each of the two cases has a manual of its own, and the entry file sends every session to one of them.
+- **Asking** is when a decision is the user's and how the question reaches them. The user is there by default. The user is away when another agent spawned the session, or when the user sent a prompt and left. The manual of communication holds what an agent does in both cases, and a second manual holds how a question is put to a user who is there.
 - **The manual of communication** explains a stored question to an agent. How a command is called is left to its `--help`.
 - **The question store** holds the questions that wait for a user who is away. The `rusu questions` commands are the only way to it.
 

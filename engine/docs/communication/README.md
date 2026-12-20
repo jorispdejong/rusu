@@ -8,13 +8,18 @@ Anything the user has to know goes into the plan folders, or it is turned into a
 
 ## A question
 
-- **The problem comes first, in plain words.** The user does not hold the context of your work.
-- **One sentence asks.**
-- **The options are the directions you see, and you recommend none.** A recommendation is solutioning nobody asked for.
-- **The work that hangs on the question waits.** It is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it.
+- **The work that hangs on a question waits.** It is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it.
 - **The work it does not block goes on.**
 
-Where a manual says "confirm", "ask" or "raise", put the question the way the manual of your case says. What a question does to a plan is in [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md), under Questions about a plan.
+Where a manual says "confirm", "ask" or "raise", ask in the chat while the user is there, and raise the question while the user is away. What a question does to a plan is in [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md), under Questions about a plan.
+
+## While the user is away
+
+A question asked in the chat is gone when the session ends, so it is stored.
+
+- **Raise it with `rusu questions raise`.** `rusu questions raise --help` shows the object it reads and what each key holds. Give the directions you see as options, and recommend none.
+- **Your final report names each question you raised,** with its id and its header.
+- **A subagent raises nothing.** An agent that another agent spawned puts its question in its final report, and the agent that spawned it brings the question to the user.
 
 ## A stored question
 

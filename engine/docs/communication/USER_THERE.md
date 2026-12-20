@@ -2,14 +2,19 @@
 
 The user reads the chat and answers within the session. Read [README.md](README.md) first.
 
-## Asking
+## A small question
 
-Finish the work the question does not block, then ask in the chat.
+A small question is just a question. Ask it in the chat whenever you need the answer.
 
-> Taking in a file and making it searchable are two separate jobs, and the plan for both has grown long. Should the plan for taking in a file split into a plan for each job?
->
-> - **Split:** two plans in a new folder, one for taking in a file and one for search
-> - **Keep one plan:** the two jobs stay in one plan
+## A larger question
+
+A larger question is one the user cannot answer without the context of your work. Finish the work it does not block, then present it in this order.
+
+- **Sketch the situation.** Say when and where it happens, and why it matters in the first place. Where it applies, say what the situation is in the real world.
+- **Describe the problem.** Say what the problem is and why it is a problem.
+- **Present the approaches you see.** You do not know the solution, or there would be no question. Do not pretend to know it.
+
+Use plain words and easy explanation. Go into detail only where it is required, and only after the context is clear. A technical term stands only where the point cannot be made without it. Be brief where you can.
 
 Act on the answer at once.
 

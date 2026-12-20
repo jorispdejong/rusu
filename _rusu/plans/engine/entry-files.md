@@ -10,7 +10,7 @@ An agent starts a session knowing nothing of Rusu, and it reads only what its ow
 
 - **It opens on what Rusu is to that agent.** The agent is both the user of `_rusu/` and its maintainer.
 - **Using it** sends every session to the project manual, to the agent manual and to `USER.md`. It states that `USER.md` holds over the project for its user, and what an agent does when the project needs an answer `USER.md` lacks. `USER.md` can be absent, so these rules stand here and not in that file. [user-md.md](user-instructions/user-md.md) owns both rules.
-- **Communication with the user** sends every session to one of two manuals, by whether the user is there. It holds no rule of asking. [asking.md](communication/asking.md) owns it.
+- **Communication with the user** sends every session to the manual of communication. A session whose user is there goes through the manual of that case. The section holds no rule of asking. [asking.md](communication/asking.md) owns it.
 - **Maintaining it** splits `_rusu/` in two. The agent keeps the plan folders true itself. Everything else says how to work in the project. Its maintenance is always delegated. The section names the moments at which the agent spawns a subagent for it. It also states that nothing is saved to the memory of the agent's own tool. [self-maintenance](self-maintenance/README.md) owns both rules.
 - **The rules that any work can break** are stated in full. These are how a subagent is briefed and that a code file holds only code.
 

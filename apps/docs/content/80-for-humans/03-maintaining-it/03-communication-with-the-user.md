@@ -6,7 +6,7 @@ Some decisions are the user's. The user is in the chat at some moments and away 
 
 When the user is in the chat, the agent asks there, and the answer goes into the plan folders at once. A question the user leaves unanswered there is not parked. When the user is away, the agent parks the question and goes on with the work it does not block. The user answers when it suits them, and a later agent picks the work up from the answer. That agent arrives cold, so the plan folders and the parked questions always say where the work stands.
 
-An agent cannot see whether the user is there, so it is told. The user is there unless the prompt says they are away. Each of the two cases has a manual of its own, and an agent reads only the one for its case.
+An agent cannot see whether the user is there, so it is told. The user is there unless the prompt says they are away. A manual tells it what to do in each case.
 
 ## A question
 
