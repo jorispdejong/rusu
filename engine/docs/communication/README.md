@@ -4,9 +4,7 @@ While the user is there, you talk to them in the chat. While the user is away, n
 
 ## What goes to the user
 
-You decide by default. A decision whose right outcome the work itself cannot show is the user's, and it goes to them as a question. It stays the user's when one direction looks cheap to build or easy to undo, because taking that direction answers a question nobody put to them.
-
-Anything else the user has to know goes into the plan folders, or it is turned into a question. What fits neither is not worth reporting.
+Anything the user has to know goes into the plan folders, or it is turned into a question. What fits neither is not worth reporting.
 
 ## A question
 

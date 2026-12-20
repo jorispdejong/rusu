@@ -18,8 +18,7 @@ So every session reads one case manual at its start, and the entry file holds no
 
 `communication/README.md` is the first thing each case manual sends its reader to, so every session reads it. It holds what both cases share, once. The case manuals hold only what differs, which the user asked for with "make the USER_THERE.md and USER_AWAY.md files much leaner".
 
-- **What goes to the user.** The agent decides by default. One boundary marks what goes to the user: a decision whose right outcome the work itself cannot show. Ease does not move a decision across it. This is the bar of raising a question.
-- **What is reported.** The user said "anything that needs to be reported to the user goes either in the plan folders or can be turned into a question." What fits neither is not worth reporting.
+- **What goes to the user.** The user said "anything that needs to be reported to the user goes either in the plan folders or can be turned into a question." What fits neither is not worth reporting.
 - **A question.** The problem comes first in plain words, one sentence asks, and the options are the directions the agent sees. It recommends none, because a recommendation is solutioning nobody asked for.
 - **What waits and what goes on.** The work that hangs on a question is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it. The work it does not block goes on, in both cases.
 - **The verbs.** "Confirm", "ask" and "raise" in any manual of the engine mean the way of the case. So a manual outside this part never names the chat or the command, except a manual whose work the user is always there for.
@@ -37,6 +36,10 @@ A subagent is away from the user as well. It puts its question in its final repo
 ### Work the user is always there for
 
 Setting up a project, setting up a user, upgrading a project and merging a family of clones run only because the user started them and waits. Their manuals say to ask in the chat, and name no tool of a harness.
+
+### Who decides is not a matter of this part
+
+This part says how a question reaches the user, and never which decisions are the user's. A rule that "the agent decides by default" stood in its manuals once, taken from the manual on writing instructions. The user said "I don't want that. That's the wrong split of the axes." Which crossroads are the user's is stated by the part whose work has them, as the agent manual of recursive planning does for plan work.
 
 ### What stays out
 
