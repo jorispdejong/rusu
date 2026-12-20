@@ -8,7 +8,7 @@
     "cli/src/error.rs": "4051281cbbb3021344ff7e7eabd085b250f982cdbb33c9f69c1e9ce81a21c5f6",
     "cli/src/files.rs": "8e7c9089aff648ab510d92d5c1e8a6e951a0c844d3d54abd88631eedcf15700f",
     "cli/src/hooks/mod.rs": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc",
-    "cli/src/lib.rs": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5",
+    "cli/src/lib.rs": "5f5700f23ae1c24b35c2fea67e244f5b1e7cfdc55630c0edd2bc8974789b237f",
     "cli/src/main.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
     "cli/src/plans/mod.rs": "1bf2dbd612441d299567fcbf10a1af9a811f1d86de24bd28d59595e0952d34c8",
     "cli/tests/dispatch.rs": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5"
