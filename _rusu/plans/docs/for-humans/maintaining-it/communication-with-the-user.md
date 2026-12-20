@@ -41,7 +41,7 @@ These rules hold for every question.
 
 A question with a path blocks that plan. The agent that raises the question sets the `[!]` marker and propagates it, by hand. The user said the plan files "are still prose in the end and prose is prone to inconsistencies, so it cannot automatically block the plan".
 
-A question without a path blocks no plan. It is about the project, such as the user's example "Should I add convention for Rust?", or about one user. Its reader has no plan to take the context from, so its `problem` says what each answer leads to. No plan leads an agent to it, so every session lists these questions at its start and asks the user whether to pick them up.
+A question without a path blocks no plan. It is about the project, such as the user's example "Should I add convention for Rust?", or about one user. Its reader has no plan to take the context from, so its `problem` says what each answer leads to. No plan leads an agent to it, so every session lists the answered ones at its start and asks the user whether to pick them up.
 
 ### The store
 

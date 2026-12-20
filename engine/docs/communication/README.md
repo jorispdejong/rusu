@@ -40,6 +40,13 @@ Only the `rusu questions` commands read and write these files.
 
 A question has a short life. An agent raises it, the user answers it when it suits them, and the agent that acts on the answer resolves it, which removes it. Its answer lives on in what it changed.
 
+## A question that already waits
+
+A project can hold questions you did not raise.
+
+- **Act on an answered one only when it is about a plan your request leads you into.** Act on it before your work in that plan, like an answer in the chat, and then resolve it. Leave every other answered question, because acting on one can be a lot of work nobody asked of you.
+- **Leave an open one open.** The plan points at it where work hangs on it, and that work waits. Put it to the user only when the user asks you to go through the questions.
+
 ## The commands
 
 - `rusu questions raise` stores a question and prints its id.

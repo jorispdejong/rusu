@@ -21,7 +21,3 @@ Act on the answer at once.
 ## An unanswered question
 
 Name the work that waits on it at the end of your reply. The question is not stored with `rusu questions raise`, because the user saw it and left it.
-
-## A stored question
-
-A question can wait from a session in which the user was away. Put an open one to the user in the chat, in its own words. Act on an answered one like an answer in the chat. Then resolve it.

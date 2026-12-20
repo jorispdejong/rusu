@@ -29,7 +29,7 @@ A question has no status. It is open until it has an answer, and it is removed o
 
 A question with a path blocks that plan. The agent that raises it marks the plan `[!]` itself, and the marker travels up the tree.
 
-A question without a path blocks no plan. It is about the project, such as "Should Rust get a convention?", or about one user. No plan gives its reader the context, so its problem says what each answer leads to. No plan leads an agent to it either, so every session lists these questions when it starts and asks you whether to pick them up.
+A question without a path blocks no plan. It is about the project, such as "Should Rust get a convention?", or about one user. No plan gives its reader the context, so its problem says what each answer leads to. No plan leads an agent to it either, so every session lists the answered ones when it starts and asks you whether to pick them up.
 
 ## Where a question is kept
 

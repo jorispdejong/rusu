@@ -170,7 +170,8 @@ Some decisions about a plan are the user's. How you ask the user, and the `rusu 
 - **A stored question carries the path of its plan.** The path is the plan folder or the plan `.md` file the question is about. A question that spans several plans carries their nearest common parent.
 - **The step a question blocks takes `[!]`.** That is the step in the plan `.md` file, or the line of the plan in the Plans list of its parent. The note names the stored question, as `awaiting answer to q-7f3a`, and the cursor of that folder points at it. A question the user left unanswered in the chat is not stored, so the note names the decision.
 - **A stored question that blocks no open step** is named in the Open threads of its plan, with its id.
-- **A plan is resumed from its questions.** On entering a plan, list them with `rusu questions list --under <path>`. Move what an answer settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then remove the question with `rusu questions resolve <id>`. The plan holds the answer first, because resolving deletes it. When nothing else blocks the step, flip `[!]` to `[~]` and propagate.
+- **An answered question is settled before the work in its plan.** On entering a plan your request leads you into, list its answered questions with `rusu questions list --answered --under <path>`. Move what an answer settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then remove the question with `rusu questions resolve <id>`. The plan holds the answer first, because resolving deletes it. When nothing else blocks the step, flip `[!]` to `[~]` and propagate. The answered questions of every other plan stay as they are.
+- **An open question stays open.** The step it blocks waits.
 - **`_rusu/questions.json` is committed by its path,** with the plan whose question was raised or resolved.
 
 ## Open threads, memory and questions
@@ -262,7 +263,7 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 
 Drift comes before the request, as [The `DRIFT.md`](#the-driftmd) states.
 
-The questions without a path come next, because no plan leads to them. Run `rusu questions list --no-path`. When it lists a question and the user is there, name each one and ask whether to pick them up now. On a yes, act on each answered one and resolve it, and put each open one to the user. Otherwise they stay as they are.
+The answered questions without a path come next, because no plan leads to them. Run `rusu questions list --answered --no-path`. When it lists a question and the user is there, name each one and ask whether to pick them up now. On a yes, act on each one and resolve it. Otherwise they stay as they are.
 
 The plans of the request are found before any work on it starts.
 

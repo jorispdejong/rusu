@@ -28,6 +28,7 @@ So the manual of communication says when the user is there and when away. The us
 - **What waits and what goes on.** The work that hangs on a question is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it. The work it does not block goes on. The user said "the agent should always continue with the work that is not blocked after the question is raised, whether the user is there or not."
 - **The verbs.** "Confirm", "ask" and "raise" in any manual of the engine mean asking in the chat while the user is there, and raising while the user is away. So a manual outside this part never names the chat or the command, except a manual whose work the user is always there for.
 - **While the user is away.** The agent raises the question with `rusu questions raise`, gives the directions it sees as options and recommends none, and names each question it raised in its final report. A subagent raises nothing. It puts its question in its final report, and the agent that spawned it brings the question to the user.
+- **A question that already waits.** What an agent does with a question it did not raise, as [Existing questions](#existing-questions) decides.
 - **A stored question.** That it is data, where it is kept, its life from raised to resolved, and the names of the commands. The user said "the agent needs to know also if the user is there, namely to interact with existing questions."
 
 It is bare on the commands on purpose. The user said "the cli should offer information reactively", so how a command is called stands behind its `--help`, and the manual says to run it. A key of a question, a flag or an example is written in the help text alone.
@@ -39,7 +40,13 @@ It is bare on the commands on purpose. The user said "the cli should offer infor
 - **A small question is just a question,** and is asked whenever the agent needs the answer.
 - **A larger question is presented.** It is one the user cannot answer without the context of the work. The agent sketches the situation, describes the problem as what and why, and presents the approaches it sees without pretending to know the solution, in plain words and briefly. The user asked for a paraphrase of the prompt for presenting, which the library holds as `present-to-me.md`.
 - **A question the user leaves unanswered is not stored.** The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason."
-- **A question that waits from an earlier session** is put to the user in the chat, in its own words, and is resolved once its answer is acted on.
+
+### Existing questions
+
+A question outlives the agent that raised it, and a later agent meets it cold while it works on something else.
+
+- **An answered question is treated like drift, within the request.** The agent acts on it before its work in a plan, and only for the plans its request leads it into. The user said it "should only be picked up if it's related to the plan folders related to the user prompt. That way, an agent does not pick up answered questions that possible carry a lot of work."
+- **An open question is left open.** The user said "we should assume that the plan folders will point to them where necessary and that dedicated agents will handle open questions. This becomes the responsibility of the user." So an agent puts an open question to the user only when the user asks it to go through the questions.
 
 ### The four forms
 
