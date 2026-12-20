@@ -73,4 +73,4 @@ It is bare on the commands on purpose. The user said "the cli should offer infor
 
 ## Open threads
 
-No open threads yet.
+- The bar for what is worth raising to the user is undecided. One thing is settled: what cannot be turned into a question fails it. That is a floor and not the bar, as the user said "of course that's not the bar". The user also said "defining a clear bar is hard, because I don't know what I don't know." So the manuals state the floor and no bar, and what agents raise in practice is the material to find it from.
