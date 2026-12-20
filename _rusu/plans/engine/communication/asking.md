@@ -26,7 +26,7 @@ So every session reads one case manual at its start, and the entry file holds no
 
 ### The user is there
 
-The agent asks in the chat the moment it reaches the crossroad, and acts on the answer at once. A question the user leaves unanswered is not stored. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason." A question that waits from an earlier session is put to the user in the chat, in its own words, and is resolved once its answer is acted on.
+The agent finishes the work the question does not block, asks in the chat, and acts on the answer at once. A question the user leaves unanswered is not stored. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason." A question that waits from an earlier session is put to the user in the chat, in its own words, and is resolved once its answer is acted on.
 
 ### The user is away
 
