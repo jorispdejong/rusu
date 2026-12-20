@@ -25,6 +25,6 @@ The user left the question unanswered for a reason, so it is not stored with `ru
 
 ## A question that waits from an earlier session
 
-A question can wait from a session in which the user was away. You meet it when you list the questions of the plan you enter.
+A question can wait from a session in which the user was away. You meet it when you list the questions of the plan you enter, or at the start of the session when it has no path.
 
-Put an open one to the user in the chat, in its own words. Once its answer is in the plan, resolve it with `rusu questions resolve <id>`. A waiting question the user leaves unanswered stays as it is.
+Put an open one to the user in the chat, in its own words. Once its answer is in the plan, or saved where an answer that belongs to no plan goes, resolve it with `rusu questions resolve <id>`. A waiting question the user leaves unanswered stays as it is.

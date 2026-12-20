@@ -29,7 +29,7 @@ A question has no status. It is open until it has an answer, and it is removed o
 
 A question with a path blocks that plan. The agent that raises it marks the plan `[!]` itself, and the marker travels up the tree.
 
-A question without a path blocks no plan. It is about the project, such as "Should Rust get a convention?", or about one user. No plan gives its reader the context, so its problem says what each answer leads to.
+A question without a path blocks no plan. It is about the project, such as "Should Rust get a convention?", or about one user. No plan gives its reader the context, so its problem says what each answer leads to. No plan leads an agent to it either, so every session lists these questions when it starts and asks you whether to pick them up.
 
 ## Where a question is kept
 
@@ -40,7 +40,7 @@ An agent raises, reads and removes a question through the `rusu` command, and ne
 Five commands manage the questions, and each can print its result as JSON.
 
 - `rusu questions raise` reads the parts of a question as one JSON object on standard input, checks them, stores the question and prints its new `id`. It refuses a question that misses a part or names a path that is no plan.
-- `rusu questions list` lists the questions, open and answered, for the whole project or under one path. It marks a question whose path no longer exists.
+- `rusu questions list` lists the questions, open and answered, for the whole project, under one path, or without a path. It marks a question whose path no longer exists.
 - `rusu questions show` prints one question in full. When the path of the question no longer exists, it says so.
 - `rusu questions answer` stores the answer of the user. The user runs it, or whatever the user builds around the questions does.
 - `rusu questions resolve` removes a question once an agent has acted on its answer.

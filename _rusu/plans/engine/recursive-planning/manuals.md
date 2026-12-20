@@ -57,6 +57,7 @@ Some decisions are the user's. An agent reaches the user in the chat, or through
 - A question about one user is raised as the user's own, so it stays out of git.
 - An unanswered question closes the work it blocks.
 - How an agent resumes. It reads the questions of the plan it enters with `rusu questions list --under`. It acts on an answered one, moves what it settled into the Approach, resolves the question and flips `[!]` to `[~]`.
+- How a question without a path is met. No plan leads to it, so an answered one would wait unseen. Every session lists them at its start with `rusu questions list --no-path`. The user said "Every session should pick them up when it starts, similar to DRIFT.md, asking the user whether or not to pick up the question(s)." So the agent names them and asks, and unlike drift they stay when the user says no. While the user is away nobody can be asked, so they stay as well.
 
 "Confirm", "ask" and "raise" have one meaning in every manual, which is to put the question to the user the way the case of the session says. So a manual never names the chat or the command itself.
 

@@ -258,6 +258,9 @@ fn list_keeps_what_its_filters_name() {
     assert_eq!(ids(&["--under", "_rusu/plans"]), sorted(vec![ingest.clone(), folder.clone(), root.clone()]));
     assert_eq!(ids(&["--under", "_rusu/plans/fil"]), Vec::<String>::new());
     assert_eq!(ids(&["--answered"]), vec![folder.clone()]);
+    assert_eq!(ids(&["--no-path"]), vec![loose.clone()]);
+    assert_eq!(ids(&["--no-path", "--answered"]), Vec::<String>::new());
+    assert!(refusal(run(&repo, &["list", "--no-path", "--under", "_rusu/plans"])).contains("exclude each other"));
     assert_eq!(ids(&["--open", "--under", "_rusu/plans/files"]), vec![ingest.clone()]);
     let from_folder = support::run_in(&repo.path("_rusu/plans"), &["questions", "list", "--under", "files", "--answered"]).unwrap();
     assert!(from_folder.starts_with(&folder) && from_folder.lines().count() == 1, "{from_folder}");

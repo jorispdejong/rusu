@@ -7,15 +7,20 @@ use crate::plans::json::{self, Value};
 use crate::plans::paths::{self, covered_by};
 use crate::plans::questions::{self, Stored};
 
-pub const USAGE: &str = "usage: rusu questions list [--under <path>] [--open | --answered] [--json]\n\nPrint one line per question of _rusu/questions.json and _rusu/user/questions.json, in the order of the ids: the id, whether it is open or answered, the plan it blocks or a dash, and its header. The command reads and never writes.\n\n  --under <path>     keep the questions whose path is this plan folder or plan file, or lies beneath it\n  --open             keep the questions without an answer\n  --answered         keep the questions with an answer\n  --json             print a JSON list of the questions in full, as `rusu questions show --json` prints one";
+pub const USAGE: &str = "usage: rusu questions list [--under <path> | --no-path] [--open | --answered] [--json]\n\nPrint one line per question of _rusu/questions.json and _rusu/user/questions.json, in the order of the ids: the id, whether it is open or answered, the plan it blocks or a dash, and its header. The command reads and never writes.\n\n  --under <path>     keep the questions whose path is this plan folder or plan file, or lies beneath it\n  --no-path          keep the questions without a path, which no plan leads to\n  --open             keep the questions without an answer\n  --answered         keep the questions with an answer\n  --json             print a JSON list of the questions in full, as `rusu questions show --json` prints one";
 
 pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
-    let parsed = command::parse(args, &["--under"], &["--open", "--answered", "--json"], USAGE)?;
+    let parsed = command::parse(args, &["--under"], &["--no-path", "--open", "--answered", "--json"], USAGE)?;
     if !parsed.positionals.is_empty() {
         return Err(Error::Usage(USAGE.to_string()));
     }
     if parsed.has("--open") && parsed.has("--answered") {
         return Err(Error::Refused("--open and --answered exclude each other: give one of them, or neither for every question".to_string()));
+    }
+    if parsed.has("--no-path") && parsed.value("--under").is_some() {
+        return Err(Error::Refused(
+            "--under and --no-path exclude each other: give --under for the questions of a plan, or --no-path for the questions without a path".to_string(),
+        ));
     }
     let root = git::repo_root(start)?;
     let under = match parsed.value("--under") {
@@ -29,6 +34,7 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
             Some(prefix) => stored.question.path.as_deref().is_some_and(|path| covered_by(path, &[prefix])),
             None => true,
         })
+        .filter(|stored| !parsed.has("--no-path") || stored.question.path.is_none())
         .filter(|stored| !parsed.has("--open") || stored.question.answer.is_none())
         .filter(|stored| !parsed.has("--answered") || stored.question.answer.is_some())
         .collect();

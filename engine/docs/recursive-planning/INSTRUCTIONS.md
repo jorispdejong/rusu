@@ -182,6 +182,7 @@ These rules hold in both cases.
 - **A question about one user stays out of git.** The questions of a project are committed for every user, so a question about one user is kept apart from them.
 - **An unanswered question blocks the work that hangs on it.** That work is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it. The report says that the plan hinges on the answer.
 - **A plan is resumed from its questions.** On entering a plan, list the questions that point at it with `rusu questions list --under <path>`, and read one in full with `rusu questions show <id>`. Act on each answered one. Move what it settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then resolve it with `rusu questions resolve <id>`. Resolving removes the question with its answer, so the plan holds the answer first. When nothing else blocks the step, flip `[!]` to `[~]` and propagate.
+- **A question without a path is met at the start of a session.** No plan leads to it, so no agent meets it by entering a plan. Run `rusu questions list --no-path` at the start of every session. When it lists a question and the user is there, name each one to the user and ask whether to pick them up now. On a yes, act on each answered one and resolve it, and put each open one to the user. On a no, and while the user is away, they stay as they are.
 - **The commands never commit.** Commit `_rusu/questions.json` by its path, with the plan whose question you raised or resolved.
 
 ## Open threads, memory and questions
@@ -272,6 +273,8 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 ## Starting a session
 
 Drift comes before the request, as [The `DRIFT.md`](#the-driftmd) states.
+
+The questions without a path come next, as [Asking the user](#asking-the-user) states.
 
 The plans of the request are found before any work on it starts.
 
