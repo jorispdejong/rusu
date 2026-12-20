@@ -5,6 +5,6 @@
   "user-setup.md": {
     "cli/src/user.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
     "cli/tests/user.rs": "17b564a5432ed4b5d1771ec720d243e54e5ab14eb2df40adb1031a2f46fee646",
-    "engine/docs/SET_UP_USER.md": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1"
+    "engine/docs/SET_UP_USER.md": "726cffcc755798d4a40ad369300f2a8e96debc6e23d11bd372d14652609cbf29"
   }
 }

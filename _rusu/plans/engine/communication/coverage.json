@@ -1,8 +1,7 @@
 {
   "asking.md": {
-    "engine/docs/communication/STORE_AFTER_MERGE.md": "a9101397fcdf7c3c22e41092913c94f0e9249d5818bd297fb900a284e0fe9ec0",
-    "engine/docs/communication/USER_AWAY.md": "a9101397fcdf7c3c22e41092913c94f0e9249d5818bd297fb900a284e0fe9ec0",
-    "engine/docs/communication/USER_THERE.md": "a9101397fcdf7c3c22e41092913c94f0e9249d5818bd297fb900a284e0fe9ec0"
+    "engine/docs/communication/USER_AWAY.md": "726cffcc755798d4a40ad369300f2a8e96debc6e23d11bd372d14652609cbf29",
+    "engine/docs/communication/USER_THERE.md": "726cffcc755798d4a40ad369300f2a8e96debc6e23d11bd372d14652609cbf29"
   },
   "questions.md": {
     "cli/src/questions/answer.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
