@@ -36,9 +36,9 @@ pub fn hold_waiting(root: &Path, wait: Duration) -> Result<Lock, Error> {
                 let _ = writeln!(file, "{}", std::process::id());
                 return Ok(Lock { path });
             }
-            Err(cause) if held_by_another(&cause, &path) => {
+            Err(cause) if held_by_another(&cause) => {
                 if Instant::now() >= deadline {
-                    return Err(held(&path, wait));
+                    return Err(if files::holds(&path) { held(&path, wait) } else { files::io(&path, cause) });
                 }
                 std::thread::sleep(PAUSE);
             }
@@ -47,8 +47,8 @@ pub fn hold_waiting(root: &Path, wait: Duration) -> Result<Lock, Error> {
     }
 }
 
-fn held_by_another(cause: &std::io::Error, path: &Path) -> bool {
-    cause.kind() == ErrorKind::AlreadyExists || (cfg!(windows) && cause.kind() == ErrorKind::PermissionDenied && files::holds(path))
+fn held_by_another(cause: &std::io::Error) -> bool {
+    cause.kind() == ErrorKind::AlreadyExists || (cfg!(windows) && cause.kind() == ErrorKind::PermissionDenied)
 }
 
 fn held(path: &Path, wait: Duration) -> Error {

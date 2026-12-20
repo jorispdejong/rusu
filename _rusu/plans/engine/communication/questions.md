@@ -50,7 +50,7 @@ The reader of a store keeps a key that stands twice, as [shared-code.md](../recu
 
 `raise`, `answer` and `resolve` hold the lock `_rusu/questions.lock` from the moment they read the stores to the moment they write. So two commands that write at the same moment both land. One lock covers both stores, because `raise` draws an id that is free in both and `resolve` can write both. `list` and `show` take no lock, since a store is moved into place whole.
 
-The lock is a file that a command creates only while it is absent, with the id of its process inside. The command removes it when it is done, also when it refuses. A command that finds the lock tries again for five seconds, and then refuses. The refusal names the lock and the process in it. Its fix is to delete the lock when no command of the questions runs, and to run the command again. A command that died leaves its lock behind, and this refusal is how it is found.
+The lock is a file that a command creates only while it is absent, with the id of its process inside. The command removes it when it is done, also when it refuses. On Windows a lock that another command is removing at that moment refuses to be created with a denial of access, and not as a file that exists. So a denial of access on Windows counts as a held lock and is tried again, and it is reported as an error only when the lock is still denied and absent after the wait. A command that finds the lock tries again for five seconds, and then refuses. The refusal names the lock and the process in it. Its fix is to delete the lock when no command of the questions runs, and to run the command again. A command that died leaves its lock behind, and this refusal is how it is found.
 
 ### The commands
 
