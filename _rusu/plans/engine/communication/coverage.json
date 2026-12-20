@@ -1,19 +1,19 @@
 {
   "asking.md": {
-    "engine/docs/communication/README.md": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "engine/docs/communication/USER_THERE.md": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391"
+    "engine/docs/communication/README.md": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "engine/docs/communication/USER_THERE.md": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a"
   },
   "questions.md": {
-    "cli/src/questions/answer.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/list.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/lock.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/mod.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/origin.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/raise.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/resolve.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/rules.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/show.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/src/questions/store.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391",
-    "cli/tests/questions.rs": "ccf5f9d9454a55524aae0f87439062aef0da05b878af441b644d43d9ce927391"
+    "cli/src/questions/answer.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/list.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/lock.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/mod.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/origin.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/raise.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/resolve.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/rules.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/show.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/src/questions/store.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a",
+    "cli/tests/questions.rs": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a"
   }
 }
