@@ -31,7 +31,7 @@ A question asked in the chat is gone when the session ends, so it is stored.
 
 A stored question is data and not prose. So the questions of a project can be listed, an open one can be told from an answered one, and the user can read and answer them through whatever they build on top.
 
-It holds a header, a problem, the question itself and its options. It gets an id, such as `q-7f3a`, and an answer once the user gave one. A question about a plan also holds the path of that plan.
+It holds a header, a problem, the question itself and its options. It gets an id, such as `q-7f3a`, and an answer once the user gave one. A question about a plan also holds the path of that plan. The command adds the coding tool and the chat session a question was raised in, when it can tell them.
 
 - `_rusu/questions.json` holds the questions of the project. It is committed, so every user sees them.
 - `_rusu/user/questions.json` holds the questions about one user. Git ignores it.
@@ -45,7 +45,7 @@ A question has a short life. An agent raises it, the user answers it when it sui
 A project can hold questions you did not raise.
 
 - **Act on an answered one only when it is about a plan your request leads you into.** Act on it before your work in that plan, like an answer in the chat, and then resolve it. Leave every other answered question, because acting on one can be a lot of work nobody asked of you.
-- **Leave an open one open.** The plan points at it where work hangs on it, and that work waits. Put it to the user only when the user asks you to go through the questions.
+- **Leave an open one open.** The plan points at it where work hangs on it, and that work waits. Put it to the user only when it blocks your own request while the user is there, or when the user asks you to go through the questions. Then act on the answer and resolve the question.
 
 ## The commands
 

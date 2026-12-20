@@ -7,6 +7,7 @@ use crate::error::Error;
 use crate::files;
 use crate::json::Entries;
 use crate::json::{self, Value};
+use crate::questions::origin;
 use crate::questions::rules;
 
 pub const PROJECT_STORE: &str = "_rusu/questions.json";
@@ -16,8 +17,8 @@ const ID_PREFIX: &str = "q-";
 const ID_DIGITS: usize = 4;
 const ID_SPACE: u32 = 1 << 16;
 const PATH_MISSING_NOTE: &str = "this question's path no longer exists";
-const STORE_KEYS: [&str; 7] = ["path", "header", "problem", "question", "options", "multiSelect", "answer"];
-const ENTRY_SHAPE: &str = r#""q-7f3a": {"path": "_rusu/plans/files", "header": "...", "problem": "...", "question": "...?", "options": [{"label": "...", "description": "..."}, {"label": "...", "description": "..."}], "multiSelect": false, "answer": {"selected": ["..."], "text": "..."}}, where `path` and `answer` are optional and `options` is [] or holds two or more"#;
+const STORE_KEYS: [&str; 9] = ["path", "header", "problem", "question", "options", "multiSelect", "answer", "provider", "session"];
+const ENTRY_SHAPE: &str = r#""q-7f3a": {"path": "_rusu/plans/files", "header": "...", "problem": "...", "question": "...?", "options": [{"label": "...", "description": "..."}, {"label": "...", "description": "..."}], "multiSelect": false, "answer": {"selected": ["..."], "text": "..."}}, where `path` and `answer` are optional and `options` is [] or holds two or more, and where `provider` and `session` can follow together"#;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Store {
@@ -51,6 +52,12 @@ pub struct Answer {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Origin {
+    pub provider: String,
+    pub session: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Question {
     pub id: String,
     pub path: Option<String>,
@@ -60,6 +67,7 @@ pub struct Question {
     pub options: Vec<Choice>,
     pub multi_select: bool,
     pub answer: Option<Answer>,
+    pub origin: Option<Origin>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -185,6 +193,9 @@ pub fn shown_text(stored: &Stored, root: &Path) -> String {
         lines.push(kind.to_string());
         lines.extend(question.options.iter().map(|choice| format!("  - {}: {}", choice.label, choice.description)));
     }
+    if let Some(origin) = &question.origin {
+        lines.push(format!("raised in: {} session {}", origin.provider, origin.session));
+    }
     if let Some(answer) = &question.answer {
         lines.push("answer:".to_string());
         if !answer.selected.is_empty() {
@@ -243,6 +254,10 @@ fn question_entries(question: &Question) -> Entries {
             "answer".to_string(),
             Value::Object(vec![("selected".to_string(), selected), ("text".to_string(), json::text(&answer.text))]),
         ));
+    }
+    if let Some(origin) = &question.origin {
+        entries.push(("provider".to_string(), json::text(&origin.provider)));
+        entries.push(("session".to_string(), json::text(&origin.session)));
     }
     entries
 }
@@ -337,6 +352,14 @@ fn question_from(id: &str, value: &Value) -> Result<Question, String> {
         None => None,
         Some(answer) => Some(answer_from(answer).ok_or("`answer` is not `selected` and `text`")?),
     };
+    let origin = match (value.get("provider"), value.get("session")) {
+        (None, None) => None,
+        (Some(Value::Text(provider)), Some(Value::Text(session))) if origin::is_provider(provider) && origin::is_session(session) => Some(Origin {
+            provider: provider.clone(),
+            session: session.clone(),
+        }),
+        _ => return Err("`provider` and `session` are not the tool and the session a question was raised in; they stand together or not at all".to_string()),
+    };
     let question = Question {
         id: id.to_string(),
         path,
@@ -346,6 +369,7 @@ fn question_from(id: &str, value: &Value) -> Result<Question, String> {
         options,
         multi_select,
         answer,
+        origin,
     };
     rules::check(&question)?;
     if let Some(answer) = &question.answer {
@@ -416,6 +440,7 @@ mod tests {
                 options: Vec::new(),
                 multi_select: false,
                 answer: None,
+                origin: None,
             },
             store: Store::Project,
         }

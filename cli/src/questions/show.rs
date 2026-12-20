@@ -6,7 +6,7 @@ use crate::git;
 use crate::json;
 use crate::questions::store;
 
-pub const USAGE: &str = "usage: rusu questions show <id> [--json]\n\nPrint one question in full, with its answer when it has one. The command reads and never writes.\n\n  <id>               the id of the question, such as q-7f3a\n  --json             print the question as one JSON object, with `user` true for a question about this user alone and `pathMissing` true for a path that no longer exists";
+pub const USAGE: &str = "usage: rusu questions show <id> [--json]\n\nPrint one question in full, with its answer when it has one, and with the coding tool and the chat session it was raised in when they are known. The command reads and never writes.\n\n  <id>               the id of the question, such as q-7f3a\n  --json             print the question as one JSON object, with `user` true for a question about this user alone and `pathMissing` true for a path that no longer exists";
 
 pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     let parsed = command::parse(args, &[], &["--json"], USAGE)?;

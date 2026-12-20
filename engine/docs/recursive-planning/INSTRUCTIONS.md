@@ -171,7 +171,7 @@ Some decisions about a plan are the user's. How you ask the user, and the `rusu 
 - **The step a question blocks takes `[!]`.** That is the step in the plan `.md` file, or the line of the plan in the Plans list of its parent. The note names the stored question, as `awaiting answer to q-7f3a`, and the cursor of that folder points at it. A question the user left unanswered in the chat is not stored, so the note names the decision.
 - **A stored question that blocks no open step** is named in the Open threads of its plan, with its id.
 - **An answered question is settled before the work in its plan.** On entering a plan your request leads you into, list its answered questions with `rusu questions list --answered --under <path>`. Move what an answer settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then remove the question with `rusu questions resolve <id>`. The plan holds the answer first, because resolving deletes it. When nothing else blocks the step, flip `[!]` to `[~]` and propagate. The answered questions of every other plan stay as they are.
-- **An open question stays open.** The step it blocks waits.
+- **An open question stays open.** The step it blocks waits. When that step is part of your request and the user is there, ask the user the question in the chat.
 - **`_rusu/questions.json` is committed by its path,** with the plan whose question was raised or resolved.
 
 ## Open threads, memory and questions

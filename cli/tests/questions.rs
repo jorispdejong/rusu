@@ -7,6 +7,7 @@ use std::time::Duration;
 use rusu::error::Error;
 use rusu::json::{self, Value};
 use rusu::questions::lock;
+use rusu::questions::origin;
 use rusu::questions::raise;
 use rusu::questions::store::{is_id, PROJECT_STORE, USER_STORE};
 use rusu::user;
@@ -33,7 +34,7 @@ fn tree() -> Repo {
 fn raise_from(repo: &Repo, folder: &str, args: &[&str], input: &str) -> Result<String, Error> {
     let words: Vec<String> = args.iter().map(|arg| arg.to_string()).collect();
     let text = input.to_string();
-    raise::raise(&repo.root.join(folder), &words, move || Ok(Some(text)))
+    raise::raise(&repo.root.join(folder), &words, move || Ok(Some(text)), origin::none)
 }
 
 fn raise(repo: &Repo, input: &str) -> String {
@@ -199,7 +200,7 @@ fn raise_refuses_arguments_a_terminal_and_a_repository_without_rusu() {
     let repo = tree();
     assert_eq!(raise_from(&repo, "", &["extra"], ASK), Err(Error::Usage(raise::USAGE.to_string())));
     assert_eq!(raise_from(&repo, "", &["--user"], ASK), Err(Error::Usage(raise::USAGE.to_string())));
-    let terminal = raise::raise(&repo.root, &[], || Ok(None));
+    let terminal = raise::raise(&repo.root, &[], || Ok(None), origin::none);
     assert!(refusal(terminal).contains("standard input is a terminal"));
     let bare = Repo::new();
     assert!(refusal(raise_from(&bare, "", &[], ASK)).contains("does not run on Rusu"));
@@ -300,6 +301,25 @@ fn show_prints_a_question_in_full() {
     assert_eq!(json::parse(&run(&repo, &["show", &loose, "--json"]).unwrap()).unwrap().get("pathMissing"), None);
     assert!(refusal(run(&repo, &["show", "q-zzzz"])).contains("no question q-zzzz"));
     assert_eq!(run(&repo, &["show"]), Err(Error::Usage(rusu::questions::show::USAGE.to_string())));
+}
+
+#[test]
+fn raise_stores_the_tool_and_the_session_it_runs_in() {
+    let repo = tree();
+    let session = |name: &str| (name == "CLAUDE_CODE_SESSION_ID").then(|| "fbea79f7-7052".to_string());
+    let id = raise::raise(&repo.root, &[], || Ok(Some(ASK.to_string())), session).unwrap();
+    let stored = json::parse(&repo.read(PROJECT_STORE).unwrap()).unwrap();
+    let entry = stored.get(&id).unwrap();
+    assert_eq!(entry.get("provider").and_then(Value::as_text), Some("claude-code"));
+    assert_eq!(entry.get("session").and_then(Value::as_text), Some("fbea79f7-7052"));
+    assert!(run(&repo, &["show", &id]).unwrap().contains("raised in: claude-code session fbea79f7-7052"));
+    let shown = json::parse(&run(&repo, &["show", &id, "--json"]).unwrap()).unwrap();
+    assert_eq!(shown.get("session").and_then(Value::as_text), Some("fbea79f7-7052"));
+    run(&repo, &["answer", &id, "--text", "the first"]).unwrap();
+    assert!(run(&repo, &["show", &id]).unwrap().contains("raised in: claude-code session fbea79f7-7052"));
+    let plain = raise(&repo, ASK);
+    assert!(!run(&repo, &["show", &plain]).unwrap().contains("raised in"));
+    assert_eq!(json::parse(&repo.read(PROJECT_STORE).unwrap()).unwrap().get(&plain).unwrap().get("provider"), None);
 }
 
 #[test]
@@ -428,6 +448,8 @@ fn a_store_is_checked_by_every_rule_of_a_question_when_it_is_read() {
     let with = |options: &str, rest: &str| format!(r#"{{"q-7f3a": {{"header": "h", "problem": "p", "question": "q?", "options": {options}, "multiSelect": false{rest}}}}}"#);
     let pair = r#"[{"label": "A", "description": "a"}, {"label": "B", "description": "b"}]"#;
     let cases = [
+        (with("[]", r#", "provider": "codex""#), "`provider` and `session`"),
+        (with("[]", r#", "provider": "codex", "session": "two words""#), "`provider` and `session`"),
         (
             r#"{"q-7f3a": {"header": " ", "problem": "p", "question": "q?", "options": [], "multiSelect": false}}"#.to_string(),
             "`header` is empty",

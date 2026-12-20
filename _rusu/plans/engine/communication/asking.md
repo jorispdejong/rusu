@@ -46,7 +46,8 @@ It is bare on the commands on purpose. The user said "the cli should offer infor
 A question outlives the agent that raised it, and a later agent meets it cold while it works on something else.
 
 - **An answered question is treated like drift, within the request.** The agent acts on it before its work in a plan, and only for the plans its request leads it into. The user said it "should only be picked up if it's related to the plan folders related to the user prompt. That way, an agent does not pick up answered questions that possible carry a lot of work."
-- **An open question is left open.** The user said "we should assume that the plan folders will point to them where necessary and that dedicated agents will handle open questions. This becomes the responsibility of the user." So an agent puts an open question to the user only when the user asks it to go through the questions.
+- **An open question is left open.** The user said "we should assume that the plan folders will point to them where necessary and that dedicated agents will handle open questions. This becomes the responsibility of the user." So an agent puts an open question to the user only when the user asks it to go through the questions, or when the question blocks its own request while the user is there. The user confirmed the second case.
+- **The answered questions without a path are still listed at the start of a session.** The user confirmed it after the two decisions above. [manuals.md](../recursive-planning/manuals.md) holds the order.
 
 ### The four forms
 
