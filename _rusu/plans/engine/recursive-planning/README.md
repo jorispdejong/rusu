@@ -18,7 +18,7 @@ A plan either describes code or is the work itself, such as research or a design
 
 A plan folder also holds `MEMORY.md`, which holds what the next agent gets wrong without being told.
 
-Some decisions are the user's. An agent asks them in the chat when the user is there. When the user is away it raises a question through the `rusu questions` commands, and the user answers when it suits them. Such a decision then waits for the user without holding up the work it does not block.
+Some decisions are the user's. How an agent asks them belongs to [communication](../communication/README.md). A question about a plan carries the path of that plan and marks the step it blocks, so the decision waits for the user without holding up the work it does not block.
 
 The shape of the tree changes as the work reveals itself. Reshaping it is part of the work.
 
@@ -34,8 +34,7 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 - [x] [coverage.md](coverage.md) -> the record that ties a plan to its code files, the boundary, and the commands that write both
 - [x] [drift.md](drift.md) -> the detector and the drift report
 - [x] [plan-search.md](plan-search.md) -> the command that maps a request's terms to the plans that cover matching files
-- [x] [questions.md](questions.md) -> the questions that wait for the user, their stores and the commands that manage them
-- [x] [manuals.md](manuals.md) -> the agent manual and its linked manuals
+- [~] [manuals.md](manuals.md) -> the agent manual and its linked manuals
 - [x] [reconciling.md](reconciling.md) -> the manuals for bringing plans, code and markers back into agreement
 - [x] [entering-and-leaving.md](entering-and-leaving.md) -> the manuals for placing a request and for closing out
 - [x] [git/](git/README.md) -> what recursive planning needs from git, and the git hook of the engine
@@ -43,7 +42,7 @@ Every session enters and leaves the tree the same way. It reconciles any drift f
 
 # Cursor
 
-No cursor yet.
+[manuals.md](manuals.md) has an open step: the section on asking the user becomes the bridge to communication.
 
 # Open threads
 

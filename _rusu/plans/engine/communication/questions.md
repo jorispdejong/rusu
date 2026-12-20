@@ -4,7 +4,7 @@
 
 Some decisions are the user's, and the user is not always there. A question written as prose in a plan folder is read and written by hand. Nothing can list the open questions of a project, tell an answered one from an open one, or hand them to something the user builds. A question about one user has no place at all, because the plan folders are committed for every user.
 
-How an agent decides between asking in the chat and raising a question belongs to [manuals.md](manuals.md). The page that shows the design to a person belongs to [communication-with-the-user.md](../../docs/for-humans/maintaining-it/communication-with-the-user.md). How a command resolves its arguments and writes its files belongs to [shared-code.md](shared-code.md).
+How an agent decides between asking in the chat and raising a question belongs to [manuals.md](asking.md). The page that shows the design to a person belongs to [communication-with-the-user.md](../../docs/for-humans/maintaining-it/communication-with-the-user.md). How a command resolves its arguments and writes its files belongs to [shared-code.md](../recursive-planning/shared-code.md).
 
 ## Approach
 
@@ -31,7 +31,7 @@ A question has no status and no date. It is open while it has no answer, and it 
 
 The questions of a project are in `_rusu/questions.json`, which git tracks. The questions about one user are in `_rusu/user/questions.json`, which git ignores with the rest of `_rusu/user/`, as [user-md.md](../user-instructions/user-md.md) holds. A question is in the second store when it was raised with `user` set to true.
 
-A store holds its questions under their `id`, in the order of the ids, so two questions raised on two branches rarely meet on one line. Under its id a question holds `path` when it has one, then `header`, `problem`, `question`, `options`, `multiSelect`, and `answer` when it has one. `options` and `multiSelect` are always written, so every question of a store has one shape. A store exists only while it holds a question. The command that removes the last one deletes the file. A store is written the way [shared-code.md](shared-code.md) writes a file of the plan tree, through a temporary file that is moved into place.
+A store holds its questions under their `id`, in the order of the ids, so two questions raised on two branches rarely meet on one line. Under its id a question holds `path` when it has one, then `header`, `problem`, `question`, `options`, `multiSelect`, and `answer` when it has one. `options` and `multiSelect` are always written, so every question of a store has one shape. A store exists only while it holds a question. The command that removes the last one deletes the file. A store is written the way [shared-code.md](../recursive-planning/shared-code.md) writes a file of the plan tree, through a temporary file that is moved into place.
 
 Both stores are the project's own. An install and an upgrade leave them as they are.
 
@@ -43,7 +43,7 @@ Every command reads both stores whole and checks them before it acts. A store th
 
 A broken entry is refused with its store, its id and what breaks. The fix is the shape of a store entry, written out in the refusal, since a merge by hand is the one way a broken entry arises. The refusal carries the shape itself, because `rusu questions show` refuses the same store.
 
-The reader of a store keeps a key that stands twice, as [shared-code.md](shared-code.md) holds, so an id that stands twice is seen. Two branches that each raise a question can draw one id, and a merge that keeps both questions leaves it twice. An id that stands twice in one store, or once in each store, is refused. The refusal names the store or both stores, and the header of each of the two questions. Its fix is to delete one of the two when they are one question, and otherwise to rename one to an id that no store holds, which the refusal names.
+The reader of a store keeps a key that stands twice, as [shared-code.md](../recursive-planning/shared-code.md) holds, so an id that stands twice is seen. Two branches that each raise a question can draw one id, and a merge that keeps both questions leaves it twice. An id that stands twice in one store, or once in each store, is refused. The refusal names the store or both stores, and the header of each of the two questions. Its fix is to delete one of the two when they are one question, and otherwise to rename one to an id that no store holds, which the refusal names.
 
 ### The lock
 
@@ -74,7 +74,7 @@ A `path` is read against the repository root, wherever the command runs. A plan 
 
 The form is standard input because the parts of a question are prose. Through a quoted heredoc the prose arrives untouched, in one call. As flags every apostrophe needs shell quoting, and as a named file two agents that choose one file name overwrite each other.
 
-**`rusu questions list`** prints one line per question of both stores, in the order of the ids. A line holds the `id`, whether the question is open or answered, its `path` or a dash, and its `header`. A question of the user's own store is marked as such. `--under <path>` keeps the questions whose `path` is that path or lies beneath it. The path of `--under` is read the way [shared-code.md](shared-code.md) reads a path argument, and a `README.md` stands for its folder. A question without a path never lies under one. `--no-path` keeps the questions without a path, which is how a session meets them at its start, and it is refused together with `--under`. A path of `--under` outside the repository is refused. `--open` keeps the open ones and `--answered` the answered ones, and the two together are refused. With no question to print, it says so. With `--json` it prints a list of the questions in JSON, an empty list included.
+**`rusu questions list`** prints one line per question of both stores, in the order of the ids. A line holds the `id`, whether the question is open or answered, its `path` or a dash, and its `header`. A question of the user's own store is marked as such. `--under <path>` keeps the questions whose `path` is that path or lies beneath it. The path of `--under` is read the way [shared-code.md](../recursive-planning/shared-code.md) reads a path argument, and a `README.md` stands for its folder. A question without a path never lies under one. `--no-path` keeps the questions without a path, which is how a session meets them at its start, and it is refused together with `--under`. A path of `--under` outside the repository is refused. `--open` keeps the open ones and `--answered` the answered ones, and the two together are refused. With no question to print, it says so. With `--json` it prints a list of the questions in JSON, an empty list included.
 
 **`rusu questions show <id>`** prints one question in full, with its answer when it has one. With `--json` it prints the question in JSON.
 
@@ -101,6 +101,10 @@ The commands never touch a plan. The agent that raises a question with a path se
 - [x] The labels of a question differ whatever their case in any script. A `header` is one line. No part holds a control character other than a line feed. A `question` is more than its question mark.
 - [x] A `path` that is a link leading nowhere counts as gone.
 - [x] Every refusal states its fix, also for a store that is no JSON and for `--under` with a path outside the repository.
+- [ ] The code of the commands is a module of its own in the binary, `cli/src/questions/`, with one file per command and one each for the store, the rules and the lock. Its tests are `cli/tests/questions.rs`. The usage text of the binary lists the commands in a group of their own.
+- [ ] The code of the questions knows a plan through one door. The plan tree offers what says whether a path has the form of a plan folder or plan file, whether that plan exists, how a `README.md` stands for its folder, and the words of the refusal. The questions import nothing else of the plan system, and the cleanup code uses the same door where it decides what a plan file is.
+- [ ] The modules that serve every part of the binary, which read and write JSON, call git, resolve a path and move a file into place whole, sit at the root of the crate beside `files.rs`. [shared-code.md](../recursive-planning/shared-code.md) says so.
+- [ ] `QUESTIONS.md` is no longer named as a file that is no plan, and no test holds one. The usage text of `rusu questions` names `--no-path`.
 
 ## Open threads
 

@@ -8,7 +8,7 @@ Some decisions are the user's, and the user is not always in the chat. An agent 
 
 The user said "I want to make it more mechanical", because "a mechanical way of questions will streamline the communication of agents working in rusu with the user". So a question is data in one fixed shape, and the user reads it through whatever is built around that data. The user said "I won't need markdown to read the questions. Once it's mechanical, I can easily build something around it."
 
-The commands and the stores are held by [questions.md](../../../engine/recursive-planning/questions.md), and the manuals by [manuals.md](../../../engine/recursive-planning/manuals.md). This plan holds what the page shows of them.
+The commands and the stores are held by [questions.md](../../../engine/communication/questions.md), and the manuals by [manuals.md](../../../engine/recursive-planning/manuals.md). This plan holds what the page shows of them.
 
 ### In the chat or parked
 
