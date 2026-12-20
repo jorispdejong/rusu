@@ -20,7 +20,6 @@ For example:
 - **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none, because a recommendation is solutioning nobody asked for.
 - **A question has one shape.** The problem states the situation in plain words, for a reader who lacks the context of the work. One sentence asks the question. The options are the plausible directions, each with a label and a description. A question has no option, or two or more.
 - **A question about no single piece of work stands alone.** It is about a request that has no place yet, about how to work in the project, or about one user. Nothing else gives its reader the context, so its problem also says what each answer leads to.
-- **A question about one user is the user's own, and stays out of git.**
 
 ## The answer
 

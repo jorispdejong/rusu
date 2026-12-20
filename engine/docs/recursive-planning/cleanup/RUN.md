@@ -65,7 +65,7 @@ Work the list from top to bottom and stay inside the picked area. One area per r
 
 ### Answered questions
 
-Before the first slice, list the answered questions of the area with `rusu questions list --answered --under <folder>`, where the folder is the area. Act on each one before you clean, as the agent manual says. An answered reshape inside the picked area is the run's to carry out. A consolidation that spans areas becomes its own plan.
+Before the first slice, list the answered questions of the area with `rusu questions list --answered --under <folder>`, where the folder is the area. Act on each one before you clean, as the agent manual says. Leave a question under a deferred folder as it is, because a deferral hides everything in its subtree. An answered reshape inside the picked area is the run's to carry out. A consolidation that spans areas becomes its own plan.
 
 ### Per slice
 

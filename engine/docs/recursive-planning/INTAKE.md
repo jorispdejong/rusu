@@ -59,7 +59,7 @@ The request becomes a new child in the Framed stage.
 
 - **An obvious place.** Place it, frame it, and tell the user where it landed and how it was split.
 - **An ambiguous place among known candidates.** The exact plan, the altitude or the split is a real decision. Ask it as a question about the most likely candidate, and frame nothing until it is answered.
-- **No place at all.** Deciding where it goes is itself the question, or the request is too vague to attach anywhere. No plan exists to hold the question, so it is asked without a path. Pose the one question that would pin the concern down. A plan is never carved from a guess.
+- **No place at all.** Deciding where it goes is itself the question, or the request is too vague to attach anywhere. No plan exists to hold the question, so it is a question about no plan. Pose the one question that would pin the concern down. A plan is never carved from a guess.
 
 ## When you are done
 

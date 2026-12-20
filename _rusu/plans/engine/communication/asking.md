@@ -38,7 +38,7 @@ Each case manual holds this in full, because it is read right before a question 
 - A question is neutral. It states the crossroad and its plausible directions, and picks and recommends none, because a recommendation is solutioning nobody asked for.
 - A question has one shape: the problem in plain words for a reader who lacks the context, one sentence that asks, and the options, each a label and a description. It has no option, or two or more.
 - A question that is about no single piece of work stands alone. It is about a request with no place yet, about how to work in the project, or about one user. Nothing else gives its reader the context, so its problem also says what each answer leads to.
-- A question about one user is the user's own, and stays out of git. The header belongs to a question that waits, because it names the question in a list, so only the manual of the user who is away holds it.
+- Two rules belong to a question that waits, so only the manual of the user who is away holds them. The header names the question in a list. A question about one user goes to the user's own store, which the manual states once, at the key that sets it.
 
 An answer about how to work in the project, or about one user, is saved the way the entry file says.
 

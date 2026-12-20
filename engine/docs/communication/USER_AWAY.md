@@ -25,12 +25,12 @@ EOF
 
 The command prints the id of the question, such as `q-7f3a`. These are the keys of the object.
 
-- **`path`** is where the question belongs, from the root of the project. A question that stands alone has none.
+- **`path`** is set only for a question about a plan, and the agent manual of recursive planning says what it holds. Every other question has none.
 - **`header`** is a short label that names the question in a list. It is required.
 - **`problem`** and **`question`** are required. The question ends in a question mark.
 - **`options`** is the list of options. The label "Other" is refused, because whatever shows the question adds it.
 - **`multiSelect`** is true when the user can choose several options.
-- **`user`** is true for a question about one user. The question then goes to a store that git ignores.
+- **`user`** is true for a question about one user. The question then goes to a store that git ignores, because the other questions are committed for every user.
 
 A refusal names what is wrong and states the fix.
 
@@ -41,7 +41,6 @@ The command never commits. Commit `_rusu/questions.json` by its path, with the w
 - **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none, because a recommendation is solutioning nobody asked for.
 - **A question has one shape.** The problem states the situation in plain words, for a reader who lacks the context of the work. One sentence asks the question. The options are the plausible directions, each with a label and a description. A question has no option, or two or more.
 - **A question about no single piece of work stands alone.** It is about a request that has no place yet, about how to work in the project, or about one user. Nothing else gives its reader the context, so its problem also says what each answer leads to.
-- **A question about one user is the user's own, and stays out of git.**
 - **The header names the question in a list.** The user reads the list before any question in full, so the header says in a few words what the question decides.
 
 ## Going on
