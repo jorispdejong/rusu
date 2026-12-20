@@ -48,7 +48,7 @@ The request becomes a new child in the Framed stage.
 
 1. **Add the child to the parent's Plans list** with a `[ ]` marker.
 2. **Create the child.** It is a plan `.md` file, or a plan folder with its `README.md` and `MEMORY.md`. The empty files are in [files/TEMPLATES.md](files/TEMPLATES.md). State What & why from the request: what is asked and why it matters. Leave the Approach as `TBD`. The child gets no step. Its `TBD` Approach says it is not designed yet, and what to research goes under its Open threads.
-3. **For a large concern, raise its design forks now.** Write the decisions that must be settled before anyone carves the folder deeper into its `QUESTIONS.md`. Set the folder's line in the parent's Plans list to `[!]`, with the note that points there, and propagate the marker. A large concern earns its questions from its scale, even when its place was never in doubt. A small concern skips this.
+3. **For a large concern, raise its design forks now.** Ask the decisions that must be settled before anyone carves the folder deeper, each as a question about the folder. A large concern earns its questions from its scale, even when its place was never in doubt. A small concern skips this.
 4. **Point the parent's cursor** at the new child when work goes there next.
 
 **For a split request, link the framed plans to each other.** Each one's What & why names the others as parts of the same request.
@@ -58,11 +58,9 @@ The request becomes a new child in the Framed stage.
 ## When to confirm
 
 - **An obvious place.** Place it, frame it, and tell the user where it landed and how it was split.
-- **An ambiguous place among known candidates.** The exact plan, the altitude or the split is a real decision. Write the question in the `QUESTIONS.md` of the most likely candidate and frame nothing until it is answered.
-- **No place at all.** Deciding where it goes is itself the question, or the request is too vague to attach anywhere. No plan exists to hold the question, so ask the user directly. Pose the one question that would pin the concern down. A plan is never carved from a guess.
-
-[files/QUESTIONS.md](files/QUESTIONS.md) holds the question format.
+- **An ambiguous place among known candidates.** The exact plan, the altitude or the split is a real decision. Ask it as a question about the most likely candidate, and frame nothing until it is answered.
+- **No place at all.** Deciding where it goes is itself the question, or the request is too vague to attach anywhere. No plan exists to hold the question, so it is a question about no plan. Pose the one question that would pin the concern down. A plan is never carved from a guess.
 
 ## When you are done
 
-The request lives as a framed plan at each place it belongs. The parent lists it, the cursor points at it when it is next, and it states What & why with a `TBD` Approach. It carries no step. The line of a plan folder in the parent is `[!]` while it waits on the forks raised in its `QUESTIONS.md`.
+The request lives as a framed plan at each place it belongs. The parent lists it, the cursor points at it when it is next, and it states What & why with a `TBD` Approach. It carries no step. The line of a plan folder in the parent is `[!]` while a design fork of it waits for the user.

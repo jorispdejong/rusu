@@ -53,7 +53,7 @@ An agent at a crossroad may interrupt the user for a call it could make. It may 
 - **The agent decides by default.** Freedom stated once covers every case the writer did not foresee.
 - **One boundary marks what goes to the user.** The boundary names a kind of decision, such as a choice between directions that truly diverge. A list of cases fails on the first case missing from it. The agent reads the gap as permission. "Ask before deleting files, renaming folders or changing the upload limit" is a list. "A change whose right outcome the work itself cannot show belongs to the user" is a boundary.
 - **Ease does not move a decision across the boundary.** One direction often looks cheap and easy to undo. Taking it to keep moving answers a question that belonged to the user.
-- **A parked decision has a channel.** A parked decision is a question written down for the user to answer later. It needs a channel that holds the question, blocks the work and lets a later agent resume from the answer. Read the `QUESTIONS.md` section of [recursive-planning/INSTRUCTIONS.md](recursive-planning/INSTRUCTIONS.md) before you write a manual that parks a decision.
+- **A parked decision has a channel.** A parked decision is a question written down for the user to answer later. It needs a channel that holds the question, blocks the work and lets a later agent resume from the answer. Read [communication/README.md](communication/README.md) before you write a manual that parks a decision.
 
 The check is to pick a crossroad the manual never mentions. If its owner is not the agent and the manual does not say so, the boundary is drawn by cases.
 

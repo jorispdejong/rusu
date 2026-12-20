@@ -28,4 +28,4 @@ When one known contradiction brought you here, skip the sweep. Start at that chi
 
 Every marker and cursor agrees with the child it names, up to the root. A cold read from the root descends into the children that are really in progress.
 
-A plainly forgotten marker is yours to fix. A disagreement where it is unclear which side is right, or where settling it is a real decision, is raised in the plan's `QUESTIONS.md`, as [files/QUESTIONS.md](../files/QUESTIONS.md) describes.
+A plainly forgotten marker is yours to fix. A disagreement where it is unclear which side is right, or where settling it is a real decision, is raised as a question about the plan.

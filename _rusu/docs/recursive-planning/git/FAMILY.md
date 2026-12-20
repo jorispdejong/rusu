@@ -1,6 +1,6 @@
 # Merging child branches into their parent
 
-A large concern can be split over several agents. Each works a part on a child branch cut from one parent branch, in a clone of its own. This manual brings the children back into the parent. It runs only when the user asks for it. Each single merge in it follows [MERGE.md](MERGE.md).
+A large concern can be split over several agents. Each works a part on a child branch cut from one parent branch, in a clone of its own. This manual brings the children back into the parent. It runs only when the user asks for it, so the user is there throughout, and every question of this manual is asked in the chat. Each single merge in it follows [MERGE.md](MERGE.md).
 
 The remote is the only link between the clones. A clone's copy of a branch is only as fresh as its last fetch, so a branch in one clone never shows the work done in another. A child pushes its branch, the parent is pulled fresh before every merge, and the merged parent is pushed back. One clone's local branch is never merged into another clone's tree directly.
 
@@ -21,11 +21,11 @@ git -C <clone> rev-parse <parent>                                 this clone's p
 
 Report what git says, not what the branch names suggest. Name anything unexpected: a child already merged, a child not cut from the parent, a child with no commits of its own, or clones that disagree on where the parent points.
 
-Present the parent, each child with its clone and how far ahead it is, anything skipped, and the order of merging, smallest first. Then wait. This is a question about which branches to operate on and not a plan question, so it is asked directly.
+Present the parent, each child with its clone and how far ahead it is, anything skipped, and the order of merging, smallest first. Then wait for the user to confirm it.
 
 ## 2. Confirm before changing the remote
 
-Everything so far only reads. The next step pushes to the remote and merges branches, which every clone sees. That gets its own confirmation, asked directly. State these.
+Everything so far only reads. The next step pushes to the remote and merges branches, which every clone sees. That gets its own confirmation. State these.
 
 - **What will change.** Which child branches are pushed, that the parent is pushed after each merge, and that nothing is squashed or rebased.
 - **What is assumed.** Every child is a finished part and not work in progress. A clean tree does not prove this, so the user affirms it.
@@ -60,8 +60,8 @@ A child left behind keeps building on a parent that has moved, and meets the sam
 
 ## When to stop
 
-- **Two children made changes that cannot both hold.** Follow [MERGE.md](MERGE.md): abort that merge and write the question. Children already merged stay merged. Do not merge the remaining children around the one that waits.
-- **A branch is not as confirmed.** A child is not cut from the parent, or carries commits nobody expected. Run `git merge --abort` when a merge is open, and tell the user directly what you found.
+- **Two children made changes that cannot both hold.** Abort that merge as [MERGE.md](MERGE.md) describes, and ask the user. Children already merged stay merged. Do not merge the remaining children around the one that waits.
+- **A branch is not as confirmed.** A child is not cut from the parent, or carries commits nobody expected. Run `git merge --abort` when a merge is open, and tell the user what you found.
 
 ## When you are done
 

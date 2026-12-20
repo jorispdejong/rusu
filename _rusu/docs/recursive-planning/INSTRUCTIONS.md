@@ -15,7 +15,6 @@ A plan folder holds these things.
 
 - **`README.md`** is the folder's entry point.
 - **`MEMORY.md`** holds what must be remembered.
-- **`QUESTIONS.md`** holds the questions waiting for the user. It exists only while one is open.
 - **`coverage.json`** is the bridge between the code and the plan `.md` files. It exists only where a plan describes code.
 - **Child plans**, each a plan folder or a plan `.md` file.
 - **`_docs/`** holds supporting material for this one plan. It is optional. The underscore marks it as a folder that is not a plan.
@@ -105,13 +104,13 @@ The status markers are these.
 [ ] not started
 [~] in progress
 [x] done
-[!] blocked, with a one-line note on what blocks it. When a user decision blocks it, the note reads "awaiting answer in QUESTIONS.md"
+[!] blocked, with a one-line note on what blocks it. When a question to the user blocks it, the note follows Questions about a plan
 [+] future improvement. An optional extra outside the planned scope. A plan whose only open items are [+] is done
 ```
 
 ### Cursor
 
-The cursor is a short, hand-written note of what is next in that plan. The markers already give the status of the children, so the cursor is a navigation pointer and not a status message. It matters most when several children are open or in progress, or when `QUESTIONS.md` needs attention.
+The cursor is a short, hand-written note of what is next in that plan. The markers already give the status of the children, so the cursor is a navigation pointer and not a status message. It matters most when several children are open or in progress, or when a question waits for the user.
 
 The details live inside the children. The cursor points at what is next and does not describe it. It names only steps that are not started, in progress or blocked.
 
@@ -119,7 +118,7 @@ The details live inside the children. The cursor points at what is next and does
 
 Open threads are notes-to-self for the agents. They are the unknowns that shape the work, such as a thing to research, a decision the work itself settles, or something a later step reveals. "Backoff tolerance unknown; test before step 3" is one.
 
-An open thread never blocks. The plan keeps moving while it sits there, and doing the work closes it. An item lives here only while open. Once resolved it leaves, and its reasoning moves to `MEMORY.md` only when it clears the memory bar. A thread that cannot be settled without the user becomes a question in `QUESTIONS.md`.
+An open thread never blocks. The plan keeps moving while it sits there, and doing the work closes it. An item lives here only while open. Once resolved it leaves, and its reasoning moves to `MEMORY.md` only when it clears the memory bar. A thread that cannot be settled without the user is raised as a question.
 
 ### Supporting docs
 
@@ -163,29 +162,23 @@ Every entry names a specific wrong action and stops it. Every entry states the c
 
 The entry format, what never belongs in the file, and a worked example are in [files/MEMORY.md](files/MEMORY.md). Read it before writing an entry.
 
-## The `QUESTIONS.md`
+## Questions about a plan
 
-Some crossroads are not the agent's to settle. These are reshaping a tree whose right shape is not obvious, placing an ambiguous request, choosing between solution directions that truly diverge, reconciling drift whose correct side is unclear, and the major design forks a large concern exposes the moment it is framed. Asking the user live forces a bad trade. Either a person sits at the keyboard at the exact moment the agent reaches the crossroad, or the agent decides alone.
+Some decisions about a plan are the user's. How you ask the user, and the `rusu questions` commands, are in the communication manuals that `AGENTS.md` sent you to. This section holds what a question does to a plan.
 
-`QUESTIONS.md` solves this. The agent parks the question in the file. The user answers when it suits them. A later agent picks the work up from the answer.
-
-- **A plan question is always written down.** Wherever a manual says "confirm", "ask" or "raise", it means to write it in `QUESTIONS.md` and to stop pursuing what it blocks. This holds also when the user is in the chat, because a question asked only there is gone when the session ends.
-- **The end of your reply names each question you raised.** A user who is there can then answer in the chat. An answer in the chat counts as an answer in the file.
-- **Ease is not permission to answer it.** A crossroad stays blocking when one of its directions looks cheap to build, locally compatible or easy to undo. Taking that direction to keep the work moving silently answers a question that was the user's.
-- **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none.
-- **Raising a question.** Write it into the `QUESTIONS.md` beside the plan, set the blocked step to `[!]` with a note pointing there, propagate the marker upward, and continue on any work the question does not block.
-- **An unanswered question closes the work it blocks.** Do not start that work, do not improvise the decision, and do not route around it. Report that the plan hinges on the answer.
-- **A resolved question is removed.** What it settled moves into the Approach. The file is deleted once it is empty.
-- **A question that no plan can hold is asked directly.** It is about a request that has no place in the tree yet, about how to work in the project, or about this user alone. `QUESTIONS.md` is committed for every user, so what one user has to answer for themselves never goes there.
-- **A direct question with no user there to answer it is reported.** Finish the work that does not need the answer, leave the rest undone, and name the missing answer in your final report. A subagent reports it to the agent that started it.
-
-The file format, an example, how to write the problem statement and how to resume from an answer are in [files/QUESTIONS.md](files/QUESTIONS.md). Read it before raising or resuming a question.
+- **These crossroads are the user's.** They are reshaping a tree whose right shape is not obvious, placing an ambiguous request, choosing between solution directions that truly diverge, and reconciling drift whose correct side is unclear. A large concern has such crossroads the moment it is framed. Ease is no permission to settle one of them. A crossroad stays the user's when one of its directions looks cheap to build, locally compatible or easy to undo.
+- **A stored question carries the path of its plan.** The path is the plan folder or the plan `.md` file the question is about. A question that spans several plans carries their nearest common parent.
+- **The step a question blocks takes `[!]`.** That is the step in the plan `.md` file, or the line of the plan in the Plans list of its parent. The note names the stored question, as `awaiting answer to q-7f3a`, and the cursor of that folder points at it. A question the user left unanswered in the chat is not stored, so the note names the decision.
+- **A stored question that blocks no open step** is named in the Open threads of its plan, with its id.
+- **An answered question is settled before the work in its plan.** On entering a plan your request leads you into, list its answered questions with `rusu questions list --answered --under <path>`. Move what an answer settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then remove the question with `rusu questions resolve <id>`. The plan holds the answer first, because resolving deletes it. When nothing else blocks the step, flip `[!]` to `[~]` and propagate. The answered questions of every other plan stay as they are.
+- **An open question stays open.** The step it blocks waits. When that step is part of your request and the user is there, ask the user the question in the chat.
+- **`_rusu/questions.json` is committed by its path,** with the plan whose question was raised or resolved.
 
 ## Open threads, memory and questions
 
 - **Open threads** are temporary notes an agent keeps for later. Doing the work resolves them.
 - **`MEMORY.md`** holds lasting notes other agents must know. These are the landmines.
-- **`QUESTIONS.md`** holds questions for the user. They resolve when the user answers.
+- **Questions** hold the decisions that are the user's. They resolve when the user answers.
 
 ## The `coverage.json`
 
@@ -246,7 +239,7 @@ The approach and the steps evolve together as the plan is worked. A plan folder 
 
 `_rusu/plans/DRIFT.md` exists when code and plans are out of sync. Drift is always resolved. A session that finds the file reconciles all of its drift before anything else, whoever caused it, following [drift/CODE.md](drift/CODE.md). New work is never started on top of unreconciled drift. The file is generated and never hand-edited.
 
-Drift that waits on an answer in `QUESTIONS.md` is committed with the file, so another clone can resolve it once the answer is there.
+Drift that waits on the answer to a question is committed with the file, so another clone can resolve it once the answer is there.
 
 ## Navigation
 
@@ -264,11 +257,13 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 - **Restructure to the shape you would carve today,** with everything now known. A half-fixed structure is one the next agent fixes again.
 - **Restructuring is never a detour.** It is the work. When the reshape spans several plan folders, do all of them.
 - **Leave no trace of the old shape.** Afterwards the tree reads as though it was always this way. No "moved from", no note explaining the split, no memory entry about the reorganization. Coverage travels with the plan `.md` files it belongs to.
-- **A clear, mechanical reshape is yours to make. A reshape that is a real decision is raised in `QUESTIONS.md`.**
+- **A clear, mechanical reshape is yours to make. A reshape that is a real decision is raised.**
 
 ## Starting a session
 
 Drift comes before the request, as [The `DRIFT.md`](#the-driftmd) states.
+
+The answered questions without a path come next, because no plan leads to them. Run `rusu questions list --answered --no-path`. When it lists a question and the user is there, name each one and ask whether to pick them up now. On a yes, act on each one and resolve it. Otherwise they stay as they are.
 
 The plans of the request are found before any work on it starts.
 
@@ -276,7 +271,7 @@ The plans of the request are found before any work on it starts.
 - Search the prose of the plan `.md` files for the same terms, because a plan that is the work itself has no coverage.
 - When no plan holds the request, place it with [INTAKE.md](INTAKE.md).
 
-A plan is read together with its folder, as [Navigation](#navigation) states.
+A plan is read together with its folder, as [Navigation](#navigation) states, and with its questions, as [Questions about a plan](#questions-about-a-plan) states.
 
 ## Ending a session
 

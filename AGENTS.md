@@ -16,6 +16,10 @@ Skip only if undoubtedly irrelevant.
 
 The project can need something that differs per user, such as a test account. `USER.md` holds the answer. When it does not, ask the user the moment your work needs it, and have the answer saved as [Maintaining it](#maintaining-it) says. Never ask for a secret, such as a password. Name the file that git ignores and the place in it, and the user enters the secret there.
 
+## Communication with the user
+
+The user might not be in this chat session. Always read [_rusu/docs/communication/README.md](_rusu/docs/communication/README.md) to know how to communicate with them.
+
 ## Maintaining it
 
 `_rusu/` holds two things. The plan folders say what the project is, and you keep them true yourself, as their manual says. Everything else says how to work here, and its maintenance is always delegated. Spawn a subagent to follow [_rusu/docs/SELF_MAINTENANCE.md](_rusu/docs/SELF_MAINTENANCE.md) the moment one of these happens.

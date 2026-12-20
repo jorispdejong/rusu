@@ -20,7 +20,7 @@ A renamed file shows as removed at its old path and uncovered at its new one. Bo
 Read the plan and the code. Two cases remain.
 
 - **The plan and the code agree.** The coverage is stale. Stamp the changed file again with `rusu coverage add`. A file with a lost stamp is stamped again the same way, once the whole plan has been read against the whole file. Drop a deleted file with `rusu coverage remove`. For a renamed file, drop the old path and add the new one, and first read the old path's history for edits made before the rename.
-- **The plan and the code disagree.** Decide which side is wrong. Usually the code moved ahead and the plan lags. Sometimes the code regressed. Fix it, then bring the coverage in line. When it is unclear which side is right, raise it in the plan's `QUESTIONS.md`, as [files/QUESTIONS.md](../files/QUESTIONS.md) describes.
+- **The plan and the code disagree.** Decide which side is wrong. Usually the code moved ahead and the plan lags. Sometimes the code regressed. Fix it, then bring the coverage in line. When it is unclear which side is right, raise it as a question about the plan.
 
 ## A file no plan covers
 
@@ -28,7 +28,7 @@ An uncovered file cannot be left alone, because it returns in every report. It e
 
 - When an existing plan plainly describes it, cover it under that plan.
 - When it needs a new plan or belongs under a different plan, and the place is obvious, make that change and cover the file. Place a new plan as [INTAKE.md](../INTAKE.md) describes.
-- When the place is a real decision, or the file should leave the boundary, raise it in the `QUESTIONS.md` of the plan folder nearest its concern, and wait for the answer before applying it.
+- When the place is a real decision, or the file should leave the boundary, raise it as a question about the plan folder nearest its concern, and wait for the answer before applying it.
 
 The same holds for a covered file whose purpose has outgrown its plan. Creating a plan, dropping a plan or moving a file between plans is yours to do when it is plainly correct, and is raised first when it is a real decision. Afterwards the coverage follows: a dropped plan's coverage is removed, and a moved file is removed from the old plan and added to the new.
 
@@ -58,6 +58,6 @@ Repeat until the plans you reconciled are clean: reconcile, commit, stamp, run t
 
 ## Drift that stays
 
-Drift is always resolved. When some of it cannot be resolved in the session, such as drift waiting on an answer in `QUESTIONS.md`, commit `_rusu/plans/DRIFT.md` by its path. Another clone then sees it and can resolve it. Whoever resolves it commits the removal of the file.
+Drift is always resolved. When some of it cannot be resolved in the session, such as drift waiting on the answer to a question, commit `_rusu/plans/DRIFT.md` by its path. Another clone then sees it and can resolve it. Whoever resolves it commits the removal of the file.
 
 `DRIFT.md`, `coverage.json` and `boundary.json` are generated. A hand edit is overwritten.

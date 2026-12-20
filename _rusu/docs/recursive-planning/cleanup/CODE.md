@@ -33,7 +33,7 @@ A sweep is tracked in a plan folder of its own, a child of `_rusu/plans/` named 
 
 The folder is temporary, and its README says so: "This is a working folder. When the sweep lands, its findings live in the plans that own them, and this folder is deleted." Anything that lives only in the campaign folder when the sweep ends was never finished.
 
-Creating the folder reshapes the tree, so ask the user first. Once it exists, its own `QUESTIONS.md` holds every later question of the sweep. A campaign question does not belong to a permanent plan.
+Creating the folder reshapes the tree, so ask the user first. Once it exists, every later question of the sweep is a question about that folder. A campaign question does not belong to a permanent plan.
 
 ### Why the ledger exists
 
@@ -59,7 +59,7 @@ Stop advancing and reread the ledger from the top. Ask whether anything learned 
 
 - A slice closed under a structure verdict that later slices contradict. Reopen it in the ledger.
 - Several separate "this looks familiar" notes that are one duplication. That is now a finding.
-- An open question that later work has answered. Answer it, act, and delete it.
+- An open question that later work has answered. Act on what the work showed, and resolve the question.
 - A slice whose structure looked fine alone and looks wrong beside a neighbour. Reopen it.
 
 ## Step 1: the code carries code and nothing else
@@ -171,16 +171,16 @@ The plan that owns an uncovered file is the one whose contract the file carries 
 
 ## Questions do not stall the sweep
 
-A question goes into the campaign folder's `QUESTIONS.md`, in the format of [files/QUESTIONS.md](../files/QUESTIONS.md).
+A question of the sweep is raised as a question about the campaign folder.
 
 A question blocks only the item it is about. A sweep raises questions faster than the user answers them, and many answer themselves later. A duplication that could not be placed has an obvious home a few slices on. An agent that stops at the first open question never reaches the slices that would have answered it.
 
-So a look-back that finds a question answered by later work resolves it like any answered question and deletes it. A question stays for the user only when the sweep cannot answer it.
+So a look-back that finds a question answered by later work resolves it like any answered question. A question stays for the user only when the sweep cannot answer it.
 
 ## When the sweep is done
 
 - Every slice has a ledger entry, and a final look-back leaves nothing to reopen.
-- Every disagreement between code and plan is resolved or open in `QUESTIONS.md`.
+- Every disagreement between code and plan is resolved or open as a question.
 - Every structural finding is fixed, routed to its procedure, or raised.
 - `rusu drift check --verbose` exits clean.
 - No plan for deleted code stands, and no deletion left orphaned code behind.

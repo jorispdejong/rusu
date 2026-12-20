@@ -12,6 +12,7 @@ Each branch left its plans true for its own change. After the merge, the plans a
 Read both sides of the conflict. Read the What & why and the Approach of the plans around it. Then write the file as it should read with both changes in place.
 
 - **`coverage.json`, `DRIFT.md`, `boundary.json` and `cleanup.json`.** These are generated. Take either side to finish the merge, then let the command write the file again. For `coverage.json`, read each plan in it against the merged code and run `rusu coverage add` for that plan.
+- **`_rusu/questions.json`.** Keep the questions of both sides, and a question one side resolved stays resolved. Two branches can draw the same id for two questions. Every `rusu questions` command then refuses the file and names a free id. Give one of the two that id.
 - **The Plans list.** Keep the marker each side set. When both sides changed the marker of the same child, read the child and set the marker from what it says, as [MARKERS.md](../drift/MARKERS.md) explains.
 - **The cursor.** Write it new from the merged Plans list. Two cursors pasted together point nowhere.
 - **`MEMORY.md`.** Keep the entries of both sides. Drop one that is an exact copy of another, and one the other side's change made false. Add no entry about the merge.
@@ -22,9 +23,8 @@ Read both sides of the conflict. Read the What & why and the Approach of the pla
 One side made uploads resumable by keeping chunks on the server. The other made the browser upload straight to storage, with no server in between. No upload does both. Choosing between them is the user's decision.
 
 1. Run `git merge --abort`. Both branches are as they were.
-2. On the branch you were merging into, write the question into the `QUESTIONS.md` beside the plan. State what each side does and why, from its plan. Recommend neither.
-3. Set the plan's line to `[!]` and carry the marker up.
-4. Tell the user the merge waits on the answer.
+2. On the branch you were merging into, raise the question as a question about the plan. State what each side does and why, from its plan. Recommend neither.
+3. Tell the user the merge waits on the answer.
 
 Only a real contradiction is handled this way. When you are merely unsure how the two sides fit, read more of the plans.
 
