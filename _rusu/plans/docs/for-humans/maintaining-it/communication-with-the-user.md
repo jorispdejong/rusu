@@ -14,15 +14,15 @@ The commands and the stores are held by [questions.md](../../../engine/communica
 
 The user said "If the user is there, the agent can ask everything directly in the chat, whereas if the user is not there it should ask in the mechanical questions and plan folders and make sure the plan folders and questions are always up to date for cold agents." So the page shows two ways to reach the user, and which one an agent takes follows from whether the user is there.
 
-Presence is declared and never detected, because an agent cannot sense whether the user is there. The user said "The default can be that a user is there and other it is mentioned in the prompt that the user is not there."
+Presence is declared and never detected, because an agent cannot sense whether the user is there. The user said "The default can be that a user is there and other it is mentioned in the prompt that the user is not there." An agent that another agent spawned has no user in its chat, so the user is away for it as well.
 
-Each case has an instruction file of its own. The user said "those should probably be two separate instruction files as to not give unnecessary information when in one of the two scenarios." So an agent reads what to do when the user is there, or what to do when the user is away, and never both.
+Every agent reads the manual of communication, which holds what it does in both cases. An agent whose user is there also reads a short manual on how to put a question in the chat, as [asking.md](../../../engine/communication/asking.md) holds.
 
 ### The shape of a question
 
 The user asked for "the same format as your AskUser tool for the title, question, options, and answer". A question has these parts.
 
-- **`id`** names the question. It is generated when the question is raised, and the agent never chooses it. It is unique across the plan tree, so a question whose plan moves keeps its name.
+- **`id`** names the question. It is generated when the question is raised, and the agent never chooses it. No other question of the project has it, so a question whose plan moves keeps its name.
 - **`path`** is the plan folder or the plan file the question blocks. It is optional.
 - **`header`** is a short label.
 - **`problem`** is the situation in plain words, for a reader who does not know the concern. The user said it is "a necessary addition to the question".
@@ -42,7 +42,7 @@ These rules hold for every question.
 
 A question with a path blocks that plan. The agent that raises the question sets the `[!]` marker and propagates it, by hand. The user said the plan files "are still prose in the end and prose is prone to inconsistencies, so it cannot automatically block the plan".
 
-A question without a path blocks no plan. It is about the project, such as the user's example "Should I add convention for Rust?", or about one user. Its reader has no plan to take the context from, so its `problem` says what each answer leads to. No plan leads an agent to it, so every session lists the answered ones at its start and asks the user whether to pick them up.
+A question without a path blocks no plan. It is about the project, such as the user's example "Should I add convention for Rust?", or about one user. Its reader has no plan to take the context from, so its `problem` says what each answer leads to. No plan leads an agent to it, so every session lists the answered ones at its start and, while the user is there, asks whether to pick them up.
 
 ### The store
 
@@ -79,12 +79,12 @@ The entry of the page in the contents list of Maintaining it has a picture, as [
 
 #### In the chat or parked
 
-Two figures in turns, named The user is there and The user is away. Each is one canvas of 400 by 440 units, the same on a phone. Both share their upper half. A dashed prompt stands on the left, and the outline of the manuals on the right holds two blocks of the engine, "the user is there" and "the user is away". Below the prompt stands the sheet `refunds.md` with its marker `[~]` and the line "store credit".
+Two figures in turns, named The user is there and The user is away. Each is one canvas of 400 by 440 units, the same on a phone. Both share their upper half. A dashed prompt stands on the left, and the outline of the manuals on the right holds two blocks of the engine, "communication" and "the user is there". Below the prompt stands the sheet `refunds.md` with its marker `[~]` and the line "store credit".
 
-- **The user is there.** The prompt reads only "work on refunds". `a7f2` reads it, reads the manual for the user who is there, and the other manual dims. At refunds a dashed coral "a refund limit?" appears. A dashed place named chat stands on the right, with the user under it. `a7f2` asks, and a coral bubble pops into the chat with the question and its two options behind empty rings. The user's answer travels from the user into the chat as a bubble, and the chosen option gets a check. `a7f2` carries the answer into `refunds.md` at once, and the marker stays `[~]`. At rest the user's answer travels into the chat again and again.
-- **The user is away.** The prompt reads "work on refunds" and, strong, "the user is away". `a7f2` reads the manual for the user who is away, and the other manual dims. A coral outline named parked stands on the right, empty, and `account.md` stands under `refunds.md`. The crossroad travels into the parked outline as the card `q-7f3a`, with its question and a dashed, empty answer. `refunds.md` turns `[!]`, and `a7f2` goes on with `account.md`. The user appears only then, under the parked outline, and the answer travels from the user into the empty answer. `e41b` carries it into `refunds.md`, which turns `[~]`, and the card is struck and fades. At rest the parked outline is empty, and agent after agent arrives.
+- **The user is there.** The prompt reads only "work on refunds". `a7f2` reads it, then reads both manuals. At refunds a dashed coral "a refund limit?" appears. A dashed place named chat stands on the right, with the user under it. `a7f2` asks, and a coral bubble pops into the chat with the question and its two options behind empty rings. The user's answer travels from the user into the chat as a bubble, and the chosen option gets a check. `a7f2` carries the answer into `refunds.md` at once, and the marker stays `[~]`. At rest the user's answer travels into the chat again and again.
+- **The user is away.** The prompt reads "work on refunds" and, strong, "the user is away". `a7f2` reads the manual of communication, and "the user is there" dims. A coral outline named parked stands on the right, empty, and `account.md` stands under `refunds.md`. The crossroad travels into the parked outline as the card `q-7f3a`, with its question and a dashed, empty answer. `refunds.md` turns `[!]`, and `a7f2` goes on with `account.md`. The user appears only then, under the parked outline, and the answer travels from the user into the empty answer. `e41b` carries it into `refunds.md`, which turns `[~]`, and the card is struck and fades. At rest the parked outline is empty, and agent after agent arrives.
 
-**New:** presence that the prompt declares, one manual per case.
+**New:** presence that the prompt declares, the manual of communication that every agent reads.
 
 #### A question
 

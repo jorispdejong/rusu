@@ -20,7 +20,7 @@ import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 
 const LABEL =
-  'A field where the agent decides, a boundary, and the user beyond it. The boundary names a kind of decision, not a list of cases. The agent comes to a crossroad, such as whether a feature is one module or several, and takes the call itself. It does the same at the next. Then it meets a choice whose right outcome the work itself cannot show. That kind of decision lies across the boundary. The agent parks the question in QUESTIONS.md, which sits on the boundary, holds the question as open and blocks the work. The user answers there, and the question holds. A later agent reads the answer in QUESTIONS.md, and resumes the work from it at the choice, in the direction the user chose.';
+  'A field where the agent decides, a boundary, and the user beyond it. The boundary names a kind of decision, not a list of cases. The agent comes to a crossroad, such as whether a feature is one module or several, and takes the call itself. It does the same at the next. Then it meets a choice whose right outcome the work itself cannot show. That kind of decision lies across the boundary. The agent raises the question q-7f3a, which sits on the boundary, holds the question as open and blocks the work. The user answers it, and the question holds. A later agent reads the answer to q-7f3a, and resumes the work from it at the choice, in the direction the user chose.';
 
 const SUMMARY = 'the agent decides by default; one boundary marks what goes to the user';
 

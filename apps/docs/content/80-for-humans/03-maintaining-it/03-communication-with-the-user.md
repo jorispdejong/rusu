@@ -6,13 +6,13 @@ Some decisions are the user's. The user is in the chat at some moments and away 
 
 When the user is in the chat, the agent asks there, and the answer goes into the plan folders at once. A question the user leaves unanswered there is not parked. When the user is away, the agent parks the question and goes on with the work it does not block. The user answers when it suits them, and a later agent picks the work up from the answer. That agent arrives cold, so the plan folders and the parked questions always say where the work stands.
 
-An agent cannot see whether the user is there, so it is told. The user is there unless the prompt says they are away. A manual tells it what to do in each case.
+An agent cannot see whether the user is there, so it is told. The user is there unless the prompt says they are away, or the agent was started by another agent. One manual tells every agent what to do in each case, and a second tells it how to ask while the user is there.
 
 ## A question
 
 A parked question is data, and every question has the same parts.
 
-- `id` is the name of the question. It is generated when the question is raised, and no other question in the plan tree has it.
+- `id` is the name of the question. It is generated when the question is raised, and no other question of the project has it.
 - `path` is the plan folder or the plan file the question blocks. A question can stand without one.
 - `header` is a short label.
 - `problem` is the situation in plain words, for a reader who does not know the concern.
@@ -30,7 +30,7 @@ A question has no status. It is open until it has an answer, and it is removed o
 
 A question with a path blocks that plan. The agent that raises it marks the plan `[!]` itself, and the marker travels up the tree.
 
-A question without a path blocks no plan. It is about the project, such as "Should Rust get a convention?", or about one user. No plan gives its reader the context, so its problem says what each answer leads to. No plan leads an agent to it either, so every session lists the answered ones when it starts and asks you whether to pick them up.
+A question without a path blocks no plan. It is about the project, such as "Should Rust get a convention?", or about one user. No plan gives its reader the context, so its problem says what each answer leads to. No plan leads an agent to it either, so every session lists the answered ones when it starts and, while you are there, asks you whether to pick them up.
 
 ## Where a question is kept
 

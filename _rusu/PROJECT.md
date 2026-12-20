@@ -100,7 +100,7 @@ Each line names the moment to read one convention.
 - When designing or changing a page or a part of the docs, read [docs-ui.md](conventions/docs-ui.md).
 - When designing a part that respected products already solve well, read [ux-research.md](conventions/ux-research.md).
 
-The conventions follow the stack of the project. Each change below is put to the user as one yes-or-no question through the question tool, and is made only on a yes.
+The conventions follow the stack of the project. Each change below is asked of the user as one yes-or-no question, and is made only on a yes.
 
 - **A language, framework or tool that no line here names.** Before writing code in it, run `rusu library list`. When a template fits, ask whether to take it, with the templates it needs. `rusu library show <name>` prints a template. When no template fits, ask whether a convention is researched and written, and on a yes read [CREATE_NEW_CONVENTIONS.md](docs/CREATE_NEW_CONVENTIONS.md).
 - **A convention whose part of the stack is gone.** Ask whether to remove it. Its file and its line here go together.

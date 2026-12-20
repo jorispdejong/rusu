@@ -7,7 +7,6 @@ use std::time::Duration;
 use rusu::error::Error;
 use rusu::json::{self, Value};
 use rusu::questions::lock;
-use rusu::questions::origin;
 use rusu::questions::raise;
 use rusu::questions::store::{is_id, PROJECT_STORE, USER_STORE};
 use rusu::user;
@@ -34,7 +33,7 @@ fn tree() -> Repo {
 fn raise_from(repo: &Repo, folder: &str, args: &[&str], input: &str) -> Result<String, Error> {
     let words: Vec<String> = args.iter().map(|arg| arg.to_string()).collect();
     let text = input.to_string();
-    raise::raise(&repo.root.join(folder), &words, move || Ok(Some(text)), origin::none)
+    raise::raise(&repo.root.join(folder), &words, move || Ok(Some(text)), |_| None)
 }
 
 fn raise(repo: &Repo, input: &str) -> String {
@@ -155,6 +154,8 @@ fn raise_refuses_input_that_breaks_the_shape_of_a_question() {
         (r#"{"header": "h", "problem": "p", "question": "q"}"#, "does not end in a question mark"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "id": "q-0000"}"#, "the key `id` is unknown"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "answer": {}}"#, "the key `answer` is unknown"),
+        (r#"{"header": "h", "problem": "p", "question": "q?", "provider": "codex"}"#, "the key `provider` is unknown"),
+        (r#"{"header": "h", "problem": "p", "question": "q?", "session": "s-1"}"#, "the key `session` is unknown"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "user": "yes"}"#, "`user` is not true or false"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "multiSelect": 1}"#, "`multiSelect` is not true or false"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "multiSelect": true}"#, "has no options"),
@@ -200,7 +201,7 @@ fn raise_refuses_arguments_a_terminal_and_a_repository_without_rusu() {
     let repo = tree();
     assert_eq!(raise_from(&repo, "", &["extra"], ASK), Err(Error::Usage(raise::USAGE.to_string())));
     assert_eq!(raise_from(&repo, "", &["--user"], ASK), Err(Error::Usage(raise::USAGE.to_string())));
-    let terminal = raise::raise(&repo.root, &[], || Ok(None), origin::none);
+    let terminal = raise::raise(&repo.root, &[], || Ok(None), |_| None);
     assert!(refusal(terminal).contains("standard input is a terminal"));
     let bare = Repo::new();
     assert!(refusal(raise_from(&bare, "", &[], ASK)).contains("does not run on Rusu"));
@@ -501,6 +502,7 @@ fn a_store_is_checked_by_every_rule_of_a_question_when_it_is_read() {
         (entry(r#""answer": {"selected": [], "text": "t", "extra": 1}"#), "`answer` is not"),
         (with(pair, r#", "answer": {"selected": ["a"], "text": ""}"#), "no option has that label"),
         (with(pair, r#", "answer": {"selected": ["A", "B"], "text": ""}"#), "takes one"),
+        (with(pair, r#", "answer": {"selected": ["A", "A"], "text": ""}"#), "selects `A` twice"),
     ];
     for (text, expected) in cases {
         repo.write(PROJECT_STORE, &text);

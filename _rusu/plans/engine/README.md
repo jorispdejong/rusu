@@ -14,7 +14,7 @@ The engine is the fixed part of Rusu. It comes the same to every project. A proj
 - **Recursive planning** stores what a project knows as a tree of plans, binds each plan to the code it describes, and flags a plan when that code changes. It also states how a session enters the tree and how it leaves.
 - **The project instructions** give a project one place for its own rules and one way for an agent to find them.
 - **Self-maintenance** keeps the instructions of a project true as the project changes, and holds the manual on writing an instruction well.
-- **Communication** says how an agent reaches the user: when a decision is theirs, how a question is put while they are there, and how it waits for them while they are away.
+- **Communication** says how an agent reaches the user: whether the user is there, how a question is put while they are there, and how it waits for them while they are away.
 - **The user instructions** give each user of a project a place git keeps out of the clone, and set each user up once.
 
 The entry file sends an agent to each of the other parts. So an agent reaches the whole engine from the one file its tool loads.
@@ -31,7 +31,7 @@ A link or a path inside the engine is written for the installed position. So a l
 - [x] [recursive-planning/](recursive-planning/README.md) -> the tree of plans, its binding to code, the drift report, and how a session enters and leaves
 - [x] [project-instructions/](project-instructions/README.md) -> the project's own rules, where they live and how an agent finds them
 - [x] [self-maintenance/](self-maintenance/README.md) -> how the instructions of a project stay true, and the manual on writing an instruction
-- [x] [communication/](communication/README.md) -> when a decision is the user's, how an agent asks it, and the questions that wait for a user who is away
+- [x] [communication/](communication/README.md) -> how an agent reaches the user, whether the user is there or away, and the questions that wait for a user who is away
 - [x] [user-instructions/](user-instructions/README.md) -> what holds for one user only, kept out of git, and how each user is set up
 
 # Cursor

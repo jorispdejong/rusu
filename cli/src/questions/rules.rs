@@ -1,7 +1,7 @@
 use crate::plans::plan_path;
 use crate::questions::store::{Answer, Question};
 
-pub const OTHER_LABEL: &str = "Other";
+const OTHER_LABEL: &str = "Other";
 
 const LINE_BREAKS: [char; 7] = ['\n', '\r', '\u{b}', '\u{c}', '\u{85}', '\u{2028}', '\u{2029}'];
 
@@ -35,6 +35,15 @@ pub fn check_answer(question: &Question, answer: &Answer) -> Result<(), String> 
         let labels: Vec<&str> = question.options.iter().map(|choice| choice.label.as_str()).collect();
         return Err(format!("the answer selects `{missing}`, and no option has that label: the labels are {}", labels.join(", ")));
     }
+    if let Some(twice) = answer
+        .selected
+        .iter()
+        .enumerate()
+        .find(|(index, label)| answer.selected[..*index].contains(label))
+        .map(|(_, label)| label)
+    {
+        return Err(format!("the answer selects `{twice}` twice: select each label once"));
+    }
     let chosen = question.options.iter().filter(|choice| answer.selected.contains(&choice.label)).count();
     if chosen > 1 && !question.multi_select {
         return Err(format!("the answer selects {chosen} options of a question that takes one: select one"));
@@ -42,7 +51,7 @@ pub fn check_answer(question: &Question, answer: &Answer) -> Result<(), String> 
     Ok(())
 }
 
-pub fn same_label(left: &str, right: &str) -> bool {
+fn same_label(left: &str, right: &str) -> bool {
     fold(left) == fold(right)
 }
 

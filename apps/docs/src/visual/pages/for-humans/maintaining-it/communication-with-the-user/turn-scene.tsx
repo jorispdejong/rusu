@@ -39,7 +39,7 @@ export const STAND: Record<'prompt' | 'manuals' | 'crossroad' | 'right', Point> 
 
 export const CROSSROAD_BOX: Box = { x: REFUNDS.x + 12, y: REFUNDS.y + 86, width: 144, height: 34 };
 
-const MANUAL_ROWS = { there: { x: 216, y: 46, width: 160 }, away: { x: 216, y: 90, width: 160 } };
+const MANUAL_ROWS = { communication: { x: 216, y: 46, width: 160 }, there: { x: 216, y: 90, width: 160 } };
 const PROMPT_LINE = { x: PROMPT.x + 30, y: PROMPT.y + 76 };
 const MARKER = { x: REFUNDS.x + REFUNDS.width - 16, y: REFUNDS.y + 31 };
 const LINE_GAP = 22;
@@ -71,21 +71,16 @@ interface ManualsProps {
 }
 
 export const Manuals = ({ presence }: ManualsProps) => {
-  const other: Presence = presence === 'there' ? 'away' : 'there';
-  const manual = (side: Presence) => (
-    <Block {...MANUAL_ROWS[side]} name={`the user is ${side}`} nameKind='thing' owner='engine' delay={300} />
-  );
+  const there = <Block {...MANUAL_ROWS.there} name='the user is there' nameKind='thing' owner='engine' delay={300} />;
 
   return (
     <Part steps={[PROMPT_STEP]}>
       <OwnerOutline {...MANUALS} owner='engine' label='manuals' delay={150} />
-      {manual(presence)}
-      <StepDim from={MANUAL_STEP}>{manual(other)}</StepDim>
+      <Block {...MANUAL_ROWS.communication} name='communication' nameKind='thing' owner='engine' delay={300} />
+      {presence === 'there' ? there : <StepDim from={MANUAL_STEP}>{there}</StepDim>}
     </Part>
   );
 };
-
-export const manualBox = (presence: Presence): Box => blockBox(MANUAL_ROWS[presence]);
 
 export const PromptRead = () => <ReadSweep {...PROMPT} corner={20} />;
 
@@ -94,7 +89,10 @@ interface ManualReadProps {
 }
 
 export const ManualRead = ({ presence }: ManualReadProps) => (
-  <ReadSweep {...manualBox(presence)} corner={BLOCK_CORNER} />
+  <>
+    <ReadSweep {...blockBox(MANUAL_ROWS.communication)} corner={BLOCK_CORNER} />
+    {presence === 'there' && <ReadSweep {...blockBox(MANUAL_ROWS.there)} corner={BLOCK_CORNER} />}
+  </>
 );
 
 export const Crossroad = () => (

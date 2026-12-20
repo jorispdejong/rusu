@@ -14,7 +14,7 @@ The page has four figures, each under a heading of its own, each one step deeper
 
 ### What a plan folder holds
 
-`payments/` opens as a folder beside the tree, empty, and the plan of payments pops with it, joined to the folder by a flow. Then the folder fills one row at a time. `README.md` comes first, with the note "entry point". `MEMORY.md` follows, drawn as a file only. Last comes `refunds.md` under the label "child plans", and refunds pops in the tree with it. `QUESTIONS.md`, `coverage.json` and `_docs/` are left out, because later pages bring them in. The tree stays unmarked, because the markers come in the next figure. At rest an agent reads `README.md`, then `refunds.md`, and refunds pings in the tree.
+`payments/` opens as a folder beside the tree, empty, and the plan of payments pops with it, joined to the folder by a flow. Then the folder fills one row at a time. `README.md` comes first, with the note "entry point". `MEMORY.md` follows, drawn as a file only. Last comes `refunds.md` under the label "child plans", and refunds pops in the tree with it. `coverage.json` and `_docs/` are left out, because later pages bring them in. The tree stays unmarked, because the markers come in the next figure. At rest an agent reads `README.md`, then `refunds.md`, and refunds pings in the tree.
 
 **New:** the README as the entry point of a folder, `MEMORY.md` as a file, a child plan.
 

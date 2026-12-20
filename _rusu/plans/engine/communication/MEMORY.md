@@ -6,11 +6,11 @@ The entry file never tells a session to list the questions. **Why:** drift is re
 
 ## Communication names no marker
 
-The manuals of this part never mention `[!]`, a cursor, an Approach or a plan folder. **Why:** the user wants "only a clear bridge" between the two parts, and a marker is how a plan shows a question, not how a user is asked. **Mistake it prevents:** writing the marker steps back into a manual of this part because that is where an agent raises the question.
+The manuals of this part never mention `[!]`, a cursor or an Approach, and never say how a plan shows a question. **Why:** the user wants "only a clear bridge" between the two parts, and a marker is how a plan shows a question, not how a user is asked. **Mistake it prevents:** writing the marker steps back into a manual of this part because that is where an agent raises the question.
 
 ## The entry file holds no rule of asking
 
-The section of `AGENTS.md` only has a session read the manual of communication. **Why:** the user rewrote a section that held the rules in full, to make it "much shorter and to the point". Every session reads the entry file, so each line there costs every session. **Mistake it prevents:** moving the verbs or the rule on unanswered questions back into `AGENTS.md` because both cases share them. Their home is the manual of communication, which every session reads.
+The section of `AGENTS.md` only has a session read the manual of communication. **Why:** the user wants the section "much shorter and to the point". Every session reads the entry file, so each line there costs every session. **Mistake it prevents:** moving the verbs or the rule on unanswered questions back into `AGENTS.md` because both cases share them. Their home is the manual of communication, which every session reads.
 
 ## Communication never says who decides
 

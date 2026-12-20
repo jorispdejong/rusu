@@ -15,7 +15,7 @@ pub const USAGE: &str = "usage: rusu questions raise [--json] <<'EOF'\n{\n  \"pa
 const KEYS: [&str; 7] = ["header", "problem", "question", "path", "options", "multiSelect", "user"];
 
 pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
-    raise(start, args, crate::standard_input, origin::of_environment)
+    raise(start, args, crate::standard_input, crate::environment_variable)
 }
 
 pub fn raise(start: &Path, args: &[String], input: impl FnOnce() -> Result<Option<String>, Error>, variable: impl Fn(&str) -> Option<String>) -> Result<String, Error> {

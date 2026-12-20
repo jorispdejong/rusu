@@ -59,7 +59,7 @@ Stop advancing and reread the ledger from the top. Ask whether anything learned 
 
 - A slice closed under a structure verdict that later slices contradict. Reopen it in the ledger.
 - Several separate "this looks familiar" notes that are one duplication. That is now a finding.
-- An open question that later work has answered. Answer it, act, and delete it.
+- An open question that later work has answered. Act on what the work showed, and resolve the question.
 - A slice whose structure looked fine alone and looks wrong beside a neighbour. Reopen it.
 
 ## Step 1: the code carries code and nothing else

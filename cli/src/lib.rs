@@ -80,6 +80,10 @@ pub fn standard_input() -> Result<Option<String>, Error> {
     Ok(Some(text))
 }
 
+pub fn environment_variable(name: &str) -> Option<String> {
+    std::env::var(name).ok()
+}
+
 fn current_dir() -> Result<std::path::PathBuf, Error> {
     std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))
 }

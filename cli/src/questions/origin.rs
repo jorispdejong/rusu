@@ -9,14 +9,6 @@ const SESSION_VARIABLES: [(&str, &str); 4] = [
 
 const LONGEST_SESSION: usize = 200;
 
-pub fn of_environment(name: &str) -> Option<String> {
-    std::env::var(name).ok()
-}
-
-pub fn none(_name: &str) -> Option<String> {
-    None
-}
-
 pub fn read(variable: impl Fn(&str) -> Option<String>) -> Option<Origin> {
     SESSION_VARIABLES.iter().find_map(|(provider, name)| {
         let session = variable(name)?.trim().to_string();

@@ -61,4 +61,4 @@ The manuals name no project. Their examples draw on a web application that store
 ## Steps
 
 - [x] The agent manual names no `QUESTIONS.md`, and neither does any manual, prompt or template of `engine/`, `library/` and `setup/`.
-- [x] The agent manual holds the bridge, "Questions about a plan", and Starting a session holds the order at the start of a session. The merge manual points at communication for how a store merges.
+- [x] The agent manual holds the bridge, "Questions about a plan", and Starting a session holds the order at the start of a session. The merge manual holds how a store of questions merges.

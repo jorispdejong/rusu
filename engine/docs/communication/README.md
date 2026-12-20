@@ -44,7 +44,7 @@ A question has a short life. An agent raises it, the user answers it when it sui
 
 A project can hold questions you did not raise.
 
-- **Act on an answered one only when it is about a plan your request leads you into.** Act on it before your work in that plan, like an answer in the chat, and then resolve it. Leave every other answered question, because acting on one can be a lot of work nobody asked of you.
+- **Act on an answered one only when it is about a plan your request leads you into,** or when it has no path and the user says yes to it at the start of a session, as [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md) says under Starting a session. Act on it before your work in that plan, like an answer in the chat, and then resolve it. Leave every other answered question, because acting on one can be a lot of work nobody asked of you.
 - **Leave an open one open.** The plan points at it where work hangs on it, and that work waits. Put it to the user only when it blocks your own request while the user is there, or when the user asks you to go through the questions. Then act on the answer and resolve the question.
 
 ## The commands

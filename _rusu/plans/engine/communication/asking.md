@@ -2,7 +2,7 @@
 
 ## What & why
 
-An agent at a crossroad either decides or asks. Asked too little, the user finds decisions made for them. Asked too much, the user answers what the work could have shown. An agent also cannot sense whether the user is there, and the right way to put a question differs between a user who answers within the session and one who reads it later.
+An agent cannot sense whether the user is there. The right way to put a question differs between a user who answers within the session and one who reads it later. A question asked in the wrong way is lost, or holds up a user who sits waiting for it.
 
 The questions that wait, and the commands that hold them, belong to [questions.md](questions.md). What a question means to a plan belongs to [manuals.md](../recursive-planning/manuals.md).
 
@@ -12,7 +12,7 @@ The questions that wait, and the commands that hold them, belong to [questions.m
 
 The manuals of this part are `communication/README.md` and `communication/USER_THERE.md` in the manuals of the engine. Every session reads the first. A session whose user is there reads the second before its first question.
 
-There was a manual for the user who is away. It shrank to a few lines once the help of the command carried the rest, and the user said "the USER_AWAY.md file is so small, I think we can remove it." Its lines are a section of the manual of communication.
+The user who is away has no manual of their own. The help of the command carries how a question is raised, so what is left for that case is a few lines, and they are a section of the manual of communication. The user said a manual that small can go: "the USER_AWAY.md file is so small, I think we can remove it."
 
 ### The entry file sends every session in
 
@@ -26,7 +26,7 @@ So the manual of communication says when the user is there and when away. The us
 
 - **What goes to the user.** The user said "anything that needs to be reported to the user goes either in the plan folders or can be turned into a question." What fits neither is not worth reporting.
 - **What waits and what goes on.** The work that hangs on a question is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it. The work it does not block goes on. The user said "the agent should always continue with the work that is not blocked after the question is raised, whether the user is there or not."
-- **The verbs.** "Confirm", "ask" and "raise" in any manual of the engine mean asking in the chat while the user is there, and raising while the user is away. So a manual outside this part never names the chat or the command, except a manual whose work the user is always there for.
+- **The verbs.** "Confirm", "ask" and "raise" in any manual of the engine mean asking in the chat while the user is there, and raising while the user is away. So a manual outside this part says "ask" or "raise" and leaves the choice between the chat and the command to this part, except a manual whose work the user is always there for. Such a manual still names the commands that read and resolve a question, as the agent manual of recursive planning does to resume a plan.
 - **While the user is away.** The agent raises the question with `rusu questions raise`, gives the directions it sees as options and recommends none, and names each question it raised in its final report. A subagent raises nothing. It puts its question in its final report, and the agent that spawned it brings the question to the user.
 - **A question that already waits.** What an agent does with a question it did not raise, as [Existing questions](#existing-questions) decides.
 - **A stored question.** That it is data, where it is kept, its life from raised to resolved, and the names of the commands. The user said "the agent needs to know also if the user is there, namely to interact with existing questions."
@@ -58,7 +58,7 @@ The user reasoned from four forms of communication: the agent tells the user som
 
 ### Who decides is not a matter of this part
 
-This part says how a question reaches the user, and never which decisions are the user's. A rule that "the agent decides by default" stood in its manuals once, taken from the manual on writing instructions. The user said "I don't want that. That's the wrong split of the axes." Which crossroads are the user's is stated by the part whose work has them, as the agent manual of recursive planning does for plan work.
+This part says how a question reaches the user, and never which decisions are the user's. The rule of the manual on writing instructions that "the agent decides by default" stays out of its manuals. The user said of it "I don't want that. That's the wrong split of the axes." Which crossroads are the user's is stated by the part whose work has them, as the agent manual of recursive planning does for plan work.
 
 ### Work the user is always there for
 
@@ -66,7 +66,7 @@ Setting up a project, setting up a user, upgrading a project and merging a famil
 
 ### What stays out
 
-The manuals of this part name no marker, no cursor and no plan folder. The manual of communication links the agent manual of recursive planning for what a question does to a plan. When a session looks at the questions is stated there as well, because drift comes first and only that manual knows about drift.
+The manuals of this part name no marker, no cursor and no Approach. They name the plan folders only as the place where what the user has to know is written. The manual of communication links the agent manual of recursive planning for what a question does to a plan. When a session looks at the questions is stated there as well, because drift comes first and only that manual knows about drift.
 
 How a store of questions merges is one rule of the merge manual of recursive planning. Its only reader is an agent in a merge, so it stands where that reader already is. [questions.md](questions.md) decides the rule.
 
