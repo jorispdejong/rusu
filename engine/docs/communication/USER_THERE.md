@@ -1,6 +1,6 @@
 # The user is there
 
-The user reads the chat and answers within the session. Read [README.md](README.md) first.
+The user reads the chat and answers within the session.
 
 ## A small question
 

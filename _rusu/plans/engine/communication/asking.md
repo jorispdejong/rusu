@@ -10,15 +10,15 @@ The questions that wait, and the commands that hold them, belong to [questions.m
 
 ### Two manuals
 
-The manuals of this part are `communication/README.md` and `communication/USER_THERE.md` in the manuals of the engine. Every session reads the first. A session whose user is there reads the second as well.
+The manuals of this part are `communication/README.md` and `communication/USER_THERE.md` in the manuals of the engine. Every session reads the first. A session whose user is there reads the second before its first question.
 
 There was a manual for the user who is away. It shrank to a few lines once the help of the command carried the rest, and the user said "the USER_AWAY.md file is so small, I think we can remove it." Its lines are a section of the manual of communication.
 
 ### The entry file sends every session in
 
-`AGENTS.md` carries a section "Communication with the user". The user wrote it, and it does one thing: it sends the session to a manual. The user is there by default, and that session reads `USER_THERE.md`, which opens by sending its reader to the manual of communication. The user is away when the agent was spawned by another agent, or when the user sent a prompt and left, and that session reads the manual of communication.
+`AGENTS.md` carries a section "Communication with the user" of one sentence, which has every session read the manual of communication. The user asked for it to "simply say that the agent must always read the communication readme." It holds no rule of asking. [entry-files.md](../entry-files.md) covers the file.
 
-The entry file holds no rule of asking. The user rewrote an earlier section that held those rules, to make it "much shorter and to the point". [entry-files.md](../entry-files.md) covers the file.
+So the manual of communication says when the user is there and when away. The user is there by default, and away when another agent spawned the session or the user sent a prompt and left. It sends a session whose user is there to `USER_THERE.md` before its first question.
 
 ### The manual of communication
 

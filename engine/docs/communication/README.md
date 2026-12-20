@@ -2,6 +2,8 @@
 
 While the user is there, you talk to them in the chat. While the user is away, nobody reads the chat.
 
+The user is there by default. The user is away when another agent spawned you, or when the user sent a prompt and left.
+
 ## What goes to the user
 
 Anything the user has to know goes into the plan folders, or it is turned into a question. What fits neither is not worth reporting.
@@ -12,6 +14,10 @@ Anything the user has to know goes into the plan folders, or it is turned into a
 - **The work it does not block goes on.**
 
 Where a manual says "confirm", "ask" or "raise", ask in the chat while the user is there, and raise the question while the user is away. What a question does to a plan is in [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md), under Questions about a plan.
+
+## While the user is there
+
+Read [USER_THERE.md](USER_THERE.md) before you ask your first question.
 
 ## While the user is away
 

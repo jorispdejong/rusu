@@ -18,11 +18,7 @@ The project can need something that differs per user, such as a test account. `U
 
 ## Communication with the user
 
-Sometimes, the user is not there to communicate with you. For example, when you were spawned by a parent agent or if the user sent a prompt and left. In that case, you must read [_rusu/docs/communication/README.md](_rusu/docs/communication/README.md).
-
-By default, the user is there to communicate with you, in which case you must read [_rusu/docs/communication/USER_THERE.md](_rusu/docs/communication/USER_THERE.md).
-
-You must read at least one of them.
+Always read [_rusu/docs/communication/README.md](_rusu/docs/communication/README.md).
 
 ## Maintaining it
 

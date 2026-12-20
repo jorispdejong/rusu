@@ -10,7 +10,7 @@ The manuals of this part never mention `[!]`, a cursor, an Approach or a plan fo
 
 ## The entry file holds no rule of asking
 
-The section of `AGENTS.md` only sends a session to a manual of this part. **Why:** the user rewrote a section that held the rules in full, to make it "much shorter and to the point". Every session reads the entry file, so each line there costs every session. **Mistake it prevents:** moving the verbs or the rule on unanswered questions back into `AGENTS.md` because both cases share them. Their home is the manual of communication, which every session reads.
+The section of `AGENTS.md` only has a session read the manual of communication. **Why:** the user rewrote a section that held the rules in full, to make it "much shorter and to the point". Every session reads the entry file, so each line there costs every session. **Mistake it prevents:** moving the verbs or the rule on unanswered questions back into `AGENTS.md` because both cases share them. Their home is the manual of communication, which every session reads.
 
 ## Communication never says who decides
 
