@@ -1,8 +1,7 @@
 {
   "asking.md": {
-    "engine/docs/communication/README.md": "1be4d9252b2641bd9a30d6e1a887963e593abec997ee5f7c52867a764c1e3969",
-    "engine/docs/communication/USER_AWAY.md": "1be4d9252b2641bd9a30d6e1a887963e593abec997ee5f7c52867a764c1e3969",
-    "engine/docs/communication/USER_THERE.md": "1be4d9252b2641bd9a30d6e1a887963e593abec997ee5f7c52867a764c1e3969"
+    "engine/docs/communication/README.md": "8f39df72d8831dac415a4baa6258a542ef81df1a994eae30e89bc3bb73cdcaf3",
+    "engine/docs/communication/USER_THERE.md": "8f39df72d8831dac415a4baa6258a542ef81df1a994eae30e89bc3bb73cdcaf3"
   },
   "questions.md": {
     "cli/src/questions/answer.rs": "14690cd6c8790b1c09ca959e5ec7e96306930b3687f980df623535606737bc32",
