@@ -20,6 +20,10 @@ Give the directions you see as options, and recommend none of them. A recommenda
 
 Read [README.md](README.md) before you raise your first question.
 
+## Telling the user something
+
+Nobody reads what you say in the chat. What the next agent needs goes into the plan folders. What only the user needs is told only when it can be put as a question to the user, and then it is raised as that question. What cannot become a question is left out.
+
 ## A question about a plan
 
 What a question does to a plan is in [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md), under Questions about a plan.

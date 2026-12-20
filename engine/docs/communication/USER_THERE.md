@@ -10,7 +10,7 @@ Where a manual says "confirm", "ask" or "raise", ask in the chat.
 
 ## Asking
 
-Ask the moment you reach the crossroad. State the problem in plain words, because the user does not hold the context of your work. Then ask one question, and give the directions you see as options. Recommend none of them. A recommendation is solutioning nobody asked for.
+A question does not stop the work it does not block. Finish that work, then ask in the chat. State the problem in plain words, because the user does not hold the context of your work. Then ask one question, and give the directions you see as options. Recommend none of them. A recommendation is solutioning nobody asked for.
 
 > Taking in a file and making it searchable are two separate jobs, and the plan for both has grown long. Should the plan for taking in a file split into a plan for each job?
 >

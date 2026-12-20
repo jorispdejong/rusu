@@ -1,27 +1,36 @@
-# Questions
+# Communication
 
-Some decisions are the user's, and the user is not always there. A question asked in a chat nobody reads is gone when the session ends. So a question for a user who is away is stored, and it waits for them.
+An agent and its user talk in four ways. The agent tells the user something or asks the user something, and the user tells the agent something or asks the agent something. Each of the four works while the user is there. Each breaks when the user is away, because nobody reads the chat.
 
-## A question is data
+## The agent asks the user
 
-A stored question holds a header, a problem, the question itself and its options. It gets an id, such as `q-7f3a`, and an answer once the user gave one. A question about a plan also holds the path of that plan.
+- **The user is there.** The agent asks in the chat.
+- **The user is away.** The agent stores the question with `rusu questions raise`, and it waits for the user.
 
-It is data and not prose, so that the questions of a project can be listed, an open one can be told from an answered one, and the user can read and answer them through whatever they build on top.
+In both cases the agent first updates the plan folders where the question touches them, and then goes on with the work the question does not block.
 
-## Where the questions are kept
+## The agent tells the user
+
+While the user is there, the agent tells them in the chat.
+
+While the user is away, nothing the agent says is read. What the next agent needs is written in the plan folders, so little is lost. What only the user needs passes one test: can it be put as a question to the user? When it can, it is raised as that question. When it cannot, it is not worth telling.
+
+## The user tells or asks the agent
+
+The agent answers in the chat. A user who has left does not read the answer. Rusu does not close that gap. Whoever manages the agents of a project closes it, for example with an agent that reads what the others reported.
+
+## A stored question
+
+A stored question is data and not prose. So the questions of a project can be listed, an open one can be told from an answered one, and the user can read and answer them through whatever they build on top.
+
+It holds a header, a problem, the question itself and its options. It gets an id, such as `q-7f3a`, and an answer once the user gave one. A question about a plan also holds the path of that plan.
 
 - `_rusu/questions.json` holds the questions of the project. It is committed, so every user sees them.
 - `_rusu/user/questions.json` holds the questions about one user. Git ignores it.
 
-Only the `rusu questions` commands read and write these files. A file exists only while it holds a question.
+Only the `rusu questions` commands read and write these files.
 
-## The life of a question
-
-1. An agent raises it while the user is away.
-2. The user answers it when it suits them.
-3. The agent that acts on the answer resolves it, which removes it.
-
-No question is kept after that. Its answer lives on in what it changed.
+A question has a short life. An agent raises it, the user answers it when it suits them, and the agent that acts on the answer resolves it, which removes it. Its answer lives on in what it changed.
 
 ## The commands
 
