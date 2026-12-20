@@ -3,8 +3,8 @@ use std::path::{Component, Path};
 
 use crate::command;
 use crate::error::Error;
-use crate::plans::git;
-use crate::plans::paths::{self, covered_by};
+use crate::git;
+use crate::paths::{self, covered_by};
 use crate::plans::tree;
 
 pub const USAGE: &str = "usage: rusu boundary set [--include <path>] [--exclude <path>] [--remove-include <path>] [--remove-exclude <path>]\n\nSet the boundary of covered code, _rusu/plans/boundary.json, which no other command writes. Run it when `rusu coverage add` refuses a file outside the boundary and prints this command, or when setting a project up. Every flag repeats.\n\n  --include <path>          add a file or folder to the boundary\n  --exclude <path>          carve a folder back out of an include\n  --remove-include <path>   drop an include by its stored path\n  --remove-exclude <path>   drop an exclude by its stored path";

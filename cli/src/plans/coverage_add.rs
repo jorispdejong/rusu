@@ -3,11 +3,11 @@ use std::path::Path;
 
 use crate::command;
 use crate::error::Error;
-use crate::plans::git;
-use crate::plans::json::{self, Value};
-use crate::plans::paths::{self, covered_by};
+use crate::git;
+use crate::json::{self, Entries, Value};
+use crate::paths::{self, covered_by};
 use crate::plans::plan_md;
-use crate::plans::tree::{self, Boundary, Entries};
+use crate::plans::tree::{self, Boundary};
 
 pub const USAGE: &str = "usage: rusu coverage add <plan.md> <path...>\n\nCover these paths under <plan.md>, stamped at HEAD. Run it again on reviewed files to reconcile them. The named files are merged in and every other file is left alone. A folder stands for the files git tracks and does not ignore under it. The add is all-or-nothing.";
 
@@ -34,7 +34,7 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     let boundary = tree::read_boundary(&root)?;
 
     let coverage_path = md_path.with_file_name(tree::COVERAGE_FILENAME);
-    let mut manifest = tree::read_json(&coverage_path, "coverage")?;
+    let mut manifest = json::read_file(&coverage_path, "coverage")?;
     reject_orphaned_keys(&manifest, &coverage_path, &root)?;
 
     let rels = resolve_inputs(path_args, start, &root)?;
@@ -79,7 +79,7 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     manifest.retain(|(name, _)| *name != md_name);
     manifest.push((md_name.clone(), Value::Object(md_map)));
     manifest.sort_by(|a, b| a.0.cmp(&b.0));
-    tree::write_json(&coverage_path, manifest)?;
+    json::write_file(&coverage_path, manifest)?;
 
     let short: String = head.chars().take(git::SHORT_SHA_LENGTH).collect();
     Ok(format!(

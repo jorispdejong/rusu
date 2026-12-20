@@ -2,14 +2,12 @@ use std::path::Path;
 
 use crate::command;
 use crate::error::Error;
-use crate::plans::git;
-use crate::plans::json::{self, Value};
-use crate::plans::paths;
-use crate::plans::plan_md::README_FILENAME;
-use crate::plans::questions::{self, Choice, Question, Store, Stored};
-use crate::plans::questions_lock;
-use crate::plans::questions_rules as rules;
-use crate::plans::tree::{self, PLAN_TREE_DIR};
+use crate::git;
+use crate::json::{self, Value};
+use crate::plans::plan_path;
+use crate::questions::lock;
+use crate::questions::rules;
+use crate::questions::store::{self, Choice, Question, Store, Stored};
 
 pub const USAGE: &str = "usage: rusu questions raise [--json] <<'EOF'\n{\"header\": \"...\", \"problem\": \"...\", \"question\": \"...?\", ...}\nEOF\n\nRead one question as one JSON object on standard input, store it and print its id. A question with `user` true is about this user alone and goes to _rusu/user/questions.json, which git ignores. Every other question goes to _rusu/questions.json, which the agent commits by its path with the plan it marked. The command never touches a plan.\n\n  header             a short label on one line\n  problem            the situation in plain words\n  question           one sentence that ends in a question mark\n  path               optional: the plan folder or plan file the question blocks, from the repository root\n  options            optional: none, or two or more of {\"label\": \"...\", \"description\": \"...\"}, with labels that differ whatever their case and none named Other\n  multiSelect        optional: true when several options can be chosen\n  user               optional: true when the question is about this user alone\n  --json             print {\"id\": \"q-7f3a\"} instead of the bare id";
 
@@ -25,20 +23,20 @@ pub fn raise(start: &Path, args: &[String], input: impl FnOnce() -> Result<Optio
         return Err(Error::Usage(USAGE.to_string()));
     }
     let root = git::repo_root(start)?;
-    questions::require_rusu(&root)?;
+    store::require_rusu(&root)?;
     let Some(text) = input()? else {
         return Err(Error::Refused(
             "rusu questions raise reads one JSON object on standard input, and standard input is a terminal: pipe the object in, such as through a quoted heredoc, `rusu questions raise <<'EOF'`"
                 .to_string(),
         ));
     };
-    let (mut question, store) = read_input(&text, &root)?;
-    let _lock = questions_lock::hold(&root)?;
-    let mut all = questions::read_all(&root)?;
-    question.id = questions::new_id(&all)?;
+    let (mut question, kept_in) = read_input(&text, &root)?;
+    let _lock = lock::hold(&root)?;
+    let mut all = store::read_all(&root)?;
+    question.id = store::new_id(&all)?;
     let id = question.id.clone();
-    all.push(Stored { question, store });
-    questions::write_store(&root, store, &questions::store_of(&all, store))?;
+    all.push(Stored { question, store: kept_in });
+    store::write(&root, kept_in, &store::questions_in(&all, kept_in))?;
     if parsed.has("--json") {
         return Ok(json::render(&Value::Object(vec![("id".to_string(), json::text(&id))])));
     }
@@ -67,8 +65,8 @@ fn read_input(text: &str, root: &Path) -> Result<(Question, Store), Error> {
         answer: None,
     };
     rules::check(&question).map_err(|cause| refused(&cause))?;
-    let store = if flag(&value, "user")? { Store::User } else { Store::Project };
-    Ok((question, store))
+    let kept_in = if flag(&value, "user")? { Store::User } else { Store::Project };
+    Ok((question, kept_in))
 }
 
 fn prose(value: &Value, key: &str) -> Result<String, Error> {
@@ -121,29 +119,8 @@ fn path(value: &Value, root: &Path) -> Result<Option<String>, Error> {
     };
     let raw = given
         .as_text()
-        .ok_or_else(|| refused(&format!("`path` is not a string: write it as text from the repository root, such as \"{PLAN_TREE_DIR}/files\"")))?;
-    let refuse = || refused(&rules::path_refusal(raw));
-    if raw.trim().is_empty() {
-        return Err(refuse());
-    }
-    let resolved = paths::real(&root.join(raw.replace('\\', "/")));
-    let plan_tree = tree::plan_tree(root);
-    if !paths::is_within(&resolved, &plan_tree) {
-        return Err(refuse());
-    }
-    let rel = questions::without_readme(&paths::relative(&resolved, root)?);
-    let full = root.join(&rel);
-    let in_plan_folder = |folder: &Path| folder.join(README_FILENAME).is_file();
-    let beside_plans = rel.split('/').skip(PLAN_TREE_DIR.split('/').count()).any(|part| part.starts_with('_'));
-    let is_plan_folder = full.is_dir() && in_plan_folder(&full);
-    let is_plan_file = full.is_file()
-        && rel.ends_with(".md")
-        && full.file_name().and_then(|name| name.to_str()).is_some_and(|name| !rules::NOT_PLAN_FILES.contains(&name))
-        && full.parent().is_some_and(in_plan_folder);
-    if beside_plans || !(is_plan_folder || is_plan_file) {
-        return Err(refuse());
-    }
-    Ok(Some(rel))
+        .ok_or_else(|| refused(&format!("`path` is not a string: write it as text from the repository root, such as \"{}\"", plan_path::example())))?;
+    plan_path::existing_plan(raw, root).map(Some).ok_or_else(|| refused(&plan_path::refusal(raw)))
 }
 
 fn refused(cause: &str) -> Error {

@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use crate::error::Error;
-use crate::plans::git;
+use crate::git;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Commit {

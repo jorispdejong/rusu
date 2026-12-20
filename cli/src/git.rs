@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use crate::error::Error;
-use crate::plans::paths;
+use crate::paths;
 
 pub const SHORT_SHA_LENGTH: usize = 8;
 pub const HOOK_PINNED_VARIABLES: [&str; 2] = ["GIT_DIR", "GIT_WORK_TREE"];

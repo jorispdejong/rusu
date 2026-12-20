@@ -3,17 +3,15 @@ use std::path::{Path, PathBuf};
 
 use crate::error::Error;
 use crate::files;
-use crate::plans::git;
-use crate::plans::json::{self, Value};
-use crate::plans::paths::{self, covered_by};
+use crate::git;
+use crate::json::{self, Entries, Value};
+use crate::paths::{self, covered_by};
 
 pub const RUSU_DIR: &str = "_rusu";
 pub const PLAN_TREE_DIR: &str = "_rusu/plans";
 pub const COVERAGE_FILENAME: &str = "coverage.json";
 pub const BOUNDARY_FILENAME: &str = "boundary.json";
 pub const DRIFT_FILENAME: &str = "DRIFT.md";
-
-pub type Entries = Vec<(String, Value)>;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Boundary {
@@ -41,30 +39,6 @@ pub fn reject_rusu_folder(rel: &str, raw: &str) -> Result<(), Error> {
     )))
 }
 
-pub fn read_json(path: &Path, what: &str) -> Result<Entries, Error> {
-    if !path.exists() {
-        return Ok(Vec::new());
-    }
-    let text = std::fs::read_to_string(path).map_err(|cause| files::io(path, cause))?;
-    let value = json::parse(&text).map_err(|cause| Error::Refused(format!("{} is not valid JSON ({cause})", path.display())))?;
-    match value {
-        Value::Object(entries) => Ok(entries),
-        _ => Err(Error::Refused(format!("{} is not a JSON object ({what})", path.display()))),
-    }
-}
-
-pub fn write_json(path: &Path, entries: Entries) -> Result<(), Error> {
-    write_text_atomically(path, &format!("{}\n", json::render(&Value::Object(entries))))
-}
-
-pub fn write_text_atomically(path: &Path, text: &str) -> Result<(), Error> {
-    let mut name = path.file_name().map(|name| name.to_os_string()).unwrap_or_default();
-    name.push(format!(".{}.tmp", std::process::id()));
-    let staging = path.with_file_name(name);
-    std::fs::write(&staging, text).map_err(|cause| files::io(&staging, cause))?;
-    std::fs::rename(&staging, path).map_err(|cause| files::io(path, cause))
-}
-
 pub fn coverage_files(folder: &Path) -> Result<Vec<PathBuf>, Error> {
     let mut found: Vec<PathBuf> = files::list(folder)?
         .into_iter()
@@ -77,7 +51,7 @@ pub fn coverage_files(folder: &Path) -> Result<Vec<PathBuf>, Error> {
 
 pub fn read_boundary(root: &Path) -> Result<Boundary, Error> {
     let path = plan_tree(root).join(BOUNDARY_FILENAME);
-    let entries = read_json(&path, "boundary")?;
+    let entries = json::read_file(&path, "boundary")?;
     Ok(Boundary {
         include: boundary_list(&entries, "include", &path)?,
         exclude: boundary_list(&entries, "exclude", &path)?,
@@ -86,7 +60,7 @@ pub fn read_boundary(root: &Path) -> Result<Boundary, Error> {
 
 pub fn write_boundary(root: &Path, include: &BTreeSet<String>, exclude: &BTreeSet<String>) -> Result<(), Error> {
     let list = |entries: &BTreeSet<String>| Value::List(entries.iter().map(|entry| json::text(entry)).collect());
-    write_json(
+    json::write_file(
         &plan_tree(root).join(BOUNDARY_FILENAME),
         vec![("include".to_string(), list(include)), ("exclude".to_string(), list(exclude))],
     )

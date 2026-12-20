@@ -1,7 +1,7 @@
 mod support;
 
 use rusu::error::Error;
-use rusu::plans::json::{self, Value};
+use rusu::json::{self, Value};
 use support::{findings, refusal, stdout, Repo};
 
 const ROOT: &str = "_rusu/plans";
@@ -215,13 +215,13 @@ fn mark_refuses_uncommitted_and_unstamped_files() {
 #[test]
 fn mark_refuses_an_untracked_file_of_the_slice_and_not_a_generated_one() {
     let repo = stand_up_tree();
-    repo.write(&format!("{ROOT}/files/QUESTIONS.md"), "# Questions");
+    repo.write(&format!("{ROOT}/files/notes.md"), "# notes");
     repo.write(&format!("{ROOT}/files/deeper/notes.md"), "# notes");
     repo.write(&format!("{ROOT}/files/DRIFT.md"), "# drift");
     let refused = refusal(mark(&repo, &[&files()]));
     assert_eq!(
         refused,
-        format!("these slice files are untracked; the verdict stamps HEAD, so commit them first:\n  {ROOT}/files/QUESTIONS.md")
+        format!("these slice files are untracked; the verdict stamps HEAD, so commit them first:\n  {ROOT}/files/notes.md")
     );
 }
 
@@ -291,14 +291,14 @@ fn mark_refuses_a_folder_that_is_not_a_plan_folder() {
 #[test]
 fn deleting_a_watched_doc_makes_the_slice_stale() {
     let repo = stand_up_tree();
-    repo.write(&format!("{ROOT}/files/QUESTIONS.md"), "# Questions\n\n## Q?\n\n**Answer:**\n");
-    repo.commit("question");
+    repo.write(&format!("{ROOT}/files/notes.md"), "# notes\n");
+    repo.commit("notes");
     mark(&repo, &[&files()]).unwrap();
     let watched = ledger(&repo).get("files").unwrap().get("files").unwrap().clone();
-    assert!(watched.as_list().unwrap().contains(&json::text(&format!("{ROOT}/files/QUESTIONS.md"))));
+    assert!(watched.as_list().unwrap().contains(&json::text(&format!("{ROOT}/files/notes.md"))));
     repo.commit("mark");
-    repo.remove(&format!("{ROOT}/files/QUESTIONS.md"));
-    repo.commit("resolve question by deleting the file");
+    repo.remove(&format!("{ROOT}/files/notes.md"));
+    repo.commit("delete the notes");
     assert!(status(&repo, &["--verbose"]).contains(&format!("[stale (1 changed)] {ROOT}/files")));
 }
 

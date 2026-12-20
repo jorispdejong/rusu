@@ -3,10 +3,10 @@ use std::path::{Path, PathBuf};
 use crate::command;
 use crate::error::Error;
 use crate::files;
+use crate::git;
+use crate::paths;
 use crate::plans::detector::{build_report, Report};
 use crate::plans::drift_file::render;
-use crate::plans::git;
-use crate::plans::paths;
 use crate::plans::tree;
 
 pub const USAGE: &str = "usage: rusu drift check [folder] [--verbose]\n\nRun the drift detector over the plan tree and refresh _rusu/plans/DRIFT.md: written when there is drift, deleted when clean. Always prints a one-line result, and fails when it finds drift.\n\n  folder             a folder inside the plan tree; the printed result and the exit code are narrowed to the plans under it\n  --verbose          also print the full findings";
@@ -22,7 +22,7 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
     let report = build_report(&root)?;
     let drift_path = tree::plan_tree(&root).join(tree::DRIFT_FILENAME);
     if report.has_drift() {
-        tree::write_text_atomically(&drift_path, &render(&report))?;
+        files::write_atomically(&drift_path, &render(&report))?;
     } else if drift_path.exists() {
         std::fs::remove_file(&drift_path).map_err(|cause| files::io(&drift_path, cause))?;
     }

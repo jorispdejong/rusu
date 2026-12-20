@@ -3,8 +3,9 @@ use std::path::{Path, PathBuf};
 
 use crate::command;
 use crate::error::Error;
-use crate::plans::git;
-use crate::plans::paths;
+use crate::git;
+use crate::json;
+use crate::paths;
 use crate::plans::tree;
 
 pub const USAGE: &str = "usage: rusu plans find <term...> [--under <folder>] [--limit <number>]\n\nSearch every coverage.json for the plans whose covered files match the terms, ranked by the strength of the match. A file path matches when it contains a term, whatever the case. The command reads and never writes.\n\n  --under <folder>   search one folder of the plan tree (default: all of _rusu/plans/)\n  --limit <number>   the most plans to print (default: 10)";
@@ -51,7 +52,7 @@ fn search_dir(under: Option<&str>, start: &Path, root: &Path) -> Result<PathBuf,
 fn search(search_dir: &Path, root: &Path, terms: &[String]) -> Result<Vec<PlanMatch>, Error> {
     let mut matches = Vec::new();
     for coverage_path in tree::coverage_files(search_dir)? {
-        for (md_name, files) in tree::read_json(&coverage_path, "coverage")? {
+        for (md_name, files) in json::read_file(&coverage_path, "coverage")? {
             let Some(files) = files.as_object() else {
                 continue;
             };

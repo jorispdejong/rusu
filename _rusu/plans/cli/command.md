@@ -20,11 +20,11 @@ Some commands complete and still report something to act on, such as drift or a 
 
 A command that fails returns an error. The binary prints it to standard error as `rusu: <message>` and exits with one.
 
-A command on the plans ends its text or its findings with a notice when the user of the project is not set up, as [user-setup.md](../engine/user-instructions/user-setup.md) holds. A command called with `--help` or `--json` before a bare `--` prints no notice, so its usage and its JSON stay whole.
+A command on the plans or on the questions ends its text or its findings with a notice when the user of the project is not set up, as [user-setup.md](../engine/user-instructions/user-setup.md) holds. A command called with `--help` or `--json` before a bare `--` prints no notice, so its usage and its JSON stay whole.
 
 ### The modules of a command
 
-A command of the engine is one module with a `run` function. The commands of the plan system are modules under `cli/src/plans/`, and the hook commands are modules under `cli/src/hooks/`. The code that several commands share sits beside them, and [shared-code.md](../engine/recursive-planning/shared-code.md) owns it.
+A command of the engine is one module with a `run` function. The commands of the plan system are modules under `cli/src/plans/`, the commands of the questions are modules under `cli/src/questions/`, and the hook commands are modules under `cli/src/hooks/`. The code that every part of the binary shares sits at the root of the crate, and [shared-code.md](../engine/recursive-planning/shared-code.md) owns it.
 
 The binary reads the current directory of the process once, and hands it to the command as the folder it starts from. A command never reads the current directory itself. So the tests of the crate run side by side in one process.
 

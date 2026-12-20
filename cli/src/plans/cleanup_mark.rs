@@ -3,11 +3,11 @@ use std::path::Path;
 
 use crate::command;
 use crate::error::Error;
+use crate::git::{self, SHORT_SHA_LENGTH};
+use crate::json::{self, Value};
+use crate::paths;
 use crate::plans::cleanup::{self, Ledger, CLEANED_VERDICT, CLEANUP_FILENAME, DEFERRED_VERDICT, NO_CLEANUP_VERDICT};
 use crate::plans::doc_lint;
-use crate::plans::git::{self, SHORT_SHA_LENGTH};
-use crate::plans::json::{self, Value};
-use crate::plans::paths;
 use crate::plans::tree::{self, DRIFT_FILENAME};
 
 pub const USAGE: &str = "usage: rusu cleanup mark <folder> [--no-cleanup | --defer | --undefer | --reopen] [--note <text>]\n\nRecord a verdict for a plan folder in the cleanup ledger (cleanup.json), stamped at HEAD. Run it after the cleanup commit and after the coverage stamp is itself committed; then commit the ledger as the slice's final commit. The ledger describes the current tree only: entries naming vanished folders are pruned on every write.\n\n  <folder>           the plan folder the verdict is about\n  --no-cleanup       the slice was inspected and needs no cleanup\n  --defer            defer this folder and its whole subtree: skipped regardless of changes until undeferred (requires --note)\n  --undefer          remove this folder's deferral\n  --reopen           withdraw a premature cleaned/no-cleanup verdict so the slice reads never-cleaned again\n  --note <text>      what cleaning this slice surfaced that the plans and code do not say; most marks carry none (required with --defer)";

@@ -5,10 +5,10 @@ use std::process::Stdio;
 use std::time::Duration;
 
 use rusu::error::Error;
-use rusu::plans::json::{self, Value};
-use rusu::plans::questions::{is_id, PROJECT_STORE, USER_STORE};
-use rusu::plans::questions_lock;
-use rusu::plans::questions_raise;
+use rusu::json::{self, Value};
+use rusu::questions::lock;
+use rusu::questions::raise;
+use rusu::questions::store::{is_id, PROJECT_STORE, USER_STORE};
 use rusu::user;
 use support::{refusal, stdout, Repo};
 
@@ -33,7 +33,7 @@ fn tree() -> Repo {
 fn raise_from(repo: &Repo, folder: &str, args: &[&str], input: &str) -> Result<String, Error> {
     let words: Vec<String> = args.iter().map(|arg| arg.to_string()).collect();
     let text = input.to_string();
-    questions_raise::raise(&repo.root.join(folder), &words, move || Ok(Some(text)))
+    raise::raise(&repo.root.join(folder), &words, move || Ok(Some(text)))
 }
 
 fn raise(repo: &Repo, input: &str) -> String {
@@ -197,9 +197,9 @@ fn raise_refuses_options_that_break_their_rules() {
 #[test]
 fn raise_refuses_arguments_a_terminal_and_a_repository_without_rusu() {
     let repo = tree();
-    assert_eq!(raise_from(&repo, "", &["extra"], ASK), Err(Error::Usage(questions_raise::USAGE.to_string())));
-    assert_eq!(raise_from(&repo, "", &["--user"], ASK), Err(Error::Usage(questions_raise::USAGE.to_string())));
-    let terminal = questions_raise::raise(&repo.root, &[], || Ok(None));
+    assert_eq!(raise_from(&repo, "", &["extra"], ASK), Err(Error::Usage(raise::USAGE.to_string())));
+    assert_eq!(raise_from(&repo, "", &["--user"], ASK), Err(Error::Usage(raise::USAGE.to_string())));
+    let terminal = raise::raise(&repo.root, &[], || Ok(None));
     assert!(refusal(terminal).contains("standard input is a terminal"));
     let bare = Repo::new();
     assert!(refusal(raise_from(&bare, "", &[], ASK)).contains("does not run on Rusu"));
@@ -266,7 +266,7 @@ fn list_keeps_what_its_filters_name() {
     assert!(from_folder.starts_with(&folder) && from_folder.lines().count() == 1, "{from_folder}");
     assert_eq!(run(&repo, &["list", "--under", "src", "--open"]), Ok("no question matches".to_string()));
     assert!(refusal(run(&repo, &["list", "--open", "--answered"])).contains("exclude each other"));
-    assert_eq!(run(&repo, &["list", "extra"]), Err(Error::Usage(rusu::plans::questions_list::USAGE.to_string())));
+    assert_eq!(run(&repo, &["list", "extra"]), Err(Error::Usage(rusu::questions::list::USAGE.to_string())));
 }
 
 #[test]
@@ -299,7 +299,7 @@ fn show_prints_a_question_in_full() {
     let loose = raise(&repo, ASK);
     assert_eq!(json::parse(&run(&repo, &["show", &loose, "--json"]).unwrap()).unwrap().get("pathMissing"), None);
     assert!(refusal(run(&repo, &["show", "q-zzzz"])).contains("no question q-zzzz"));
-    assert_eq!(run(&repo, &["show"]), Err(Error::Usage(rusu::plans::questions_show::USAGE.to_string())));
+    assert_eq!(run(&repo, &["show"]), Err(Error::Usage(rusu::questions::show::USAGE.to_string())));
 }
 
 #[test]
@@ -350,8 +350,8 @@ fn answer_refuses_what_the_question_cannot_take() {
     assert!(refusal(run(&repo, &["answer", &single, "--select", "A", "--select", "B"])).contains("takes one option"));
     assert!(refusal(run(&repo, &["answer", &open, "--select", "A"])).contains("has no options"));
     assert!(refusal(run(&repo, &["answer", "q-0000", "--text", "x"])).contains("no question q-0000"));
-    assert_eq!(run(&repo, &["answer", "--text", "x"]), Err(Error::Usage(rusu::plans::questions_answer::USAGE.to_string())));
-    assert_eq!(run(&repo, &["answer", &open, "--text"]), Err(Error::Usage(rusu::plans::questions_answer::USAGE.to_string())));
+    assert_eq!(run(&repo, &["answer", "--text", "x"]), Err(Error::Usage(rusu::questions::answer::USAGE.to_string())));
+    assert_eq!(run(&repo, &["answer", &open, "--text"]), Err(Error::Usage(rusu::questions::answer::USAGE.to_string())));
     assert_eq!(repo.read(PROJECT_STORE), before);
     assert_eq!(run(&repo, &["answer", &single, "--select", "A", "--select", "A"]), Ok(format!("answered {single}")));
     assert_eq!(run(&repo, &["answer", &open, "--text", "fine"]), Ok(format!("answered {open}")));
@@ -392,7 +392,7 @@ fn resolve_removes_nothing_when_one_id_is_unknown() {
     let before = repo.read(PROJECT_STORE);
     assert!(refusal(run(&repo, &["resolve", &id, "q-0000"])).contains("no question q-0000"));
     assert_eq!(repo.read(PROJECT_STORE), before);
-    assert_eq!(run(&repo, &["resolve"]), Err(Error::Usage(rusu::plans::questions_resolve::USAGE.to_string())));
+    assert_eq!(run(&repo, &["resolve"]), Err(Error::Usage(rusu::questions::resolve::USAGE.to_string())));
 }
 
 #[test]
@@ -613,28 +613,28 @@ fn commands_that_write_at_the_same_moment_all_land() {
     }
     let answered = json::parse(&run(&repo, &["list", "--answered", "--json"]).unwrap()).unwrap();
     assert_eq!(answered.as_list().map(Vec::len), Some(ids.len()));
-    assert!(repo.read(questions_lock::LOCK).is_none());
+    assert!(repo.read(lock::LOCK).is_none());
 }
 
 #[test]
 fn a_lock_left_behind_is_named_with_the_fix_and_reading_needs_no_lock() {
     let repo = tree();
     let id = raise(&repo, ASK);
-    repo.write(questions_lock::LOCK, "4242\n");
-    let cause = match questions_lock::hold_waiting(&repo.root, Duration::from_millis(50)) {
+    repo.write(lock::LOCK, "4242\n");
+    let cause = match lock::hold_waiting(&repo.root, Duration::from_millis(50)) {
         Err(Error::Refused(cause)) => cause,
         _ => panic!("the lock was taken"),
     };
     assert!(
-        cause.contains(questions_lock::LOCK) && cause.contains("process 4242") && cause.contains(&format!("delete {}", questions_lock::LOCK)),
+        cause.contains(lock::LOCK) && cause.contains("process 4242") && cause.contains(&format!("delete {}", lock::LOCK)),
         "{cause}"
     );
     assert!(run(&repo, &["show", &id]).is_ok());
     assert!(run(&repo, &["list"]).is_ok());
-    std::fs::remove_file(repo.path(questions_lock::LOCK)).unwrap();
+    std::fs::remove_file(repo.path(lock::LOCK)).unwrap();
     assert!(refusal(run(&repo, &["answer", &id, "--select", "A"])).contains("has no options"));
     assert!(refusal(raise_from(&repo, "", &[], "{}")).contains("is missing"));
-    assert!(repo.read(questions_lock::LOCK).is_none());
+    assert!(repo.read(lock::LOCK).is_none());
     let bare = Repo::new();
     assert!(refusal(run(&bare, &["resolve", "q-0000"])).contains("does not run on Rusu"));
 }
@@ -666,10 +666,20 @@ fn list_refuses_a_path_outside_the_repository_with_the_fix() {
 #[test]
 fn the_group_answers_with_its_usage() {
     let repo = tree();
-    assert_eq!(run(&repo, &[]), Err(Error::Usage(rusu::plans::QUESTIONS_USAGE.to_string())));
-    assert_eq!(run(&repo, &["--help"]), Ok(rusu::plans::QUESTIONS_USAGE.to_string()));
-    assert_eq!(run(&repo, &["raise", "--help"]), Ok(questions_raise::USAGE.to_string()));
-    assert_eq!(run(&repo, &["other"]), Err(Error::Usage(rusu::plans::QUESTIONS_USAGE.to_string())));
+    assert_eq!(run(&repo, &[]), Err(Error::Usage(rusu::questions::USAGE.to_string())));
+    assert_eq!(run(&repo, &["--help"]), Ok(rusu::questions::USAGE.to_string()));
+    assert_eq!(run(&repo, &["raise", "--help"]), Ok(raise::USAGE.to_string()));
+    assert_eq!(run(&repo, &["other"]), Err(Error::Usage(rusu::questions::USAGE.to_string())));
+}
+
+#[test]
+fn the_usage_of_the_group_and_of_the_binary_name_every_flag_of_list() {
+    let line = rusu::questions::list::USAGE.lines().next().unwrap().trim_start_matches("usage: rusu questions ");
+    assert!(line.contains("--no-path"), "{line}");
+    assert!(rusu::questions::USAGE.contains(&format!("  {line}\n")), "{}", rusu::questions::USAGE);
+    assert!(rusu::USAGE.contains(&format!("  questions {line}\n")));
+    let group = rusu::USAGE.split("\n\n").find(|group| group.starts_with("the questions")).unwrap();
+    assert!(group.lines().skip(1).filter(|line| !line.starts_with("    ")).all(|line| line.starts_with("  questions ")), "{group}");
 }
 
 #[test]

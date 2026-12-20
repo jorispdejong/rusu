@@ -2,11 +2,11 @@ use std::path::Path;
 
 use crate::command;
 use crate::error::Error;
-use crate::plans::git;
-use crate::plans::json::Value;
-use crate::plans::paths::{self, covered_by};
+use crate::git;
+use crate::json::{self, Entries, Value};
+use crate::paths::{self, covered_by};
 use crate::plans::plan_md;
-use crate::plans::tree::{self, Entries};
+use crate::plans::tree;
 
 pub const USAGE: &str = "usage: rusu coverage remove <plan.md> [path...]\n\nDrop these paths from the coverage of <plan.md>. It is the only way a file leaves a plan, so no call drops coverage silently. A folder drops every covered file under it. A path that covers nothing under the plan refuses the whole call. With no paths and a deleted <plan.md>, it drops the whole orphaned key.";
 
@@ -22,7 +22,7 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
 
     let coverage_path = md_path.with_file_name(tree::COVERAGE_FILENAME);
     let coverage_rel = paths::relative(&coverage_path, &root)?;
-    let mut manifest = tree::read_json(&coverage_path, "coverage")?;
+    let mut manifest = json::read_file(&coverage_path, "coverage")?;
     let md_map: Entries = match manifest.iter().find(|(name, _)| *name == md_name) {
         Some((_, Value::Object(entries))) if !entries.is_empty() => entries.clone(),
         _ => {
@@ -87,5 +87,5 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
 
 fn write_sorted(coverage_path: &Path, mut manifest: Entries) -> Result<(), Error> {
     manifest.sort_by(|a, b| a.0.cmp(&b.0));
-    tree::write_json(coverage_path, manifest)
+    json::write_file(coverage_path, manifest)
 }

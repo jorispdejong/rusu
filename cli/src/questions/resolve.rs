@@ -2,10 +2,10 @@ use std::path::Path;
 
 use crate::command;
 use crate::error::Error;
-use crate::plans::git;
-use crate::plans::json::{self, Value};
-use crate::plans::questions::{self, Store, Stored};
-use crate::plans::questions_lock;
+use crate::git;
+use crate::json::{self, Value};
+use crate::questions::lock;
+use crate::questions::store::{self, Store, Stored};
 
 pub const USAGE: &str = "usage: rusu questions resolve <id>... [--json]\n\nRemove each named question, answered or open. When one id names no question, nothing is removed. A store left without a question is deleted.\n\n  <id>...            the ids of the questions, such as q-7f3a\n  --json             print {\"resolved\": [...]} with the ids removed";
 
@@ -21,15 +21,15 @@ pub fn run(start: &Path, args: &[String]) -> Result<String, Error> {
         }
     }
     let root = git::repo_root(start)?;
-    let _lock = questions_lock::hold(&root)?;
-    let all = questions::read_all(&root)?;
+    let _lock = lock::hold(&root)?;
+    let all = store::read_all(&root)?;
     for id in &ids {
-        questions::find(&all, id)?;
+        store::find(&all, id)?;
     }
     let (removed, kept): (Vec<Stored>, Vec<Stored>) = all.into_iter().partition(|stored| ids.contains(&stored.question.id));
-    for store in [Store::Project, Store::User] {
-        if removed.iter().any(|stored| stored.store == store) {
-            questions::write_store(&root, store, &questions::store_of(&kept, store))?;
+    for kept_in in [Store::Project, Store::User] {
+        if removed.iter().any(|stored| stored.store == kept_in) {
+            store::write(&root, kept_in, &store::questions_in(&kept, kept_in))?;
         }
     }
     if parsed.has("--json") {

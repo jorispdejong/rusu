@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 
 use crate::error::Error;
-use crate::plans::paths;
+use crate::paths;
 use crate::plans::tree;
 
 pub const README_FILENAME: &str = "README.md";

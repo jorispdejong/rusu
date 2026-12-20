@@ -1,9 +1,9 @@
 mod support;
 
 use rusu::error::Error;
+use rusu::json::{self, Value};
 use rusu::plans::detector::{build_report, Finding, Report};
 use rusu::plans::drift_check;
-use rusu::plans::json::{self, Value};
 use support::{findings, object, refusal, stdout, Repo};
 
 const UNKNOWN_COMMIT: &str = "0000000000000000000000000000000000000000";

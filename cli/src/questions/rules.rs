@@ -1,9 +1,7 @@
-use crate::plans::plan_md::README_FILENAME;
-use crate::plans::questions::{Answer, Question};
-use crate::plans::tree::PLAN_TREE_DIR;
+use crate::plans::plan_path;
+use crate::questions::store::{Answer, Question};
 
 pub const OTHER_LABEL: &str = "Other";
-pub const NOT_PLAN_FILES: [&str; 3] = ["MEMORY.md", "QUESTIONS.md", "DRIFT.md"];
 
 const LINE_BREAKS: [char; 7] = ['\n', '\r', '\u{b}', '\u{c}', '\u{85}', '\u{2028}', '\u{2029}'];
 
@@ -18,8 +16,8 @@ pub fn check(question: &Question) -> Result<(), String> {
         return Err("`question` is only a question mark: write the sentence that asks it".to_string());
     }
     if let Some(path) = &question.path {
-        if !is_plan_path(path) {
-            return Err(path_refusal(path));
+        if !plan_path::has_plan_form(path) {
+            return Err(plan_path::refusal(path));
         }
     }
     check_options(question)
@@ -44,29 +42,8 @@ pub fn check_answer(question: &Question, answer: &Answer) -> Result<(), String> 
     Ok(())
 }
 
-pub fn path_refusal(path: &str) -> String {
-    format!(
-        "`path` {path} is no plan folder and no plan file under {PLAN_TREE_DIR}/: give it from the repository root, such as {PLAN_TREE_DIR}/files or {PLAN_TREE_DIR}/files/ingest.md, or leave `path` out"
-    )
-}
-
 pub fn same_label(left: &str, right: &str) -> bool {
     fold(left) == fold(right)
-}
-
-pub fn is_plan_path(path: &str) -> bool {
-    let Some(rest) = path.strip_prefix(PLAN_TREE_DIR) else {
-        return false;
-    };
-    if !rest.is_empty() && !rest.starts_with('/') {
-        return false;
-    }
-    let parts: Vec<&str> = rest.split('/').skip(1).collect();
-    let sound = |part: &&str| !part.is_empty() && *part != "." && *part != ".." && !part.starts_with('_') && !part.contains('\\') && !part.chars().any(char::is_control);
-    if !parts.iter().all(sound) {
-        return false;
-    }
-    parts.last().is_none_or(|last| *last != README_FILENAME && !NOT_PLAN_FILES.contains(last))
 }
 
 fn check_options(question: &Question) -> Result<(), String> {
@@ -115,7 +92,7 @@ fn fold(text: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_plan_path, same_label};
+    use super::same_label;
 
     #[test]
     fn labels_are_the_same_whatever_their_case_in_any_script() {
@@ -124,29 +101,5 @@ mod tests {
         assert!(same_label("ΟΔΟΣ", "οδοσ"));
         assert!(same_label("Ärger", "äRGER"));
         assert!(!same_label("A", "B"));
-    }
-
-    #[test]
-    fn a_plan_path_lies_in_the_plan_tree_and_names_no_file_beside_the_plans() {
-        for sound in ["_rusu/plans", "_rusu/plans/files", "_rusu/plans/files/ingest.md"] {
-            assert!(is_plan_path(sound), "{sound}");
-        }
-        for wrong in [
-            "",
-            "_rusu",
-            "_rusu/plansx",
-            "_rusu/plans/",
-            "_rusu/plans/files/",
-            "_rusu/plans/files/README.md",
-            "_rusu/plans/files/MEMORY.md",
-            "_rusu/plans/_docs/a.md",
-            "_rusu/plans/../x",
-            "_rusu/plans/./files",
-            "_rusu/plans//files",
-            "_rusu/plans/a\\b",
-            "/_rusu/plans",
-        ] {
-            assert!(!is_plan_path(wrong), "{wrong}");
-        }
     }
 }

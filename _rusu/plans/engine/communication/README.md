@@ -19,12 +19,12 @@ The manuals of this part are the folder `communication/` of the engine's manuals
 
 # Plans
 
-- [~] [asking.md](asking.md) -> when a decision is the user's, the two cases of presence, and the manuals and entry rules that state them
-- [~] [questions.md](questions.md) -> the questions that wait for the user, their stores and the commands that manage them
+- [x] [asking.md](asking.md) -> when a decision is the user's, the two cases of presence, and the manuals and entry rules that state them
+- [x] [questions.md](questions.md) -> the questions that wait for the user, their stores and the commands that manage them
 
 # Cursor
 
-Both plans carry open steps that move this part out of recursive planning. The manuals of [asking.md](asking.md) come first, then the code of [questions.md](questions.md).
+No cursor yet.
 
 # Open threads
 

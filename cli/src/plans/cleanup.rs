@@ -3,11 +3,12 @@ use std::path::{Path, PathBuf};
 
 use crate::error::Error;
 use crate::files;
-use crate::plans::git;
+use crate::git;
+use crate::json::{self, Value};
+use crate::paths;
 use crate::plans::history;
-use crate::plans::json::Value;
-use crate::plans::paths;
 use crate::plans::plan_md::README_FILENAME;
+use crate::plans::plan_path;
 use crate::plans::tree::{self, COVERAGE_FILENAME, DRIFT_FILENAME};
 
 pub const CLEANUP_FILENAME: &str = "cleanup.json";
@@ -93,7 +94,7 @@ pub fn ledger_path(root: &Path) -> PathBuf {
 
 pub fn read_ledger(root: &Path) -> Result<Ledger, Error> {
     let mut ledger = Ledger::new();
-    for (key, entry) in tree::read_json(&ledger_path(root), "cleanup ledger")? {
+    for (key, entry) in json::read_file(&ledger_path(root), "cleanup ledger")? {
         if entry.as_object().is_some() && entry.get("verdict").is_some_and(truthy) {
             ledger.insert(key, entry);
         } else {
@@ -108,7 +109,7 @@ pub fn write_ledger(root: &Path, mut ledger: Ledger) -> Result<Vec<String>, Erro
     for key in &pruned {
         ledger.remove(key);
     }
-    tree::write_json(&ledger_path(root), ledger.into_iter().collect())?;
+    json::write_file(&ledger_path(root), ledger.into_iter().collect())?;
     Ok(pruned)
 }
 
@@ -116,7 +117,7 @@ pub fn orphan_keys(root: &Path, ledger: &Ledger) -> Vec<String> {
     let plan_tree = tree::plan_tree(root);
     ledger
         .keys()
-        .filter(|key| !is_plan_folder(&if key.as_str() == ROOT_KEY { plan_tree.clone() } else { plan_tree.join(key) }))
+        .filter(|key| !plan_path::is_plan_folder(&if key.as_str() == ROOT_KEY { plan_tree.clone() } else { plan_tree.join(key) }))
         .cloned()
         .collect()
 }
@@ -127,7 +128,7 @@ pub fn require_plan_folder(folder: &Path, root: &Path, raw: &str) -> Result<Stri
     }
     tree::require_inside_plan_tree(folder, root, raw)?;
     let folder_rel = paths::relative(folder, root)?;
-    if !folder.join(README_FILENAME).exists() {
+    if !plan_path::is_plan_folder(folder) {
         return Err(Error::Refused(format!("{folder_rel} has no {README_FILENAME}, so it is not a plan folder")));
     }
     Ok(folder_rel)
@@ -181,7 +182,7 @@ pub fn build_slice(folder: &Path, root: &Path, tracked: &BTreeSet<String>, ledge
     let mut covered = BTreeSet::new();
     let coverage_path = folder.join(COVERAGE_FILENAME);
     if coverage_path.exists() {
-        for (_, md_map) in tree::read_json(&coverage_path, "coverage")? {
+        for (_, md_map) in json::read_file(&coverage_path, "coverage")? {
             if let Some(files) = md_map.as_object() {
                 plan_md_count += 1;
                 covered.extend(files.iter().map(|(file, _)| file.clone()));
@@ -223,7 +224,7 @@ pub fn stale_stamps(folder: &Path, root: &Path) -> Result<Vec<String>, Error> {
         return Ok(Vec::new());
     }
     let mut stamps: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    for (_, md_map) in tree::read_json(&coverage_path, "coverage")? {
+    for (_, md_map) in json::read_file(&coverage_path, "coverage")? {
         let Some(files) = md_map.as_object() else {
             continue;
         };
@@ -244,13 +245,9 @@ pub fn is_whole_tree(scan_root: &Path, root: &Path) -> bool {
     paths::real(scan_root) == paths::real(&tree::plan_tree(root))
 }
 
-fn is_plan_folder(folder: &Path) -> bool {
-    folder.is_dir() && folder.join(README_FILENAME).exists()
-}
-
 fn plan_folders(root: &Path) -> Result<Vec<PathBuf>, Error> {
     let mut folders = Vec::new();
-    if root.join(README_FILENAME).exists() {
+    if plan_path::is_plan_folder(root) {
         folders.push(root.to_path_buf());
     }
     let mut children: Vec<PathBuf> = std::fs::read_dir(root)
@@ -260,7 +257,7 @@ fn plan_folders(root: &Path) -> Result<Vec<PathBuf>, Error> {
     children.sort();
     for child in children {
         let name = child.file_name().map(|name| name.to_string_lossy().to_string()).unwrap_or_default();
-        if child.is_dir() && !name.starts_with('_') && !name.starts_with('.') {
+        if child.is_dir() && !plan_path::holds_no_plan(&name) && !name.starts_with('.') {
             folders.extend(plan_folders(&child)?);
         }
     }

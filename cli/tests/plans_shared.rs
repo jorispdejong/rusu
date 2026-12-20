@@ -2,7 +2,8 @@ mod support;
 
 use std::path::Path;
 
-use rusu::plans::{git, paths, plan_md, tree};
+use rusu::plans::{plan_md, tree};
+use rusu::{files, git, paths};
 use support::{git_in, refusal, stdout, Repo};
 
 #[test]
@@ -188,7 +189,7 @@ fn the_commit_hint_names_the_root_and_the_written_file() {
 fn a_write_leaves_no_temporary_file_and_replaces_the_file_whole() {
     let repo = Repo::new();
     let path = repo.write("_rusu/plans/coverage.json", "old");
-    tree::write_text_atomically(&path, "new\n").unwrap();
+    files::write_atomically(&path, "new\n").unwrap();
     assert_eq!(repo.read("_rusu/plans/coverage.json").unwrap(), "new\n");
     let names: Vec<String> = std::fs::read_dir(repo.path("_rusu/plans"))
         .unwrap()

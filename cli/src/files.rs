@@ -46,6 +46,14 @@ pub fn write(path: &Path, content: &[u8]) -> Result<(), Error> {
     std::fs::write(path, content).map_err(|cause| io(path, cause))
 }
 
+pub fn write_atomically(path: &Path, text: &str) -> Result<(), Error> {
+    let mut name = path.file_name().map(|name| name.to_os_string()).unwrap_or_default();
+    name.push(format!(".{}.tmp", std::process::id()));
+    let staging = path.with_file_name(name);
+    std::fs::write(&staging, text).map_err(|cause| io(&staging, cause))?;
+    std::fs::rename(&staging, path).map_err(|cause| io(path, cause))
+}
+
 pub fn read(path: &Path) -> Result<Vec<u8>, Error> {
     std::fs::read(path).map_err(|cause| io(path, cause))
 }

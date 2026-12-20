@@ -1,3 +1,8 @@
+use std::path::Path;
+
+use crate::error::Error;
+use crate::files;
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum Value {
     Null,
@@ -33,6 +38,24 @@ impl Value {
     pub fn get(&self, key: &str) -> Option<&Value> {
         self.as_object()?.iter().find(|(name, _)| name == key).map(|(_, value)| value)
     }
+}
+
+pub type Entries = Vec<(String, Value)>;
+
+pub fn read_file(path: &Path, what: &str) -> Result<Entries, Error> {
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+    let text = std::fs::read_to_string(path).map_err(|cause| files::io(path, cause))?;
+    let value = parse(&text).map_err(|cause| Error::Refused(format!("{} is not valid JSON ({cause})", path.display())))?;
+    match value {
+        Value::Object(entries) => Ok(entries),
+        _ => Err(Error::Refused(format!("{} is not a JSON object ({what})", path.display()))),
+    }
+}
+
+pub fn write_file(path: &Path, entries: Entries) -> Result<(), Error> {
+    files::write_atomically(path, &format!("{}\n", render(&Value::Object(entries))))
 }
 
 pub fn text(value: &str) -> Value {

@@ -1,7 +1,7 @@
 mod support;
 
 use rusu::error::Error;
-use rusu::plans::json::{self, Value};
+use rusu::json::{self, Value};
 use support::{object, refusal, stderr, stdout, Repo};
 
 const PLAN: &str = "_rusu/plans/plan-a/p.md";

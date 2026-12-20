@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use crate::error::Error;
 use crate::files;
-use crate::plans::questions;
+use crate::questions::store;
 
 pub const LOCK: &str = "_rusu/questions.lock";
 
@@ -27,7 +27,7 @@ pub fn hold(root: &Path) -> Result<Lock, Error> {
 }
 
 pub fn hold_waiting(root: &Path, wait: Duration) -> Result<Lock, Error> {
-    questions::require_rusu(root)?;
+    store::require_rusu(root)?;
     let path = root.join(LOCK);
     let deadline = Instant::now() + wait;
     loop {

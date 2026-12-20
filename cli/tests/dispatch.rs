@@ -49,8 +49,8 @@ fn keeps_the_tooling_of_the_engine_under_a_noun() {
     assert_eq!(run(&["boundary"]), Err(Error::Usage(rusu::plans::BOUNDARY_USAGE.to_string())));
     assert_eq!(run(&["drift", "--help"]), Ok(rusu::plans::DRIFT_USAGE.to_string()));
     assert_eq!(run(&["plans", "find", "--help"]), Ok(rusu::plans::find::USAGE.to_string()));
-    assert_eq!(run(&["questions"]), Err(Error::Usage(rusu::plans::QUESTIONS_USAGE.to_string())));
-    assert_eq!(run(&["questions", "show", "--help"]), Ok(rusu::plans::questions_show::USAGE.to_string()));
+    assert_eq!(run(&["questions"]), Err(Error::Usage(rusu::questions::USAGE.to_string())));
+    assert_eq!(run(&["questions", "show", "--help"]), Ok(rusu::questions::show::USAGE.to_string()));
     assert_eq!(run(&["cleanup"]), Err(Error::Usage(rusu::plans::CLEANUP_USAGE.to_string())));
     assert_eq!(run(&["hooks", "--help"]), Ok(rusu::hooks::USAGE.to_string()));
 }

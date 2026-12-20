@@ -4,7 +4,7 @@ use std::process::Command;
 use crate::command;
 use crate::error::Error;
 use crate::files;
-use crate::plans::{git, paths};
+use crate::{git, paths};
 
 pub const USAGE: &str = "usage: rusu hooks install\n\nWrite the post-commit hook this command carries into the hooks folder of this clone. It replaces a hook that carries the marker of Rusu and refuses to replace one that does not. It removes a pre-commit hook that carries the marker of Rusu.";
 

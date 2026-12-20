@@ -10,7 +10,21 @@ What one command does belongs to the plan of that command. How a command is name
 
 ### The modules
 
-The shared code sits beside the commands of the plan system, under `cli/src/plans/`. Other commands of the binary use it too, such as the hook commands. Each shared module holds one concern, such as git access, path resolution, JSON or the files of the plan tree. The history of a commit range is shared code of the detector alone, and [drift.md](drift.md) owns it.
+The modules that serve every part of the binary sit at the root of the crate, beside `files.rs`. They read and write JSON, call git, resolve a path and move a file into place whole. The commands of the plan system use them, and so do the hook commands and [the questions](../communication/questions.md). Each of them holds one concern.
+
+The code of the plan tree sits beside the commands of the plan system, under `cli/src/plans/`. It knows the files of the tree, such as `coverage.json` and `boundary.json`, and what a plan is. The history of a commit range is shared code of the detector alone, and [drift.md](drift.md) owns it.
+
+### What a plan is
+
+One module of the plan tree says what a plan is, and every part of the binary that asks goes through it. It is the one door through which the questions know a plan, and the cleanup asks it which folders are plan folders.
+
+- A plan folder is a folder of the plan tree that holds a `README.md`.
+- A plan file is a `.md` file in a plan folder, other than `README.md`, `MEMORY.md` and `DRIFT.md`.
+- A folder whose name starts with an underscore, such as `_docs/`, holds no plan, and neither does anything beneath it.
+- A `README.md` stands for its folder.
+- A path has the form of a plan when it starts at `_rusu/plans`, has forward slashes and ends in no slash. None of its parts is empty, `.` or `..`, and none below `_rusu/plans` starts with an underscore. Its last part is none of `README.md`, `MEMORY.md` and `DRIFT.md`.
+
+The door also offers the words that refuse a path which is no plan, so every refusal names a plan the same way.
 
 ### The plan tree
 

@@ -3,8 +3,8 @@ use std::path::Path;
 use crate::command;
 use crate::error::Error;
 use crate::files;
+use crate::git;
 use crate::hooks::install::{self, HOOK, RETIRED};
-use crate::plans::git;
 
 pub const USAGE: &str = "usage: rusu hooks check\n\nCompare the hook of Rusu in this clone with the hook this command carries. A hook that differs, or that this command no longer carries, is named with the command that repairs it. A hook that is absent, or that does not carry the marker of Rusu, is left out.";
 

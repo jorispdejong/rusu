@@ -1,5 +1,5 @@
+use crate::git::SHORT_SHA_LENGTH;
 use crate::plans::detector::{Finding, Report};
-use crate::plans::git::SHORT_SHA_LENGTH;
 use crate::plans::history_reads::Commit;
 
 const DRIFT_MANUAL: &str = "_rusu/docs/recursive-planning/drift/CODE.md";

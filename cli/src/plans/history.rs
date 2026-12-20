@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use crate::error::Error;
-use crate::plans::git;
+use crate::git;
 use crate::plans::history_reads::{read_range_commits, read_range_parents, read_range_renames, Commit, RangeCommits, Rename};
 
 #[derive(Debug, Clone, PartialEq, Eq)]

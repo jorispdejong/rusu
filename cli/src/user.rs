@@ -3,9 +3,9 @@ use std::path::{Path, PathBuf};
 use crate::error::Error;
 use crate::files;
 use crate::hooks::install;
-use crate::plans::{git, paths};
 use crate::record;
 use crate::setup;
+use crate::{git, paths};
 
 pub const GUIDE: &str = "_rusu/docs/SET_UP_USER.md";
 

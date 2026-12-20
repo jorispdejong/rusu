@@ -4,7 +4,7 @@
 
 Some decisions are the user's, and the user is not always there. A question written as prose in a plan folder is read and written by hand. Nothing can list the open questions of a project, tell an answered one from an open one, or hand them to something the user builds. A question about one user has no place at all, because the plan folders are committed for every user.
 
-How an agent decides between asking in the chat and raising a question belongs to [manuals.md](asking.md). The page that shows the design to a person belongs to [communication-with-the-user.md](../../docs/for-humans/maintaining-it/communication-with-the-user.md). How a command resolves its arguments and writes its files belongs to [shared-code.md](../recursive-planning/shared-code.md).
+How an agent decides between asking in the chat and raising a question belongs to [asking.md](asking.md). The page that shows the design to a person belongs to [communication-with-the-user.md](../../docs/for-humans/maintaining-it/communication-with-the-user.md). How a command resolves its arguments and writes its files belongs to [shared-code.md](../recursive-planning/shared-code.md).
 
 ## Approach
 
@@ -39,7 +39,7 @@ A command never commits. The agent that raises or resolves a question commits `_
 
 ### Reading a store
 
-Every command reads both stores whole and checks them before it acts. A store that is no JSON object is refused with its path. Each entry is checked by every rule of [A question](#a-question), the rules of an answer included. An entry holds only the keys a store writes, each once, and always holds `options` and `multiSelect`. A `path` is checked by its form alone, because the plan it names can be gone. It starts at `_rusu/plans`, has forward slashes, and ends in neither a slash nor `README.md`. None of its parts is empty, `.` or `..`, and none below `_rusu/plans` starts with an underscore. Its last part is none of `MEMORY.md`, `QUESTIONS.md` and `DRIFT.md`.
+Every command reads both stores whole and checks them before it acts. A store that is no JSON object is refused with its path. Each entry is checked by every rule of [A question](#a-question), the rules of an answer included. An entry holds only the keys a store writes, each once, and always holds `options` and `multiSelect`. A `path` is checked by its form alone, because the plan it names can be gone. It has the form of a plan path that [shared-code.md](../recursive-planning/shared-code.md#what-a-plan-is) holds.
 
 A broken entry is refused with its store, its id and what breaks. The fix is the shape of a store entry, written out in the refusal, since a merge by hand is the one way a broken entry arises. The refusal carries the shape itself, because `rusu questions show` refuses the same store.
 
@@ -70,7 +70,7 @@ A question in JSON is the question of its store with `id` first, then `user`, wh
 - a repository without a `_rusu/` folder
 - standard input that is a terminal, since the command would wait for an object nobody sends
 
-A `path` is read against the repository root, wherever the command runs. A plan folder is a folder of the plan tree that holds a `README.md`. A plan file is a `.md` file in a plan folder, other than `README.md`, `MEMORY.md`, `QUESTIONS.md` and `DRIFT.md`. A folder whose name starts with an underscore, such as `_docs/`, holds no plan, and neither does anything beneath it.
+A `path` is read against the repository root, wherever the command runs. What a plan folder and a plan file are is held by [shared-code.md](../recursive-planning/shared-code.md#what-a-plan-is).
 
 The form is standard input because the parts of a question are prose. Through a quoted heredoc the prose arrives untouched, in one call. As flags every apostrophe needs shell quoting, and as a named file two agents that choose one file name overwrite each other.
 
@@ -101,10 +101,10 @@ The commands never touch a plan. The agent that raises a question with a path se
 - [x] The labels of a question differ whatever their case in any script. A `header` is one line. No part holds a control character other than a line feed. A `question` is more than its question mark.
 - [x] A `path` that is a link leading nowhere counts as gone.
 - [x] Every refusal states its fix, also for a store that is no JSON and for `--under` with a path outside the repository.
-- [ ] The code of the commands is a module of its own in the binary, `cli/src/questions/`, with one file per command and one each for the store, the rules and the lock. Its tests are `cli/tests/questions.rs`. The usage text of the binary lists the commands in a group of their own.
-- [ ] The code of the questions knows a plan through one door. The plan tree offers what says whether a path has the form of a plan folder or plan file, whether that plan exists, how a `README.md` stands for its folder, and the words of the refusal. The questions import nothing else of the plan system, and the cleanup code uses the same door where it decides what a plan file is.
-- [ ] The modules that serve every part of the binary, which read and write JSON, call git, resolve a path and move a file into place whole, sit at the root of the crate beside `files.rs`. [shared-code.md](../recursive-planning/shared-code.md) says so.
-- [ ] `QUESTIONS.md` is no longer named as a file that is no plan, and no test holds one. The usage text of `rusu questions` names `--no-path`.
+- [x] The code of the commands is a module of its own in the binary, `cli/src/questions/`, with one file per command and one each for the store, the rules and the lock. Its tests are `cli/tests/questions.rs`. The usage text of the binary lists the commands in a group of their own.
+- [x] The code of the questions knows a plan through one door. The plan tree offers what says whether a path has the form of a plan folder or plan file, whether that plan exists, how a `README.md` stands for its folder, and the words of the refusal. The questions import nothing else of the plan system, and the cleanup code uses the same door where it decides what a plan file is.
+- [x] The modules that serve every part of the binary, which read and write JSON, call git, resolve a path and move a file into place whole, sit at the root of the crate beside `files.rs`. [shared-code.md](../recursive-planning/shared-code.md) says so.
+- [x] The files that are no plan are the README, the memory and the drift report of a plan folder. The usage text of `rusu questions` names `--no-path`.
 
 ## Open threads
 

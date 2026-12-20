@@ -2,10 +2,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use crate::error::Error;
-use crate::plans::git;
+use crate::git;
+use crate::json;
+use crate::paths::{self, covered_by};
 use crate::plans::history::{self, RenameStep};
 use crate::plans::history_reads::{first_commit_for, Commit};
-use crate::plans::paths::{self, covered_by};
 use crate::plans::tree;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -129,7 +130,7 @@ fn collect_stamps(root: &Path) -> Result<Stamps, Error> {
     for coverage_path in tree::coverage_files(&plan_tree)? {
         let folder_rel = paths::relative(coverage_path.parent().unwrap_or(&plan_tree), root)?;
         let subfolder = folder_rel.strip_prefix(&tree_rel).unwrap_or_default().trim_start_matches('/');
-        for (md_name, files) in tree::read_json(&coverage_path, "coverage")? {
+        for (md_name, files) in json::read_file(&coverage_path, "coverage")? {
             let not_a_map = || Error::Refused(format!("{}: key {md_name} is not a file->sha object", coverage_path.display()));
             let files = files.as_object().ok_or_else(not_a_map)?;
             let md_id = if subfolder.is_empty() { md_name.clone() } else { format!("{subfolder}/{md_name}") };

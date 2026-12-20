@@ -5,10 +5,9 @@ use std::path::{Path, PathBuf};
 
 use crate::error::Error;
 use crate::files;
-use crate::plans::json::{self, Value};
-use crate::plans::plan_md::README_FILENAME;
-use crate::plans::questions_rules as rules;
-use crate::plans::tree::{self, Entries, RUSU_DIR};
+use crate::json::Entries;
+use crate::json::{self, Value};
+use crate::questions::rules;
 
 pub const PROJECT_STORE: &str = "_rusu/questions.json";
 pub const USER_STORE: &str = "_rusu/user/questions.json";
@@ -75,12 +74,14 @@ pub fn is_id(text: &str) -> bool {
 }
 
 pub fn require_rusu(root: &Path) -> Result<(), Error> {
-    if root.join(RUSU_DIR).is_dir() {
+    let folder = Path::new(PROJECT_STORE).parent().unwrap_or(Path::new(PROJECT_STORE));
+    if root.join(folder).is_dir() {
         return Ok(());
     }
     Err(Error::Refused(format!(
-        "{} holds no {RUSU_DIR}/ folder, so it does not run on Rusu: run `rusu init` first",
-        root.display()
+        "{} holds no {}/ folder, so it does not run on Rusu: run `rusu init` first",
+        root.display(),
+        files::slashed(folder)
     )))
 }
 
@@ -99,8 +100,8 @@ pub fn read_all(root: &Path) -> Result<Vec<Stored>, Error> {
     Ok(all)
 }
 
-pub fn write_store(root: &Path, store: Store, questions: &[Question]) -> Result<(), Error> {
-    let path = store.path(root);
+pub fn write(root: &Path, kept_in: Store, questions: &[Question]) -> Result<(), Error> {
+    let path = kept_in.path(root);
     if questions.is_empty() {
         if files::holds(&path) {
             std::fs::remove_file(&path).map_err(|cause| files::io(&path, cause))?;
@@ -113,11 +114,11 @@ pub fn write_store(root: &Path, store: Store, questions: &[Question]) -> Result<
     let mut sorted: Vec<&Question> = questions.iter().collect();
     sorted.sort_by(|a, b| a.id.cmp(&b.id));
     let entries: Entries = sorted.into_iter().map(|question| (question.id.clone(), stored_value(question))).collect();
-    tree::write_json(&path, entries)
+    json::write_file(&path, entries)
 }
 
-pub fn store_of(all: &[Stored], store: Store) -> Vec<Question> {
-    all.iter().filter(|stored| stored.store == store).map(|stored| stored.question.clone()).collect()
+pub fn questions_in(all: &[Stored], kept_in: Store) -> Vec<Question> {
+    all.iter().filter(|stored| stored.store == kept_in).map(|stored| stored.question.clone()).collect()
 }
 
 pub fn find<'a>(all: &'a [Stored], id: &str) -> Result<&'a Stored, Error> {
@@ -215,15 +216,6 @@ pub fn listed_text(shown: &[&Stored], root: &Path) -> String {
         })
         .collect::<Vec<_>>()
         .join("\n")
-}
-
-pub fn without_readme(path: &str) -> String {
-    let trimmed = path.trim_end_matches('/');
-    match trimmed.strip_suffix(README_FILENAME) {
-        Some("") => ".".to_string(),
-        Some(folder) if folder.ends_with('/') => folder.trim_end_matches('/').to_string(),
-        _ => trimmed.to_string(),
-    }
 }
 
 fn stored_value(question: &Question) -> Value {
@@ -411,7 +403,7 @@ fn random_number() -> u32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_id, new_id, without_readme, Question, Store, Stored};
+    use super::{is_id, new_id, Question, Store, Stored};
 
     fn stored(id: &str) -> Stored {
         Stored {
@@ -447,14 +439,5 @@ mod tests {
         let mut full = all;
         full.push(stored("q-ffff"));
         assert!(new_id(&full).is_err());
-    }
-
-    #[test]
-    fn a_readme_stands_for_its_folder() {
-        assert_eq!(without_readme("_rusu/plans/a/README.md"), "_rusu/plans/a");
-        assert_eq!(without_readme("_rusu/plans/a/"), "_rusu/plans/a");
-        assert_eq!(without_readme("_rusu/plans/a.md"), "_rusu/plans/a.md");
-        assert_eq!(without_readme("README.md"), ".");
-        assert_eq!(without_readme("_rusu/plans/NOTREADME.md"), "_rusu/plans/NOTREADME.md");
     }
 }

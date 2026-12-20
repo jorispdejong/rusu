@@ -5,7 +5,7 @@ use crate::engine::{self, PROMPTS, ROOT, SETUP, STARTERS};
 use crate::error::Error;
 use crate::files;
 use crate::hooks::install::{self, HOOK};
-use crate::plans::json::{self, Value};
+use crate::json::{self, Value};
 use crate::record::{self, Record};
 use crate::setup;
 use crate::source;

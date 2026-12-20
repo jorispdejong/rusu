@@ -3,9 +3,9 @@ use std::path::{Path, PathBuf};
 
 use crate::command;
 use crate::error::Error;
+use crate::git;
+use crate::paths;
 use crate::plans::cleanup::{self, Slice, Status, ROOT_AREA};
-use crate::plans::git;
-use crate::plans::paths;
 use crate::plans::tree::{self, PLAN_TREE_DIR};
 
 pub const USAGE: &str = "usage: rusu cleanup status [--under <folder>] [--pick] [--verbose]\n\nReport the cleanup state of every plan folder in the plan tree: never cleaned, stale (changed since its ledger entry), clean, or deferred. The command reads and never writes. Use --pick to get the next area to clean and its work list, children before parents.\n\n  --under <folder>   limit the scan to one folder of the plan tree (default: all of _rusu/plans/)\n  --pick             print the chosen area and its ordered work list; with --under, that folder is the area\n  --verbose          list every plan folder, not just the rollup per area";

@@ -5,8 +5,8 @@ use std::process::{Command, Output};
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use rusu::error::Error;
-use rusu::plans::json::{self, Value};
-use rusu::plans::paths;
+use rusu::json::{self, Value};
+use rusu::paths;
 
 static COUNTER: AtomicU32 = AtomicU32::new(0);
 
@@ -124,7 +124,7 @@ pub fn run_in(start: &Path, args: &[&str]) -> Result<String, Error> {
         "drift" => rusu::plans::drift(start, &words[1..]),
         "plans" => rusu::plans::plans(start, &words[1..]),
         "cleanup" => rusu::plans::cleanup(start, &words[1..]),
-        "questions" => rusu::plans::questions(start, &words[1..]),
+        "questions" => rusu::questions::run(start, &words[1..]),
         "hooks" => rusu::hooks::run(start, &words[1..]),
         other => panic!("no group named {other}"),
     }

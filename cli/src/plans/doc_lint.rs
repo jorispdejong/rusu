@@ -4,9 +4,9 @@ use std::path::Path;
 use crate::command;
 use crate::error::Error;
 use crate::files;
+use crate::git;
+use crate::paths;
 use crate::plans::cleanup;
-use crate::plans::git;
-use crate::plans::paths;
 use crate::plans::tree::{self, PLAN_TREE_DIR};
 
 pub const USAGE: &str = "usage: rusu cleanup lint <folder>\n\nThe mechanical floor of a cleanup slice: broken relative links in the folder's own docs, and code names the docs assert that match nothing in the code. Advisory and read-only; exits with one while findings remain.\n\n  <folder>           the plan folder to lint";
