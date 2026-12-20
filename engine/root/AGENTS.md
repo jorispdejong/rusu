@@ -18,7 +18,7 @@ The project can need something that differs per user, such as a test account. `U
 
 ## Communication with the user
 
-Always read [_rusu/docs/communication/README.md](_rusu/docs/communication/README.md).
+The user might not be there. Always read [_rusu/docs/communication/README.md](_rusu/docs/communication/README.md) to know how to communicate with them.
 
 ## Maintaining it
 

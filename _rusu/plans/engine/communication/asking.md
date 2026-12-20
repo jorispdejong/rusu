@@ -16,7 +16,7 @@ There was a manual for the user who is away. It shrank to a few lines once the h
 
 ### The entry file sends every session in
 
-`AGENTS.md` carries a section "Communication with the user" of one sentence, which has every session read the manual of communication. The user asked for it to "simply say that the agent must always read the communication readme." It holds no rule of asking. [entry-files.md](../entry-files.md) covers the file.
+`AGENTS.md` carries a section "Communication with the user". It says the user might not be there, and has every session read the manual of communication to know how to communicate. The user asked for "a line in AGENTS.md that says that the user might not be there and that it must read communication/README.md to know how to communicate." It holds no rule of asking. [entry-files.md](../entry-files.md) covers the file.
 
 So the manual of communication says when the user is there and when away. The user is there by default, and away when another agent spawned the session or the user sent a prompt and left. It sends a session whose user is there to `USER_THERE.md` before its first question.
 
