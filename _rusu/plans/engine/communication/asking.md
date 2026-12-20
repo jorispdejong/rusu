@@ -14,14 +14,15 @@ The questions that wait, and the commands that hold them, belong to [questions.m
 
 So every session reads one case manual at its start, and the entry file holds no rule of asking. The user rewrote an earlier section that held those rules, to make it "much shorter and to the point". [entry-files.md](../entry-files.md) covers the file.
 
-### Each case manual stands alone
+### The manual of communication holds what both cases share
 
-An agent reads only the manual of its case. The user said "those should probably be two separate instruction files as to not give unnecessary information when in one of the two scenarios." So each manual states every rule its reader needs, and the two repeat what both cases share. This plan is where the shared words are decided.
+`communication/README.md` is the first thing each case manual sends its reader to, so every session reads it. It holds what both cases share, once. The case manuals hold only what differs, which the user asked for with "make the USER_THERE.md and USER_AWAY.md files much leaner".
 
-- **What is the user's.** The agent decides by default. One boundary marks what goes to the user: a decision whose right outcome the work itself cannot show. Ease does not move a decision across it.
+- **What goes to the user.** The agent decides by default. One boundary marks what goes to the user: a decision whose right outcome the work itself cannot show. Ease does not move a decision across it. This is the bar of raising a question.
+- **What is reported.** The user said "anything that needs to be reported to the user goes either in the plan folders or can be turned into a question." What fits neither is not worth reporting.
+- **A question.** The problem comes first in plain words, one sentence asks, and the options are the directions the agent sees. It recommends none, because a recommendation is solutioning nobody asked for.
+- **What waits and what goes on.** The work that hangs on a question is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it. The work it does not block goes on, in both cases.
 - **The verbs.** "Confirm", "ask" and "raise" in any manual of the engine mean the way of the case. So a manual outside this part never names the chat or the command, except a manual whose work the user is always there for.
-- **A question is neutral.** It gives the directions as options and recommends none, because a recommendation is solutioning nobody asked for.
-- **An unanswered question blocks the work that hangs on it.** That work is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it.
 
 ### The user is there
 
@@ -39,7 +40,7 @@ Setting up a project, setting up a user, upgrading a project and merging a famil
 
 ### What stays out
 
-The case manuals name no marker, no cursor and no plan folder. Each links the agent manual of recursive planning for what a question does to a plan. When a session looks at the questions is stated there as well, because drift comes first and only that manual knows about drift.
+The manuals of this part name no marker, no cursor and no plan folder. The manual of communication links the agent manual of recursive planning for what a question does to a plan. When a session looks at the questions is stated there as well, because drift comes first and only that manual knows about drift.
 
 How a store of questions merges is one rule of the merge manual of recursive planning. Its only reader is an agent in a merge, so it stands where that reader already is. [questions.md](questions.md) decides the rule.
 
@@ -49,7 +50,7 @@ The two case manuals are `communication/USER_THERE.md` and `communication/USER_A
 
 ### The four forms
 
-The user reasoned from four forms of communication: the agent tells the user something, the agent asks the user something, the user tells the agent something, and the user asks the agent something. The forms are the reasoning and stand in this plan alone. The user said "I only wrote it to you to reason through it", so a manual holds only what an agent has to do: the two cases of asking, and the test on telling in the manual of the user who is away.
+The user reasoned from four forms of communication: the agent tells the user something, the agent asks the user something, the user tells the agent something, and the user asks the agent something. The forms are the reasoning and stand in this plan alone. The user said "I only wrote it to you to reason through it", so a manual holds only what an agent has to do: the two cases of asking, and where a report goes.
 
 - **The agent asks.** There are two cases, by whether the user is there. In both the agent updates the plan folders where the question touches them, and the user said "the agent should always continue with the work that is not blocked after the question is raised, whether the user is there or not."
 - **The agent tells.** While the user is away, nothing said in the chat is read. What the next agent needs is already written in the plan folders, so the user called the gap "already very small". What only the user needs passes one test, which the user set: it "must be convertible into a question", and "if it cannot be converted into a question, it's probably not worth mentioning to the user." So it is raised as that question, and nothing else is stored. A store of notes beside the questions was weighed and dropped for this.
@@ -57,7 +58,7 @@ The user reasoned from four forms of communication: the agent tells the user som
 
 ### The manual of communication
 
-`communication/README.md` is titled Communication. It explains the stored question to an agent: that it is data, where it is kept, its life from raised to resolved, and the names of the commands. An agent meets a stored question in either case, so this stands apart from both case manuals. The user said "the agent needs to know also if the user is there, namely to interact with existing questions." Each case manual and the bridge of recursive planning send an agent to it before its first `rusu questions` command.
+`communication/README.md` is titled Communication. It explains the stored question to an agent: that it is data, where it is kept, its life from raised to resolved, and the names of the commands. An agent meets a stored question in either case, so this stands apart from both case manuals. The user said "the agent needs to know also if the user is there, namely to interact with existing questions." 
 
 It is bare on the commands on purpose. The user said "the cli should offer information reactively", so how a command is called stands behind its `--help`, and the manual says to run it. A key of a question, a flag or an example is written in the help text alone.
 

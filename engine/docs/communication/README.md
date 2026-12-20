@@ -1,6 +1,22 @@
 # Communication
 
-While the user is there, you talk to them in the chat. While the user is away, nobody reads the chat, so a question for them is stored and waits.
+While the user is there, you talk to them in the chat. While the user is away, nobody reads the chat.
+
+## What goes to the user
+
+You decide by default. A decision whose right outcome the work itself cannot show is the user's, and it goes to them as a question. It stays the user's when one direction looks cheap to build or easy to undo, because taking that direction answers a question nobody put to them.
+
+Anything else the user has to know goes into the plan folders, or it is turned into a question. What fits neither is not worth reporting.
+
+## A question
+
+- **The problem comes first, in plain words.** The user does not hold the context of your work.
+- **One sentence asks.**
+- **The options are the directions you see, and you recommend none.** A recommendation is solutioning nobody asked for.
+- **The work that hangs on the question waits.** It is not started, the decision is not improvised, and no other part of the same step is taken up as a way around it.
+- **The work it does not block goes on.**
+
+Where a manual says "confirm", "ask" or "raise", put the question the way the manual of your case says. What a question does to a plan is in [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md), under Questions about a plan.
 
 ## A stored question
 

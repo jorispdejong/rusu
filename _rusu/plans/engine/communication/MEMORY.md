@@ -10,4 +10,4 @@ The manuals of this part never mention `[!]`, a cursor, an Approach or a plan fo
 
 ## The entry file holds no rule of asking
 
-The section of `AGENTS.md` only sends a session to the manual of its case. **Why:** the user rewrote a section that held the rules in full, to make it "much shorter and to the point". Every session reads the entry file, so each line there costs every session. **Mistake it prevents:** moving the boundary, the verbs or the rule on unanswered questions back into `AGENTS.md` because both cases share them.
+The section of `AGENTS.md` only sends a session to the manual of its case. **Why:** the user rewrote a section that held the rules in full, to make it "much shorter and to the point". Every session reads the entry file, so each line there costs every session. **Mistake it prevents:** moving the boundary, the verbs or the rule on unanswered questions back into `AGENTS.md` because both cases share them. Their home is the manual of communication, which each case manual has its reader open first.

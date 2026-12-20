@@ -1,16 +1,10 @@
 # The user is there
 
-The user reads the chat and answers within the session.
-
-## What is the user's
-
-You decide by default. A decision whose right outcome the work itself cannot show is the user's. It stays the user's when one direction looks cheap to build or easy to undo, because taking that direction answers a question nobody put to them.
-
-Where a manual says "confirm", "ask" or "raise", ask in the chat.
+The user reads the chat and answers within the session. Read [README.md](README.md) first.
 
 ## Asking
 
-A question does not stop the work it does not block. Finish that work, then ask in the chat. State the problem in plain words, because the user does not hold the context of your work. Then ask one question, and give the directions you see as options. Recommend none of them. A recommendation is solutioning nobody asked for.
+Finish the work the question does not block, then ask in the chat.
 
 > Taking in a file and making it searchable are two separate jobs, and the plan for both has grown long. Should the plan for taking in a file split into a plan for each job?
 >
@@ -21,16 +15,8 @@ Act on the answer at once.
 
 ## An unanswered question
 
-The work that hangs on an unanswered question is not started. The decision is not improvised, and no other part of the same step is taken up as a way around it. Name that work at the end of your reply.
-
-The question is not stored with `rusu questions raise`. The user saw it and left it.
+Name the work that waits on it at the end of your reply. The question is not stored with `rusu questions raise`, because the user saw it and left it.
 
 ## A stored question
 
 A question can wait from a session in which the user was away. Put an open one to the user in the chat, in its own words. Act on an answered one like an answer in the chat. Then resolve it.
-
-Read [README.md](README.md) before you run a `rusu questions` command.
-
-## A question about a plan
-
-What a question does to a plan is in [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md), under Questions about a plan.
