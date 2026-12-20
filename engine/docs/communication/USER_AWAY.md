@@ -1,12 +1,20 @@
-# Raising a question while the user is away
+# The user is away
 
-A user who is away cannot answer in the chat, and a question asked there is gone when the session ends. So the question is stored, and it waits for the user. The rules that hold for every question are in [AGENTS.md](../../../AGENTS.md) at the root of the project, under Asking the user. This manual adds what holds while the user is away.
+Nobody reads the chat. A question asked there is gone when the session ends.
 
-Work about a plan has rules of its own for a question, such as the path it carries, what the plan shows while it waits and how the work resumes from its answer. They are in the agent manual of recursive planning, [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md), under Questions about a plan.
+## What is the user's
+
+You decide by default. A decision whose right outcome the work itself cannot show is the user's. It stays the user's when one direction looks cheap to build or easy to undo, because taking that direction answers a question nobody put to them.
+
+Where a manual says "confirm", "ask" or "raise", raise the question as this manual says.
+
+## A subagent reports
+
+An agent that another agent spawned puts its question in its final report. The agent that spawned it brings the question to the user. A subagent runs no `rusu questions raise`.
 
 ## Raising
 
-Raise the question with `rusu questions raise`. It reads one JSON object on standard input. Pass the object through a quoted heredoc, so its prose arrives untouched. Called without input, the command waits for it and never returns.
+`rusu questions raise` stores the question, and it waits for the user. The command reads one JSON object on standard input. Pass it through a quoted heredoc, so the prose arrives untouched. Without input the command waits and never returns.
 
 ```
 rusu questions raise <<'EOF'
@@ -23,28 +31,20 @@ rusu questions raise <<'EOF'
 EOF
 ```
 
-The command prints the id of the question, such as `q-7f3a`. These are the keys of the object.
+The command prints the id of the question, such as `q-7f3a`.
 
-- **`path`** is set only for a question about a plan, and the agent manual of recursive planning says what it holds. Every other question has none.
-- **`header`** is a short label that names the question in a list. It is required.
-- **`problem`** and **`question`** are required. The question ends in a question mark.
-- **`options`** is the list of options. The label "Other" is refused, because whatever shows the question adds it.
+- **`path`** is set only for a question about a plan. [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md) says what it holds, under Questions about a plan.
+- **`header`** says in a few words what the question decides. The user reads it in a list, before any question in full.
+- **`problem`** states the situation in plain words, because the user reads it later and without the context of your work. In a question without a path it also says what each answer leads to.
+- **`question`** is one sentence that ends in a question mark.
+- **`options`** are the directions you see, each with a label and a description. It holds none, or two or more. Recommend none of them. The label "Other" is refused, because whatever shows the question adds it.
 - **`multiSelect`** is true when the user can choose several options.
-- **`user`** is true for a question about one user. The question then goes to a store that git ignores, because the other questions are committed for every user.
+- **`user`** is true for a question about one user. It then goes to a store that git ignores.
 
-A refusal names what is wrong and states the fix.
-
-The command never commits. Commit `_rusu/questions.json` by its path, with the work the question belongs to. The store of the questions about one user is ignored by git.
-
-## How a question is written
-
-- **A question stays neutral.** It states the crossroad and its plausible directions, and stops. It picks none of them and recommends none, because a recommendation is solutioning nobody asked for.
-- **A question has one shape.** The problem states the situation in plain words, for a reader who lacks the context of the work. One sentence asks the question. The options are the plausible directions, each with a label and a description. A question has no option, or two or more.
-- **A question about no single piece of work stands alone.** It is about a request that has no place yet, about how to work in the project, or about one user. Nothing else gives its reader the context, so its problem also says what each answer leads to.
-- **The header names the question in a list.** The user reads the list before any question in full, so the header says in a few words what the question decides.
+The command never commits. Commit `_rusu/questions.json` by its path.
 
 ## Going on
 
-Continue on any work the question does not block. The user answers when it suits them, and a later agent resumes the work from the answer.
+The work that hangs on a raised question is not started. The decision is not improvised, and no other part of the same step is taken up as a way around it. Go on with the work the question does not block.
 
 Your final report names each question you raised, with its id and its header.

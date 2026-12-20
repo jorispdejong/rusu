@@ -1,6 +1,6 @@
 # Merging child branches into their parent
 
-A large concern can be split over several agents. Each works a part on a child branch cut from one parent branch, in a clone of its own. This manual brings the children back into the parent. It runs only when the user asks for it, so the user is there throughout and waits on it. Every question of this manual is asked of the user directly, and the two cases of asking in `AGENTS.md` do not apply. Each single merge in it follows [MERGE.md](MERGE.md).
+A large concern can be split over several agents. Each works a part on a child branch cut from one parent branch, in a clone of its own. This manual brings the children back into the parent. It runs only when the user asks for it, so the user is there throughout, and every question of this manual is asked in the chat. Each single merge in it follows [MERGE.md](MERGE.md).
 
 The remote is the only link between the clones. A clone's copy of a branch is only as fresh as its last fetch, so a branch in one clone never shows the work done in another. A child pushes its branch, the parent is pulled fresh before every merge, and the merged parent is pushed back. One clone's local branch is never merged into another clone's tree directly.
 
@@ -60,7 +60,7 @@ A child left behind keeps building on a parent that has moved, and meets the sam
 
 ## When to stop
 
-- **Two children made changes that cannot both hold.** Abort that merge as [MERGE.md](MERGE.md) describes, and put its question to the user directly. Children already merged stay merged. Do not merge the remaining children around the one that waits.
+- **Two children made changes that cannot both hold.** Abort that merge as [MERGE.md](MERGE.md) describes, and ask the user. Children already merged stay merged. Do not merge the remaining children around the one that waits.
 - **A branch is not as confirmed.** A child is not cut from the parent, or carries commits nobody expected. Run `git merge --abort` when a merge is open, and tell the user what you found.
 
 ## When you are done

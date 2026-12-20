@@ -41,7 +41,7 @@ A clear, mechanical reshape is the agent's to make. A reshape that is a real dec
 
 How an agent asks the user is a part of the engine of its own, and [asking.md](../communication/asking.md) holds it. The agent manual holds only what a question means to a plan. The user wants "only a clear bridge" between the two, so the agent manual states no rule of asking and the manuals of communication name no marker.
 
-The bridge is one section of the agent manual, "Questions about a plan". It links the entry file for the rules of asking, and holds these.
+The bridge is one section of the agent manual, "Questions about a plan". It points at the communication manual the session already read for how to ask, and holds these.
 
 - **Which crossroads of plan work are the user's.** They are examples behind the one boundary of communication: a reshape whose right shape is not obvious, an ambiguous placement, directions that truly diverge, drift whose correct side is unclear, and the forks a large concern has the moment it is framed.
 - **The path.** A question about a plan carries the plan folder or plan file it is about. It usually blocks that plan. A cleanup run also raises a suspicion about a slice that blocks nothing, and a reshape across several plans takes their nearest common parent.

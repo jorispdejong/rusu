@@ -84,7 +84,7 @@ An edit merges easily when the edit and the change of the source can both hold i
 
 Whether an edit is a clear preference, and whether it merges easily, are the agent's to judge. An edit the agent cannot place is a conflict.
 
-When an edit does not merge easily, the agent asks the user one question directly. The user started the upgrade and waits on it, so the user is there throughout. The manual holds its words. The agent copies them unchanged.
+When an edit does not merge easily, the agent asks the user one question in the chat. The user started the upgrade and waits on it, so the user is there throughout. The manual holds its words. The agent copies them unchanged.
 
 - **Header:** `Rusu upgrade`
 - **Question:** This project's copy of Rusu has local changes that conflict with the new version. How should the conflicts be resolved?

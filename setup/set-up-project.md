@@ -9,7 +9,7 @@ Rusu is placed in this project and needs to be set up with the user. First, to u
 
 Second, read the rest of the files in this project, if there are any, to get to know its current state.
 
-The objective is to understand the project and update `_rusu/`. The user started the setup and is there throughout it. So you ask the user everything directly, and the two cases of asking in `AGENTS.md` do not apply. You write the files yourself instead of delegating them.
+The objective is to understand the project and update `_rusu/`. The user is there throughout the setup. You ask everything in the chat, and you write the files yourself instead of delegating them.
 
 ## What to understand
 

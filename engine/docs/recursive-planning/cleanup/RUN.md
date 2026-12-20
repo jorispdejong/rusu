@@ -86,11 +86,9 @@ A slice with nothing to fix closes with `rusu cleanup mark --no-cleanup`. Inspec
 
 ### Questions
 
-A question blocks its step, and not the slice or the run. A crossroad the run cannot settle is raised as a question about the slice, with the step set to `[!]`. Finish what the question does not block, close the slice, and move on. The run guesses nothing.
+A question blocks its step, and not the slice or the run. A crossroad the run cannot settle is raised as a question about the slice. Finish what the question does not block, close the slice, and move on. The run guesses nothing.
 
 Cleaning around an open question and marking the slice is correct here. The next run reads the answer before its first slice and acts on it.
-
-When the question blocks no open step, its id goes into the plan's Open threads.
 
 A suspicion about another slice is a question too. It is raised as a question about the slice being cleaned, names the slice it is about, and asks whether it is worth pursuing. It may be half-formed, because several suspicions together are the raw material of the next structural finding.
 

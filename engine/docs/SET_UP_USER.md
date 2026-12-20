@@ -4,7 +4,7 @@ A user who works in this project for the first time has no `USER.md`, because gi
 
 While the setup of the project is open, setting up the user is one part of it. It comes after the project itself is described, because this setup builds on that description.
 
-The setup is a conversation with the user, who is there throughout and waits on it. So you ask the user directly, and the two cases of asking in `AGENTS.md` do not apply. You write the files yourself. A subagent has no user to ask, so it reports the missing setup to the agent that started it and goes on with its task.
+The setup is a conversation with the user, who is there throughout. You ask in the chat and write the files yourself. A subagent has no user to ask, so it reports the missing setup to the agent that started it and goes on with its task.
 
 ## The project comes first
 

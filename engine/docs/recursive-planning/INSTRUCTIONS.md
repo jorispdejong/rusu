@@ -164,15 +164,14 @@ The entry format, what never belongs in the file, and a worked example are in [f
 
 ## Questions about a plan
 
-How a question reaches the user is not a matter of plans. When a decision is the user's, whether the user is there and which manual to read before you ask are in [AGENTS.md](../../../AGENTS.md) at the root of the project, under Asking the user. This section holds what a question means to a plan.
+Some decisions about a plan are the user's. How you ask the user is in the communication manual that `AGENTS.md` sent you to. This section holds what a question does to a plan.
 
-- **These crossroads of plan work are the user's.** Reshaping a tree whose right shape is not obvious is one. So are placing an ambiguous request, choosing between solution directions that truly diverge, and reconciling drift whose correct side is unclear. A large concern has such crossroads the moment it is framed. They are examples of the one boundary in `AGENTS.md`, and never a second boundary.
-- **A question about a plan carries the path of that plan.** The path is the plan folder or the plan `.md` file the question is about, and the question usually blocks that plan. A question that spans several plans carries their nearest common parent. A question about no plan carries no path.
-- **A question marks the step it blocks.** The step takes `[!]`. That is the step in the plan `.md` file, or the line of the plan in the Plans list of its parent. While the user is away, the note names the question, as `awaiting answer to q-7f3a`, and the cursor of the folder that holds the marked line points at it. When the user is there and leaves the question unanswered, the note names the decision it waits for. The marker travels up as any marker does.
-- **A question that blocks no open step sits in the Open threads of its plan,** named with its id. A cleanup run raises such a question when it suspects a slice it does not block.
-- **A plan is resumed from its questions.** On entering a plan, list the questions that point at it with `rusu questions list --under <path>`, and read one in full with `rusu questions show <id>`. Act on each answered one. Move what it settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then resolve it with `rusu questions resolve <id>`. Resolving removes the question with its answer, so the plan holds the answer first. When nothing else blocks the step, flip `[!]` to `[~]` and propagate. An answer given in the chat is folded in the same way.
-- **The questions without a path are met at the start of a session,** as [Starting a session](#starting-a-session) states.
-- **Commit `_rusu/questions.json` by its path,** with the plan whose question you raised or resolved.
+- **These crossroads are the user's.** They are reshaping a tree whose right shape is not obvious, placing an ambiguous request, choosing between solution directions that truly diverge, and reconciling drift whose correct side is unclear. A large concern has such crossroads the moment it is framed. Other crossroads are the user's too, by the boundary in the communication manual.
+- **A stored question carries the path of its plan.** The path is the plan folder or the plan `.md` file the question is about. A question that spans several plans carries their nearest common parent.
+- **The step a question blocks takes `[!]`.** That is the step in the plan `.md` file, or the line of the plan in the Plans list of its parent. The note names the stored question, as `awaiting answer to q-7f3a`, and the cursor of that folder points at it. A question the user left unanswered in the chat is not stored, so the note names the decision.
+- **A stored question that blocks no open step** is named in the Open threads of its plan, with its id.
+- **A plan is resumed from its questions.** On entering a plan, list them with `rusu questions list --under <path>`. Move what an answer settled into the Approach, and its reasoning into `MEMORY.md` only when it clears the memory bar. Then remove the question with `rusu questions resolve <id>`. The plan holds the answer first, because resolving deletes it. When nothing else blocks the step, flip `[!]` to `[~]` and propagate.
+- **`_rusu/questions.json` is committed by its path,** with the plan whose question was raised or resolved.
 
 ## Open threads, memory and questions
 
@@ -263,7 +262,7 @@ A plan's approach and steps evolve as the work reveals itself. So does its shape
 
 Drift comes before the request, as [The `DRIFT.md`](#the-driftmd) states.
 
-The questions without a path come next. No plan leads to such a question, so no agent meets it by entering a plan, and an answered one would wait unseen. Run `rusu questions list --no-path`. When it lists a question and the user is there, name each one to the user and ask whether to pick them up now. On a yes, act on each answered one and resolve it, and put each open one to the user. On a no, and while the user is away, they stay as they are.
+The questions without a path come next, because no plan leads to them. Run `rusu questions list --no-path`. When it lists a question and the user is there, name each one and ask whether to pick them up now. On a yes, act on each answered one and resolve it, and put each open one to the user. Otherwise they stay as they are.
 
 The plans of the request are found before any work on it starts.
 

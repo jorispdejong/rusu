@@ -47,7 +47,7 @@ The user of a project does not know the inner workings of the engine. A question
 
 You decide by default. An edit merges easily when the edit and the change of the source can both hold in the merged engine. You make such a merge without asking. Whether an edit merges easily is yours to judge, and when you cannot tell, it is a conflict.
 
-An edit that does not merge easily is a conflict, and how conflicts are resolved belongs to the user. This holds also for a conflict that looks small, and for one where one side looks clearly better. The upgrade runs only because the user started it and waits on it, so the user is there throughout. Ask the user directly, and the two cases of asking in `AGENTS.md` do not apply. Ask one question. It covers every conflict of the upgrade, so it is asked once both diffs are read and before any conflict is resolved. Copy its words unchanged, because the same question at every upgrade is one the user learns to answer.
+An edit that does not merge easily is a conflict, and how conflicts are resolved belongs to the user. This holds also for a conflict that looks small, and for one where one side looks clearly better. The user started the upgrade and waits on it, so ask in the chat. Ask one question. It covers every conflict of the upgrade, so it is asked once both diffs are read and before any conflict is resolved. Copy its words unchanged, because the same question at every upgrade is one the user learns to answer.
 
 - **Header:** `Rusu upgrade`
 - **Question:** This project's copy of Rusu has local changes that conflict with the new version. How should the conflicts be resolved?

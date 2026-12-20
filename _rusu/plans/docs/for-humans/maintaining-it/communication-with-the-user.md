@@ -65,7 +65,7 @@ A question whose path no longer exists stays as it is. The command that shows it
 
 ### The manuals
 
-Communication is a part of the engine of its own, beside recursive planning. The entry file holds what counts as the user's decision and that presence is declared. Each of the two instruction files holds how a question is written and what differs in its case. What a question means to a plan, such as its marker and how an agent resumes from an answer, stays in the main manual of recursive planning.
+Communication is a part of the engine of its own, beside recursive planning. The entry file sends every session to one of two instruction files, by whether the user is there. Each file stands alone, with what counts as the user's decision and how a question is put in its case. What a question means to a plan, such as its marker and how an agent resumes from an answer, stays in the main manual of recursive planning.
 
 - **The user is there.** The agent asks in the chat and folds the answer into the plan at once. A question the user leaves unanswered in the chat is not parked. The user said "Once presence is assumed, the chat questions that were unanswered, were unanswered for a reason."
 - **The user is away.** The agent raises the question with the command, marks the plan `[!]`, goes on with the work the question does not block, and names the questions it raised in its final report.

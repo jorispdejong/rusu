@@ -12,7 +12,7 @@ Each branch left its plans true for its own change. After the merge, the plans a
 Read both sides of the conflict. Read the What & why and the Approach of the plans around it. Then write the file as it should read with both changes in place.
 
 - **`coverage.json`, `DRIFT.md`, `boundary.json` and `cleanup.json`.** These are generated. Take either side to finish the merge, then let the command write the file again. For `coverage.json`, read each plan in it against the merged code and run `rusu coverage add` for that plan.
-- **`_rusu/questions.json`.** Before you resolve it, read [STORE_AFTER_MERGE.md](../../communication/STORE_AFTER_MERGE.md), which holds how a store of questions merges.
+- **`_rusu/questions.json`.** Keep the questions of both sides, and a question one side resolved stays resolved. Two branches can draw the same id for two questions. Every `rusu questions` command then refuses the file and names a free id. Give one of the two that id.
 - **The Plans list.** Keep the marker each side set. When both sides changed the marker of the same child, read the child and set the marker from what it says, as [MARKERS.md](../drift/MARKERS.md) explains.
 - **The cursor.** Write it new from the merged Plans list. Two cursors pasted together point nowhere.
 - **`MEMORY.md`.** Keep the entries of both sides. Drop one that is an exact copy of another, and one the other side's change made false. Add no entry about the merge.

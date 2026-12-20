@@ -10,7 +10,7 @@ Asking the user is not a matter of plans. An agent asks while it sets up a user,
 
 Communication is the part of the engine that says how an agent reaches the user. It stands beside recursive planning and knows nothing of plans. The user said communication with the user should become "almost a part of rusu on its own", with "only a clear bridge" to recursive planning.
 
-- **Asking** is when a decision is the user's and how the question reaches them. Whether the user is there is declared by the prompt of the session. Each of the two cases has a manual of its own. The entry file holds the few rules that must hold before an agent knows it is asking.
+- **Asking** is when a decision is the user's and how the question reaches them. The user is there by default. The user is away when another agent spawned the session, or when the user sent a prompt and left. Each of the two cases has a manual of its own, and the entry file sends every session to one of them.
 - **The question store** holds the questions that wait for a user who is away. The `rusu questions` commands are the only way to it.
 
 The bridge belongs to recursive planning. It says what a question means to a plan: its path, its marker, how a plan is resumed from an answer, and when a session looks at the questions. [manuals.md](../recursive-planning/manuals.md) holds it. Communication offers the question and its commands, and names no marker and no plan folder.
@@ -19,7 +19,7 @@ The manuals of this part are the folder `communication/` of the engine's manuals
 
 # Plans
 
-- [x] [asking.md](asking.md) -> when a decision is the user's, the two cases of presence, and the manuals and entry rules that state them
+- [x] [asking.md](asking.md) -> when a decision is the user's, the two cases of presence, and the manuals that state them
 - [x] [questions.md](questions.md) -> the questions that wait for the user, their stores and the commands that manage them
 
 # Cursor
