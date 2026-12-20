@@ -14,34 +14,15 @@ An agent that another agent spawned puts its question in its final report. The a
 
 ## Raising
 
-`rusu questions raise` stores the question, and it waits for the user. The command reads one JSON object on standard input. Pass it through a quoted heredoc, so the prose arrives untouched. Without input the command waits and never returns.
+Raise the question with `rusu questions raise`. `rusu questions raise --help` shows the object it reads and what each key holds.
 
-```
-rusu questions raise <<'EOF'
-{
-  "path": "_rusu/plans/files/readonly/ingest.md",
-  "header": "Split taking in a file",
-  "problem": "Taking in a file and making it searchable are two separate jobs, and the plan for both has grown long.",
-  "question": "Should the plan for taking in a file split into a plan for each job?",
-  "options": [
-    { "label": "Split", "description": "Two plans in a new folder, one for taking in a file and one for search." },
-    { "label": "Keep one plan", "description": "The two jobs stay in one plan." }
-  ]
-}
-EOF
-```
+Give the directions you see as options, and recommend none of them. A recommendation is solutioning nobody asked for.
 
-The command prints the id of the question, such as `q-7f3a`.
+Read [README.md](README.md) before you raise your first question.
 
-- **`path`** is set only for a question about a plan. [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md) says what it holds, under Questions about a plan.
-- **`header`** says in a few words what the question decides. The user reads it in a list, before any question in full.
-- **`problem`** states the situation in plain words, because the user reads it later and without the context of your work. In a question without a path it also says what each answer leads to.
-- **`question`** is one sentence that ends in a question mark.
-- **`options`** are the directions you see, each with a label and a description. It holds none, or two or more. Recommend none of them. The label "Other" is refused, because whatever shows the question adds it.
-- **`multiSelect`** is true when the user can choose several options.
-- **`user`** is true for a question about one user. It then goes to a store that git ignores.
+## A question about a plan
 
-The command never commits. Commit `_rusu/questions.json` by its path.
+What a question does to a plan is in [INSTRUCTIONS.md](../recursive-planning/INSTRUCTIONS.md), under Questions about a plan.
 
 ## Going on
 

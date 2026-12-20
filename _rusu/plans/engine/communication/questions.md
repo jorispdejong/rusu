@@ -92,6 +92,10 @@ A plan moves or is retired while a question points at it. The question stays as 
 
 The commands never touch a plan. The agent that raises a question with a path sets the `[!]` marker itself and propagates it. The user said the plan files "are still prose in the end and prose is prone to inconsistencies, so it cannot automatically block the plan". The note of the marker names the question, as `awaiting answer to q-7f3a`.
 
+### The help of a command
+
+An agent learns how to call a command from the command. The manual of the questions names the five commands and sends the agent to `--help`, as [asking.md](asking.md) holds. So the help of `raise` shows a whole call with its heredoc and says what each key holds for its reader, such as that the user reads the header in a list and the problem without the context of the work. The help of the group says that each command has a help of its own.
+
 ## Steps
 
 - [x] Build the two stores and the five commands, with the usage text of the binary and tests for every refusal.

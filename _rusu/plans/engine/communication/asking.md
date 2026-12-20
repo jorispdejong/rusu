@@ -29,7 +29,7 @@ The agent asks in the chat the moment it reaches the crossroad, and acts on the 
 
 ### The user is away
 
-The agent raises the question with `rusu questions raise`, goes on with the work the question does not block, and names each question it raised in its final report. The manual holds the call with its keys, and what each key holds is written at the key. A question without a path stands alone, so its problem also says what each answer leads to.
+The agent raises the question with `rusu questions raise`, goes on with the work the question does not block, and names each question it raised in its final report. The manual names the command and no more. The help of the command shows the object it reads and what each key holds, and the manual of the questions explains what a stored question is.
 
 A subagent is away from the user as well. It puts its question in its final report, and the agent that spawned it brings the question to the user.
 
@@ -46,6 +46,12 @@ How a store of questions merges is one rule of the merge manual of recursive pla
 ### Where the manuals sit
 
 The two case manuals are `communication/USER_THERE.md` and `communication/USER_AWAY.md` in the manuals of the engine.
+
+### The manual of the questions
+
+`communication/README.md` explains the stored question to an agent: why it exists, that it is data, where it is kept, its life from raised to resolved, and the names of the commands. An agent meets a stored question in either case, so the manual stands apart from both case manuals. The user said "the agent needs to know also if the user is there, namely to interact with existing questions." Each case manual and the bridge of recursive planning send an agent to it before its first `rusu questions` command.
+
+The manual is bare on purpose. The user said "the cli should offer information reactively", so how a command is called stands behind its `--help`, and the manual says to run it. A key of a question, a flag or an example is written in the help text alone.
 
 ## Steps
 

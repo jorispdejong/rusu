@@ -164,7 +164,7 @@ The entry format, what never belongs in the file, and a worked example are in [f
 
 ## Questions about a plan
 
-Some decisions about a plan are the user's. How you ask the user is in the communication manual that `AGENTS.md` sent you to. This section holds what a question does to a plan.
+Some decisions about a plan are the user's. How you ask the user is in the communication manual that `AGENTS.md` sent you to. This section holds what a question does to a plan. Read [../communication/README.md](../communication/README.md) before you run a `rusu questions` command.
 
 - **These crossroads are the user's.** They are reshaping a tree whose right shape is not obvious, placing an ambiguous request, choosing between solution directions that truly diverge, and reconciling drift whose correct side is unclear. A large concern has such crossroads the moment it is framed. Other crossroads are the user's too, by the boundary in the communication manual.
 - **A stored question carries the path of its plan.** The path is the plan folder or the plan `.md` file the question is about. A question that spans several plans carries their nearest common parent.

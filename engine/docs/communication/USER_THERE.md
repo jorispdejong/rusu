@@ -25,14 +25,11 @@ The work that hangs on an unanswered question is not started. The decision is no
 
 The question is not stored with `rusu questions raise`. The user saw it and left it.
 
-## A question that waits
+## A stored question
 
-A question can wait from a session in which the user was away. `rusu questions show <id>` prints it in full.
+A question can wait from a session in which the user was away. Put an open one to the user in the chat, in its own words. Act on an answered one like an answer in the chat. Then resolve it.
 
-- **An open one** is put to the user in the chat, in its own words.
-- **An answered one** is acted on like an answer in the chat.
-
-Then remove it with `rusu questions resolve <id>`, and commit `_rusu/questions.json` by its path. A question the user leaves open stays.
+Read [README.md](README.md) before you run a `rusu questions` command.
 
 ## A question about a plan
 
