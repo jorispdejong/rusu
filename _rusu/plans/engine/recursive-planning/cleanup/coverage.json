@@ -1,13 +1,13 @@
 {
   "ledger.md": {
-    "cli/src/plans/cleanup.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/cleanup_mark.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/cleanup_status.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/plans_cleanup.rs": "f26b3ddc367079197bc18f234d121f286cd416b1556c4d5dd02e743d1b1f1799"
+    "cli/src/plans/cleanup.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/cleanup_mark.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/cleanup_status.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/tests/plans_cleanup.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1"
   },
   "lint.md": {
-    "cli/src/plans/doc_lint.rs": "0ae666a4312be225c016cb348cf205471ed1e48b601664a4a22dded724dd3c11",
-    "cli/tests/plans_cleanup.rs": "f26b3ddc367079197bc18f234d121f286cd416b1556c4d5dd02e743d1b1f1799"
+    "cli/src/plans/doc_lint.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/tests/plans_cleanup.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1"
   },
   "passes.md": {
     "engine/docs/recursive-planning/cleanup/CODE.md": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5",

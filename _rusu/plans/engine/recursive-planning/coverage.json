@@ -1,17 +1,17 @@
 {
   "coverage.md": {
-    "cli/src/plans/boundary.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/coverage_add.rs": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717",
-    "cli/src/plans/coverage_remove.rs": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717",
-    "cli/tests/plans_coverage.rs": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717"
+    "cli/src/plans/boundary.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/coverage_add.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/coverage_remove.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/tests/plans_coverage.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1"
   },
   "drift.md": {
-    "cli/src/plans/detector.rs": "52154c793f2c7480481578d48c0e348bdd5f794a418be8bc8b7a735c1c401bd6",
-    "cli/src/plans/drift_check.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/drift_file.rs": "18ecfd43fa508f4fe556b2d0dff89f31fbcef9d1a75c2368db1c6d1c8a1d85aa",
-    "cli/src/plans/history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/history_reads.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/tests/plans_drift.rs": "52154c793f2c7480481578d48c0e348bdd5f794a418be8bc8b7a735c1c401bd6",
+    "cli/src/plans/detector.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/drift_check.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/drift_file.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/history.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/history_reads.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/tests/plans_drift.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
     "cli/tests/plans_history.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
   },
   "entering-and-leaving.md": {
@@ -20,26 +20,13 @@
   },
   "manuals.md": {
     "engine/docs/recursive-planning/CODE_BINDING.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
-    "engine/docs/recursive-planning/INSTRUCTIONS.md": "5f5700f23ae1c24b35c2fea67e244f5b1e7cfdc55630c0edd2bc8974789b237f",
+    "engine/docs/recursive-planning/INSTRUCTIONS.md": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
     "engine/docs/recursive-planning/files/MEMORY.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
-    "engine/docs/recursive-planning/files/TEMPLATES.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47",
-    "engine/docs/recursive-planning/questions/USER_AWAY.md": "129b7a8fb9a22af9990cc7591a64f30414496c8db1947ac53f1bdfe5664c964c",
-    "engine/docs/recursive-planning/questions/USER_THERE.md": "5f5700f23ae1c24b35c2fea67e244f5b1e7cfdc55630c0edd2bc8974789b237f"
+    "engine/docs/recursive-planning/files/TEMPLATES.md": "af06b53f8fd6252bd83e2535e63fe3f8e395c7e8063c07d592d0088475f15d47"
   },
   "plan-search.md": {
-    "cli/src/plans/find.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
+    "cli/src/plans/find.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
     "cli/tests/plans_find.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804"
-  },
-  "questions.md": {
-    "cli/src/plans/questions.rs": "1bf2dbd612441d299567fcbf10a1af9a811f1d86de24bd28d59595e0952d34c8",
-    "cli/src/plans/questions_answer.rs": "1bf2dbd612441d299567fcbf10a1af9a811f1d86de24bd28d59595e0952d34c8",
-    "cli/src/plans/questions_list.rs": "5f5700f23ae1c24b35c2fea67e244f5b1e7cfdc55630c0edd2bc8974789b237f",
-    "cli/src/plans/questions_lock.rs": "1bf2dbd612441d299567fcbf10a1af9a811f1d86de24bd28d59595e0952d34c8",
-    "cli/src/plans/questions_raise.rs": "1bf2dbd612441d299567fcbf10a1af9a811f1d86de24bd28d59595e0952d34c8",
-    "cli/src/plans/questions_resolve.rs": "1bf2dbd612441d299567fcbf10a1af9a811f1d86de24bd28d59595e0952d34c8",
-    "cli/src/plans/questions_rules.rs": "1bf2dbd612441d299567fcbf10a1af9a811f1d86de24bd28d59595e0952d34c8",
-    "cli/src/plans/questions_show.rs": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5",
-    "cli/tests/plans_questions.rs": "5f5700f23ae1c24b35c2fea67e244f5b1e7cfdc55630c0edd2bc8974789b237f"
   },
   "reconciling.md": {
     "engine/docs/recursive-planning/SYNC.md": "b7ed5e973edbc0c3b1fd5dc2a0bbe0ed6a4f8d80b9f066a002f8714ac1033717",
@@ -48,12 +35,13 @@
     "engine/docs/recursive-planning/drift/MARKERS.md": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5"
   },
   "shared-code.md": {
-    "cli/src/plans/git.rs": "28ae20a5add614d36cbca3a08c8dcd1ee048730fba9cce02f1b6c1a9bf42a41d",
-    "cli/src/plans/json.rs": "1bf2dbd612441d299567fcbf10a1af9a811f1d86de24bd28d59595e0952d34c8",
-    "cli/src/plans/paths.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/plan_md.rs": "89494529e45389a8c22a6dabb21e062efb28e5e3e9bbb74e2abf78a52f9c8804",
-    "cli/src/plans/tree.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
-    "cli/tests/plans_shared.rs": "43af6baae7c32ef0eb2d88ff5ea8140908f8f5812f9283288a6fb75ebabe088c",
-    "cli/tests/support/mod.rs": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5"
+    "cli/src/git.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/json.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/paths.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/plan_md.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/plan_path.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/src/plans/tree.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/tests/plans_shared.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
+    "cli/tests/support/mod.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "first-install.md": {
-    "cli/src/init.rs": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
+    "cli/src/init.rs": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1",
     "cli/tests/init.rs": "5b74d599495e12676ed68c0dc0ee4efc195be5142b0c28060072f0785496328e"
   },
   "source.md": {
@@ -10,7 +10,7 @@
   "upgrade.md": {
     "cli/src/upgrade.rs": "5b74d599495e12676ed68c0dc0ee4efc195be5142b0c28060072f0785496328e",
     "cli/tests/upgrade.rs": "5b74d599495e12676ed68c0dc0ee4efc195be5142b0c28060072f0785496328e",
-    "engine/docs/UPGRADE.md": "5b74d599495e12676ed68c0dc0ee4efc195be5142b0c28060072f0785496328e"
+    "engine/docs/UPGRADE.md": "76cf1149e46317f16757dbc5cb46718145e262c5c1082efe86541434268e7ed1"
   },
   "versions.md": {
     "cli/src/check.rs": "5b74d599495e12676ed68c0dc0ee4efc195be5142b0c28060072f0785496328e",
