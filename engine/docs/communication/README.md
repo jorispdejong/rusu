@@ -1,23 +1,6 @@
 # Communication
 
-An agent and its user talk in four ways. The agent tells the user something or asks the user something, and the user tells the agent something or asks the agent something. Each of the four works while the user is there. Each breaks when the user is away, because nobody reads the chat.
-
-## The agent asks the user
-
-- **The user is there.** The agent asks in the chat.
-- **The user is away.** The agent stores the question with `rusu questions raise`, and it waits for the user.
-
-In both cases the agent first updates the plan folders where the question touches them, and then goes on with the work the question does not block.
-
-## The agent tells the user
-
-While the user is there, the agent tells them in the chat.
-
-While the user is away, nothing the agent says is read. What the next agent needs is written in the plan folders, so little is lost. What only the user needs passes one test: can it be put as a question to the user? When it can, it is raised as that question. When it cannot, it is not worth telling.
-
-## The user tells or asks the agent
-
-The agent answers in the chat. A user who has left does not read the answer. Rusu does not close that gap. Whoever manages the agents of a project closes it, for example with an agent that reads what the others reported.
+While the user is there, you talk to them in the chat. While the user is away, nobody reads the chat, so a question for them is stored and waits.
 
 ## A stored question
 
