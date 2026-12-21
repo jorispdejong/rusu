@@ -84,6 +84,10 @@ pub fn environment_variable(name: &str) -> Option<String> {
     std::env::var(name).ok()
 }
 
+pub fn seconds_since_the_epoch() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|elapsed| elapsed.as_secs()).unwrap_or(0)
+}
+
 fn current_dir() -> Result<std::path::PathBuf, Error> {
     std::env::current_dir().map_err(|cause| Error::Io("the current directory".to_string(), cause.to_string()))
 }

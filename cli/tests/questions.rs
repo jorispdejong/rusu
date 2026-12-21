@@ -13,6 +13,7 @@ use rusu::user;
 use support::{refusal, stdout, Repo};
 
 const ROOT: &str = "_rusu/plans";
+const RAISED: u64 = 1_797_840_191;
 const ASK: &str = r#"{"header": "Store", "problem": "It's split in two.", "question": "Which store holds it?"}"#;
 
 fn tree() -> Repo {
@@ -33,7 +34,7 @@ fn tree() -> Repo {
 fn raise_from(repo: &Repo, folder: &str, args: &[&str], input: &str) -> Result<String, Error> {
     let words: Vec<String> = args.iter().map(|arg| arg.to_string()).collect();
     let text = input.to_string();
-    raise::raise(&repo.root.join(folder), &words, move || Ok(Some(text)), |_| None)
+    raise::raise(&repo.root.join(folder), &words, move || Ok(Some(text)), |_| None, || RAISED)
 }
 
 fn raise(repo: &Repo, input: &str) -> String {
@@ -60,7 +61,8 @@ fn raise_stores_a_question_under_a_new_id_and_prints_the_id() {
     let id = raise(&repo, ASK);
     assert!(is_id(&id), "{id}");
     let store = repo.json(PROJECT_STORE).unwrap();
-    let expected = json::parse(r#"{"header": "Store", "problem": "It's split in two.", "question": "Which store holds it?", "options": [], "multiSelect": false}"#).unwrap();
+    let expected =
+        json::parse(r#"{"header": "Store", "problem": "It's split in two.", "question": "Which store holds it?", "options": [], "multiSelect": false, "createdAt": "2026-12-21T08:03:11Z"}"#).unwrap();
     assert_eq!(store.get(&id), Some(&expected));
     assert!(repo.read(PROJECT_STORE).unwrap().ends_with("}\n"));
     assert_eq!(repo.read(USER_STORE), None);
@@ -155,6 +157,10 @@ fn raise_refuses_input_that_breaks_the_shape_of_a_question() {
         (r#"{"header": "h", "problem": "p", "question": "q?", "id": "q-0000"}"#, "the key `id` is unknown"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "answer": {}}"#, "the key `answer` is unknown"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "provider": "codex"}"#, "the key `provider` is unknown"),
+        (
+            r#"{"header": "h", "problem": "p", "question": "q?", "createdAt": "2026-12-21T08:03:11Z"}"#,
+            "the key `createdAt` is unknown",
+        ),
         (r#"{"header": "h", "problem": "p", "question": "q?", "session": "s-1"}"#, "the key `session` is unknown"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "user": "yes"}"#, "`user` is not true or false"),
         (r#"{"header": "h", "problem": "p", "question": "q?", "multiSelect": 1}"#, "`multiSelect` is not true or false"),
@@ -201,7 +207,7 @@ fn raise_refuses_arguments_a_terminal_and_a_repository_without_rusu() {
     let repo = tree();
     assert_eq!(raise_from(&repo, "", &["extra"], ASK), Err(Error::Usage(raise::USAGE.to_string())));
     assert_eq!(raise_from(&repo, "", &["--user"], ASK), Err(Error::Usage(raise::USAGE.to_string())));
-    let terminal = raise::raise(&repo.root, &[], || Ok(None), |_| None);
+    let terminal = raise::raise(&repo.root, &[], || Ok(None), |_| None, || RAISED);
     assert!(refusal(terminal).contains("standard input is a terminal"));
     let bare = Repo::new();
     assert!(refusal(raise_from(&bare, "", &[], ASK)).contains("does not run on Rusu"));
@@ -305,10 +311,25 @@ fn show_prints_a_question_in_full() {
 }
 
 #[test]
+fn raise_stores_the_moment_it_runs_at() {
+    let repo = tree();
+    let id = raise(&repo, ASK);
+    let stored = json::parse(&repo.read(PROJECT_STORE).unwrap()).unwrap();
+    assert_eq!(stored.get(&id).unwrap().get("createdAt").and_then(Value::as_text), Some("2026-12-21T08:03:11Z"));
+    assert!(run(&repo, &["show", &id]).unwrap().contains("raised at: 2026-12-21T08:03:11Z"));
+    let shown = json::parse(&run(&repo, &["show", &id, "--json"]).unwrap()).unwrap();
+    assert_eq!(shown.get("createdAt").and_then(Value::as_text), Some("2026-12-21T08:03:11Z"));
+    run(&repo, &["answer", &id, "--text", "the first"]).unwrap();
+    assert!(run(&repo, &["show", &id]).unwrap().contains("raised at: 2026-12-21T08:03:11Z"));
+    repo.write(PROJECT_STORE, &entry(""));
+    assert!(!run(&repo, &["show", "q-7f3a"]).unwrap().contains("raised at"));
+}
+
+#[test]
 fn raise_stores_the_tool_and_the_session_it_runs_in() {
     let repo = tree();
     let session = |name: &str| (name == "CLAUDE_CODE_SESSION_ID").then(|| "fbea79f7-7052".to_string());
-    let id = raise::raise(&repo.root, &[], || Ok(Some(ASK.to_string())), session).unwrap();
+    let id = raise::raise(&repo.root, &[], || Ok(Some(ASK.to_string())), session, || RAISED).unwrap();
     let stored = json::parse(&repo.read(PROJECT_STORE).unwrap()).unwrap();
     let entry = stored.get(&id).unwrap();
     assert_eq!(entry.get("provider").and_then(Value::as_text), Some("claude-code"));
@@ -503,6 +524,8 @@ fn a_store_is_checked_by_every_rule_of_a_question_when_it_is_read() {
         (with(pair, r#", "answer": {"selected": ["a"], "text": ""}"#), "no option has that label"),
         (with(pair, r#", "answer": {"selected": ["A", "B"], "text": ""}"#), "takes one"),
         (with(pair, r#", "answer": {"selected": ["A", "A"], "text": ""}"#), "selects `A` twice"),
+        (entry(r#""createdAt": "yesterday""#), "`createdAt` is not a moment"),
+        (entry(r#""createdAt": 1797840191"#), "`createdAt` is not a moment"),
     ];
     for (text, expected) in cases {
         repo.write(PROJECT_STORE, &text);

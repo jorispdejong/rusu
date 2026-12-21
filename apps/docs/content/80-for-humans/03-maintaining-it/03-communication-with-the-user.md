@@ -20,6 +20,7 @@ A parked question is data, and every question has the same parts.
 - `options` are the directions to choose from, each with a label and a description. A question can have none.
 - `multiSelect` says whether the user can choose several options.
 - `answer` holds the options the user chose, the words the user wrote, or both. It is absent until the user answers.
+- `createdAt` is the moment the question was raised. The command fills it in by itself.
 - `provider` and `session` hold the coding tool and the chat session the question was raised in, so you can open that session again. The command fills them in by itself, and leaves them out when the tool does not tell it.
 
 The options are neutral, and a question recommends none of them. The user can always write an answer of their own. Whatever shows the question adds "Other" for that, so "Other" is never stored as an option.

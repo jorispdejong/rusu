@@ -28,7 +28,7 @@ A command of the engine is one module with a `run` function. The commands of the
 
 The binary reads the current directory of the process once, and hands it to the command as the folder it starts from. A command never reads the current directory itself. So the tests of the crate run side by side in one process.
 
-A command that reads standard input takes the reading as a function, and the binary hands it the one function of the crate that reads standard input. That function reads nothing when standard input is a terminal, so the command can refuse instead of waiting. A test hands the command a function that returns its text. A command that reads a variable of the environment takes the reading as a function the same way, and the binary hands it the one function of the crate that reads the environment.
+A command that reads standard input takes the reading as a function, and the binary hands it the one function of the crate that reads standard input. That function reads nothing when standard input is a terminal, so the command can refuse instead of waiting. A test hands the command a function that returns its text. A command that reads a variable of the environment takes the reading as a function the same way, and the binary hands it the one function of the crate that reads the environment. The clock is read the same way.
 
 A group of the engine's commands is dispatched by one helper. A group called with no command, or with a command it lacks, answers with the usage of the group as an error. `--help` as the command prints the usage of the group. `--help` among the arguments of a command, before a bare `--`, prints the usage of that command and runs nothing.
 

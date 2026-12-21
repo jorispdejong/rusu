@@ -22,6 +22,7 @@ A question has these parts.
 - **`options`** is a list, each option a `label` and a `description`, and neither of the two is empty. It holds no option, or two or more. The labels of one question differ, whatever their case in any script. Two labels are compared after each is put in upper case and then in lower case, so `Straße` and `STRASSE` are one label. The label "Other" is refused in any case, because whatever shows a question adds it.
 - **`multiSelect`** says whether several options can be chosen. It is false unless given, and it is true only on a question with options.
 - **`answer`** is absent while the question is open. It holds `selected`, the labels the user chose, and `text`, the words the user wrote. One of the two can be empty, and not both. `selected` holds only labels of the question, in their exact case, each label once, and one label at most on a question that is not `multiSelect`.
+- **`createdAt`** is the moment the question was raised, in UTC to the second, as `2026-12-21T08:03:11Z`. No agent passes it. `raise` reads the clock, and the user said "this happens automatically in the cli." A question stored before the key existed has none, so a store without it is read as it is. An answer changes nothing about it.
 - **`provider` and `session`** hold the coding tool and the chat session the question was raised in, so the user can open that session again. They stand together or not at all. No agent passes them. `raise` reads them from the environment the tool gives its commands, as [Where a question was raised](#where-a-question-was-raised) says. A provider is lowercase letters, digits and dashes. A session is one word of visible characters, of a bounded length.
 
 No part of a question or its answer holds a control character other than a line feed. The `header` holds no line break at all. A line break is a line feed, a carriage return, a vertical tab, a form feed, a next line, a line separator or a paragraph separator. So a problem or a description can run over several lines, and a list shows each header on one line.
@@ -32,7 +33,7 @@ A question has no status and no date. It is open while it has no answer, and it 
 
 The questions of a project are in `_rusu/questions.json`, which git tracks. The questions about one user are in `_rusu/user/questions.json`, which git ignores with the rest of `_rusu/user/`, as [user-md.md](../user-instructions/user-md.md) holds. A question is in the second store when it was raised with `user` set to true.
 
-A store holds its questions under their `id`, in the order of the ids, so two questions raised on two branches rarely meet on one line. Under its id a question holds `path` when it has one, then `header`, `problem`, `question`, `options`, `multiSelect`, and `answer` when it has one. `options` and `multiSelect` are always written, so every question of a store has one shape. A store exists only while it holds a question. The command that removes the last one deletes the file. A store is written the way [shared-code.md](../recursive-planning/shared-code.md) writes a file of the plan tree, through a temporary file that is moved into place. `provider` and `session` come last when the question has them.
+A store holds its questions under their `id`, in the order of the ids, so two questions raised on two branches rarely meet on one line. Under its id a question holds `path` when it has one, then `header`, `problem`, `question`, `options`, `multiSelect`, and `answer` when it has one. `options` and `multiSelect` are always written, so every question of a store has one shape. A store exists only while it holds a question. The command that removes the last one deletes the file. A store is written the way [shared-code.md](../recursive-planning/shared-code.md) writes a file of the plan tree, through a temporary file that is moved into place. `createdAt` follows the answer, and `provider` and `session` come last when the question has them.
 
 Both stores are the project's own. An install and an upgrade leave them as they are.
 
@@ -58,7 +59,7 @@ Every command works from any folder of the repository. Every command takes `--js
 
 A question in JSON is the question of its store with `id` first, then `user`, which is true for a question of the user's own store, and then `pathMissing` when it has a path.
 
-**`rusu questions raise`** reads one JSON object on standard input. Its keys are `header`, `problem`, `question`, `path`, `options`, `multiSelect` and `user`. It adds `provider` and `session` itself. It checks the object, generates the `id`, stores the question and prints the `id`. With `--json` it prints `{"id": "q-7f3a"}`. The prose of a question and each label and description are stored without the spaces around them. It refuses these:
+**`rusu questions raise`** reads one JSON object on standard input. Its keys are `header`, `problem`, `question`, `path`, `options`, `multiSelect` and `user`. It adds `createdAt`, `provider` and `session` itself, and refuses them on standard input as any unknown key. It checks the object, generates the `id`, stores the question and prints the `id`. With `--json` it prints `{"id": "q-7f3a"}`. The prose of a question and each label and description are stored without the spaces around them. It refuses these:
 
 - input that is empty, no JSON object, or holds a key it does not know
 - a missing or empty `header`, `problem` or `question`, and one that is no string
@@ -102,7 +103,7 @@ Claude Code is looked for last. A tool started from inside another tool inherits
 
 A subagent of Claude Code carries the session of the agent that spawned it. After a session is continued, Claude Code can still give the id the session started with. Gemini CLI gives its commands no session, only its hooks, so it is left out. The variable of Cursor is read from its installed code and is documented nowhere.
 
-`show` prints the two as one line, `raised in: claude-code session <id>`, and `show --json` holds both keys.
+`show` prints the two as one line, `raised in: claude-code session <id>`, and `show --json` holds both keys. The moment stands on a line of its own, `raised at: 2026-12-21T08:03:11Z`, and `show --json` holds `createdAt`.
 
 ### A path that is gone
 
@@ -130,6 +131,7 @@ An agent learns how to call a command from the command. The manual of the questi
 - [x] The modules that serve every part of the binary, which read and write JSON, call git, resolve a path and move a file into place whole, sit at the root of the crate beside `files.rs`. [shared-code.md](../recursive-planning/shared-code.md) says so.
 - [x] The files that are no plan are the README, the memory and the drift report of a plan folder. The usage text of `rusu questions` names `--no-path`.
 - [x] `raise` stores the coding tool and the session it runs in when the environment holds them, and `show` prints them.
+- [x] `raise` stores the moment a question is raised, and `show` prints it.
 
 ## Open threads
 

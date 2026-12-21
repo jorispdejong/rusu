@@ -7,6 +7,7 @@ use crate::error::Error;
 use crate::files;
 use crate::json::Entries;
 use crate::json::{self, Value};
+use crate::questions::moment;
 use crate::questions::origin;
 use crate::questions::rules;
 
@@ -17,8 +18,8 @@ const ID_PREFIX: &str = "q-";
 const ID_DIGITS: usize = 4;
 const ID_SPACE: u32 = 1 << 16;
 const PATH_MISSING_NOTE: &str = "this question's path no longer exists";
-const STORE_KEYS: [&str; 9] = ["path", "header", "problem", "question", "options", "multiSelect", "answer", "provider", "session"];
-const ENTRY_SHAPE: &str = r#""q-7f3a": {"path": "_rusu/plans/files", "header": "...", "problem": "...", "question": "...?", "options": [{"label": "...", "description": "..."}, {"label": "...", "description": "..."}], "multiSelect": false, "answer": {"selected": ["..."], "text": "..."}}, where `path` and `answer` are optional and `options` is [] or holds two or more, and where `provider` and `session` can follow together"#;
+const STORE_KEYS: [&str; 10] = ["path", "header", "problem", "question", "options", "multiSelect", "answer", "createdAt", "provider", "session"];
+const ENTRY_SHAPE: &str = r#""q-7f3a": {"path": "_rusu/plans/files", "header": "...", "problem": "...", "question": "...?", "options": [{"label": "...", "description": "..."}, {"label": "...", "description": "..."}], "multiSelect": false, "answer": {"selected": ["..."], "text": "..."}}, where `path` and `answer` are optional and `options` is [] or holds two or more, and where `createdAt`, and `provider` and `session` together, can follow"#;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Store {
@@ -67,6 +68,7 @@ pub struct Question {
     pub options: Vec<Choice>,
     pub multi_select: bool,
     pub answer: Option<Answer>,
+    pub created_at: Option<String>,
     pub origin: Option<Origin>,
 }
 
@@ -193,6 +195,9 @@ pub fn shown_text(stored: &Stored, root: &Path) -> String {
         lines.push(kind.to_string());
         lines.extend(question.options.iter().map(|choice| format!("  - {}: {}", choice.label, choice.description)));
     }
+    if let Some(created_at) = &question.created_at {
+        lines.push(format!("raised at: {created_at}"));
+    }
     if let Some(origin) = &question.origin {
         lines.push(format!("raised in: {} session {}", origin.provider, origin.session));
     }
@@ -254,6 +259,9 @@ fn question_entries(question: &Question) -> Entries {
             "answer".to_string(),
             Value::Object(vec![("selected".to_string(), selected), ("text".to_string(), json::text(&answer.text))]),
         ));
+    }
+    if let Some(created_at) = &question.created_at {
+        entries.push(("createdAt".to_string(), json::text(created_at)));
     }
     if let Some(origin) = &question.origin {
         entries.push(("provider".to_string(), json::text(&origin.provider)));
@@ -352,6 +360,11 @@ fn question_from(id: &str, value: &Value) -> Result<Question, String> {
         None => None,
         Some(answer) => Some(answer_from(answer).ok_or("`answer` is not `selected` and `text`")?),
     };
+    let created_at = match value.get("createdAt") {
+        None => None,
+        Some(Value::Text(stamp)) if moment::is_stamp(stamp) => Some(stamp.clone()),
+        Some(_) => return Err("`createdAt` is not a moment in UTC such as 2026-12-21T08:03:11Z".to_string()),
+    };
     let origin = match (value.get("provider"), value.get("session")) {
         (None, None) => None,
         (Some(Value::Text(provider)), Some(Value::Text(session))) if origin::is_provider(provider) && origin::is_session(session) => Some(Origin {
@@ -369,6 +382,7 @@ fn question_from(id: &str, value: &Value) -> Result<Question, String> {
         options,
         multi_select,
         answer,
+        created_at,
         origin,
     };
     rules::check(&question)?;
@@ -440,6 +454,7 @@ mod tests {
                 options: Vec::new(),
                 multi_select: false,
                 answer: None,
+                created_at: None,
                 origin: None,
             },
             store: Store::Project,

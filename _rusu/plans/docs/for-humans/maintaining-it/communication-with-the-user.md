@@ -30,6 +30,7 @@ The user asked for "the same format as your AskUser tool for the title, question
 - **`options`** are the directions, each with a label and a description. A question can have none, and its answer is then written.
 - **`multiSelect`** says whether several options can be chosen.
 - **`answer`** holds the chosen options, the user's own words, or both. It is absent while the question is open.
+- **`createdAt`** is the moment the question was raised, which the command fills in by itself.
 - **`provider` and `session`** hold the coding tool and the chat session the question was raised in. The page says the command fills them in by itself, because the user asked for exactly that.
 
 These rules hold for every question.
