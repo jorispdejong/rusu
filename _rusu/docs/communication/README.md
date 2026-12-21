@@ -31,7 +31,7 @@ A question asked in the chat is gone when the session ends, so it is stored.
 
 A stored question is data and not prose. So the questions of a project can be listed, an open one can be told from an answered one, and the user can read and answer them through whatever they build on top.
 
-It holds a header, a problem, the question itself and its options. It gets an id, such as `q-7f3a`, and an answer once the user gave one. A question about a plan also holds the path of that plan. The command adds the coding tool and the chat session a question was raised in, when it can tell them.
+It holds a header, a problem, the question itself and its options. It gets an id, such as `q-7f3a`, and an answer once the user gave one. A question about a plan also holds the path of that plan. The command adds the moment a question was raised, and the coding tool and the chat session it was raised in when it can tell them.
 
 - `_rusu/questions.json` holds the questions of the project. It is committed, so every user sees them.
 - `_rusu/user/questions.json` holds the questions about one user. Git ignores it.
