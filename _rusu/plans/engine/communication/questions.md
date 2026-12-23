@@ -117,6 +117,8 @@ The commands never touch a plan. The agent that raises a question with a path se
 
 An agent learns how to call a command from the command. The manual of the questions names the five commands and sends the agent to `--help`, as [asking.md](asking.md) holds. So the help of `raise` shows a whole call with its heredoc and says what each key holds for its reader, such as that the user reads the header in a list and the problem without the context of the work. The help of the group says that each command has a help of its own.
 
+The help of `raise` also says that a web page the user needs for the answer is written as its full address. The address stands in the prose, where the name of the page would stand, and a question has no part of its own for a link. So whatever shows a question can turn the address into a link, and a terminal shows an address that can be opened. A header and a label hold no address, because a header stands on one line of a list and an answer names an option by its label. The commands refuse no address there, since the help is a matter of how a question reads.
+
 ## Steps
 
 - [x] Build the two stores and the five commands, with the usage text of the binary and tests for every refusal.
