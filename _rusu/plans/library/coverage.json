@@ -1,8 +1,9 @@
 {
   "prompts.md": {
-    "library/prompts/cleanup.md": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5",
-    "library/prompts/present-questions.md": "0866ba321805baea890899ee07d1a39e5f760f9c7215116dc0ccc879490c69b5",
-    "library/prompts/present-to-me.md": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333"
+    "library/prompts/clarify.md": "05819b8cc0ea98bdb09ddecb95da37edbd007c11eca49fbf84ebd915d3d6913a",
+    "library/prompts/cleanup.md": "05819b8cc0ea98bdb09ddecb95da37edbd007c11eca49fbf84ebd915d3d6913a",
+    "library/prompts/present-questions.md": "05819b8cc0ea98bdb09ddecb95da37edbd007c11eca49fbf84ebd915d3d6913a",
+    "library/prompts/present-to-me.md": "05819b8cc0ea98bdb09ddecb95da37edbd007c11eca49fbf84ebd915d3d6913a"
   },
   "reach.md": {
     "cli/src/library.rs": "961a1728fb88fcfada70c7c4ab974ea56efe1781aed960b9eb4477d7ed779333",
