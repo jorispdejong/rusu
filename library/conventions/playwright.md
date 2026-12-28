@@ -1,14 +1,13 @@
 # Driving a web app with Playwright
 
-Unit tests and database read-backs cannot observe runtime behavior. Async fetches, render loops, navigation and what actually paints are visible only in a running browser. A headless browser observes them. This manual is the generic recipe: start the app, sign in past the auth wall, and drive any authenticated surface. Driving notes that belong to one feature live with that feature's plan.
+Unit tests and database read-backs cannot observe runtime behavior. Async fetches, render loops, navigation and what actually paints are visible only in a running browser. A headless browser observes them. This manual is the generic recipe: start the app, drive a surface and observe it. An app with a sign-in and an app that saves data each have a section of their own below. Driving notes that belong to one feature live with that feature's plan.
 
-The project's own values live in the [project manual](../PROJECT.md): the dev server commands, the sign-in route and the git-ignored prefixes for throwaway files.
+The project's own values live in the [project manual](../PROJECT.md): the dev server commands and the git-ignored prefixes for throwaway files.
 
 ## What is already in place
 
-- Playwright is a dev dependency of the web app. You do not install the package.
+- Playwright is a dependency of the project. You do not install the package.
 - The browser binary lives in a shared per-machine cache, not in `node_modules`. Confirm a `chromium-*` folder is present in that cache. If it is absent, install it once with `playwright install chromium` through the project's package runner.
-- The test account is the user's own. The [user instructions](../USER.md) say which account it is, and name the file and the variables that hold its login. Git ignores that file, and it is an env file unless they name another. Never inline credentials. Credentials are never written into an instruction, a plan or a script.
 
 ## Start the app on ports you choose
 
@@ -22,7 +21,7 @@ If the dev server writes a build directory, give the run its own directory so it
 
 A surface that calls a backend needs that backend running on the paired port, or its requests fail. Start every service the surface uses.
 
-A redirect, callback or CORS rule registered with an outside provider against a fixed origin works only on that origin. A flow that depends on one runs on that origin. The password sign-in form follows the chosen port, and it is the sign-in the driver uses.
+A redirect, callback or CORS rule registered with an outside provider against a fixed origin works only on that origin. A flow that depends on one runs on that origin.
 
 For a sandboxed agent, binding a port, reaching localhost and launching Chromium all need the sandbox disabled. A `curl` from inside the sandbox returns `000` even when the server is up. Run the server starts, the health checks and the driver with the sandbox off.
 
@@ -32,13 +31,13 @@ A dev server takes several seconds to bind. A health check before then returns `
 
 ```bash
 for i in $(seq 1 12); do
-  code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/sign-in)
+  code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:$APP_PORT/")
   [ "$code" = "200" ] && { echo "app ready"; break; }
   sleep 10
 done
 ```
 
-Ready means the sign-in page returns `200`, an authenticated route returns the auth redirect, and every backend's health route returns `200`. The log files show the real cause when a check stays at `000`.
+Ready means a page of the app returns `200`, and so does the health route of every backend it calls. The log files show the real cause when a check stays at `000`.
 
 The servers you started are the only ones you drive and the only ones you stop. Stop them by pid when the run ends. A server you did not start is someone else's. Leave it running.
 
@@ -46,12 +45,10 @@ The servers you started are the only ones you drive and the only ones you stop. 
 
 - Write the driver as an `.mjs` file so Node runs it directly, with no build step.
 - The driver reads the app's port from an environment variable and refuses to run without it. No default can then point it at a server the run did not start.
-- Run it with `node --env-file=<env file> <driver>.mjs`. On Windows, Playwright must run under Node, not Bun. Bun's Node compatibility layer hangs the launch handshake.
+- Run it with `node <driver>.mjs`, and with `--env-file=<env file>` when it reads values from one. On Windows, Playwright must run under Node, not Bun. Bun's Node compatibility layer hangs the launch handshake.
 - Name drivers and screenshot folders with the project's git-ignored prefixes, so they never commit. They are throwaway. Delete the driver, its screenshots and any temporary log line you added to source when the verification is done.
 
-## Authenticating
-
-Authenticated routes are often gated by middleware that redirects an unauthenticated request to the sign-in page before the page renders. When the session lives in server-set cookies rather than local storage, the browser must hold a real signed-in session. The robust way is to drive the real sign-in form. It produces correct cookies with no hand-crafting:
+## A first driver
 
 ```js
 import { chromium } from "@playwright/test";
@@ -60,26 +57,63 @@ const BASE = `http://localhost:${process.env.APP_PORT}`;
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
 
+await page.goto(BASE, { waitUntil: "domcontentloaded" });
+```
+
+## Observing and asserting
+
+- Wait on what the surface actually renders, not on timeouts: `page.getByText("...").waitFor()`, `page.waitForSelector("...")`, `page.waitForURL(...)`.
+- A first screenshot can catch a surface mid-load while an async read is still resolving. If an assertion on loaded content is flaky, wait for a concrete loaded marker, such as a real row or a resolved label, before the screenshot. Do not use a fixed delay.
+- Capture console errors and failed requests. They catch runtime problems the DOM hides. A render loop prints an error there, and a broken read shows a failed request.
+
+```js
+page.on("console", (m) => {
+    if (m.type() === "error") console.log("[browser:error]", m.text());
+});
+page.on("requestfailed", (r) => console.log("REQFAIL", r.url(), r.failure()?.errorText));
+```
+
+Not every `net::ERR_ABORTED` is a bug. Prefetches and polling queries abort on navigation and teardown. Judge by whether the surface actually works, not by the presence of aborts.
+
+- Take a screenshot with `page.screenshot({ path: "<screenshot folder>/NN-step.png", fullPage: true })` and read the image back. Confirm the layout, the copy and the state look right, not only that selectors matched.
+
+## Instrumentation that lies
+
+When you add temporary log lines to source to trace a bug, log the value at the moment it is consumed, not after. A value passed into a function and then reassigned on the next line looks correct when logged after the reassignment. The stale value that was passed in is the bug, and the log hides it.
+
+- Log the arguments at the call site, not the object afterwards.
+- State can be correct in several places and wrong in one more. Print every structure that carries the value, not only the one you suspect.
+- Mark every added log line with one searchable marker. Search for it and remove every one before committing, including any inspection hook added to the global object.
+
+## An app with a sign-in
+
+The test account is the user's own. The [user instructions](../USER.md) say which account it is, and name the file and the variables that hold its login. Git ignores that file. Credentials are never written into an instruction, a plan or a script.
+
+Authenticated routes are often gated by middleware that redirects an unauthenticated request to the sign-in page before the page renders. When the session lives in server-set cookies rather than local storage, the browser must hold a real signed-in session. The robust way is to drive the real sign-in form. It produces correct cookies with no hand-crafting:
+
+```js
 await page.goto(`${BASE}/sign-in`, { waitUntil: "networkidle" });
 await page.fill("#email", process.env.TEST_USER_EMAIL);
 await page.fill("#password", process.env.TEST_USER_PASSWORD);
 await Promise.all([page.waitForURL((u) => !u.pathname.startsWith("/sign-in"), { timeout: 30000 }), page.click('button[type="submit"]')]);
 ```
 
-Read the field selectors from the project's sign-in form. The user instructions name which test account to sign in as. Before a driver sends a live request that acts on the account, read the signed-in identity from the browser context and assert it is the expected test account.
+Read the route and the field selectors from the project's sign-in form. Before a driver sends a live request that acts on the account, read the signed-in identity from the browser context and assert it is the expected test account.
 
-## Make your own fixture instead of borrowing one
+## An app that saves data
+
+### Make your own fixture instead of borrowing one
 
 Driving against whatever data happens to exist is the most common way a run produces a confident but meaningless result. It fails in two ways:
 
 - The state you need may already be gone. A bug that only reproduces on an empty record cannot be reproduced on a record you already wrote into. Re-running the same driver against the same fixture silently exercises a different code path, such as an update instead of an insert, and reports success.
 - The data you land on may not contain what you need at all.
 
-So create a disposable fixture per run with a privileged admin client, and delete it afterwards. A small helper script is easier than doing this through the UI. See [TypeScript test scripts](typescript-test-scripts.md). Pass the fixture's name into the driver, not its id, and have the driver click by name.
+So create a disposable fixture per run and delete it afterwards. A small helper script with privileged access to the data is easier than doing this through the UI. Pass the fixture's name into the driver, not its id, and have the driver click by name.
 
-Deletes need the privileged client. When row-level access rules grant no delete, an authenticated delete can return no error and remove nothing. Cleanup then silently does nothing and the next run inherits dirty state. Always clean up with the admin client, and verify the delete actually happened rather than trusting a success log.
+A delete can return no error and remove nothing, such as when the access rules of the database hide the row from the one who deletes. The next run then inherits dirty state. Read the data back after a delete rather than trusting a success log.
 
-## Finding what to drive
+### Finding what to drive
 
 Do not hardcode ids. Ids are not stable. They change when the development database is reseeded, and a fixture created per run has a fresh id anyway. Navigate by intent:
 
@@ -93,24 +127,7 @@ await page.waitForURL((u) => u.pathname.startsWith("/example-list/"), { timeout:
 const itemId = new URL(page.url()).pathname.split("/").pop();
 ```
 
-## Observing and asserting
-
-- Wait on what the surface actually renders, not on timeouts: `page.getByText("...").waitFor()`, `page.waitForSelector("...")`, `page.waitForURL(...)`.
-- A first screenshot can catch a surface mid-load while an async read is still resolving. If an assertion on loaded content is flaky, wait for a concrete loaded marker, such as a real row or a resolved label, before the screenshot. Do not use a fixed delay.
-- Capture console errors and failed requests. They catch runtime problems the DOM hides. A React render loop prints `Maximum update depth exceeded`. A broken read shows a failed request.
-
-```js
-page.on("console", (m) => {
-    if (m.type() === "error") console.log("[browser:error]", m.text());
-});
-page.on("requestfailed", (r) => console.log("REQFAIL", r.url(), r.failure()?.errorText));
-```
-
-Not every `net::ERR_ABORTED` is a bug. Prefetches and polling queries abort on navigation and teardown. Judge by whether the surface actually works, not by the presence of aborts.
-
-- Take a screenshot with `page.screenshot({ path: "<screenshot folder>/NN-step.png", fullPage: true })` and read the image back. Confirm the layout, the copy and the state look right, not only that selectors matched.
-
-## Verifying writes: watch the requests, not only the DOM
+### Verifying writes: watch the requests, not only the DOM
 
 For any surface that persists data, the DOM is not evidence that a write succeeded. A local-first surface renders the user's input immediately and only fails later, in a background request. A screenshot can look perfect while nothing has been saved. Assert on the request and response pairs:
 
@@ -139,17 +156,9 @@ What this catches that nothing else does:
 - The absence of an expected request. No new request is itself the symptom of a client-side guard silently refusing to send. Count the calls you expected.
 - The actual payload. Logging the request body turns "saving is broken" into the exact wrong value that was sent.
 
-Finally, read the persisted rows back from the database with a privileged script. Rendering correctly and persisting correctly are different claims.
+Finally, read the persisted rows back from where they are stored. Rendering correctly and persisting correctly are different claims.
 
-## Instrumentation that lies
-
-When you add temporary log lines to source to trace a bug, log the value at the moment it is consumed, not after. A value passed into a function and then reassigned on the next line looks correct when logged after the reassignment. The stale value that was passed in is the bug, and the log hides it.
-
-- Log the arguments at the call site, not the object afterwards.
-- State can be correct in several places and wrong in one more. Print every structure that carries the value, not only the one you suspect.
-- Mark every added log line with one searchable marker. Search for it and remove every one before committing, including any inspection hook added to the global object.
-
-## Test at the interleaving, not the happy path
+### Test at the interleaving, not the happy path
 
 Bugs in async persistence live in the timing between operations. Drive phases that deliberately vary it rather than one clean pass:
 

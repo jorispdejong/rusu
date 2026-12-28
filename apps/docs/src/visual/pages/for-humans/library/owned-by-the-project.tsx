@@ -17,7 +17,7 @@ import { Added } from '@/visual/pages/for-humans/added';
 import { templateFile } from './library-picture';
 import { OWNED_SCENES, type OwnedScene, routeOf, sheetBox } from './owned-scene';
 import { ALL_STEPS, CHANGE_STEP, FITTED_LINE, LABEL, OWN_LINES, STEPS, SUMMARY, TEMPLATE_LINES } from './owned-story';
-import { TAKEN } from './scene';
+import { OWNED } from './scene';
 
 const AGENT = 'e41b';
 const AT_SHEET = 0;
@@ -33,7 +33,7 @@ const drawingOf = (scene: OwnedScene) => {
   const fitted = lineBoxes(scene.own, OWN_LINES)[FITTED_LINE]!;
   const templateBox = sheetBox(scene.template, TEMPLATE_LINES);
   const ownBox = sheetBox(scene.own, OWN_LINES);
-  const name = templateFile(TAKEN);
+  const name = templateFile(OWNED);
 
   return (
     <>

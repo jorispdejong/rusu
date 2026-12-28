@@ -1,58 +1,52 @@
 # TypeScript Test Scripts
 
-Test scripts are throwaway scripts that exercise implementation code against real dependencies and real inputs. They are not unit tests, not mocked flows, and not permanent fixtures. The goal is quick iteration and manual verification: write a script, run it, observe the output, rewrite, repeat. Committed tests follow [typescript-unit-tests.md](typescript-unit-tests.md).
+Test scripts are throwaway scripts that exercise implementation code against real dependencies and real inputs. They are not unit tests, not mocked flows, and not permanent fixtures. The goal is quick iteration and manual verification: write a script, run it, observe the output, rewrite, repeat.
 
-Test scripts let an agent research and verify behavior that isolated unit tests cannot show. Use them to inspect real database rows and external-service payloads, learn how a backend API behaves, watch a streaming parser handle real chunk boundaries, measure performance over repeated runs, feed weird or unexpected input through the implementation, and deliberately look for ways to break it. They are the right tool when the question is about the real system's behavior rather than one function's mocked contract.
+Test scripts let an agent research and verify behavior that isolated unit tests cannot show. Use them to inspect real data and external-service payloads, learn how an API behaves, watch a streaming parser handle real chunk boundaries, measure performance over repeated runs, feed weird or unexpected input through the implementation, and deliberately look for ways to break it. They are the right tool when the question is about the real system's behavior rather than one function's mocked contract.
 
-Scripts run on a TypeScript runtime that executes `.ts` files directly, resolves the project's path aliases and package imports, and loads the root's `.env`. A script then imports and runs the exact same modules production does, with no build step and no scaffolding. The project manual names the runtime and its commands: [PROJECT.md](../PROJECT.md).
+Scripts run on a TypeScript runtime that executes `.ts` files directly, resolves the project's path aliases and package imports, and loads the env file of the root when there is one. A script then imports and runs the exact same modules production does, with no build step and no scaffolding. The project manual names the runtime and its commands: [PROJECT.md](../PROJECT.md).
 
 ## Location and naming
 
-A test script lives at the **root that owns the code it exercises**. That root is where the package imports resolve, where the `tsconfig.json` path alias is defined, and where the `.env` is loaded. The same invocation then works on every operating system.
+A test script lives at the **root that owns the code it exercises**. That root is where the package imports resolve, where the `tsconfig.json` path alias is defined, and where the env file is loaded. The same invocation then works on every operating system.
 
-- **The application root is the default home.** Almost all test scripts go there.
-- **A workspace package's script lives in that package's root** when it exercises code that lives there directly. The same rules apply. That root's `tsconfig.json` defines its own path alias.
+In a workspace with several packages, that is the root of the package that holds the code.
 
-Name scripts `test_*.ts` and JSON caches `tmp_*.json`. Both patterns are git-ignored at the root, and the unit-test runner only picks up files under `tests/`. A root-level `test_*.ts` is never committed and never run as a unit test by accident. Write one script at a time. Do not create several unless a specific file should be kept for later use.
+Name scripts `test_*.ts` and JSON caches `tmp_*.json`. Both patterns are git-ignored at the root, so neither is ever committed. Write one script at a time. Do not create several unless a specific file should be kept for later use.
 
 If a root does not yet ignore `test_*.ts` and `tmp_*.json`, add those two patterns to its `.gitignore`, or delete the script before you finish.
 
 ## Running
 
-Run the script **from the root it lives in**, with the runtime command from the project manual. Running from that root is what makes imports, the path alias, and `.env` all resolve.
+Run the script **from the root it lives in**, with the runtime command from the project manual. Running from that root is what makes imports, the path alias, and the env file all resolve.
 
 Write the script with the editor, **not** a shell heredoc. TypeScript's `!` (non-null assertion) and other shell metacharacters get mangled inside a heredoc.
 
 Imports use the same package paths as production code:
 
 ```ts
-import { formatYear } from "@workspace/formatting/years";
-
 import { createNdjsonParser } from "@/streaming/ndjson-parser";
 import { matchNames } from "@/settings/name-matching";
 ```
 
 ## Environment variables
 
-There is no central config module to import. Production code reads `process.env.X` directly, and so does a script.
+A script reads its configuration the way production code does, so it runs against the same settings.
 
-- **The root's `.env` is loaded.** The runtime reads it before running, so the database URL, service keys, API URL and the rest are populated with no setup. A script reads them exactly as production code does.
-- **A different env file:** pass it explicitly with the runtime's env-file flag.
-- **A workspace package root usually has no `.env`.** Pure-logic code there needs none. If such a script does need env, load the file you want explicitly.
-
-The test user to run against is the user's own. The [user instructions](../USER.md) say which one it is, and name the file and the variables that hold its login. How a script authenticates as a test user is in the project manual.
+- **A different env file** is passed explicitly with the runtime's env-file flag.
+- **A script that signs in as a user** uses the test account of the user. The [user instructions](../USER.md) say which one it is, and name the file and the variables that hold its login.
 
 ## What a script can and cannot reach
 
 Scripts exercise **request-independent** code, which runs the same regardless of any HTTP request:
 
 - **Pure logic and utils.** Matching, parsing, branching, a streaming parser, payload builders.
-- **A database admin client.** A client that connects with the service credential from `.env` hits the real database. This is the script-friendly database entry point.
-- **The backend API.** `fetch` the running API the same way production code does, reading the API URL from the environment. This needs an **API you started yourself**, on a port you chose and confirmed empty, with the API URL set on the script's command line (a shell variable takes precedence over `.env`), stopped again when the script is done. [playwright.md](playwright.md) states why a listener on the default port is never taken to be yours. It also needs a **valid auth token**.
+- **An outside system,** such as a database or an API, through a client that takes its credential from the environment.
+- **A server of the project,** called over HTTP. Start it yourself, on a port you chose and confirmed empty, and pass its address on the script's command line. A listener that was already there can belong to another project. Stop the server when the script is done.
 
-What a script **cannot** reach is code that depends on a live request context: anything reading per-request headers, cookies, or the session. To exercise the database from a script, use the admin client, not the request-scoped client. To reproduce request-scoped behavior, drive it through the running app over HTTP instead.
+What a script **cannot** reach is code that depends on a live request context: anything reading per-request headers, cookies, or the session. To reproduce request-scoped behavior, drive it through the running app over HTTP instead.
 
-A query against a nonexistent column can return no data and no error rather than throwing. Always log and check the error. Do not assume an empty result means "no rows" without checking the error first.
+Some clients return an error in the result and do not throw. Always log and check the error. Do not assume an empty result means "no rows" without checking the error first.
 
 ## Conventions
 
@@ -71,41 +65,28 @@ These scripts are for debugging, verification, and exploration only. Normal prod
 
 When tracing execution through app or package modules, add `console.log()` calls directly inside those modules to observe intermediate state. This is a normal part of the test-script flow. Once the investigation is done, **delete every added `console.log` statement from the source modules** before considering the session complete.
 
-## Avoiding repeated heavy database calls
+## Avoiding repeated heavy reads
 
-Initial heavy reads from the database, or other slow or stateful operations, can be cached to a local JSON file so later runs skip them. No helper or dependency is needed:
+A slow or stateful read, such as one from a database or an outside service, can be cached to a local JSON file so later runs skip it. No helper or dependency is needed:
 
 ```ts
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 
-import { createAdminClient } from "@/database/admin-client";
+import { fetchProjects } from "@/projects/fetch-projects";
 
 const CACHE = "tmp_projects.json";
 
 async function load() {
     if (existsSync(CACHE)) return JSON.parse(await readFile(CACHE, "utf8"));
 
-    const db = await createAdminClient();
-    const { data } = await db.from("projects").select("id, name").limit(50);
-    await writeFile(CACHE, JSON.stringify(data, null, 2));
-    return data;
+    const projects = await fetchProjects();
+    await writeFile(CACHE, JSON.stringify(projects, null, 2));
+    return projects;
 }
 
 const projects = await load();
 console.log(projects);
 ```
 
-The typical flow:
-
-1. Write a script that hits the database and stores the results in a `tmp_*.json` file.
-2. Run it once to populate the cache.
-3. Iterate on the logic. Later runs read from `tmp_*.json` and skip the fetch.
-
-Cache files named `tmp_*.json` are git-ignored at the root and are never committed.
-
-## Browser-driven verification
-
-Some UI behavior cannot be confirmed by a fetch-based script, such as real client state across a real navigation. Drive the app with Playwright against a server you started on a port you chose, per [playwright.md](playwright.md), instead of guessing from a read-through of the code. Delete the script and any screenshots when done. Nothing here is committed, as with any other test script.
-
-A dev server that fails to bind its listen port, or a headless browser that fails at launch with a permission error, can be hitting a sandbox restriction rather than a bug in the command. Rerun with the sandbox disabled rather than debugging the command itself.
+The first run fills the cache. Later runs read from it, so the logic is iterated on without fetching again.

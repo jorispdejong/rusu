@@ -17,6 +17,8 @@ The steps themselves belong to the agent manual, which [manuals.md](manuals.md) 
 
 Intake states the problem and stops. It proposes no approach unless the user asks for one.
 
+An idea is a request that only asks whether a thing is worth doing. It is placed and framed like any other, with its plan stating the idea as a question, and the research lives in that plan. Whether it is pursued is a question to the user, and nothing is built before the answer. An idea that is turned down is removed from the tree, and only a reason the next agent would trip over stays, in the `MEMORY.md` of the parent. This holds for an idea from any source, an issue tracker included.
+
 An obvious place is taken and reported. An ambiguous place among known candidates is a question about the likeliest one. A request with no place at all is a question without a path, because no plan exists to hold it.
 
 ### Close-out

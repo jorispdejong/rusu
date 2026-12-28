@@ -29,15 +29,15 @@ import {
 import { LIBRARY_SCENES, type LibraryScene, TAKEN_STACK } from './scene';
 
 const LABEL =
-  'Taking a template. Agent a7f2 is about to write React in the website of the project, and no convention of the project names React. It runs rusu library list, which reads the index of the library and no template. The index says typescript-react fits, and that it adds to two more templates, typescript-best-practices and typescript-unit-tests. The agent asks the user whether to take the three, and the user answers yes. It runs rusu library show, which brings each template into the conventions of the project, at the version of Rusu the project holds. Each gets a line in PROJECT.md, and from then on the text is the project’s own.';
+  'Taking a template. Agent a7f2 is about to write Next.js in the website of the project, and no convention of the project names Next.js. It runs rusu library list, which reads the index of the library and no template. The index says typescript-nextjs fits, and that it adds to two more templates, typescript-react and typescript-best-practices. The agent asks the user whether to take the three, and the user answers yes. It runs rusu library show, which brings each template into the conventions of the project, at the version of Rusu the project holds. Each gets a line in PROJECT.md, and from then on the text is the project’s own.';
 
 const SUMMARY =
   'an agent lists the library, asks the user, and writes the templates it takes into the conventions of the project';
 
 const STEPS: FigureStep[] = [
-  { agent: 'a7f2', text: 'is about to write React in website/, and no convention names it' },
+  { agent: 'a7f2', text: 'is about to write Next.js in website/, and no convention names it' },
   { agent: 'a7f2', text: 'runs rusu library list, which reads the index and no template' },
-  { text: 'the index says typescript-react fits, and that it adds to two more templates' },
+  { text: 'the index says typescript-nextjs fits, and that it adds to two more templates' },
   { agent: 'a7f2', text: 'asks the user whether to take the three, and the user answers yes' },
   { agent: 'a7f2', text: 'runs rusu library show, and each template comes in at the version the project holds' },
   { agent: 'a7f2', text: 'gives each a line in PROJECT.md, and the text is the project’s own' },

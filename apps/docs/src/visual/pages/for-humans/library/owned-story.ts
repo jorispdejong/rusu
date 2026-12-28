@@ -2,7 +2,7 @@ import type { SheetLine } from '@/figure/drawings/sheet';
 import type { FigureStep } from '@/figure/frame/step-rail';
 
 export const LABEL =
-  'Owned by the project. typescript-react.md stands in the Rusu library and in the conventions of the project, with the same text. Agent e41b fits a rule of the project’s copy to this project: class names go through cn() in lib/ui. Later the template in the library changes, in a newer version of Rusu: no useMemo and no useCallback. The project keeps no record of the template, so the change never reaches it. The project keeps its own text.';
+  'Owned by the project. typescript-react.md stands in the Rusu library and in the conventions of the project, with the same text. Agent e41b fits a rule of the project’s copy to this project: class names use cn() in lib/ui. Later the template in the library changes, in a newer version of Rusu: no useMemo and no useCallback. The project keeps no record of the template, so the change never reaches it. The project keeps its own text.';
 
 export const SUMMARY =
   'a template that is taken is the project’s own text, and a later change to the template never reaches it';
@@ -20,11 +20,11 @@ const FIT_STEP = 2;
 export const CHANGE_STEP = 3;
 export const ALL_STEPS = [SAME_STEP, FIT_STEP, CHANGE_STEP];
 
-const STATE_RULE = 'Shared state lives in Zustand stores.';
+const STATE_RULE = 'Local UI state lives in useState.';
 const HOOK_RULE = 'No useMemo.';
 const HOOK_RULE_LATER = 'No useMemo and no useCallback.';
-const CLASS_RULE = 'Class names go through cn().';
-const CLASS_RULE_HERE = 'Class names go through cn() in lib/ui.';
+const CLASS_RULE = 'Class names use one helper.';
+const CLASS_RULE_HERE = 'Class names use cn() in lib/ui.';
 export const FITTED_LINE = 2;
 
 export const OWN_LINES: SheetLine[] = [

@@ -6,14 +6,19 @@ when = "The project keeps committed pytest unit tests."
 
 [conventions.python-test-scripts]
 when = "The project checks Python code against real dependencies with throwaway scripts."
+needs = ["python-best-practices"]
+
+[conventions.python-service]
+when = "The project has Python code that runs as a service, such as a backend, a worker or an agent."
+needs = ["python-best-practices"]
 
 [conventions.python-fastapi]
 when = "The project has a backend service built on FastAPI."
-needs = ["python-best-practices"]
+needs = ["python-best-practices", "python-service"]
 
 [conventions.python-langgraph]
 when = "The project has agent code built on LangGraph."
-needs = ["python-best-practices"]
+needs = ["python-best-practices", "python-service"]
 
 [conventions.typescript-best-practices]
 when = "The project holds TypeScript code."
@@ -25,15 +30,34 @@ when = "The project keeps committed unit tests for TypeScript."
 when = "The project checks TypeScript code against real dependencies with throwaway scripts."
 
 [conventions.typescript-react]
-when = "The project uses React, Next.js or Zustand."
-needs = ["typescript-best-practices", "typescript-unit-tests"]
+when = "The project uses React with TypeScript."
+needs = ["typescript-best-practices"]
+
+[conventions.typescript-nextjs]
+when = "The project has an app built on Next.js."
+needs = ["typescript-react", "typescript-best-practices"]
+
+[conventions.typescript-zustand]
+when = "The project keeps state of a React app in Zustand stores."
+needs = ["typescript-react", "typescript-best-practices"]
+
+[conventions.typescript-react-testing-library]
+when = "The project tests React hooks or components with React Testing Library."
+needs = ["typescript-react", "typescript-best-practices", "typescript-unit-tests"]
+
+[conventions.typescript-jest]
+when = "The project runs its TypeScript unit tests with jest."
+needs = ["typescript-unit-tests"]
 
 [conventions.supabase]
 when = "The database, the auth or the row-level security of the project runs on Supabase."
-needs = ["python-best-practices"]
+
+[conventions.typescript-supabase]
+when = "The project reaches Supabase from TypeScript code."
+needs = ["supabase", "typescript-best-practices"]
 
 [conventions.langsmith]
-when = "The project traces its agent runs to LangSmith."
+when = "The project traces its agent runs to LangSmith, and can query them with a Python script."
 
 [conventions.playwright]
 when = "The project uses Playwright to verify UI behavior in a real browser."

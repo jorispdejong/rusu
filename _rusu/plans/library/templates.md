@@ -10,7 +10,7 @@ How a convention lives in a project belongs to [engine/project-instructions/conv
 
 The templates are the files of `library/conventions/`. They cover Python and TypeScript with their unit tests and test scripts, and a handful of frameworks and tools.
 
-Once a template is written into a project, the library plays no further part. So a template carries no version and depends on little else. A link from a template to the project manual, to the user instructions or to another template is written for the conventions folder of a project, with the first two one folder up.
+Once a template is written into a project, the library plays no further part. So a template carries no version and depends on little else. A link from a template to the project manual, to the user instructions or to another template is written for the conventions folder of a project, with the first two one folder up. A template links to another template only when its `needs` in the index names that one, so a project that takes it never holds a link to a missing file. The `needs` names every template it builds on, also those that a needed template needs in turn. Nothing checks this by itself, so whoever changes a template or its `needs` checks it by hand.
 
 The list is grouped only when a clear grouping shows itself.
 
@@ -18,6 +18,10 @@ A template holds only what is true of any project that uses its language, framew
 
 - A template holds only the convention, as the agent that follows it in a project reads it. When a project takes a template is stated in the index, which belongs to [reach.md](reach.md).
 - A language has a template for its best practices, one for its unit tests and one for its test scripts. A framework template adds to its language template and does not repeat it. It names the templates it adds to at its top.
+- Python code that runs as a service has a template of its own, `python-service`, for logging, async code, cancellation, retries and queries. A Python project without a service needs none of these, and `python-fastapi` and `python-langgraph` both build on them.
+- A rule that holds only where two parts of the stack meet has a template that needs both, such as `typescript-supabase`.
+- A rule that holds only for a product with a certain feature, such as a sign-in or saved data, stands in a section that opens on that feature. `playwright` has such sections. A feature is no part of the stack, so no template exists for it to move to.
+- The general testing templates name no test runner. `typescript-jest` holds what is particular to jest.
 - A template names no command of a project. Where it needs one, it links to the project manual.
 - A template names no value of a user, such as a test account or a key. Where it needs one, it links to the user instructions, as [engine/user-instructions/user-md.md](../engine/user-instructions/user-md.md) holds.
 - A framework template prescribes no folder layout, because the code tree follows the plan tree. It states its separation rules without folder names.
@@ -50,12 +54,14 @@ Under the last two answers, the choices a developer always makes live in the tem
 
 Such a tool has rules an agent cannot read from the code, such as where a design is drawn. The library covers the issue tracker in general, Linear, LangSmith and Supabase. Which further tools get a template waits for q-b681. The general rule that a screen is designed before it is built belongs to [design-step.md](design-step.md), and a template for a design tool adds to whatever form that rule gets.
 
+How an idea is weighed is true of a request from any source, so it belongs to the intake manual of the engine, which [entering-and-leaving.md](../engine/recursive-planning/entering-and-leaving.md) holds. `issues` links to it and holds only what happens to the issue.
+
 An issue names its plan, and a plan names no issue, because an issue changes without a commit and nothing flags a plan that names it.
 
 ## Steps
 
-- [ ] The rules of one project and of another part of the stack leave the templates or move to the template of their part. The index follows, and so do the docs figures that draw the name of a template that changes.
-- [ ] How an idea is weighed moves from `issues` to the intake manual of the engine, which [entering-and-leaving.md](../engine/recursive-planning/entering-and-leaving.md) holds. It is true of a request from any source, and everyone who picks up an issue reads that manual first. `issues` keeps what happens to the issue.
+- [x] The templates, free of the rules of one project and of another part of the stack, with the index and the docs figures that draw them
+- [x] The line between `issues` and the intake manual
 - [!] The matters of choice in the templates, awaiting answer to q-2adf
 - [!] Templates for further tools outside the repository, awaiting answer to q-b681
 - [!] Whether the status Ready of `issues` and `linear` splits in two, awaiting answer to q-de75
@@ -66,4 +72,4 @@ No open threads yet.
 
 ## Supporting docs
 
-- Before rewriting a template, read [rules-in-the-templates.md](_docs/rules-in-the-templates.md), which names the rules of each kind per template.
+- Before rewriting a template, read [rules-in-the-templates.md](_docs/rules-in-the-templates.md), which names the matters of choice and what each kind of rule looks like.

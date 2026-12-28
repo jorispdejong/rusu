@@ -7,7 +7,7 @@ import type { Row } from '@/visual/pages/for-humans/parts';
 export const TEMPLATES = [
   'typescript-best-practices',
   'supabase',
-  'typescript-unit-tests',
+  'typescript-nextjs',
   'playwright',
   'python-best-practices',
   'langsmith',
@@ -21,9 +21,9 @@ export const PROMPTS = ['cleanup', 'present-to-me'] as const;
 
 type Prompt = (typeof PROMPTS)[number];
 
-export const TAKEN: Template = 'typescript-react';
+export const TAKEN_STACK: Template[] = ['typescript-nextjs', 'typescript-react', 'typescript-best-practices'];
 
-export const TAKEN_STACK: Template[] = [TAKEN, 'typescript-unit-tests', 'typescript-best-practices'];
+export const OWNED: Template = 'typescript-react';
 
 export type LibraryScene = {
   width: number;
@@ -74,8 +74,8 @@ const WIDE: LibraryScene = {
     chips: {
       'typescript-best-practices': { x: 576, y: 144 },
       supabase: { x: 813, y: 144 },
-      'typescript-unit-tests': { x: 576, y: 184 },
-      playwright: { x: 780, y: 184 },
+      'typescript-nextjs': { x: 576, y: 184 },
+      playwright: { x: 748, y: 184 },
       'python-best-practices': { x: 576, y: 224 },
       langsmith: { x: 780, y: 224 },
       'typescript-react': { x: 576, y: 264 },
@@ -132,8 +132,8 @@ const TALL: LibraryScene = {
     outline: { x: 14, y: 630, width: 332, height: 208 },
     chips: {
       'typescript-best-practices': { x: 26, y: 650 },
-      supabase: { x: 230, y: 686 },
-      'typescript-unit-tests': { x: 26, y: 686 },
+      supabase: { x: 198, y: 686 },
+      'typescript-nextjs': { x: 26, y: 686 },
       playwright: { x: 26, y: 794 },
       'python-best-practices': { x: 26, y: 722 },
       langsmith: { x: 230, y: 722 },

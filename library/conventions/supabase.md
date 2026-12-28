@@ -1,30 +1,15 @@
 # Supabase Best Practices
 
-This manual covers projects whose database, auth, and row-level security run on Supabase. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md).
-It is the working guide for schema, RLS, migrations, generated types, and the boundaries through which app and API code reach the database. The project's actual commands live in [PROJECT.md](../PROJECT.md).
+This manual covers projects whose database, auth, and row-level security run on Supabase. It is the working guide for schema, RLS, migrations, and the boundaries through which code reaches the database. The project's actual commands live in [PROJECT.md](../PROJECT.md).
 
 ## Access Layers
 
-App code imports its Supabase helpers from one app-side Supabase folder. The browser and server bases share one `QueryResult<T>` contract. A successful result has `data` and `error: null`. A failed result has `data: null` and a normalized error.
+Two kinds of client reach the database, and they are kept apart.
 
-Browser query wrappers rely on the current Supabase session and RLS for tenant isolation. A wrapper uses the authenticated executor when the query needs the current user's id. It uses the unauthenticated executor only when the client session and RLS are enough.
+- **A client that acts for a user** relies on the session of that user and on RLS for tenant isolation. Every query from a browser or another app on the user's device goes through one.
+- **A service-role client** bypasses RLS. It exists only on a server, and is created in one module. The code that calls it has already authenticated and scoped the request. A script that runs outside any request has no session, so it uses this client too.
 
-Server query wrappers may use the service-role admin client only inside server-only route or action code that has already authenticated and scoped the request. Service-role access stays out of browser code. Admin wrappers are not responsible for request authentication.
-
-The API backend creates its service-role client in one client module. Shared helpers, such as async client creation, chunked batch insertion, generated-id RPC calls, and database error mapping, live in the API-side Supabase base. Domain query modules may depend on those helpers. The behavioral contract of a query module belongs to the plan for the domain operation it exposes.
-
-## Type Model
-
-The generated database types file is the source of truth for the current database shape. It is generated from Supabase.
-
-- App code imports narrow row and payload aliases from the per-concern alias files when an alias exists.
-- An alias is derived from `Database` or is a `Pick` of it. An alias file never describes the schema independently.
-- The alias files have no barrel. A caller imports from the concern file directly.
-- A generated table `Row` lists the table's computed fields under its `ComputedFields` key. Computed fields are the functions that take the row as their argument. `select("*")` never returns them. A query gets one only by naming it.
-- A row alias for a table with computed fields is therefore the `Row` without its computed fields, built with one shared helper type. A query that names a computed field types that field on its own result.
-- A generated JSON column is typed `NonNullable<Json>` when the column is `not null`, and `Json | null` otherwise. A value cast for a write into a `not null` JSON column is cast to `NonNullable<Json>`.
-- Code uses the full generated types directly when it constructs a typed Supabase client, or when a low-level helper must work against the whole generated schema.
-- After a schema change is applied to the database, the database types are regenerated before any alias or query wrapper is updated.
+Queries go through one access layer, and database errors are mapped there into errors the caller understands. The behavioral contract of a query belongs to the plan for the operation it serves.
 
 ## Schema Model
 
@@ -41,7 +26,7 @@ Soft deletion is table-specific. A table gets soft-delete columns or views only 
 
 Every table visible to authenticated users has RLS enabled in the migration that creates or exposes it. A policy either compares the row's `user_id` to `auth.uid()`, or traces ownership through the parent table with an `exists` subquery. Child data usually authorizes through the `user_id` of the parent row that owns it.
 
-Service-role clients bypass RLS. They therefore sit behind server or API boundaries that authenticate and scope the request before calling admin or backend helpers. Do not add broad service-role policies to make code work. Fix the caller boundary or the user-facing RLS policy instead.
+Service-role clients bypass RLS. They therefore sit behind a server boundary that authenticates and scopes the request. Do not add broad service-role policies to make code work. Fix the caller boundary or the user-facing RLS policy instead.
 
 A database function that runs with elevated privileges sets `search_path = ''` and schema-qualifies every object it references. An RPC that accepts `p_user_id` or a similar auth argument validates ownership inside the function before it reads or changes scoped data.
 
@@ -63,37 +48,14 @@ SQL style:
 - Keywords are lowercase.
 - Object names are lowercase snake_case.
 - Indexes are named `idx_<table>_<column>`.
-- A standard updated-at trigger is named `trig_<table>_b_iu_handle_updated_at` and calls the project's shared updated-at function.
+- A standard updated-at trigger is named `trig_<table>_b_iu_handle_updated_at` and calls one shared updated-at function.
 
 Live Supabase CLI actions are never run automatically. `supabase db push`, `supabase db reset`, `supabase link`, `supabase unlink`, function deploys, and auth template deploys are human-run steps, unless the user explicitly asks to run them. When a task needs one of these actions, prepare the exact commands and their order.
 
-After a migration is applied to the target database, refresh the generated types with the project's type-generation command. [PROJECT.md](../PROJECT.md) names it. Then update a per-concern alias file only for aliases that belong to the app-side public type surface. Add an alias only when a caller imports it.
-
-## Query Chains in Python
-
-The formatter owns the layout of a fluent call chain, at the line length set in the project's formatter configuration. A chain that fits stays on one line. A chain that does not fit is broken across lines with one operation each:
-
-```python
-result = await client.table("items").select("id,owner_id").eq("owner_id", owner_id).execute()
-
-result = (
-    await client.table("item_events")
-    .select("*")
-    .eq("item_id", item_id)
-    .order("created_at")
-    .execute()
-)
-```
-
-Both forms are what the formatter produces, so neither is a style choice. Run the formatter rather than hand-wrapping. The formatter collapses a hand-wrapped chain that fits.
-
-**Avoid:**
-
-- Hand-wrapping a chain the formatter would collapse.
+After a migration is applied to the target database, everything generated from the schema is generated again before any query is updated.
 
 ## Change Checklist
 
-- For a schema change: update the migration, apply it through the human-run workflow, regenerate the database types, update the per-concern aliases when needed, then update the app and API wrappers and the owning behavior plan.
-- For an app wrapper change: keep the wrapper in the app-side Supabase folder, return `QueryResult<T>`, normalize errors through the shared mapper, and document the wrapper contract in the plan that owns it.
-- For an API query change: use the shared base helpers, map database errors into the API's typed error vocabulary when the caller needs domain errors, and document the table or RPC behavior in the plan that owns the operation.
-- When renaming a table, column, view, RPC, enum, or generated alias: search every code root that reaches the database, and the shared type exports, immediately.
+- For a schema change: update the migration, apply it through the human-run workflow, generate again what comes from the schema, then update the queries and the owning behavior plan.
+- For a query change: keep the query in the access layer, map its errors there, and document the table or RPC behavior in the plan that owns the operation.
+- When renaming a table, column, view, RPC or enum: search every code root that reaches the database immediately.

@@ -1,8 +1,6 @@
 # LangGraph Agent Best Practices
 
-This manual covers agent code built on LangGraph and LangChain tools. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). Read both before writing agent code.
-
-Retry and cancellation follow [python-fastapi.md](python-fastapi.md).
+This manual covers agent code built on LangGraph and LangChain tools. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md) and to the manual on services at [python-service.md](python-service.md), which holds retries and cancellation. Read all of them before writing agent code.
 
 ## Graph Patterns
 
@@ -12,12 +10,14 @@ Retry and cancellation follow [python-fastapi.md](python-fastapi.md).
 - Node function names end with `_node`.
 - Graph constructor names follow `create_*_graph()`.
 - Router names follow `route_*()`.
+- A trace shows a run of a graph under the name `LangGraph`, unless the graph was given a name of its own.
 
 **Avoid:**
 
 - A node function without the `_node` suffix.
 - `.get()` on state.
 - Implicit or defensive state access.
+- Tool logic or database logic inside a graph node.
 
 ## Tool Requirements
 
@@ -40,8 +40,8 @@ The code rules forbid docstrings. A `@tool` function is the exception. The model
 
 ## LLM Interaction
 
-- An LLM call is wrapped in retry logic, following the retry rules in [python-fastapi.md](python-fastapi.md#retry-and-resilience).
-- An LLM call supports cancellation, following [python-fastapi.md](python-fastapi.md#cancellation-and-long-running-flows).
+- An LLM call is wrapped in retry logic, following the retry rules in [python-service.md](python-service.md#retry-and-resilience).
+- An LLM call supports cancellation, following [python-service.md](python-service.md#cancellation-and-long-running-flows).
 - An LLM call is isolated from orchestration logic.
 - Prompt construction is explicit and readable.
 

@@ -1,10 +1,10 @@
 # TypeScript Unit Tests
 
-This file owns how stateful TypeScript is unit-tested. Unit tests are committed tests. They are distinct from the throwaway real-dependency scripts in [typescript-test-scripts.md](typescript-test-scripts.md). A unit test mocks the seams and asserts deterministic behavior. A test script hits the real system.
+This file owns how stateful TypeScript is unit-tested. Unit tests are committed tests. They are distinct from a throwaway test script, which hits the real system. A unit test mocks the seams and asserts deterministic behavior.
 
-State management and async lifecycles are the parts most often left untested because they look hard to test. They are not. The method below makes each tricky flow a direct, deterministic test. The guiding principle is **test state where it lives**. A state machine extracted out of the UI framework is tested as plain async logic with no DOM. Only the framework binding is tested with a render. How a project that uses React tests its stores, hooks and components is in [typescript-react.md](typescript-react.md#testing).
+State management and async lifecycles are the parts most often left untested because they look hard to test. They are not. The method below makes each tricky flow a direct, deterministic test. The guiding principle is **test state where it lives**. A state machine extracted out of the UI framework is tested as plain async logic with no DOM. Only the framework binding is tested with a render.
 
-The examples use jest.
+The examples use `describe`, `it` and `expect`, which the common test runners share. They pass the seam to the core as an argument, so a plain function replaces it. A seam the core imports is replaced with the module mock of the project's test runner, and that mock is reset before each test.
 
 ## Running and placing tests
 
@@ -22,20 +22,10 @@ The highest-value, easiest-to-test design keeps a stateful pipeline's logic in a
 
 ```ts
 import { createEngine } from "@/feature/engine/engine";
-import { formatItems } from "@/feature/providers";
-
-jest.mock("@/feature/providers", () => ({
-    formatItems: jest.fn(),
-}));
 
 describe("engine state machine", () => {
-    beforeEach(() => {
-        jest.mocked(formatItems).mockReset();
-    });
-
     it("emits ready with formatted text on the happy path", async () => {
-        jest.mocked(formatItems).mockResolvedValueOnce({ a: "formatted" });
-        const engine = createEngine();
+        const engine = createEngine({ formatItems: async () => ({ a: "formatted" }) });
         const states: string[] = [];
         engine.subscribe((s) => states.push(s.status));
 
@@ -62,26 +52,20 @@ These flows are awkward to test through a render but trivial against a plain cor
 Control async ordering with **deferred promises** rather than real time:
 
 ```ts
-let resolveWork!: (v: Record<string, string>) => void;
-jest.mocked(formatItems).mockReturnValueOnce(new Promise((r) => (resolveWork = r)));
+const workA = Promise.withResolvers<Record<string, string>>();
+const workB = Promise.withResolvers<Record<string, string>>();
+const engine = createEngine({ formatItems: (items) => (items === inputA.items ? workA.promise : workB.promise) });
 const runA = engine.run(inputA);
-engine.run(inputB);
-resolveWork({ a: "stale" });
-await runA;
+const runB = engine.run(inputB);
+workB.resolve({ b: "fresh" });
+workA.resolve({ a: "stale" });
+await Promise.all([runA, runB]);
 expect(engine.getOutput()).not.toHaveProperty("a");
 ```
 
 ### Bounded timeouts and debounce: fake timers
 
-Any loading timeout, debounce, or delay is tested with fake timers, never a real wait. It makes the test instant and deterministic:
-
-```ts
-jest.useFakeTimers();
-engine.run(input);
-jest.advanceTimersByTime(2000);
-expect(engine.getState().status).not.toBe("formatting");
-jest.useRealTimers();
-```
+Any loading timeout, debounce, or delay is tested with fake timers, never a real wait. It makes the test instant and deterministic. Turn on the fake timers of the test runner, start the run, move the clock past the limit and assert the state. Then put the real timers back.
 
 ## An expected value never flows through the logic it judges
 

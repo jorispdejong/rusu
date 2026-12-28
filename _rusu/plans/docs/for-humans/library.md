@@ -25,17 +25,17 @@ The figure builds the picture in this order.
 4. `index.toml`, with the note "when each is taken and what each adds to".
 5. The prompts, with the note "an install copies them into _rusu/prompts/".
 
-The templates are a choice from `library/conventions/`: the best practices and unit tests of TypeScript and the best practices of Python, with typescript-react, python-fastapi, supabase, playwright and langsmith. The prompts are a choice from `library/prompts/`: cleanup and present-to-me. At rest a band of light keeps sweeping over the templates.
+The templates are a choice from `library/conventions/`: the best practices of TypeScript and of Python, with typescript-react, typescript-nextjs, python-fastapi, supabase, playwright and langsmith. The prompts are a choice from `library/prompts/`: cleanup and present-to-me. At rest a band of light keeps sweeping over the templates.
 
 ### Taking a template
 
-Agent `a7f2` is about to write React in `website/`, and finds nothing about it in `PROJECT.md` or the conventions. It runs `rusu library list`, and only `index.toml` is read. typescript-react fits. Light sweeps over `index.toml`, then over typescript-react and the two templates it adds to, because the index names them. The agent asks the user, who answers yes. It runs `rusu library show`, and the three templates travel from the library into the conventions of the project. They land there as building blocks in cyan, with typescript-react on top of the two it adds to. The agent then writes a line for each into `PROJECT.md`, shown as a flash with a mint check. At rest the agent stays by `PROJECT.md` and light sweeps over the conventions.
+Agent `a7f2` is about to write Next.js in `website/`, and finds nothing about it in `PROJECT.md` or the conventions. It runs `rusu library list`, and only `index.toml` is read. typescript-nextjs fits. Light sweeps over `index.toml`, then over typescript-nextjs and the two templates it adds to, because the index names them. The agent asks the user, who answers yes. It runs `rusu library show`, and the three templates travel from the library into the conventions of the project. They land there as building blocks in cyan, with typescript-nextjs on top of typescript-react, and the best practices of TypeScript at the bottom. The agent then writes a line for each into `PROJECT.md`, shown as a flash with a mint check. At rest the agent stays by `PROJECT.md` and light sweeps over the conventions.
 
 The command chips read `rusu library list` and `rusu library show`, without the name of a template, because the full command is wider than the phone composition.
 
 ### Owned by the project
 
-The figure has a layout of its own. `typescript-react.md` stands as a sheet in `_rusu/conventions/` of the project and as a dashed sheet in the library, with the same three rules. Agent `e41b` fits one rule of the project's copy to this project, and the rule is rewritten with a write mark. Then a newer version of Rusu changes one rule of the template in the library. The note of the template turns from "the version taken" to "a newer version". The project's copy stays as it is, and the note "keeps no record of the template" appears beside the name of the project. At rest the agent stays by the copy, and light keeps sweeping over the rule it fitted. The rules illustrate the kind a template holds and do not quote it.
+The figure has a layout of its own. `typescript-react.md`, one of the three that were taken, stands as a sheet in `_rusu/conventions/` of the project and as a dashed sheet in the library, with the same three rules. Agent `e41b` fits one rule of the project's copy to this project, and the rule is rewritten with a write mark. Then a newer version of Rusu changes one rule of the template in the library. The note of the template turns from "the version taken" to "a newer version". The project's copy stays as it is, and the note "keeps no record of the template" appears beside the name of the project. At rest the agent stays by the copy, and light keeps sweeping over the rule it fitted. The rules illustrate the kind a template holds and do not quote it.
 
 ### The prose
 

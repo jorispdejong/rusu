@@ -1,19 +1,19 @@
 # FastAPI Backend Best Practices
 
-This manual covers backend services built on FastAPI. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md). Read both before writing backend code.
+This manual covers backend services built on FastAPI. It adds to the general Python manual at [python-best-practices.md](python-best-practices.md) and to the manual on services at [python-service.md](python-service.md), which holds logging, async code, cancellation and retries. Read all of them before writing backend code.
 
-The rules assume an async-first service, FastAPI endpoints, and production deployment constraints. Agent code inside the service follows [python-langgraph.md](python-langgraph.md). Database access follows [supabase.md](supabase.md) when the project uses Supabase.
+The rules assume an async-first service, FastAPI endpoints, and production deployment constraints.
 
 ## Architecture
 
-- Backend code is async-first. All I/O is non-blocking, as the async rules in the Python manual require.
-- Each kind of work has one home. Domain behavior, the operations the service exposes, agent code, route handlers and database access are separate modules.
+- Backend code is async-first. All I/O is non-blocking, as the async rules in the manual on services require.
+- Each kind of work has one home. Domain behavior, the operations the service exposes, route handlers and database access are separate modules.
 - The folders follow the plan tree, as everywhere else. This manual prescribes no folder names.
 
 **Avoid:**
 
 - Business logic inside endpoint files.
-- Cross-domain leakage, such as tool logic inside graph nodes, database logic inside agents, or domain behavior inside route handlers.
+- Cross-domain leakage, such as database logic or domain behavior inside route handlers.
 
 ## Folder and Entry Point Patterns
 
@@ -71,53 +71,9 @@ try:
 except HTTPException:
     raise
 except Exception:
-    logger.error("Request failed", exc_info=True, extra={"user_id": user_id})
+    logger.error("Request failed", exc_info=True, extra={"item_id": item_id})
     raise HTTPException(status_code=500, detail="Internal server error")
 ```
-
-## Cancellation and Long-Running Flows
-
-- A function in a long-running or streaming flow accepts `cancellation_event: asyncio.Event | None`.
-- It checks the event regularly.
-- It passes the event downstream.
-
-**Avoid:**
-
-- Missing cancellation propagation.
-- Long loops without cancellation checks.
-
-## Logging
-
-These rules are stricter than the logging rules of the Python manual.
-
-- The logger name comes from a shared constant. It is never typed as a literal:
-    ```python
-    from app.observability.logger import SERVICE_LOGGER_NAME
-
-    logger = logging.getLogger(SERVICE_LOGGER_NAME)
-    ```
-- Every `logger.*(...)` call carries the id of the user it concerns in `extra={"user_id": ...}`.
-- This holds for admin, batch, and system-triggered flows too. When the actor differs from the user being acted on, `user_id` stays the user acted on, and a separate field such as `admin_user_id` names the actor.
-- A log call includes the other relevant identifiers when they are available, such as the ids of the records the operation touches.
-- Successful operations are not logged excessively.
-
-**Avoid:**
-
-- A log call without `user_id`.
-- A logger name written as a literal.
-- Logging success noise.
-
-## Retry and Resilience
-
-- A retry is explicit and bounded, with backoff.
-- A retry fires only on errors that warrant it, never on every exception.
-- Retry logic stays local to the operation it retries.
-
-**Avoid:**
-
-- Infinite or unclear retry loops.
-- Retrying all exceptions blindly.
-- Retry logic hidden in shared utilities without context.
 
 ## Review Mindset
 

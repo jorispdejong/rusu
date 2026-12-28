@@ -64,17 +64,17 @@ These are the conventions for Python code in this project. Read and apply them b
 ## 4. Type System
 
 - All functions have full type hints (parameters and return types).
-- Use modern union syntax: `X | None`, not `Optional[X]`.
+- Use modern union syntax on Python 3.10 and later: `X | None`, not `Optional[X]`.
 - Prefer built-in types (`list`, `dict`) unless stricter modeling is required.
 - Use `TypedDict` for structured dictionaries when appropriate.
 - Use `@dataclass` for domain models with behavior.
 - Use `field(default_factory=...)` for mutable defaults.
-- A dispatch over a union covers every member and closes with `typing.assert_never`. A member added later then fails at the dispatch instead of falling through.
+- A dispatch over a union covers every member and closes with `assert_never`, from `typing` on Python 3.11 and later and from `typing_extensions` before that. A member added later then fails at the dispatch instead of falling through.
 
 **Avoid:**
 
 - Missing type hints.
-- `Optional` or `Union`. Use `|` instead.
+- `Optional` or `Union` where the Python version has `|`.
 - Mutable defaults (`= []`, `= {}`).
 
 ---
@@ -113,52 +113,16 @@ These are the conventions for Python code in this project. Read and apply them b
 ## 7. Error Handling
 
 - Never silently swallow exceptions.
-- Always log errors before returning fallback values.
-- Use `exc_info=True` when logging exceptions.
-- Catch and re-raise `asyncio.CancelledError` in cancellable flows.
 - Fail explicitly. Do not mask errors with defaults.
 
 **Avoid:**
 
 - `except Exception: pass`
-- Logging without `exc_info=True`.
-- Returning `None` or empty values without logging the failure.
-- Swallowing cancellation errors.
+- Returning `None` or an empty value that hides a failure.
 
 ---
 
-## 8. Logging
-
-- Use a single module-level logger.
-- Include structured context via `extra={}`.
-- Use appropriate log levels (`info`, `warning`, `error`).
-- Errors always include `exc_info=True`.
-
-**Avoid:**
-
-- Logging without structured context.
-- Missing `exc_info=True` on errors.
-- Using `print()` instead of logging.
-
----
-
-## 9. Async Patterns
-
-- Use `async` for all I/O-bound operations.
-- Avoid blocking calls inside async functions.
-- Use `async with` for resource management.
-- Streaming functions yield incrementally, not in batches.
-- Check cancellation signals in long-running loops.
-
-**Avoid:**
-
-- Blocking operations in async code (`time.sleep`, sync I/O).
-- Missing cancellation handling in long loops.
-- Collecting results before yielding in streaming contexts.
-
----
-
-## 10. Data Models & Configuration
+## 8. Data Models & Configuration
 
 - Use structured models (for example dataclasses or validation libraries) for well-defined data.
 - Fields are required unless truly optional.
@@ -173,20 +137,7 @@ These are the conventions for Python code in this project. Read and apply them b
 
 ---
 
-## 11. Database & External Calls
-
-- Prefer safe, parameterized queries.
-- Keep query construction readable and structured.
-- Avoid inline string construction for queries.
-
-**Avoid:**
-
-- SQL built with string interpolation.
-- Overly dense or unreadable query chains.
-
----
-
-## 12. Constants & Magic Numbers
+## 9. Constants & Magic Numbers
 
 - Define named constants at the top of the module.
 - Avoid embedding magic numbers or strings in logic.
@@ -198,11 +149,34 @@ These are the conventions for Python code in this project. Read and apply them b
 
 ---
 
-## 13. What Good Code Looks Like
+## 10. Layout
+
+Where the project has a formatter, the formatter owns the layout, also that of a fluent call chain. A chain that fits the line length stays on one line. A chain that does not fit is broken across lines with one operation each:
+
+```python
+name = path.stem.strip().lower()
+
+report = (
+    orders.filter(is_open_at(closing_date))
+    .exclude(is_test_order)
+    .group_by(customer_region)
+    .sort_by(total_amount)
+)
+```
+
+Both forms are what the formatter produces, so neither is a style choice. Run the formatter rather than hand-wrapping.
+
+**Avoid:**
+
+- Hand-wrapping a chain the formatter would collapse.
+
+---
+
+## 11. What Good Code Looks Like
 
 - Clear, focused functions with explicit inputs and outputs.
 - Strong typing throughout.
 - Minimal, intentional abstractions.
 - No unnecessary flexibility.
-- Errors handled explicitly and logged properly.
+- Errors handled explicitly.
 - Structure reflects domain, not implementation detail.

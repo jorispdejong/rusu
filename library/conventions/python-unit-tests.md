@@ -1,6 +1,6 @@
 # Python Unit Tests
 
-How the project runs and writes its committed pytest unit tests. These are hermetic tests that mock every external seam. They are distinct from the throwaway real-dependency scripts in [python-test-scripts.md](python-test-scripts.md).
+How the project runs and writes its committed pytest unit tests. These are hermetic tests that mock every external seam. They are distinct from a throwaway test script, which runs against real dependencies.
 
 ## Running
 

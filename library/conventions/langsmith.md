@@ -1,6 +1,6 @@
 # Querying LangSmith
 
-This is how to query those traces with the LangSmith Python SDK. It covers the general mechanics, independent of what you are investigating. Agent-specific caveats, such as which tools never appear in a trace, live with the agent's own plan.
+This is how to query the traces of agent runs with the LangSmith Python SDK. It covers the general mechanics, independent of what you are investigating. Agent-specific caveats, such as which tools never appear in a trace, live with the agent's own plan.
 
 A trace is the record of what the model was sent and what it sent back: the system prompt, the bound tool list, the tool calls with their arguments, the reasoning and the results. Anything you would otherwise infer about a run by re-deriving it from config or reading it off a downstream artifact, read here instead.
 
@@ -17,14 +17,14 @@ client = Client()
 TRACE_PROJECT = os.environ["LANGSMITH_PROJECT"]
 ```
 
-Run query scripts from the service that owns the env file, through the project's Python runner. See [Python test scripts](python-test-scripts.md).
+Run a query script where that env file is loaded.
 
 ## Finding a run
 
-A LangGraph agent run is a root run named `LangGraph`. See [LangGraph](python-langgraph.md). Filter by name. Subagent runs and some tools also land at the root, so the newest root run is often not the one you want:
+An agent run is a root run. Its name is the one the code or its framework gave it. Filter by that name. Subagent runs and some tools also land at the root, so the newest root run is often not the one you want:
 
 ```python
-runs = list(client.list_runs(project_name=TRACE_PROJECT, is_root=True, filter='eq(name, "LangGraph")', limit=5))
+runs = list(client.list_runs(project_name=TRACE_PROJECT, is_root=True, filter='eq(name, "<run name>")', limit=5))
 for run in runs:
     print(run.id, run.start_time.isoformat(), "ERR" if run.error else "ok")
 ```
@@ -47,9 +47,11 @@ for run in runs:
     print(run.start_time.strftime("%H:%M:%S"), run.run_type, run.name, "ERR" if run.error else "")
 ```
 
-The `run_type` values are `chain` for the graph nodes and routing, `llm` for each model turn, and `tool`. Select the layer your question is about, for example `[r for r in runs if r.run_type == "llm"]`.
+The `run_type` is `llm` for each model turn, `tool` for a tool, and `chain` for the steps around them. Select the layer your question is about, for example `[r for r in runs if r.run_type == "llm"]`.
 
 ## What the model was sent
+
+The inputs and outputs of an `llm` run have the shape of the library that recorded it. The shapes in this section and the next are those of LangChain, which LangGraph records too. For a run of another library, print one run first.
 
 Per `llm` run, `extra.invocation_params` holds the call configuration, including the tools bound for that turn:
 
@@ -92,6 +94,6 @@ Not every tool call produces its own `tool` run. Those that do carry `inputs` (t
 
 ## Notes
 
-- Query scripts are throwaway. Name them with the project's git-ignored prefix and delete them when done.
+- Query scripts are throwaway. Give them a name that git ignores and delete them when done.
 - Runs load whole into memory, and agent runs are large. Slice and truncate rather than printing everything.
 - A subagent runs as its own trace. Follow it by its own `trace_id`, not the parent's. When the project tags every trace of one turn with a shared metadata key, `filter='and(eq(metadata_key, "<key>"), eq(metadata_value, "<value>"))'` with `is_root=True` lists the turn's own trace and every subagent's. The [project manual](../PROJECT.md) names that key.
