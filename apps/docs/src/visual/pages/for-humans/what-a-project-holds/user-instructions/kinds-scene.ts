@@ -4,7 +4,7 @@ import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 import type { Row } from '@/visual/pages/for-humans/parts';
 
-export type Note = { at: Point; anchor: 'start' | 'middle' | 'end' };
+import type { Note } from './scope-note';
 
 export type UserScene = {
   outline: Box;
