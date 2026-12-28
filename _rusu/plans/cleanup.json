@@ -11,6 +11,15 @@
       "_rusu/plans/brand/system.md"
     ]
   },
+  "docs": {
+    "verdict": "cleaned",
+    "at": "71fb63e1112016a843d7c5079772957e8d3758dda97e031e0093e8a441d118cb",
+    "date": "2026-12-28",
+    "files": [
+      "_rusu/plans/docs/MEMORY.md",
+      "_rusu/plans/docs/README.md"
+    ]
+  },
   "docs/for-agents": {
     "verdict": "cleaned",
     "at": "6b785e6ec32812b9394fff24c6c063ae8b48db2e8f94533ff79edb2a3b09425e",
