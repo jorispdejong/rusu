@@ -10,7 +10,6 @@ Both apps are sites that are read. Neither has a signed-in user, a database or a
 - **A route file stays thin.** It reads the route parameters, sets the metadata and hands off to the code of its concern, which lives outside `src/app/`. A section, a figure or a helper written into `page.tsx` sits where no plan path points at it.
 - **Default exports exist only where Next.js needs them:** in `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts` and the config files. Everything else is a named export.
 - **A page is built ahead of time unless it cannot be.** Neither site holds anything that differs per request. A page whose paths come from content lists them in `generateStaticParams` and sets `dynamicParams` to `false`, so an unknown path is a 404 and never a page rendered on demand.
-- **An import is never used only after a loop whose body ends in a `return` or a `throw`.** The Turbopack dev server reads the statements after such a loop as unreachable. An import used only there gets no binding, so the dev build throws `<name> is not defined` when that code runs. A production build does not show it. A search that returns from inside a loop lives in its own function, and the caller acts on what it returns.
 
 ## Server and client components
 
