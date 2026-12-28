@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { summaryOf } from '@/page/summary';
+import { summaryOf } from '@/shell/summary';
 
 describe('summaryOf', () => {
   test('reads the first paragraph as plain text', () => {
