@@ -53,4 +53,4 @@ At rest a figure repeats its lesson while it is in view. A drawing may play agai
 
 ## Open threads
 
-- A step chosen before the story has begun does not cancel the start of the story. The story then takes over from the chosen step. Unknown whether the choice should cancel that start.
+- A step chosen before the story has begun does not cancel the start of the story. The story then takes over from the chosen step. Whether the choice should cancel that start is asked in `q-3481`.

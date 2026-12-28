@@ -26,4 +26,4 @@ The control on a page that offers this Markdown to a person is held by [copy-pag
 
 ## Open threads
 
-No open threads yet.
+- What happens to the `Vary` that does not reach a page built ahead of time is asked in `q-dbc8`.

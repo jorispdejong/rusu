@@ -61,4 +61,4 @@ The route `/` is the [first page](first-page.md), which is not an article. Every
 
 ## Open threads
 
-- Two headings can get one id. A heading "Steps 1" after two headings "Steps" gets `steps-1`, which the second one already has. The fix is to check an id made with a number against the ids already given.
+- Two headings can get one id. A heading "Steps 1" after two headings "Steps" gets `steps-1`, which the second one already has. Whether an id made with a number is checked against the ids already given is asked in `q-74ca`.

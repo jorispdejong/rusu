@@ -56,4 +56,5 @@ At rest both agents stay by the user, and the pill shows yes. In the wide compos
 
 ## Open threads
 
-- Whether the figures follow what the library holds. They draw the templates `testing.md`, `python.md` and `react.md`, and the library holds none of these. The figures of [library.md](../../library.md) draw templates the library does hold. None until it is needed says that no template fits linear.app, but the library holds `linear.md` and `issues.md`.
+- Whether the figures follow what the library holds is asked in `q-d07b`. They draw the templates `testing.md`, `python.md` and `react.md`, and the library holds none of these. The figures of [library.md](../../library.md) draw templates the library does hold. None until it is needed says that no template fits linear.app, but the library holds `linear.md` and `issues.md`.
+- Whether a template is drawn solid in the blue of the engine, as here, or dashed, as in [library.md](../../library.md), is asked in `q-9d95`.
