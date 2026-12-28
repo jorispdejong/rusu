@@ -1,24 +1,22 @@
 {
   "conventions.md": {
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/boxes.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/convention-lines.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx": "b6a9a9684b1c821ec9ebd1ffec450566be797ab8a7b41ee7c8de2a39f85c90d6",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-scene.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-story.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-of-work.tsx": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-scene.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-story.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-by-the-project.tsx": "b6a9a9684b1c821ec9ebd1ffec450566be797ab8a7b41ee7c8de2a39f85c90d6",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-scene.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-story.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-story.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-of-work.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-story.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-by-the-project.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-story.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/every-line-scene.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/every-line.tsx": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/every-line.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-holds.tsx": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-scene.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-story.ts": "b7a973a51419b4f3196723aba0bd4e4e02ece7ffb8dfe703c84dfaa9359d238c"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-holds.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-story.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
   }
 }

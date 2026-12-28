@@ -1,12 +1,15 @@
 {
   "user-instructions.md": {
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/figures.ts": "42a4189c0e4d47d3d08f3aac41fb4076b4ca472ded5e3480ae1db1a15bed7d60",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/kinds-scene.ts": "8102823334405b02169ef0b47ee592f0381e10be217d98abcf75af16c57d94c1",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/figures.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/follows.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/kinds-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/kinds-story.ts": "8102823334405b02169ef0b47ee592f0381e10be217d98abcf75af16c57d94c1",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/scope-note.tsx": "8102823334405b02169ef0b47ee592f0381e10be217d98abcf75af16c57d94c1",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/set-up-once.tsx": "8102823334405b02169ef0b47ee592f0381e10be217d98abcf75af16c57d94c1",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/set-up-scene.ts": "8102823334405b02169ef0b47ee592f0381e10be217d98abcf75af16c57d94c1",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/one-users-tool.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/set-up-once.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/set-up-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/set-up-story.ts": "8102823334405b02169ef0b47ee592f0381e10be217d98abcf75af16c57d94c1",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/three-kinds.tsx": "8102823334405b02169ef0b47ee592f0381e10be217d98abcf75af16c57d94c1"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/three-kinds.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/tool-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/tool-story.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
   }
 }
