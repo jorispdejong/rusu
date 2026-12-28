@@ -1,4 +1,28 @@
 {
+  "q-1dfe": {
+    "path": "_rusu/plans/docs/ideas",
+    "header": "The Ideas pages and the design they draw",
+    "problem": "The Ideas pages draw the design of orchestration, and each page says that nothing of it is built. The project headquarters decides that design, and it has moved on. Parts of it are built and in use there. It has two calendars where the pages draw one, one list of requests where the pages draw Actions and Questions, and its briefing is only an idea. The pages are at https://docs.rusu.app/ideas/orchestration. Several of their figures still wait for your review, and that review is moot when the pages change or go.",
+    "question": "What should happen to the Ideas pages?",
+    "options": [
+      {
+        "label": "Redraw them",
+        "description": "The pages and figures follow the design as headquarters holds it now. This is the most work."
+      },
+      {
+        "label": "Keep as an earlier design",
+        "description": "The drawings stay as they are, and each page says that it shows an earlier design."
+      },
+      {
+        "label": "Retire them",
+        "description": "The pages, their figures and their plan go. The design stands in headquarters alone."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:28:27Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
   "q-3481": {
     "path": "_rusu/plans/docs/site/figure-kit/player.md",
     "header": "Step chosen before a story starts",
@@ -63,6 +87,30 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
+  "q-d07b": {
+    "path": "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/conventions.md",
+    "header": "Example templates that do not exist",
+    "problem": "The figures on https://docs.rusu.app/for-humans/what-a-project-holds/project-instructions/conventions show an agent that looks in the library of Rusu for a template. They draw templates named testing.md, python.md and react.md, and the library holds none of these names. One figure also says that the library has no template for linear.app, and it does have one, linear.md. The figure on the Library page draws real names.",
+    "question": "Should these figures use the real templates of the library?",
+    "options": [
+      {
+        "label": "Use real names",
+        "description": "The figures draw templates the library holds, and the example without a template becomes a tool the library does not cover."
+      },
+      {
+        "label": "Fix only linear.app",
+        "description": "The made-up names stay as an illustration, and only the statement that is false changes."
+      },
+      {
+        "label": "Keep as illustration",
+        "description": "Nothing changes, and the plan records that the names are made up."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:28:27Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
   "q-dbc8": {
     "path": "_rusu/plans/docs/for-agents/markdown.md",
     "header": "A setting for caches that does nothing",
@@ -84,6 +132,26 @@
     ],
     "multiSelect": false,
     "createdAt": "2026-12-28T01:27:26Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-f19d": {
+    "path": "_rusu/plans/docs/ideas",
+    "header": "One plan for all Ideas drawings",
+    "problem": "One plan describes the drawings of all eleven Ideas pages about orchestration, which come from about 80 code files. The other visual pages of the docs have one plan per page. Each page of Ideas once had its own plan too, and they were merged into one when the design moved to headquarters. With one plan, a change to any drawing flags the whole plan for a check. This only matters when the Ideas pages stay.",
+    "question": "Should the plan split into one plan per page again?",
+    "options": [
+      {
+        "label": "Keep one plan",
+        "description": "The drawings of the design stay together in one plan."
+      },
+      {
+        "label": "Split per page",
+        "description": "Each page gets its own short plan, in folders that follow the pages. A change then flags only the plan of its page."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:28:27Z",
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   }

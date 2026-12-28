@@ -6,25 +6,36 @@ The page The engine names the manuals as one of its parts. There are many of the
 
 ## Approach
 
-The page has one figure, under the heading A manual is opened when it is needed. Its figures live in `src/visual/pages/for-humans/what-a-project-holds/engine/manuals/`.
+The page has one figure, under the heading A manual is opened when it is needed.
 
 ### A manual is opened when it is needed
 
-The figure shows the manuals as a tree that starts at the front door. The door leads to the manual of the plan folders, "at the start of every session", and to the manual of self-maintenance, "when the way of working changes". Each of those leads on to more manuals, and beside each stands the moment that opens it, taken from the link in the engine that leads there.
+The figure shows a part of the manuals as a tree that starts at the front door. Beside each manual stands the moment that opens it, taken from the link in the engine that leads there.
 
-- From the plan folders: placing a request, binding a plan to code, closing out and merging.
-- From self-maintenance: writing an instruction and writing PROJECT.md.
+- The manual of the plan folders, "at the start of every session", leads on to these:
+    - placing a request, "when no plan holds the request"
+    - binding a plan to code, "before work on a plan of code"
+    - closing out, "before the first commit"
+    - merging, "before a branch is merged"
+- The manual of self-maintenance, "when the way of working changes", leads on to these:
+    - writing an instruction, "before a statement is written"
+    - writing PROJECT.md, "before PROJECT.md is edited"
 
-One agent reads the door and the manual of the plan folders, and before its first commit opens closing out. Every manual it does not read fades at that moment, so the figure shows that the rest stays closed.
+The story builds in this order.
 
-The tree shows a part of the manuals and not all of them.
+1. The door appears with the two manuals it leads to.
+2. The manuals below the plan folders appear.
+3. The manuals below self-maintenance appear.
+4. Agent `a7f2` reads the door and the manual of the plan folders.
+5. Before its first commit, `a7f2` opens closing out. Every manual it does not read fades at that moment, which shows that the rest stays closed.
 
 ## Steps
 
 - [x] Write the page.
 - [x] Build the figure.
+- [ ] Draw the manual of communication as the third manual the front door leads to, as the text names it.
 - [ ] The user reviews the page.
 
 ## Open threads
 
-- The text says the front door leads to three manuals, and the figure draws two. The manual of communication is a change to what a person sees, so it is designed first.
+No open threads yet.

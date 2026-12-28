@@ -6,17 +6,29 @@ The page The engine names the git hook as one of its parts. A reader does not ye
 
 ## Approach
 
-The engine brings one hook, and git runs it after every commit. The page has one figure, under the heading After every commit. Its figures live in `src/visual/pages/for-humans/what-a-project-holds/engine/hooks/`.
+The page has one figure, under the heading After every commit.
 
-The prose says that the `rusu` program carries the hook, and that a git hook is not committed, so each clone installs it. `rusu init` writes it into the clone it places Rusu in, and into every other clone as it sets up the user there, as the runbook `SET_UP_THIS_PROJECT.md` of a project has it. `rusu hooks install` writes it at any other time, such as after `rusu self update`. It says that the hook runs `rusu drift check` in the background and never holds the commit up. It says that the hook names the command that replaces it when the program carries a newer version. It closes on the moment before a commit, which is left to the project, where a formatter can earn its place.
+The prose tells who carries the hook, how it gets into each clone and what it runs. It also tells what the hook says when the program carries a newer version. It closes on the moment before a commit, which is left to the project. A formatter can earn its place there.
 
 ### After every commit
 
-The project holds `refunds.ts` and `rules.ts`, and `_rusu/` with the plan folders. The `rusu` program stands outside as a dashed place, and first carries the hook as a block named by its moment, after a commit. Under the project runs a line named "a commit" with the moments `commit` and `post-commit`. A dashed line runs from `post-commit` up to the dotted outline git hook. That line is not the history of commits, which first appears on [Drift](../../maintaining-it/keeping-the-plans-true/drift.md). What the hook does is shown at the thing it acts on, so the content acts and not only the agent.
+The project holds `refunds.ts`, `rules.ts`, and `_rusu/` with the plan folders. The `rusu` program stands outside as a dashed place. At first it carries the hook, as a block named by its moment, after a commit.
 
-The story builds in this order: the project and the program with its hook, `rusu init` with the hook travelling into the outline git hook, `a7f2` committing `refunds.ts`, and `a7f2` going on to `rules.ts` while the hook runs `rusu drift check` over the plan folders. What drift is stays for the page that explains it.
+Under the project runs a line named "a commit". It shows the moments of one commit only, `commit` and `post-commit`. A dashed line runs from `post-commit` up to the dotted outline git hook.
 
-Two notes carry what the motion cannot. Under `rusu init` stands "a git hook is not committed, so each clone installs it", from the step of the install. Inside the outline git hook stands "in the background, never holds it up", from the step after the commit. The line of the moment ends under that note.
+The story builds in this order.
+
+1. The project appears, and the program with its hook.
+2. `rusu init` appears, and the hook travels into the outline git hook.
+3. `a7f2` commits `refunds.ts`. As the commit lands, `refunds.ts` and the moment `commit` light up. With reduced motion or without a script, a check on `refunds.ts` stands for the commit.
+4. `a7f2` goes on to `rules.ts`, while the hook runs `rusu drift check` over the plan folders.
+
+What drift is stays for [Drift](../../maintaining-it/keeping-the-plans-true/drift.md).
+
+Two notes carry what the motion cannot.
+
+- "a git hook is not committed, so each clone installs it" stands under `rusu init`, from the step of the install.
+- "in the background, never holds it up" stands inside the outline git hook, from the step after the commit. The dashed line from `post-commit` ends under this note.
 
 ## Steps
 
