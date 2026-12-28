@@ -58,6 +58,36 @@
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds.tsx"
     ]
   },
+  "docs/for-humans/what-a-project-holds/project-instructions": {
+    "verdict": "cleaned",
+    "at": "458b2ed37857cdd8caef69c3a23b28811a14f401dbc0f84454a919cd4849d4d7",
+    "date": "2026-12-28",
+    "files": [
+      "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/MEMORY.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/README.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/conventions.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/coverage.json",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/overview.md",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/boxes.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/convention-lines.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/figures.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-story.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-of-work.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/one-kind-story.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-by-the-project.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/owned-story.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/every-line-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/every-line.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/figures.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-holds.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/project-md-story.ts"
+    ]
+  },
   "docs/site": {
     "verdict": "cleaned",
     "at": "decf84b27bf48314f2d33d92711918eb553d9a8b736104f065aa54e9150f165f",
