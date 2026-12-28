@@ -44,7 +44,7 @@ function parentOf(page: DocPage, root: DocPage, byRoute: Map<string, DocPage>): 
   const parent = byRoute.get(folder);
   if (parent) return parent;
   if (page.part && folder === routeOfPart(page.part)) return root;
-  throw new Error(`The folder of ${page.route} holds an index.md`);
+  throw new Error(`The folder of ${page.route} has an index.md inside it or a file with its name beside it`);
 }
 
 function readingOrder(page: DocPage): DocPage[] {

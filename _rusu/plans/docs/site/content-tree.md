@@ -31,7 +31,7 @@ Building the tree fails in these cases. The message names the path or the addres
 
 - A page has no title on its first line.
 - `content/` has no `index.md` at its top.
-- A page has no parent, because its folder has no page of its own. The folder of a part is the exception.
+- A page has no parent, because its folder has no page of its own. The folder of a part is the exception. The message names both files that can be the page of a folder.
 - A page other than the first stands in no part.
 - Two files give one address, such as `01-install.md` and `02-install.md`, or `01-calendar.md` and `01-calendar/index.md`.
 

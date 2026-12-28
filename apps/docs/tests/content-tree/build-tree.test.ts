@@ -96,13 +96,15 @@ describe('buildTree', () => {
     expect(() => buildTree([{ path: 'install.md', source: '# Install\n' }])).toThrow('index.md');
   });
 
-  test('refuses a page whose folder has no index', () => {
+  test('refuses a page whose folder has no page, and names both files that can be one', () => {
     const files = [
       { path: 'index.md', source: '# Home\n' },
       { path: 'for-agents/reference/init.md', source: '# Init\n' },
     ];
 
-    expect(() => buildTree(files)).toThrow('/for-agents/reference/init');
+    expect(() => buildTree(files)).toThrow(
+      'The folder of /for-agents/reference/init has an index.md inside it or a file with its name beside it',
+    );
   });
 
   test('refuses a page without a title for humans too', () => {
