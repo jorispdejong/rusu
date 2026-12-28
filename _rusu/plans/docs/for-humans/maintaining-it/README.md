@@ -2,26 +2,19 @@
 
 ## What & why
 
-An agent is also the maintainer of `_rusu/`. The next agent gets the folder as this one leaves it, and believes what it reads there. A reader who has seen an agent use `_rusu/` does not yet see what it writes there, or how the folder stays true. This plan holds the page Maintaining it and the pages below it.
+An agent is also the maintainer of `_rusu/`. The next agent gets the folder as this one leaves it, and believes what it reads there. A reader who has seen an agent use `_rusu/` has not yet seen what it writes there, or how the folder stays true. This plan holds the page Maintaining it and the pages below it.
 
 ## Approach
 
-The page is at `/for-humans/maintaining-it`, from `content/80-for-humans/03-maintaining-it/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that an agent is also the maintainer of `_rusu/`, and its contents list under In depth names each page below with a short line. It has no figure and no list of figures.
+The page is at `/for-humans/maintaining-it`, from `content/80-for-humans/03-maintaining-it/index.md`. It only leads to the pages below it. The [README](../README.md) of the section holds how such a page is built. Its prose says in one or two sentences that an agent is also the maintainer of `_rusu/`. Its contents list, under In depth, names each page below with a short line.
 
-The plan folders and the instructions are kept true in two different ways, so each has a page of its own. Communication with the user stands directly under this page, apart from Memory, as the [README](../README.md) of the section holds. These are the pages, in reading order.
-
-- `/for-humans/maintaining-it/keeping-the-plans-true`, from `01-keeping-the-plans-true/index.md`, held by [keeping-the-plans-true/](keeping-the-plans-true/README.md).
-- `/for-humans/maintaining-it/keeping-the-instructions-true`, from `02-keeping-the-instructions-true/index.md`, held by [keeping-the-instructions-true/](keeping-the-instructions-true/README.md).
-- `/for-humans/maintaining-it/communication-with-the-user`, from `03-communication-with-the-user.md`, held by [communication-with-the-user.md](communication-with-the-user.md).
-- `/for-humans/maintaining-it/sharing-the-project`, from `04-sharing-the-project.md`, held by [sharing-the-project.md](sharing-the-project.md).
-
-The figures of a page live in `src/visual/pages/for-humans/maintaining-it/` in the folder of its address, such as `keeping-the-plans-true/memory/`.
+The plan folders and the instructions are kept true in two different ways, so each has a page of its own. The pages stand in the order of the plans below.
 
 # Plans
 
 - [x] [keeping-the-plans-true/](keeping-the-plans-true/README.md) -> how a plan is written and kept, so the next agent can trust it
 - [~] [keeping-the-instructions-true/](keeping-the-instructions-true/README.md) -> how the instructions change when the way of working changes
-- [x] [communication-with-the-user.md](communication-with-the-user.md) -> how an agent reaches the user, in the chat or with a question that waits
+- [~] [communication-with-the-user.md](communication-with-the-user.md) -> how an agent reaches the user, in the chat or with a question that waits
 - [x] [sharing-the-project.md](sharing-the-project.md) -> how several agents share one project and one history without losing each other's work
 
 # Cursor
