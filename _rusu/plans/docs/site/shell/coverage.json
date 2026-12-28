@@ -26,6 +26,7 @@
   "metadata.md": {
     "apps/docs/src/app/favicon.ico": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
     "apps/docs/src/app/layout.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/app/page.tsx": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
     "apps/docs/src/app/robots.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
     "apps/docs/src/app/sitemap.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
     "apps/docs/src/shell/address-metadata.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
