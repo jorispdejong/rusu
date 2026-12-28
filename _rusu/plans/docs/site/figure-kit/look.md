@@ -2,25 +2,36 @@
 
 ## What & why
 
-Drawings made apart differ in their type, their colours and their shadows, and a reader takes the difference for a meaning. This plan holds what every drawing of the kit shares. The drawings are held by [drawings.md](drawings.md).
+Drawings made separately differ in their type, their colours and their shadows. A reader takes such a difference for a meaning. This plan holds what every drawing of the kit shares. The drawings are held by [drawings.md](drawings.md).
 
 ## Approach
 
 ### Text
 
-Text in a figure takes one of a few kinds. A title is in Sora. A name is in Manrope, semibold. A note is in Manrope, in faded ink. A path, such as a file, a folder or a plan, is set as it is typed, in JetBrains Mono, semibold, in the kind `path`. A label of a band is in small, widely spaced capitals. A name of a file, a folder or a command keeps its own case. Text is set at 13.5 units or more, so it stays at 12 pixels or more on a screen 390 pixels wide or wider. The name tag of an actor is the one exception, at 12 units.
+Text in a figure is of one of these kinds.
+
+- **A title** is in Sora.
+- **A name** is in Manrope, semibold.
+- **A note** is in Manrope, in faded ink.
+- **A path,** such as a file, a folder or a plan, is in JetBrains Mono, semibold. Its kind is `path`.
+- **A label or a line of code** is in JetBrains Mono at its regular weight. Its kind is `mono`.
+- **A label of a band** is in small, widely spaced capitals.
+
+The name of a file, a folder or a command is set as it is typed and keeps its own case. Text is set at 13.5 units or more. So it stays at 12 pixels or more on a screen at least 390 pixels wide. The one exception is the name tag of an actor, at 12 units.
+
+The width of a text is worked out from its characters and its size. In JetBrains Mono every character has the same width. In Manrope each character has a width of its own, measured at the medium weight. A character without a measured width counts as an average one.
 
 ### Owners
 
-An owner gives a drawing its colour, as [docs-ui.md](../../../../conventions/docs-ui.md) holds. An agent is coral, the engine blue, the project cyan, and the user ink. What lies outside the project is drawn in dashed ink, without an owner colour.
+An owner gives a drawing its colour. The owner is the agent, the engine, the project or the user. A drawing may also lie outside the project. How each is drawn is held by [docs-ui.md](../../../../conventions/docs-ui.md).
 
 ### Depth
 
-A form has depth. It casts a soft shadow in `night`, and its surfaces carry the gradients of its owner colour and a light sheen. The light and the dark theme each set their own strength for the shadow, the pools, the glow and the fading of a past step.
+A form has depth. It casts a soft shadow in `night`. Its surfaces carry the gradients of its owner colour and a light sheen. The light and the dark theme each set their own strength for the shadow, the pools, the glow and the fading of a past step.
 
 ### Moving into place
 
-A drawing takes a delay in milliseconds, after which it moves into place. It does so in one of these ways, each with the easing `settle`.
+A drawing takes a delay in milliseconds and then moves into place. It moves in one of these ways, each with the easing `settle`.
 
 - **Draw.** A line draws itself along its length over a second.
 - **Appear.** A part rises 8 pixels into place as it fades in.

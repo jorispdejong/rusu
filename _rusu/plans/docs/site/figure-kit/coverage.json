@@ -76,9 +76,11 @@
     "apps/docs/tests/figure/player/step-sequence.test.ts": "bf4aa77d629007fb3c029dc982b30d00a9b9f8933527169ab37d4981839b690b",
     "apps/docs/tests/figure/player/view-share.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
-  "together.md": {
-    "apps/docs/src/figure/together/figure-story.tsx": "d97076d84a499fefb60807266613e26172330de83d620e376f32a09dcd103e63",
-    "apps/docs/src/figure/together/figure-turns.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
-    "apps/docs/src/figure/together/story-store.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
+  "story.md": {
+    "apps/docs/src/figure/together/figure-story.tsx": "d47eaaaff0dc095f86862fc568c4b49d3d6b2b847674e9c9f71d5dd0722dbe45",
+    "apps/docs/src/figure/together/story-store.ts": "d47eaaaff0dc095f86862fc568c4b49d3d6b2b847674e9c9f71d5dd0722dbe45"
+  },
+  "turns.md": {
+    "apps/docs/src/figure/together/figure-turns.tsx": "d47eaaaff0dc095f86862fc568c4b49d3d6b2b847674e9c9f71d5dd0722dbe45"
   }
 }
