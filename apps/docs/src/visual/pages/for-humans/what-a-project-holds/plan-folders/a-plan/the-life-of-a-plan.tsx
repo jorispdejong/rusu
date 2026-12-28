@@ -1,27 +1,27 @@
-import { Rewrite } from '@/figure/acts/rewrite';
-import { TypedLine } from '@/figure/acts/typed-line';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow } from '@/figure/drawings/folder-row';
 import { type PlanState, PlanTree } from '@/figure/drawings/plan-tree';
 import { Sheet } from '@/figure/drawings/sheet';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box, Point } from '@/figure/look/point';
-import { monoWidth, textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
-import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { EXAMPLE_GROUPS, EXAMPLE_LEAVES, type ExamplePlanId } from '@/visual/pages/for-humans/example';
+import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
 import { chipBox } from '@/visual/pages/for-humans/parts';
-import { CHIP_HEIGHT, CHIP_TEXT_SIZE, WorkChip, WorkGroup, chipWidth } from '@/visual/pages/for-humans/work-group';
+import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
+import { CHIP_HEIGHT, chipWidth } from '@/visual/pages/for-humans/work-group';
 
-import { MARKED, type Scene, SceneBase, TREE_ORDER, capsuleOf, sceneOf, treeOf } from './scene';
+import { FINISHED_STEP, FLIGHT_STEP, FROM_FINISHED, VANISHED_STEP, WRITTEN_STEP } from './life-steps';
+import { LifeWork } from './life-work';
+import { PlanSections, PlanStateTag } from './plan-sections';
+import { MARKED, READER_NAMES, type Scene, SceneBase, TREE_ORDER, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
   'The life of a plan. It starts from the plan folders, a tree of plans beside the project, with payments/ open beside it, holding README.md, MEMORY.md and refunds.md. refunds.md goes through three states. Framed, it holds What and why, the problem that customers want their money back, its Approach reads TBD, and it has no steps yet. In progress, the Approach and the steps grow together: pay back to the card, then send a receipt, and refunds turns in progress in the tree. Finished, every step is done, and refunds turns done. A finished plan is its own documentation: if the code of refunds vanished from the project, an agent could write it again from the plan. Agent after agent reads refunds.md and writes refunds from it.';
@@ -36,19 +36,7 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'wrote the code of refunds again from its plan' },
 ];
 
-const FRAMED_STEP = 1;
-const FLIGHT_STEP = 2;
-const FINISHED_STEP = 3;
-const VANISHED_STEP = 4;
-const WRITTEN_STEP = 5;
-
-const ALL_STEPS = STEPS.map((_, index) => index + 1);
-const FROM_FLIGHT = ALL_STEPS.filter(step => step >= FLIGHT_STEP);
-const FROM_FINISHED = ALL_STEPS.filter(step => step >= FINISHED_STEP);
-
 const AGENT = 'writer';
-
-const NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 
 const PLAN_STOP = 0;
 const CODE_STOP = 1;
@@ -59,39 +47,8 @@ const FRAMED: Partial<Record<ExamplePlanId, PlanState>> = { ...MARKED, payments:
 const IN_FLIGHT: Partial<Record<ExamplePlanId, PlanState>> = { payments: 'started', refunds: 'started' };
 const FINISHED: Partial<Record<ExamplePlanId, PlanState>> = { payments: 'done', refunds: 'done' };
 
-const PROBLEM = 'customers want money back';
-const SOLUTION = 'pay back to the card';
-const FIRST_STEP = 'pay back';
-const SECOND_STEP = 'send a receipt';
-
-const SECTION_INSET = 26;
-const LINE_INSET = 40;
-const LINE_SIZE = 14;
-const CHIP_NAME_INSET = 18;
-const CHIP_STRIKE_DROP = 15.5;
-
-const SECTIONS = {
-  whatWhy: 78,
-  problem: 101,
-  approach: 130,
-  solution: 153,
-  steps: 182,
-  emptyTop: 192,
-  first: 207,
-  second: 230,
-};
-
 const SHEET_HEIGHT = 246;
-const EMPTY_HEIGHT = 46;
 
-const STATES = [
-  { name: 'framed', step: FRAMED_STEP, steps: [FRAMED_STEP], until: FLIGHT_STEP },
-  { name: 'in progress', step: FLIGHT_STEP, steps: [FLIGHT_STEP], until: FINISHED_STEP },
-  { name: 'finished', step: FINISHED_STEP, steps: FROM_FINISHED },
-];
-
-const STATE_BASELINE = 31;
-const STATE_SIZE = 14;
 const NOTE_GAP = 10;
 const NOTE_DROP = 20;
 const VANISHED = 'vanished';
@@ -109,8 +66,6 @@ type Layout = {
   writtenNote: Point & { anchor: 'start' | 'end' };
   route: Route;
 };
-
-const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, height: ROW_HEIGHT });
 
 const WIDE_SCENE = sceneOf('wide', { x: 14, y: 92 }, { x: 640, y: 104 });
 
@@ -168,161 +123,6 @@ const TALL: Layout = {
   },
 };
 
-interface StepLineProps {
-  x: number;
-  y: number;
-  marker: string;
-  text: string;
-}
-
-const StepLine = ({ x, y, marker, text }: StepLineProps) => (
-  <text x={x} y={y} className='fill-ink font-code font-medium' style={{ fontSize: LINE_SIZE }}>
-    {marker} {text}
-  </text>
-);
-
-interface PlanSectionsProps {
-  sheet: Box;
-}
-
-const PlanSections = ({ sheet }: PlanSectionsProps) => {
-  const left = sheet.x + SECTION_INSET;
-  const right = sheet.x + sheet.width - SECTION_INSET;
-  const line = sheet.x + LINE_INSET;
-  const row = (key: keyof typeof SECTIONS) => sheet.y + SECTIONS[key];
-
-  return (
-    <>
-      <FigureText x={left} y={row('whatWhy')}>
-        What &amp; why
-      </FigureText>
-      <FigureText x={line} y={row('problem')} kind='note'>
-        {PROBLEM}
-      </FigureText>
-      <FigureText x={left} y={row('approach')}>
-        Approach
-      </FigureText>
-      <StepGate until={FLIGHT_STEP}>
-        <text
-          x={line}
-          y={row('solution')}
-          className='fill-ink/60 font-code font-medium'
-          style={{ fontSize: LINE_SIZE }}
-        >
-          TBD
-        </text>
-      </StepGate>
-      <Part steps={FROM_FLIGHT}>
-        <Rewrite x={line} y={row('solution')} before='TBD' after={SOLUTION} look='text' delay={300} />
-      </Part>
-      <FigureText x={left} y={row('steps')}>
-        Steps
-      </FigureText>
-      <Part steps={[FRAMED_STEP]} until={FLIGHT_STEP}>
-        <rect
-          x={left}
-          y={row('emptyTop')}
-          width={right - left}
-          height={EMPTY_HEIGHT}
-          rx='10'
-          fill='none'
-          strokeWidth='1.4'
-          strokeDasharray='3 5'
-          strokeLinecap='round'
-          className='stroke-ink/25'
-        />
-      </Part>
-      <Part steps={FROM_FLIGHT}>
-        <TypedLine x={line} y={row('first')} text={`[x] ${FIRST_STEP}`} delay={1500} hasCaret={false} />
-      </Part>
-      <Part steps={[FLIGHT_STEP]} until={FINISHED_STEP}>
-        <TypedLine x={line} y={row('second')} text={`[ ] ${SECOND_STEP}`} delay={1900} hasCaret={false} />
-      </Part>
-      <Part steps={FROM_FINISHED}>
-        <Added step={FINISHED_STEP} box={{ x: line - 6, y: row('second') - 17, width: 150, height: 24 }} corner={8}>
-          <StepLine x={line} y={row('second')} marker='[x]' text={SECOND_STEP} />
-        </Added>
-      </Part>
-    </>
-  );
-};
-
-interface StruckChipProps {
-  at: Point;
-  name: string;
-}
-
-const StruckChip = ({ at, name }: StruckChipProps) => (
-  <g opacity='0.45'>
-    <WorkChip {...at} name={name} />
-    <line
-      x1={at.x + CHIP_NAME_INSET - 2}
-      x2={at.x + CHIP_NAME_INSET + monoWidth(name, CHIP_TEXT_SIZE) + 2}
-      y1={at.y + CHIP_STRIKE_DROP}
-      y2={at.y + CHIP_STRIKE_DROP}
-      strokeWidth='1.5'
-      className='stroke-ink'
-    />
-  </g>
-);
-
-interface ProjectWorkProps {
-  scene: Scene;
-}
-
-const ProjectWork = ({ scene }: ProjectWorkProps) => {
-  const refunds = scene.work.chips.refunds;
-
-  return (
-    <>
-      {EXAMPLE_GROUPS.map((group, index) => (
-        <WorkGroup key={group.id} {...scene.work.groups[group.id]} name={group.name} delay={200 + index * 100} />
-      ))}
-      {EXAMPLE_LEAVES.filter(leaf => leaf.id !== 'refunds').map((leaf, index) => (
-        <WorkChip key={leaf.id} {...scene.work.chips[leaf.id]} name={leaf.name} delay={400 + index * 100} />
-      ))}
-      <StepGate
-        at={[VANISHED_STEP]}
-        otherwise={
-          <Added step={WRITTEN_STEP} box={chipBox(refunds, 'refunds')} corner={9}>
-            <WorkChip {...refunds} name='refunds' delay={600} />
-          </Added>
-        }
-      >
-        <StruckChip at={refunds} name='refunds' />
-      </StepGate>
-    </>
-  );
-};
-
-interface PlanStateTagProps {
-  sheet: Box;
-}
-
-const PlanStateTag = ({ sheet }: PlanStateTagProps) => {
-  const right = sheet.x + sheet.width - SECTION_INSET;
-  const baseline = sheet.y + STATE_BASELINE;
-
-  return (
-    <>
-      {STATES.map(state => {
-        const width = textWidth(state.name, STATE_SIZE);
-        const box = { x: right - width - 6, y: baseline - 17, width: width + 12, height: 24 };
-
-        return (
-          <Part key={state.name} steps={state.steps} until={state.until}>
-            <Added step={state.step} box={box} corner={8}>
-              <FigureText x={right} y={baseline} kind='note' anchor='end'>
-                {state.name}
-              </FigureText>
-            </Added>
-          </Part>
-        );
-      })}
-    </>
-  );
-};
-
 const drawingOf = (layout: Layout) => {
   const { scene, sheet, writtenNote } = layout;
   const growing = ['payments', 'refunds'] as const;
@@ -331,17 +131,17 @@ const drawingOf = (layout: Layout) => {
   return (
     <>
       <SceneBase scene={scene} folder={layout.folder} hasWork={false} />
-      <ProjectWork scene={scene} />
+      <LifeWork scene={scene} />
       <PlanTree plans={treeOf(scene, TREE_ORDER, FRAMED)} delay={300} />
       {growing.map(id => (
         <Part key={`flight-${id}`} steps={[FLIGHT_STEP]} until={FINISHED_STEP}>
-          <Added step={FLIGHT_STEP} box={capsuleOf(scene, id)} corner={15}>
+          <Added step={FLIGHT_STEP} box={capsuleOf(scene, id)} corner={CAPSULE_CORNER}>
             <PlanTree plans={treeOf(scene, [id], IN_FLIGHT)} />
           </Added>
         </Part>
       ))}
       {growing.map(id => (
-        <Added key={`done-${id}`} step={FINISHED_STEP} box={capsuleOf(scene, id)} corner={15}>
+        <Added key={`done-${id}`} step={FINISHED_STEP} box={capsuleOf(scene, id)} corner={CAPSULE_CORNER}>
           <PlanTree plans={treeOf(scene, [id], FINISHED)} steps={FROM_FINISHED} />
         </Added>
       ))}
@@ -370,7 +170,7 @@ const drawingOf = (layout: Layout) => {
       <OnArrival actor={AGENT} stop={CODE_STOP}>
         <Flash {...chipBox(scene.work.chips.refunds, 'refunds')} corner={9} />
       </OnArrival>
-      <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={NAMES} />
+      <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={READER_NAMES} />
     </>
   );
 };

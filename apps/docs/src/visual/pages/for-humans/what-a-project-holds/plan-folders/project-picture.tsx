@@ -11,7 +11,7 @@ import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { capsuleBox, chipBox, openPlan } from '@/visual/pages/for-humans/parts';
 import { CHIP_HEIGHT, WorkChip } from '@/visual/pages/for-humans/work-group';
 
-import { elbowPath } from './scene';
+import { elbowPath } from './elbow-path';
 
 const ELBOW_INSET = 14;
 const ELBOW_CORNER = 8;
@@ -47,7 +47,7 @@ export const chipOfRow = (columns: Columns, row: TreeRow, name: string, inset = 
 
 export const rowCentre = (row: TreeRow): number => row.y + CHIP_HEIGHT / 2;
 
-export const linkPath = (columns: Columns, row: TreeRow, inset = 0): string => {
+const linkPath = (columns: Columns, row: TreeRow, inset = 0): string => {
   const plan = capsuleOfRow(columns, row);
   return `M ${plan.x + plan.width} ${rowCentre(row)} L ${columns.chipX + inset} ${rowCentre(row)}`;
 };
@@ -190,23 +190,6 @@ export const Link = ({ columns, row, inset = 0, delay = 0, steps }: LinkProps) =
     periodMs={LINK_PERIOD_MS}
     delay={delay}
     steps={steps}
-  />
-);
-
-interface OutgrownProps {
-  box: Box;
-  corner: number;
-  delay: number;
-}
-
-export const Outgrown = ({ box, corner, delay }: OutgrownProps) => (
-  <rect
-    {...box}
-    rx={corner}
-    strokeWidth='1.8'
-    strokeDasharray='5 4'
-    className={`fill-coral/[0.06] stroke-coral ${FADE}`}
-    style={at(delay)}
   />
 );
 

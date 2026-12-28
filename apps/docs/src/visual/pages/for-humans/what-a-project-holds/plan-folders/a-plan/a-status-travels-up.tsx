@@ -1,12 +1,9 @@
-import type { ReactNode } from 'react';
-
-import { Flip } from '@/figure/acts/flip';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { Flash, Ping } from '@/figure/drawings/effects';
+import { Flash } from '@/figure/drawings/effects';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow } from '@/figure/drawings/folder-row';
 import { PlanTree } from '@/figure/drawings/plan-tree';
 import { Sheet } from '@/figure/drawings/sheet';
 import { Figure } from '@/figure/frame/figure';
@@ -14,11 +11,13 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { StepGate } from '@/figure/player/step-gate';
+import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
 import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
+import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
 
-import { MARKED, type Scene, SceneBase, TREE_ORDER, capsuleOf, middleOf, sceneOf, treeOf } from './scene';
+import { PlansEntry, entryBox } from './plans-entry';
+import { MARKED, PlanPing, type Scene, SceneBase, TREE_ORDER, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
   'A status travels up the tree. It starts from the plan folders, a tree of plans beside the project, each plan in the colour of its marker: refunds is in progress, and so are payments and the root. payments/ stands open beside the tree, its README listing refunds.md as in progress. An agent finishes refunds and marks it done in the README, and refunds fills in the tree. Payments has no open child left, so the agent marks it done too. The root stays in progress, because account is not done yet, and the walk up stops there. A second agent reads from the root and goes down only into what is still open: the website, then account. Agent after agent carries a marker up the same way.';
@@ -37,7 +36,7 @@ const REFUNDS_STEP = 2;
 const PAYMENTS_STEP = 3;
 const READ_STEP = 5;
 
-const ALL_STEPS = STEPS.map((_, index) => index + 1);
+const ALL_STEPS = stepsFrom(1, STEPS.length);
 
 const KEEPER = 'keeper';
 const KEEPER_NAMES = ['a7f2', 'e41b', 'c2d7'];
@@ -52,12 +51,6 @@ const READ_PATH: ExamplePlanId[] = ['root', 'website', 'account'];
 const READER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, READ_PATH.length - 1];
 const READER_DELAY = 1600;
 
-const PLANS_DROP = 80;
-const ENTRY_DROP = 106;
-const SECTION_INSET = 26;
-const ENTRY_INSET = 40;
-const MARKER_SIZE = 14;
-const MARKER_WIDTH = 26;
 const OUTLINE_WITH_NOTE = 226;
 const NOTE_INSET = 18;
 const NOTE_DROP = 214;
@@ -74,8 +67,6 @@ type Layout = {
   keeper: Route;
   reader: Route;
 };
-
-const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, height: ROW_HEIGHT });
 
 const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 46 }, OUTLINE_WITH_NOTE);
 
@@ -139,65 +130,26 @@ const TALL: Layout = {
   },
 };
 
-interface EntryProps {
-  sheet: Box;
-}
-
-const Entry = ({ sheet }: EntryProps) => {
-  const left = sheet.x + ENTRY_INSET;
-  const y = sheet.y + ENTRY_DROP;
-  const marker = (text: string): ReactNode => (
-    <g>
-      <rect x={left - 2} y={y - 15} width={MARKER_WIDTH + 2} height='20' rx='4' className='fill-surface' />
-      <text x={left} y={y} className='fill-ink font-code font-medium' style={{ fontSize: MARKER_SIZE }}>
-        {text}
-      </text>
-    </g>
-  );
-
-  return (
-    <>
-      <FigureText x={sheet.x + SECTION_INSET} y={sheet.y + PLANS_DROP}>
-        Plans
-      </FigureText>
-      <FigureText x={left + MARKER_WIDTH + 8} y={y} kind='mono'>
-        refunds.md
-      </FigureText>
-      <StepGate until={REFUNDS_STEP}>{marker('[~]')}</StepGate>
-      <StepGate from={REFUNDS_STEP}>
-        <OnArrival actor={KEEPER} stop={README_STOP} still={marker('[x]')}>
-          <Flip from={marker('[~]')} to={marker('[x]')} delay={300} />
-        </OnArrival>
-      </StepGate>
-    </>
-  );
-};
-
 const drawingOf = (layout: Layout) => {
   const { scene, sheet } = layout;
   const refunds = capsuleOf(scene, 'refunds');
   const payments = capsuleOf(scene, 'payments');
   const root = capsuleOf(scene, 'root');
-  const ping = (box: Box) => {
-    const middle = middleOf(box);
-    return <Ping x={middle.x} y={middle.y} r={box.width / 2 + 6} />;
-  };
-  const entryBox = { x: sheet.x + ENTRY_INSET - 6, y: sheet.y + ENTRY_DROP - 19, width: 130, height: 28 };
 
   return (
     <>
       <SceneBase scene={scene} folder={layout.folder} steps={ALL_STEPS} />
       <PlanTree plans={treeOf(scene, TREE_ORDER, MARKED)} delay={300} steps={ALL_STEPS} />
-      <Added step={REFUNDS_STEP} box={refunds} corner={15}>
+      <Added step={REFUNDS_STEP} box={refunds} corner={CAPSULE_CORNER}>
         <PlanTree
           plans={treeOf(scene, ['refunds'], { refunds: 'done' })}
-          steps={ALL_STEPS.filter(step => step >= REFUNDS_STEP)}
+          steps={stepsFrom(REFUNDS_STEP, STEPS.length)}
         />
       </Added>
-      <Added step={PAYMENTS_STEP} box={payments} corner={15}>
+      <Added step={PAYMENTS_STEP} box={payments} corner={CAPSULE_CORNER}>
         <PlanTree
           plans={treeOf(scene, ['payments'], { payments: 'done' })}
-          steps={ALL_STEPS.filter(step => step >= PAYMENTS_STEP)}
+          steps={stepsFrom(PAYMENTS_STEP, STEPS.length)}
         />
       </Added>
       <Part steps={[READ_STEP]}>
@@ -207,23 +159,23 @@ const drawingOf = (layout: Layout) => {
       </Part>
       <FolderCard {...layout.folder} name='payments/' delay={100} steps={ALL_STEPS}>
         <Sheet {...sheet} name='README.md' owner='project' delay={200}>
-          <Entry sheet={sheet} />
+          <PlansEntry sheet={sheet} actor={KEEPER} stop={README_STOP} step={REFUNDS_STEP} />
         </Sheet>
         <FolderRow {...layout.memory} name='MEMORY.md' owner='project' delay={350} />
         <FolderRow {...layout.child} name='refunds.md' owner='project' delay={400} />
       </FolderCard>
       <OnArrival actor={KEEPER} stop={README_STOP}>
-        <Flash {...entryBox} corner={8} />
+        <Flash {...entryBox(sheet)} corner={8} />
       </OnArrival>
       <OnArrival actor={KEEPER} stop={PAYMENTS_STOP}>
-        {ping(payments)}
+        <PlanPing capsule={payments} />
       </OnArrival>
       <OnArrival actor={KEEPER} stop={ROOT_STOP}>
-        {ping(root)}
+        <PlanPing capsule={root} />
       </OnArrival>
       {READ_PATH.map((id, stop) => (
         <OnArrival key={id} actor={READER} stop={stop}>
-          {ping(capsuleOf(scene, id))}
+          <PlanPing capsule={capsuleOf(scene, id)} />
         </OnArrival>
       ))}
       <Actor id={KEEPER} route={layout.keeper} stepStops={KEEPER_STOPS} names={KEEPER_NAMES} />

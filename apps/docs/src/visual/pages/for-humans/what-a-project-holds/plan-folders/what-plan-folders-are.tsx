@@ -1,24 +1,12 @@
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import { FigureText } from '@/figure/look/figure-text';
-import { textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
 
-import {
-  CardRing,
-  ExampleCode,
-  LEAVES,
-  OpenPlan,
-  type OverviewLayout,
-  PLAN_ORDER,
-  PairRing,
-  TALL,
-  WIDE,
-  partCorner,
-  partOf,
-} from './example-picture';
+import { ExampleCode, LEAVES, PLAN_ORDER, PairRing, partCorner, partOf } from './example-picture';
+import { CardRing, OpenPlan, type OverviewLayout, TALL, WIDE } from './open-plan';
+import { PoppedNote } from './popped-note';
 import { FrameGround, Link, TreeCapsules, TreeEdges } from './project-picture';
 
 const LABEL =
@@ -38,7 +26,6 @@ const FRAME = 2;
 const TREE = 3;
 const LINKS = 4;
 const REST_TURN_MS = 2400;
-const NEED_SIZE = 14;
 const NEED_INSET_X = 24;
 const NEED_INSET_Y = 34;
 
@@ -53,29 +40,20 @@ interface NeedNamesProps {
   layout: OverviewLayout;
 }
 
-const NeedNames = ({ layout }: NeedNamesProps) => {
-  const right = layout.project.x + layout.project.width - NEED_INSET_X;
-  const baseline = layout.project.y + NEED_INSET_Y;
-
-  return (
-    <>
-      {NEEDS.map(need => {
-        const width = textWidth(need.name, NEED_SIZE);
-        const box = { x: right - width - 6, y: baseline - 17, width: width + 12, height: 24 };
-
-        return (
-          <Part key={need.name} steps={[need.step]} until={need.step + 1}>
-            <Added step={need.step} box={box} corner={8}>
-              <FigureText x={right} y={baseline} kind='note' anchor='end'>
-                {need.name}
-              </FigureText>
-            </Added>
-          </Part>
-        );
-      })}
-    </>
-  );
-};
+const NeedNames = ({ layout }: NeedNamesProps) => (
+  <>
+    {NEEDS.map(need => (
+      <PoppedNote
+        key={need.name}
+        text={need.name}
+        right={layout.project.x + layout.project.width - NEED_INSET_X}
+        baseline={layout.project.y + NEED_INSET_Y}
+        step={need.step}
+        until={need.step + 1}
+      />
+    ))}
+  </>
+);
 
 const drawingOf = (layout: OverviewLayout) => {
   const rows = PLAN_ORDER.map(id => layout.rows[id]);

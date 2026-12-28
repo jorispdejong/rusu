@@ -1,19 +1,21 @@
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { Ping, ReadSweep } from '@/figure/drawings/effects';
+import { ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow } from '@/figure/drawings/folder-row';
 import { PlanTree } from '@/figure/drawings/plan-tree';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
+import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
+import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
 
-import { type Scene, SceneBase, TREE_ORDER, capsuleOf, middleOf, sceneOf, treeOf } from './scene';
+import { PlanPing, READER_NAMES, type Scene, SceneBase, TREE_ORDER, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
   'What a plan folder holds. It starts from the plan folders, a tree of plans beside the project: the README, then website and payments, then sign-in, account and refunds. The plan payments opens beside the tree. It has a part of its own, so it is a plan folder, payments/. The folder holds README.md, its entry point, which an agent reads first. Beside it stands MEMORY.md. Last comes its child plan, refunds.md, which is the plan refunds in the tree. Agent after agent reads the README and walks on to refunds.md.';
@@ -34,11 +36,9 @@ const README_STEP = 3;
 const MEMORY_STEP = 4;
 const CHILD_STEP = 5;
 
-const FROM_FOLDER = [FOLDER_STEP, README_STEP, MEMORY_STEP, CHILD_STEP];
+const FROM_FOLDER = stepsFrom(FOLDER_STEP, STEPS.length);
 
 const AGENT = 'reader';
-
-const NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 
 const README_STOP = 0;
 const CHILD_STOP = 1;
@@ -59,8 +59,6 @@ type Layout = {
   opens: { from: Point; via: Point; to: Point };
   route: Route;
 };
-
-const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, height: ROW_HEIGHT });
 
 const WIDE_FOLDER: Box = { x: 350, y: 14, width: 276, height: 236 };
 
@@ -114,16 +112,15 @@ const drawingOf = (layout: Layout) => {
   const { scene } = layout;
   const payments = capsuleOf(scene, 'payments');
   const refunds = capsuleOf(scene, 'refunds');
-  const refundsMiddle = middleOf(refunds);
 
   return (
     <>
       <SceneBase scene={scene} folder={layout.folder} steps={[TREE_STEP]} />
       <PlanTree plans={treeOf(scene, TREE_ORDER)} delay={300} steps={[TREE_STEP]} />
-      <Added step={FOLDER_STEP} box={payments} corner={15}>
+      <Added step={FOLDER_STEP} box={payments} corner={CAPSULE_CORNER}>
         <PlanTree plans={treeOf(scene, ['payments'])} steps={FROM_FOLDER} />
       </Added>
-      <Added step={CHILD_STEP} box={refunds} corner={15}>
+      <Added step={CHILD_STEP} box={refunds} corner={CAPSULE_CORNER}>
         <PlanTree plans={treeOf(scene, ['refunds'])} steps={[CHILD_STEP]} />
       </Added>
       <Flow {...layout.opens} owner='project' delay={200} steps={FROM_FOLDER} />
@@ -148,9 +145,9 @@ const drawingOf = (layout: Layout) => {
       </OnArrival>
       <OnArrival actor={AGENT} stop={CHILD_STOP}>
         <ReadSweep {...layout.child} corner={ROW_CORNER} />
-        <Ping x={refundsMiddle.x} y={refundsMiddle.y} r={refunds.width / 2 + 6} delay={300} />
+        <PlanPing capsule={refunds} delay={300} />
       </OnArrival>
-      <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={NAMES} />
+      <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={READER_NAMES} />
     </>
   );
 };

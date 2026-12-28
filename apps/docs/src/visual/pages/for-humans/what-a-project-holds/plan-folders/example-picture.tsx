@@ -1,11 +1,16 @@
-import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
-import { sheetHeight } from '@/figure/drawings/sheet-layout';
-import type { Box, Point } from '@/figure/look/point';
-import type { ExampleGroup, ExampleLeaf, ExamplePlanId } from '@/visual/pages/for-humans/example';
+import type { Box } from '@/figure/look/point';
+import {
+  EXAMPLE_GROUPS,
+  EXAMPLE_LEAVES,
+  type ExampleGroup,
+  type ExampleLeaf,
+  type ExamplePlanId,
+  exampleLabel,
+} from '@/visual/pages/for-humans/example';
 import { chipBox } from '@/visual/pages/for-humans/parts';
 
-import { Chip, CodeGroup, type Columns, type Frame, type TreeRow, capsuleOfRow, groupOfRows } from './project-picture';
-import { ScopeRing, grow } from './scene';
+import { Chip, CodeGroup, type Frame, type TreeRow, capsuleOfRow, groupOfRows } from './project-picture';
+import { PairRings } from './scope-ring';
 
 const ROW_OFFSETS: Record<ExamplePlanId, number> = {
   root: 0,
@@ -26,7 +31,7 @@ const PARENTS: Partial<Record<ExamplePlanId, ExamplePlanId>> = {
   refunds: 'payments',
 };
 
-export const FILE_NAMES: Record<ExamplePlanId, string> = {
+const FILE_NAMES: Record<ExamplePlanId, string> = {
   root: 'README.md',
   website: 'website/',
   payments: 'payments/',
@@ -35,35 +40,14 @@ export const FILE_NAMES: Record<ExamplePlanId, string> = {
   refunds: 'refunds.md',
 };
 
-export const CODE_NAMES: Record<ExampleGroup | ExampleLeaf, string> = {
-  website: 'website',
-  payments: 'payments',
-  signIn: 'sign-in',
-  account: 'account',
-  refunds: 'refunds',
-};
-
 export const PLAN_ORDER: ExamplePlanId[] = ['root', 'website', 'signIn', 'account', 'payments', 'refunds'];
 
-export const LEAVES: ExampleLeaf[] = ['signIn', 'account', 'refunds'];
-
-export const GROUPS: ExampleGroup[] = ['website', 'payments'];
-
-export const FRAME_LINES: SheetLine[] = [
-  { text: 'What & why', kind: 'name' },
-  { text: 'users sign in by email', kind: 'note' },
-  { text: 'Approach', kind: 'name' },
-  { text: 'one form, then links', kind: 'note' },
-  { text: 'Where it stands', kind: 'name' },
-  { text: 'form done, links next', kind: 'note' },
-];
+export const LEAVES: ExampleLeaf[] = EXAMPLE_LEAVES.map(leaf => leaf.id);
 
 export type ExampleLayout = Frame & {
   rows: Record<ExamplePlanId, TreeRow>;
   groups: Record<ExampleGroup, Box>;
 };
-
-export type OverviewLayout = ExampleLayout & { card: Box };
 
 const rowsAt = (top: number): Record<ExamplePlanId, TreeRow> => {
   const rowOf = (id: ExamplePlanId): TreeRow => ({
@@ -83,12 +67,9 @@ const rowsAt = (top: number): Record<ExamplePlanId, TreeRow> => {
   };
 };
 
-type LayoutSpec = Omit<Frame, 'columns'> & {
-  columns: Columns;
-  top: number;
-};
+type LayoutSpec = Omit<Frame, 'codeNameY'> & { top: number };
 
-const layoutOf = (spec: LayoutSpec): ExampleLayout => {
+export const layoutOf = (spec: LayoutSpec): ExampleLayout => {
   const rows = rowsAt(spec.top);
   const right = spec.work.x + spec.work.width - 12;
   return {
@@ -101,47 +82,6 @@ const layoutOf = (spec: LayoutSpec): ExampleLayout => {
     },
   };
 };
-
-const withCard = (layout: ExampleLayout, at: Point, width: number): OverviewLayout => ({
-  ...layout,
-  card: { ...at, width, height: sheetHeight({ ...at, width }, FRAME_LINES) },
-});
-
-export const WIDE = withCard(
-  layoutOf({
-    width: 940,
-    height: 412,
-    project: { x: 16, y: 16, width: 908, height: 384 },
-    outline: { x: 36, y: 78, width: 484, height: 306 },
-    work: { x: 552, y: 96, width: 352, height: 280 },
-    columns: { treeX: 300, indent: 18, chipX: 590 },
-    top: 104,
-    pools: [
-      { at: { x: 300, y: 220 }, r: 260, colour: 'mint' },
-      { at: { x: 720, y: 220 }, r: 240, colour: 'cyan' },
-    ],
-  }),
-  { x: 56, y: 104 },
-  196,
-);
-
-export const TALL = withCard(
-  layoutOf({
-    width: 360,
-    height: 624,
-    project: { x: 4, y: 4, width: 352, height: 614 },
-    outline: { x: 10, y: 292, width: 182, height: 306 },
-    work: { x: 200, y: 310, width: 148, height: 280 },
-    columns: { treeX: 20, indent: 16, chipX: 228 },
-    top: 318,
-    pools: [
-      { at: { x: 180, y: 160 }, r: 200, colour: 'mint' },
-      { at: { x: 180, y: 440 }, r: 220, colour: 'cyan' },
-    ],
-  }),
-  { x: 16, y: 52 },
-  328,
-);
 
 export const PATH_WIDE = layoutOf({
   width: 940,
@@ -175,7 +115,7 @@ export const capsuleOf = (layout: ExampleLayout, id: ExamplePlanId): Box =>
   capsuleOfRow(layout.columns, layout.rows[id]);
 
 export const chipOf = (layout: ExampleLayout, leaf: ExampleLeaf): Box =>
-  chipBox({ x: layout.columns.chipX, y: layout.rows[leaf].y }, CODE_NAMES[leaf]);
+  chipBox({ x: layout.columns.chipX, y: layout.rows[leaf].y }, exampleLabel(leaf));
 
 export const partOf = (layout: ExampleLayout, id: ExamplePlanId): Box => {
   if (id === 'root') return layout.work;
@@ -191,9 +131,6 @@ export const partCorner = (id: ExamplePlanId): number => {
   return CORNERS.leaf;
 };
 
-const CAPSULE_CORNER = 15;
-const RING_ROOM = 5;
-
 interface PairRingProps {
   layout: ExampleLayout;
   plan?: ExamplePlanId;
@@ -202,10 +139,7 @@ interface PairRingProps {
 }
 
 export const PairRing = ({ layout, plan, part, corner }: PairRingProps) => (
-  <g>
-    {plan && <ScopeRing box={grow(capsuleOf(layout, plan), RING_ROOM)} corner={CAPSULE_CORNER + RING_ROOM} />}
-    <ScopeRing box={grow(part, 4)} corner={corner + 4} />
-  </g>
+  <PairRings capsule={plan && capsuleOf(layout, plan)} part={part} corner={corner} />
 );
 
 interface LayoutProps {
@@ -214,38 +148,23 @@ interface LayoutProps {
 
 export const ExampleCode = ({ layout }: LayoutProps) => (
   <>
-    {GROUPS.map((group, index) => (
+    {EXAMPLE_GROUPS.map((group, index) => (
       <CodeGroup
-        key={group}
-        box={layout.groups[group]}
-        name={CODE_NAMES[group]}
-        nameY={layout.rows[group].y}
+        key={group.id}
+        box={layout.groups[group.id]}
+        name={group.name}
+        nameY={layout.rows[group.id].y}
         delay={200 + index * 100}
       />
     ))}
-    {LEAVES.map((leaf, index) => (
+    {EXAMPLE_LEAVES.map((leaf, index) => (
       <Chip
-        key={leaf}
+        key={leaf.id}
         columns={layout.columns}
-        row={layout.rows[leaf]}
-        name={CODE_NAMES[leaf]}
+        row={layout.rows[leaf.id]}
+        name={leaf.name}
         delay={400 + index * 100}
       />
     ))}
   </>
-);
-
-interface OverviewProps {
-  layout: OverviewLayout;
-}
-
-export const OpenPlan = ({ layout }: OverviewProps) => (
-  <Sheet {...layout.card} owner='project' name='sign-in.md' note='plan' lines={FRAME_LINES} delay={150} />
-);
-
-export const CardRing = ({ layout }: OverviewProps) => (
-  <g>
-    <ScopeRing box={grow(capsuleOf(layout, 'signIn'), RING_ROOM)} corner={CAPSULE_CORNER + RING_ROOM} />
-    <ScopeRing box={grow(layout.card, 4)} corner={24} />
-  </g>
 );

@@ -4,6 +4,7 @@ import { Flash } from '@/figure/drawings/effects';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
+import { FADE, at } from '@/figure/look/motion';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
@@ -17,7 +18,6 @@ import {
   type Frame,
   FrameGround,
   Link,
-  Outgrown,
   TreeCapsules,
   TreeEdges,
   type TreeRow,
@@ -25,7 +25,7 @@ import {
   groupOfRows,
   rowCentre,
 } from './project-picture';
-import { ScopeRing, grow } from './scene';
+import { CAPSULE_CORNER, PairRings, grow } from './scope-ring';
 
 const LABEL =
   'The code and the split shape each other. One project holds payments/ in its code and, beside it, the plan folders with payments/ and refunds.md, linked to the code of refunds. Agent a7f2 is asked to add disputes. Before it writes code, it decides where the plan goes, and disputes.md appears under payments/. The plan stands alone, so the code of disputes is written as a module of its own under payments/, and a line links the two. Then the code of refunds grows into two concerns, cards and bank, and outgrows its plan: the grown code and refunds.md are both ringed in coral, and the code reads two concerns, one plan. So refunds.md becomes the folder refunds/ with cards.md and bank.md, each linked to its piece. The plans and the code have one shape.';
@@ -46,7 +46,6 @@ const PLAN_FOLLOWS = 4;
 const REST_TURN_MS = 2400;
 const INNER = 24;
 const CAPTION_ROOM = 240;
-const CAPSULE_CORNER = 15;
 
 type RowId = 'payments' | 'disputes' | 'refunds' | 'cards' | 'bank';
 
@@ -89,6 +88,23 @@ const TALL: Layout = {
     { at: { x: 280, y: 200 }, r: 190, colour: 'cyan' },
   ],
 };
+
+interface OutgrownProps {
+  box: Box;
+  corner: number;
+  delay: number;
+}
+
+const Outgrown = ({ box, corner, delay }: OutgrownProps) => (
+  <rect
+    {...box}
+    rx={corner}
+    strokeWidth='1.8'
+    strokeDasharray='5 4'
+    className={`fill-coral/[0.06] stroke-coral ${FADE}`}
+    style={at(delay)}
+  />
+);
 
 const drawingOf = (layout: Layout) => {
   const rows = rowsOf(layout);
@@ -172,10 +188,7 @@ const drawingOf = (layout: Layout) => {
       <RestCycle
         everyMs={REST_TURN_MS}
         items={pairs.map(pair => (
-          <g key={`${pair.plan.x}-${pair.plan.y}`}>
-            <ScopeRing box={grow(pair.plan, 5)} corner={CAPSULE_CORNER + 5} />
-            <ScopeRing box={grow(pair.part, 4)} corner={pair.corner + 4} />
-          </g>
+          <PairRings key={`${pair.plan.x}-${pair.plan.y}`} capsule={pair.plan} part={pair.part} corner={pair.corner} />
         ))}
       />
       <Actor

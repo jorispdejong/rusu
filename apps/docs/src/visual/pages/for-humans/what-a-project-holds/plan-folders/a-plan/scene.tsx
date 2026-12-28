@@ -1,8 +1,12 @@
+import { Ping } from '@/figure/drawings/effects';
+import { ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import type { Plan, PlanState } from '@/figure/drawings/plan-tree';
 import { Pool } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 import {
+  type ExampleGroup,
+  type ExampleLeaf,
   type ExamplePlanId,
   ExampleWork,
   type ExampleWorkLayout,
@@ -12,7 +16,7 @@ import {
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { capsuleBox } from '@/visual/pages/for-humans/parts';
 
-export type Composition = 'wide' | 'tall';
+type Composition = 'wide' | 'tall';
 
 export type Scene = {
   outline: Box;
@@ -32,9 +36,13 @@ export const MARKED: Record<ExamplePlanId, PlanState> = {
   refunds: 'started',
 };
 
+export const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
+
+const PING_REACH = 6;
+
 const OUTLINE_WIDTH: Record<Composition, number> = { wide: 316, tall: 348 };
 
-export const OUTLINE_HEIGHT = 196;
+const OUTLINE_HEIGHT = 196;
 
 const TREE_AT: Record<Composition, Record<ExamplePlanId, Point>> = {
   wide: {
@@ -64,14 +72,14 @@ const GROUP_WIDTH: Record<Composition, number> = { wide: 266, tall: 328 };
 
 const GROUP_HEIGHT = 44;
 
-const GROUP_INSET: Record<Composition, number> = { wide: 10, tall: 10 };
+const GROUP_INSET = 10;
 
-const GROUP_TOPS: Record<Composition, { website: number; payments: number }> = {
+const GROUP_TOPS: Record<Composition, Record<ExampleGroup, number>> = {
   wide: { website: 50, payments: 106 },
   tall: { website: 46, payments: 102 },
 };
 
-const CHIP_AT: Record<Composition, { signIn: Point; account: Point; refunds: Point }> = {
+const CHIP_AT: Record<Composition, Record<ExampleLeaf, Point>> = {
   wide: { signIn: { x: 95, y: 7 }, account: { x: 185, y: 7 }, refunds: { x: 103, y: 7 } },
   tall: { signIn: { x: 102, y: 7 }, account: { x: 193, y: 7 }, refunds: { x: 110, y: 7 } },
 };
@@ -88,11 +96,10 @@ export const sceneOf = (
     ExamplePlanId,
     Point
   >;
-  const inset = GROUP_INSET[composition];
   const tops = GROUP_TOPS[composition];
   const chips = CHIP_AT[composition];
   const groupAt = (top: number): Box => ({
-    x: project.x + inset,
+    x: project.x + GROUP_INSET,
     y: project.y + top,
     width: GROUP_WIDTH[composition],
     height: GROUP_HEIGHT,
@@ -128,9 +135,21 @@ export const treeOf = (
     isCursor: id === cursor,
   }));
 
-export const besideRight = (box: Box, gap = 14): Point => ({ x: box.x + box.width + gap, y: box.y + box.height / 2 });
+export const rowAt = (x: number, y: number, width: number): Box => ({ x, y, width, height: ROW_HEIGHT });
 
-export const middleOf = (box: Box): Point => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
+interface PlanPingProps {
+  capsule: Box;
+  delay?: number;
+}
+
+export const PlanPing = ({ capsule, delay }: PlanPingProps) => (
+  <Ping
+    x={capsule.x + capsule.width / 2}
+    y={capsule.y + capsule.height / 2}
+    r={capsule.width / 2 + PING_REACH}
+    delay={delay}
+  />
+);
 
 interface SceneBaseProps {
   scene: Scene;
