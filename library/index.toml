@@ -68,3 +68,6 @@ when = "The project writes down and steers its work in an issue tracker."
 [conventions.linear]
 when = "The issue tracker of the project is Linear."
 needs = ["issues"]
+
+[conventions.paper]
+when = "The project designs its screens in Paper."

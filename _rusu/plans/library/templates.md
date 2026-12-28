@@ -14,7 +14,7 @@ Once a template is written into a project, the library plays no further part. So
 
 The list is grouped only when a clear grouping shows itself.
 
-A template holds only what is true of any project that uses its language, framework or tool.
+The library carries one opinionated way of working. A template holds what is true of any project that uses its language, framework or tool, and the choices of that way of working, stated as rules. A project that disagrees with a choice changes its own copy.
 
 - A template holds only the convention, as the agent that follows it in a project reads it. When a project takes a template is stated in the index, which belongs to [reach.md](reach.md).
 - A language has a template for its best practices, one for its unit tests and one for its test scripts. A framework template adds to its language template and does not repeat it. It names the templates it adds to at its top.
@@ -28,7 +28,7 @@ A template holds only what is true of any project that uses its language, framew
 - A template is for a choice a project makes, such as a language, a framework or a tool. A rule every project starts with is a section of the project manual a new project receives, which belongs to [engine/project-instructions/starter-files.md](../engine/project-instructions/starter-files.md).
 - The best practices template and the test scripts template of each language hold the rule against comments. The one docstring a template requires is that of a tool a model reads in order to call it.
 - A review is a reading of the best practices template, so the library holds no separate review template.
-- A kind of tool that many products offer has one template for what holds whatever the product is, and one template per product that adds to it. The issue tracker is such a kind. `issues` holds the line between a tracker and the plan folders, and `linear` holds how that is done in Linear.
+- A kind of tool that many products offer has one template for what holds whatever the product is, and one template per product that adds to it. The issue tracker is such a kind. `issues` holds the line between a tracker and the plan folders, and `linear` holds how that is done in Linear. The design tool is the exception, because each template of one holds the whole rule on designing, as [design-step.md](design-step.md) holds.
 
 ### The kinds of rule
 
@@ -38,23 +38,19 @@ A template holds rules of these kinds, and the kind decides what happens to a ru
 - **A rule of Rusu** follows from Rusu itself, such as code without comments. It stays.
 - **A rule of one project** names something only that project has, such as a user id on every log call or a component library. It leaves. When a general rule stands behind it, that rule stays without the name.
 - **A rule of another part of the stack** holds only for a project that also uses that part, such as a rule of Next.js in a template on React. It moves to the template of that part, which is made when the library has none. So React, Next.js and Zustand each have a template, and the `needs` of a template in the index names only what every project that takes it uses.
-- **A matter of choice** fits any project on the part, and a good project may do otherwise. The ban on `useMemo` is one. What a template does with it waits for q-2adf.
+- **A matter of choice** fits any project on the part, and a good project may do otherwise. The ban on `useMemo` is one. It stays, stated as a rule like any other and not marked as a choice.
 
 The test runs in order. Picture a project that uses the part, and nothing else but what the `needs` names. A rule that is false there or points at nothing belongs to one project or to another part. Of a rule that makes sense there, ask whether a good project on the part could do the opposite. When it could, the rule is a matter of choice.
 
-The answer to q-2adf decides the following.
-
-- **Left out.** The rewrite removes the choices. Where a developer keeps the choices they always make then has no home, so it is raised as a question.
-- **Marked as a choice.** Each choice stands apart from the rest of its template, with its reason and when it does not fit.
-- **Kept as a rule.** The choices stay as they are. The sentence above on what a template holds is rewritten to say that the library carries one way of working.
-
-Under the last two answers, the choices a developer always makes live in the templates.
-
 ### Tools outside the repository
 
-Such a tool has rules an agent cannot read from the code, such as where a design is drawn. The library covers the issue tracker in general, Linear, LangSmith and Supabase. Which further tools get a template waits for q-b681. The general rule that a screen is designed before it is built belongs to [design-step.md](design-step.md), and a template for a design tool adds to whatever form that rule gets.
+Such a tool has rules an agent cannot read from the code, such as where a design is drawn. The library covers the issue tracker in general, Linear, LangSmith, Supabase and Paper. The rule that a screen is designed before it is built stands inside the template of a design tool, and [design-step.md](design-step.md) holds what that rule says.
+
+A template on such a tool holds only the faults and limits of the tool that its documentation states or that show when they are tried. A tool changes without a release of Rusu, so a fault that no longer shows leaves the template.
 
 How an idea is weighed is true of a request from any source, so it belongs to the intake manual of the engine, which [entering-and-leaving.md](../engine/recursive-planning/entering-and-leaving.md) holds. `issues` links to it and holds only what happens to the issue.
+
+An issue has one status between its design and its building, which is Ready. Any agent may build an issue that is Ready, and the user is not asked again. The one decision of the user before the building is to accept the idea.
 
 An issue names its plan, and a plan names no issue, because an issue changes without a commit and nothing flags a plan that names it.
 
@@ -62,9 +58,7 @@ An issue names its plan, and a plan names no issue, because an issue changes wit
 
 - [x] The templates, free of the rules of one project and of another part of the stack, with the index and the docs figures that draw them
 - [x] The line between `issues` and the intake manual
-- [!] The matters of choice in the templates, awaiting answer to q-2adf
-- [!] Templates for further tools outside the repository, awaiting answer to q-b681
-- [!] Whether the status Ready of `issues` and `linear` splits in two, awaiting answer to q-de75
+- [x] The template for Paper
 
 ## Open threads
 

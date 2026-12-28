@@ -8,15 +8,11 @@ How an agent works in one design tool, and which design tools the library covers
 
 ## Approach
 
-The design step is offered as a template of the library. The form of it waits for q-eb08, and each answer leads to a different set of files.
-
-- **Research and drawing apart.** One template holds the research and one holds the drawing. A template per design tool adds to the one on drawing.
-- **One general template.** It holds both, and a template per design tool adds to it.
-- **Only per design tool.** The rule stands inside the template of each tool. It then waits for a design tool among the answers to q-b681, and without one the library offers no design step.
+The rule stands inside the template of each design tool, and no general template holds it. Paper is the design tool the library covers, so `paper` holds the rule. A template for a second design tool states the rule again in its own words. A project without a design tool gets no design step from the library.
 
 ### What the rule holds
 
-The projects that already draw first agree on this, so it holds in every form.
+The projects that already draw first agree on this, so the template of every design tool holds it.
 
 - A change to what a screen looks like or how it behaves is designed before it is built. A code change that leaves every screen looking and behaving the same needs no design.
 - An agent that cannot reach the design tool skips the step, and the change goes straight to code.
@@ -25,16 +21,19 @@ The projects that already draw first agree on this, so it holds in every form.
 - The maker reviews the finished design once before any code is written.
 - A plan names no design file, page or board, because a design changes without a commit.
 
-Research comes before drawing, for a part that respected products already solve well. A novel or trivial part is not researched, because no product shows how it is done or it has nothing to teach.
+Research comes before drawing, for a part that respected products already solve well. The template also holds how such a part is researched and where the research is kept. A novel or trivial part is not researched, because no product shows how it is done or it has nothing to teach.
 
-An agent that never opens the template can still build a screen that nobody designed. So the first of these rules is stated in full in the project manual of a project that takes the template, as [conventions.md](../engine/project-instructions/conventions.md) holds for such a rule.
+An agent that never opens the template can still build a screen that nobody designed. So the first of these rules is stated in full in the project manual of a project that takes the template. The template names this itself, so the agent that takes it adds the rule there, as [conventions.md](../engine/project-instructions/conventions.md) holds for such a rule.
 
-Whether a design waits for a yes of the user, at which sizes it is drawn and which states it covers differ per project. They are matters of choice, so the answer to q-2adf in [templates.md](templates.md) decides how the template treats them.
+The projects differ on these, and the template takes one side, as [templates.md](templates.md) holds for a matter of choice.
+
+- **The yes of the user.** A design waits for a yes only when the plan of the work says so.
+- **The sizes.** A board is as wide as its part renders.
+- **The states.** Every state a part takes is drawn, also the empty one and the error.
 
 ## Steps
 
-- [!] The form of the template, awaiting answer to q-eb08
-- [!] The text of the template and its table in the index, awaiting answers to q-eb08 and q-2adf
+- [x] The rule inside the template of Paper, with its table in the index
 
 ## Open threads
 
@@ -42,4 +41,4 @@ No open threads yet.
 
 ## Supporting docs
 
-- Before writing the template, read [design-rules-of-projects.md](_docs/design-rules-of-projects.md), which holds what the projects share and where they differ.
+- Before changing the rule or writing the template of another design tool, read [design-rules-of-projects.md](_docs/design-rules-of-projects.md), which holds what the projects share and where they differ.
