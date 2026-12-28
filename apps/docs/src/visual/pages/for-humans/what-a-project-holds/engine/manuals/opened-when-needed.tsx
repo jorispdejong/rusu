@@ -16,7 +16,16 @@ import { Block } from '@/visual/pages/for-humans/block';
 import { blockBox, cardBox } from '@/visual/pages/for-humans/parts';
 
 import { type Limb, type Scene, TALL, WIDE } from './manual-tree-scene';
-import { DOOR_STEP, LABEL, PLANNING_STEP, STEPS, SUMMARY, UNREAD_STEP, UPKEEP_STEP } from './opened-when-needed-story';
+import {
+  COMMUNICATION_STEP,
+  DOOR_STEP,
+  LABEL,
+  PLANNING_STEP,
+  STEPS,
+  SUMMARY,
+  UNREAD_STEP,
+  UPKEEP_STEP,
+} from './opened-when-needed-story';
 
 type Manual = { name: string; moment: string };
 
@@ -24,11 +33,13 @@ const READER = 'reader';
 const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 const AT_DOOR = 0;
 const AT_PLANNING = 1;
-const AT_CLOSE_OUT = 2;
-const READER_STOPS = [ABSENT, ABSENT, ABSENT, AT_DOOR, AT_PLANNING, AT_CLOSE_OUT];
+const AT_COMMUNICATION = 2;
+const AT_CLOSE_OUT = 3;
+const READER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, AT_DOOR, AT_PLANNING, AT_COMMUNICATION, AT_CLOSE_OUT];
 
 const DOOR_NAME = 'AGENTS.md';
 const PLANNING: Manual = { name: 'the plan folders', moment: 'at the start of every session' };
+const COMMUNICATION: Manual = { name: 'communication', moment: 'at the start of every session' };
 const UPKEEP: Manual = { name: 'self-maintenance', moment: 'when the way of working changes' };
 const CLOSE_OUT = 2;
 
@@ -38,6 +49,8 @@ const PLANNING_MANUALS: Manual[] = [
   { name: 'closing out', moment: 'before the first commit' },
   { name: 'merging', moment: 'before a branch is merged' },
 ];
+
+const COMMUNICATION_MANUALS: Manual[] = [{ name: 'asking in the chat', moment: 'before the first question' }];
 
 const UPKEEP_MANUALS: Manual[] = [
   { name: 'writing an instruction', moment: 'before a statement is written' },
@@ -49,7 +62,7 @@ const BLOCK_CORNER = 10;
 
 const readerRoute = (scene: Scene): Route => ({
   from: scene.reader.from,
-  legs: [scene.reader.door, scene.reader.planning, scene.reader.closeOut],
+  legs: [scene.reader.door, scene.reader.planning, scene.reader.communication, scene.reader.closeOut],
   exit: scene.reader.exit,
 });
 
@@ -120,12 +133,22 @@ const drawingOf = (scene: Scene) => (
       opened={CLOSE_OUT}
       step={PLANNING_STEP}
     />
+    <Branch
+      parent={scene.communication}
+      manual={COMMUNICATION}
+      isRead
+      manuals={COMMUNICATION_MANUALS}
+      step={COMMUNICATION_STEP}
+    />
     <Branch parent={scene.upkeep} manual={UPKEEP} isRead={false} manuals={UPKEEP_MANUALS} step={UPKEEP_STEP} />
     <OnArrival actor={READER} stop={AT_DOOR}>
       <ReadSweep {...cardBox(scene.door, DOOR_NAME)} corner={CARD_CORNER} />
     </OnArrival>
     <OnArrival actor={READER} stop={AT_PLANNING}>
       <ReadSweep {...blockBox(scene.planning.row)} corner={BLOCK_CORNER} />
+    </OnArrival>
+    <OnArrival actor={READER} stop={AT_COMMUNICATION}>
+      <ReadSweep {...blockBox(scene.communication.row)} corner={BLOCK_CORNER} />
     </OnArrival>
     <OnArrival actor={READER} stop={AT_CLOSE_OUT}>
       <ReadSweep {...blockBox(scene.planning.children[CLOSE_OUT]!.row)} corner={BLOCK_CORNER} />

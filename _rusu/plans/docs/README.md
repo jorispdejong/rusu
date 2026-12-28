@@ -33,7 +33,7 @@ The `README.md` at the root of the repository leads to the docs. It gives the pr
 
 # Cursor
 
-In [for-humans/](for-humans/README.md), the next step is to draw the open parts of some figures, and other pages wait for the user's review. What happens to the pages of [ideas/](ideas/README.md) waits for the answer to `q-1dfe`.
+In [for-humans/](for-humans/README.md), the built pages wait for the user's review. What happens to the pages of [ideas/](ideas/README.md) waits for the answer to `q-1dfe`.
 
 # Open threads
 

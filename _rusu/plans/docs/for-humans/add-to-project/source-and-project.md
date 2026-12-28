@@ -16,12 +16,14 @@ An agent walks from the chip to what the command touches, and is gone at rest. W
 
 A step note is a short line of text that pops in for one step and leaves with it. It says what the drawing alone cannot, such as why a command acts as it does. Each figure gives it a place of its own.
 
+A note that lies on the line of an outline has a patch in the surface colour behind it, so the line does not run through the text. The patch is as wide as the widest text the note shows. [look.md](../../site/figure-kit/look.md) holds how the width of a text is worked out.
+
 The picture also sets the names in the workspace of an upgrade, which [upgrade.md](upgrade.md) draws. They are the folder `_rusu/.upgrade/` and its rows `old/`, `new/`, `local/` and `merged/`. The figures of [new-project.md](new-project.md) take only two things from the picture. These are the rounding of a block's corners and the place where an agent stands beside a command chip.
 
 ## Steps
 
 - [x] Build the picture of the source beside the project.
-- [ ] Measure the patch behind a note with the text widths of the [figure kit](../../site/figure-kit/look.md), in place of one average width.
+- [x] Put a patch behind a note on an outline, as wide as its text.
 
 ## Open threads
 

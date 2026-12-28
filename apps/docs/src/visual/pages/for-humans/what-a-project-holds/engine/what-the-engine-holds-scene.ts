@@ -32,6 +32,7 @@ export const WIDE: Scene = {
       { x: 262, y: 272, width: 168 },
       { x: 440, y: 272, width: 168 },
       { x: 262, y: 316, width: 168 },
+      { x: 440, y: 316, width: 168 },
     ],
     toCommands: { from: { x: 620, y: 268 }, to: { x: 690, y: 222 }, via: { x: 656, y: 262 } },
   },
@@ -54,13 +55,13 @@ export const WIDE: Scene = {
 
 export const TALL: Scene = {
   width: 360,
-  height: 812,
-  project: { x: 6, y: 6, width: 348, height: 592 },
+  height: 854,
+  project: { x: 6, y: 6, width: 348, height: 634 },
   door: { outline: { x: 20, y: 60, width: 148, height: 68 }, card: { x: 32, y: 72 } },
   hook: { outline: { x: 196, y: 60, width: 150, height: 68 }, row: { x: 204, y: 76, width: 134 } },
-  folder: { x: 14, y: 192, width: 332, height: 392 },
+  folder: { x: 14, y: 192, width: 332, height: 434 },
   manuals: {
-    outline: { x: 26, y: 254, width: 308, height: 316 },
+    outline: { x: 26, y: 254, width: 308, height: 358 },
     rows: [
       { x: 34, y: 268, width: 292 },
       { x: 34, y: 310, width: 292 },
@@ -69,22 +70,23 @@ export const TALL: Scene = {
       { x: 34, y: 436, width: 292 },
       { x: 34, y: 478, width: 292 },
       { x: 34, y: 520, width: 292 },
+      { x: 34, y: 562, width: 292 },
     ],
-    toCommands: { from: { x: 180, y: 570 }, to: { x: 180, y: 610 }, via: { x: 180, y: 590 } },
+    toCommands: { from: { x: 180, y: 612 }, to: { x: 180, y: 652 }, via: { x: 180, y: 632 } },
   },
   commands: {
-    place: { x: 6, y: 610, width: 348, height: 192 },
+    place: { x: 6, y: 652, width: 348, height: 192 },
     chips: [
-      { x: 24, y: 656 },
-      { x: 24, y: 702 },
-      { x: 24, y: 748 },
+      { x: 24, y: 698 },
+      { x: 24, y: 744 },
+      { x: 24, y: 790 },
     ],
   },
   reader: {
     from: { x: -40, y: 146 },
     door: { to: { x: 60, y: 146 }, tag: 'right' },
     manual: { to: { x: 180, y: 236 }, tag: 'right' },
-    command: { to: { x: 270, y: 676 }, tag: 'right' },
-    exit: { x: 400, y: 794 },
+    command: { to: { x: 270, y: 718 }, tag: 'right' },
+    exit: { x: 400, y: 836 },
   },
 };

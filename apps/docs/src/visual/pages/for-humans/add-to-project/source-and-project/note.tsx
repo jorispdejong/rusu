@@ -1,9 +1,9 @@
 import type { Point } from '@/figure/look/point';
+import { textWidth } from '@/figure/look/text-width';
 
 export const NOTE_SIZE = 14;
 export const NOTE_LOOK = 'fill-ink/65';
 
-const NOTE_UNIT = 0.53;
 const CUT_ROOM = 6;
 const CUT_RISE = 14;
 
@@ -24,7 +24,7 @@ interface NoteCutProps {
 }
 
 export const NoteCut = ({ at, texts }: NoteCutProps) => {
-  const width = Math.max(...texts.map(text => text.length * NOTE_SIZE * NOTE_UNIT));
+  const width = Math.max(...texts.map(text => textWidth(text, NOTE_SIZE)));
 
   return (
     <rect

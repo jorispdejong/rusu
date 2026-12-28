@@ -104,7 +104,7 @@ These hold for each page of the section.
 
 # Cursor
 
-Next is drawing the open parts of the figures of [what-a-project-holds/](what-a-project-holds/README.md), which needs no review first. The pages already built in the tree wait for the user's review, and the cursor of each folder lists its own. At the root these are [library.md](library.md), [installation.md](installation.md) and [add-to-project/](add-to-project/README.md). The user takes the setup of a new project first.
+The pages already built in the tree wait for the user's review, and the cursor of each folder lists its own. At the root these are [library.md](library.md), [installation.md](installation.md) and [add-to-project/](add-to-project/README.md). The user takes the setup of a new project first.
 
 # Open threads
 

@@ -18,7 +18,7 @@ import { blockBox, cardBox } from '@/visual/pages/for-humans/parts';
 import { type Scene, TALL, WIDE } from './what-the-engine-holds-scene';
 
 const LABEL =
-  'What the engine holds. A project holds the folder _rusu/. The Rusu engine has four parts. The front door, AGENTS.md, stands at the root of the project. The manuals stand inside _rusu/, and say how to work: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention, upgrading and setting up a user. The rusu commands stand outside the project, and do the mechanical work a manual names. The git hook runs after every commit, without an agent deciding to. Agent a7f2 arrives and enters by the front door. It opens the manual its work needs, and runs the command that manual names.';
+  'What the engine holds. A project holds the folder _rusu/. The Rusu engine has four parts. The front door, AGENTS.md, stands at the root of the project. The manuals stand inside _rusu/, and say how to work: recursive planning, self-maintenance, communication with the user, writing an instruction, writing PROJECT.md, a new convention, upgrading and setting up a user. The rusu commands stand outside the project, and do the mechanical work a manual names. The git hook runs after every commit, without an agent deciding to. Agent a7f2 arrives and enters by the front door. It opens the manual its work needs, and runs the command that manual names.';
 
 const SUMMARY = 'the engine is the front door, the manuals, the rusu commands and the git hook';
 
@@ -48,6 +48,7 @@ const DOOR_NAME = 'AGENTS.md';
 const MANUALS = [
   'recursive planning',
   'self-maintenance',
+  'communication',
   'writing an instruction',
   'writing PROJECT.md',
   'a new convention',

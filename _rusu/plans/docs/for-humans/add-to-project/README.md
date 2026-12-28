@@ -17,11 +17,11 @@ The page Add to project gives the overview of what has to be added. The pages be
 - [x] [agent-chat.md](agent-chat.md) -> the chat between the user and their agent, shared by the figures of New project
 - [x] [existing-project.md](existing-project.md) -> why adding Rusu to code that is already there is skipped for now
 - [~] [upgrade.md](upgrade.md) -> how a newer version of the engine comes in, also when the project edited its copy
-- [~] [source-and-project.md](source-and-project.md) -> the picture of the source of Rusu beside a project, shared by the figures of Upgrade
+- [x] [source-and-project.md](source-and-project.md) -> the picture of the source of Rusu beside a project, shared by the figures of Upgrade
 
 # Cursor
 
-The pages of [overview.md](overview.md), [new-project.md](new-project.md) and [upgrade.md](upgrade.md) wait for the user's review. The patch behind a note in [source-and-project.md](source-and-project.md) can be done before that review.
+The pages of [overview.md](overview.md), [new-project.md](new-project.md) and [upgrade.md](upgrade.md) wait for the user's review.
 
 # Open threads
 

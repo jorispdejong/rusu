@@ -19,7 +19,7 @@ Each page below shows its component as a still picture, as the [README](../READM
 
 # Cursor
 
-Next is drawing the open parts of the figures of [engine/](engine/README.md). Its figures and those of [project-instructions/](project-instructions/README.md) wait for the user's review.
+The figures of [engine/](engine/README.md) and those of [project-instructions/](project-instructions/README.md) wait for the user's review.
 
 # Open threads
 

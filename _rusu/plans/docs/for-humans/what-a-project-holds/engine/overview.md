@@ -15,7 +15,7 @@ The page has two figures, each under a heading of its own. It closes with a cont
 The figure names the four parts of the engine and shows where each stands.
 
 - **The front door**, `AGENTS.md`, stands in the project beside `_rusu/`.
-- **The manuals** say how to work. They stand inside `_rusu/` in one outline, with one block per manual of `engine/docs/` except communication. Each block is named by what the manual is for, not by its file name: recursive planning, self-maintenance, writing an instruction, writing PROJECT.md, a new convention, upgrading and setting up a user. The runbook `SET_UP_THIS_PROJECT.md` also stands in `_rusu/docs/`. It belongs to the project, so it is no block of the engine.
+- **The manuals** say how to work. They stand inside `_rusu/` in one outline, with one block per manual of `engine/docs/`. Each block is named by what the manual is for, not by its file name: recursive planning, self-maintenance, communication, writing an instruction, writing PROJECT.md, a new convention, upgrading and setting up a user. The runbook `SET_UP_THIS_PROJECT.md` also stands in `_rusu/docs/`. It belongs to the project, so it is no block of the engine.
 - **The `rusu` commands** do the mechanical work. They stand in a dashed place outside the project, as the chips `rusu coverage`, `rusu drift` and `rusu upgrade`. A line runs to them from the manuals, because a manual names the command.
 - **The git hook** runs a command after every commit. It stands in the project as one block in an outline named git hook. The block is named by its moment, after a commit. What the hook runs is drawn on [hooks.md](hooks.md).
 
@@ -29,7 +29,7 @@ The story builds in this order.
 6. `a7f2` opens recursive planning.
 7. `a7f2` runs `rusu coverage`.
 
-In the wide composition the door stands above the git hook, both left of `_rusu/`. The manuals fill two columns from the top, so the last row holds one block at the left. In the tall composition the door and the git hook share the top row of the project. `_rusu/` stands below them, with the manuals one under the other. The commands stand below the project.
+In the wide composition the door stands above the git hook, both left of `_rusu/`. The manuals fill two columns. In the tall composition the door and the git hook share the top row of the project. `_rusu/` stands below them, with the manuals one under the other. The commands stand below the project.
 
 ### The same in every project
 
@@ -49,7 +49,6 @@ The story builds in this order.
 - [x] Write the page.
 - [x] Build the two figures.
 - [x] List the pages below it.
-- [ ] Draw the manual of communication as a block in the figure of what the engine holds.
 - [ ] The user reviews the page.
 
 ## Open threads

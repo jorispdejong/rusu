@@ -8,14 +8,15 @@ The page The engine names the `rusu` commands as one of its parts. A reader does
 
 The page has two figures, each under a heading of its own. The first, [One program outside every project](#one-program-outside-every-project), shows where the commands stand. The second, [A manual says when, a command does the work](#a-manual-says-when-a-command-does-the-work), shows what work they do.
 
-The text lists every command group of the program, as its usage text groups them. The figure of the one program shows one command for each group it draws, so the program stays a few large forms.
+The text lists every command group of the program, as its usage text groups them. The figure of the one program shows one command for each group, so the program stays a few large forms.
 
 ### One program outside every project
 
-The `rusu` program is a dashed place outside the projects, with a version note. It holds a row for each group except the questions. A row has a caption in caps and one command chip.
+The `rusu` program is a dashed place outside the projects, with a version note. It holds a row for each group. A row has a caption in caps and one command chip.
 
 - The project has `rusu upgrade`.
 - The plans have `rusu coverage add`.
+- The questions have `rusu questions raise`.
 - The git hook has `rusu hooks install`.
 - The library has `rusu library list`.
 - The program itself has `rusu self update`.
@@ -55,7 +56,6 @@ In the tall composition the program stands above the project. `rusu coverage add
 
 - [x] Write the page.
 - [x] Build the two figures.
-- [ ] Draw a row for the group of the questions in the figure of the one program.
 - [ ] The user reviews the page.
 
 ## Open threads

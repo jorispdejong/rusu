@@ -19,7 +19,7 @@ The figures here stay out of recursive planning and self-maintenance, because ot
 
 # Cursor
 
-Next is drawing the open parts of the figures of [overview.md](overview.md), [manuals.md](manuals.md) and [commands.md](commands.md). The figures of all four pages wait for the user's review.
+The figures of all four pages wait for the user's review.
 
 # Open threads
 

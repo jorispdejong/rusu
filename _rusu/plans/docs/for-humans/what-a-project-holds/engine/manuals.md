@@ -17,23 +17,25 @@ The figure shows a part of the manuals as a tree that starts at the front door. 
     - binding a plan to code, "before work on a plan of code"
     - closing out, "before the first commit"
     - merging, "before a branch is merged"
+- The manual of communication, "at the start of every session", leads on to this one:
+    - asking in the chat, "before the first question"
 - The manual of self-maintenance, "when the way of working changes", leads on to these:
     - writing an instruction, "before a statement is written"
     - writing PROJECT.md, "before PROJECT.md is edited"
 
 The story builds in this order.
 
-1. The door appears with the two manuals it leads to.
+1. The door appears with the three manuals it leads to.
 2. The manuals below the plan folders appear.
-3. The manuals below self-maintenance appear.
-4. Agent `a7f2` reads the door and the manual of the plan folders.
-5. Before its first commit, `a7f2` opens closing out. Every manual it does not read fades at that moment, which shows that the rest stays closed.
+3. The manual below communication appears.
+4. The manuals below self-maintenance appear.
+5. Agent `a7f2` reads the door, then the manual of the plan folders, then the manual of communication.
+6. Before its first commit, `a7f2` opens closing out. Every manual it does not read fades at that moment, which shows that the rest stays closed.
 
 ## Steps
 
 - [x] Write the page.
 - [x] Build the figure.
-- [ ] Draw the manual of communication as the third manual the front door leads to, as the text names it.
 - [ ] The user reviews the page.
 
 ## Open threads
