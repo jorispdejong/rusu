@@ -119,7 +119,12 @@ const noteOffset = (rows: RowsLayout, name: string, note: string): number | unde
   return offset + textWidth(note, NOTE_SIZE) <= rows.width ? offset : undefined;
 };
 
-const FileRows = ({ files, rows }: { files: PlacedFile[]; rows: RowsLayout }) => (
+interface FileRowsProps {
+  files: PlacedFile[];
+  rows: RowsLayout;
+}
+
+const FileRows = ({ files, rows }: FileRowsProps) => (
   <>
     {files.map(({ name, owner, note, step }, index) => {
       const box = rowBox(rows, index);

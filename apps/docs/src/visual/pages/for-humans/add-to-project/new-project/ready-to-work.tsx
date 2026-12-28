@@ -6,30 +6,21 @@ import { Place, PlaceName } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project';
+import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project/block-corner';
 import { BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
-import { AgentChat, type ChatEntry, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
+import { AgentChat } from './agent-chat';
+import type { ChatEntry } from './chat-entry';
+import { besideEntry, chatEntryBox } from './chat-layout';
 import { FIRST_MESSAGE } from './first-message';
 import { PlacedFiles } from './placed-files';
 import { PLACING_CHAT } from './placing-chat';
-import { type FilesLayout, INIT, SETUP, TALL_FILES, USER_FILE, WIDE_FILES } from './project-files';
+import { INIT, SETUP, USER_FILE } from './project-files';
+import { type ReadyScene, TALL, WIDE } from './ready-to-work-scene';
 import { SETUP_CHAT } from './setup-chat';
-import { type NotesLayout, PLAN_FILE, StandingNotes, TALL_NOTES, WIDE_NOTES, noteBoxes } from './setup-notes';
-
-type Layout = {
-  width: number;
-  height: number;
-  chat: ChatLayout;
-  files: FilesLayout;
-  user: Row;
-  plan: Row;
-  notes: NotesLayout;
-  agent: { atNotes: Point; atInit: Point; atName: Point };
-};
+import { type NotesLayout, PLAN_FILE, StandingNotes, noteBoxes } from './setup-notes';
 
 const LABEL =
   'Ready to work. The chat with agent a7f2 goes on from the end of the setup, scrolled down. On the right, Set up project lists what was written: PROJECT.md says what the project is and what its stack is, and plans/product-page.md holds the first plan. a7f2 checks the whole setup, and every point gets a check. It runs rusu init --finish. The project my-project is back with all its files, and the new plan and the USER.md of the user stand among them. The folder _rusu/.init/ is deleted. a7f2 commits the project, and it is ready to work in.';
@@ -73,47 +64,7 @@ const CHECK_STAGGER_MS = 600;
 const CHECK_INSET = 26;
 const PLACE_CORNER = 25;
 
-const WIDE: Layout = {
-  width: 940,
-  height: 484,
-  chat: { box: { x: 20, y: 14, width: 310, height: 456 }, gap: 16, earlierRoom: 118 },
-  files: {
-    ...WIDE_FILES,
-    project: { ...WIDE_FILES.project, height: 456 },
-    rusu: { ...WIDE_FILES.rusu, height: 288 },
-    templates: { ...WIDE_FILES.templates, outline: { ...WIDE_FILES.templates.outline, height: 211 } },
-  },
-  user: { x: 724, y: 246, width: 146 },
-  plan: { x: 568, y: 387, width: 220 },
-  notes: WIDE_NOTES,
-  agent: { atNotes: { x: 868, y: 222 }, atInit: { x: 560, y: 406 }, atName: { x: 508, y: 37 } },
-};
-
-const TALL: Layout = {
-  width: 360,
-  height: 1172,
-  chat: { box: { x: 6, y: 6, width: 348, height: 404 }, gap: 12, earlierRoom: 106 },
-  files: {
-    ...TALL_FILES,
-    project: { ...TALL_FILES.project, height: 742 },
-    rusu: { ...TALL_FILES.rusu, height: 486 },
-    templates: {
-      outline: { ...TALL_FILES.templates.outline, height: 312 },
-      rows: [
-        { x: 48, y: 844, width: 264 },
-        { x: 48, y: 940, width: 264 },
-        { x: 48, y: 988, width: 264 },
-        { x: 48, y: 1036, width: 264 },
-      ],
-    },
-  },
-  user: { x: 48, y: 892, width: 264 },
-  plan: { x: 48, y: 1084, width: 264 },
-  notes: TALL_NOTES,
-  agent: { atNotes: { x: 322, y: 661 }, atInit: { x: 318, y: 690 }, atName: { x: 160, y: 446 } },
-};
-
-const agentRoute = ({ chat, agent }: Layout): Route => ({
+const agentRoute = ({ chat, agent }: ReadyScene): Route => ({
   from: besideEntry({ ...chatEntryBox(chat, CHAT, 0), width: 200 }),
   legs: [
     { to: agent.atNotes, tag: 'above' },
@@ -123,7 +74,11 @@ const agentRoute = ({ chat, agent }: Layout): Route => ({
   ],
 });
 
-const CheckedNotes = ({ layout }: { layout: NotesLayout }) => (
+interface CheckedNotesProps {
+  layout: NotesLayout;
+}
+
+const CheckedNotes = ({ layout }: CheckedNotesProps) => (
   <Part steps={[START_STEP]} until={FINISH_STEP}>
     <StandingNotes layout={layout} />
     <OnArrival actor={AGENT} stop={AT_NOTES}>
@@ -164,7 +119,7 @@ const DeletedFolder = ({ x, y, width }: Row) => (
   </g>
 );
 
-const drawingOf = (layout: Layout) => (
+const drawingOf = (layout: ReadyScene) => (
   <>
     <Pool cx={layout.chat.box.x + 150} cy={layout.chat.box.y + 160} r={210} colour='mint' />
     <Pool cx={layout.files.project.x + 280} cy={layout.files.project.y + 200} r={270} colour='cyan' />

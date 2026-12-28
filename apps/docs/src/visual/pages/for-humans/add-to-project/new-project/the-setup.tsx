@@ -9,17 +9,19 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project';
+import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project/block-corner';
 import { Block } from '@/visual/pages/for-humans/block';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
-import { AgentChat, type ChatEntry, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
+import { AgentChat } from './agent-chat';
 import { Carried } from './carried';
+import type { ChatEntry } from './chat-entry';
+import { type ChatLayout, besideEntry, chatEntryBox } from './chat-layout';
 import { FIRST_MESSAGE } from './first-message';
 import { PlacedFiles } from './placed-files';
 import { PLACING_CHAT } from './placing-chat';
 import { type FilesLayout, INIT, SETUP, TALL_FILES, WIDE_FILES } from './project-files';
-import { PLACED_STEP, READ_STEP, SETUP_CHAT, SETUP_STEP } from './setup-chat';
+import { PLACED_STEP, PROMPT, READ_STEP, SETUP_CHAT, SETUP_STEP } from './setup-chat';
 import { type NotesLayout, TALL_NOTES, WIDE_NOTES, WrittenNotes } from './setup-notes';
 
 type Layout = {
@@ -52,8 +54,6 @@ const STEPS: FigureStep[] = [
   { text: 'the user names the first thing to build' },
   { agent: 'a7f2', text: 'adds a plan for it' },
 ];
-
-const PROMPT = 'set-up-project.md';
 
 const EARLIER: ChatEntry[] = [...FIRST_MESSAGE, ...PLACING_CHAT];
 const READ_ENTRY = 0;
@@ -127,14 +127,22 @@ const agentRoute = (layout: Layout): Route => {
   };
 };
 
-const FilesBefore = ({ layout }: { layout: FilesLayout }) => (
+interface FilesBeforeProps {
+  layout: FilesLayout;
+}
+
+const FilesBefore = ({ layout }: FilesBeforeProps) => (
   <Part steps={[PLACED_STEP]} until={SETUP_STEP}>
     <PlacedFiles layout={layout} label='templates' />
     <Block {...layout.init} name={INIT} owner='engine' delay={300} />
   </Part>
 );
 
-const Prompt = ({ layout }: { layout: Layout }) => (
+interface PromptProps {
+  layout: Layout;
+}
+
+const Prompt = ({ layout }: PromptProps) => (
   <Part steps={[READ_STEP]} until={SETUP_STEP}>
     <Carried from={SETUP_STEP} by={carryOf(layout)}>
       <Travel from={layout.files.init} to={layout.prompt}>

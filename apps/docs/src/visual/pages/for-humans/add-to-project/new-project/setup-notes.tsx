@@ -60,7 +60,12 @@ export const TALL_NOTES: NotesLayout = {
 export const noteBoxes = ({ notes, width }: NotesLayout): Box[] =>
   notes.map(({ x, y }) => ({ x, y, width, height: NOTE_HEIGHT }));
 
-const NoteText = ({ box: { x, y }, note }: { box: Box; note: Note }) => {
+interface NoteTextProps {
+  box: Box;
+  note: Note;
+}
+
+const NoteText = ({ box: { x, y }, note }: NoteTextProps) => {
   const fileWidth = Math.round(monoWidth(note.file, FILE_SIZE) + FILE_PAD * 2);
 
   return (
@@ -77,7 +82,11 @@ const NoteText = ({ box: { x, y }, note }: { box: Box; note: Note }) => {
   );
 };
 
-export const WrittenNotes = ({ layout }: { layout: NotesLayout }) =>
+interface NotesProps {
+  layout: NotesLayout;
+}
+
+export const WrittenNotes = ({ layout }: NotesProps) =>
   noteBoxes(layout).map((box, index) => {
     const note = NOTES[index]!;
 
@@ -90,5 +99,5 @@ export const WrittenNotes = ({ layout }: { layout: NotesLayout }) =>
     );
   });
 
-export const StandingNotes = ({ layout }: { layout: NotesLayout }) =>
+export const StandingNotes = ({ layout }: NotesProps) =>
   noteBoxes(layout).map((box, index) => <NoteText key={NOTES[index]!.text} box={box} note={NOTES[index]!} />);

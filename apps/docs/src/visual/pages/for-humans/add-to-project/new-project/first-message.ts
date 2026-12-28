@@ -1,6 +1,6 @@
-import type { ChatEntry } from './agent-chat';
+import type { ChatEntry } from './chat-entry';
 
-export const ASK_STEP = 1;
+const ASK_STEP = 1;
 export const READ_STEP = 2;
 export const INSTALL_STEP = 3;
 export const CHECK_STEP = 4;

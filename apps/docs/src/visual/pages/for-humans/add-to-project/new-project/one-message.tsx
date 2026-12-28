@@ -7,25 +7,19 @@ import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { BLOCK_CORNER, besideChip } from '@/visual/pages/for-humans/add-to-project/source-and-project';
+import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project/block-corner';
+import { besideChip } from '@/visual/pages/for-humans/add-to-project/source-and-project/command';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
+import { blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
-import { AgentChat, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
+import { AgentChat } from './agent-chat';
+import { besideEntry, chatEntryBox } from './chat-layout';
 import { CHECK_STEP, FIRST_MESSAGE, INIT_STEP, INSTALL_STEP, READ_STEP } from './first-message';
-
-type Layout = {
-  width: number;
-  height: number;
-  chat: ChatLayout;
-  docs: { place: Box; pages: Row[]; agent: Point };
-  machine: { place: Box; rusu: Row; rusuAgent: Point; tools: Box; toolRows: Row[]; toolsAgent: Point };
-  project: { place: Box; chip: Point };
-};
+import { type MessageScene, TALL, WIDE } from './one-message-scene';
+import { PROJECT } from './project-files';
 
 const LABEL =
   'One message. In the chat with their agent the user types: read docs.rusu.app/for-agents and add Rusu to my project. Agent a7f2 does the rest, and the chat says what it is doing. It reads the docs, which hold how to install the command, how a new project starts and what an existing project asks. It installs rusu on the machine of the user. It checks that the machine has git, curl and tar. It makes a new folder, my-project, and runs rusu init in it.';
@@ -52,65 +46,9 @@ const FIRST_WORK = 1;
 const DOCS = 'docs.rusu.app/for-agents';
 const PAGES = ['install the command', 'new project', 'existing project'];
 const TOOLS = ['git', 'curl', 'tar'];
-const INIT = 'rusu init';
+const INIT_COMMAND = 'rusu init';
 
-const WIDE: Layout = {
-  width: 940,
-  height: 408,
-  chat: { box: { x: 20, y: 14, width: 310, height: 380 }, gap: 24 },
-  docs: {
-    place: { x: 370, y: 14, width: 550, height: 110 },
-    pages: [
-      { x: 390, y: 68, width: 186 },
-      { x: 586, y: 68, width: 142 },
-      { x: 738, y: 68, width: 162 },
-    ],
-    agent: { x: 884, y: 40 },
-  },
-  machine: {
-    place: { x: 370, y: 148, width: 550, height: 246 },
-    rusu: { x: 394, y: 204, width: 190 },
-    rusuAgent: { x: 606, y: 222 },
-    tools: { x: 384, y: 284, width: 210, height: 86 },
-    toolRows: [
-      { x: 394, y: 310, width: 58 },
-      { x: 460, y: 310, width: 58 },
-      { x: 526, y: 310, width: 58 },
-    ],
-    toolsAgent: { x: 616, y: 328 },
-  },
-  project: { place: { x: 652, y: 190, width: 248, height: 180 }, chip: { x: 672, y: 262 } },
-};
-
-const TALL: Layout = {
-  width: 360,
-  height: 914,
-  chat: { box: { x: 6, y: 6, width: 348, height: 294 }, gap: 14 },
-  docs: {
-    place: { x: 6, y: 312, width: 348, height: 154 },
-    pages: [
-      { x: 22, y: 364, width: 316 },
-      { x: 22, y: 410, width: 152 },
-      { x: 182, y: 410, width: 156 },
-    ],
-    agent: { x: 326, y: 338 },
-  },
-  machine: {
-    place: { x: 6, y: 488, width: 348, height: 418 },
-    rusu: { x: 22, y: 542, width: 256 },
-    rusuAgent: { x: 306, y: 560 },
-    tools: { x: 22, y: 606, width: 256, height: 78 },
-    toolRows: [
-      { x: 34, y: 628, width: 70 },
-      { x: 115, y: 628, width: 70 },
-      { x: 196, y: 628, width: 70 },
-    ],
-    toolsAgent: { x: 306, y: 646 },
-  },
-  project: { place: { x: 22, y: 710, width: 316, height: 176 }, chip: { x: 46, y: 780 } },
-};
-
-const agentRoute = (layout: Layout): Route => {
+const agentRoute = (layout: MessageScene): Route => {
   const desk = besideEntry({ ...chatEntryBox(layout.chat, FIRST_MESSAGE, FIRST_WORK), width: 190 });
 
   return {
@@ -119,13 +57,17 @@ const agentRoute = (layout: Layout): Route => {
       { to: layout.docs.agent, tag: 'left' },
       { to: layout.machine.rusuAgent, tag: 'above' },
       { to: layout.machine.toolsAgent, tag: 'above' },
-      { to: besideChip(layout.project.chip, INIT), tag: 'above' },
+      { to: besideChip(layout.project.chip, INIT_COMMAND), tag: 'above' },
     ],
     exit: desk,
   };
 };
 
-const Docs = ({ layout }: { layout: Layout['docs'] }) => (
+interface DocsProps {
+  layout: MessageScene['docs'];
+}
+
+const Docs = ({ layout }: DocsProps) => (
   <>
     <Place {...layout.place} name={DOCS} isOutside delay={100} steps={[READ_STEP]} />
     {PAGES.map((page, index) => (
@@ -147,7 +89,11 @@ const Docs = ({ layout }: { layout: Layout['docs'] }) => (
   </>
 );
 
-const Machine = ({ layout }: { layout: Layout['machine'] }) => (
+interface MachineProps {
+  layout: MessageScene['machine'];
+}
+
+const Machine = ({ layout }: MachineProps) => (
   <>
     <Place {...layout.place} name='your machine' delay={100} steps={[INSTALL_STEP]} />
     <Part steps={[INSTALL_STEP]}>
@@ -177,21 +123,25 @@ const Machine = ({ layout }: { layout: Layout['machine'] }) => (
   </>
 );
 
-const Project = ({ layout }: { layout: Layout['project'] }) => (
+interface ProjectProps {
+  layout: MessageScene['project'];
+}
+
+const Project = ({ layout }: ProjectProps) => (
   <>
     <Part steps={[INIT_STEP]}>
       <Added step={INIT_STEP} box={layout.place} corner={26}>
-        <Place {...layout.place} name='my-project' />
-        <CommandChip {...layout.chip} command={INIT} delay={500} />
+        <Place {...layout.place} name={PROJECT} />
+        <CommandChip {...layout.chip} command={INIT_COMMAND} delay={500} />
       </Added>
     </Part>
     <OnArrival actor={AGENT} stop={AT_CHIP}>
-      <Flash {...commandChipBox(layout.chip, INIT)} corner={23} />
+      <Flash {...commandChipBox(layout.chip, INIT_COMMAND)} corner={23} />
     </OnArrival>
   </>
 );
 
-const drawingOf = (layout: Layout) => (
+const drawingOf = (layout: MessageScene) => (
   <>
     <Pool cx={layout.chat.box.x + 150} cy={layout.chat.box.y + 160} r={210} colour='mint' />
     <Pool cx={layout.machine.place.x + 300} cy={layout.machine.place.y + 110} r={260} colour='cyan' />

@@ -1,24 +1,25 @@
-import type { ChatEntry } from './agent-chat';
+import type { ChatEntry } from './chat-entry';
 
 export const PLACED_STEP = 1;
 export const READ_STEP = 2;
 export const SETUP_STEP = 3;
-export const ASK_STEP = 4;
-export const ANSWER_STEP = 5;
+const ASK_STEP = 4;
+const ANSWER_STEP = 5;
 export const OFFER_STEP = 6;
-export const PICK_STEP = 7;
-export const ASK_STACK_STEP = 8;
-export const ANSWER_STACK_STEP = 9;
+const PICK_STEP = 7;
+const ASK_STACK_STEP = 8;
+const ANSWER_STACK_STEP = 9;
 export const ASK_PLAN_STEP = 10;
-export const ANSWER_PLAN_STEP = 11;
+const ANSWER_PLAN_STEP = 11;
 export const WRITE_PLAN_STEP = 12;
 
+export const PROMPT = 'set-up-project.md';
 export const DESCRIPTION = 'A shop for handmade ceramics';
 export const STACK = 'Next.js and Supabase';
 export const FIRST_PLAN = 'The page of one product';
 
 export const SETUP_CHAT: ChatEntry[] = [
-  { kind: 'command', verb: 'Reading', name: 'set-up-project.md', step: READ_STEP },
+  { kind: 'command', verb: 'Reading', name: PROMPT, step: READ_STEP },
   { kind: 'work', text: 'Reading what the setup needs', step: SETUP_STEP },
   { kind: 'agent', lines: ['What is this project?'], step: ASK_STEP },
   { kind: 'user', lines: [DESCRIPTION], step: ANSWER_STEP },
