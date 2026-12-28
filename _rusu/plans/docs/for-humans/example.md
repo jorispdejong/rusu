@@ -1,0 +1,33 @@
+# The example and its parts
+
+## What & why
+
+The figures of the section follow one project from page to page. A reader recognizes a part only when it has the same name, the same place in the project and the same look in each figure. This plan holds the project those figures share and the parts they draw it with. The plan of a page holds what its figures do with them. [figure-kit/](../site/figure-kit/README.md) holds the drawings that belong to no example, such as a file or a plan tree.
+
+## Approach
+
+The names, the nesting and the labels of the example come from one module, so they stay the same on every page. A figure adds only the positions.
+
+- **The project's own work** holds the group `website/` with sign-in and account, and the group `payments/` with refunds.
+- **The plan tree** nests the same way. `README` stands at the root, with a plan per group under it and a plan per part under the plan of its group.
+
+### The parts
+
+- **A group of the work** is a box in a light tint of the project's colour, with its name and a slash at the left.
+- **A piece of the work** is a small chip with a bar in the colour of its owner. A chip of something outside the project is dashed and stands without the bar.
+- **An instruction** is a flat block in a tint of its owner's colour, with its name in the middle. The name of a file is set in the code typeface, and any other name in the text typeface.
+- **The outline of a group** is a dotted line with a label on its top edge. The line and the label share the colour of their owner, which is the engine, the project, the user, the plan folders or the agent.
+
+### What happens to a part
+
+- **A part that is added or changed** pops at its step, with a mint flash around it. At every other step it stands still.
+- **A part that is kept true** changes at two arrivals of an agent. At the first it falls behind, and at the second it is brought back. When it falls behind, it gets a dashed coral outline and the mark for out of date. When it is brought back, it flashes in mint and the mark turns to a check. In a figure that does not move, it shows the check.
+- **An agent that keeps several parts true** goes from its home to the right of each part in turn, and returns home after each one.
+
+## Steps
+
+- [x] Build the example and the parts shared by the figures of the section.
+
+## Open threads
+
+No open threads yet.

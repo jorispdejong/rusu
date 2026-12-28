@@ -63,6 +63,26 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
+  "q-3d91": {
+    "path": "_rusu/plans/docs/for-humans",
+    "header": "One home for what many figures share",
+    "problem": "The figures of For humans repeat small drawings and sizes in the code of many pages. Examples are the corner of a block, the note that pops up, the ring around a conflict, the box of a sheet and the order of the example plans. Some of them stand in the folder of one page while another page uses them too. A change to one is easy to make in one place and forget in another. Bringing them together touches most pages and changes nothing a reader sees.",
+    "question": "Should the drawings and sizes that several pages use move to one place?",
+    "options": [
+      {
+        "label": "Bring them together",
+        "description": "What two or more pages use moves to the figure kit or to the shared parts of For humans."
+      },
+      {
+        "label": "Leave them",
+        "description": "Each page keeps its own copies, and a change is made in each of them."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:43:09Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
   "q-5839": {
     "path": "_rusu/plans/docs/for-humans/what-a-project-holds/user-instructions.md",
     "header": "A tool only one user has",
@@ -104,6 +124,46 @@
     ],
     "multiSelect": false,
     "createdAt": "2026-12-28T01:23:59Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-9039": {
+    "path": "_rusu/plans/docs/for-humans",
+    "header": "The colour of a struck line",
+    "problem": "When a line in a figure turns out wrong or is removed, it is struck through. The rule for figures says that the strike is in ink, the dark colour of the text, and that no red stands in a figure. The changed lines of a diff and the plan lines on https://docs.rusu.app/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now are struck in coral, the colour of an agent.",
+    "question": "Which colour should strike a line through?",
+    "options": [
+      {
+        "label": "Ink everywhere",
+        "description": "The figures that strike in coral change to follow the rule."
+      },
+      {
+        "label": "Coral is allowed",
+        "description": "The figures stay as they are, and the rule says when a strike is coral."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:42:02Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-917d": {
+    "path": "_rusu/plans/docs/for-humans",
+    "header": "The colour around the plan folders",
+    "problem": "In the figures of the docs a colour says who owns a part. The rule for figures says that what the project owns, such as its plans, is cyan, and that mint means something holds true and never marks an owner. The outline around the plan folders is drawn in a dark mint on every page that has one, also in the first figure on https://docs.rusu.app/for-humans, which you called finalized. So the drawings and the rule disagree.",
+    "question": "Which colour should the outline of the plan folders have?",
+    "options": [
+      {
+        "label": "Keep the mint",
+        "description": "The figures stay as they are, and the rule gets an exception for the plan folders."
+      },
+      {
+        "label": "Change to cyan",
+        "description": "The figures follow the rule. The plan folders then have the same colour as the other parts the project owns."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:42:02Z",
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
@@ -236,6 +296,46 @@
     ],
     "multiSelect": false,
     "createdAt": "2026-12-28T01:27:26Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-e209": {
+    "path": "_rusu/plans/docs",
+    "header": "Changes to page texts go unnoticed",
+    "problem": "When a code file changes, Rusu marks the plan that describes it, so an agent checks whether the plan still holds. The texts of the docs pages, in apps/docs/content, are left out of this. When someone rewrites a page, the plan of that page is not marked and can go stale without a sign. No plan says whether the texts are left out on purpose. This run found several plans that no longer matched their page.",
+    "question": "Should a change to the text of a docs page mark its plan for a check?",
+    "options": [
+      {
+        "label": "Yes, cover the texts",
+        "description": "The plan of each page also covers its text. Every edit of a text then asks for a check of the plan."
+      },
+      {
+        "label": "No, leave them out",
+        "description": "The texts stay out, and the plans record that this is on purpose."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:45:07Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-e9bc": {
+    "path": "_rusu/plans/docs",
+    "header": "The upgrade that is still called next",
+    "problem": "This question is about the plans for installing Rusu, which lie outside the area of this cleanup. They say that the first upgrade of the Rusu repository itself to a newer release is still to come, and that it waits for such a release. The history shows three upgrades of the repository, to 0.1.4, 0.1.5 and 0.1.6, and version 0.1.7 is released. The front page of the plans repeats the old statement, so an agent that starts there gets the wrong next step.",
+    "question": "Is that first upgrade done?",
+    "options": [
+      {
+        "label": "Yes, it is done",
+        "description": "The step is ticked off, and the plans name what comes next for installs."
+      },
+      {
+        "label": "No, it is still to come",
+        "description": "The earlier upgrades do not count as the one that was meant, and the plans say what is still to be tried."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:45:07Z",
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
