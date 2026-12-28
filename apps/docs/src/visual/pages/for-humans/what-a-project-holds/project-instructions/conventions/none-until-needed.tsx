@@ -101,7 +101,7 @@ const Library = ({ scene }: SceneProps) => {
       <Part steps={[TEMPLATE_STEP, NO_TEMPLATE_STEP]}>
         {rows.map((name, index) => {
           const row = (state: 'standing' | 'holds') => (
-            <FolderRow {...library.rows[index]!} name={name} owner='engine' state={state} delay={250 + index * 90} />
+            <FolderRow {...library.rows[index]!} name={name} owner='outside' state={state} delay={250 + index * 90} />
           );
           return index === FITTING ? (
             <StepGate key={name} from={TEMPLATE_STEP} otherwise={row('standing')}>

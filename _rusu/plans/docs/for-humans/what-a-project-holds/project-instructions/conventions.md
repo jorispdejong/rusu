@@ -26,7 +26,7 @@ At rest agent after agent arrives with the same note and reads `testing.md`. In 
 The figure shows how a project comes to have a convention, as the engine's plan of conventions holds under A part of the stack arrives.
 
 - **A new project.** `PROJECT.md` stands with its section Conventions reading "none yet", and the outline of conventions is empty.
-- **A template fits.** Agent `a7f2` is about to write the first test. The section flashes, because no line names testing. The agent looks in the library, a dashed place outside the project with three templates. The template `testing.md` gets a check. The agent asks the user, who answers yes on the pill of the kit. The agent writes `testing.md` into the outline, along a dashed flow from the library. The words "none yet" turn into the line of `testing.md`.
+- **A template fits.** Agent `a7f2` is about to write the first test. The section flashes, because no line names testing. The agent looks in the library, a dashed place outside the project with three templates, each a dashed row. The template `testing.md` gets a check. The agent asks the user, who answers yes on the pill of the kit. The agent writes `testing.md` into the outline, along a dashed flow from the library. The words "none yet" turn into the line of `testing.md`.
 - **No template fits.** Agent `3c9e` is about to track work in linear.app. The note turns to that work, and the section flashes again. The agent looks in the library, where a note reads "none for linear.app". It asks the user whether to research one, and the user answers yes. The agent reads the docs of linear.app in a dashed place named online. It writes `issues.md` and its line, along a dashed flow from the docs.
 
 The prose of the page says that a convention can add a step to the runbook of the project, as the engine's plan of conventions holds. It links to the runbook on the page of [overview.md](overview.md). The figure draws only how a convention enters. It leaves the runbook out, because only some conventions add a step to it.
@@ -39,7 +39,7 @@ In the wide composition the note and `PROJECT.md` stand left. The library and th
 
 The figure shows that a convention a project took is the project's own text, and how one leaves the project.
 
-- **Where it came from.** The project holds `testing.md` and `issues.md`, each with its line in `PROJECT.md`. A dashed flow runs to `testing.md` from the template `testing.md` in the library, a dashed place outside the project.
+- **Where it came from.** The project holds `testing.md` and `issues.md`, each with its line in `PROJECT.md`. A dashed flow runs to `testing.md` from the template `testing.md`, a dashed sheet in the library, which is a dashed place outside the project.
 - **The project owns the text.** Agent `e41b` rewrites a rule of the project's `testing.md`, from "tests run on a fresh database" to "tests run on a seeded database". The template keeps its text.
 - **A later template reaches no project.** The template changes to "tests run in a fresh container", and the project's `testing.md` stays as it is.
 - **The work leaves.** The project stops tracking work in linear.app. In the outside, linear.app is struck.
@@ -57,4 +57,3 @@ At rest both agents stay by the user, and the pill shows yes. In the wide compos
 ## Open threads
 
 - Whether the figures follow what the library holds is asked in `q-d07b`. They draw the templates `testing.md`, `python.md` and `react.md`, and the library holds none of these. The figures of [library.md](../../library.md) draw templates the library does hold. None until it is needed says that no template fits linear.app, but the library holds `linear.md` and `issues.md`.
-- Whether a template is drawn solid in the blue of the engine, as here, or dashed, as in [library.md](../../library.md), is asked in `q-9d95`.

@@ -8,7 +8,7 @@ describe('partOfPath', () => {
     expect(partOfPath('/for-agents/install')).toBe('for-agents');
     expect(partOfPath('/for-humans')).toBe('for-humans');
     expect(partOfPath('/for-humans/using-it/where-to-start')).toBe('for-humans');
-    expect(partOfPath('/ideas/orchestration')).toBe('ideas');
+    expect(partOfPath('/ideas/workshop')).toBe('ideas');
   });
 
   test('finds no part for the first page or for an address outside every part', () => {

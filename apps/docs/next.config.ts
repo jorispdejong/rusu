@@ -28,11 +28,7 @@ const nextConfig: NextConfig = {
     };
   },
   async headers() {
-    return [
-      { source: '/:path*', headers: SECURITY_HEADERS },
-      ...PAGE_CACHING,
-      { source: PAGE_ADDRESS, headers: [{ key: 'Vary', value: 'Accept, User-Agent' }] },
-    ];
+    return [{ source: '/:path*', headers: SECURITY_HEADERS }, ...PAGE_CACHING];
   },
 };
 

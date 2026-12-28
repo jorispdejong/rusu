@@ -8,7 +8,7 @@ A figure tells a story in steps, and a reader may stop it, step through it or ne
 
 A figure is in one of these phases.
 
-- **Waiting** lasts until the story begins, 1.5 seconds after two fifths of the figure are in view. For a tall figure it is enough that the part in view is as high as three fifths of the screen.
+- **Waiting** lasts until the story begins, 1.5 seconds after two fifths of the figure are in view, or until the reader chooses a step or Replay before that. For a tall figure it is enough that the part in view is as high as three fifths of the screen.
 - **Story** plays every step once, and then moves to rest.
 - **Chosen** holds the step the reader chose.
 - **Rest** has no step chosen. The finished state stands and stays in motion.
@@ -22,11 +22,11 @@ During the story the next step is asked for 2800 milliseconds after a step is sh
 
 Each story is counted. Replay begins a new story. Choosing a step does so too, when the figure is at rest or its story has not begun. What a new story does to the agents and their arrivals is held by [agent.md](agent.md).
 
-A figure without steps goes from waiting straight to rest. While a figure is out of view, its story and every animation inside it pause. Back in view, the story resumes at the step it left. With reduced motion a figure has no story and stands at rest.
+A figure without steps goes from waiting straight to rest. While a figure is out of view, its story and every animation inside it pause. Back in view, the story resumes at the step it left. With reduced motion a figure has no story and stands at rest. A story that stopped because reduced motion was turned on resumes at the step it left once it is turned off.
 
 ### Moving between steps
 
-- Choosing a step stops the story.
+- Choosing a step stops the story, and cancels one that has not begun. The chosen step stays, and the story then plays only on Replay.
 - Next and Previous move one step and stop at either end. With no step chosen, Next goes to the first step and Previous to the last.
 - The arrow keys move the same way. Home and End go to the first and the last step, and Escape returns to rest.
 - Replay plays the story again from the first step. With reduced motion it chooses the first step.
@@ -53,4 +53,4 @@ At rest a figure repeats its lesson while it is in view. A drawing may play agai
 
 ## Open threads
 
-- A step chosen before the story has begun does not cancel the start of the story. The story then takes over from the chosen step. Whether the choice should cancel that start is asked in `q-3481`.
+No open threads yet.

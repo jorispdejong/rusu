@@ -28,17 +28,6 @@ import { PLAN_FOLDERS_FIGURES } from './pages/for-humans/what-a-project-holds/pl
 import { CONVENTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/conventions/figures';
 import { PROJECT_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/project-instructions/figures';
 import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-project-holds/user-instructions/figures';
-import { ORCHESTRATION_FIGURES } from './pages/ideas/orchestration/figures';
-import { ACTIONS_FIGURES } from './pages/ideas/orchestration/the-surface/actions/figures';
-import { BRIEFING_FIGURES } from './pages/ideas/orchestration/the-surface/briefing/figures';
-import { CALENDAR_AGENTS_FIGURES } from './pages/ideas/orchestration/the-surface/calendar/agents/figures';
-import { DATA_MODEL_FIGURES } from './pages/ideas/orchestration/the-surface/calendar/data-model/figures';
-import { EXAMPLES_FIGURES } from './pages/ideas/orchestration/the-surface/calendar/examples/figures';
-import { CALENDAR_FIGURES } from './pages/ideas/orchestration/the-surface/calendar/figures';
-import { THE_SURFACE_FIGURES } from './pages/ideas/orchestration/the-surface/figures';
-import { LEDGER_FIGURES } from './pages/ideas/orchestration/the-surface/ledger/figures';
-import { SURFACE_QUESTIONS_FIGURES } from './pages/ideas/orchestration/the-surface/questions/figures';
-import { QUEUE_FIGURES } from './pages/ideas/orchestration/the-surface/queue/figures';
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
@@ -46,7 +35,6 @@ const HOLDS = '/for-humans/what-a-project-holds';
 const USING = '/for-humans/using-it';
 const MAINTAINING = '/for-humans/maintaining-it';
 const ADD_TO_PROJECT = '/for-humans/add-to-project';
-const THE_SURFACE = '/ideas/orchestration/the-surface';
 
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   '/for-humans': FOR_HUMANS_FIGURES,
@@ -76,17 +64,6 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${ADD_TO_PROJECT}/new-project`]: NEW_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/existing-project`]: EXISTING_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/upgrade`]: UPGRADE_PAGE_FIGURES,
-  '/ideas/orchestration': ORCHESTRATION_FIGURES,
-  [THE_SURFACE]: THE_SURFACE_FIGURES,
-  [`${THE_SURFACE}/calendar`]: CALENDAR_FIGURES,
-  [`${THE_SURFACE}/calendar/examples`]: EXAMPLES_FIGURES,
-  [`${THE_SURFACE}/calendar/the-data-model`]: DATA_MODEL_FIGURES,
-  [`${THE_SURFACE}/calendar/how-agents-use-it`]: CALENDAR_AGENTS_FIGURES,
-  [`${THE_SURFACE}/briefing`]: BRIEFING_FIGURES,
-  [`${THE_SURFACE}/actions`]: ACTIONS_FIGURES,
-  [`${THE_SURFACE}/questions`]: SURFACE_QUESTIONS_FIGURES,
-  [`${THE_SURFACE}/queue`]: QUEUE_FIGURES,
-  [`${THE_SURFACE}/ledger`]: LEDGER_FIGURES,
 };
 
 export function figuresOf(route: string): PageFigures | null {

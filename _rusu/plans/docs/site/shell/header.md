@@ -14,7 +14,7 @@ The content of the header is at most 1440 pixels wide. The `Logo` of `@rusu/ui` 
 
 ### The sections
 
-The sections are the parts of [content-tree.md](../content-tree.md), one link each. A link leads to the first page in the outline of its part, and a part without pages gets no link. So "For agents" leads to `/for-agents`, "For humans" to `/for-humans` and "Ideas" to its first design.
+The sections are the parts of [content-tree.md](../content-tree.md), one link each. A link leads to the first page in the outline of its part, and a part without pages gets no link. So "For agents" leads to `/for-agents`, "For humans" to `/for-humans` and "Ideas" to its first design, once it holds one.
 
 A section is set in the small size of text, in the regular weight. Under the pointer it has a faint pill. The section of the open page has a tinted pill and is announced as current. While the page it leads to is open, it is announced as the current page. The text of the open section stays as it is, as [docs-ui.md](../../../../conventions/docs-ui.md) holds. On the first page no section is marked.
 

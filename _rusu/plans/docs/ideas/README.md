@@ -6,9 +6,9 @@ The user designs a system by seeing it drawn. Some of these systems are in progr
 
 ## Approach
 
-The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each design is a page of its own, or a folder of pages. The part starts at its first design, and the address `/ideas` names no page.
+The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each design is a page of its own, or a folder of pages. The part starts at its first design, and the address `/ideas` names no page. The first design creates the content folder.
 
-- **The header links to the part, and the link shows only on hover.** This keeps the public face of the docs uncluttered and gives the user a way in. The pages themselves are public. How the link looks and moves is held by [header.md](../site/shell/header.md), and the tabs of the part by [navigation.md](../site/shell/navigation.md).
+- **The header links to the first design, and the link shows only on hover.** A part without a design has no link. This keeps the public face of the docs uncluttered and gives the user a way in. The pages themselves are public. How the link looks and moves is held by [header.md](../site/shell/header.md), and the tabs of the part by [navigation.md](../site/shell/navigation.md).
 - **A design uses the machinery of For humans.** Each page is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit/](../site/figure-kit/README.md). A figure is designed directly in its code, as [for-humans/](../for-humans/README.md) holds.
 - **A design can move to For humans.** The figures of a design stand together in one folder, and its content in one file or folder. They move together, and their entry in the registry of [visual-page.md](../site/visual-page.md) takes the new address.
 - **A page says how far its design is.** So a reader who reaches it by its address knows that it is no part of Rusu.
@@ -16,12 +16,12 @@ The pages of Ideas are under `/ideas`, from `apps/docs/content/90-ideas/`. Each 
 
 # Plans
 
-- [!] [orchestration.md](orchestration.md) -> the drawings of Orchestration, one layer on top of several projects, through which the user reaches all of them. Awaiting answer to q-1dfe
+No plans yet. A plan comes with each design.
 
 # Cursor
 
-The answer to q-1dfe decides what happens to the pages of [orchestration.md](orchestration.md). The review of their figures waits for it.
+Nothing is next until the user brings a design.
 
 # Open threads
 
-- q-f19d asks whether [orchestration.md](orchestration.md) splits into one plan per page. It matters only when the pages stay.
+No open threads yet.

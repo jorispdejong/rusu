@@ -15,7 +15,7 @@ An agent rarely knows that the `.md` address exists. So the plain address of a p
 
 Every other request gets the rendered page. A search engine and a preview of a shared link therefore read the page a person sees. An address with a file extension, such as `/sitemap.xml`, gives every request the same answer. The rewrites that lead to the route are held by [app.md](../site/shell/app.md).
 
-One plain address thus has two answers, and a cache must not hand the Markdown to a person. Every answer asks a cache to check with the site before each use, as [utils.md](../../workspace/utils.md) holds. The site also sets a `Vary` on `Accept` and `User-Agent` at every plain address. A page built ahead of time goes out without that `Vary`, in both forms.
+One plain address thus has two answers, and a cache must not hand the Markdown to a person. Every answer asks a cache to check with the site before each use, as [utils.md](../../workspace/utils.md) holds.
 
 The control on a page that offers this Markdown to a person is held by [copy-page.md](copy-page.md).
 
@@ -26,4 +26,4 @@ The control on a page that offers this Markdown to a person is held by [copy-pag
 
 ## Open threads
 
-- What happens to the `Vary` that does not reach a page built ahead of time is asked in `q-dbc8`.
+No open threads yet.

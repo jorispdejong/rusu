@@ -3,7 +3,7 @@ import { useId } from 'react';
 import { cn } from '@rusu/ui/class-names';
 
 import { APPEAR, at } from '@/figure/look/motion';
-import { OWNER_COLOUR, type Owner } from '@/figure/look/owner';
+import { OUTSIDE_DASH, OWNER_COLOUR, type Owner, isOutside } from '@/figure/look/owner';
 import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 
@@ -53,6 +53,7 @@ export const FolderRow = ({
 }: FolderRowProps) => {
   const spineId = useId();
   const isStruck = state === 'struck';
+  const isAway = isOutside(owner);
   const colour = OWNER_COLOUR[owner];
 
   return (
@@ -71,9 +72,22 @@ export const FolderRow = ({
             width={width}
             height={ROW_HEIGHT}
             rx='12'
-            className={cn('fill-ink/[0.035] dark:fill-ink/[0.06]', isStruck && 'fill-none')}
+            strokeDasharray={isAway ? OUTSIDE_DASH : undefined}
+            className={cn(
+              isAway ? 'fill-surface/30 stroke-ink/40' : 'fill-ink/[0.035] dark:fill-ink/[0.06]',
+              isStruck && 'fill-none',
+            )}
           />
-          <rect x={x + SPINE_INSET} y={y + 11} width='5' height={ROW_HEIGHT - 22} rx='2.5' fill={`url(#${spineId})`} />
+          {!isAway && (
+            <rect
+              x={x + SPINE_INSET}
+              y={y + 11}
+              width='5'
+              height={ROW_HEIGHT - 22}
+              rx='2.5'
+              fill={`url(#${spineId})`}
+            />
+          )}
           <text x={x + NAME_INSET} y={y + BASELINE} className={cn('fill-ink', NAME_LOOK[nameKind])}>
             {name}
           </text>

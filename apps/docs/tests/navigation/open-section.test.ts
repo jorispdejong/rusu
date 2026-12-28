@@ -10,12 +10,12 @@ const LIBRARY = { title: 'Library', route: '/for-humans/library', children: [] }
 const FIELD_GUIDE = { title: 'For agents', route: '/for-agents', children: [] };
 const INSTALL = { title: 'Install', route: '/for-agents/install', children: [] };
 
-const ORCHESTRATION = { title: 'Orchestration', route: '/ideas/orchestration', children: [] };
+const WORKSHOP = { title: 'Workshop', route: '/ideas/workshop', children: [] };
 
 const OUTLINES: PartOutlines = {
   'for-agents': [FIELD_GUIDE, INSTALL],
   'for-humans': [OVERVIEW, USING, LIBRARY],
-  ideas: [ORCHESTRATION],
+  ideas: [WORKSHOP],
 };
 
 describe('openSectionOf', () => {
@@ -51,8 +51,8 @@ describe('listedEntries', () => {
   });
 
   test('lists the open section alone in Ideas', () => {
-    expect(listedEntries(OUTLINES, '/ideas/orchestration')).toEqual([
-      { title: 'Overview', route: '/ideas/orchestration', children: [] },
+    expect(listedEntries(OUTLINES, '/ideas/workshop')).toEqual([
+      { title: 'Overview', route: '/ideas/workshop', children: [] },
     ]);
   });
 

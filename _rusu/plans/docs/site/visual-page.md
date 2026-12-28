@@ -8,7 +8,7 @@ A page of For humans or of Ideas shows figures. An agent reads the same page as 
 
 A visual page is a Markdown file plus figures in code. The Markdown holds the title, one heading per figure and a short plain account of what the figure shows. The markup of a figure stays in the code, so the `.md` address of the page serves only text.
 
-The figures of one page live in a folder under `src/visual/pages/` in `apps/docs`. The folders follow the address of the page. So the first is named after its part, `for-humans` or `ideas`. The last folder may have a shorter name than the page, such as `agents` for `how-agents-use-it`.
+The figures of one page live in a folder under `src/visual/pages/` in `apps/docs`. The folders follow the address of the page. So the first is named after its part, `for-humans` or `ideas`.
 
 - **The registry names the figures of a page, by the address of the page.** The route of [page.md](page.md) asks the registry about each page it renders. A page the registry names is a visual page. So is every page of For humans and of Ideas, even one without a figure of its own. Every other page renders as [page.md](page.md) holds.
 - **A figure is a component bound to one heading, by the id of that heading.** How a heading gets its id, and where the body places the figure, is held by [page.md](page.md).

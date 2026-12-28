@@ -86,6 +86,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
   };
 
   const begin = useEffectEvent(() => {
+    if (phase !== 'waiting') return;
     if (stepCount === 0) {
       setPhase('rest');
       return;
@@ -133,9 +134,9 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
   }, [isStill, isInTurns]);
 
   useEffect(() => {
-    if (isInView === null) return;
+    if (isInView === null || isStill) return;
     pauseOrResume(isInView);
-  }, [isInView]);
+  }, [isInView, isStill]);
 
   const choose = (chosen: CurrentStep) => {
     stopStory.current();

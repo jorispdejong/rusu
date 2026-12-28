@@ -19,50 +19,6 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
-  "q-1dfe": {
-    "path": "_rusu/plans/docs/ideas",
-    "header": "The Ideas pages and the design they draw",
-    "problem": "The Ideas pages draw the design of orchestration, and each page says that nothing of it is built. The project headquarters decides that design, and it has moved on. Parts of it are built and in use there. It has two calendars where the pages draw one, one list of requests where the pages draw Actions and Questions, and its briefing is only an idea. The pages are at https://docs.rusu.app/ideas/orchestration. Several of their figures still wait for your review, and that review is moot when the pages change or go.",
-    "question": "What should happen to the Ideas pages?",
-    "options": [
-      {
-        "label": "Redraw them",
-        "description": "The pages and figures follow the design as headquarters holds it now. This is the most work."
-      },
-      {
-        "label": "Keep as an earlier design",
-        "description": "The drawings stay as they are, and each page says that it shows an earlier design."
-      },
-      {
-        "label": "Retire them",
-        "description": "The pages, their figures and their plan go. The design stands in headquarters alone."
-      }
-    ],
-    "multiSelect": false,
-    "createdAt": "2026-12-28T01:28:27Z",
-    "provider": "claude-code",
-    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
-  },
-  "q-3481": {
-    "path": "_rusu/plans/docs/site/figure-kit/player.md",
-    "header": "Step chosen before a story starts",
-    "problem": "A figure on the docs starts its story one and a half seconds after it comes into view. A reader who chooses a step in that time sees the step for a moment, and then the story starts anyway and takes the reader back to step 1. To see it, open https://docs.rusu.app/for-humans/what-a-project-holds/engine, scroll to a figure with numbered steps that has not played yet, and choose step 3 at once. In a test on this figure, step 3 showed right after the choice, and the story took over one and a half seconds after the figure came into view.",
-    "question": "Should choosing a step cancel a story that has not started yet?",
-    "options": [
-      {
-        "label": "Cancel the story",
-        "description": "The chosen step stays, and the story plays only when the reader chooses Replay. This is how it already works once a story has started."
-      },
-      {
-        "label": "Keep it as it is",
-        "description": "Every figure tells its story once, also when the reader chose a step just before."
-      }
-    ],
-    "multiSelect": false,
-    "createdAt": "2026-12-28T01:23:59Z",
-    "provider": "claude-code",
-    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
-  },
   "q-3d91": {
     "path": "_rusu/plans/docs/for-humans",
     "header": "One home for what many figures share",
@@ -107,26 +63,6 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
-  "q-74ca": {
-    "path": "_rusu/plans/docs/site/page.md",
-    "header": "Two headings with the same link",
-    "problem": "Every heading on a docs page gets its own link, made from its text. A repeated heading gets a number behind it. A page with the headings Steps, Steps and Steps 1 gives the last two the same link, steps-1, so a link to the last one opens the one before it. It takes a heading that ends in a number and also matches a repeated one.",
-    "question": "Should the docs site give such a heading a link of its own?",
-    "options": [
-      {
-        "label": "Fix it",
-        "description": "The site counts on until the link is free, so the last heading in the example gets another link. Links to all other headings stay the same."
-      },
-      {
-        "label": "Leave it",
-        "description": "The case is rare, and whoever writes such a page renames a heading."
-      }
-    ],
-    "multiSelect": false,
-    "createdAt": "2026-12-28T01:23:59Z",
-    "provider": "claude-code",
-    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
-  },
   "q-9039": {
     "path": "_rusu/plans/docs/for-humans",
     "header": "The colour of a struck line",
@@ -164,30 +100,6 @@
     ],
     "multiSelect": false,
     "createdAt": "2026-12-28T01:42:02Z",
-    "provider": "claude-code",
-    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
-  },
-  "q-9d95": {
-    "path": "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/conventions.md",
-    "header": "How a library template is drawn",
-    "problem": "The library is the set of templates that Rusu offers and a project can copy from. The docs draw such a template in two ways. The two figures on the Conventions page, None until it is needed and Owned by the project, draw it as a solid shape in the blue of the engine. The figure on the Library page draws it dashed, as something outside the project, and the rule for figures says that what lies outside the project is dashed. A reader of both pages sees one thing drawn in two ways.",
-    "question": "How should the figures draw a template of the library?",
-    "options": [
-      {
-        "label": "Dashed everywhere",
-        "description": "The figures on the Conventions page change to match the Library page and the rule."
-      },
-      {
-        "label": "Solid blue everywhere",
-        "description": "The figure on the Library page changes, and the rule for figures gets an exception for templates."
-      },
-      {
-        "label": "Keep both",
-        "description": "The difference stays, and the plans record it as meant."
-      }
-    ],
-    "multiSelect": false,
-    "createdAt": "2026-12-28T01:23:59Z",
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
@@ -275,30 +187,6 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
-  "q-dbc8": {
-    "path": "_rusu/plans/docs/for-agents/markdown.md",
-    "header": "A setting for caches that does nothing",
-    "problem": "The address of a docs page gives a person the rendered page and gives an agent the plain text. The site tells caches, the places that keep copies of a page, that the answer depends on who asks. It does so with a setting named Vary. That setting never reaches the live site: https://docs.rusu.app/for-agents answers without it, because the framework replaces it on pages that are built ahead of time. Nothing goes wrong today, because every answer also tells caches to check with the site before each use. So the setting is in the code and has no effect on these pages.",
-    "question": "What should happen to this setting?",
-    "options": [
-      {
-        "label": "Remove it",
-        "description": "The code no longer promises what the site does not do. Checking with the site before each use stays as the protection."
-      },
-      {
-        "label": "Make it work",
-        "description": "Look for a way to get the setting onto the live answers, as a second protection. It is not known yet whether the hosting allows it."
-      },
-      {
-        "label": "Leave it",
-        "description": "The setting stays without effect, and the plan keeps saying so."
-      }
-    ],
-    "multiSelect": false,
-    "createdAt": "2026-12-28T01:27:26Z",
-    "provider": "claude-code",
-    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
-  },
   "q-e209": {
     "path": "_rusu/plans/docs",
     "header": "Changes to page texts go unnoticed",
@@ -316,26 +204,6 @@
     ],
     "multiSelect": false,
     "createdAt": "2026-12-28T01:45:07Z",
-    "provider": "claude-code",
-    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
-  },
-  "q-f19d": {
-    "path": "_rusu/plans/docs/ideas",
-    "header": "One plan for all Ideas drawings",
-    "problem": "One plan describes the drawings of all eleven Ideas pages about orchestration, which come from about 80 code files. The other visual pages of the docs have one plan per page. Each page of Ideas once had its own plan too, and they were merged into one when the design moved to headquarters. With one plan, a change to any drawing flags the whole plan for a check. This only matters when the Ideas pages stay.",
-    "question": "Should the plan split into one plan per page again?",
-    "options": [
-      {
-        "label": "Keep one plan",
-        "description": "The drawings of the design stay together in one plan."
-      },
-      {
-        "label": "Split per page",
-        "description": "Each page gets its own short plan, in folders that follow the pages. A change then flags only the plan of its page."
-      }
-    ],
-    "multiSelect": false,
-    "createdAt": "2026-12-28T01:28:27Z",
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   }

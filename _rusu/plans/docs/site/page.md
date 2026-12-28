@@ -18,7 +18,7 @@ The body is the Markdown of the page, with tables, strikethrough and task lists.
 
 - The id is made from the text a reader sees, without the marks of a link, of emphasis or of code.
 - The text is lowercased. Its words are split at spaces, dashes and underscores and joined by single dashes. Of the other characters, only the letters `a` to `z` and the digits are kept.
-- A heading whose text repeats an earlier one gets a number after its id, starting with `-1` for the first repeat.
+- A heading whose id an earlier heading already has gets a number after it. The number counts up from `-1` until the id is free. So the headings Steps, Steps and Steps 1 get `steps`, `steps-1` and `steps-1-1`.
 - A heading that keeps no letter and no digit gets the id `section`.
 - A heading inside a quote or a list gets no id and stands outside the outline.
 - A heading that a link jumps to comes to rest 1.5rem below the header of the site.
@@ -61,4 +61,4 @@ The route `/` is the [first page](first-page.md), which is not an article. Every
 
 ## Open threads
 
-- Two headings can get one id. A heading "Steps 1" after two headings "Steps" gets `steps-1`, which the second one already has. Whether an id made with a number is checked against the ids already given is asked in `q-74ca`.
+No open threads yet.

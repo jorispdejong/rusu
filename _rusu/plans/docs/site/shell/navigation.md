@@ -30,7 +30,7 @@ A tab shows a short label, while its page keeps its own title and address. These
 - A session reads Session.
 - The library reads Library.
 
-Every other tab shows the title of its page, such as Installation in For humans or Orchestration in Ideas. A label is found by the address of its section, so a section whose address changes shows its title too.
+Every other tab shows the title of its page, such as Installation in For humans. A label is found by the address of its section, so a section whose address changes shows its title too.
 
 The tabs stand centred in one row, in text of 14 pixels, a step below the small size of text. The open tab has its text in full ink and an underline in `blue`, exactly as wide as the text. Every other tab is in faded ink. Under the pointer it turns full ink with a faint underline. The open tab is announced as the current page while its own page is open, and as current while a page below it is open.
 

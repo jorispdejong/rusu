@@ -16,6 +16,12 @@ export function slugifyHeading(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+function freeId(slug: string, taken: ReadonlySet<string>): string {
+  let id = slug;
+  for (let repeat = 1; taken.has(id); repeat += 1) id = `${slug}-${repeat}`;
+  return id;
+}
+
 export function extractHeadings(markdown: string): Heading[] {
   const found = parseMarkdown(markdown).children.flatMap(node =>
     node.type === 'heading' && node.depth >= SHALLOWEST_LEVEL && node.depth <= DEEPEST_LEVEL && node.position
@@ -24,14 +30,13 @@ export function extractHeadings(markdown: string): Heading[] {
   );
 
   const shallowest = Math.min(...found.map(heading => heading.level));
-  const timesUsed = new Map<string, number>();
+  const taken = new Set<string>();
 
   return found.map(heading => {
-    const slug = slugifyHeading(heading.title) || EMPTY_SLUG;
-    const earlierUses = timesUsed.get(slug) ?? 0;
-    timesUsed.set(slug, earlierUses + 1);
+    const id = freeId(slugifyHeading(heading.title) || EMPTY_SLUG, taken);
+    taken.add(id);
     return {
-      id: earlierUses === 0 ? slug : `${slug}-${earlierUses}`,
+      id,
       title: heading.title,
       depth: heading.level - shallowest,
       line: heading.line,

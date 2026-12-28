@@ -243,11 +243,11 @@ describe('the parts of the docs', () => {
   test('starts a part without a top page at the first page under its address', () => {
     const tree = buildTree([
       { path: '90-ideas/02-garden.md', source: '# Garden\n' },
-      { path: '90-ideas/01-orchestration.md', source: '# Orchestration\n' },
-      { path: '90-ideas/01-orchestration/01-calendar.md', source: '# Calendar\n' },
+      { path: '90-ideas/01-workshop.md', source: '# Workshop\n' },
+      { path: '90-ideas/01-workshop/01-calendar.md', source: '# Calendar\n' },
       ...PARTED_FILES,
     ]);
-    const first = tree.byRoute.get('/ideas/orchestration');
+    const first = tree.byRoute.get('/ideas/workshop');
     if (!first) throw new Error('missing page');
 
     expect(first.part).toBe('ideas');
@@ -255,16 +255,16 @@ describe('the parts of the docs', () => {
     expect(tree.byRoute.has('/ideas')).toBe(false);
     expect(outlinesOf(tree).ideas).toEqual([
       {
-        title: 'Orchestration',
-        route: '/ideas/orchestration',
-        children: [{ title: 'Calendar', route: '/ideas/orchestration/calendar', children: [] }],
+        title: 'Workshop',
+        route: '/ideas/workshop',
+        children: [{ title: 'Calendar', route: '/ideas/workshop/calendar', children: [] }],
       },
       { title: 'Garden', route: '/ideas/garden', children: [] },
     ]);
-    expect(routesOf(Object.values(neighboursOf(tree, first)))).toEqual([null, '/ideas/orchestration/calendar']);
+    expect(routesOf(Object.values(neighboursOf(tree, first)))).toEqual([null, '/ideas/workshop/calendar']);
     expect(tree.pages.slice(-3).map(page => page.route)).toEqual([
-      '/ideas/orchestration',
-      '/ideas/orchestration/calendar',
+      '/ideas/workshop',
+      '/ideas/workshop/calendar',
       '/ideas/garden',
     ]);
   });

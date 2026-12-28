@@ -92,7 +92,10 @@ export const StoryStop = ({ story, index, name, steps, children }: StoryStopProp
     onPlay: current => {
       play.current = current;
       setShown({ target: current.target, phase: current.phase });
-      if (current.phase === 'chosen') store.lead(index);
+      if (current.phase === 'chosen') {
+        hasStarted.current = true;
+        store.lead(index);
+      }
     },
   }));
 

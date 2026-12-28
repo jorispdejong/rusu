@@ -105,7 +105,7 @@ const drawingOf = (scene: OwnedScene) => {
       <Sheet
         {...scene.template}
         name='testing.md'
-        owner='engine'
+        owner='outside'
         lines={OPEN_RULE}
         delay={200}
         steps={[HOLDS_STEP, EDIT_STEP, TEMPLATE_STEP]}

@@ -25,7 +25,7 @@ The part has a top page that tells an agent which state its project is in. Each 
 
 # Cursor
 
-No step of the pages for agents is open. The question that waits for the user is in the Open threads of [markdown.md](markdown.md).
+No step of the pages for agents is open.
 
 # Open threads
 

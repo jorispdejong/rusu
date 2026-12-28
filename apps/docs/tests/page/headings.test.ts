@@ -26,6 +26,14 @@ describe('extractHeadings', () => {
     expect(extractHeadings(markdown).map(heading => heading.id)).toEqual(['usage', 'usage-1', 'usage-2']);
   });
 
+  test('counts on until the id is free when a heading matches a numbered one', () => {
+    const idsOf = (...titles: string[]) =>
+      extractHeadings(titles.map(title => `## ${title}\n`).join('\n')).map(heading => heading.id);
+
+    expect(idsOf('Steps', 'Steps', 'Steps 1')).toEqual(['steps', 'steps-1', 'steps-1-1']);
+    expect(idsOf('Steps 1', 'Steps', 'Steps', 'Steps')).toEqual(['steps-1', 'steps', 'steps-2', 'steps-3']);
+  });
+
   test('takes the text a reader sees, without the link, the emphasis or the closing hashes', () => {
     const markdown = ['## See [the docs](/reference) *now*', '', '## Closed ##'].join('\n');
 

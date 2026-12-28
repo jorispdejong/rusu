@@ -12,6 +12,6 @@ The agent explains what Rusu does not do for a project that holds code, and the 
 
 A page of For humans or of Ideas has no control that hands out its Markdown, although that Markdown is served. **Why:** the user said these pages are "only for users to understand how Rusu works under the hood". **Mistake it prevents:** adding the control to every page so the parts match.
 
-## `Vary` alone does not keep the Markdown from a person
+## Only the check with the site keeps the Markdown from a person
 
-A plain address has two answers, and a cache checks with the site before it hands out either. **Why:** the `Vary` that `next.config.ts` sets is missing from a page built ahead of time, both rendered and as Markdown. A cache then cannot tell that an agent gets another answer than a person. **Mistake it prevents:** letting a cache keep a page for longer because `Vary` seems to separate the two answers.
+A plain address has two answers, and a cache checks with the site before it hands out either. **Why:** a page built ahead of time goes out with the `Vary` of Next.js, which replaces any `Vary` that `next.config.ts` sets. So a cache cannot tell that an agent gets another answer than a person. **Mistake it prevents:** letting a cache keep a page for longer, or setting a `Vary` on `Accept` and `User-Agent` in `next.config.ts` and trusting it to separate the two answers.
