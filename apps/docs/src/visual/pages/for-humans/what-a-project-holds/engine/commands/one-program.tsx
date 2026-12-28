@@ -2,7 +2,7 @@ import { Rewrite } from '@/figure/acts/rewrite';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
@@ -66,7 +66,6 @@ const SECOND_STOPS = stopsFrom(SECOND_RUN_STEP);
 
 const OLD_VERSION = 'version 1';
 const NEW_VERSION = 'version 2';
-const CHIP_CORNER = 20;
 
 const routeOf = (visitor: Visitor): Route => ({ from: visitor.from, legs: [visitor.chip], exit: visitor.exit });
 
@@ -116,13 +115,13 @@ const drawingOf = (scene: Scene) => (
     <Project project={scene.first} name='a project' step={FIRST_STEP} />
     <Project project={scene.second} name='another project' step={SECOND_STEP} />
     <OnStep at={[UPDATE_STEP]}>
-      <Flash {...chipOf(scene, SELF_GROUP)} corner={CHIP_CORNER} />
+      <Flash {...chipOf(scene, SELF_GROUP)} corner={COMMAND_CORNER} />
     </OnStep>
     <OnArrival actor={FIRST_AGENT} stop={AT_CHIP}>
-      <Flash {...chipOf(scene, PLANS_GROUP)} corner={CHIP_CORNER} />
+      <Flash {...chipOf(scene, PLANS_GROUP)} corner={COMMAND_CORNER} />
     </OnArrival>
     <OnArrival actor={SECOND_AGENT} stop={AT_CHIP}>
-      <Flash {...chipOf(scene, HOOKS_GROUP)} corner={CHIP_CORNER} />
+      <Flash {...chipOf(scene, HOOKS_GROUP)} corner={COMMAND_CORNER} />
     </OnArrival>
     <Actor id={FIRST_AGENT} route={routeOf(scene.firstAgent)} stepStops={FIRST_STOPS} names={FIRST_NAMES} />
     <Actor id={SECOND_AGENT} route={routeOf(scene.secondAgent)} stepStops={SECOND_STOPS} names={SECOND_NAMES} />

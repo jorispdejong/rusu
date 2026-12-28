@@ -1,5 +1,4 @@
 import type { Leg, Route } from '@/figure/agent/route';
-import type { SheetLine } from '@/figure/drawings/sheet';
 import { type SheetSpot, sheetHeight } from '@/figure/drawings/sheet-layout';
 import type { Box, Point } from '@/figure/look/point';
 
@@ -24,13 +23,6 @@ const RECORD_INSET = 20;
 const FOLDER_HEAD = 52;
 const PAD = 16;
 const GAP = 24;
-
-export const sheetBox = (spot: SheetSpot, lines: SheetLine[]): Box => ({
-  x: spot.x,
-  y: spot.y,
-  width: spot.width,
-  height: sheetHeight(spot, lines),
-});
 
 const wideScene = (): OwnedScene => {
   const project: Box = { x: 20, y: 14, width: 420, height: 0 };

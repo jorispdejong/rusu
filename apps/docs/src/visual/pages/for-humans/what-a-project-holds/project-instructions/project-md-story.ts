@@ -1,5 +1,6 @@
 import type { SheetLine } from '@/figure/drawings/sheet';
 import type { FigureStep } from '@/figure/frame/step-rail';
+import { ISSUES_LINK, TESTING_LINK } from '@/visual/pages/for-humans/convention-lines';
 
 export const LABEL =
   'What PROJECT.md holds. Under it stands the Rusu engine, with recursive planning and self-maintenance, the same in every project. PROJECT.md is the project’s own. It is committed, so it holds for every user. PROJECT.md opens with one sentence that says what the project is, a shop with a website and payments, and a link to the root plan, plans/README.md, which stands in the plan folders. A link to the runbook, SET_UP_THIS_PROJECT.md, follows. The runbook is the project’s own, and it sets up the project on a fresh clone. Then come sections the project chooses for itself, such as Git, where work is committed on main. Two sections are named by the engine. Checks holds how the project checks its work. Conventions holds one line per convention, and each line names the moment to read one file in the folder of conventions: when testing a flow, read testing.md, and when tracking work, read issues.md. Agent a7f2 arrives and reads PROJECT.md from top to bottom, as every session does, and after it agent after agent does the same.';
@@ -33,8 +34,8 @@ export const LINES: SheetLine[] = [
   { kind: 'name', text: 'Checks', steps: [CHECKS_STEP] },
   { text: 'bun run test, then bun run build', steps: [CHECKS_STEP] },
   { kind: 'name', text: 'Conventions', steps: [CONVENTIONS_STEP] },
-  { kind: 'link', text: 'when testing a flow, read testing.md', steps: [CONVENTIONS_STEP] },
-  { kind: 'link', text: 'when tracking work, read issues.md', steps: [CONVENTIONS_STEP] },
+  { ...TESTING_LINK, steps: [CONVENTIONS_STEP] },
+  { ...ISSUES_LINK, steps: [CONVENTIONS_STEP] },
 ];
 
 export const ROOT_LINK = 1;

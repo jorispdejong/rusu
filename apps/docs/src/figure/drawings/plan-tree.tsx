@@ -3,6 +3,7 @@ import { useId } from 'react';
 import { cn } from '@rusu/ui/class-names';
 
 import { APPEAR, DRAW, at, drawable } from '@/figure/look/motion';
+import type { Box } from '@/figure/look/point';
 import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 
@@ -21,6 +22,7 @@ export type Plan = {
 };
 
 const HEIGHT = 30;
+export const CAPSULE_CORNER = HEIGHT / 2;
 const NAME_SIZE = 14;
 const SIDE_ROOM = 30;
 const BASELINE = 20;
@@ -30,7 +32,12 @@ const EDGE_LEAD = 220;
 const BLOCKED_DASH = '4 3';
 const COMET_SPACING = 700;
 
-const widthOf = (plan: Plan): number => Math.round(monoWidth(plan.label, NAME_SIZE) + SIDE_ROOM);
+const widthOf = (plan: Pick<Plan, 'label'>): number => Math.round(monoWidth(plan.label, NAME_SIZE) + SIDE_ROOM);
+
+export const capsuleBox = (plan: Pick<Plan, 'x' | 'y' | 'label'>): Box => {
+  const width = widthOf(plan);
+  return { x: plan.x - width / 2, y: plan.y, width, height: HEIGHT };
+};
 
 export const edgeOf = (parent: Plan, child: Plan): string => {
   const top = parent.y + HEIGHT;
@@ -58,7 +65,7 @@ const Capsule = ({ plan, delay }: CapsuleProps) => {
           <stop offset='1' stopColor='var(--color-cyan)' />
         </linearGradient>
         <clipPath id={clipId}>
-          <rect x={left} y={plan.y} width={width} height={HEIGHT} rx={HEIGHT / 2} />
+          <rect x={left} y={plan.y} width={width} height={HEIGHT} rx={CAPSULE_CORNER} />
         </clipPath>
       </defs>
       {plan.isCursor && (
@@ -67,7 +74,7 @@ const Capsule = ({ plan, delay }: CapsuleProps) => {
           y={plan.y - CURSOR_GAP}
           width={width + CURSOR_GAP * 2}
           height={HEIGHT + CURSOR_GAP * 2}
-          rx={HEIGHT / 2 + CURSOR_GAP}
+          rx={CAPSULE_CORNER + CURSOR_GAP}
           fill='none'
           strokeWidth='2'
           data-alive=''
@@ -79,7 +86,7 @@ const Capsule = ({ plan, delay }: CapsuleProps) => {
         y={plan.y}
         width={width}
         height={HEIGHT}
-        rx={HEIGHT / 2}
+        rx={CAPSULE_CORNER}
         strokeWidth='1.5'
         strokeDasharray={plan.state === 'blocked' ? BLOCKED_DASH : undefined}
         fill={isDone ? `url(#${fillId})` : undefined}
@@ -106,7 +113,7 @@ const Capsule = ({ plan, delay }: CapsuleProps) => {
           y={plan.y - CURSOR_GAP}
           width={width + CURSOR_GAP * 2}
           height={HEIGHT + CURSOR_GAP * 2}
-          rx={HEIGHT / 2 + CURSOR_GAP}
+          rx={CAPSULE_CORNER + CURSOR_GAP}
           fill='none'
           strokeWidth='2.25'
           className='stroke-coral'

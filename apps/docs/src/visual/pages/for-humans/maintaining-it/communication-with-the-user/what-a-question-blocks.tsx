@@ -3,15 +3,11 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Flash } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
+import { CAPSULE_CORNER } from '@/figure/drawings/plan-tree';
 import { Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import { Part } from '@/figure/player/part';
-import {
-  PlansBeside,
-  TreeChange,
-  type TreeStates,
-  capsuleIn,
-} from '@/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/plans-beside';
+import { PlansBeside, TreeChange, type TreeStates, capsuleIn } from '@/visual/pages/for-humans/plans-beside';
 
 import { Alone, Blocking } from './what-a-question-blocks-cards';
 import { type BlocksScene, TALL, WIDE } from './what-a-question-blocks-scene';
@@ -30,8 +26,6 @@ const IN_PROGRESS: TreeStates = {
 };
 
 const BLOCKED: TreeStates = { ...IN_PROGRESS, payments: 'blocked', refunds: 'blocked' };
-
-const CAPSULE_CORNER = 15;
 
 const drawingOf = (layout: BlocksScene) => (
   <>

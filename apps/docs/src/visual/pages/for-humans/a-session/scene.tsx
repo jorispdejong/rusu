@@ -7,22 +7,11 @@ import { Ping } from '@/figure/drawings/effects';
 import { Pool } from '@/figure/drawings/pool';
 import type { Box } from '@/figure/look/point';
 import { standBy } from '@/visual/pages/for-humans/parts';
-import {
-  type Columns,
-  TreeCapsules,
-  TreeEdges,
-  type TreeRow,
-} from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture';
+import { type Columns, TreeCapsules, TreeEdges, type TreeRow } from '@/visual/pages/for-humans/project-picture';
 
 export const STORY = 'session';
 
 export const REQUEST = 'a history of refunds';
-
-export const CAPSULE_CORNER = 15;
-
-export const CARD_CORNER = 13;
-
-export const SHEET_CORNER = 20;
 
 export type Canvas = { width: number; height: number };
 

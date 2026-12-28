@@ -12,7 +12,7 @@ This plan holds For humans, the part of the docs that serves both. A system outs
 
 For humans is at `/for-humans`, from `apps/docs/content/80-for-humans/`. [navigation.md](../site/shell/navigation.md) holds how a reader moves between its pages, and [content-tree.md](../site/content-tree.md) holds their order.
 
-A page of For humans is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit/](../site/figure-kit/README.md). They meet the bar of the website, as [MEMORY.md](../MEMORY.md) of the docs holds. They live in `src/visual/pages/for-humans/`, in a folder that follows the address of the page below `/for-humans`, such as `using-it/where-to-start/`. A figure is designed directly in its code in `apps/docs`, and never in Paper, not even as a first board.
+A page of For humans is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit/](../site/figure-kit/README.md). They meet the bar of the website, as [MEMORY.md](../MEMORY.md) of the docs holds. The figures of a page live in `src/visual/pages/for-humans/`, in a folder that follows the address of the page below `/for-humans`, such as `using-it/where-to-start/`. A part that only the pages of one group draw stands in the folder of that group. A part that pages of more than one group draw stands at the top of `src/visual/pages/for-humans/`, or in the kit when it belongs to no example. So a page never takes a part from the folder of another page. A figure is designed directly in its code in `apps/docs`, and never in Paper, not even as a first board.
 
 A page is both the design of a system of Rusu and its explanation. The design the user settles on is the page a person reads. The designs are usually ahead, and the engine follows closely. Where a page and the engine differ, either one may be brought in line, or both may stay as they are.
 
@@ -78,7 +78,7 @@ These hold for each page of the section.
 - **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it.
 - **The example is a real, nested project, and the same on every page.** [example.md](example.md) holds the project and the parts it is drawn with. The two pages of [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md) are the exception. Their figures follow made-up files of their own, such as `users.ts` and `UPLOADS.md`.
 - **The agents keep their names from page to page.** The working agent is `a7f2`, a second agent at the same time is `3c9e`, and a later agent is `e41b`.
-- **The plan folders stand inside the project,** in every figure that draws the project. They stand beside its code, as [project-picture.md](what-a-project-holds/plan-folders/project-picture.md) holds. A figure whose point needs only the plans leaves the project out.
+- **The plan folders stand inside the project,** in every figure that draws the project. They stand beside its code, as [project-picture.md](project-picture.md) holds. A figure whose point needs only the plans leaves the project out.
 - **The history is a rail of commits under the project.** It first appears on Drift, and the pages after it start from it.
 - **The figures carry everything a page has to say.** A page is judged with its prose covered, and a point that only the prose makes is drawn into a figure.
 - **No narrated sentence stands in or under a figure.** The prose of a page is short and adds to the figures. It is what an agent reads.
@@ -94,6 +94,7 @@ These hold for each page of the section.
 
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
 - [x] [example.md](example.md) -> the example project and the parts it is drawn with, shared by the figures of the section
+- [x] [project-picture.md](project-picture.md) -> the picture of the plan folders beside the project's own work, shared by the figures of Plan folders, Where to work and A session
 - [~] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions
 - [x] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work
 - [x] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, communication with the user, and sharing the project
@@ -109,4 +110,4 @@ Next is the review by the user in [what-a-project-holds/](what-a-project-holds/R
 
 # Open threads
 
-- Whether the drawings and sizes that several pages use move to one place is asked in `q-3d91`.
+No open threads yet.

@@ -4,10 +4,7 @@ import { exampleLabel } from './example';
 import { chipBox } from './parts';
 import type { Layout } from './project-grows-scene';
 import { DESIGN_STEP, PAYMENTS_STEP, PROJECT_STEP, REFUNDS_STEP, SIGN_IN_STEP } from './project-grows-story';
-import { WorkChip, WorkGroup } from './work-group';
-
-const GROUP_CORNER = 12;
-const CHIP_CORNER = 9;
+import { CHIP_CORNER, GROUP_CORNER, WorkChip, WorkGroup } from './work-group';
 
 interface GrowingWorkProps {
   work: Layout['work'];

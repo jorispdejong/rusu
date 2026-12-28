@@ -5,16 +5,15 @@ import { ABSENT } from '@/figure/agent/route';
 import { Flash } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Track } from '@/figure/drawings/flow';
-import { PlanTree } from '@/figure/drawings/plan-tree';
+import { CAPSULE_CORNER, PlanTree, capsuleBox } from '@/figure/drawings/plan-tree';
 import { Pool } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { KeptMark } from '@/visual/pages/for-humans/kept-mark';
-import { capsuleBox, markOf, openPlan } from '@/visual/pages/for-humans/parts';
+import { markOf, openPlan } from '@/visual/pages/for-humans/parts';
 
 import { NEED_WIDTH, type Need } from './need';
-import { CAPSULE_CORNER } from './scope-ring';
 
 const SYNC = {
   height: 238,

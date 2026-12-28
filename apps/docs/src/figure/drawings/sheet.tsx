@@ -8,10 +8,9 @@ import { OUTSIDE_DASH, OWNER_COLOUR, type Owner, isOutside } from '@/figure/look
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 
-import { SHEET_HEAD, kindOf, lineBoxes, sheetHeight } from './sheet-layout';
+import { SHEET_CORNER, SHEET_HEAD, kindOf, lineBoxes, sheetHeight } from './sheet-layout';
 import { type LineLook, SheetLineView } from './sheet-line';
 
-const CORNER = 20;
 const HEAD_BASELINE = 31;
 const NOTE_BASELINE = 25;
 const NAME_INSET = 30;
@@ -99,7 +98,7 @@ export const Sheet = ({
           y={y}
           width={width}
           height={cardHeight}
-          rx={CORNER}
+          rx={SHEET_CORNER}
           filter={isAway ? undefined : `url(#${shadowId})`}
           strokeDasharray={isAway ? OUTSIDE_DASH : undefined}
           className={isAway ? 'fill-surface/30 stroke-ink/40' : 'fill-surface stroke-ink/6 dark:stroke-ink/12'}
@@ -110,7 +109,7 @@ export const Sheet = ({
             y={y}
             width={width}
             height={cardHeight}
-            rx={CORNER}
+            rx={SHEET_CORNER}
             fill={`url(#${sheenId})`}
             className='dark:opacity-0'
           />

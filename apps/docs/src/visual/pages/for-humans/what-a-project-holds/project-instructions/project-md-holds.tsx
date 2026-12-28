@@ -6,14 +6,15 @@ import { Flow } from '@/figure/drawings/flow';
 import { PlanTree } from '@/figure/drawings/plan-tree';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { type LineBox, SHEET_CORNER, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { AGENT_NAMES } from '@/visual/pages/for-humans/example';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox } from '@/visual/pages/for-humans/parts';
 
 import { PROJECT_MD_SCENES, type ProjectMdScene, rootPlanAt } from './project-md-scene';
@@ -34,7 +35,6 @@ import {
 } from './project-md-story';
 
 const READER = 'reader';
-const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 const AT_SHEET = 0;
 const READER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_SHEET];
 
@@ -42,9 +42,6 @@ const RUNBOOK = 'SET_UP_THIS_PROJECT.md';
 const CONVENTIONS = ['testing.md', 'issues.md'];
 const ENGINE_PARTS = ['recursive planning', 'self-maintenance'];
 
-const OUTLINE_CORNER = 14;
-const BLOCK_CORNER = 10;
-const SHEET_CORNER = 20;
 const HEADING_NOTE_INSET = 30;
 const HEADING_BASELINE = 16;
 
@@ -149,7 +146,7 @@ const drawingOf = (scene: ProjectMdScene) => {
       <OnArrival actor={READER} stop={AT_SHEET}>
         <ReadSweep {...sheet} corner={SHEET_CORNER} />
       </OnArrival>
-      <Actor id={READER} route={scene.reader} stepStops={READER_STOPS} names={READER_NAMES} />
+      <Actor id={READER} route={scene.reader} stepStops={READER_STOPS} names={AGENT_NAMES} />
     </>
   );
 };

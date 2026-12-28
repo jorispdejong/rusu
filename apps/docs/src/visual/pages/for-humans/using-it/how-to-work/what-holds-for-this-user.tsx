@@ -7,14 +7,13 @@ import { Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import { FigureText } from '@/figure/look/figure-text';
-import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox } from '@/visual/pages/for-humans/parts';
+import { ScopeNote } from '@/visual/pages/for-humans/scope-note';
 
-import { type Note, USER_SCENES, type UserScene } from './user-scene';
+import { USER_SCENES, type UserScene } from './user-scene';
 
 const LABEL =
   'What holds for this user. Agent a7f2 reads testing.md, the one convention its work needs. testing.md is the project’s, the same for every user, and states that a test needs a test user. The test user differs for each user, so the project leaves it to each user. Agent a7f2 works for user A, who has a USER.md of their own, for user A only. The agent follows the need to the USER.md of user A, and takes the answer there: test user a.';
@@ -44,28 +43,11 @@ const READER_STOPS = [AT_TESTING, AT_NEED, AT_NEED, AT_USER, AT_USER];
 const READER = 'reader';
 const READER_NAMES = ['a7f2', '3c9e'];
 
-const OUTLINE_CORNER = 14;
-const BLOCK_CORNER = 10;
-
 const readerRoute = (scene: UserScene): Route => ({
   from: scene.reader.from,
   legs: [scene.reader.testing, scene.reader.need, scene.reader.user],
   exit: scene.reader.exit,
 });
-
-interface ScopeNoteProps {
-  note: Note;
-  steps: number[];
-  children: string;
-}
-
-const ScopeNote = ({ note, steps, children }: ScopeNoteProps) => (
-  <Part steps={steps}>
-    <FigureText {...note.at} kind='note' anchor={note.anchor} delay={300}>
-      {children}
-    </FigureText>
-  </Part>
-);
 
 const drawingOf = (scene: UserScene) => {
   const { user, project } = scene;

@@ -1,6 +1,4 @@
-import type { ReactNode } from 'react';
-
-import { TRAVEL_MS, Travel } from '@/figure/acts/travel';
+import { Carry, TRAVEL_MS } from '@/figure/acts/travel';
 import { PlanTree } from '@/figure/drawings/plan-tree';
 import type { Point } from '@/figure/look/point';
 import { type ExampleLeaf, exampleLabel } from '@/visual/pages/for-humans/example';
@@ -9,25 +7,9 @@ import { CHIP_HEIGHT, WorkChip } from '@/visual/pages/for-humans/work-group';
 
 import type { Scene } from './scene';
 
-const CARRY_LEAVES_MS = 240;
 export const PLAN_ABOVE_BEAD = 15;
 
 export const BEAD_AFTER_MS = TRAVEL_MS + 150;
-
-interface CarryProps {
-  from: Point;
-  to: Point;
-  delay?: number;
-  children: ReactNode;
-}
-
-const Carry = ({ from, to, delay = 0, children }: CarryProps) => (
-  <Travel from={from} to={to} delay={delay}>
-    <g data-act='' style={{ animation: `figure-gone ${CARRY_LEAVES_MS}ms ease-in ${delay + TRAVEL_MS + 120}ms both` }}>
-      {children}
-    </g>
-  </Travel>
-);
 
 interface CarryWorkProps {
   scene: Scene;

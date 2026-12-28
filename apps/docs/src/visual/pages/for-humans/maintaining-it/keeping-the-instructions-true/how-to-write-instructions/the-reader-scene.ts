@@ -1,9 +1,9 @@
 import type { Leg } from '@/figure/agent/route';
+import { cardBox } from '@/figure/drawings/file-card';
 import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import type { SheetSpot } from '@/figure/drawings/sheet-layout';
 import type { Box, Point } from '@/figure/look/point';
-import { cardBox } from '@/visual/pages/for-humans/parts';
 
 export const TRASH = 'TRASH.md';
 

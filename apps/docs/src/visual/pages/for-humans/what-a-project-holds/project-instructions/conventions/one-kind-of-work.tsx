@@ -2,20 +2,18 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { type LineBox, SHEET_CORNER, lineBoxes, sheetBox, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import { APPEAR, at } from '@/figure/look/motion';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { cardBox } from '@/visual/pages/for-humans/parts';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 
-import { sheetBox } from './boxes';
 import { ONE_KIND_SCENES, type OneKindScene } from './one-kind-scene';
 import {
   ISSUES_RULES,
@@ -40,9 +38,7 @@ const AT_MOMENT = 0;
 const AT_CONVENTION = 1;
 const READER_STOPS = [ABSENT, ABSENT, ABSENT, AT_MOMENT, AT_CONVENTION];
 
-const OUTLINE_CORNER = 14;
 const TOOL_CORNER = 14;
-const SHEET_CORNER = 20;
 const RING = 4;
 const RING_CORNER = 13;
 

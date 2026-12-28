@@ -1,11 +1,13 @@
 import type { Route } from '@/figure/agent/route';
 import type { Bend } from '@/figure/drawings/flow';
+import { capsuleBox } from '@/figure/drawings/plan-tree';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import { type SheetSpot, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { middleY } from '@/figure/look/point';
 import type { Box, Point } from '@/figure/look/point';
 import { BLOCK_HEIGHT } from '@/visual/pages/for-humans/block';
 import { exampleLabel } from '@/visual/pages/for-humans/example';
-import { type Row, capsuleBox, openPlan } from '@/visual/pages/for-humans/parts';
+import { type Row, openPlan } from '@/visual/pages/for-humans/parts';
 
 import { CONVENTION_LINES, LINES, ROOT_LINK, RUNBOOK_LINK } from './project-md-story';
 
@@ -26,8 +28,6 @@ export type ProjectMdScene = {
 };
 
 export const rootPlanAt = (at: Point) => openPlan('root', exampleLabel('root'), at);
-
-const middleY = (box: Box): number => box.y + box.height / 2;
 
 const wideScene = (): ProjectMdScene => {
   const sheet = { x: 70, y: 46, width: 480 };

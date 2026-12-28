@@ -3,6 +3,7 @@ import { ByArrivals, OnArrival } from '@/figure/agent/arrivals';
 import { Flash, WriteMark } from '@/figure/drawings/effects';
 import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Sheet } from '@/figure/drawings/sheet';
+import { LINE_CORNER } from '@/figure/drawings/sheet-layout';
 import { FigureText } from '@/figure/look/figure-text';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
@@ -82,7 +83,7 @@ export const RewrittenRule = ({ sheet }: RewrittenRuleProps) => {
         <HoldsCheck x={check.x} y={check.y} />
       </StepGate>
       <OnStep at={[JUDGED_AT]}>
-        <Flash {...band} corner={11} />
+        <Flash {...band} corner={LINE_CORNER} />
       </OnStep>
       <OnArrival actor='helper' stop={RULE_STOP}>
         <WriteMark {...band} check={check} />

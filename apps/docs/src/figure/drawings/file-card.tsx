@@ -5,11 +5,14 @@ import { cn } from '@rusu/ui/class-names';
 import { SoftShadow } from '@/figure/look/depth';
 import { APPEAR, at } from '@/figure/look/motion';
 import { OUTSIDE_DASH, OWNER_COLOUR, type Owner, isOutside } from '@/figure/look/owner';
+import type { Box, Point } from '@/figure/look/point';
 import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 
 import { type RowState } from './folder-row';
 import { HoldsCheck } from './holds-check';
+
+export const CARD_CORNER = 13;
 
 const HEIGHT = 44;
 const NAME_SIZE = 14.5;
@@ -21,6 +24,8 @@ const NOTE_GAP = 22;
 
 export const fileWidth = (name: string, state: RowState = 'standing'): number =>
   Math.round(monoWidth(name, NAME_SIZE) + SIDE_ROOM + (state === 'holds' ? CHECK_ROOM : 0));
+
+export const cardBox = (at: Point, name: string): Box => ({ ...at, width: fileWidth(name), height: HEIGHT });
 
 interface FileCardProps {
   x: number;
@@ -58,7 +63,7 @@ export const FileCard = ({ x, y, name, owner, note, width, state = 'standing', d
             y={y}
             width={cardWidth}
             height={HEIGHT}
-            rx='13'
+            rx={CARD_CORNER}
             filter={isAway || isStruck ? undefined : `url(#${shadowId})`}
             strokeDasharray={isAway ? OUTSIDE_DASH : undefined}
             className={cn(

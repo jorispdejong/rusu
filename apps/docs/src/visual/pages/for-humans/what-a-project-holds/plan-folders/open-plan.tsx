@@ -1,11 +1,8 @@
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
-import { sheetHeight } from '@/figure/drawings/sheet-layout';
+import { SHEET_CORNER, sheetHeight } from '@/figure/drawings/sheet-layout';
 import type { Box, Point } from '@/figure/look/point';
-
-import { type ExampleLayout, capsuleOf, layoutOf } from './example-picture';
-import { PairRings } from './scope-ring';
-
-const CARD_CORNER = 20;
+import { type ExampleLayout, capsuleOf, layoutOf } from '@/visual/pages/for-humans/example-picture';
+import { PairRings } from '@/visual/pages/for-humans/scope-ring';
 
 const FRAME_LINES: SheetLine[] = [
   { text: 'What & why', kind: 'name' },
@@ -68,5 +65,5 @@ export const OpenPlan = ({ layout }: OverviewProps) => (
 );
 
 export const CardRing = ({ layout }: OverviewProps) => (
-  <PairRings capsule={capsuleOf(layout, 'signIn')} part={layout.card} corner={CARD_CORNER} />
+  <PairRings capsule={capsuleOf(layout, 'signIn')} part={layout.card} corner={SHEET_CORNER} />
 );

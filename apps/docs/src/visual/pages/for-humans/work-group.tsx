@@ -5,10 +5,12 @@ import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 
 export const CHIP_HEIGHT = 30;
+export const CHIP_CORNER = 9;
 export const CHIP_TEXT_SIZE = 13.5;
+export const GROUP_CORNER = 12;
+export const GROUP_NAME_INSET = 12;
 const CHIP_ROOM = 26;
 const SPINE_INSET = 8;
-const GROUP_NAME_INSET = 12;
 
 export const chipWidth = (name: string): number => Math.round(monoWidth(name, CHIP_TEXT_SIZE) + CHIP_ROOM);
 
@@ -33,7 +35,7 @@ export const WorkChip = ({ x, y, name, owner = 'project', delay = 0, steps }: Wo
           y={y}
           width={width}
           height={CHIP_HEIGHT}
-          rx='9'
+          rx={CHIP_CORNER}
           strokeWidth='1'
           strokeDasharray={isAway ? OUTSIDE_DASH : undefined}
           className={isAway ? 'fill-surface/60 stroke-ink/40' : 'fill-surface stroke-ink/12'}
@@ -53,6 +55,22 @@ export const WorkChip = ({ x, y, name, owner = 'project', delay = 0, steps }: Wo
   );
 };
 
+interface GroupBoxProps {
+  box: Box;
+}
+
+export const GroupBox = ({ box }: GroupBoxProps) => (
+  <rect
+    {...box}
+    rx={GROUP_CORNER}
+    strokeWidth='1.2'
+    fill={OWNER_COLOUR.project}
+    fillOpacity='0.08'
+    stroke={OWNER_COLOUR.project}
+    strokeOpacity='0.4'
+  />
+);
+
 interface WorkGroupProps extends Box {
   name: string;
   delay?: number;
@@ -62,18 +80,7 @@ interface WorkGroupProps extends Box {
 export const WorkGroup = ({ x, y, width, height, name, delay = 0, steps }: WorkGroupProps) => (
   <Part steps={steps}>
     <g className={APPEAR} style={at(delay)}>
-      <rect
-        x={x}
-        y={y}
-        width={width}
-        height={height}
-        rx='12'
-        strokeWidth='1.2'
-        fill={OWNER_COLOUR.project}
-        fillOpacity='0.08'
-        stroke={OWNER_COLOUR.project}
-        strokeOpacity='0.4'
-      />
+      <GroupBox box={{ x, y, width, height }} />
       <text
         x={x + GROUP_NAME_INSET}
         y={y + height / 2 + 5}

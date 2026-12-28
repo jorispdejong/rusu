@@ -4,7 +4,7 @@ import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
 import { EXAMPLE_GROUPS, EXAMPLE_LEAVES } from '@/visual/pages/for-humans/example';
 import { chipBox } from '@/visual/pages/for-humans/parts';
-import { CHIP_TEXT_SIZE, WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
+import { CHIP_CORNER, CHIP_TEXT_SIZE, WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
 
 import { VANISHED_STEP, WRITTEN_STEP } from './life-steps';
 import type { Scene } from './scene';
@@ -49,7 +49,7 @@ export const LifeWork = ({ scene }: LifeWorkProps) => {
       <StepGate
         at={[VANISHED_STEP]}
         otherwise={
-          <Added step={WRITTEN_STEP} box={chipBox(refunds, 'refunds')} corner={9}>
+          <Added step={WRITTEN_STEP} box={chipBox(refunds, 'refunds')} corner={CHIP_CORNER}>
             <WorkChip {...refunds} name='refunds' delay={600} />
           </Added>
         }

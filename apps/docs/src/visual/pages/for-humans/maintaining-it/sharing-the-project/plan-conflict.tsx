@@ -5,13 +5,13 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, stopPoint } from '@/figure/agent/route';
 import { PopCheck } from '@/figure/drawings/effects';
 import { Commit, Landing } from '@/figure/drawings/history';
-import { PlanTree } from '@/figure/drawings/plan-tree';
+import { CAPSULE_CORNER, PlanTree } from '@/figure/drawings/plan-tree';
 import { Figure } from '@/figure/frame/figure';
 import { Part } from '@/figure/player/part';
 import { exampleLabel } from '@/visual/pages/for-humans/example';
 import { chipBox, markOf } from '@/visual/pages/for-humans/parts';
+import { StaleRing } from '@/visual/pages/for-humans/stale-ring';
 
-import { ConflictRing } from './conflict-ring';
 import { LaneDrawing } from './lane-drawing';
 import { type ConflictScene, TALL, WIDE } from './plan-conflict-scene';
 import {
@@ -76,7 +76,7 @@ const drawingOf = (layout: ConflictScene) => {
       </Part>
       <Part steps={[CONFLICT_STEP]} until={REWRITE_STEP}>
         <PopCheck {...codeMark} delay={200} />
-        <ConflictRing box={refunds} />
+        <StaleRing box={refunds} corner={CAPSULE_CORNER} mark={markOf(refunds)} gap={5} strokeWidth={1.8} />
       </Part>
       <Part steps={[REWRITE_STEP]}>
         <OnArrival actor={LIMIT_AGENT} stop={PLAN_STOP} still={<Mark {...refundsMark} kind='holds' />}>

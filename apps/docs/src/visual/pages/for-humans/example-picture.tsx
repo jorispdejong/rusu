@@ -1,4 +1,5 @@
 import type { Box } from '@/figure/look/point';
+
 import {
   EXAMPLE_GROUPS,
   EXAMPLE_LEAVES,
@@ -6,11 +7,12 @@ import {
   type ExampleLeaf,
   type ExamplePlanId,
   exampleLabel,
-} from '@/visual/pages/for-humans/example';
-import { chipBox } from '@/visual/pages/for-humans/parts';
-
+} from './example';
+import { chipBox } from './parts';
 import { Chip, CodeGroup, type Frame, type TreeRow, capsuleOfRow, groupOfRows } from './project-picture';
 import { PairRings } from './scope-ring';
+import { WORK_CORNER } from './work-box';
+import { CHIP_CORNER, GROUP_CORNER } from './work-group';
 
 const ROW_OFFSETS: Record<ExamplePlanId, number> = {
   root: 0,
@@ -123,7 +125,11 @@ export const partOf = (layout: ExampleLayout, id: ExamplePlanId): Box => {
   return chipOf(layout, id);
 };
 
-const CORNERS: Record<'root' | 'group' | 'leaf', number> = { root: 18, group: 12, leaf: 9 };
+const CORNERS: Record<'root' | 'group' | 'leaf', number> = {
+  root: WORK_CORNER,
+  group: GROUP_CORNER,
+  leaf: CHIP_CORNER,
+};
 
 export const partCorner = (id: ExamplePlanId): number => {
   if (id === 'root') return CORNERS.root;

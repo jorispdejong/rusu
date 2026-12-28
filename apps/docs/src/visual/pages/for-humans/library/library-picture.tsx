@@ -6,13 +6,12 @@ import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { ExampleWork } from '@/visual/pages/for-humans/example';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { WorkChip } from '@/visual/pages/for-humans/work-group';
 
 import { type LibraryScene, PROMPTS, TEMPLATES } from './scene';
 
 export const INDEX_NAME = 'index.toml';
-export const OUTLINE_CORNER = 14;
 
 const NEVER = -1;
 

@@ -4,6 +4,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Choice } from '@/figure/drawings/choice';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
+import { cardBox } from '@/figure/drawings/file-card';
 import { FileCard } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
@@ -19,9 +20,9 @@ import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { blockBox, cardBox } from '@/visual/pages/for-humans/parts';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { blockBox } from '@/visual/pages/for-humans/parts';
 
 import { NONE_UNTIL_SCENES, type NoneUntilScene } from './none-until-scene';
 import {
@@ -76,9 +77,6 @@ const RELEASER_STOPS = [
   AT_ONLINE,
   RELEASER_WRITES,
 ];
-
-const OUTLINE_CORNER = 14;
-const BLOCK_CORNER = 10;
 
 const spanOf = (boxes: Box[]): Box => {
   const first = boxes[0]!;

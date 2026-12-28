@@ -3,15 +3,14 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash, PopCheck, ReadSweep } from '@/figure/drawings/effects';
-import { Place } from '@/figure/drawings/place';
+import { PLACE_CORNER, Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { Part } from '@/figure/player/part';
-import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project/block-corner';
 import { besideChip } from '@/visual/pages/for-humans/add-to-project/source-and-project/command';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
@@ -130,7 +129,7 @@ interface ProjectProps {
 const Project = ({ layout }: ProjectProps) => (
   <>
     <Part steps={[INIT_STEP]}>
-      <Added step={INIT_STEP} box={layout.place} corner={26}>
+      <Added step={INIT_STEP} box={layout.place} corner={PLACE_CORNER}>
         <Place {...layout.place} name={PROJECT} />
         <CommandChip {...layout.chip} command={INIT_COMMAND} delay={500} />
       </Added>

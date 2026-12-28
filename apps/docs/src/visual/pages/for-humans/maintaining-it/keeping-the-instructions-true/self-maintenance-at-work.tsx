@@ -3,23 +3,23 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { orbitPath } from '@/figure/agent/route';
 import { Call } from '@/figure/drawings/call';
 import { ReadSweep, Toast, WriteMark } from '@/figure/drawings/effects';
+import { cardBox } from '@/figure/drawings/file-card';
 import { FileCard } from '@/figure/drawings/file-card';
 import { Flow, Track } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow, ROW_CORNER, ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { noteHeight } from '@/figure/drawings/sheet-layout';
+import { SHEET_CORNER, noteHeight } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
-import { ReasonNote } from '@/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { cardBox } from '@/visual/pages/for-humans/parts';
+import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { RewrittenRule } from './rewritten-rule';
 import { type Layout, TALL, WIDE } from './self-maintenance-scene';
@@ -118,7 +118,7 @@ const drawingOf = (layout: Layout) => {
         steps={[HAND_OFF_AT]}
       />
       <OnArrival actor='helper' stop={BRIEF_STOP}>
-        <ReadSweep x={brief.x} y={brief.y} width={brief.width} height={BRIEF_HEIGHT} corner={20} />
+        <ReadSweep x={brief.x} y={brief.y} width={brief.width} height={BRIEF_HEIGHT} corner={SHEET_CORNER} />
       </OnArrival>
       <FileCard
         x={layout.manual.x}
@@ -149,7 +149,7 @@ const drawingOf = (layout: Layout) => {
       <Flow {...layout.pointer} owner='project' delay={200} steps={stepsFrom(READ_AT, STEPS.length)} />
       <RewrittenRule sheet={ruleSheet} />
       <OnArrival actor='helper' stop={POINTER_STOP}>
-        <ReadSweep x={pointing.x} y={pointing.y} width={pointing.width} height={ROW_HEIGHT} corner={12} />
+        <ReadSweep x={pointing.x} y={pointing.y} width={pointing.width} height={ROW_HEIGHT} corner={ROW_CORNER} />
       </OnArrival>
       <StepGate from={RUNBOOK_AT}>
         <HoldsCheck x={runbookCheck.x} y={runbookCheck.y} />
@@ -163,7 +163,13 @@ const drawingOf = (layout: Layout) => {
         )}
       </OnArrival>
       {REASONS.map(reason => (
-        <ReasonNote key={reason.step} at={layout.reasons[reason.at]} step={reason.step} text={reason.text} />
+        <PoppedNote
+          key={reason.step}
+          at={layout.reasons[reason.at]}
+          step={reason.step}
+          until={reason.step + 1}
+          lines={[reason.text]}
+        />
       ))}
       <Actor id='worker' route={layout.worker} stepStops={WORKER_STOPS} rest='stay' names={['a7f2']} tag='below' />
       <Actor id='helper' route={layout.helper} stepStops={HELPER_STOPS} names={HELPER_NAMES} size='subagent' />

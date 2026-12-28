@@ -1,7 +1,6 @@
-import { FileCard } from '@/figure/drawings/file-card';
+import { FileCard, cardBox } from '@/figure/drawings/file-card';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { cardBox } from '@/visual/pages/for-humans/parts';
 
 import type { VersionChange } from './version';
 import { VersionNote } from './version-note';

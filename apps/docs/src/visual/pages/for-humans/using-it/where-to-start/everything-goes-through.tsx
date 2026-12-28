@@ -2,7 +2,8 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard } from '@/figure/drawings/file-card';
 import { Flow, Track, flowPath } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
@@ -10,13 +11,14 @@ import { PlanTree } from '@/figure/drawings/plan-tree';
 import { Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import { OWNER_COLOUR } from '@/figure/look/owner';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { type ExamplePlanId, ExampleWork, examplePlan } from '@/visual/pages/for-humans/example';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { blockBox, capsuleBox, cardBox, chipBox, standBy } from '@/visual/pages/for-humans/parts';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { EXAMPLE_ORDER, ExampleWork, exampleCapsule, examplePlan } from '@/visual/pages/for-humans/example';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { blockBox, chipBox, standBy } from '@/visual/pages/for-humans/parts';
+import { WorkBox } from '@/visual/pages/for-humans/work-box';
+import { CHIP_CORNER } from '@/visual/pages/for-humans/work-group';
 
 import { SCENES, type Scene } from './scene';
 
@@ -62,13 +64,6 @@ const AT_WORK = 6;
 const READER_STOPS = [ABSENT, AT_DOOR, AT_PLANNING, AT_OURS, AT_OURS, AT_USER, AT_COMMUNICATION, AT_PLANS, AT_WORK];
 
 const DOOR_NAME = 'AGENTS.md';
-const TREE: ExamplePlanId[] = ['root', 'website', 'payments', 'signIn', 'account', 'refunds'];
-
-const WORK_CORNER = 18;
-const OUTLINE_CORNER = 14;
-const CARD_CORNER = 13;
-const BLOCK_CORNER = 10;
-const CHIP_CORNER = 9;
 
 const readerRoute = (scene: Scene): Route => ({
   from: scene.reader.from,
@@ -78,7 +73,7 @@ const readerRoute = (scene: Scene): Route => ({
     scene.reader.ours,
     scene.reader.user,
     scene.reader.communication,
-    { to: standBy(capsuleBox(examplePlan('root', scene.plans.tree))), tag: 'right' },
+    { to: standBy(exampleCapsule('root', scene.plans.tree)), tag: 'right' },
     { to: standBy(chipBox(scene.work.chips.refunds, 'refunds')), tag: 'right' },
   ],
   exit: scene.reader.exit,
@@ -92,21 +87,12 @@ const drawingOf = (scene: Scene) => {
       <Pools pools={scene.pools} />
       <Place {...scene.project} name='project' delay={100} steps={[PROJECT_STEP]} />
       <Part steps={[PROJECT_STEP]}>
-        <rect {...work.box} rx={WORK_CORNER} className='fill-surface' />
-        <rect
-          {...work.box}
-          rx={WORK_CORNER}
-          fill={OWNER_COLOUR.project}
-          fillOpacity='0.05'
-          stroke={OWNER_COLOUR.project}
-          strokeOpacity='0.4'
-          strokeWidth='1.2'
-        />
+        <WorkBox box={work.box} />
       </Part>
       <ExampleWork layout={work} groupSteps={[PROJECT_STEP]} leafSteps={[PROJECT_STEP]} delay={200} />
       <FolderCard {...scene.folder} name='_rusu/' delay={200} steps={[PROJECT_STEP]}>
         <OwnerOutline {...plans.outline} owner='project' label='plan folders' delay={300} steps={[PROJECT_STEP]} />
-        <PlanTree plans={TREE.map(id => examplePlan(id, plans.tree))} delay={500} steps={[PROJECT_STEP]} />
+        <PlanTree plans={EXAMPLE_ORDER.map(id => examplePlan(id, plans.tree))} delay={500} steps={[PROJECT_STEP]} />
         <Added step={ENGINE_STEP} box={engine.outline} corner={OUTLINE_CORNER}>
           <OwnerOutline {...engine.outline} owner='engine' label='Rusu engine' steps={[ENGINE_STEP]} />
           <Block

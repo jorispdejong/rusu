@@ -19,6 +19,8 @@ const INK: Record<OutlineOwner, string> = {
   agent: 'fill-[color-mix(in_oklab,var(--color-coral)_75%,var(--color-ink))]',
 };
 
+export const OUTLINE_CORNER = 14;
+
 const DOTS = '2 5';
 const LABEL_INSET = 18;
 const LABEL_SIZE = 13.5;
@@ -47,7 +49,7 @@ export const OwnerOutline = ({ x, y, width, height, owner, label, delay = 0, ste
           y={y}
           width={width}
           height={height}
-          rx='14'
+          rx={OUTLINE_CORNER}
           fill='none'
           strokeWidth='1.8'
           strokeLinecap='round'

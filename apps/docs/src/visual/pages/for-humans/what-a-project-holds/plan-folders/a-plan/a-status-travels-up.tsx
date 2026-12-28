@@ -4,7 +4,7 @@ import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash } from '@/figure/drawings/effects';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { FolderRow } from '@/figure/drawings/folder-row';
-import { PlanTree } from '@/figure/drawings/plan-tree';
+import { CAPSULE_CORNER, PlanTree } from '@/figure/drawings/plan-tree';
 import { Sheet } from '@/figure/drawings/sheet';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
@@ -13,11 +13,11 @@ import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
+import { EXAMPLE_ORDER } from '@/visual/pages/for-humans/example';
 import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
-import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
 
 import { PlansEntry, entryBox } from './plans-entry';
-import { MARKED, PlanPing, type Scene, SceneBase, TREE_ORDER, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
+import { MARKED, PlanPing, type Scene, SceneBase, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
   'A status travels up the tree. It starts from the plan folders, a tree of plans inside the project, beside its code, each plan in the colour of its marker: refunds is in progress, and so are payments and the root. payments/ stands open beside the tree, its README listing refunds.md as in progress. An agent finishes refunds and marks it done in the README, and refunds fills in the tree. Payments has no open child left, so the agent marks it done too. The root stays in progress, because account is not done yet, and the walk up stops there. A second agent reads from the root and goes down only into what is still open: the website, then account. Agent after agent carries a marker up the same way.';
@@ -141,7 +141,7 @@ const drawingOf = (layout: Layout) => {
   return (
     <>
       <SceneBase scene={scene} folder={layout.folder} steps={ALL_STEPS} />
-      <PlanTree plans={treeOf(scene, TREE_ORDER, MARKED)} delay={300} steps={ALL_STEPS} />
+      <PlanTree plans={treeOf(scene, EXAMPLE_ORDER, MARKED)} delay={300} steps={ALL_STEPS} />
       <Added step={REFUNDS_STEP} box={refunds} corner={CAPSULE_CORNER}>
         <PlanTree
           plans={treeOf(scene, ['refunds'], { refunds: 'done' })}

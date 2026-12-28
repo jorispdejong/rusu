@@ -2,19 +2,20 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { blockBox, cardBox } from '@/visual/pages/for-humans/parts';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { blockBox } from '@/visual/pages/for-humans/parts';
+import { ScopeNote } from '@/visual/pages/for-humans/scope-note';
 
 import { Follows } from './follows';
-import { ScopeNote } from './scope-note';
 import { TOOL_SCENES, type ToolScene, type ToolUser, routeOfA, routeOfB } from './tool-scene';
 import {
   CONVENTION_STEP,
@@ -35,10 +36,6 @@ const AT_TOOL = 1;
 
 const STOPS_OF_A = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_USER, AT_TOOL, AT_TOOL];
 const STOPS_OF_B = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_USER];
-
-const OUTLINE_CORNER = 14;
-const BLOCK_CORNER = 10;
-const CARD_CORNER = 13;
 
 interface ToolUserViewProps {
   user: ToolUser;

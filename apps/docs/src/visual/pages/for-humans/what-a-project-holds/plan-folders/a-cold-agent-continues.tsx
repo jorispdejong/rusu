@@ -3,12 +3,13 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Pool } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import { SHEET_CORNER, sheetBox } from '@/figure/drawings/sheet-layout';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 
 import type { Need } from './need';
-import { SHEET_CORNER, lineBox, sheetBox } from './need-sheet';
+import { lineBox } from './need-sheet';
 
 const LOOSE: SheetLine[] = [
   { text: 'tried one form for both, dropped it', kind: 'note' },
@@ -35,8 +36,8 @@ const COLD = {
 };
 
 const ColdDrawing = () => {
-  const loose = sheetBox(COLD.plan, COLD.sheetWidth, LOOSE);
-  const framed = sheetBox(COLD.plan, COLD.sheetWidth, FRAMED);
+  const loose = sheetBox({ ...COLD.plan, width: COLD.sheetWidth }, LOOSE);
+  const framed = sheetBox({ ...COLD.plan, width: COLD.sheetWidth }, FRAMED);
   return (
     <>
       <Pool cx={220} cy={120} r={200} colour='mint' />

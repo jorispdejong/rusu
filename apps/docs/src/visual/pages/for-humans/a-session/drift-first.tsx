@@ -1,9 +1,10 @@
 import { Mark } from '@/figure/acts/flip';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { PopCheck, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
-import { sheetHeight } from '@/figure/drawings/sheet-layout';
+import { sheetBox } from '@/figure/drawings/sheet-layout';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -11,20 +12,9 @@ import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 import { StoryStop } from '@/figure/together/figure-story';
-import { cardBox, markOf } from '@/visual/pages/for-humans/parts';
+import { markOf } from '@/visual/pages/for-humans/parts';
 
-import {
-  AGENT,
-  CARD_CORNER,
-  type Canvas,
-  NextAgents,
-  REQUEST,
-  SHEET_CORNER,
-  STORY,
-  SessionAgent,
-  Stage,
-  besideLeg,
-} from './scene';
+import { AGENT, type Canvas, NextAgents, REQUEST, STORY, SessionAgent, Stage, besideLeg } from './scene';
 
 const NAME = 'Drift first';
 
@@ -81,12 +71,6 @@ const TALL: Layout = {
   request: { x: 24, y: 472 },
 };
 
-const sheetBox = (at: Point, width: number, lines: SheetLine[]): Box => ({
-  ...at,
-  width,
-  height: sheetHeight({ ...at, width }, lines),
-});
-
 interface NoDriftProps {
   box: Box;
 }
@@ -105,9 +89,9 @@ const NoDrift = ({ box }: NoDriftProps) => {
 };
 
 const drawingOf = ({ canvas, cardWidth, ...at }: Layout) => {
-  const drift = sheetBox(at.drift, cardWidth, DRIFT_LINES);
-  const code = sheetBox(at.code, cardWidth, CODE_LINES);
-  const plan = sheetBox(at.plan, cardWidth, PLAN_LINES);
+  const drift = sheetBox({ ...at.drift, width: cardWidth }, DRIFT_LINES);
+  const code = sheetBox({ ...at.code, width: cardWidth }, CODE_LINES);
+  const plan = sheetBox({ ...at.plan, width: cardWidth }, PLAN_LINES);
   const request = cardBox(at.request, REQUEST);
 
   return (

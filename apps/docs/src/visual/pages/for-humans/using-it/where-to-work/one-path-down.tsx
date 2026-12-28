@@ -3,6 +3,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
+import { CAPSULE_CORNER } from '@/figure/drawings/plan-tree';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box, Point } from '@/figure/look/point';
@@ -10,7 +11,6 @@ import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { StepDim } from '@/figure/player/step-dim';
 import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
-import { standBy } from '@/visual/pages/for-humans/parts';
 import {
   ExampleCode,
   type ExampleLayout,
@@ -23,14 +23,9 @@ import {
   chipOf,
   partCorner,
   partOf,
-} from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/example-picture';
-import {
-  FrameGround,
-  Link,
-  TreeCapsules,
-  TreeEdges,
-} from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture';
-import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
+} from '@/visual/pages/for-humans/example-picture';
+import { standBy } from '@/visual/pages/for-humans/parts';
+import { FrameGround, Link, TreeCapsules, TreeEdges } from '@/visual/pages/for-humans/project-picture';
 
 const LABEL =
   'One path down. The same project holds its code and, beside it, the plan folders. A request, a change to refunds, waits in its top row. Agent a7f2 comes with it and knows nothing. It reads the root README.md, and the whole of the code lights up with it. It reads payments/, and only payments/ lights up, while the plans off the path fade, left unread: website/, sign-in.md and account.md. It reads refunds.md, and only refunds lights up. Then it follows the line to the code of refunds. Each level is narrower and more precise.';

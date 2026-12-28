@@ -1,20 +1,21 @@
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { commandChipBox } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
+import { CARD_CORNER } from '@/figure/drawings/file-card';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { RestCycle } from '@/figure/player/rest-loop';
-import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project/block-corner';
 import { Command, besideChip } from '@/visual/pages/for-humans/add-to-project/source-and-project/command';
 import { Engine } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine';
 import { COPY_LANDS_MS, EngineCopy } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine-copy';
 import { EngineRecord, recordBox } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine-record';
 import { type Bead, History } from '@/visual/pages/for-humans/add-to-project/source-and-project/history';
 import { Source } from '@/visual/pages/for-humans/add-to-project/source-and-project/source';
+import { BLOCK_CORNER } from '@/visual/pages/for-humans/block';
 import { blockBox } from '@/visual/pages/for-humans/parts';
 
 import { type NewerScene, TALL, WIDE } from './a-newer-scene';
@@ -71,7 +72,7 @@ interface TheCheckProps {
 
 const TheCheck = ({ layout }: TheCheckProps) => (
   <>
-    <ReadSweep {...recordBox(layout.record)} corner={13} delay={200} />
+    <ReadSweep {...recordBox(layout.record)} corner={CARD_CORNER} delay={200} />
     <ReadSweep {...blockBox(layout.source.rows[2])} corner={BLOCK_CORNER} delay={900} />
   </>
 );
@@ -99,14 +100,14 @@ const drawingOf = (layout: NewerScene) => (
     <EngineCopy from={layout.source.rows[2]} band={layout.engine.band} version={2} step={UPGRADE_STEP} />
     <EngineRecord layout={layout.record} step={BASE_STEP} version={{ before: 1, after: 2, changeAt: RECORD_STEP }} />
     <OnArrival actor={AGENT} stop={AT_CHECK}>
-      <Flash {...commandChipBox(layout.chip, CHECK)} corner={20} />
+      <Flash {...commandChipBox(layout.chip, CHECK)} corner={COMMAND_CORNER} />
       <TheCheck layout={layout} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_UPGRADE}>
-      <Flash {...commandChipBox(layout.chip, UPGRADE)} corner={20} />
+      <Flash {...commandChipBox(layout.chip, UPGRADE)} corner={COMMAND_CORNER} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_RECORD}>
-      <Flash {...recordBox(layout.record)} corner={13} />
+      <Flash {...recordBox(layout.record)} corner={CARD_CORNER} />
     </OnArrival>
     <RestCycle everyMs={REST_EVERY_MS} items={[<TheCheck key='check' layout={layout} />]} />
     <Actor

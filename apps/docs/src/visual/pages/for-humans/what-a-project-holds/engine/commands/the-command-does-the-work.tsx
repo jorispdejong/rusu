@@ -2,9 +2,10 @@ import { TRAVEL_MS, Travel } from '@/figure/acts/travel';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
-import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard, fileWidth } from '@/figure/drawings/file-card';
+import { cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { type Bend, Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { FolderRow } from '@/figure/drawings/folder-row';
@@ -17,9 +18,10 @@ import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { OnStep } from '@/figure/player/step-gate';
-import { Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { AGENT_NAMES } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Row, blockBox, cardBox } from '@/visual/pages/for-humans/parts';
+import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 type Scene = {
   width: number;
@@ -56,7 +58,6 @@ const WRITE_STEP = 5;
 const HOOK_STEP = 6;
 
 const WORKER = 'worker';
-const WORKER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 const AT_MANUAL = 0;
 const AT_CHIP = 1;
 const WORKER_STOPS = [ABSENT, AT_MANUAL, AT_MANUAL, AT_CHIP, AT_CHIP, AT_CHIP];
@@ -66,10 +67,6 @@ const PLAN = 'refunds.md';
 const WRITTEN = 'coverage.json';
 const COVER = 'rusu coverage add';
 const DRIFT = 'rusu drift check';
-
-const BLOCK_CORNER = 10;
-const CARD_CORNER = 13;
-const CHIP_CORNER = 20;
 
 const WRITE_DELAY = 300;
 const BY_HAND_DELAY = WRITE_DELAY + TRAVEL_MS + 500;
@@ -196,12 +193,12 @@ const drawingOf = (scene: Scene) => {
         <ReadSweep {...blockBox(scene.manual)} corner={BLOCK_CORNER} />
       </OnArrival>
       <OnArrival actor={WORKER} stop={AT_CHIP}>
-        <Flash {...commandChipBox(program.cover, COVER)} corner={CHIP_CORNER} />
+        <Flash {...commandChipBox(program.cover, COVER)} corner={COMMAND_CORNER} />
       </OnArrival>
       <OnStep at={[WRITE_STEP]}>
         <Flash {...writtenBox(scene)} corner={CARD_CORNER} />
       </OnStep>
-      <Actor id={WORKER} route={workerRoute(scene)} stepStops={WORKER_STOPS} names={WORKER_NAMES} />
+      <Actor id={WORKER} route={workerRoute(scene)} stepStops={WORKER_STOPS} names={AGENT_NAMES} />
     </>
   );
 };

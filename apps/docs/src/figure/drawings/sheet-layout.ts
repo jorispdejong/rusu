@@ -1,3 +1,9 @@
+import type { Box } from '@/figure/look/point';
+
+export const SHEET_CORNER = 20;
+
+export const LINE_CORNER = 11;
+
 export const SHEET_HEAD = 50;
 
 export const NOTE_HEAD = 30;
@@ -74,5 +80,12 @@ export const sheetHeight = (sheet: SheetSpot, lines: LaidLine[]): number => {
   const last = lineBoxes(sheet, lines).at(-1);
   return last ? last.y + last.height + FOOT - sheet.y : (sheet.isNote ? NOTE_HEAD : SHEET_HEAD) + FOOT;
 };
+
+export const sheetBox = (sheet: SheetSpot, lines: LaidLine[]): Box => ({
+  x: sheet.x,
+  y: sheet.y,
+  width: sheet.width,
+  height: sheetHeight(sheet, lines),
+});
 
 export const noteHeight = (lineCount: number): number => NOTE_HEAD + lineCount * PLAIN_ROW + FOOT;

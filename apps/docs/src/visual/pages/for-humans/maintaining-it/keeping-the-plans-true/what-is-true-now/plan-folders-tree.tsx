@@ -1,6 +1,6 @@
 import { type PlanState, PlanTree } from '@/figure/drawings/plan-tree';
 import type { Box, Point } from '@/figure/look/point';
-import { type ExamplePlanId, examplePlan } from '@/visual/pages/for-humans/example';
+import { EXAMPLE_ORDER, type ExamplePlanId, examplePlan } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 
 export type TreeLayout = { outline: Box; tree: Record<ExamplePlanId, Point> };
@@ -13,8 +13,6 @@ const STATES: Record<ExamplePlanId, PlanState> = {
   account: 'started',
   refunds: 'done',
 };
-
-const TREE_ORDER: ExamplePlanId[] = ['root', 'website', 'payments', 'signIn', 'account', 'refunds'];
 
 const SPAN_LEAN = 17;
 const TOP_ROOM = 26;
@@ -44,7 +42,7 @@ export const PlanFoldersTree = ({ layout, steps }: PlanFoldersTreeProps) => (
   <>
     <OwnerOutline {...layout.outline} owner='project' label='plan folders' delay={100} steps={steps} />
     <PlanTree
-      plans={TREE_ORDER.map(id => ({ ...examplePlan(id, layout.tree), state: STATES[id] }))}
+      plans={EXAMPLE_ORDER.map(id => ({ ...examplePlan(id, layout.tree), state: STATES[id] }))}
       delay={250}
       steps={steps}
     />

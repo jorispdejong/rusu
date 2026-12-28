@@ -6,7 +6,7 @@ The figures of the section follow one project from page to page. A reader recogn
 
 ## Approach
 
-The names, the nesting and the labels of the example come from one module, so they stay the same on every page. A figure adds only the positions.
+The names, the nesting, the order and the labels of the example come from one module, so they stay the same on every page. The names of the agents and the lines that name a convention come from one place too. A figure adds only the positions.
 
 - **The project's own work** holds the group `website/` with sign-in and account, and the group `payments/` with refunds.
 - **The plan tree** nests the same way. `README` stands at the root, with a plan per group under it and a plan per part under the plan of its group.
@@ -16,12 +16,18 @@ The names, the nesting and the labels of the example come from one module, so th
 - **A group of the work** is a box in a light tint of the project's colour, with its name and a slash at the left.
 - **A piece of the work** is a small chip with a bar in the colour of its owner. A chip of something outside the project is dashed and stands without the bar.
 - **An instruction** is a flat block in a tint of its owner's colour, with its name in the middle. The name of a file is set in the code typeface, and any other name in the text typeface.
+- **The project's own work** stands in a box in the lightest tint of the project's colour. The box carries the name code, or no name.
 - **The outline of a group** is a dotted line with a label on its top edge. The line and the label share the colour of their owner, which is the engine, the project, the user or the agent. The plan folders belong to the project, so their outline has its colour.
+
+- **A note** stands beside a part and says one thing about it. A note may pop at its step and leave after it.
+- **The plan tree of a group of pages** stands in the outline of the plan folders. The state of one of its plans may change at a step.
+
+Each part gives the size of its corner. A flash or a sweep over a part takes the corner from the part, so it always fits.
 
 ### What happens to a part
 
 - **A part that is added or changed** pops at its step, with a mint flash around it. At every other step it stands still.
-- **A part that is kept true** changes at two arrivals of an agent. At the first it falls behind, and at the second it is brought back. When it falls behind, it gets a dashed coral outline and the mark for out of date. When it is brought back, it flashes in mint and the mark turns to a check. In a figure that does not move, it shows the check.
+- **A part that is kept true** changes at two arrivals of an agent. At the first it falls behind, and at the second it is brought back. When it falls behind, it gets a dashed coral outline and the mark for out of date. Two edits that conflict get the same outline. When it is brought back, it flashes in mint and the mark turns to a check. In a figure that does not move, it shows the check.
 - **An agent that keeps several parts true** goes from its home to the right of each part in turn, and returns home after each one.
 
 ## Steps

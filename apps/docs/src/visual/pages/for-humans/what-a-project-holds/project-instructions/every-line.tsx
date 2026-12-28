@@ -5,7 +5,7 @@ import { ABSENT } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
-import { lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { SHEET_CORNER, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -74,7 +74,6 @@ const READERS = [
   { id: REFUNDER, names: ['e41b', '5d10'], home: 2 },
 ];
 
-const SHEET_CORNER = 20;
 const RULE_BASELINE = 24;
 const RULE_DOT = 13;
 const RULE_TEXT = 26;

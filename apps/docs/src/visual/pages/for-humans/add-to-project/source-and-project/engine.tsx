@@ -1,11 +1,10 @@
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
-import { BLOCK_CORNER } from './block-corner';
 import { Note, NoteCut } from './note';
 import { type VersionChange, versionName } from './version';
 import { VersionNote } from './version-note';

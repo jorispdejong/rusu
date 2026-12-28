@@ -6,7 +6,7 @@ A reader who comes from the first page has seen the plan folders as a tree that 
 
 This plan holds the page at `/for-humans/what-a-project-holds/plan-folders`, from `content/80-for-humans/01-what-a-project-holds/02-plan-folders/index.md`. The page explains the highest level of the manual `engine/docs/recursive-planning/INSTRUCTIONS.md`. That level stands under What a plan is, The `coverage.json` and Information at different altitudes.
 
-The picture of the project that the figures draw is held by [project-picture.md](project-picture.md). One plan close up is held by [a-plan.md](a-plan.md). How an agent reads down the tree is held by [where-to-work.md](../../using-it/where-to-work.md).
+The picture of the project that the figures draw is held by [project-picture.md](../../project-picture.md). One plan close up is held by [a-plan.md](a-plan.md). How an agent reads down the tree is held by [where-to-work.md](../../using-it/where-to-work.md).
 
 ## Approach
 
@@ -21,7 +21,7 @@ The page has these headings, in this order.
 3. **The code and the split shape each other.** One figure shows a consequence of the plan folders. In the words of the user, they force the agents "to think about the structure of the both the project and the code". So the code is written in modules, and its structure follows the structure of the plan folders.
 4. **In depth.** A list links to the page below, and the text under it points to the pages that show the plan folders at work.
 
-Every figure after those of the needs draws the picture of the project held by [project-picture.md](project-picture.md). A part that is added pops in `mint`. The figures hide their narrated line.
+Every figure after those of the needs draws the picture of the project held by [project-picture.md](../../project-picture.md). A part that is added pops in `mint`. The figures hide their narrated line.
 
 ### Why plan folders exist
 

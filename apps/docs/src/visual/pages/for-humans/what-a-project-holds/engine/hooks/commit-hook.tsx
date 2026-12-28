@@ -3,12 +3,12 @@ import { Travel } from '@/figure/acts/travel';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash, Ping, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow, ROW_CORNER, ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { type Moment, Timeline } from '@/figure/drawings/timeline';
@@ -19,9 +19,10 @@ import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Row, blockBox, cardBox, markOf } from '@/visual/pages/for-humans/parts';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { AGENT_NAMES } from '@/visual/pages/for-humans/example';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
 import { type Line, type Scene, TALL, WIDE } from './commit-scene';
 
@@ -43,7 +44,6 @@ const COMMIT_STEP = 3;
 const AFTER_STEP = 4;
 
 const COMMITTER = 'committer';
-const COMMITTER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 const AT_COMMIT = 0;
 const ONWARD = 1;
 const COMMITTER_STOPS = [ABSENT, ABSENT, AT_COMMIT, ONWARD];
@@ -57,11 +57,6 @@ const RULES = 'rules.ts';
 const INSTALL = 'rusu init';
 const DRIFT = 'rusu drift check';
 
-const OUTLINE_CORNER = 14;
-const BLOCK_CORNER = 10;
-const ROW_CORNER = 12;
-const CARD_CORNER = 13;
-const CHIP_CORNER = 20;
 const MOMENT_RING = 12;
 
 const momentsOf = (offsets: number[]): Moment[] =>
@@ -88,7 +83,7 @@ const AfterCommit = ({ scene }: AfterCommitProps) => (
   <>
     <Ping {...momentPoint(scene, POST_MOMENT)} r={MOMENT_RING} />
     <Flash {...blockBox(scene.hook.row)} corner={BLOCK_CORNER} />
-    <Flash {...commandChipBox(scene.program.drift, DRIFT)} corner={CHIP_CORNER} />
+    <Flash {...commandChipBox(scene.program.drift, DRIFT)} corner={COMMAND_CORNER} />
     <ReadSweep {...rowBox(scene.plans)} corner={ROW_CORNER} delay={300} />
   </>
 );
@@ -165,7 +160,7 @@ const drawingOf = (scene: Scene) => {
       <OnArrival actor={COMMITTER} stop={ONWARD}>
         <AfterCommit scene={scene} />
       </OnArrival>
-      <Actor id={COMMITTER} route={committerRoute(scene)} stepStops={COMMITTER_STOPS} names={COMMITTER_NAMES} />
+      <Actor id={COMMITTER} route={committerRoute(scene)} stepStops={COMMITTER_STOPS} names={AGENT_NAMES} />
     </>
   );
 };

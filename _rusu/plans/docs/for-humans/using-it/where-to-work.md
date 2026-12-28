@@ -8,7 +8,7 @@ An agent is asked about one part of a project that holds far more. Reading all o
 
 The page shows that the plan folders give an agent one path down to the part its work is about. Its reader already knows the plan folders as a tree inside the project. The reader also knows that each plan stands beside the part it holds, and that a plan file is linked to its code.
 
-The page has one figure, under the heading One path down. Its figures live in `src/visual/pages/for-humans/using-it/where-to-work/`. The figure draws the whole picture of the project that [project-picture.md](../what-a-project-holds/plan-folders/project-picture.md) holds. It leaves out the open plan that the page Plan folders draws with that picture, because the open plan has no role on the path. So the project is narrower here in the wide composition.
+The page has one figure, under the heading One path down. Its figures live in `src/visual/pages/for-humans/using-it/where-to-work/`. The figure draws the whole picture of the project that [project-picture.md](../project-picture.md) holds. It leaves out the open plan that the page Plan folders draws with that picture, because the open plan has no role on the path. So the project is narrower here in the wide composition.
 
 ### One path down
 

@@ -1,10 +1,8 @@
-import { type PlanState, PlanTree } from '@/figure/drawings/plan-tree';
+import { CAPSULE_CORNER, type PlanState, PlanTree, capsuleBox } from '@/figure/drawings/plan-tree';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
-import { capsuleBox } from '@/visual/pages/for-humans/parts';
-import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
 
 import { MARKERS_STEP } from './readme-steps';
 

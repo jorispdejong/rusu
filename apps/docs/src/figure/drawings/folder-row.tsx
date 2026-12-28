@@ -10,6 +10,7 @@ import { Part } from '@/figure/player/part';
 import { HoldsCheck } from './holds-check';
 
 export const ROW_HEIGHT = 40;
+export const ROW_CORNER = 12;
 export const NAME_SIZE = 14.5;
 export const NAME_INSET = 30;
 const SPINE_INSET = 13;
@@ -71,7 +72,7 @@ export const FolderRow = ({
             y={y}
             width={width}
             height={ROW_HEIGHT}
-            rx='12'
+            rx={ROW_CORNER}
             strokeDasharray={isAway ? OUTSIDE_DASH : undefined}
             className={cn(
               isAway ? 'fill-surface/30 stroke-ink/40' : 'fill-ink/[0.035] dark:fill-ink/[0.06]',

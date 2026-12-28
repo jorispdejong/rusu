@@ -4,7 +4,8 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
@@ -12,8 +13,9 @@ import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { blockBox, cardBox } from '@/visual/pages/for-humans/parts';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { AGENT_NAMES } from '@/visual/pages/for-humans/example';
+import { blockBox } from '@/visual/pages/for-humans/parts';
 
 import { type Limb, type Scene, TALL, WIDE } from './manual-tree-scene';
 import {
@@ -30,7 +32,6 @@ import {
 type Manual = { name: string; moment: string };
 
 const READER = 'reader';
-const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 const AT_DOOR = 0;
 const AT_PLANNING = 1;
 const AT_COMMUNICATION = 2;
@@ -56,9 +57,6 @@ const UPKEEP_MANUALS: Manual[] = [
   { name: 'writing an instruction', moment: 'before a statement is written' },
   { name: 'writing PROJECT.md', moment: 'before PROJECT.md is edited' },
 ];
-
-const CARD_CORNER = 13;
-const BLOCK_CORNER = 10;
 
 const readerRoute = (scene: Scene): Route => ({
   from: scene.reader.from,
@@ -153,7 +151,7 @@ const drawingOf = (scene: Scene) => (
     <OnArrival actor={READER} stop={AT_CLOSE_OUT}>
       <ReadSweep {...blockBox(scene.planning.children[CLOSE_OUT]!.row)} corner={BLOCK_CORNER} />
     </OnArrival>
-    <Actor id={READER} route={readerRoute(scene)} stepStops={READER_STOPS} names={READER_NAMES} />
+    <Actor id={READER} route={readerRoute(scene)} stepStops={READER_STOPS} names={AGENT_NAMES} />
   </>
 );
 

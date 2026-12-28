@@ -5,17 +5,18 @@ import { ABSENT, type Route } from '@/figure/agent/route';
 import { PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { type Bend, Flow } from '@/figure/drawings/flow';
 import { Pool } from '@/figure/drawings/pool';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box, Point } from '@/figure/look/point';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
+import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { PlanFoldersTree, type TreeLayout, treeIn } from './plan-folders-tree';
 import { type PlanLine, lineSpot, lineWidth, planSheetHeight } from './plan-line-layout';
 import { PlanSheet } from './plan-lines';
-import { ReasonNote } from './reason-note';
 
 const LABEL =
   'A plan states what is true now. Beside the plan folders, with their tree of plans, refunds.md stands open. It says that refunds were moved to store credit last week, which tells what happened to refunds and not what they are. The timeless present applies to it: a plan states what is true now, never what happened to it. The sentence is struck and rewritten as a state: refunds go to store credit. An agent that arrives later knows nothing, reads every sentence as true now, and can trust this one. Agent after agent arrives and reads it.';
@@ -122,13 +123,13 @@ const drawingOf = (layout: Layout) => {
       <PlanFoldersTree layout={layout.tree} steps={[OPEN_STEP]} />
       <Flow {...layout.link} owner='project' width={1.5} delay={500} steps={[OPEN_STEP]} />
       <PlanSheet {...sheet} name='refunds.md' lines={LINES} delay={300} steps={[OPEN_STEP]} />
-      <ReasonNote at={layout.misread} step={OPEN_STEP} text={MISREAD} />
-      <Added step={IDEA_STEP} box={blockBox(layout.idea)} corner={10}>
+      <PoppedNote at={layout.misread} step={OPEN_STEP} until={OPEN_STEP + 1} lines={[MISREAD]} />
+      <Added step={IDEA_STEP} box={blockBox(layout.idea)} corner={BLOCK_CORNER}>
         <Block {...layout.idea} name='timeless present' owner='engine' nameKind='thing' steps={[IDEA_STEP]} />
       </Added>
       <Flow {...layout.rule} owner='engine' delay={150} steps={[IDEA_STEP]} />
       <OnArrival actor={READER} stop={READ_STOP} still={<Mark {...check} kind='holds' />}>
-        <ReadSweep {...sheet} corner={20} />
+        <ReadSweep {...sheet} corner={SHEET_CORNER} />
         <PopCheck {...check} delay={900} />
       </OnArrival>
       <Actor id={READER} route={layout.route} stepStops={STEP_STOPS} names={NAMES} />

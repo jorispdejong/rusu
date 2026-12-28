@@ -10,19 +10,19 @@ import { Part } from '@/figure/player/part';
 const TAB_HEIGHT = 36;
 const TAB_OVERLAP = 14;
 const TAB_ROOM = 58;
-const CORNER = 24;
+export const FOLDER_CORNER = 24;
 const NAME_SIZE = 16;
 const GLOW_REACH = 1.45;
 
 const bodyOf = (x: number, y: number, width: number, height: number): string =>
   [
     `M ${x} ${y}`,
-    `H ${x + width - CORNER}`,
-    `Q ${x + width} ${y} ${x + width} ${y + CORNER}`,
-    `V ${y + height - CORNER}`,
-    `Q ${x + width} ${y + height} ${x + width - CORNER} ${y + height}`,
-    `H ${x + CORNER}`,
-    `Q ${x} ${y + height} ${x} ${y + height - CORNER}`,
+    `H ${x + width - FOLDER_CORNER}`,
+    `Q ${x + width} ${y} ${x + width} ${y + FOLDER_CORNER}`,
+    `V ${y + height - FOLDER_CORNER}`,
+    `Q ${x + width} ${y + height} ${x + width - FOLDER_CORNER} ${y + height}`,
+    `H ${x + FOLDER_CORNER}`,
+    `Q ${x} ${y + height} ${x} ${y + height - FOLDER_CORNER}`,
     'Z',
   ].join(' ');
 

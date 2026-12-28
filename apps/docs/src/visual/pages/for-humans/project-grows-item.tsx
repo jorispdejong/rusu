@@ -1,10 +1,9 @@
-import { FileCard } from '@/figure/drawings/file-card';
+import { FileCard, cardBox } from '@/figure/drawings/file-card';
 import type { Box, Point } from '@/figure/look/point';
 
-import { cardBox, chipBox } from './parts';
-import { WorkChip } from './work-group';
+import { chipBox } from './parts';
+import { CHIP_CORNER, WorkChip } from './work-group';
 
-const CHIP_CORNER = 9;
 const CARD_CORNER = 14;
 const DELAY = 300;
 

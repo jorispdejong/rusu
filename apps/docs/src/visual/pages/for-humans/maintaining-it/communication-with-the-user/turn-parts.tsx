@@ -11,7 +11,7 @@ import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox } from '@/visual/pages/for-humans/parts';
 
@@ -32,7 +32,6 @@ const MANUAL_ROWS = { communication: { x: 216, y: 46, width: 160 }, there: { x: 
 const PROMPT_LINE = { x: PROMPT.x + 30, y: PROMPT.y + 76 };
 const MARKER = { x: REFUNDS.x + REFUNDS.width - 16, y: REFUNDS.y + 31 };
 const LINE_GAP = 22;
-const BLOCK_CORNER = 10;
 
 interface PromptProps {
   presence: Presence;

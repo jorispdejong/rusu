@@ -1,6 +1,7 @@
 import { Actor } from '@/figure/agent/actor';
 import { ABSENT } from '@/figure/agent/route';
 import { Flash } from '@/figure/drawings/effects';
+import { CAPSULE_CORNER } from '@/figure/drawings/plan-tree';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -11,7 +12,6 @@ import { RestCycle } from '@/figure/player/rest-loop';
 import { OnStep } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
 import { chipBox, standBy } from '@/visual/pages/for-humans/parts';
-
 import {
   Chip,
   CodeGroup,
@@ -24,8 +24,9 @@ import {
   capsuleOfRow,
   groupOfRows,
   rowCentre,
-} from './project-picture';
-import { CAPSULE_CORNER, PairRings, grow } from './scope-ring';
+} from '@/visual/pages/for-humans/project-picture';
+import { PairRings, grow } from '@/visual/pages/for-humans/scope-ring';
+import { CHIP_CORNER, GROUP_CORNER } from '@/visual/pages/for-humans/work-group';
 
 const LABEL =
   'The code and the split shape each other. One project holds payments/ in its code and, beside it, the plan folders with payments/ and refunds.md, linked to the code of refunds. Agent a7f2 is asked to add disputes. Before it writes code, it decides where the plan goes, and disputes.md appears under payments/. The plan stands alone, so the code of disputes is written as a module of its own under payments/, and a line links the two. Then the code of refunds grows into two concerns, cards and bank, and outgrows its plan: the grown code and refunds.md are both ringed in coral, and the code reads two concerns, one plan. So refunds.md becomes the folder refunds/ with cards.md and bank.md, each linked to its piece. The plans and the code have one shape.';
@@ -116,11 +117,11 @@ const drawingOf = (layout: Layout) => {
   const folder = capsuleOfRow(layout.columns, { ...rows.refunds, label: 'refunds/' });
   const chip = (id: RowId, inset = 0): Box => chipBox({ x: layout.columns.chipX + inset, y: rows[id].y }, id);
   const pairs: Array<{ plan: Box; part: Box; corner: number }> = [
-    { plan: plan('payments'), part: payments, corner: 12 },
-    { plan: plan('disputes'), part: chip('disputes'), corner: 9 },
-    { plan: folder, part: refunds, corner: 12 },
-    { plan: plan('cards'), part: chip('cards', INNER), corner: 9 },
-    { plan: plan('bank'), part: chip('bank', INNER), corner: 9 },
+    { plan: plan('payments'), part: payments, corner: GROUP_CORNER },
+    { plan: plan('disputes'), part: chip('disputes'), corner: CHIP_CORNER },
+    { plan: folder, part: refunds, corner: GROUP_CORNER },
+    { plan: plan('cards'), part: chip('cards', INNER), corner: CHIP_CORNER },
+    { plan: plan('bank'), part: chip('bank', INNER), corner: CHIP_CORNER },
   ];
 
   return (
@@ -145,20 +146,20 @@ const drawingOf = (layout: Layout) => {
         </Added>
       </Part>
       <Part steps={[CODE_FOLLOWS]}>
-        <Added step={CODE_FOLLOWS} box={chip('disputes')} corner={9}>
+        <Added step={CODE_FOLLOWS} box={chip('disputes')} corner={CHIP_CORNER}>
           <Chip columns={layout.columns} row={rows.disputes} name='disputes' delay={900} />
         </Added>
         <Link columns={layout.columns} row={rows.disputes} delay={1500} />
       </Part>
       <Part steps={[CODE_GROWS]}>
-        <Added step={CODE_GROWS} box={refunds} corner={12}>
+        <Added step={CODE_GROWS} box={refunds} corner={GROUP_CORNER}>
           <CodeGroup box={refunds} name='refunds' nameY={rows.refunds.y} />
           <Chip columns={layout.columns} row={rows.cards} name='cards' inset={INNER} delay={200} />
           <Chip columns={layout.columns} row={rows.bank} name='bank' inset={INNER} delay={300} />
         </Added>
       </Part>
       <OnStep at={[CODE_GROWS]}>
-        <Flash {...refunds} corner={12} />
+        <Flash {...refunds} corner={GROUP_CORNER} />
       </OnStep>
       <Part steps={[CODE_GROWS]} until={PLAN_FOLLOWS}>
         <Outgrown box={grow(refunds, 4)} corner={16} delay={700} />

@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
 interface PopInProps {
-  delay: number;
+  delay?: number;
   ms?: number;
   children: ReactNode;
 }
 
-export const PopIn = ({ delay, ms = 700, children }: PopInProps) => (
+export const PopIn = ({ delay = 0, ms = 700, children }: PopInProps) => (
   <g
     data-act=''
     className='origin-center [transform-box:fill-box]'

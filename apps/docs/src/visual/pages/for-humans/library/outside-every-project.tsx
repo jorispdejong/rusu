@@ -5,8 +5,9 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { RestRepeat } from '@/figure/player/rest-loop';
+import { OUTLINE_CORNER } from '@/visual/pages/for-humans/owner-outline';
 
-import { IndexCard, LibraryPlace, OUTLINE_CORNER, ProjectSide, Prompts, Templates } from './library-picture';
+import { IndexCard, LibraryPlace, ProjectSide, Prompts, Templates } from './library-picture';
 import { LIBRARY_SCENES, type LibraryScene } from './scene';
 
 const LABEL =

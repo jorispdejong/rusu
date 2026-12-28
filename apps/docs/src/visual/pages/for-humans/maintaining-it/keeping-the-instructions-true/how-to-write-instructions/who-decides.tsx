@@ -3,7 +3,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Call } from '@/figure/drawings/call';
 import { Flash, PopCheck, ReadSweep, Toast } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Pools } from '@/figure/drawings/pool';
@@ -14,7 +14,6 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
-import { cardBox } from '@/visual/pages/for-humans/parts';
 
 import { CrossroadMark } from './crossroad-mark';
 import { type Layout, type Note, QUESTION, TALL, WIDE } from './who-decides-scene';

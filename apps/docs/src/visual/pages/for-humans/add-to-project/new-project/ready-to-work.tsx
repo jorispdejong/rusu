@@ -7,8 +7,7 @@ import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { Part } from '@/figure/player/part';
-import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project/block-corner';
-import { BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_CORNER, BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 import { AgentChat } from './agent-chat';

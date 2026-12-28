@@ -4,7 +4,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash, PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { ROW_CORNER, ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
@@ -12,8 +12,7 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
-import { BLOCK_CORNER } from '@/visual/pages/for-humans/add-to-project/source-and-project/block-corner';
-import { Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
@@ -149,7 +148,7 @@ const drawingOf = (layout: PlacedScene) => {
         <OnArrival actor={AGENT} stop={AT_INSTALL}>
           <Flash {...existing} corner={BLOCK_CORNER + 3} />
           {layout.conflict.map((row, index) => (
-            <ReadSweep key={row.y} {...row} height={ROW_HEIGHT} corner={12} delay={index * 350} />
+            <ReadSweep key={row.y} {...row} height={ROW_HEIGHT} corner={ROW_CORNER} delay={index * 350} />
           ))}
         </OnArrival>
       </Part>

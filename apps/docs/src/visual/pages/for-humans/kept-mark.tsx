@@ -7,8 +7,8 @@ import { arrivalKey } from '@/figure/agent/arrival-count';
 import type { Box, Point } from '@/figure/look/point';
 import { ArrivalsContext, PlayContext } from '@/figure/player/player-context';
 
-const BEHIND_DASH = '4 5';
-const BEHIND_GAP = 4;
+import { StaleRing } from './stale-ring';
+
 const KEPT_GAP = 6;
 
 interface KeptMarkProps {
@@ -31,28 +31,7 @@ export const KeptMark = ({ actor, stop, behindAt, isLapStart = false, box, corne
 
   if (isStill) return <Mark {...mark} kind='holds' />;
 
-  if (isBehind)
-    return (
-      <g
-        key={`behind-${behind}`}
-        data-act=''
-        className='origin-center [transform-box:fill-box]'
-        style={{ animation: 'figure-pop 600ms var(--ease-spring) both' }}
-      >
-        <rect
-          x={box.x - BEHIND_GAP}
-          y={box.y - BEHIND_GAP}
-          width={box.width + BEHIND_GAP * 2}
-          height={box.height + BEHIND_GAP * 2}
-          rx={corner + BEHIND_GAP}
-          fill='none'
-          strokeWidth='1.6'
-          strokeDasharray={BEHIND_DASH}
-          className='stroke-coral'
-        />
-        <Mark {...mark} kind='stale' />
-      </g>
-    );
+  if (isBehind) return <StaleRing key={`behind-${behind}`} box={box} corner={corner} mark={mark} />;
 
   if (kept === 0) return null;
 

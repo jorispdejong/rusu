@@ -1,6 +1,6 @@
 import { ReadSweep } from '@/figure/drawings/effects';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow, NAME_INSET, NAME_SIZE, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow, NAME_INSET, NAME_SIZE, ROW_CORNER, ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
@@ -71,7 +71,6 @@ const OUTSIDE: PlacedFile[] = [
   { name: '.git/hooks/post-commit', owner: 'engine', note: 'once in every clone', step: GIT_STEP },
 ];
 
-const ROW_CORNER = 12;
 const NOTE_SIZE = 14;
 const NOTE_GAP = 10;
 const REST_EVERY_MS = 2000;

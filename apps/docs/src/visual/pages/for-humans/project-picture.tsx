@@ -1,21 +1,19 @@
 import { Track } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
-import { PlanTree } from '@/figure/drawings/plan-tree';
+import { PlanTree, capsuleBox } from '@/figure/drawings/plan-tree';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { FADE, at } from '@/figure/look/motion';
-import { OWNER_COLOUR } from '@/figure/look/owner';
 import type { Box } from '@/figure/look/point';
-import { CodeBox } from '@/visual/pages/for-humans/code-box';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { capsuleBox, chipBox, openPlan } from '@/visual/pages/for-humans/parts';
-import { CHIP_HEIGHT, WorkChip } from '@/visual/pages/for-humans/work-group';
 
+import { CodeBox } from './code-box';
 import { elbowPath } from './elbow-path';
+import { OwnerOutline } from './owner-outline';
+import { chipBox, openPlan } from './parts';
+import { CHIP_HEIGHT, GROUP_NAME_INSET, GroupBox, WorkChip } from './work-group';
 
 const ELBOW_INSET = 14;
 const ELBOW_CORNER = 8;
 const GROUP_PAD = 6;
-const GROUP_NAME_INSET = 12;
 const TEXT_DROP = 19.5;
 const LINK_PERIOD_MS = 4200;
 
@@ -87,15 +85,7 @@ interface CodeGroupProps {
 
 export const CodeGroup = ({ box, name, nameY, delay = 0 }: CodeGroupProps) => (
   <g className={FADE} style={at(delay)}>
-    <rect
-      {...box}
-      rx='12'
-      strokeWidth='1.2'
-      fill={OWNER_COLOUR.project}
-      fillOpacity='0.08'
-      stroke={OWNER_COLOUR.project}
-      strokeOpacity='0.4'
-    />
+    <GroupBox box={box} />
     <text
       x={box.x + GROUP_NAME_INSET}
       y={nameY + TEXT_DROP}

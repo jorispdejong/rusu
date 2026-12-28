@@ -8,6 +8,8 @@ import { FADE, at } from '@/figure/look/motion';
 import { OUTSIDE_DASH } from '@/figure/look/owner';
 import { Part } from '@/figure/player/part';
 
+export const PLACE_CORNER = 26;
+
 const NAME_INSET_X = 24;
 const NAME_INSET_Y = 34;
 
@@ -48,7 +50,7 @@ export const Place = ({ x, y, width, height, name, isOutside = false, delay = 0,
         y={y}
         width={width}
         height={height}
-        rx='26'
+        rx={PLACE_CORNER}
         filter={isOutside ? undefined : `url(#${shadowId})`}
         className={cn(isOutside ? 'fill-none stroke-ink/40' : 'fill-surface/75 stroke-ink/6 dark:stroke-ink/12', FADE)}
         strokeDasharray={isOutside ? OUTSIDE_DASH : undefined}

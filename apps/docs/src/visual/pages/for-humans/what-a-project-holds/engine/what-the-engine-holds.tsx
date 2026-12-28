@@ -1,9 +1,10 @@
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
@@ -11,9 +12,10 @@ import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { blockBox, cardBox } from '@/visual/pages/for-humans/parts';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { AGENT_NAMES } from '@/visual/pages/for-humans/example';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { blockBox } from '@/visual/pages/for-humans/parts';
 
 import { type Scene, TALL, WIDE } from './what-the-engine-holds-scene';
 
@@ -38,7 +40,6 @@ const COMMANDS_STEP = 3;
 const HOOK_STEP = 4;
 
 const READER = 'reader';
-const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 const AT_DOOR = 0;
 const AT_MANUAL = 1;
 const AT_COMMAND = 2;
@@ -57,11 +58,6 @@ const MANUALS = [
 ];
 const HOOK = 'after a commit';
 const COMMANDS = ['rusu coverage', 'rusu drift', 'rusu upgrade'];
-
-const OUTLINE_CORNER = 14;
-const CARD_CORNER = 13;
-const BLOCK_CORNER = 10;
-const CHIP_CORNER = 20;
 
 const readerRoute = (scene: Scene): Route => ({
   from: scene.reader.from,
@@ -118,9 +114,9 @@ const drawingOf = (scene: Scene) => {
         <ReadSweep {...blockBox(manuals.rows[0]!)} corner={BLOCK_CORNER} />
       </OnArrival>
       <OnArrival actor={READER} stop={AT_COMMAND}>
-        <Flash {...commandChipBox(commands.chips[0]!, COMMANDS[0]!)} corner={CHIP_CORNER} />
+        <Flash {...commandChipBox(commands.chips[0]!, COMMANDS[0]!)} corner={COMMAND_CORNER} />
       </OnArrival>
-      <Actor id={READER} route={readerRoute(scene)} stepStops={READER_STOPS} names={READER_NAMES} />
+      <Actor id={READER} route={readerRoute(scene)} stepStops={READER_STOPS} names={AGENT_NAMES} />
     </>
   );
 };

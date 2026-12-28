@@ -1,3 +1,4 @@
+import { CAPSULE_CORNER } from '@/figure/drawings/plan-tree';
 import type { Box } from '@/figure/look/point';
 
 export const grow = (box: Box, by: number): Box => ({
@@ -23,7 +24,6 @@ const ScopeRing = ({ box, corner }: ScopeRingProps) => (
   />
 );
 
-export const CAPSULE_CORNER = 15;
 const CAPSULE_ROOM = 5;
 const PART_ROOM = 4;
 

@@ -6,7 +6,7 @@ import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { lineBoxes } from '@/figure/drawings/sheet-layout';
+import { LINE_CORNER, SHEET_CORNER, lineBoxes, sheetBox } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
@@ -15,7 +15,7 @@ import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
 
 import { templateFile } from './library-picture';
-import { OWNED_SCENES, type OwnedScene, routeOf, sheetBox } from './owned-scene';
+import { OWNED_SCENES, type OwnedScene, routeOf } from './owned-scene';
 import { ALL_STEPS, CHANGE_STEP, FITTED_LINE, LABEL, OWN_LINES, STEPS, SUMMARY, TEMPLATE_LINES } from './owned-story';
 import { OWNED } from './scene';
 
@@ -23,8 +23,6 @@ const AGENT = 'e41b';
 const AT_SHEET = 0;
 const AGENT_STOPS = [ABSENT, AT_SHEET, AT_SHEET];
 
-const SHEET_CORNER = 20;
-const LINE_CORNER = 11;
 const CHECK_INSET = 17;
 const CHECK_DROP = 16;
 const REST_READ_MS = 5600;

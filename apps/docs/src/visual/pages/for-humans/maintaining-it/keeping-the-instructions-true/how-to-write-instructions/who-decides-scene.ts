@@ -1,8 +1,8 @@
 import type { Route } from '@/figure/agent/route';
+import { cardBox } from '@/figure/drawings/file-card';
 import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Point } from '@/figure/look/point';
-import { cardBox } from '@/visual/pages/for-humans/parts';
 
 export const QUESTION = 'q-7f3a';
 

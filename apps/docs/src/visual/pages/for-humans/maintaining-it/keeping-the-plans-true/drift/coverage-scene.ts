@@ -1,7 +1,7 @@
 import type { Route } from '@/figure/agent/route';
+import { cardBox } from '@/figure/drawings/file-card';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
-import { cardBox } from '@/visual/pages/for-humans/parts';
 
 import { ACCOUNT_STEP, REFUNDS_STEP } from './coverage-story';
 

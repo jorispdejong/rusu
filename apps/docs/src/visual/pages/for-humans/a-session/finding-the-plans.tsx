@@ -1,7 +1,8 @@
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ReadSweep } from '@/figure/drawings/effects';
-import { FileCard } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
+import { CAPSULE_CORNER } from '@/figure/drawings/plan-tree';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -10,18 +11,11 @@ import { textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { StoryStop } from '@/figure/together/figure-story';
 import { Added } from '@/visual/pages/for-humans/added';
-import { cardBox } from '@/visual/pages/for-humans/parts';
-import {
-  type Columns,
-  type TreeRow,
-  capsuleOfRow,
-} from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture';
+import { type Columns, type TreeRow, capsuleOfRow } from '@/visual/pages/for-humans/project-picture';
 
 import {
   AGENT,
   Branch,
-  CAPSULE_CORNER,
-  CARD_CORNER,
   type Canvas,
   EmptyPlace,
   NextAgents,

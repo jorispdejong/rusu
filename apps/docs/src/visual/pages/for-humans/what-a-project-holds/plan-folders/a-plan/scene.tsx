@@ -6,16 +6,16 @@ import { Pool } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 import { CodeBox } from '@/visual/pages/for-humans/code-box';
 import {
+  EXAMPLE_ORDER,
   type ExampleGroup,
   type ExampleLeaf,
   type ExamplePlanId,
   ExampleWork,
   type ExampleWorkLayout,
-  exampleLabel,
+  exampleCapsule,
   examplePlan,
 } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { capsuleBox } from '@/visual/pages/for-humans/parts';
 
 type Composition = 'wide' | 'tall';
 
@@ -27,8 +27,6 @@ export type Scene = {
   work: ExampleWorkLayout;
 };
 
-export const TREE_ORDER: ExamplePlanId[] = ['root', 'website', 'payments', 'signIn', 'account', 'refunds'];
-
 export const MARKED: Record<ExamplePlanId, PlanState> = {
   root: 'started',
   website: 'started',
@@ -37,8 +35,6 @@ export const MARKED: Record<ExamplePlanId, PlanState> = {
   account: 'started',
   refunds: 'started',
 };
-
-export const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 
 const PING_REACH = 6;
 
@@ -99,7 +95,7 @@ export const sceneOf = (
   code: Point,
   outlineHeight = OUTLINE_HEIGHT,
 ): Scene => {
-  const tree = Object.fromEntries(TREE_ORDER.map(id => [id, shift(TREE_AT[composition][id], outline)])) as Record<
+  const tree = Object.fromEntries(EXAMPLE_ORDER.map(id => [id, shift(TREE_AT[composition][id], outline)])) as Record<
     ExamplePlanId,
     Point
   >;
@@ -133,8 +129,7 @@ export const sceneOf = (
   };
 };
 
-export const capsuleOf = (scene: Scene, id: ExamplePlanId): Box =>
-  capsuleBox({ ...scene.tree[id], label: exampleLabel(id) });
+export const capsuleOf = (scene: Scene, id: ExamplePlanId): Box => exampleCapsule(id, scene.tree);
 
 export const treeOf = (
   scene: Scene,

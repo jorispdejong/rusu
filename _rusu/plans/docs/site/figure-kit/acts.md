@@ -12,6 +12,8 @@ What a figure is about changes. A line is written, a file moves, a fact goes sta
 - **A flip** turns one drawing over into another.
 - **A mark** shows a state. A check means it holds true, an exclamation mark means it is stale, and an empty ring means it is open. A mark may flip from one state to another.
 - **A travel** carries a thing from elsewhere along an arc and lands it with a small bounce.
+- **A carry** is a travel whose thing disappears after it lands.
+- **A pop** lets a part spring into place.
 - **A merge** brings two versions together. They fade as they meet, and the version they become pops in.
 
 ## Steps

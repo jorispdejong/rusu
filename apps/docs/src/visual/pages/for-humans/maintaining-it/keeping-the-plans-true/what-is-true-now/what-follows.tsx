@@ -5,17 +5,18 @@ import { ABSENT, type Route } from '@/figure/agent/route';
 import { PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { type Bend, Flow } from '@/figure/drawings/flow';
 import { Pool } from '@/figure/drawings/pool';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box, Point } from '@/figure/look/point';
 import { Added } from '@/visual/pages/for-humans/added';
-import { BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_CORNER, BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
+import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { PlanFoldersTree, type TreeLayout, treeIn } from './plan-folders-tree';
 import { type PlanLine, planSheetHeight } from './plan-line-layout';
 import { PlanSheet } from './plan-lines';
-import { ReasonNote } from './reason-note';
 
 const LABEL =
   'What follows from it. Beside the plan folders, refunds.md stands open, written over many sessions, and above the rules stands the one idea: a plan states what is true now. The rules of writing follow from it, one at a time, each striking a sentence of refunds.md. No history of the work: verified in the last session goes, because the next agent never saw that session. No dates: credit lasts a year, since 3 March, loses its date, because a date is stale the moment the next change lands. The marker is the only status: store credit is done and tested goes, and the marker [x] speaks. Only what is there: there is no refund limit yet goes, because it says nothing about what the plan is. No list of files: this plan covers refund.ts goes, because a reader sees the files already. What is deleted leaves no trace: the done step to remove refunds to the card goes, and with it every mention of the card. An agent arrives and reads refunds.md, and every sentence it reads is true now.';
@@ -173,15 +174,15 @@ const drawingOf = (layout: Layout) => {
         return (
           <g key={rule.name}>
             <Flow {...tie} owner='engine' width={1.5} phase={index * 300} steps={[rule.step]} />
-            <Added step={rule.step} box={blockBox(spot)} corner={10}>
+            <Added step={rule.step} box={blockBox(spot)} corner={BLOCK_CORNER}>
               <Block {...spot} name={rule.name} owner='engine' nameKind='thing' delay={200} steps={[rule.step]} />
             </Added>
-            <ReasonNote at={layout.reason} step={rule.step} text={rule.reason} />
+            <PoppedNote at={layout.reason} step={rule.step} until={rule.step + 1} lines={[rule.reason]} />
           </g>
         );
       })}
       <OnArrival actor={READER} stop={READ_STOP} still={<Mark {...check} kind='holds' />}>
-        <ReadSweep {...readBox} corner={20} />
+        <ReadSweep {...readBox} corner={SHEET_CORNER} />
         <PopCheck {...check} delay={900} />
       </OnArrival>
       <Actor id={READER} route={layout.route} stepStops={STEP_STOPS} names={NAMES} />

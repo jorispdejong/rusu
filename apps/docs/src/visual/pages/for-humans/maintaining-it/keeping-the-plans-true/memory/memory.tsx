@@ -9,12 +9,14 @@ import { FolderRow } from '@/figure/drawings/folder-row';
 import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Pool } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
 import { OUTSIDE_DASH } from '@/figure/look/owner';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
+import { PlansBeside } from '@/visual/pages/for-humans/plans-beside';
 
 import { Entry } from './entry';
 import { type MemoryScene, TALL, WIDE, entryBox } from './memory-scene';
@@ -32,7 +34,6 @@ import {
   STEPS,
   SUMMARY,
 } from './memory-story';
-import { PlansBeside } from './plans-beside';
 
 const AGENT = 'later';
 
@@ -97,7 +98,7 @@ const drawingOf = (layout: MemoryScene) => {
         <HoldsCheck {...check} />
       </Part>
       <OnArrival actor={AGENT} stop={FIX_STOP}>
-        <Flash {...refunds} corner={20} />
+        <Flash {...refunds} corner={SHEET_CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={READ_STOP}>
         <ReadSweep {...entry} corner={12} />

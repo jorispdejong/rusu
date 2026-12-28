@@ -1,8 +1,7 @@
 import type { SheetLine } from '@/figure/drawings/sheet';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { stepsFrom } from '@/figure/player/step-sequence';
-
-import { CONVENTIONS_HEADING, RELEASE_LINK, TESTING_LINK } from './convention-lines';
+import { CONVENTIONS_HEADING, RELEASE_LINK, TESTING_LINK } from '@/visual/pages/for-humans/convention-lines';
 
 export const LABEL =
   'A project has no convention until it needs one. A new project has none: the Conventions section of PROJECT.md says none yet, and the folder of conventions is empty. Agent a7f2 is about to write the first test, and no line of PROJECT.md names testing. It looks in the library of Rusu, outside the project, and the template playwright fits. It asks the user whether to take it, and the user says yes. From the template it writes testing.md into the project, with the line when testing a flow, read testing.md. Later agent 3c9e is about to release to fly.io, and no line names it. It looks in the library, and no template fits. It asks the user whether to research one, and the user says yes. It reads up on fly.io online, and writes release.md into the project, with the line when releasing, read release.md. On a no, nothing is written.';

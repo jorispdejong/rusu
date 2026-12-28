@@ -2,12 +2,13 @@ import { Travel } from '@/figure/acts/travel';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
-import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash } from '@/figure/drawings/effects';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
@@ -38,8 +39,6 @@ const OWN_STORE = 'user/questions.json';
 const SHARED_LINE = { id: QUESTION_ID, header: HEADER };
 const OWN_LINE = { id: 'q-5e20', header: 'Test account' };
 
-const CHIP_CORNER = 20;
-const SHEET_CORNER = 20;
 const NOTE_DROP = 24;
 
 const noteOf = (store: Box): Point => ({ x: store.x + store.width / 2, y: store.y + store.height + NOTE_DROP });
@@ -88,7 +87,7 @@ const drawingOf = (layout: KeptScene) => {
         </Added>
       </Part>
       <OnArrival actor={RAISER} stop={0}>
-        <Flash {...chipBox} corner={CHIP_CORNER} />
+        <Flash {...chipBox} corner={COMMAND_CORNER} />
       </OnArrival>
       <Actor id={RAISER} route={layout.raiser} stepStops={RAISER_STOPS} rest='stay' names={['a7f2']} />
     </>

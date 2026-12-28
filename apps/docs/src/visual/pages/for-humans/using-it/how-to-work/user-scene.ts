@@ -3,8 +3,7 @@ import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 import type { Row } from '@/visual/pages/for-humans/parts';
-
-export type Note = { at: Point; anchor: 'start' | 'middle' | 'end' };
+import type { Note } from '@/visual/pages/for-humans/scope-note';
 
 export type UserScene = {
   width: number;

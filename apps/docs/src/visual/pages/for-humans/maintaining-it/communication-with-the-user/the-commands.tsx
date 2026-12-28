@@ -1,7 +1,7 @@
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
-import { CommandChip } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, CommandChip } from '@/figure/drawings/command-chip';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
@@ -21,8 +21,6 @@ const RESOLVER = 'resolver';
 const RAISER_STOPS = [ABSENT, 0, ABSENT, ABSENT, ABSENT, ABSENT];
 const RESOLVER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, 0, 1];
 
-const CHIP_CORNER = 20;
-
 interface RunProps {
   box: Box;
 }
@@ -34,7 +32,7 @@ const UserRun = ({ box }: RunProps) => (
     y={box.y - 3}
     width={box.width + 6}
     height={box.height + 6}
-    rx={CHIP_CORNER + 3}
+    rx={COMMAND_CORNER + 3}
     strokeWidth='2'
     className='fill-ink/6 stroke-ink/60'
     style={{ animation: 'figure-flash 1600ms ease-out both' }}
@@ -69,14 +67,14 @@ const drawingOf = (layout: CommandsScene) => (
       <UserRun box={chipOf(layout.chips, 'answer')} />
     </OnStep>
     <OnArrival actor={RAISER} stop={0}>
-      <Flash {...chipOf(layout.chips, 'raise')} corner={CHIP_CORNER} />
+      <Flash {...chipOf(layout.chips, 'raise')} corner={COMMAND_CORNER} />
     </OnArrival>
     <OnArrival actor={RESOLVER} stop={0}>
-      <Flash {...chipOf(layout.chips, 'list')} corner={CHIP_CORNER} />
+      <Flash {...chipOf(layout.chips, 'list')} corner={COMMAND_CORNER} />
       <ReadSweep {...layout.store} corner={STORE_CORNER} />
     </OnArrival>
     <OnArrival actor={RESOLVER} stop={1}>
-      <Flash {...chipOf(layout.chips, 'resolve')} corner={CHIP_CORNER} />
+      <Flash {...chipOf(layout.chips, 'resolve')} corner={COMMAND_CORNER} />
     </OnArrival>
     <Actor id={RAISER} route={layout.raiser} stepStops={RAISER_STOPS} restStop={ABSENT} rest='stay' names={['a7f2']} />
     <Actor id={RESOLVER} route={layout.resolver} stepStops={RESOLVER_STOPS} names={['e41b', '9b05', 'c2d7']} />

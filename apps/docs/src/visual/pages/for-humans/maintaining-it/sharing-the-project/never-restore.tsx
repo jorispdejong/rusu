@@ -4,13 +4,13 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { Commit } from '@/figure/drawings/history';
-import { PlanTree } from '@/figure/drawings/plan-tree';
+import { PlanTree, capsuleBox } from '@/figure/drawings/plan-tree';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { exampleLabel } from '@/visual/pages/for-humans/example';
-import { capsuleBox, openPlan } from '@/visual/pages/for-humans/parts';
+import { openPlan } from '@/visual/pages/for-humans/parts';
 
 import { type AccountScene, TALL_ACCOUNT, WIDE_ACCOUNT } from './account-scene';
 import { PLAN_ABOVE_BEAD } from './carry-work';

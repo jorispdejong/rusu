@@ -16,7 +16,6 @@ These pages carry one message. Every piece of work is a plan, and a plan splits 
 
 - [x] [overview.md](overview.md) -> the page Plan folders: why the plan folders exist, what they are, how the code and the split shape each other, and the pages below it
 - [x] [a-plan.md](a-plan.md) -> the page A plan: what a plan folder holds, its README, how a status travels up and the life of a plan
-- [x] [project-picture.md](project-picture.md) -> the picture of the plan folders beside the project's own work, shared by the figures of Plan folders, Where to work and A session
 
 # Cursor
 

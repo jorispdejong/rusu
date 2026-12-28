@@ -5,7 +5,7 @@ import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { PoppedNote } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/popped-note';
+import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { FINISHED_STEP, FLIGHT_STEP, FRAMED_STEP, FROM_FINISHED, FROM_FLIGHT } from './life-steps';
 
@@ -127,9 +127,9 @@ export const PlanStateTag = ({ sheet }: PlanStateTagProps) => (
     {STATES.map(state => (
       <PoppedNote
         key={state.name}
-        text={state.name}
-        right={sheet.x + sheet.width - SECTION_INSET}
-        baseline={sheet.y + STATE_BASELINE}
+        lines={[state.name]}
+        at={{ x: sheet.x + sheet.width - SECTION_INSET, y: sheet.y + STATE_BASELINE }}
+        anchor='end'
         step={state.step}
         steps={state.steps}
         until={state.until}

@@ -6,16 +6,17 @@ import { CommandChip } from '@/figure/drawings/command-chip';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox } from '@/visual/pages/for-humans/parts';
+import { ScopeNote } from '@/visual/pages/for-humans/scope-note';
 
-import { ScopeNote } from './scope-note';
 import { SET_UP_SCENES, type SetUpScene, outputBox, questionBox, routeOf } from './set-up-scene';
 import {
   ASK_STEP,
@@ -44,9 +45,6 @@ const AT_USER = 4;
 const AT_RERUN = 5;
 const STOPS = [ABSENT, AT_CHIP, AT_CHIP, AT_GUIDE, AT_PROJECT, AT_QUESTION, AT_QUESTION, AT_USER, AT_RERUN];
 
-const OUTLINE_CORNER = 14;
-const BLOCK_CORNER = 10;
-const SHEET_CORNER = 20;
 const WRITE_DELAY = 700;
 const LAST_WRITE_DELAY = 1500;
 

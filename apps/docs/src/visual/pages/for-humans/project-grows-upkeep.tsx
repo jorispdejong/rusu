@@ -1,21 +1,21 @@
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ReadSweep } from '@/figure/drawings/effects';
-import { Place } from '@/figure/drawings/place';
+import { PLACE_CORNER, Place } from '@/figure/drawings/place';
 import { Part } from '@/figure/player/part';
 
 import { Added } from './added';
+import { BLOCK_CORNER } from './block';
 import { KeptMark } from './kept-mark';
 import { keeperRoute, markOf } from './parts';
 import { Item, itemBox, itemCorner } from './project-grows-item';
-import { type Layout, PLACE_CORNER, keptBoxOf } from './project-grows-scene';
+import { type Layout, keptBoxOf } from './project-grows-scene';
 import { UPKEEP_STEP, stopsOf } from './project-grows-story';
 
 const KEEPER = 'keeper';
 const KEEPER_NAMES = ['8c21', '4fa0', 'e7b3'];
 const MANUAL = 'SELF_MAINTENANCE.md';
 const HOME_RADIUS = 13;
-const BLOCK_CORNER = 10;
 
 const keepStop = (index: number): number => index * 2;
 

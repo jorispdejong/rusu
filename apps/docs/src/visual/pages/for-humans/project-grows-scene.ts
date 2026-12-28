@@ -7,8 +7,6 @@ import type { ExampleGroup, ExampleLeaf, ExamplePlanId } from './example';
 import { type Row, blockBox } from './parts';
 import type { Spot } from './project-grows-story';
 
-export const PLACE_CORNER = 26;
-
 type KeptPart = 'design' | 'issues' | 'project';
 
 export type ToolSpot = { at: Point; flow: Bend };

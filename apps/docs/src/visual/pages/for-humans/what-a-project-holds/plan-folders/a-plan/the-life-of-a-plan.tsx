@@ -5,23 +5,24 @@ import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { FolderRow } from '@/figure/drawings/folder-row';
-import { type PlanState, PlanTree } from '@/figure/drawings/plan-tree';
+import { CAPSULE_CORNER, type PlanState, PlanTree } from '@/figure/drawings/plan-tree';
 import { Sheet } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
+import { AGENT_NAMES, EXAMPLE_ORDER } from '@/visual/pages/for-humans/example';
 import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
 import { chipBox } from '@/visual/pages/for-humans/parts';
-import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
-import { CHIP_HEIGHT, chipWidth } from '@/visual/pages/for-humans/work-group';
+import { CHIP_CORNER, CHIP_HEIGHT, chipWidth } from '@/visual/pages/for-humans/work-group';
 
 import { FINISHED_STEP, FLIGHT_STEP, FROM_FINISHED, VANISHED_STEP, WRITTEN_STEP } from './life-steps';
 import { LifeWork } from './life-work';
 import { PlanSections, PlanStateTag } from './plan-sections';
-import { MARKED, READER_NAMES, type Scene, SceneBase, TREE_ORDER, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
+import { MARKED, type Scene, SceneBase, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
   'The life of a plan. It starts from the plan folders, a tree of plans inside the project, beside its code, with payments/ open beside it, holding README.md, MEMORY.md and refunds.md. refunds.md goes through three states. Framed, it holds What and why, the problem that customers want their money back, its Approach reads TBD, and it has no steps yet. In progress, the Approach and the steps grow together: pay back to the card, then send a receipt, and refunds turns in progress in the tree. Finished, every step is done, and refunds turns done. A finished plan is its own documentation: if the code of refunds vanished from the project, an agent could write it again from the plan. Agent after agent reads refunds.md and writes refunds from it.';
@@ -134,7 +135,7 @@ const drawingOf = (layout: Layout) => {
     <>
       <SceneBase scene={scene} folder={layout.folder} hasWork={false} />
       <LifeWork scene={scene} />
-      <PlanTree plans={treeOf(scene, TREE_ORDER, FRAMED)} delay={300} />
+      <PlanTree plans={treeOf(scene, EXAMPLE_ORDER, FRAMED)} delay={300} />
       {growing.map(id => (
         <Part key={`flight-${id}`} steps={[FLIGHT_STEP]} until={FINISHED_STEP}>
           <Added step={FLIGHT_STEP} box={capsuleOf(scene, id)} corner={CAPSULE_CORNER}>
@@ -167,12 +168,12 @@ const drawingOf = (layout: Layout) => {
         </FigureText>
       </Part>
       <OnArrival actor={AGENT} stop={PLAN_STOP}>
-        <ReadSweep {...sheet} corner={20} />
+        <ReadSweep {...sheet} corner={SHEET_CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={CODE_STOP}>
-        <Flash {...chipBox(scene.work.chips.refunds, 'refunds')} corner={9} />
+        <Flash {...chipBox(scene.work.chips.refunds, 'refunds')} corner={CHIP_CORNER} />
       </OnArrival>
-      <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={READER_NAMES} />
+      <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={AGENT_NAMES} />
     </>
   );
 };

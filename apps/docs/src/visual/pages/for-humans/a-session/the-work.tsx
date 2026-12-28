@@ -1,5 +1,6 @@
 import { OnArrival } from '@/figure/agent/arrivals';
 import { Flash } from '@/figure/drawings/effects';
+import { CAPSULE_CORNER } from '@/figure/drawings/plan-tree';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -14,10 +15,10 @@ import {
   type TreeRow,
   capsuleOfRow,
   chipOfRow,
-} from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture';
-import { WorkChip } from '@/visual/pages/for-humans/work-group';
+} from '@/visual/pages/for-humans/project-picture';
+import { CHIP_CORNER, WorkChip } from '@/visual/pages/for-humans/work-group';
 
-import { AGENT, Branch, CAPSULE_CORNER, type Canvas, NextAgents, STORY, SessionAgent, Stage, besideLeg } from './scene';
+import { AGENT, Branch, type Canvas, NextAgents, STORY, SessionAgent, Stage, besideLeg } from './scene';
 
 const NAME = 'The work, and the tree reshaped';
 
@@ -40,7 +41,6 @@ const SPLIT_STEP = 4;
 
 const CODE_STOP = 0;
 
-const CHIP_CORNER = 9;
 const GROUP_PAD = 14;
 
 type Layout = { canvas: Canvas; columns: Columns; top: number; row: number; codeInset: number; groupWidth: number };

@@ -1,3 +1,4 @@
+import { PopIn } from '@/figure/acts/pop-in';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
@@ -12,7 +13,6 @@ import { Part } from '@/figure/player/part';
 import { type AccountScene, TALL_ACCOUNT, WIDE_ACCOUNT } from './account-scene';
 import { BEAD_AFTER_MS, CarryWork } from './carry-work';
 import { EditDots } from './edit-dots';
-import { PopIn } from './pop-in';
 import { MAIN_Y } from './scene';
 import { SceneBase } from './scene-base';
 import { StruckCommand } from './struck-command';

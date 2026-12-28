@@ -3,8 +3,7 @@ import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 import type { Row } from '@/visual/pages/for-humans/parts';
-
-import type { Note } from './scope-note';
+import type { Note } from '@/visual/pages/for-humans/scope-note';
 
 export type ToolUser = { outline: Box; face: Point; file: Row; answer: Row; note: Note; holds: Bend };
 

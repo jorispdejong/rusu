@@ -31,7 +31,7 @@ Each figure is one step of the session, under a heading of its own. One request 
 
 Each figure has one point and draws only the parts that point needs. A part it does not need is left out, even when a session has it. So no figure draws the whole project or the cursor. The prose names what the figures leave out.
 
-The figures take the tree, the lines and the group of code from the picture of the project, which [project-picture.md](what-a-project-holds/plan-folders/project-picture.md) holds. The plans in their trees stand without a marker. The request is a dashed card, because it comes from outside the project. A part keeps its place for as long as its figure runs. The canvases are small, so their parts stand large on the page.
+The figures take the tree, the lines and the group of code from the picture of the project, which [project-picture.md](project-picture.md) holds. The plans in their trees stand without a marker. The request is a dashed card, because it comes from outside the project. A part keeps its place for as long as its figure runs. The canvases are small, so their parts stand large on the page.
 
 `a7f2` walks each figure through its steps. At rest the next agent keeps walking the stops that hold the lesson. The figures leave out what the page Sharing the project shows, such as a second agent, a branch or a merge.
 

@@ -1,7 +1,6 @@
 import type { SheetLine } from '@/figure/drawings/sheet';
 import type { FigureStep } from '@/figure/frame/step-rail';
-
-import { CONVENTIONS_HEADING, ISSUES_LINK, TESTING_LINK } from './convention-lines';
+import { CONVENTIONS_HEADING, ISSUES_LINK, TESTING_LINK } from '@/visual/pages/for-humans/convention-lines';
 
 export const LABEL =
   'Owned by the project. The project holds testing.md, written from the template playwright.md of the library of Rusu, and issues.md, which says work is tracked in linear.app. Each has its line in PROJECT.md. Agent e41b changes the rule of testing.md from tests run on a fresh database to tests run on a seeded database, and the template in the library keeps its text. Later the template changes its rule to tests run in a fresh container, and testing.md keeps its own. The project owns the text, and the library plays no further part. Then the project stops tracking work in linear.app, so the kind of work of issues.md has left. e41b asks the user whether to remove issues.md, and the user says no, so it stays and nothing is written. In a later session agent 9b05 asks again, the user says yes, and issues.md is removed with its line in PROJECT.md.';

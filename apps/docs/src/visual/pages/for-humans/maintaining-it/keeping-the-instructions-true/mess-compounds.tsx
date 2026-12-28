@@ -12,6 +12,7 @@ import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
+import { AGENT_NAMES } from '@/visual/pages/for-humans/example';
 
 import { AtRest } from './at-rest';
 import { Generation, GhostCopies } from './file-copies';
@@ -36,8 +37,6 @@ const LAST_STEP = STEPS.length;
 const CAREFUL_FROM = 5;
 
 const WRITER_STOPS = [ABSENT, 1, 2, 2, 0, 2];
-
-const WRITER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 
 const GENERATION_DELAY = 900;
 
@@ -152,7 +151,7 @@ const drawingOf = (layout: Layout) => {
           return <Ping key={file.name} x={mark.x} y={mark.y} r={11} delay={(file.generation * 3 + index) * 70} />;
         })}
       </OnStep>
-      <Actor id='writer' route={layout.writer} stepStops={WRITER_STOPS} names={WRITER_NAMES} />
+      <Actor id='writer' route={layout.writer} stepStops={WRITER_STOPS} names={AGENT_NAMES} />
     </>
   );
 };

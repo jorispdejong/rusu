@@ -7,6 +7,7 @@ import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 
 const HEIGHT = 40;
+export const COMMAND_CORNER = HEIGHT / 2;
 const TEXT_SIZE = 14.5;
 const INSET = 18;
 const PROMPT = '$ ';
@@ -41,7 +42,7 @@ export const CommandChip = ({ x, y, command, delay = 0, steps }: CommandChipProp
           y={y}
           width={width}
           height={HEIGHT}
-          rx={HEIGHT / 2}
+          rx={COMMAND_CORNER}
           filter={`url(#${shadowId})`}
           className='fill-night'
         />

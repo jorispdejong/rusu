@@ -1,10 +1,10 @@
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
-import { commandChipBox } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash, Ping } from '@/figure/drawings/effects';
-import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow } from '@/figure/drawings/folder-row';
+import { FOLDER_CORNER, FolderCard } from '@/figure/drawings/folder-card';
+import { FolderRow, ROW_CORNER } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
@@ -17,13 +17,13 @@ import { Engine, manualsBox } from '@/visual/pages/for-humans/add-to-project/sou
 import { EngineRecord } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine-record';
 import { History } from '@/visual/pages/for-humans/add-to-project/source-and-project/history';
 import { Source } from '@/visual/pages/for-humans/add-to-project/source-and-project/source';
-import { StepNote } from '@/visual/pages/for-humans/add-to-project/source-and-project/step-note';
 import {
   WORKSPACE_NAME,
   WORKSPACE_ROWS,
   rowBox,
 } from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
 import { Added } from '@/visual/pages/for-humans/added';
+import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { type EditedScene, TALL, WIDE, agentRoute, beadsOf, nextAgentRoute } from './an-edited-scene';
 import {
@@ -119,7 +119,7 @@ const drawingOf = (layout: EditedScene) => {
         version={{ before: 2, after: 3, changeAt: FINISH_STEP, delay: FINISH_NOTE_MS }}
       />
       <Part steps={[OPEN_STEP]} until={FINISH_STEP}>
-        <Added step={OPEN_STEP} box={folder} corner={24}>
+        <Added step={OPEN_STEP} box={folder} corner={FOLDER_CORNER}>
           <Workspace layout={layout} />
         </Added>
       </Part>
@@ -144,19 +144,19 @@ const drawingOf = (layout: EditedScene) => {
         </g>
       </Part>
       <OnArrival actor={AGENT} stop={AT_UPGRADE}>
-        <Flash {...commandChipBox(layout.chip, UPGRADE)} corner={20} />
+        <Flash {...commandChipBox(layout.chip, UPGRADE)} corner={COMMAND_CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_MERGED}>
-        <Flash {...rowBox(layout.workspace.rows.merged)} corner={12} />
+        <Flash {...rowBox(layout.workspace.rows.merged)} corner={ROW_CORNER} />
       </OnArrival>
       <OnArrival actor={NEXT_AGENT} stop={NEXT_AT_MERGED}>
-        <Flash {...rowBox(layout.workspace.rows.merged)} corner={12} />
+        <Flash {...rowBox(layout.workspace.rows.merged)} corner={ROW_CORNER} />
       </OnArrival>
       <OnArrival actor={NEXT_AGENT} stop={NEXT_AT_FINISH}>
-        <Flash {...commandChipBox(layout.chip, FINISH)} corner={20} />
+        <Flash {...commandChipBox(layout.chip, FINISH)} corner={COMMAND_CORNER} />
       </OnArrival>
-      <StepNote at={layout.note} lines={[WHY_WORKSPACE]} step={OPEN_STEP} />
-      <StepNote at={layout.note} lines={[MID_MERGE]} step={HANDOVER_STEP} />
+      <PoppedNote at={layout.note} lines={[WHY_WORKSPACE]} step={OPEN_STEP} until={OPEN_STEP + 1} />
+      <PoppedNote at={layout.note} lines={[MID_MERGE]} step={HANDOVER_STEP} until={HANDOVER_STEP + 1} />
       <RestCycle everyMs={REST_EVERY_MS} items={[<KeptEdit key='kept' layout={layout} />]} />
       <Actor
         id={AGENT}

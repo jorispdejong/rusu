@@ -9,8 +9,10 @@ import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { KeptMark } from '@/visual/pages/for-humans/kept-mark';
 import { markOf } from '@/visual/pages/for-humans/parts';
+import { StaleRing } from '@/visual/pages/for-humans/stale-ring';
+import { CHIP_CORNER } from '@/visual/pages/for-humans/work-group';
 
-import { Carry } from './carry';
+import { CarriedChip } from './carried-chip';
 import { History } from './commits';
 import { Ground } from './ground';
 import { Lines } from './lines';
@@ -38,7 +40,6 @@ import {
   planBox,
   under,
 } from './scene';
-import { StaleRing } from './stale-ring';
 import { Entries, StampLine } from './stamps';
 
 const LABEL =
@@ -136,16 +137,23 @@ const drawingOf = (layout: UncoveredScene) => {
       <NewChip at={layout.code.fees} name={CODE_NAMES.fees} step={ADD_STEP} />
       <Part steps={[COMMIT_STEP]}>
         <OnArrival actor={KEEPER} stop={COMMIT_STOP}>
-          <Carry from={layout.code.fees} to={commitAt(layout, ADDED)} name={CODE_NAMES.fees} />
+          <CarriedChip from={layout.code.fees} to={commitAt(layout, ADDED)} name={CODE_NAMES.fees} />
         </OnArrival>
       </Part>
       <NewChip at={layout.planChips.drift} name={PLAN_NAMES.drift} step={FLAG_STEP} until={CLEAN_STEP} />
       <Part steps={[FLAG_STEP]}>
         <StepGate from={FLAG_STEP} until={STAMP_STEP}>
-          <StaleRing box={fees} />
+          <StaleRing box={fees} corner={CHIP_CORNER} mark={markOf(fees)} />
         </StepGate>
         <StepGate from={STAMP_STEP}>
-          <KeptMark actor={KEEPER} stop={STAMP_STOP} behindAt={ADD_STOP} box={fees} corner={9} mark={markOf(fees)} />
+          <KeptMark
+            actor={KEEPER}
+            stop={STAMP_STOP}
+            behindAt={ADD_STOP}
+            box={fees}
+            corner={CHIP_CORNER}
+            mark={markOf(fees)}
+          />
         </StepGate>
       </Part>
       <NewChip at={layout.planChips.fees} name={PLAN_NAMES.fees} step={PLAN_STEP} />
@@ -153,11 +161,11 @@ const drawingOf = (layout: UncoveredScene) => {
         <Entries layout={layout} entries={[{ file: 'fees', stamp: COMMITS[COVERED] }]} />
         <StampLine layout={layout} file='fees' commit={COVERED} delay={900} />
         <OnArrival actor={KEEPER} stop={STAMP_STOP}>
-          <Carry from={layout.planChips.fees} to={commitAt(layout, COVERED)} name={PLAN_NAMES.fees} />
+          <CarriedChip from={layout.planChips.fees} to={commitAt(layout, COVERED)} name={PLAN_NAMES.fees} />
         </OnArrival>
       </Part>
       <OnArrival actor={KEEPER} stop={ADD_STOP}>
-        <Flash {...fees} corner={9} />
+        <Flash {...fees} corner={CHIP_CORNER} />
       </OnArrival>
       <Part steps={[CLEAN_STEP]}>
         <PopCheck {...markOf(feesPlan)} delay={300} />

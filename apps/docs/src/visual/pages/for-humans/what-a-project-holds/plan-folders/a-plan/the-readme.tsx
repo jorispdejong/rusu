@@ -3,31 +3,21 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow } from '@/figure/drawings/folder-row';
-import { PlanTree } from '@/figure/drawings/plan-tree';
+import { FolderRow, ROW_CORNER } from '@/figure/drawings/folder-row';
+import { CAPSULE_CORNER, PlanTree } from '@/figure/drawings/plan-tree';
 import { Sheet } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box } from '@/figure/look/point';
 import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
-import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
+import { AGENT_NAMES, EXAMPLE_ORDER } from '@/visual/pages/for-humans/example';
 
 import { LEGEND_COLUMN_AT, type LegendColumns, MarkerLegend } from './marker-legend';
 import { ReadmeSections } from './readme-sections';
 import { CURSOR_STEP, PLANS_STEP, README_STEP } from './readme-steps';
-import {
-  MARKED,
-  PlanPing,
-  READER_NAMES,
-  type Scene,
-  SceneBase,
-  TREE_ORDER,
-  capsuleOf,
-  rowAt,
-  sceneOf,
-  treeOf,
-} from './scene';
+import { MARKED, PlanPing, type Scene, SceneBase, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
   'The README of a plan folder. It starts from the plan folders, a tree of plans inside the project, beside its code, with payments/ open beside it, holding README.md, MEMORY.md and refunds.md. The sections of README.md fill in one at a time. Intent holds What and why, the problem, and Approach, the solution, which reads TBD until it is known. Plans lists each child with its marker: refunds.md is in progress. The tree takes the colour of each marker. The markers are not started, in progress, done, blocked, and an optional extra. Cursor points at what is next, refunds.md, and a ring marks refunds in the tree. Open threads holds the unknowns. Agent after agent reads the README and follows its cursor to refunds.';
@@ -53,7 +43,6 @@ const CHILD_STOP = 1;
 
 const STEP_STOPS = STEPS.map(() => ABSENT);
 
-const ROW_CORNER = 12;
 const OUTLINE_WITH_LEGEND = 300;
 
 const SHEET_HEIGHT = 250;
@@ -119,8 +108,8 @@ const drawingOf = (layout: Layout) => {
   return (
     <>
       <SceneBase scene={scene} folder={layout.folder} steps={[README_STEP]} />
-      <PlanTree plans={treeOf(scene, TREE_ORDER)} delay={300} steps={[README_STEP]} />
-      {TREE_ORDER.map(id => (
+      <PlanTree plans={treeOf(scene, EXAMPLE_ORDER)} delay={300} steps={[README_STEP]} />
+      {EXAMPLE_ORDER.map(id => (
         <Added key={id} step={PLANS_STEP} box={capsuleOf(scene, id)} corner={CAPSULE_CORNER}>
           <PlanTree plans={treeOf(scene, [id], MARKED)} steps={fromPlans} />
         </Added>
@@ -135,13 +124,13 @@ const drawingOf = (layout: Layout) => {
         <FolderRow {...layout.child} name='refunds.md' owner='project' delay={400} steps={[README_STEP]} />
       </FolderCard>
       <OnArrival actor={AGENT} stop={README_STOP}>
-        <ReadSweep {...sheet} corner={20} />
+        <ReadSweep {...sheet} corner={SHEET_CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={CHILD_STOP}>
         <ReadSweep {...layout.child} corner={ROW_CORNER} />
         <PlanPing capsule={refunds} delay={300} />
       </OnArrival>
-      <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={READER_NAMES} />
+      <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={AGENT_NAMES} />
     </>
   );
 };

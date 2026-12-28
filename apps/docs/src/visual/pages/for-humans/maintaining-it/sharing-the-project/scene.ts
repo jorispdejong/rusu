@@ -4,10 +4,9 @@ import type { Box, Point } from '@/figure/look/point';
 import {
   type ExamplePlanId,
   type ExampleWorkLayout,
-  exampleLabel,
+  exampleCapsule,
   examplePlan,
 } from '@/visual/pages/for-humans/example';
-import { capsuleBox } from '@/visual/pages/for-humans/parts';
 
 export const PROJECT_STEP = 1;
 
@@ -82,7 +81,6 @@ export const TALL_SCENE: Scene = {
   ],
 };
 
-export const capsuleOf = (scene: Scene, id: ExamplePlanId): Box =>
-  capsuleBox({ ...scene.tree[id], label: exampleLabel(id) });
+export const capsuleOf = (scene: Scene, id: ExamplePlanId): Box => exampleCapsule(id, scene.tree);
 
 export const planOf = (scene: Scene, id: ExamplePlanId) => examplePlan(id, scene.tree);

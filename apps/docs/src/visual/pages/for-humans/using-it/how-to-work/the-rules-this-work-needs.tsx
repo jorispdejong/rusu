@@ -5,18 +5,20 @@ import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Flow, Track, flowPath } from '@/figure/drawings/flow';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
-import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { LINE_CORNER, type LineBox, SHEET_CORNER, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
+import { middleY } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { BLOCK_CORNER, BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
+import { CONVENTION_MOMENTS } from '@/visual/pages/for-humans/convention-lines';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Row, blockBox, chipBox } from '@/visual/pages/for-humans/parts';
-import { WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
+import { CHIP_CORNER, WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
 
 import { RULES_SCENES, type RulesScene } from './rules-scene';
 
@@ -48,36 +50,25 @@ const READER_STOPS = [AT_WORK, AT_MANUAL, AT_MANUAL, AT_MOMENT, AT_CONVENTION];
 const READER = 'reader';
 const READER_NAMES = ['a7f2', '3c9e', 'e41b'];
 
-const MOMENTS = [
-  { text: 'testing a flow', file: 'testing.md' },
-  { text: 'tracking work', file: 'issues.md' },
-  { text: 'releasing', file: 'release.md' },
-];
+const MOMENTS = Object.values(CONVENTION_MOMENTS);
 
 const FITS = 0;
 const MANUAL_NAME = 'PROJECT.md';
 const WORK_NAME = 'refunds';
 
-const LINES: SheetLine[] = MOMENTS.map(moment => ({ text: moment.text, kind: 'link' }));
+const LINES: SheetLine[] = MOMENTS.map(moment => ({ text: moment.moment, kind: 'link' }));
 
-const OUTLINE_CORNER = 14;
-const SHEET_CORNER = 20;
-const LINE_CORNER = 11;
-const BLOCK_CORNER = 10;
-const CHIP_CORNER = 9;
 const CONVENTION_STAGGER_MS = 120;
-
-const lineCentre = (box: LineBox): number => box.y + box.height / 2;
 
 const conventionRow = (scene: RulesScene, box: LineBox): Row => ({
   x: scene.conventions.x,
-  y: lineCentre(box) - BLOCK_HEIGHT / 2,
+  y: middleY(box) - BLOCK_HEIGHT / 2,
   width: scene.conventions.width,
 });
 
 const wayOf = (scene: RulesScene, box: LineBox) => {
-  const from = { x: scene.manual.x + scene.manual.width, y: lineCentre(box) };
-  const to = { x: scene.conventions.x, y: lineCentre(box) };
+  const from = { x: scene.manual.x + scene.manual.width, y: middleY(box) };
+  const to = { x: scene.conventions.x, y: middleY(box) };
   return { from, to, via: { x: (from.x + to.x) / 2, y: from.y } };
 };
 

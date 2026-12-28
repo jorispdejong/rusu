@@ -9,7 +9,7 @@ import { Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { type SheetSpot, lineBoxes, textInset } from '@/figure/drawings/sheet-layout';
+import { SHEET_CORNER, type SheetSpot, lineBoxes, sheetBox, textInset } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { Point } from '@/figure/look/point';
@@ -19,7 +19,6 @@ import { StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 
-import { sheetBox } from './boxes';
 import { OWNED_SCENES, type OwnedScene } from './owned-scene';
 import {
   CONTAINER,
@@ -50,7 +49,6 @@ const AT_ANSWER = 0;
 const EDITOR_STOPS = [ABSENT, AT_TESTING, AT_TESTING, AT_TESTING, AT_ASKING, AT_ASKING];
 const REMOVER_STOPS = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_ANSWER];
 
-const SHEET_CORNER = 20;
 const RULE_BASELINE = 21;
 const RULE_SIZE = 14;
 

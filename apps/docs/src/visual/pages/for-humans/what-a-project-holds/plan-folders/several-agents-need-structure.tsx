@@ -2,18 +2,18 @@ import { Actor } from '@/figure/agent/actor';
 import type { Leg } from '@/figure/agent/route';
 import { Flash } from '@/figure/drawings/effects';
 import { Track } from '@/figure/drawings/flow';
-import { type Plan, PlanTree } from '@/figure/drawings/plan-tree';
+import { CAPSULE_CORNER, type Plan, PlanTree, capsuleBox } from '@/figure/drawings/plan-tree';
 import { Pool } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import { SHEET_CORNER, sheetBox } from '@/figure/drawings/sheet-layout';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { capsuleBox, openPlan } from '@/visual/pages/for-humans/parts';
+import { openPlan } from '@/visual/pages/for-humans/parts';
 
 import { NEED_WIDTH, type Need } from './need';
-import { SHEET_CORNER, lineBox, sheetBox } from './need-sheet';
-import { CAPSULE_CORNER } from './scope-ring';
+import { lineBox } from './need-sheet';
 
 const CROWDED: SheetLine[] = [
   { text: 'sign-in by email', kind: 'note' },
@@ -69,9 +69,9 @@ const ClashMark = ({ box }: ClashMarkProps) => (
 );
 
 const SplitDrawing = () => {
-  const shared = sheetBox(SPLIT.shared, SPLIT.sharedWidth, CROWDED);
-  const signInCard = sheetBox(SPLIT.signInCard, SPLIT.cardWidth, SIGN_IN_PLAN, true);
-  const accountCard = sheetBox(SPLIT.accountCard, SPLIT.cardWidth, ACCOUNT_PLAN, true);
+  const shared = sheetBox({ ...SPLIT.shared, width: SPLIT.sharedWidth }, CROWDED);
+  const signInCard = sheetBox({ ...SPLIT.signInCard, width: SPLIT.cardWidth, isNote: true }, SIGN_IN_PLAN);
+  const accountCard = sheetBox({ ...SPLIT.accountCard, width: SPLIT.cardWidth, isNote: true }, ACCOUNT_PLAN);
   const pointer = lineBox(accountCard, ACCOUNT_PLAN, 1, true);
   const fact = lineBox(signInCard, SIGN_IN_PLAN, 1, true);
   const below = Math.max(signInCard.y + signInCard.height, accountCard.y + accountCard.height) + 14;

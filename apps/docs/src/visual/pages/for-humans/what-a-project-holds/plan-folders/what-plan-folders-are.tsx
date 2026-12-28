@@ -1,13 +1,21 @@
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
+import {
+  ExampleCode,
+  LEAVES,
+  PLAN_ORDER,
+  PairRing,
+  partCorner,
+  partOf,
+} from '@/visual/pages/for-humans/example-picture';
+import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
+import { FrameGround, Link, TreeCapsules, TreeEdges } from '@/visual/pages/for-humans/project-picture';
 
-import { ExampleCode, LEAVES, PLAN_ORDER, PairRing, partCorner, partOf } from './example-picture';
 import { CardRing, OpenPlan, type OverviewLayout, TALL, WIDE } from './open-plan';
-import { PoppedNote } from './popped-note';
-import { FrameGround, Link, TreeCapsules, TreeEdges } from './project-picture';
 
 const LABEL =
   'What the plan folders are. One project holds everything: at the right its code, website/ with sign-in and account, and payments/ with refunds; at the left, beside it, the plan folders. Each part answers one need. A place to plan: the plan folders hold one plan file, sign-in.md. A cold agent continues: sign-in.md opens into a card at the left of the tree, and the two light up together; the card shows the frame every plan has, What & why, users sign in by email; Approach, one form, then links; Where it stands, form done, links next. Several agents need structure: the rest of the tree appears, the root README.md, the folder website/ with sign-in.md and account.md, and the folder payments/ with refunds.md, each plan on the row of the part of the project it holds. Kept in sync with the code: a line links each plan file to its code.';
@@ -45,9 +53,9 @@ const NeedNames = ({ layout }: NeedNamesProps) => (
     {NEEDS.map(need => (
       <PoppedNote
         key={need.name}
-        text={need.name}
-        right={layout.project.x + layout.project.width - NEED_INSET_X}
-        baseline={layout.project.y + NEED_INSET_Y}
+        lines={[need.name]}
+        at={{ x: layout.project.x + layout.project.width - NEED_INSET_X, y: layout.project.y + NEED_INSET_Y }}
+        anchor='end'
         step={need.step}
         until={need.step + 1}
       />
@@ -74,7 +82,7 @@ const drawingOf = (layout: OverviewLayout) => {
         <TreeCapsules rows={[layout.rows.signIn]} columns={layout.columns} delay={500} />
       </Part>
       <Part steps={[FRAME]}>
-        <Added step={FRAME} box={layout.card} corner={20}>
+        <Added step={FRAME} box={layout.card} corner={SHEET_CORNER}>
           <OpenPlan layout={layout} />
         </Added>
       </Part>

@@ -7,9 +7,10 @@ import { Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox } from '@/visual/pages/for-humans/parts';
+import { ScopeNote } from '@/visual/pages/for-humans/scope-note';
 
 import { Follows } from './follows';
 import { KINDS_SCENES, type KindsScene, type UserScene } from './kinds-scene';
@@ -24,7 +25,6 @@ import {
   SUMMARY,
   USERS_STEP,
 } from './kinds-story';
-import { ScopeNote } from './scope-note';
 
 const AGENT_OF_A = 'agent-of-user-a';
 const AGENT_OF_B = 'agent-of-user-b';
@@ -32,9 +32,6 @@ const AT_USER = 0;
 
 const STOPS_OF_A = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_USER, AT_USER];
 const STOPS_OF_B = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_USER];
-
-const OUTLINE_CORNER = 14;
-const BLOCK_CORNER = 10;
 
 const routeOf = (user: UserScene): Route => ({ from: user.agent.from, legs: [user.agent.stand] });
 

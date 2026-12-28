@@ -2,12 +2,13 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { Call } from '@/figure/drawings/call';
 import { Flash, PopCheck, ReadSweep } from '@/figure/drawings/effects';
+import { CARD_CORNER, cardBox } from '@/figure/drawings/file-card';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { lineBoxes, noteHeight } from '@/figure/drawings/sheet-layout';
+import { LINE_CORNER, SHEET_CORNER, lineBoxes, noteHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Owner } from '@/figure/look/owner';
@@ -15,7 +16,7 @@ import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
-import { cardBox } from '@/visual/pages/for-humans/parts';
+import { AGENT_NAMES } from '@/visual/pages/for-humans/example';
 
 import { ONE_RULE_FROM, OTHER_RULE, POINTER_WRITTEN_MS, PlanRule } from './plan-rule';
 import { type Layout, RULE, RULE_SHEET_HEIGHT, TALL, WIDE } from './what-good-looks-like-scene';
@@ -34,8 +35,6 @@ const STEPS: FigureStep[] = [
 ];
 
 const READER_STOPS = [0, 1, 2, 3, 3];
-
-const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
 
 const FLOWS_FROM = 2;
 
@@ -161,22 +160,28 @@ const drawingOf = (layout: Layout) => {
         <Call x={layout.call.x} y={layout.call.y} delay={500} />
       </Part>
       <OnStep at={[CONFLICT_AT]}>
-        {conventionLine && <Flash {...conventionLine} corner={11} />}
-        {planLine && <Flash {...planLine} corner={11} />}
+        {conventionLine && <Flash {...conventionLine} corner={LINE_CORNER} />}
+        {planLine && <Flash {...planLine} corner={LINE_CORNER} />}
       </OnStep>
       <OnArrival actor='reader' stop={0}>
-        <ReadSweep {...entryBox(layout.entry, ENTRY.name)} corner={13} />
+        <ReadSweep {...entryBox(layout.entry, ENTRY.name)} corner={CARD_CORNER} />
       </OnArrival>
       <OnArrival actor='reader' stop={1}>
-        <ReadSweep {...entryBox(layout.project, PROJECT.name)} corner={13} />
+        <ReadSweep {...entryBox(layout.project, PROJECT.name)} corner={CARD_CORNER} />
       </OnArrival>
       <OnArrival actor='reader' stop={2}>
-        <ReadSweep x={convention.x} y={convention.y} width={convention.width} height={RULE_SHEET_HEIGHT} corner={20} />
+        <ReadSweep
+          x={convention.x}
+          y={convention.y}
+          width={convention.width}
+          height={RULE_SHEET_HEIGHT}
+          corner={SHEET_CORNER}
+        />
       </OnArrival>
       <OnArrival actor='reader' stop={3}>
-        <ReadSweep x={plan.x} y={plan.y} width={plan.width} height={RULE_SHEET_HEIGHT} corner={20} />
+        <ReadSweep x={plan.x} y={plan.y} width={plan.width} height={RULE_SHEET_HEIGHT} corner={SHEET_CORNER} />
       </OnArrival>
-      <Actor id='reader' route={layout.reader} stepStops={READER_STOPS} names={READER_NAMES} />
+      <Actor id='reader' route={layout.reader} stepStops={READER_STOPS} names={AGENT_NAMES} />
     </>
   );
 };

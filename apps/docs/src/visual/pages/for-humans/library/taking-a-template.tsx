@@ -5,6 +5,7 @@ import type { Route } from '@/figure/agent/route';
 import { Choice } from '@/figure/drawings/choice';
 import { CommandChip } from '@/figure/drawings/command-chip';
 import { ReadSweep, WriteMark } from '@/figure/drawings/effects';
+import { CARD_CORNER, cardBox } from '@/figure/drawings/file-card';
 import { Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
@@ -13,19 +14,12 @@ import { Part } from '@/figure/player/part';
 import { RestRepeat } from '@/figure/player/rest-loop';
 import { OnStep } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
-import { Block } from '@/visual/pages/for-humans/block';
-import { blockBox, cardBox, chipBox } from '@/visual/pages/for-humans/parts';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_CORNER } from '@/visual/pages/for-humans/owner-outline';
+import { blockBox, chipBox } from '@/visual/pages/for-humans/parts';
+import { CHIP_CORNER } from '@/visual/pages/for-humans/work-group';
 
-import {
-  INDEX_NAME,
-  IndexCard,
-  LibraryPlace,
-  OUTLINE_CORNER,
-  ProjectSide,
-  Prompts,
-  Templates,
-  templateFile,
-} from './library-picture';
+import { INDEX_NAME, IndexCard, LibraryPlace, ProjectSide, Prompts, Templates, templateFile } from './library-picture';
 import { LIBRARY_SCENES, type LibraryScene, TAKEN_STACK } from './scene';
 
 const LABEL =
@@ -58,9 +52,6 @@ const AT_SHOW = 3;
 const AT_OWN = 4;
 const AGENT_STOPS = [AT_WORK, AT_LIST, AT_LIST, AT_ASK, AT_SHOW, AT_OWN];
 
-const BLOCK_CORNER = 10;
-const CARD_CORNER = 13;
-const CHIP_CORNER = 9;
 const TRAVEL_GAP_MS = 450;
 const FIT_READ_MS = 500;
 const FIT_GAP_MS = 400;

@@ -2,7 +2,11 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import type { Point } from '@/figure/look/point';
 
+import { PopIn } from './pop-in';
+
 export const TRAVEL_MS = 1150;
+const CARRY_RESTS_MS = 120;
+const CARRY_LEAVES_MS = 240;
 const LIFT = 34;
 const LAND_MS = 520;
 const CONVERGE_MS = 1000;
@@ -45,6 +49,24 @@ export const Travel = ({ from, to, delay = 0, ms = TRAVEL_MS, lift = LIFT, child
   );
 };
 
+interface CarryProps {
+  from: Point;
+  to: Point;
+  delay?: number;
+  children: ReactNode;
+}
+
+export const Carry = ({ from, to, delay = 0, children }: CarryProps) => (
+  <Travel from={from} to={to} delay={delay}>
+    <g
+      data-act=''
+      style={{ animation: `figure-gone ${CARRY_LEAVES_MS}ms ease-in ${delay + TRAVEL_MS + CARRY_RESTS_MS}ms both` }}
+    >
+      {children}
+    </g>
+  </Travel>
+);
+
 interface MergeProps {
   a: ReactNode;
   b: ReactNode;
@@ -69,13 +91,7 @@ export const Merge = ({ a, b, into, spread = { x: 70, y: 0 }, delay = 0, ms = CO
       <g data-act='' style={converge(1)}>
         {b}
       </g>
-      <g
-        data-act=''
-        className='origin-center [transform-box:fill-box]'
-        style={{ animation: `figure-pop 700ms var(--ease-spring) ${delay + ms * INTO_AFTER}ms both` }}
-      >
-        {into}
-      </g>
+      <PopIn delay={delay + ms * INTO_AFTER}>{into}</PopIn>
     </g>
   );
 };

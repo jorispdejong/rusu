@@ -9,7 +9,7 @@ import { Comet } from '@/figure/drawings/flow';
 import { Commit, HoldsRing, Rail } from '@/figure/drawings/history';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
-import { SHEET_HEAD, lineBoxes } from '@/figure/drawings/sheet-layout';
+import { LINE_CORNER, SHEET_HEAD, lineBoxes } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -132,7 +132,7 @@ const drawingOf = (layout: Layout) => {
         </StepGate>
       </Part>
       <OnArrival actor='keeper' stop={0}>
-        <ReadSweep x={line.x} y={line.y} width={line.width} height={line.height} corner={11} />
+        <ReadSweep x={line.x} y={line.y} width={line.width} height={line.height} corner={LINE_CORNER} />
       </OnArrival>
       <OnArrival actor='keeper' stop={1}>
         <PopCheck x={layout.check.x} y={layout.check.y} delay={200} />

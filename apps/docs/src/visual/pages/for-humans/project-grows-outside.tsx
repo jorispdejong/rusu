@@ -1,10 +1,10 @@
 import { Flow } from '@/figure/drawings/flow';
-import { Place } from '@/figure/drawings/place';
+import { PLACE_CORNER, Place } from '@/figure/drawings/place';
 import { Part } from '@/figure/player/part';
 
 import { Added } from './added';
 import { Item, itemBox, itemCorner } from './project-grows-item';
-import { type Layout, PLACE_CORNER, type ToolSpot } from './project-grows-scene';
+import { type Layout, type ToolSpot } from './project-grows-scene';
 import { DESIGN_STEP, REFUNDS_STEP } from './project-grows-story';
 
 interface OutsideToolProps {

@@ -5,6 +5,7 @@ import { OWNER_COLOUR, type Owner } from '@/figure/look/owner';
 import { Part } from '@/figure/player/part';
 
 export const BLOCK_HEIGHT = 36;
+export const BLOCK_CORNER = 10;
 const BASELINE = 23;
 
 const NAME_LOOK = {
@@ -29,13 +30,13 @@ export const Block = ({ x, y, width, name, owner, nameKind = 'file', delay = 0, 
   return (
     <Part steps={steps}>
       <g className={APPEAR} style={at(delay)}>
-        <rect x={x} y={y} width={width} height={BLOCK_HEIGHT} rx='10' className='fill-surface' />
+        <rect x={x} y={y} width={width} height={BLOCK_HEIGHT} rx={BLOCK_CORNER} className='fill-surface' />
         <rect
           x={x}
           y={y}
           width={width}
           height={BLOCK_HEIGHT}
-          rx='10'
+          rx={BLOCK_CORNER}
           fill={colour}
           fillOpacity='0.16'
           stroke={colour}

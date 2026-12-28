@@ -9,8 +9,8 @@ import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 import { type ProjectScene, type Scene, TALL, WIDE } from './same-engine-scene';
@@ -52,9 +52,6 @@ const SECOND: ProjectTale = {
   appears: SECOND_STEP,
   edits: MANUALS,
 };
-
-const OUTLINE_CORNER = 14;
-const BLOCK_CORNER = 10;
 
 interface ProjectProps {
   scene: ProjectScene;

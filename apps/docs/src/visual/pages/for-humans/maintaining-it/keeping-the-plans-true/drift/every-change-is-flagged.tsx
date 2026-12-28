@@ -14,7 +14,8 @@ import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { KeptMark } from '@/visual/pages/for-humans/kept-mark';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { markOf } from '@/visual/pages/for-humans/parts';
-import { WorkChip } from '@/visual/pages/for-humans/work-group';
+import { StaleRing } from '@/visual/pages/for-humans/stale-ring';
+import { CHIP_CORNER, WorkChip } from '@/visual/pages/for-humans/work-group';
 
 import {
   CHANGED,
@@ -39,7 +40,6 @@ import {
   SYNC_STEP,
 } from './every-change-story';
 import { FLAG_LANDS_MS, FlagRun } from './flag-run';
-import { StaleRing } from './stale-ring';
 import { Verdict } from './verdict';
 
 const KEEPER = 'keeper';
@@ -50,7 +50,6 @@ const NEXT_PLAN_STOP = 3;
 const KEEPER_STOPS = [ABSENT, ABSENT, ABSENT, CODE_STOP, PLAN_STOP];
 
 const LINK_WIDTH = 3;
-const CHIP_CORNER = 9;
 
 interface TakenInProps {
   box: Box;
@@ -134,7 +133,7 @@ const drawingOf = (layout: FlagScene) => {
       ))}
       <Part steps={[CHANGE_STEP]}>
         <StepGate from={CHANGE_STEP} until={SYNC_STEP}>
-          <StaleRing box={changedPlan} delay={FLAG_LANDS_MS - 100} />
+          <StaleRing box={changedPlan} corner={CHIP_CORNER} mark={markOf(changedPlan)} delay={FLAG_LANDS_MS - 100} />
         </StepGate>
         <StepGate from={SYNC_STEP}>
           <KeptMark

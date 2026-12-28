@@ -4,10 +4,10 @@ import { ABSENT } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow } from '@/figure/drawings/folder-row';
+import { FolderRow, ROW_CORNER } from '@/figure/drawings/folder-row';
 import { Pool } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { sheetHeight } from '@/figure/drawings/sheet-layout';
+import { SHEET_CORNER, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
@@ -15,7 +15,6 @@ import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { ChangingNote } from '@/visual/pages/for-humans/add-to-project/source-and-project/changing-note';
 import { Note } from '@/visual/pages/for-humans/add-to-project/source-and-project/note';
-import { StepNote } from '@/visual/pages/for-humans/add-to-project/source-and-project/step-note';
 import { versionName } from '@/visual/pages/for-humans/add-to-project/source-and-project/version';
 import {
   WORKSPACE_NAME,
@@ -23,6 +22,7 @@ import {
   rowBox,
 } from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
 import { Added } from '@/visual/pages/for-humans/added';
+import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { type DiffBend, TALL, WIDE, type WorkspaceScene, agentRoute, noteAt } from './in-the-workspace-scene';
 import { ASK_STEP, DIFFS_STEP, LABEL, MERGE_STEP, OPEN_STEP, QUESTION, STEPS, SUMMARY } from './in-the-workspace-story';
@@ -61,8 +61,8 @@ interface ReadBothDiffsProps {
 
 const ReadBothDiffs = ({ layout }: ReadBothDiffsProps) => (
   <>
-    <ReadSweep {...rowBox(layout.rows.new)} corner={12} delay={100} />
-    <ReadSweep {...rowBox(layout.rows.local)} corner={12} delay={700} />
+    <ReadSweep {...rowBox(layout.rows.new)} corner={ROW_CORNER} delay={100} />
+    <ReadSweep {...rowBox(layout.rows.local)} corner={ROW_CORNER} delay={700} />
   </>
 );
 
@@ -102,25 +102,29 @@ const drawingOf = (layout: WorkspaceScene) => (
         <Diff bend={layout.projectDiff} owner='project' label="project's diff" />
       </Part>
     </FolderCard>
-    <StepNote at={layout.note} lines={READ_WHOLE} step={DIFFS_STEP} />
-    <StepNote at={layout.note} lines={MERGE_OR_ASK} step={MERGE_STEP} />
+    <PoppedNote at={layout.note} lines={READ_WHOLE} step={DIFFS_STEP} until={DIFFS_STEP + 1} />
+    <PoppedNote at={layout.note} lines={MERGE_OR_ASK} step={MERGE_STEP} until={MERGE_STEP + 1} />
     <User x={layout.user.x} y={layout.user.y} steps={[ASK_STEP]} />
     <Part steps={[ASK_STEP]}>
       <FigureText x={layout.user.x + 30} y={layout.user.y + 5} kind='name'>
         the user
       </FigureText>
     </Part>
-    <Added step={ASK_STEP} box={{ ...layout.question, height: sheetHeight(layout.question, QUESTION) }} corner={20}>
+    <Added
+      step={ASK_STEP}
+      box={{ ...layout.question, height: sheetHeight(layout.question, QUESTION) }}
+      corner={SHEET_CORNER}
+    >
       <Sheet {...layout.question} owner='agent' caps='one question' lines={QUESTION} delay={300} steps={[ASK_STEP]} />
     </Added>
     <OnArrival actor={AGENT} stop={AT_DIFFS}>
       <ReadBothDiffs layout={layout} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_MERGED}>
-      <Flash {...rowBox(layout.rows.merged)} corner={12} />
+      <Flash {...rowBox(layout.rows.merged)} corner={ROW_CORNER} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_RESOLVED}>
-      <Flash {...rowBox(layout.rows.merged)} corner={12} />
+      <Flash {...rowBox(layout.rows.merged)} corner={ROW_CORNER} />
     </OnArrival>
     <RestCycle everyMs={REST_EVERY_MS} items={[<ReadBothDiffs key='diffs' layout={layout} />]} />
     <Actor

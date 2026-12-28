@@ -10,6 +10,8 @@ import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { KeptMark } from '@/visual/pages/for-humans/kept-mark';
 import { markOf } from '@/visual/pages/for-humans/parts';
+import { StaleRing } from '@/visual/pages/for-humans/stale-ring';
+import { CHIP_CORNER } from '@/visual/pages/for-humans/work-group';
 
 import { Notes } from './a-change-notes';
 import { type ChangeScene, TALL, WIDE } from './a-change-scene';
@@ -27,7 +29,7 @@ import {
   STEPS,
   SUMMARY,
 } from './a-change-story';
-import { Carry } from './carry';
+import { CarriedChip } from './carried-chip';
 import { History } from './commits';
 import { Ground } from './ground';
 import { Lines } from './lines';
@@ -49,7 +51,6 @@ import {
   commitAt,
   planBox,
 } from './scene';
-import { StaleRing } from './stale-ring';
 import { Entries, StampLine } from './stamps';
 
 const KEEPER = 'keeper';
@@ -133,17 +134,17 @@ const drawingOf = (layout: ChangeScene) => {
         <StampLine layout={layout} file='refunds' commit={RESTAMPED} delay={900} />
       </Part>
       <OnArrival actor={KEEPER} stop={CODE_STOP}>
-        <Flash {...codeBox(layout, 'refunds')} corner={9} />
+        <Flash {...codeBox(layout, 'refunds')} corner={CHIP_CORNER} />
       </OnArrival>
       <Part steps={[COMMIT_STEP]}>
         <OnArrival actor={KEEPER} stop={CHANGED_STOP}>
-          <Carry from={layout.code.refunds} to={changed} name={CODE_NAMES.refunds} />
+          <CarriedChip from={layout.code.refunds} to={changed} name={CODE_NAMES.refunds} />
         </OnArrival>
       </Part>
       <NewChip at={layout.planChips.drift} name={PLAN_NAMES.drift} step={FLAG_STEP} until={STAMP_STEP} />
       <Part steps={[FLAG_STEP]}>
         <StepGate from={FLAG_STEP} until={STAMP_STEP}>
-          <StaleRing box={refunds} />
+          <StaleRing box={refunds} corner={CHIP_CORNER} mark={markOf(refunds)} />
         </StepGate>
         <StepGate from={STAMP_STEP}>
           <KeptMark
@@ -151,7 +152,7 @@ const drawingOf = (layout: ChangeScene) => {
             stop={STAMP_STOP}
             behindAt={CODE_STOP}
             box={refunds}
-            corner={9}
+            corner={CHIP_CORNER}
             mark={markOf(refunds)}
           />
         </StepGate>
@@ -164,11 +165,11 @@ const drawingOf = (layout: ChangeScene) => {
         <Call x={drift.x + drift.width + 18} y={drift.y + drift.height / 2} delay={200} />
       </Part>
       <OnArrival actor={EDITOR} stop={EDIT_STOP}>
-        <Flash {...account} corner={9} />
+        <Flash {...account} corner={CHIP_CORNER} />
       </OnArrival>
       <Part steps={[QUIET_STEP]}>
         <OnArrival actor={EDITOR} stop={EDITED_STOP}>
-          <Carry from={layout.planChips.account} to={commitAt(layout, EDITED)} name={PLAN_NAMES.account} />
+          <CarriedChip from={layout.planChips.account} to={commitAt(layout, EDITED)} name={PLAN_NAMES.account} />
           <Ping
             x={account.x + account.width / 2}
             y={account.y + account.height / 2}
@@ -189,7 +190,7 @@ const drawingOf = (layout: ChangeScene) => {
       </OnArrival>
       <Part steps={[STAMP_STEP]}>
         <OnArrival actor={KEEPER} stop={STAMP_STOP}>
-          <Carry from={layout.planChips.refunds} to={commitAt(layout, RESTAMPED)} name={PLAN_NAMES.refunds} />
+          <CarriedChip from={layout.planChips.refunds} to={commitAt(layout, RESTAMPED)} name={PLAN_NAMES.refunds} />
         </OnArrival>
       </Part>
       <Notes spot={layout.note} />

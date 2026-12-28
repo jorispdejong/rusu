@@ -2,7 +2,7 @@
 
 ## What & why
 
-The figures of more than one page show the plan folders beside the project's own work. A reader recognizes the same project only when it looks the same in each of them. This plan holds the one picture they draw. What each figure does with it is held by the plan of its page: [overview.md](overview.md), [where-to-work.md](../../using-it/where-to-work.md) and [a-session.md](../../a-session.md).
+The figures of more than one page show the plan folders beside the project's own work. A reader recognizes the same project only when it looks the same in each of them. This plan holds the one picture they draw. What each figure does with it is held by the plan of its page: [Plan folders](what-a-project-holds/plan-folders/overview.md), [where-to-work.md](using-it/where-to-work.md) and [a-session.md](a-session.md).
 
 ## Approach
 
@@ -15,7 +15,7 @@ The project is a box with two columns, which stand side by side on the wide and 
 
 Each plan stands on the row of the part it holds. A folder is level with the name of its group, and a plan file is level with its piece. So the line from a plan file to its code runs straight across, and no two lines cross. Light runs along each line.
 
-The code box, with its label, is one drawing. The figures of [a-plan.md](a-plan.md), [drift.md](../../maintaining-it/keeping-the-plans-true/drift.md) and [sharing-the-project.md](../../maintaining-it/sharing-the-project.md) draw it too, in arrangements of their own. Those figures also set the plan folders beside the code, inside one project.
+The code box, with its label, is one drawing. The figures of [a-plan.md](what-a-project-holds/plan-folders/a-plan.md), [drift.md](maintaining-it/keeping-the-plans-true/drift.md) and [sharing-the-project.md](maintaining-it/sharing-the-project.md) draw it too, in arrangements of their own. Those figures also set the plan folders beside the code, inside one project.
 
 A plan and the part it holds light up together, with a ring in `cyan` around each. The part of `README.md` is the whole of the project's own work. The part of a folder is its group, and the part of a plan file is its piece.
 

@@ -4,8 +4,8 @@ import type { SheetLine } from '@/figure/drawings/sheet';
 import { sheetHeight } from '@/figure/drawings/sheet-layout';
 import type { Box, Point } from '@/figure/look/point';
 import type { Row } from '@/visual/pages/for-humans/parts';
+import type { Note } from '@/visual/pages/for-humans/scope-note';
 
-import type { Note } from './scope-note';
 import { INIT_LINES, NOTICE_LINES, QUESTION_LINES } from './set-up-story';
 
 export type SetUpScene = {

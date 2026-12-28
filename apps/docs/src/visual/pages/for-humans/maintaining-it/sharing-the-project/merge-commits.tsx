@@ -1,4 +1,5 @@
 import { Mark } from '@/figure/acts/flip';
+import { PopIn } from '@/figure/acts/pop-in';
 import { TRAVEL_MS } from '@/figure/acts/travel';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
@@ -27,7 +28,6 @@ import {
   STEPS,
   SUMMARY,
 } from './merge-commits-story';
-import { PopIn } from './pop-in';
 import { GhostRail, LostLink, Travellers } from './replaced-branch';
 import { capsuleOf } from './scene';
 import { SceneBase } from './scene-base';

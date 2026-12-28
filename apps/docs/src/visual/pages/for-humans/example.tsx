@@ -1,9 +1,9 @@
-import type { Plan } from '@/figure/drawings/plan-tree';
+import { type Plan, capsuleBox } from '@/figure/drawings/plan-tree';
 import type { Box, Point } from '@/figure/look/point';
 
 import { Added } from './added';
 import { chipBox, openPlan } from './parts';
-import { WorkChip, WorkGroup } from './work-group';
+import { CHIP_CORNER, GROUP_CORNER, WorkChip, WorkGroup } from './work-group';
 
 export type ExampleGroup = 'website' | 'payments';
 
@@ -45,6 +45,13 @@ export const examplePlan = (id: ExamplePlanId, at: Record<ExamplePlanId, Point>)
 
 export const exampleLabel = (id: ExamplePlanId): string => LABELS[id];
 
+export const EXAMPLE_ORDER: ExamplePlanId[] = ['root', 'website', 'payments', 'signIn', 'account', 'refunds'];
+
+export const exampleCapsule = (id: ExamplePlanId, tree: Record<ExamplePlanId, Point>): Box =>
+  capsuleBox({ ...tree[id], label: LABELS[id] });
+
+export const AGENT_NAMES = ['a7f2', '3c9e', 'e41b', '9b05'];
+
 export type ExampleWorkLayout = { groups: Record<ExampleGroup, Box>; chips: Record<ExampleLeaf, Point> };
 
 interface ExampleWorkProps {
@@ -66,12 +73,12 @@ export const ExampleWork = ({
 }: ExampleWorkProps) => (
   <>
     {EXAMPLE_GROUPS.map((group, index) => (
-      <Added key={group.id} step={groupAddedAt} box={layout.groups[group.id]} corner={12}>
+      <Added key={group.id} step={groupAddedAt} box={layout.groups[group.id]} corner={GROUP_CORNER}>
         <WorkGroup {...layout.groups[group.id]} name={group.name} delay={delay + index * 100} steps={groupSteps} />
       </Added>
     ))}
     {EXAMPLE_LEAVES.map((leaf, index) => (
-      <Added key={leaf.id} step={leafAddedAt} box={chipBox(layout.chips[leaf.id], leaf.name)} corner={9}>
+      <Added key={leaf.id} step={leafAddedAt} box={chipBox(layout.chips[leaf.id], leaf.name)} corner={CHIP_CORNER}>
         <WorkChip {...layout.chips[leaf.id]} name={leaf.name} delay={delay + 200 + index * 100} steps={leafSteps} />
       </Added>
     ))}

@@ -5,7 +5,7 @@ import { Part } from '@/figure/player/part';
 
 import type { RowState } from './folder-row';
 import { HoldsCheck } from './holds-check';
-import { type LineBox, type SheetLineKind, boxHeight, isBoxed, lineRows, textInset } from './sheet-layout';
+import { LINE_CORNER, type LineBox, type SheetLineKind, boxHeight, isBoxed, lineRows, textInset } from './sheet-layout';
 
 const BOXED_BASELINE = 21;
 const PLAIN_BASELINE = 16;
@@ -49,7 +49,7 @@ export const SheetLineView = ({ line, defaultKind, box, colour, delay }: SheetLi
               y={box.y}
               width={box.width}
               height={boxHeight(kind, rows.length)}
-              rx='11'
+              rx={LINE_CORNER}
               className={cn(isStruck ? 'fill-none' : 'fill-ink/[0.035] dark:fill-ink/[0.06]')}
             />
           )}

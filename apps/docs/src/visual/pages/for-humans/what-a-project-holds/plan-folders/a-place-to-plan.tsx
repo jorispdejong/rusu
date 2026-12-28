@@ -2,12 +2,12 @@ import { Actor } from '@/figure/agent/actor';
 import { ABSENT } from '@/figure/agent/route';
 import { Pool } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import { SHEET_CORNER, sheetBox } from '@/figure/drawings/sheet-layout';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 
 import type { Need } from './need';
-import { SHEET_CORNER, sheetBox } from './need-sheet';
 
 const QUESTION = 'How do users sign in?';
 
@@ -41,8 +41,8 @@ const TRAIL: Array<{ share: number; r: number }> = [
 ];
 
 const ThinkDrawing = () => {
-  const thought = sheetBox(THINK.thought, THINK.sheetWidth, THINKING, true);
-  const plan = sheetBox(THINK.plan, THINK.sheetWidth, WRITTEN);
+  const thought = sheetBox({ ...THINK.thought, width: THINK.sheetWidth, isNote: true }, THINKING);
+  const plan = sheetBox({ ...THINK.plan, width: THINK.sheetWidth }, WRITTEN);
   return (
     <>
       <Pool cx={200} cy={110} r={200} colour='cyan' />
