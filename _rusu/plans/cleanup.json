@@ -13,7 +13,7 @@
   },
   "docs/for-agents": {
     "verdict": "cleaned",
-    "at": "15817aee771170e15804314785ee80b07735941f2dae71904626aaab8eb2dd83",
+    "at": "6b785e6ec32812b9394fff24c6c063ae8b48db2e8f94533ff79edb2a3b09425e",
     "date": "2026-12-28",
     "files": [
       "_rusu/plans/docs/for-agents/MEMORY.md",
@@ -220,7 +220,7 @@
   },
   "docs/for-humans/what-a-project-holds/project-instructions": {
     "verdict": "cleaned",
-    "at": "458b2ed37857cdd8caef69c3a23b28811a14f401dbc0f84454a919cd4849d4d7",
+    "at": "6b785e6ec32812b9394fff24c6c063ae8b48db2e8f94533ff79edb2a3b09425e",
     "date": "2026-12-28",
     "files": [
       "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/MEMORY.md",
@@ -340,7 +340,7 @@
   },
   "docs/site": {
     "verdict": "cleaned",
-    "at": "decf84b27bf48314f2d33d92711918eb553d9a8b736104f065aa54e9150f165f",
+    "at": "6b785e6ec32812b9394fff24c6c063ae8b48db2e8f94533ff79edb2a3b09425e",
     "date": "2026-12-28",
     "files": [
       "_rusu/plans/docs/site/MEMORY.md",
@@ -390,7 +390,7 @@
   },
   "docs/site/figure-kit": {
     "verdict": "cleaned",
-    "at": "decf84b27bf48314f2d33d92711918eb553d9a8b736104f065aa54e9150f165f",
+    "at": "6b785e6ec32812b9394fff24c6c063ae8b48db2e8f94533ff79edb2a3b09425e",
     "date": "2026-12-28",
     "files": [
       "_rusu/plans/docs/site/figure-kit/MEMORY.md",
