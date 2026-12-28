@@ -38,6 +38,7 @@ export type CoverageScene = {
   plans: Record<PlanFile, Point>;
   band: Box;
   project: Box;
+  codeArea: Box;
   code: Record<CodeFile, Point>;
   along: PerLink;
   bend: PerLink;
@@ -55,7 +56,8 @@ export const WIDE: CoverageScene = {
   readme: { x: 40, y: 100 },
   plans: { refunds: { x: 40, y: 150 }, account: { x: 40, y: 250 } },
   band: { x: 300, y: 70, width: 340, height: 250 },
-  project: { x: 690, y: 60, width: 230, height: 270 },
+  project: { x: 6, y: 6, width: 928, height: 328 },
+  codeArea: { x: 690, y: 70, width: 230, height: 250 },
   code: { refunds: { x: 712, y: 120 }, rules: { x: 712, y: 180 }, account: { x: 712, y: 260 } },
   along: { refunds: 0.4, rules: 0.6, account: 0.5 },
   bend: { refunds: 30, rules: -30, account: 30 },
@@ -78,13 +80,14 @@ export const TALL: CoverageScene = {
   readme: { x: 236, y: 80 },
   plans: { refunds: { x: 40, y: 122 }, account: { x: 190, y: 122 } },
   band: { x: 16, y: 206, width: 328, height: 200 },
-  project: { x: 6, y: 426, width: 348, height: 176 },
+  project: { x: 4, y: 4, width: 352, height: 608 },
+  codeArea: { x: 16, y: 426, width: 328, height: 176 },
   code: { refunds: { x: 40, y: 470 }, rules: { x: 155, y: 540 }, account: { x: 206, y: 470 } },
   along: { refunds: 0.6, rules: 0.3, account: 0.45 },
   bend: { refunds: -158, rules: -169, account: 108 },
   rail: { label: { x: 130, y: 636 }, y: 660, from: 20, to: 340, xs: [60, 320] },
-  command: { x: 16, y: 8 },
-  writer: { from: { x: 400, y: 28 }, legs: [{ to: { x: 250, y: 28 }, tag: 'right' }], exit: { x: 400, y: 60 } },
+  command: { x: 98, y: 8 },
+  writer: { from: { x: 400, y: 28 }, legs: [{ to: { x: 334, y: 28 }, tag: 'below' }], exit: { x: 400, y: 60 } },
   pools: [
     { at: { x: 180, y: 130 }, r: 170, colour: 'mint' },
     { at: { x: 180, y: 306 }, r: 200, colour: 'mint' },

@@ -30,28 +30,28 @@ const keeperOf = (layout: Layout, from: Point, exit: Point): Route => ({
 
 export const WIDE: ChangeScene = {
   ...WIDE_BASE,
-  keeper: keeperOf(WIDE_BASE, { x: -40, y: 300 }, { x: 980, y: 390 }),
-  note: { x: 790, y: 56 },
+  keeper: keeperOf(WIDE_BASE, { x: -40, y: 340 }, { x: 980, y: 430 }),
+  note: { x: 790, y: 96 },
   editor: {
-    from: { x: 980, y: 60 },
+    from: { x: 980, y: 100 },
     legs: [
-      { to: { x: 752, y: 110 }, tag: 'right' },
-      { to: overBead(WIDE_BASE, EDITED), tag: 'right', via: { x: 400, y: 280 } },
+      { to: { x: 752, y: 150 }, tag: 'right' },
+      { to: overBead(WIDE_BASE, EDITED), tag: 'right', via: { x: 400, y: 320 } },
     ],
-    exit: { x: 980, y: 390 },
+    exit: { x: 980, y: 430 },
   },
 };
 
 export const TALL: ChangeScene = {
   ...TALL_BASE,
-  keeper: keeperOf(TALL_BASE, { x: 400, y: 171 }, { x: 400, y: 700 }),
-  note: { x: 180, y: 582 },
+  keeper: keeperOf(TALL_BASE, { x: 400, y: 215 }, { x: 400, y: 744 }),
+  note: { x: 180, y: 626 },
   editor: {
-    from: { x: 400, y: 335 },
+    from: { x: 400, y: 379 },
     legs: [
-      { to: { x: 265, y: 335 }, tag: 'right' },
-      { to: overBead(TALL_BASE, EDITED), tag: 'right', via: { x: 380, y: 520 } },
+      { to: { x: 265, y: 379 }, tag: 'right' },
+      { to: overBead(TALL_BASE, EDITED), tag: 'right', via: { x: 380, y: 564 } },
     ],
-    exit: { x: 400, y: 700 },
+    exit: { x: 400, y: 744 },
   },
 };

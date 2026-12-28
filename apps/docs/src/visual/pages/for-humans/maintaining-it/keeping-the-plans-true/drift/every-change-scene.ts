@@ -38,15 +38,15 @@ export type FlagScene = {
 };
 
 const WIDE_CODE: Record<File, Point> = {
-  signIn: { x: 84, y: 118 },
-  account: { x: 84, y: 170 },
-  refunds: { x: 84, y: 222 },
+  signIn: { x: 68, y: 118 },
+  account: { x: 68, y: 170 },
+  refunds: { x: 68, y: 222 },
 };
 
 const WIDE_PLAN: Record<File, Point> = {
-  signIn: { x: 680, y: 118 },
-  account: { x: 680, y: 170 },
-  refunds: { x: 680, y: 222 },
+  signIn: { x: 672, y: 118 },
+  account: { x: 672, y: 170 },
+  refunds: { x: 672, y: 222 },
 };
 
 const TALL_CODE: Record<File, Point> = {
@@ -64,12 +64,12 @@ const TALL_PLAN: Record<File, Point> = {
 export const WIDE: FlagScene = {
   width: 940,
   height: 330,
-  flagVerdict: { x: 485, y: 106 },
-  fixVerdict: { x: 485, y: 272 },
+  flagVerdict: { x: 461, y: 106 },
+  fixVerdict: { x: 461, y: 272 },
   side: 'across',
-  project: { x: 30, y: 20, width: 290, height: 282 },
-  boundary: { x: 54, y: 92, width: 242, height: 186 },
-  plans: { x: 650, y: 92, width: 260, height: 186 },
+  project: { x: 14, y: 14, width: 912, height: 294 },
+  boundary: { x: 38, y: 92, width: 242, height: 186 },
+  plans: { x: 642, y: 92, width: 260, height: 186 },
   code: WIDE_CODE,
   plan: WIDE_PLAN,
   next: 'signIn',
@@ -108,9 +108,9 @@ export const TALL: FlagScene = {
   flagVerdict: { x: 180, y: 254 },
   fixVerdict: { x: 180, y: 452 },
   side: 'down',
-  project: { x: 6, y: 6, width: 348, height: 198 },
+  project: { x: 4, y: 4, width: 352, height: 462 },
   boundary: { x: 16, y: 66, width: 328, height: 126 },
-  plans: { x: 6, y: 296, width: 348, height: 130 },
+  plans: { x: 16, y: 296, width: 328, height: 130 },
   code: TALL_CODE,
   plan: TALL_PLAN,
   next: 'account',

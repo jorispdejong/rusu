@@ -19,7 +19,7 @@ import { StruckCommand } from './struck-command';
 import { StruckCommit } from './struck-commit';
 
 const LABEL =
-  'A project with a website, holding sign-in and account, and payments, holding refunds. Its plan folders stand beside it, and its history, main, runs below both. Agent a7f2 works on account and agent 3c9e on refunds, at the same time, in the same project. A plain git commit, faded and struck through, would carry whatever else is staged: account and refunds with their plans would both travel into one struck commit, the work of 3c9e too. a7f2 runs git commit -- account instead, naming its paths, so only account and the plan of account travel into a commit on main. The work of 3c9e stays where it is.';
+  'A project. Its code holds a website, with sign-in and account, and payments, with refunds. Its plan folders stand beside the code, inside the project, and its history, main, runs below the project. Agent a7f2 works on account and agent 3c9e on refunds, at the same time, in the same project. A plain git commit, faded and struck through, would carry whatever else is staged: account and refunds with their plans would both travel into one struck commit, the work of 3c9e too. a7f2 runs git commit -- account instead, naming its paths, so only account and the plan of account travel into a commit on main. The work of 3c9e stays where it is.';
 
 const SUMMARY = 'each agent commits only the paths it names, so the work of another agent stays where it is';
 
@@ -50,12 +50,12 @@ type Layout = AccountScene & { named: Point; committer: Route };
 
 const WIDE: Layout = {
   ...WIDE_ACCOUNT,
-  named: { x: 148, y: 35 },
+  named: { x: 130, y: 14 },
   committer: {
-    from: { x: -40, y: 102 },
+    from: { x: -40, y: 140 },
     legs: [
-      { to: { x: 316, y: 102 }, via: { x: 150, y: 20 } },
-      { to: { x: 300, y: MAIN_Y.wide - 36 }, via: { x: 330, y: 170 } },
+      { to: { x: 316, y: 140 }, via: { x: 150, y: 58 } },
+      { to: { x: 300, y: MAIN_Y.wide - 36 }, via: { x: 330, y: 208 } },
     ],
     exit: { x: -40, y: MAIN_Y.wide - 26 },
   },
@@ -63,12 +63,12 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   ...TALL_ACCOUNT,
-  named: { x: 98, y: 11 },
+  named: { x: 98, y: 7 },
   committer: {
-    from: { x: 400, y: 76 },
+    from: { x: 400, y: 120 },
     legs: [
-      { to: { x: 306, y: 76 }, tag: 'below' },
-      { to: { x: 110, y: MAIN_Y.tall - 34 }, via: { x: 0, y: 300 }, tag: 'left' },
+      { to: { x: 306, y: 120 }, tag: 'below' },
+      { to: { x: 110, y: MAIN_Y.tall - 34 }, via: { x: 0, y: 344 }, tag: 'left' },
     ],
     exit: { x: -40, y: MAIN_Y.tall - 34 },
   },

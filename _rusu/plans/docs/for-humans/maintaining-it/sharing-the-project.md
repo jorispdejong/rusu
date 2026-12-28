@@ -16,7 +16,7 @@ The page shows several agents working on the example at once. Its reader knows t
 
 The reader met the stamp on the page Drift, so the figures draw the rules on stamps as following from it.
 
-Each figure of the page stands under a heading of its own. The figures share one scene, so the project, the plan folders and the history keep their places from figure to figure. The project stands on the left and the plan folders beside it. The history runs across the full width below them, as a rail labelled `main`. The phone composition stacks the three.
+Each figure of the page stands under a heading of its own. The figures share one scene, so the code, the plan folders and the history keep their places from figure to figure. One project holds the code on the left and the plan folders beside it. A command stands at the top of the project, beside its name, because it acts on the code and the plans alike. The history runs across the full width below the project, as a rail labelled `main`. The phone composition stacks the three.
 
 At rest the agents keep doing the same work, under new names lap after lap.
 
@@ -57,7 +57,7 @@ The branch joins `main` in a merge commit instead. The stamp keeps a mint ring b
 
 Two branches both change refunds, one adding a retry and one a limit. `3c9e` commits the retry and its stamp on one branch, and `a7f2` the limit and its stamp on another. `3c9e` joins its branch to `main` first.
 
-When `a7f2` joins its branch, the code merges cleanly and a check pops on refunds in the project. Both branches rewrote the Approach of `refunds.md`, so the plan conflicts. It takes a dashed coral ring with the mark of what is out of date. The two versions slide together into one plan that states what is true with both in place, and a check pops on it. The merge commit lands on `main`. The plan is stamped again after it, because the rewrite is newer than both stamps.
+When `a7f2` joins its branch, the code merges cleanly and a check pops on refunds in the code. Both branches rewrote the Approach of `refunds.md`, so the plan conflicts. It takes a dashed coral ring with the mark of what is out of date. The two versions slide together into one plan that states what is true with both in place, and a check pops on it. The merge commit lands on `main`. The plan is stamped again after it, because the rewrite is newer than both stamps.
 
 **New:** a conflict in a plan, resolved by rewriting it.
 

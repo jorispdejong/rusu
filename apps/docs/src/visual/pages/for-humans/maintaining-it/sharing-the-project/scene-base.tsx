@@ -4,6 +4,7 @@ import { PlanTree } from '@/figure/drawings/plan-tree';
 import { Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
+import { CodeBox } from '@/visual/pages/for-humans/code-box';
 import { type ExamplePlanId, ExampleWork } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 
@@ -19,6 +20,7 @@ export const SceneBase = ({ scene }: SceneBaseProps) => (
   <>
     <Pools pools={scene.pools} />
     <Place {...scene.project} name='project' delay={100} steps={[PROJECT_STEP]} />
+    <CodeBox box={scene.code} steps={[PROJECT_STEP]} />
     <ExampleWork layout={scene.work} groupSteps={[PROJECT_STEP]} leafSteps={[PROJECT_STEP]} delay={250} />
     <OwnerOutline {...scene.outline} owner='plans' label='plan folders' delay={150} steps={[PROJECT_STEP]} />
     <PlanTree plans={PLAN_IDS.map(id => planOf(scene, id))} delay={350} steps={[PROJECT_STEP]} />

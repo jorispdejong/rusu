@@ -85,9 +85,9 @@ const keeperOf = (layout: Layout, from: Point, exit: Point): Route => ({
   exit,
 });
 
-const WIDE: UncoveredScene = { ...WIDE_BASE, keeper: keeperOf(WIDE_BASE, { x: -40, y: 300 }, { x: 980, y: 390 }) };
+const WIDE: UncoveredScene = { ...WIDE_BASE, keeper: keeperOf(WIDE_BASE, { x: -40, y: 340 }, { x: 980, y: 438 }) };
 
-const TALL: UncoveredScene = { ...TALL_BASE, keeper: keeperOf(TALL_BASE, { x: 400, y: 213 }, { x: 400, y: 700 }) };
+const TALL: UncoveredScene = { ...TALL_BASE, keeper: keeperOf(TALL_BASE, { x: 400, y: 257 }, { x: 400, y: 752 }) };
 
 const drawingOf = (layout: UncoveredScene) => {
   const fees = codeBox(layout, 'fees');

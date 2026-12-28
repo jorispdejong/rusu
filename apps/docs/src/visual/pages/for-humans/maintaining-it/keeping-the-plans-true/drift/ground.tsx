@@ -1,5 +1,6 @@
 import { Place } from '@/figure/drawings/place';
 import { Pools } from '@/figure/drawings/pool';
+import { CodeBox } from '@/visual/pages/for-humans/code-box';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
 
@@ -14,6 +15,7 @@ export const Ground = ({ layout, steps }: GroundProps) => (
   <>
     <Pools pools={layout.pools} />
     <Place {...layout.project} name='project' delay={100} steps={steps} />
+    <CodeBox box={layout.codeArea} steps={steps} />
     <WorkGroup {...layout.work.website} name='website' delay={200} steps={steps} />
     <WorkChip {...layout.workChips.signIn} name='sign-in' delay={300} steps={steps} />
     <WorkChip {...layout.workChips.account} name='account' delay={350} steps={steps} />

@@ -20,7 +20,7 @@ import { PlansEntry, entryBox } from './plans-entry';
 import { MARKED, PlanPing, type Scene, SceneBase, TREE_ORDER, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
-  'A status travels up the tree. It starts from the plan folders, a tree of plans beside the project, each plan in the colour of its marker: refunds is in progress, and so are payments and the root. payments/ stands open beside the tree, its README listing refunds.md as in progress. An agent finishes refunds and marks it done in the README, and refunds fills in the tree. Payments has no open child left, so the agent marks it done too. The root stays in progress, because account is not done yet, and the walk up stops there. A second agent reads from the root and goes down only into what is still open: the website, then account. Agent after agent carries a marker up the same way.';
+  'A status travels up the tree. It starts from the plan folders, a tree of plans inside the project, beside its code, each plan in the colour of its marker: refunds is in progress, and so are payments and the root. payments/ stands open beside the tree, its README listing refunds.md as in progress. An agent finishes refunds and marks it done in the README, and refunds fills in the tree. Payments has no open child left, so the agent marks it done too. The root stays in progress, because account is not done yet, and the walk up stops there. A second agent reads from the root and goes down only into what is still open: the website, then account. Agent after agent carries a marker up the same way.';
 
 const SUMMARY = 'a marker travels up the tree, until it reaches a plan whose own status does not change';
 
@@ -68,65 +68,67 @@ type Layout = {
   reader: Route;
 };
 
-const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 46 }, OUTLINE_WITH_NOTE);
+const WIDE_CANVAS = { width: 940, height: 324 };
+
+const WIDE_SCENE = sceneOf('wide', WIDE_CANVAS, { x: 14, y: 74 }, { x: 640, y: 80 }, OUTLINE_WITH_NOTE);
 
 const WIDE: Layout = {
-  width: 940,
-  height: 286,
+  ...WIDE_CANVAS,
   scene: WIDE_SCENE,
-  folder: { x: 350, y: 14, width: 276, height: 234 },
-  sheet: { x: 364, y: 60, width: 248, height: 122 },
-  memory: rowAt(364, 192, 120),
-  child: rowAt(492, 192, 120),
+  folder: { x: 350, y: 48, width: 276, height: 234 },
+  sheet: { x: 364, y: 94, width: 248, height: 122 },
+  memory: rowAt(364, 226, 120),
+  child: rowAt(492, 226, 120),
   keeper: {
     from: { x: 338, y: -40 },
     legs: [
-      { to: { x: 338, y: 166 }, via: { x: 342, y: 60 }, tag: 'below' },
-      { to: { x: 328, y: 137 }, via: { x: 346, y: 150 }, tag: 'above' },
-      { to: { x: 226, y: 77 }, via: { x: 290, y: 90 }, tag: 'right' },
+      { to: { x: 338, y: 200 }, via: { x: 342, y: 94 }, tag: 'below' },
+      { to: { x: 328, y: 171 }, via: { x: 346, y: 184 }, tag: 'above' },
+      { to: { x: 226, y: 111 }, via: { x: 290, y: 124 }, tag: 'right' },
     ],
     exit: { x: 300, y: -40 },
-    exitVia: { x: 250, y: 20 },
+    exitVia: { x: 250, y: 54 },
   },
   reader: {
     from: { x: 60, y: -40 },
     legs: [
-      { to: { x: 118, y: 77 }, via: { x: 90, y: 30 }, tag: 'left' },
-      { to: { x: 60, y: 137 }, via: { x: 80, y: 100 }, tag: 'left' },
-      { to: { x: 170, y: 228 }, via: { x: 110, y: 232 }, tag: 'left' },
+      { to: { x: 118, y: 111 }, via: { x: 90, y: 64 }, tag: 'left' },
+      { to: { x: 60, y: 171 }, via: { x: 80, y: 134 }, tag: 'left' },
+      { to: { x: 170, y: 262 }, via: { x: 110, y: 266 }, tag: 'left' },
     ],
-    exit: { x: 170, y: 320 },
+    exit: { x: 170, y: 354 },
   },
 };
 
-const TALL_SCENE = sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 520 }, OUTLINE_WITH_NOTE);
+const TALL_CANVAS = { width: 360, height: 744 };
+
+const TALL_SCENE = sceneOf('tall', TALL_CANVAS, { x: 10, y: 62 }, { x: 10, y: 564 }, OUTLINE_WITH_NOTE);
 
 const TALL: Layout = {
-  width: 360,
-  height: 692,
+  ...TALL_CANVAS,
   scene: TALL_SCENE,
-  folder: { x: 6, y: 266, width: 348, height: 236 },
-  sheet: { x: 22, y: 312, width: 316, height: 122 },
-  memory: rowAt(22, 444, 154),
-  child: rowAt(184, 444, 154),
+  folder: { x: 10, y: 310, width: 340, height: 236 },
+  sheet: { x: 22, y: 356, width: 316, height: 122 },
+  memory: rowAt(22, 488, 154),
+  child: rowAt(184, 488, 154),
   keeper: {
-    from: { x: 400, y: 414 },
+    from: { x: 400, y: 458 },
     legs: [
-      { to: { x: 346, y: 418 }, via: { x: 380, y: 424 }, tag: 'above' },
-      { to: { x: 326, y: 115 }, via: { x: 372, y: 250 }, tag: 'below' },
-      { to: { x: 234, y: 55 }, via: { x: 300, y: 70 }, tag: 'right' },
+      { to: { x: 346, y: 462 }, via: { x: 380, y: 468 }, tag: 'above' },
+      { to: { x: 326, y: 159 }, via: { x: 372, y: 294 }, tag: 'below' },
+      { to: { x: 234, y: 99 }, via: { x: 300, y: 114 }, tag: 'right' },
     ],
     exit: { x: 400, y: -30 },
-    exitVia: { x: 330, y: 10 },
+    exitVia: { x: 330, y: 54 },
   },
   reader: {
-    from: { x: -40, y: 40 },
+    from: { x: -40, y: 84 },
     legs: [
-      { to: { x: 126, y: 55 }, via: { x: 60, y: 30 }, tag: 'left' },
-      { to: { x: 52, y: 115 }, via: { x: 80, y: 80 }, tag: 'left' },
-      { to: { x: 162, y: 205 }, via: { x: 100, y: 210 }, tag: 'left' },
+      { to: { x: 126, y: 99 }, via: { x: 60, y: 74 }, tag: 'left' },
+      { to: { x: 52, y: 159 }, via: { x: 80, y: 124 }, tag: 'left' },
+      { to: { x: 162, y: 249 }, via: { x: 100, y: 254 }, tag: 'left' },
     ],
-    exit: { x: 162, y: 300 },
+    exit: { x: 162, y: 344 },
   },
 };
 

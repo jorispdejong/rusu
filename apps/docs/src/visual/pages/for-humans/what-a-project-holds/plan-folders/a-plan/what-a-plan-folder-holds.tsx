@@ -18,12 +18,12 @@ import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/p
 import { PlanPing, READER_NAMES, type Scene, SceneBase, TREE_ORDER, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
-  'What a plan folder holds. It starts from the plan folders, a tree of plans beside the project: the README, then website and payments, then sign-in, account and refunds. The plan payments opens beside the tree. It has a part of its own, so it is a plan folder, payments/. The folder holds README.md, its entry point, which an agent reads first. Beside it stands MEMORY.md. Last comes its child plan, refunds.md, which is the plan refunds in the tree. Agent after agent reads the README and walks on to refunds.md.';
+  'What a plan folder holds. It starts from the plan folders, a tree of plans inside the project, beside its code: the README, then website and payments, then sign-in, account and refunds. The plan payments opens beside the tree. It has a part of its own, so it is a plan folder, payments/. The folder holds README.md, its entry point, which an agent reads first. Beside it stands MEMORY.md. Last comes its child plan, refunds.md, which is the plan refunds in the tree. Agent after agent reads the README and walks on to refunds.md.';
 
 const SUMMARY = 'a plan folder holds its README, its memory and its child plans';
 
 const STEPS: FigureStep[] = [
-  { text: 'the plan folders: a tree of plans beside the project' },
+  { text: 'the plan folders: a tree of plans inside the project, beside its code' },
   { text: 'payments has a part of its own, so its plan is a plan folder: payments/' },
   { text: 'README.md is the entry point of the folder' },
   { text: 'MEMORY.md stands beside it' },
@@ -60,51 +60,53 @@ type Layout = {
   route: Route;
 };
 
-const WIDE_FOLDER: Box = { x: 350, y: 14, width: 276, height: 236 };
+const WIDE_CANVAS = { width: 940, height: 302 };
 
-const WIDE_SCENE = sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 46 });
+const WIDE_FOLDER: Box = { x: 350, y: 48, width: 276, height: 236 };
+
+const WIDE_SCENE = sceneOf('wide', WIDE_CANVAS, { x: 14, y: 74 }, { x: 640, y: 80 });
 
 const WIDE: Layout = {
-  width: 940,
-  height: 264,
+  ...WIDE_CANVAS,
   scene: WIDE_SCENE,
   folder: WIDE_FOLDER,
-  readme: rowAt(366, 66, 244),
-  memory: rowAt(366, 114, 244),
-  childCaps: { x: 370, y: 180 },
-  child: rowAt(366, 192, 244),
-  opens: { from: { x: 318, y: 137 }, via: { x: 336, y: 112 }, to: { x: 346, y: 86 } },
+  readme: rowAt(366, 100, 244),
+  memory: rowAt(366, 148, 244),
+  childCaps: { x: 370, y: 214 },
+  child: rowAt(366, 226, 244),
+  opens: { from: { x: 318, y: 171 }, via: { x: 336, y: 146 }, to: { x: 346, y: 120 } },
   route: {
     from: { x: 636, y: -40 },
     legs: [
-      { to: { x: 636, y: 86 }, via: { x: 640, y: 20 }, tag: 'above' },
-      { to: { x: 636, y: 212 }, via: { x: 644, y: 150 }, tag: 'below' },
+      { to: { x: 636, y: 120 }, via: { x: 640, y: 54 }, tag: 'above' },
+      { to: { x: 636, y: 246 }, via: { x: 644, y: 184 }, tag: 'below' },
     ],
-    exit: { x: 636, y: 320 },
+    exit: { x: 636, y: 354 },
   },
 };
 
-const TALL_FOLDER: Box = { x: 6, y: 232, width: 348, height: 236 };
+const TALL_CANVAS = { width: 360, height: 712 };
 
-const TALL_SCENE = sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 488 });
+const TALL_FOLDER: Box = { x: 10, y: 276, width: 340, height: 236 };
+
+const TALL_SCENE = sceneOf('tall', TALL_CANVAS, { x: 10, y: 62 }, { x: 10, y: 532 });
 
 const TALL: Layout = {
-  width: 360,
-  height: 660,
+  ...TALL_CANVAS,
   scene: TALL_SCENE,
   folder: TALL_FOLDER,
-  readme: rowAt(22, 284, 290),
-  memory: rowAt(22, 332, 290),
-  childCaps: { x: 26, y: 398 },
-  child: rowAt(22, 410, 290),
-  opens: { from: { x: 316, y: 115 }, via: { x: 346, y: 190 }, to: { x: 300, y: 250 } },
+  readme: rowAt(22, 328, 290),
+  memory: rowAt(22, 376, 290),
+  childCaps: { x: 26, y: 442 },
+  child: rowAt(22, 454, 290),
+  opens: { from: { x: 316, y: 159 }, via: { x: 346, y: 234 }, to: { x: 300, y: 294 } },
   route: {
-    from: { x: 400, y: 250 },
+    from: { x: 400, y: 294 },
     legs: [
-      { to: { x: 334, y: 304 }, via: { x: 380, y: 270 }, tag: 'above' },
-      { to: { x: 334, y: 430 }, via: { x: 350, y: 370 }, tag: 'below' },
+      { to: { x: 334, y: 348 }, via: { x: 380, y: 314 }, tag: 'above' },
+      { to: { x: 334, y: 474 }, via: { x: 350, y: 414 }, tag: 'below' },
     ],
-    exit: { x: 400, y: 480 },
+    exit: { x: 400, y: 524 },
   },
 };
 

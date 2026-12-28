@@ -2,7 +2,7 @@
 
 ## What & why
 
-A reader who comes from the first page has seen the plan folders as a tree that grows beside the project. They do not yet know why the plan folders exist, why the plans form a tree, or how the tree relates to the code.
+A reader who comes from the first page has seen the plan folders as a tree that grows inside the project, beside its code. They do not yet know why the plan folders exist, why the plans form a tree, or how the tree relates to the code.
 
 This plan holds the page at `/for-humans/what-a-project-holds/plan-folders`, from `content/80-for-humans/01-what-a-project-holds/02-plan-folders/index.md`. The page explains the highest level of the manual `engine/docs/recursive-planning/INSTRUCTIONS.md`. That level stands under What a plan is, The `coverage.json` and Information at different altitudes.
 
@@ -12,7 +12,7 @@ The picture of the project that the figures draw is held by [project-picture.md]
 
 The page tells why the plan folders exist, what they are and what follows from them. Its figures live at the top of `src/visual/pages/for-humans/what-a-project-holds/plan-folders/`.
 
-Its reader knows the terms of the pages before it: a project, `_rusu/`, the plan folders as a tree beside the project, the engine, and agents that arrive knowing nothing. The prose opens on the problem in one sentence. An agent arrives knowing nothing about the part of the project it is asked to work on.
+Its reader knows the terms of the pages before it: a project, `_rusu/`, the plan folders as a tree inside the project, the engine, and agents that arrive knowing nothing. The prose opens on the problem in one sentence. An agent arrives knowing nothing about the part of the project it is asked to work on.
 
 The page has these headings, in this order.
 

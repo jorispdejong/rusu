@@ -30,7 +30,7 @@ import {
 } from './scene';
 
 const LABEL =
-  'The README of a plan folder. It starts from the plan folders, a tree of plans beside the project, with payments/ open beside it, holding README.md, MEMORY.md and refunds.md. The sections of README.md fill in one at a time. Intent holds What and why, the problem, and Approach, the solution, which reads TBD until it is known. Plans lists each child with its marker: refunds.md is in progress. The tree takes the colour of each marker. The markers are not started, in progress, done, blocked, and an optional extra. Cursor points at what is next, refunds.md, and a ring marks refunds in the tree. Open threads holds the unknowns. Agent after agent reads the README and follows its cursor to refunds.';
+  'The README of a plan folder. It starts from the plan folders, a tree of plans inside the project, beside its code, with payments/ open beside it, holding README.md, MEMORY.md and refunds.md. The sections of README.md fill in one at a time. Intent holds What and why, the problem, and Approach, the solution, which reads TBD until it is known. Plans lists each child with its marker: refunds.md is in progress. The tree takes the colour of each marker. The markers are not started, in progress, done, blocked, and an optional extra. Cursor points at what is next, refunds.md, and a ring marks refunds in the tree. Open threads holds the unknowns. Agent after agent reads the README and follows its cursor to refunds.';
 
 const SUMMARY = 'a README states the problem and its solution, marks each child plan and points at what is next';
 
@@ -70,41 +70,43 @@ type Layout = {
   route: Route;
 };
 
+const WIDE_CANVAS = { width: 940, height: 418 };
+
 const WIDE: Layout = {
-  width: 940,
-  height: 380,
-  scene: sceneOf('wide', { x: 14, y: 40 }, { x: 640, y: 104 }, OUTLINE_WITH_LEGEND),
+  ...WIDE_CANVAS,
+  scene: sceneOf('wide', WIDE_CANVAS, { x: 14, y: 74 }, { x: 640, y: 138 }, OUTLINE_WITH_LEGEND),
   legendColumns: LEGEND_COLUMN_AT.wide,
-  folder: { x: 350, y: 14, width: 276, height: 352 },
-  sheet: { x: 364, y: 60, width: 248, height: SHEET_HEIGHT },
-  memory: rowAt(364, 318, 120),
-  child: rowAt(492, 318, 120),
+  folder: { x: 350, y: 48, width: 276, height: 352 },
+  sheet: { x: 364, y: 94, width: 248, height: SHEET_HEIGHT },
+  memory: rowAt(364, 352, 120),
+  child: rowAt(492, 352, 120),
   route: {
     from: { x: 636, y: -40 },
     legs: [
-      { to: { x: 636, y: 185 }, via: { x: 644, y: 60 }, tag: 'above' },
-      { to: { x: 636, y: 338 }, via: { x: 646, y: 260 }, tag: 'below' },
+      { to: { x: 636, y: 219 }, via: { x: 644, y: 94 }, tag: 'above' },
+      { to: { x: 636, y: 372 }, via: { x: 646, y: 294 }, tag: 'below' },
     ],
-    exit: { x: 636, y: 440 },
+    exit: { x: 636, y: 474 },
   },
 };
 
+const TALL_CANVAS = { width: 360, height: 924 };
+
 const TALL: Layout = {
-  width: 360,
-  height: 872,
-  scene: sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 702 }, OUTLINE_WITH_LEGEND),
+  ...TALL_CANVAS,
+  scene: sceneOf('tall', TALL_CANVAS, { x: 10, y: 62 }, { x: 10, y: 746 }, OUTLINE_WITH_LEGEND),
   legendColumns: LEGEND_COLUMN_AT.tall,
-  folder: { x: 6, y: 336, width: 348, height: 352 },
-  sheet: { x: 22, y: 382, width: 300, height: SHEET_HEIGHT },
-  memory: rowAt(22, 640, 146),
-  child: rowAt(176, 640, 146),
+  folder: { x: 10, y: 380, width: 340, height: 352 },
+  sheet: { x: 22, y: 426, width: 300, height: SHEET_HEIGHT },
+  memory: rowAt(22, 684, 146),
+  child: rowAt(176, 684, 146),
   route: {
-    from: { x: 400, y: 360 },
+    from: { x: 400, y: 404 },
     legs: [
-      { to: { x: 338, y: 506 }, via: { x: 380, y: 420 }, tag: 'above' },
-      { to: { x: 338, y: 660 }, via: { x: 352, y: 580 }, tag: 'below' },
+      { to: { x: 338, y: 550 }, via: { x: 380, y: 464 }, tag: 'above' },
+      { to: { x: 338, y: 704 }, via: { x: 352, y: 624 }, tag: 'below' },
     ],
-    exit: { x: 400, y: 760 },
+    exit: { x: 400, y: 804 },
   },
 };
 

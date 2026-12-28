@@ -78,6 +78,7 @@ These hold for each page of the section.
 - **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it.
 - **The example is a real, nested project, and the same on every page.** [example.md](example.md) holds the project and the parts it is drawn with.
 - **The agents keep their names from page to page.** The working agent is `a7f2`, a second agent at the same time is `3c9e`, and a later agent is `e41b`.
+- **The plan folders stand inside the project,** in every figure that draws the project. They stand beside its code, as [project-picture.md](what-a-project-holds/plan-folders/project-picture.md) holds. A figure whose point needs only the plans leaves the project out.
 - **The history is a rail of commits under the project.** It first appears on Drift, and the pages after it start from it.
 - **The figures carry everything a page has to say.** A page is judged with its prose covered, and a point that only the prose makes is drawn into a figure.
 - **No narrated sentence stands in or under a figure.** The prose of a page is short and adds to the figures. It is what an agent reads.
@@ -108,7 +109,6 @@ The built pages wait for the user's review. Each review is asked by an action in
 
 # Open threads
 
-- The user said "the plan folders live inside the project". The figures of A plan, of the pages under Keeping the plans true and of Sharing the project draw them as a box beside the project, outside it.
 - Whether the drawings and sizes that several pages use move to one place is asked in `q-3d91`.
 - Which colour strikes a line through is asked in `q-9039`. The rule for figures says ink, and some figures strike in coral.
 - Which colour the outline of the plan folders has is asked in `q-917d`. The rule for figures gives cyan to what the project owns, and the figures draw this outline in dark mint.

@@ -21,9 +21,9 @@ The figures name nothing that the pages Sharing the project and A session explai
 
 ### The shared scene
 
-A change reaches the plan and A file no plan covers share one scene. Every change is flagged and Bound through coverage each draw a scene of their own, as their sections hold. The shared scene sets the project on the left and the plan folders on the right, with the history below both. The phone composition stacks the project, the plan folders and the history. The wide composition is 940 by 410 units, and the tall one 360 by 724.
+A change reaches the plan and A file no plan covers share one scene. Every change is flagged and Bound through coverage each draw a scene of their own, as their sections hold. The shared scene draws one project with its code on the left and the plan folders on the right, and the history below the project. The phone composition stacks the code and the plan folders inside the project, with the history under it. The wide composition is 940 by 458 units, and the tall one 360 by 776.
 
-- **The project** holds `website/` with sign-in and account, and `payments/` open on its code files, `refunds.ts` and `rules.ts`. A line of `refunds.ts` stands under it, `to: 'card'` or `to: 'credit'`.
+- **The code** holds `website/` with sign-in and account, and `payments/` open on its code files, `refunds.ts` and `rules.ts`. A line of `refunds.ts` stands under it, `to: 'card'` or `to: 'credit'`.
 - **The plan folders** hold the root `README.md`, `website/` with `sign-in.md` and `account.md`, and `payments/` open on its `README.md` and `refunds.md`. The line of `refunds.md` stands under them, "refunds go to the card" or "refunds go to store credit". `DRIFT.md` appears beside the root `README.md`.
 - **Coverage** is `coverage.json`, beside `refunds.md` in the wide composition and under its line in the phone composition. Under it stands one row per covered code file, with its stamp as a mint pill. A mint pointer runs from each stamp to its commit on the history.
 
@@ -45,7 +45,7 @@ The commits keep their hashes from figure to figure, so the history grows along 
 
 The figure carries the core idea of the page before any of its parts is named. Agents bring a plan and its code in sync cheaply, so the one thing left to ensure is that every change is flagged. The figure stays high-level and names only the boundary, a binding and a flag. Coverage, `coverage.json`, the stamp, the history and `DRIFT.md` stay for the figures after it.
 
-The project stands on the left with three code files, `sign-in.ts`, `account.ts` and `refunds.ts`. The plan folders stand on the right with `sign-in.md`, `account.md` and `refunds.md`. Each code file has one plan, so one link reaches each file. The phone composition stacks the project over the plan folders, and its links run downward. `account.ts` and `account.md` stand apart from their row there, so the link between them passes between the other files. The wide composition is 940 by 330 units, and the tall one 360 by 470.
+One project stands around everything. Its three code files, `sign-in.ts`, `account.ts` and `refunds.ts`, stand on the left. The plan folders stand on the right with `sign-in.md`, `account.md` and `refunds.md`. Each code file has one plan, so one link reaches each file. The phone composition stacks the code over the plan folders, and its links run downward. `account.ts` and `account.md` stand apart from their row there, so the link between them passes between the other files. The wide composition is 940 by 330 units, and the tall one 360 by 470.
 
 - **The boundary is a dotted outline inside the project, around all its code,** drawn like the outline of the plan folders, because the boundary is the part of the project the plans own. It is labelled "boundary".
 - **A binding is a cyan line from a code file to its plan,** with light flowing along it from the code to the plan, the way a flag travels.
@@ -68,7 +68,7 @@ Change and flag are one step, because the flag follows from the binding and need
 
 This figure focuses on the link that coverage makes from a plan file to each of its code files. Coverage is drawn as these links.
 
-The plan files stand on the left, in the plan folders, because a link reads from a plan file to its code. The code files stand on the right, in the project. Between them lies a dashed band named `coverage.json`, and every link crosses it. The history runs under all three. The phone composition stacks the plan folders, the band, the project and the history, and its links run downward. The wide composition is 940 by 440 units, and the tall one 360 by 710.
+The plan files stand on the left, in the plan folders, because a link reads from a plan file to its code. The code files stand on the right, in the box of the code. Between them lies a dashed band named `coverage.json`, and every link crosses it. One project holds all three, and the history runs under it. The phone composition stacks the plan folders, the band, the code and the history, and its links run downward. The wide composition is 940 by 440 units, and the tall one 360 by 710.
 
 The history holds only the commits a stamp names, and each appears once its stamp is there.
 
@@ -101,13 +101,13 @@ One story runs from a change of the code to a plan that holds again.
 4. `DRIFT.md` pops in, and `refunds.md` takes the mark of what is out of date. The flag is certain, because it reads only the history. A dashed coral line shows this, running from the stamp to the changed commit.
 5. Whether the plan is still right is left to an agent, so a call pings beside `DRIFT.md`.
 6. `3c9e` edits the text of `account.md`.
-7. It commits `7b2e`, and nothing is flagged, because editing a plan never causes drift. A coral flow shows that drift runs only from the code to the plan. It runs from the line of `refunds.ts` to the line of `refunds.md` in the wide composition, and from the project down to the plan folders in the phone composition. A note pops in, "a plan edit flags nothing".
+7. It commits `7b2e`, and nothing is flagged, because editing a plan never causes drift. A coral flow shows that drift runs only from the code to the plan. It runs from the line of `refunds.ts` to the line of `refunds.md` in the wide composition, and from the code down to the plan folders in the phone composition. A note pops in, "a plan edit flags nothing".
 8. `a7f2` reads `refunds.md`, which still says the card.
 9. It reads `refunds.ts` beside it. The plan is wrong.
 10. It rewrites the plan to "refunds go to store credit". A note pops in, "kept if right, rewritten if wrong", so the case of a plan that was still right is drawn too.
 11. It commits `e5f0`, and the stamp of `refunds.ts` is rewritten to it, so its pointer moves to the newest commit. `rules.ts` keeps its stamp. `DRIFT.md` is gone, and the flag on the plan turns to a check. A note pops in, "stamped again either way", and stays at rest.
 
-The notes stand one at a time in one spot of each composition. In the wide one it is the free corner of the plan folders, right of `DRIFT.md`. In the tall one it is the empty row under the stamps in `payments/`, because the gap between the project and the plan folders is too narrow for a note.
+The notes stand one at a time in one spot of each composition. In the wide one it is the free corner of the plan folders, right of `DRIFT.md`. In the tall one it is the empty row under the stamps in `payments/`, because the gap between the code and the plan folders is too narrow for a note.
 
 **New:** a stale plan, drift, `DRIFT.md`, a flag against a judgement, reconciling, stamping again.
 

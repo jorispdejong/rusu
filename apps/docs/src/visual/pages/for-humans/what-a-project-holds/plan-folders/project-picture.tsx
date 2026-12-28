@@ -2,11 +2,10 @@ import { Track } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { PlanTree } from '@/figure/drawings/plan-tree';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
-import { FigureText } from '@/figure/look/figure-text';
 import { FADE, at } from '@/figure/look/motion';
 import { OWNER_COLOUR } from '@/figure/look/owner';
 import type { Box } from '@/figure/look/point';
-import { Part } from '@/figure/player/part';
+import { CodeBox } from '@/visual/pages/for-humans/code-box';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { capsuleBox, chipBox, openPlan } from '@/visual/pages/for-humans/parts';
 import { CHIP_HEIGHT, WorkChip } from '@/visual/pages/for-humans/work-group';
@@ -67,26 +66,14 @@ export const FrameGround = ({ frame, steps }: FrameGroundProps) => (
   <>
     <Pools pools={frame.pools} />
     <Place {...frame.project} name='project' delay={100} steps={steps} />
-    <Part steps={steps}>
-      <rect {...frame.work} rx='18' className='fill-surface' />
-      <rect
-        {...frame.work}
-        rx='18'
-        fill={OWNER_COLOUR.project}
-        fillOpacity='0.05'
-        stroke={OWNER_COLOUR.project}
-        strokeOpacity='0.4'
-        strokeWidth='1.2'
-      />
-      <FigureText
-        x={frame.work.x + 16}
-        y={frame.codeNameY === undefined ? frame.work.y - 10 : frame.codeNameY + TEXT_DROP}
-        kind='caps'
-        className='fill-ink/55'
-      >
-        code
-      </FigureText>
-    </Part>
+    <CodeBox
+      box={frame.work}
+      nameAt={{
+        x: frame.work.x + 16,
+        y: frame.codeNameY === undefined ? frame.work.y - 10 : frame.codeNameY + TEXT_DROP,
+      }}
+      steps={steps}
+    />
     <OwnerOutline {...frame.outline} owner='plans' label='plan folders' delay={150} steps={steps} />
   </>
 );

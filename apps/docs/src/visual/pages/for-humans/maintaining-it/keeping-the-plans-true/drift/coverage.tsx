@@ -14,6 +14,7 @@ import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
 import { Part } from '@/figure/player/part';
 import { OnStep } from '@/figure/player/step-gate';
+import { CodeBox } from '@/visual/pages/for-humans/code-box';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { chipBox, markOf } from '@/visual/pages/for-humans/parts';
 import { WorkChip } from '@/visual/pages/for-humans/work-group';
@@ -62,6 +63,7 @@ const drawingOf = (layout: CoverageScene) => {
   return (
     <>
       <Pools pools={layout.pools} />
+      <Place {...layout.project} name='project' delay={100} steps={[GROUND_STEP]} />
       <OwnerOutline {...layout.plansOutline} owner='plans' label='plan folders' delay={100} steps={[GROUND_STEP]} />
       <WorkChip {...layout.readme} name='README.md' delay={250} steps={[GROUND_STEP]} />
       {(['refunds', 'account'] as const).map((file, order) => (
@@ -74,7 +76,7 @@ const drawingOf = (layout: CoverageScene) => {
           steps={[GROUND_STEP]}
         />
       ))}
-      <Place {...layout.project} name='project' delay={150} steps={[GROUND_STEP]} />
+      <CodeBox box={layout.codeArea} steps={[GROUND_STEP]} />
       {(['refunds', 'rules', 'account'] as const).map((file, order) => (
         <FileCard
           key={file}

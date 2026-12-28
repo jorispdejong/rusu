@@ -24,7 +24,7 @@ import { PlanSections, PlanStateTag } from './plan-sections';
 import { MARKED, READER_NAMES, type Scene, SceneBase, TREE_ORDER, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
-  'The life of a plan. It starts from the plan folders, a tree of plans beside the project, with payments/ open beside it, holding README.md, MEMORY.md and refunds.md. refunds.md goes through three states. Framed, it holds What and why, the problem that customers want their money back, its Approach reads TBD, and it has no steps yet. In progress, the Approach and the steps grow together: pay back to the card, then send a receipt, and refunds turns in progress in the tree. Finished, every step is done, and refunds turns done. A finished plan is its own documentation: if the code of refunds vanished from the project, an agent could write it again from the plan. Agent after agent reads refunds.md and writes refunds from it.';
+  'The life of a plan. It starts from the plan folders, a tree of plans inside the project, beside its code, with payments/ open beside it, holding README.md, MEMORY.md and refunds.md. refunds.md goes through three states. Framed, it holds What and why, the problem that customers want their money back, its Approach reads TBD, and it has no steps yet. In progress, the Approach and the steps grow together: pay back to the card, then send a receipt, and refunds turns in progress in the tree. Finished, every step is done, and refunds turns done. A finished plan is its own documentation: if the code of refunds vanished from the project, an agent could write it again from the plan. Agent after agent reads refunds.md and writes refunds from it.';
 
 const SUMMARY = 'a plan grows from a problem to a finished plan that the code can be written from';
 
@@ -67,59 +67,61 @@ type Layout = {
   route: Route;
 };
 
-const WIDE_SCENE = sceneOf('wide', { x: 14, y: 92 }, { x: 640, y: 104 });
+const WIDE_CANVAS = { width: 940, height: 418 };
+
+const WIDE_SCENE = sceneOf('wide', WIDE_CANVAS, { x: 14, y: 126 }, { x: 640, y: 138 });
 
 const WIDE_CHIP = WIDE_SCENE.work.chips.refunds;
 
 const WIDE: Layout = {
-  width: 940,
-  height: 380,
+  ...WIDE_CANVAS,
   scene: WIDE_SCENE,
-  folder: { x: 350, y: 14, width: 276, height: 352 },
-  readme: rowAt(364, 60, 120),
-  memory: rowAt(492, 60, 120),
-  sheet: { x: 364, y: 110, width: 248, height: SHEET_HEIGHT },
+  folder: { x: 350, y: 48, width: 276, height: 352 },
+  readme: rowAt(364, 94, 120),
+  memory: rowAt(492, 94, 120),
+  sheet: { x: 364, y: 144, width: 248, height: SHEET_HEIGHT },
   rewrite: {
-    from: { x: 612, y: 320 },
-    via: { x: 740, y: 350 },
+    from: { x: 612, y: 354 },
+    via: { x: 740, y: 384 },
     to: { x: WIDE_CHIP.x + 40, y: WIDE_CHIP.y + CHIP_HEIGHT + 2 },
   },
-  writtenNote: { x: 680, y: 354, anchor: 'start' },
+  writtenNote: { x: 680, y: 388, anchor: 'start' },
   route: {
     from: { x: 636, y: -40 },
     legs: [
-      { to: { x: 636, y: 233 }, via: { x: 644, y: 100 }, tag: 'above' },
-      { to: { x: WIDE_CHIP.x + 92, y: WIDE_CHIP.y + 15 }, via: { x: 760, y: 300 }, tag: 'right' },
+      { to: { x: 636, y: 267 }, via: { x: 644, y: 134 }, tag: 'above' },
+      { to: { x: WIDE_CHIP.x + 92, y: WIDE_CHIP.y + 15 }, via: { x: 760, y: 334 }, tag: 'right' },
     ],
-    exit: { x: 980, y: 330 },
+    exit: { x: 980, y: 364 },
   },
 };
 
-const TALL_SCENE = sceneOf('tall', { x: 6, y: 18 }, { x: 6, y: 632 });
+const TALL_CANVAS = { width: 360, height: 856 };
+
+const TALL_SCENE = sceneOf('tall', TALL_CANVAS, { x: 10, y: 62 }, { x: 10, y: 676 });
 
 const TALL_CHIP = TALL_SCENE.work.chips.refunds;
 
 const TALL: Layout = {
-  width: 360,
-  height: 804,
+  ...TALL_CANVAS,
   scene: TALL_SCENE,
-  folder: { x: 6, y: 232, width: 348, height: 360 },
-  readme: rowAt(22, 278, 154),
-  memory: rowAt(184, 278, 154),
-  sheet: { x: 22, y: 328, width: 316, height: SHEET_HEIGHT },
+  folder: { x: 10, y: 276, width: 340, height: 360 },
+  readme: rowAt(22, 322, 154),
+  memory: rowAt(184, 322, 154),
+  sheet: { x: 22, y: 372, width: 316, height: SHEET_HEIGHT },
   rewrite: {
-    from: { x: 300, y: 574 },
-    via: { x: 280, y: 744 },
+    from: { x: 300, y: 618 },
+    via: { x: 280, y: 788 },
     to: { x: TALL_CHIP.x + 80, y: TALL_CHIP.y + 15 },
   },
-  writtenNote: { x: 282, y: 617, anchor: 'end' },
+  writtenNote: { x: 282, y: 661, anchor: 'end' },
   route: {
-    from: { x: 400, y: 380 },
+    from: { x: 400, y: 424 },
     legs: [
-      { to: { x: 346, y: 451 }, via: { x: 380, y: 420 }, tag: 'above' },
-      { to: { x: TALL_CHIP.x + 92, y: TALL_CHIP.y + 15 }, via: { x: 330, y: 724 }, tag: 'right' },
+      { to: { x: 346, y: 495 }, via: { x: 380, y: 464 }, tag: 'above' },
+      { to: { x: TALL_CHIP.x + 92, y: TALL_CHIP.y + 15 }, via: { x: 330, y: 768 }, tag: 'right' },
     ],
-    exit: { x: 400, y: 844 },
+    exit: { x: 400, y: 888 },
   },
 };
 

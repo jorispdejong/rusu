@@ -21,7 +21,7 @@ import { StruckCommand } from './struck-command';
 import { StruckReturn, type WriteBack } from './struck-return';
 
 const LABEL =
-  'A project with a website, holding sign-in and account, and payments, holding refunds. Its plan folders stand beside it, and its history, main, runs below both and already holds a commit of account. Agent 3c9e works on refunds and has not committed yet. Agent a7f2 never restores the project, because a restore reverts every edit not yet committed under its path, whoever made it, so it would undo the work of 3c9e. The command git restore stands faded and struck through, while the work of 3c9e stays on refunds. a7f2 reads the committed version of the plan of account from the history instead: a copy rises out of the commit of account and is read. A dashed way from that copy back to the plan of account is struck through, because the copy is never written back.';
+  'A project. Its code holds a website, with sign-in and account, and payments, with refunds. Its plan folders stand beside the code, inside the project, and its history, main, runs below the project and already holds a commit of account. Agent 3c9e works on refunds and has not committed yet. Agent a7f2 never restores the project, because a restore reverts every edit not yet committed under its path, whoever made it, so it would undo the work of 3c9e. The command git restore stands faded and struck through, while the work of 3c9e stays on refunds. a7f2 reads the committed version of the plan of account from the history instead: a copy rises out of the commit of account and is read. A dashed way from that copy back to the plan of account is struck through, because the copy is never written back.';
 
 const SUMMARY = 'no agent restores the project, because a restore undoes work it cannot see';
 
@@ -47,17 +47,17 @@ type Layout = AccountScene & { readAt: Point; back: WriteBack; reader: Route };
 
 const WIDE: Layout = {
   ...WIDE_ACCOUNT,
-  readAt: { x: 420, y: 238 },
+  readAt: { x: 420, y: 276 },
   back: {
-    d: 'M 470 253 C 546 254, 628 236, 640 202',
-    end: { x: 640, y: 202 },
-    cross: { x: 578, y: 240 },
+    d: 'M 470 291 C 546 292, 628 274, 640 240',
+    end: { x: 640, y: 240 },
+    cross: { x: 578, y: 278 },
   },
   reader: {
-    from: { x: -40, y: 102 },
+    from: { x: -40, y: 140 },
     legs: [
-      { to: { x: 316, y: 102 }, via: { x: 150, y: 20 } },
-      { to: { x: 300, y: MAIN_Y.wide - 36 }, via: { x: 330, y: 170 }, tag: 'left' },
+      { to: { x: 316, y: 140 }, via: { x: 150, y: 58 } },
+      { to: { x: 300, y: MAIN_Y.wide - 36 }, via: { x: 330, y: 208 }, tag: 'left' },
     ],
     exit: { x: -40, y: MAIN_Y.wide - 26 },
   },
@@ -65,17 +65,17 @@ const WIDE: Layout = {
 
 const TALL: Layout = {
   ...TALL_ACCOUNT,
-  readAt: { x: 230, y: 432 },
+  readAt: { x: 230, y: 476 },
   back: {
-    d: 'M 226 426 C 222 406, 186 400, 180 382',
-    end: { x: 180, y: 382 },
-    cross: { x: 203, y: 405 },
+    d: 'M 226 470 C 222 450, 186 444, 180 426',
+    end: { x: 180, y: 426 },
+    cross: { x: 203, y: 449 },
   },
   reader: {
-    from: { x: 400, y: 76 },
+    from: { x: 400, y: 120 },
     legs: [
-      { to: { x: 306, y: 76 }, tag: 'below' },
-      { to: { x: 110, y: MAIN_Y.tall - 34 }, via: { x: 0, y: 300 }, tag: 'left' },
+      { to: { x: 306, y: 120 }, tag: 'below' },
+      { to: { x: 110, y: MAIN_Y.tall - 34 }, via: { x: 0, y: 344 }, tag: 'left' },
     ],
     exit: { x: -40, y: MAIN_Y.tall - 34 },
   },

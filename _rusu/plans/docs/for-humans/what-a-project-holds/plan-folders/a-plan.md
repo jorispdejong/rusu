@@ -2,7 +2,7 @@
 
 ## What & why
 
-The page Plan folders shows that plans split into a tree beside the project. Its reader does not yet know what one plan holds, how the tree shows where the work stands, or how a plan changes over its life.
+The page Plan folders shows that plans split into a tree beside the code. Its reader does not yet know what one plan holds, how the tree shows where the work stands, or how a plan changes over its life.
 
 This plan holds the page below Plan folders, at `/for-humans/what-a-project-holds/plan-folders/a-plan`, from `content/80-for-humans/01-what-a-project-holds/02-plan-folders/01-a-plan.md`. The page explains the manual `engine/docs/recursive-planning/INSTRUCTIONS.md`, under What a plan is, The `README.md`, The plan `.md` file, The lifecycle of a plan and step 1 of Ending a session.
 
@@ -17,11 +17,11 @@ What lies beyond the page is held by these plans.
 
 The page shows one plan of the example up close. Its reader knows the terms of the page Plan folders: a plan, the tree of plans, a plan folder, a plan file, the root `README.md`, the code that follows the split, and agents that arrive knowing nothing.
 
-The figures live in `src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/`. They share one scene, which draws the tree in its outline, the project and its work. So every figure stands on the same example. Where the tree is marked, sign-in is done, and account, the website, payments, refunds and the root are in progress.
+The figures live in `src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/`. They share one scene. It draws one project that holds the tree in its outline and the code of the example. So every figure stands on the same example. Where the tree is marked, sign-in is done, and account, the website, payments, refunds and the root are in progress.
 
-Each figure stands under a heading of its own and goes one step deeper than the one before. Every figure starts from the tree of plans of the example, in its dotted outline beside the project. The first figure opens `payments/` as a folder beside the tree. The figures after it start with that folder open, holding `README.md`, `MEMORY.md` and `refunds.md`. Something acts at each step of a figure, such as a row that pops, a line that is typed or a marker that flips. At rest agent after agent walks the route of the figure again.
+Each figure stands under a heading of its own and goes one step deeper than the one before. Every figure starts from the tree of plans of the example, in its dotted outline beside the code, inside the project. The first figure opens `payments/` as a folder beside the tree. The figures after it start with that folder open, holding `README.md`, `MEMORY.md` and `refunds.md`. Something acts at each step of a figure, such as a row that pops, a line that is typed or a marker that flips. At rest agent after agent walks the route of the figure again.
 
-The wide composition sets the tree, the folder and the project side by side, with the project on the right. The phone composition stacks them in that order. The figures hide their narrated line. They name nothing a later page brings in, such as the timeless present, memory entries, questions, commits, coverage, the stamp or drift.
+The box of the project stands around everything a figure draws. Inside it the wide composition sets the tree, the folder and the code side by side, with the code on the right. The phone composition stacks them in that order. The figures hide their narrated line. They name nothing a later page brings in, such as the timeless present, memory entries, questions, commits, coverage, the stamp or drift.
 
 ### What a plan folder holds
 
@@ -73,7 +73,7 @@ A second agent, `3c9e`, then reads from the root down into what is still open, t
 2. **In progress.** `TBD` is struck, and "pay back to the card" is typed in. The steps `[x] pay back` and `[ ] send a receipt` are typed in. Refunds and payments turn in progress.
 3. **Finished.** The second step pops to `[x]`, and refunds and payments turn done.
 
-The finished plan is its own documentation, and the figure then shows it. The code of refunds in the project is struck and faded, noted "vanished". `a7f2` reads `refunds.md` and writes refunds again. A flow runs from the plan to the code, noted "written again from the plan", and the code pops back. At rest an agent reads `refunds.md` and writes refunds from it.
+The finished plan is its own documentation, and the figure then shows it. The code of refunds is struck and faded, noted "vanished". `a7f2` reads `refunds.md` and writes refunds again. A flow runs from the plan to the code, noted "written again from the plan", and the code pops back. At rest an agent reads `refunds.md` and writes refunds from it.
 
 **New:** framed, in progress, finished, the steps of a plan file.
 
