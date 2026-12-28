@@ -44,11 +44,11 @@ The prose under each heading says in a few sentences what the figure shows, for 
 ## Steps
 
 - [x] Build the three figures and their prose, as a first proposal.
-- [ ] The user reviews the structure and the figures of the page.
+- [!] The user reviews the structure and the figures of the page. Awaiting the action "Review the figures of the pages Conventions and The library on the docs", `ad230f11-d910-4dd6-9f01-ab1494405c8c`.
 
 ## Open threads
 
 - The Approach is a proposal until the user reviews it. That goes for the headings, the prose, and the content, steps and layout of each figure. Only the place of the page, at the root of the section, is settled.
-- Whether the first figure shows more than one project, to show that the library belongs to none of them.
-- How the page divides its subject with the page Conventions. Both show an agent taking a template, and both have a figure named Owned by the project in which the project's text and the template come apart.
+- Whether the first figure shows more than one project, to show that the library belongs to none of them. The action of the review asks it.
+- How the page divides its subject with the page Conventions. Both show an agent taking a template, and both have a figure named Owned by the project in which the project's text and the template come apart. The action of the review asks it.
 - The tall composition of the first two figures is 956 units tall, more than the usual 550 to 770. The project, the row of the agent and the user, the eight templates and the prompts leave no room to go lower in this layout.

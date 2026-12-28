@@ -12,12 +12,12 @@ The design of the project instructions in the engine is held by [project-instruc
 
 # Plans
 
-- [~] [overview.md](overview.md) -> the page The project instructions: what `PROJECT.md` holds, why every agent reads all of it, and the page below it
-- [~] [conventions.md](conventions.md) -> the rules of one kind of work, read only by an agent that does that work, and how a project comes to have one
+- [!] [overview.md](overview.md) -> the page The project instructions: what `PROJECT.md` holds, why every agent reads all of it, and the page below it, awaiting the review of the user
+- [!] [conventions.md](conventions.md) -> the rules of one kind of work, read only by an agent that does that work, and how a project comes to have one, awaiting the review of the user
 
 # Cursor
 
-The figures of [overview.md](overview.md) and [conventions.md](conventions.md) wait for the user's review.
+The review of [overview.md](overview.md) waits for the user in the action "Review the figures on how an agent finds its instructions on the docs". The review of [conventions.md](conventions.md) waits in the action "Review the figures of the pages Conventions and The library on the docs".
 
 # Open threads
 

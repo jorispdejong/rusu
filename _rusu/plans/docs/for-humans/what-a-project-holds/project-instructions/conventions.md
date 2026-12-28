@@ -52,7 +52,7 @@ At rest both agents stay by the user, and the pill shows yes. In the wide compos
 
 - [x] Write the page.
 - [x] Build the figures One kind of work, None until it is needed and Owned by the project.
-- [ ] The user reviews the figures.
+- [!] The user reviews the figures. Awaiting the action "Review the figures of the pages Conventions and The library on the docs", `ad230f11-d910-4dd6-9f01-ab1494405c8c`.
 
 ## Open threads
 

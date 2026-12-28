@@ -12,13 +12,13 @@ Each page below is a flow across components the reader already knows, as the [RE
 
 # Plans
 
-- [~] [where-to-start.md](where-to-start.md) -> the front door, and what it sends every agent to
+- [!] [where-to-start.md](where-to-start.md) -> the front door, and what it sends every agent to, awaiting the review of the user
 - [x] [where-to-work.md](where-to-work.md) -> one path down the plan folders, to the part the work is about
-- [~] [how-to-work.md](how-to-work.md) -> the rules this work needs, and what holds for this user
+- [!] [how-to-work.md](how-to-work.md) -> the rules this work needs, and what holds for this user, awaiting the review of the user
 
 # Cursor
 
-The figures of [where-to-start.md](where-to-start.md) and [how-to-work.md](how-to-work.md) wait for the user's review.
+The reviews of [where-to-start.md](where-to-start.md) and [how-to-work.md](how-to-work.md) wait for the user in the action "Review the figures on how an agent finds its instructions on the docs".
 
 # Open threads
 

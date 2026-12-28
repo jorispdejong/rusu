@@ -48,7 +48,7 @@ In both compositions the band of user A stands above the band of the project, an
 
 - [x] Write the page.
 - [x] Build the figures of the page.
-- [ ] The user reviews the figures.
+- [!] The user reviews the figures. Awaiting the action "Review the figures on how an agent finds its instructions on the docs", `0a8e67f0-742f-42a5-a78a-7f343d099c21`.
 
 ## Open threads
 

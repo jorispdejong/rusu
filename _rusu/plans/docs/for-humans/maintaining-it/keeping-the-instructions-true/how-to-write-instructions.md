@@ -56,7 +56,7 @@ A sentence of `UPLOADS.md` is tied to `src/upload.ts` by a record of the commit 
 
 - [x] Write the page.
 - [x] Build the figures of the page.
-- [ ] The user reviews the figures.
+- [!] The user reviews the figures. Awaiting the action "Review the figures on keeping the instructions true on the docs", `87913902-51e2-4e9f-bb28-b60561759dc7`.
 
 ## Open threads
 

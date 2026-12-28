@@ -93,18 +93,18 @@ These hold for each page of the section.
 
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
 - [x] [example.md](example.md) -> the example project and the parts it is drawn with, shared by the figures of the section
-- [~] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions
-- [~] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work
-- [~] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, communication with the user, and sharing the project
+- [!] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions, awaiting the review of the user
+- [!] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work, awaiting the review of the user
+- [!] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, communication with the user, and sharing the project, awaiting the review of the user
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
-- [~] [library.md](library.md) -> the conventions a project can take
-- [~] [installation.md](installation.md) -> the `rusu` command, installed once on a machine
-- [~] [add-to-project/](add-to-project/README.md) -> what Rusu adds to a project, how it gets there, and how a newer version of the engine comes in
+- [!] [library.md](library.md) -> the conventions a project can take, awaiting the review of the user
+- [!] [installation.md](installation.md) -> the `rusu` command, installed once on a machine, awaiting the review of the user
+- [!] [add-to-project/](add-to-project/README.md) -> what Rusu adds to a project, how it gets there, and how a newer version of the engine comes in, awaiting the review of the user
 - [x] [in-depth.md](in-depth.md) -> the In depth section, which is all a person gets on a page that only leads to the pages below it
 
 # Cursor
 
-The pages already built in the tree wait for the user's review, and the cursor of each folder lists its own. At the root these are [library.md](library.md), [installation.md](installation.md) and [add-to-project/](add-to-project/README.md). The user takes the setup of a new project first.
+The built pages wait for the user's review. Each review is asked by an action in the requests of the user, which `headquarters requests --about rusu` lists, and the step in the plan of the page names its action. The user takes the setup of a new project first, in the action "Review the page New project on the docs". The review of [library.md](library.md) waits in "Review the figures of the pages Conventions and The library on the docs", and that of [installation.md](installation.md) in "Review the pages Installation, Add to project and Upgrade on the docs". The cursors of [what-a-project-holds/](what-a-project-holds/README.md), [using-it/](using-it/README.md), [maintaining-it/](maintaining-it/README.md) and [add-to-project/](add-to-project/README.md) lead to the others.
 
 # Open threads
 

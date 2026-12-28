@@ -45,7 +45,7 @@ In the wide composition the door stands left of `_rusu/`, and the code runs as a
 
 - [x] Write the page.
 - [x] Build the figure of the page, with the user instructions.
-- [ ] The user reviews the figure.
+- [!] The user reviews the figure. Awaiting the action "Review the figures on how an agent finds its instructions on the docs", `0a8e67f0-742f-42a5-a78a-7f343d099c21`.
 
 ## Open threads
 

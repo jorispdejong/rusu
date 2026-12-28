@@ -76,7 +76,7 @@ The prose also covers another user who clones the project. Their clone has no `U
 
 - [x] Draw the message and the placing of the files, and write their prose.
 - [x] Draw the setup and its end, and write their prose.
-- [ ] The user reviews the page.
+- [!] The user reviews the page. Awaiting the action "Review the page New project on the docs", `3638c950-4fbf-4eb9-8b9c-50383144d28a`.
 
 ## Open threads
 

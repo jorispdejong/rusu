@@ -27,13 +27,13 @@ The `README.md` at the root of the repository leads to the docs. It gives the pr
 # Plans
 
 - [x] [for-agents/](for-agents/README.md) -> the pages an agent reads and acts on, as Markdown, and how a page hands its Markdown out
-- [~] [for-humans/](for-humans/README.md) -> the pages that explain the whole of Rusu through figures, one level at a time, and where the user designs it
+- [!] [for-humans/](for-humans/README.md) -> the pages that explain the whole of Rusu through figures, one level at a time, and where the user designs it, awaiting the review of the user
 - [!] [ideas/](ideas/README.md) -> the pages on which the user designs a system that is in progress or only an idea, awaiting answer to `q-1dfe`
 - [x] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
 
 # Cursor
 
-In [for-humans/](for-humans/README.md), the built pages wait for the user's review. What happens to the pages of [ideas/](ideas/README.md) waits for the answer to `q-1dfe`.
+In [for-humans/](for-humans/README.md), the built pages wait for the user's review, and the cursor there says which actions ask for it. What happens to the pages of [ideas/](ideas/README.md) waits for the answer to `q-1dfe`.
 
 # Open threads
 

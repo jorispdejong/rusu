@@ -12,14 +12,14 @@ The design of self-maintenance in the engine is held by [self-maintenance/](../.
 
 # Plans
 
-- [~] [overview.md](overview.md) -> the page Keeping the instructions true: why the instructions are kept true, what good looks like, and self-maintenance at work
-- [~] [how-to-write-instructions.md](how-to-write-instructions.md) -> what makes an instruction one that an agent follows
+- [!] [overview.md](overview.md) -> the page Keeping the instructions true: why the instructions are kept true, what good looks like, and self-maintenance at work, awaiting the review of the user
+- [!] [how-to-write-instructions.md](how-to-write-instructions.md) -> what makes an instruction one that an agent follows, awaiting the review of the user
 - [x] [manual-row.md](manual-row.md) -> the row of one statement in an instruction file, shared by the figures of both pages
 
 # Cursor
 
-The figures of [overview.md](overview.md) and [how-to-write-instructions.md](how-to-write-instructions.md) wait for the user's review.
+The reviews of [overview.md](overview.md) and [how-to-write-instructions.md](how-to-write-instructions.md) wait for the user in the action "Review the figures on keeping the instructions true on the docs".
 
 # Open threads
 
-- The list Every page of the [README](../../README.md) of the section sets one example for every page, and the figures of both pages use another. Those of [overview.md](overview.md) follow made-up files, such as `users.ts`, `conventions/testing.md` and `conventions/tooling.md`. Those of [how-to-write-instructions.md](how-to-write-instructions.md) follow a made-up project of their own.
+- The list Every page of the [README](../../README.md) of the section sets one example for every page, and the figures of both pages use another. Those of [overview.md](overview.md) follow made-up files, such as `users.ts`, `conventions/testing.md` and `conventions/tooling.md`. Those of [how-to-write-instructions.md](how-to-write-instructions.md) follow a made-up project of their own. The action of the review asks whether that is fine.
