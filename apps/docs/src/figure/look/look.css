@@ -1,0 +1,13 @@
+:root {
+  --figure-shadow: 0.13;
+  --figure-pool: 0.85;
+  --figure-glow: 0.9;
+  --figure-past: 0.8;
+}
+
+:root[data-theme='dark'] {
+  --figure-shadow: 0.55;
+  --figure-pool: 0.55;
+  --figure-glow: 0.5;
+  --figure-past: 0.72;
+}

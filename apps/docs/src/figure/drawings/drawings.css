@@ -1,0 +1,90 @@
+@keyframes figure-comet {
+  from {
+    stroke-dashoffset: 0.16;
+  }
+
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes figure-sweep {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 0 var(--sweep-distance);
+  }
+}
+
+@keyframes figure-flash {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes figure-pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  60% {
+    opacity: 1;
+    scale: 1.15;
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes figure-toast {
+  0% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+
+  12%,
+  78% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+@keyframes figure-ping {
+  0% {
+    opacity: 0.7;
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 2.4;
+  }
+}

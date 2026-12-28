@@ -1,0 +1,163 @@
+@keyframes figure-key {
+  from {
+    fill-opacity: 0;
+  }
+
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes figure-caret-walk {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: var(--caret-reach) 0;
+  }
+}
+
+@keyframes figure-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes figure-gone {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes figure-enter {
+  from {
+    opacity: 0;
+    translate: var(--enter-x, 0) var(--enter-y, 6px);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes figure-leave {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+@keyframes figure-grow {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes figure-flip-out {
+  from {
+    scale: 1 1;
+  }
+
+  to {
+    scale: 0 1;
+  }
+}
+
+@keyframes figure-flip-in {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes figure-travel-x {
+  from {
+    translate: var(--travel-dx) 0;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes figure-travel-y {
+  0% {
+    opacity: 0;
+    translate: 0 var(--travel-dy);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  50% {
+    translate: 0 var(--travel-mid);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes figure-land {
+  0% {
+    scale: 1;
+  }
+
+  40% {
+    scale: 1.06;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes figure-converge {
+  0% {
+    opacity: 1;
+    translate: var(--merge-from);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+@keyframes figure-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

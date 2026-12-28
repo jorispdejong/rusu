@@ -2,15 +2,20 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
+import '@/figure/acts/acts.css';
 import { StillArrivals } from '@/figure/agent/arrivals';
+import '@/figure/agent/still.css';
+import '@/figure/drawings/drawings.css';
+import '@/figure/look/look.css';
 import { FigurePlayer } from '@/figure/player/figure-player';
+import '@/figure/player/player.css';
 import { MOST_STEPS } from '@/figure/player/step-sequence';
 
 import { CanvasBounds } from './canvas-bounds';
-import './figure.css';
 import { Narration } from './narration';
 import { Stage } from './stage';
 import { type FigureStep, StepRail } from './step-rail';
+import './step-rail.css';
 
 export type Composition = { width: number; height: number; drawing: ReactNode };
 

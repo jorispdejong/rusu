@@ -1,0 +1,11 @@
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-scripts='failed']) [data-still] {
+    display: none;
+  }
+}
+
+[data-still] * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+}
