@@ -8,6 +8,7 @@ import { GitHubLink } from '@rusu/ui/github-link';
 import { ThemeSwitch } from '@rusu/ui/theme-switch';
 import { GITHUB_URL } from '@rusu/utils/site-links';
 
+import { PART_LABELS } from '@/content-tree/parts';
 import type { Part, PartOutlines } from '@/content-tree/types';
 import { SECTIONS } from '@/shell/sections';
 
@@ -31,16 +32,16 @@ export const MenuContent = ({ outlines }: MenuContentProps) => {
       >
         {SECTIONS.map(section => (
           <button
-            key={section.part}
+            key={section}
             type='button'
-            aria-pressed={section.part === shownPart}
-            onClick={() => setShownPart(section.part)}
+            aria-pressed={section === shownPart}
+            onClick={() => setShownPart(section)}
             className={cn(
               '-mb-px h-[53px] cursor-pointer border-b-2 text-body transition-colors focus-visible:-outline-offset-2',
-              section.part === shownPart ? 'border-blue text-ink' : 'border-transparent text-ink/70 hover:text-ink',
+              section === shownPart ? 'border-blue text-ink' : 'border-transparent text-ink/70 hover:text-ink',
             )}
           >
-            {section.label}
+            {PART_LABELS[section]}
           </button>
         ))}
       </div>

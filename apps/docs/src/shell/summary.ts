@@ -1,15 +1,12 @@
 import { toString } from 'mdast-util-to-string';
-import remarkGfm from 'remark-gfm';
-import remarkParse from 'remark-parse';
-import { unified } from 'unified';
+
+import { parseMarkdown } from '@/page/parse-markdown';
 
 const MOST_CHARACTERS = 200;
 const SENTENCE_START = /(?<=[.?!:]) /;
 
-const parser = unified().use(remarkParse).use(remarkGfm);
-
 export function summaryOf(markdown: string): string | null {
-  const opening = parser.parse(markdown).children.find(node => node.type === 'paragraph');
+  const opening = parseMarkdown(markdown).children.find(node => node.type === 'paragraph');
   if (!opening) return null;
 
   const [first = '', ...others] = toString(opening).replace(/\s+/g, ' ').trim().split(SENTENCE_START);

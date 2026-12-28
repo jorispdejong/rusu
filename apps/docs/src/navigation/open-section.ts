@@ -1,10 +1,7 @@
 import { partOfPath } from '@/content-tree/parts';
 import type { OutlineEntry, Part, PartOutlines } from '@/content-tree/types';
 
-export const TABBED_PARTS = new Map<Part, string>([
-  ['for-humans', 'For humans'],
-  ['ideas', 'Ideas'],
-]);
+export const TABBED_PARTS: ReadonlySet<Part> = new Set<Part>(['for-humans', 'ideas']);
 
 const SECTION_PAGE_LABEL = 'Overview';
 

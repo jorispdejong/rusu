@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 import { cn } from '@rusu/ui/class-names';
 
-import { partOfPath } from '@/content-tree/parts';
+import { PART_LABELS, partOfPath } from '@/content-tree/parts';
 import type { PartOutlines } from '@/content-tree/types';
 
 import { TABBED_PARTS, openSectionOf } from './open-section';
@@ -24,7 +24,7 @@ export const SectionTabs = ({ outlines }: SectionTabsProps) => {
   const openRoute = openSectionOf(sections, pathname)?.route;
 
   return (
-    <nav aria-label={TABBED_PARTS.get(part)} className='hidden shrink-0 border-b border-ink/8 bg-ink/4 lg:block'>
+    <nav aria-label={PART_LABELS[part]} className='hidden shrink-0 border-b border-ink/8 bg-ink/4 lg:block'>
       <div className='-mb-px flex justify-center'>
         {sections.map(section => (
           <Link
