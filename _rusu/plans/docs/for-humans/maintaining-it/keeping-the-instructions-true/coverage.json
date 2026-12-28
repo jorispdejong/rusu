@@ -1,20 +1,41 @@
 {
   "how-to-write-instructions.md": {
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/box-and-path.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/course.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/crossroad-mark.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
     "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/designing-the-box.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/drifting-sentence.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
     "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/give-the-agent-a-box.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/home-of-a-fact.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/manual-row.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/staying-true.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-reader.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-rule.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/who-decides.tsx": "28e6771369ca765f279e434a961a2b11d759a9ecfc1b9c1a248eecf1e91cb26a"
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/give-the-agent-a-box-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/give-the-agent-a-box.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/home-of-a-fact-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/home-of-a-fact.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/record-pill.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/staying-true-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/staying-true.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-reader-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-reader.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-rule-parts.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-rule-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/the-rule.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/who-decides-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/how-to-write-instructions/who-decides.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20"
+  },
+  "manual-row.md": {
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/manual-row.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/at-rest.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/mess-compounds.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/self-maintenance-at-work.tsx": "42a4189c0e4d47d3d08f3aac41fb4076b4ca472ded5e3480ae1db1a15bed7d60",
-    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/what-good-looks-like.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/file-copies.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/mess-compounds-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/mess-compounds.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/plan-rule.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/rewritten-rule.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/self-maintenance-at-work.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/self-maintenance-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/self-maintenance-story.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/what-good-looks-like-scene.ts": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20",
+    "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/what-good-looks-like.tsx": "2748275d0607fb5227e0e0af0a2b33647399df63b4b660115cf94d62f6445a20"
   }
 }
