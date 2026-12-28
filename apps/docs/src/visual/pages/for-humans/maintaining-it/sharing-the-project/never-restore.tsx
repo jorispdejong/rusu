@@ -3,7 +3,7 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
-import { Commit, type LabelSide } from '@/figure/drawings/history';
+import { Commit } from '@/figure/drawings/history';
 import { PlanTree } from '@/figure/drawings/plan-tree';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
@@ -12,8 +12,13 @@ import { Part } from '@/figure/player/part';
 import { exampleLabel } from '@/visual/pages/for-humans/example';
 import { capsuleBox, openPlan } from '@/visual/pages/for-humans/parts';
 
-import { EditDots, StruckCommand, StruckReturn } from './marks';
-import { MAIN_Y, PROJECT_STEP, type Scene, SceneBase, TALL_SCENE, WIDE_SCENE } from './scene';
+import { type AccountScene, TALL_ACCOUNT, WIDE_ACCOUNT } from './account-scene';
+import { PLAN_ABOVE_BEAD } from './carry-work';
+import { EditDots } from './edit-dots';
+import { MAIN_Y, PROJECT_STEP } from './scene';
+import { SceneBase } from './scene-base';
+import { StruckCommand } from './struck-command';
+import { StruckReturn, type WriteBack } from './struck-return';
 
 const LABEL =
   'A project with a website, holding sign-in and account, and payments, holding refunds. Its plan folders stand beside it, and its history, main, runs below both and already holds a commit of account. Agent 3c9e works on refunds and has not committed yet. Agent a7f2 never restores the project, because a restore reverts every edit not yet committed under its path, whoever made it, so it would undo the work of 3c9e. The command git restore stands faded and struck through, while the work of 3c9e stays on refunds. a7f2 reads the committed version of the plan of account from the history instead: a copy rises out of the commit of account and is read. A dashed way from that copy back to the plan of account is struck through, because the copy is never written back.';
@@ -37,28 +42,11 @@ const READER = 'reading-agent';
 const WORKER = 'refunds-agent';
 
 const READ_MS = 1500;
-const PLAN_ABOVE_BEAD = 15;
 
-type WriteBack = { d: string; end: Point; cross: Point };
-
-type Layout = {
-  scene: Scene;
-  width: number;
-  height: number;
-  bead: { at: Point; side: LabelSide };
-  restore: Point;
-  readAt: Point;
-  back: WriteBack;
-  reader: Route;
-  worker: Route;
-};
+type Layout = AccountScene & { readAt: Point; back: WriteBack; reader: Route };
 
 const WIDE: Layout = {
-  scene: WIDE_SCENE,
-  width: 940,
-  height: 352,
-  bead: { at: { x: 300, y: MAIN_Y.wide }, side: 'below' },
-  restore: { x: 226, y: 35 },
+  ...WIDE_ACCOUNT,
   readAt: { x: 420, y: 238 },
   back: {
     d: 'M 470 253 C 546 254, 628 236, 640 202',
@@ -73,18 +61,10 @@ const WIDE: Layout = {
     ],
     exit: { x: -40, y: MAIN_Y.wide - 26 },
   },
-  worker: {
-    from: { x: -40, y: 158 },
-    legs: [{ to: { x: 237, y: 158 }, via: { x: 100, y: 196 }, orbit: { x: 250, y: 158 } }],
-  },
 };
 
 const TALL: Layout = {
-  scene: TALL_SCENE,
-  width: 360,
-  height: 544,
-  bead: { at: { x: 110, y: MAIN_Y.tall }, side: 'below' },
-  restore: { x: 176, y: 11 },
+  ...TALL_ACCOUNT,
   readAt: { x: 230, y: 432 },
   back: {
     d: 'M 226 426 C 222 406, 186 400, 180 382',
@@ -98,10 +78,6 @@ const TALL: Layout = {
       { to: { x: 110, y: MAIN_Y.tall - 34 }, via: { x: 0, y: 300 }, tag: 'left' },
     ],
     exit: { x: -40, y: MAIN_Y.tall - 34 },
-  },
-  worker: {
-    from: { x: 400, y: 132 },
-    legs: [{ to: { x: 227, y: 132 }, tag: 'below', orbit: { x: 240, y: 132 } }],
   },
 };
 
@@ -138,7 +114,7 @@ const drawingOf = (layout: Layout) => {
         <EditDots scene={layout.scene} leaf='refunds' />
       </Part>
       <Part steps={[RESTORE_STEP]}>
-        <StruckCommand at={layout.restore} command='git restore' />
+        <StruckCommand at={layout.struckCommand} command='git restore' />
       </Part>
       <OnArrival actor={READER} stop={READ_STOP}>
         <ReadCopy from={{ x: bead.at.x, y: bead.at.y - PLAN_ABOVE_BEAD }} to={layout.readAt} back={layout.back} />

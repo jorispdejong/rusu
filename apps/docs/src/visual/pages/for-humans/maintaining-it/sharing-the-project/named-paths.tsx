@@ -2,15 +2,21 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { CommandChip } from '@/figure/drawings/command-chip';
-import { Commit, type LabelSide } from '@/figure/drawings/history';
+import { Commit } from '@/figure/drawings/history';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
-import { BEAD_AFTER_MS, CarryWork, EditDots, StruckCommand, StruckCommit } from './marks';
-import { MAIN_Y, type Scene, SceneBase, TALL_SCENE, WIDE_SCENE } from './scene';
+import { type AccountScene, TALL_ACCOUNT, WIDE_ACCOUNT } from './account-scene';
+import { BEAD_AFTER_MS, CarryWork } from './carry-work';
+import { EditDots } from './edit-dots';
+import { PopIn } from './pop-in';
+import { MAIN_Y } from './scene';
+import { SceneBase } from './scene-base';
+import { StruckCommand } from './struck-command';
+import { StruckCommit } from './struck-commit';
 
 const LABEL =
   'A project with a website, holding sign-in and account, and payments, holding refunds. Its plan folders stand beside it, and its history, main, runs below both. Agent a7f2 works on account and agent 3c9e on refunds, at the same time, in the same project. A plain git commit, faded and struck through, would carry whatever else is staged: account and refunds with their plans would both travel into one struck commit, the work of 3c9e too. a7f2 runs git commit -- account instead, naming its paths, so only account and the plan of account travel into a commit on main. The work of 3c9e stays where it is.';
@@ -40,23 +46,10 @@ const COMMIT_STOP = 1;
 const COMMITTER = 'account-agent';
 const WORKER = 'refunds-agent';
 
-type Layout = {
-  scene: Scene;
-  width: number;
-  height: number;
-  bead: { at: Point; side: LabelSide };
-  plain: Point;
-  named: Point;
-  committer: Route;
-  worker: Route;
-};
+type Layout = AccountScene & { named: Point; committer: Route };
 
 const WIDE: Layout = {
-  scene: WIDE_SCENE,
-  width: 940,
-  height: 352,
-  bead: { at: { x: 300, y: MAIN_Y.wide }, side: 'below' },
-  plain: { x: 226, y: 35 },
+  ...WIDE_ACCOUNT,
   named: { x: 148, y: 35 },
   committer: {
     from: { x: -40, y: 102 },
@@ -66,18 +59,10 @@ const WIDE: Layout = {
     ],
     exit: { x: -40, y: MAIN_Y.wide - 26 },
   },
-  worker: {
-    from: { x: -40, y: 158 },
-    legs: [{ to: { x: 237, y: 158 }, via: { x: 100, y: 196 }, orbit: { x: 250, y: 158 } }],
-  },
 };
 
 const TALL: Layout = {
-  scene: TALL_SCENE,
-  width: 360,
-  height: 544,
-  bead: { at: { x: 110, y: MAIN_Y.tall }, side: 'below' },
-  plain: { x: 176, y: 11 },
+  ...TALL_ACCOUNT,
   named: { x: 98, y: 11 },
   committer: {
     from: { x: 400, y: 76 },
@@ -86,10 +71,6 @@ const TALL: Layout = {
       { to: { x: 110, y: MAIN_Y.tall - 34 }, via: { x: 0, y: 300 }, tag: 'left' },
     ],
     exit: { x: -40, y: MAIN_Y.tall - 34 },
-  },
-  worker: {
-    from: { x: 400, y: 132 },
-    legs: [{ to: { x: 227, y: 132 }, tag: 'below', orbit: { x: 240, y: 132 } }],
   },
 };
 
@@ -103,16 +84,12 @@ const drawingOf = (layout: Layout) => (
       <EditDots scene={layout.scene} leaf='refunds' />
     </Part>
     <Part steps={[PLAIN_STEP]} until={COMMIT_STEP}>
-      <StruckCommand at={layout.plain} command={PLAIN_COMMAND} />
+      <StruckCommand at={layout.struckCommand} command={PLAIN_COMMAND} />
       <CarryWork scene={layout.scene} leaf='account' bead={layout.bead.at} />
       <CarryWork scene={layout.scene} leaf='refunds' bead={layout.bead.at} delay={CARRY_STAGGER} />
-      <g
-        data-act=''
-        className='origin-center [transform-box:fill-box]'
-        style={{ animation: `figure-pop 700ms var(--ease-spring) ${STRUCK_POPS_AFTER}ms both` }}
-      >
+      <PopIn delay={STRUCK_POPS_AFTER}>
         <StruckCommit {...layout.bead.at} />
-      </g>
+      </PopIn>
       <FigureText
         x={layout.bead.at.x}
         y={layout.bead.at.y + STRUCK_LABEL_GAP}
