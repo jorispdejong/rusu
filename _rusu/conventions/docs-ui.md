@@ -21,8 +21,8 @@ The first page is designed, and is held by [first-page.md](../plans/docs/site/fi
 ## Content
 
 - **A page is one Markdown file in `apps/docs/content/`.** Its first line is its title, as a level-one heading. A file without one fails the build.
-- **The path of a file is the path of its page.** `index.md` is the page of its folder. A number before a name, such as `02-reference`, sets the order and is left out of the address.
-- **A folder with pages has an `index.md`.** A page then always has a parent to lead back to.
+- **The path of a file is the path of its page.** The page of a folder is the `index.md` in it, or a file beside it with the same name, such as `01-orchestration.md` beside `01-orchestration/`. A number before a name, such as `02-reference`, sets the order and is left out of the address.
+- **A folder with pages has a page of its own.** The pages in it then have a parent to lead back to. Only the folder of a part may go without one. Any other folder without one fails the build.
 - **Every page but the first stands in the folder of its part,** such as `01-for-agents/`, so its address starts with the name of the part. A page in no part fails the build.
 - **The `index.md` at the top is the Markdown of the first page,** and an agent reads it in place of that page. It is written for an agent alone and stays a few lines long, because the user asked that the first page be "easy and cheap to read for an agent".
 - **The order of the files is the reading order.** Previous and next follow it, depth first.
@@ -67,7 +67,7 @@ The colours and typefaces are the brand tokens, used as [website-ui.md](website-
 
 ## Responsive behavior
 
-- As the screen narrows, the outline of the page goes first. Below the width `lg` the sections, the tabs of a part and the tree of pages give way to one menu in the header, which covers the screen when it opens. The user named the narrow screen of `learn.chatgpt.com/docs` as its inspiration. The header then holds the logo and the menu button alone, and nothing stands between it and the page. The menu is held by [shell.md](../plans/docs/site/shell.md).
+- As the screen narrows, the outline of the page goes first. Below the width `lg` the sections, the tabs of a part and the tree of pages give way to one menu in the header, which covers the screen when it opens. The user named the narrow screen of `learn.chatgpt.com/docs` as its inspiration. The header then holds the logo and the menu button alone, and nothing stands between it and the page. The menu is held by [menu.md](../plans/docs/site/shell/menu.md).
 - The reading column never changes its measure to fill a wide screen.
 - A page never scrolls sideways. Wide content scrolls inside its own frame.
 
@@ -127,7 +127,7 @@ For humans lives at `/for-humans` and the designs of Ideas under `/ideas`. Both 
 - **Structure keeps its place once it is drawn.** What moves at rest is an agent, the light, the content that repeats the lesson, and a mark of the brand that drifts as it does on the website.
 - **A figure plays only while it is in view,** and pauses when it leaves.
 - **The easings and durations are those of the website,** shared through `packages/ui` and never copied.
-- **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons. Figures in turns and figures in a story have no rail under them, because their turn or their timeline takes its place, as [together.md](../plans/docs/site/figure-kit/together.md) holds.
+- **A figure that tells a sequence has a step rail under it.** The rail numbers the steps and has previous, next and replay. The arrow keys step while it has focus. Choosing a step builds the figure up to that step. The rail is crafted to the level of the prompt and the terminal of the website, never a row of generic buttons. Figures in turns and figures in a story have no rail under them, because their turn or their timeline takes its place, as [turns.md](../plans/docs/site/figure-kit/turns.md) and [story.md](../plans/docs/site/figure-kit/story.md) hold.
 - **The narrated line stands directly under the drawing, inside the stage,** as the log of the hero of the website stands under its mark. It is one line in JetBrains Mono, in the voice of that log. It never wraps at the width of a desktop. With no step chosen it names the whole figure. It follows the drawing: the line of a step appears when its agent arrives, and the line and the drawing name the same agent at the same moment, on a replay too. A figure may hide its narrated line, and a screen reader still hears it. The figures of For humans and of Ideas hide it, because the user said "in all this time I have not looked at a single sentence. And a user will not either".
 - **The stage, the step rail and the narrated line are part of the kit** of [figure-kit/](../plans/docs/site/figure-kit/README.md), and a figure never builds its own.
 - **A page may open with one larger living moment,** at the bar of the hero of the website. Everything exact stays a figure in SVG.

@@ -1,0 +1,66 @@
+{
+  "q-3481": {
+    "path": "_rusu/plans/docs/site/figure-kit/player.md",
+    "header": "Step chosen before a story starts",
+    "problem": "A figure on the docs starts its story one and a half seconds after it comes into view. A reader who chooses a step in that time sees the step for a moment, and then the story starts anyway and takes the reader back to step 1. To see it, open https://docs.rusu.app/for-humans/what-a-project-holds/engine, scroll to a figure with numbered steps that has not played yet, and choose step 3 at once. In a test on this figure, step 3 showed right after the choice, and the story took over one and a half seconds after the figure came into view.",
+    "question": "Should choosing a step cancel a story that has not started yet?",
+    "options": [
+      {
+        "label": "Cancel the story",
+        "description": "The chosen step stays, and the story plays only when the reader chooses Replay. This is how it already works once a story has started."
+      },
+      {
+        "label": "Keep it as it is",
+        "description": "Every figure tells its story once, also when the reader chose a step just before."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:23:59Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-74ca": {
+    "path": "_rusu/plans/docs/site/page.md",
+    "header": "Two headings with the same link",
+    "problem": "Every heading on a docs page gets its own link, made from its text. A repeated heading gets a number behind it. A page with the headings Steps, Steps and Steps 1 gives the last two the same link, steps-1, so a link to the last one opens the one before it. It takes a heading that ends in a number and also matches a repeated one.",
+    "question": "Should the docs site give such a heading a link of its own?",
+    "options": [
+      {
+        "label": "Fix it",
+        "description": "The site counts on until the link is free, so the last heading in the example gets another link. Links to all other headings stay the same."
+      },
+      {
+        "label": "Leave it",
+        "description": "The case is rare, and whoever writes such a page renames a heading."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:23:59Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-9d95": {
+    "path": "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/conventions.md",
+    "header": "How a library template is drawn",
+    "problem": "The library is the set of templates that Rusu offers and a project can copy from. The docs draw such a template in two ways. The two figures on the Conventions page, None until it is needed and Owned by the project, draw it as a solid shape in the blue of the engine. The figure on the Library page draws it dashed, as something outside the project, and the rule for figures says that what lies outside the project is dashed. A reader of both pages sees one thing drawn in two ways.",
+    "question": "How should the figures draw a template of the library?",
+    "options": [
+      {
+        "label": "Dashed everywhere",
+        "description": "The figures on the Conventions page change to match the Library page and the rule."
+      },
+      {
+        "label": "Solid blue everywhere",
+        "description": "The figure on the Library page changes, and the rule for figures gets an exception for templates."
+      },
+      {
+        "label": "Keep both",
+        "description": "The difference stays, and the plans record it as meant."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:23:59Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  }
+}

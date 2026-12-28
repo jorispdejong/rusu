@@ -1,0 +1,51 @@
+{
+  "app.md": {
+    "apps/docs/eslint.config.mjs": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/next.config.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/package.json": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/postcss.config.mjs": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/app/(parts)/layout.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/app/globals.css": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/app/layout.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/tsconfig.json": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428"
+  },
+  "header.md": {
+    "apps/docs/src/app/globals.css": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/header.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/section-links.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/sections.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428"
+  },
+  "menu.md": {
+    "apps/docs/src/shell/menu/menu-content.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/menu/menu-entries.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/menu/menu-pages.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/menu/menu.css": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/menu/menu.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/tests/shell/menu/menu-entries.test.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428"
+  },
+  "metadata.md": {
+    "apps/docs/src/app/favicon.ico": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/app/layout.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/app/robots.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/app/sitemap.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/address-metadata.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/page-metadata.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/share-picture.jpg": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/site.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/summary.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/tests/shell/summary.test.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428"
+  },
+  "navigation.md": {
+    "apps/docs/src/navigation/navigation.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/navigation/open-section.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/navigation/page-tree.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/navigation/section-tabs.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/navigation/tab-label.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/tests/navigation/open-section.test.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/tests/navigation/tab-label.test.ts": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428"
+  },
+  "page-fade.md": {
+    "apps/docs/src/shell/page-fade.css": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428",
+    "apps/docs/src/shell/page-fade.tsx": "faeb32ca31b0eafb93915a30463404b99816e1a22515067a00351a6c05b60428"
+  }
+}
