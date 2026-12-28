@@ -63,6 +63,30 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
+  "q-5839": {
+    "path": "_rusu/plans/docs/for-humans/what-a-project-holds/user-instructions.md",
+    "header": "A tool only one user has",
+    "problem": "The plan for https://docs.rusu.app/for-humans/what-a-project-holds/user-instructions says that the page tells how a project deals with a tool that only one user has, such as a design app on their own machine. The page does not say it, in its text or in its figures. The plan has asked how to tell it ever since, without an answer.",
+    "question": "Should the page tell the reader about a tool that only one user has?",
+    "options": [
+      {
+        "label": "In the text",
+        "description": "The page gets a few sentences on it, and the figures stay as they are."
+      },
+      {
+        "label": "In a figure",
+        "description": "A figure shows the tool of one user beside the project, with the text around it."
+      },
+      {
+        "label": "Leave it out",
+        "description": "The page stays as it is, and the plans no longer promise it."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:32:24Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
   "q-74ca": {
     "path": "_rusu/plans/docs/site/page.md",
     "header": "Two headings with the same link",
