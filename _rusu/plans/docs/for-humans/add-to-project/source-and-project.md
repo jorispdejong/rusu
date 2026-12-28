@@ -2,21 +2,26 @@
 
 ## What & why
 
-The figures of [upgrade.md](upgrade.md) show the engine coming into a project from outside it, in more than one figure. Drawn apart, the pictures drift apart, and a reader no longer sees that it is the same move. This plan holds the one picture they draw. The figures of [new-project.md](new-project.md) draw no source, and take only the corner of a block and the place beside a command chip from it. What each figure does with the picture is held by its own page.
+More than one figure of [upgrade.md](upgrade.md) shows the engine coming into a project from outside it. When each figure draws this in its own way, a reader no longer sees that it is the same move. This plan holds the one picture they share. What each figure does with the picture is held by the plan of its page.
 
 ## Approach
 
-At the left, outside the project, stands the source of Rusu, a dashed place whose versions stand as blocks of the engine, each newer one on top. Under it stands the one command the agent runs at that step, as a command chip. At the right stands the project. Inside it the engine is the band of the page The engine, with the front door, the manuals and the git hook, and its version is a note on the band. Beside the band stands the record, `_rusu/rusu.toml`, with the version it names as a note. Under the project runs its history.
+The picture is drawn from `src/visual/pages/for-humans/add-to-project/source-and-project/`. The source and the engine stand in the same place in every figure that draws them.
 
-An agent walks from the chip to what the command touches, and is gone at rest. A version note that changes is struck and typed anew. A copy of the engine travels from its block in the source to the band.
+The source of Rusu is a dashed place outside the project. Its versions stand in it as blocks of the engine. From `xl` up the source stands at the left of the project, with each newer version on top. On a phone it stands above the project, with the versions side by side and the newest at the right. Under the source stands a command chip with the one command the agent runs at that step.
 
-A step note is a short line of text that pops in for one step and leaves with it. From `xl` up it stands in the empty column under the chip, and on a phone in a strip under the project. It says what the drawing alone does not, such as why a command acts as it does.
+Inside the project the engine is the same band as on the page The engine. It holds the front door, the manuals and the git hook, and a note on the band gives its version. The record, `_rusu/rusu.toml`, stands beside the band, and under it on a phone. A note on the record gives the version it names. The history of the project runs under the project.
 
-The picture also names the workspace of an upgrade, `_rusu/.upgrade/`, with its rows `old/`, `new/`, `local/` and `merged/`, which [upgrade.md](upgrade.md) draws.
+An agent walks from the chip to what the command touches, and is gone at rest. When a version changes, its note is struck and the new one is typed. A copy of the engine travels from its block in the source to the band.
+
+A step note is a short line of text that pops in for one step and leaves with it. It says what the drawing alone cannot, such as why a command acts as it does. Each figure gives it a place of its own.
+
+The picture also sets the names in the workspace of an upgrade, which [upgrade.md](upgrade.md) draws. They are the folder `_rusu/.upgrade/` and its rows `old/`, `new/`, `local/` and `merged/`. The figures of [new-project.md](new-project.md) take only two things from the picture. These are the rounding of a block's corners and the place where an agent stands beside a command chip.
 
 ## Steps
 
 - [x] Build the picture of the source beside the project.
+- [ ] Measure the patch behind a note with the text widths of the [figure kit](../../site/figure-kit/look.md), in place of one average width.
 
 ## Open threads
 
