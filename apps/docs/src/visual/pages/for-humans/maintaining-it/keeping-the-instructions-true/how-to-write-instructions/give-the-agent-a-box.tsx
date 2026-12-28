@@ -1,21 +1,18 @@
-import { useId } from 'react';
-
-import { cn } from '@rusu/ui/class-names';
-
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import type { TagSide } from '@/figure/agent/name-tag';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { PopCheck } from '@/figure/drawings/effects';
-import { type PoolSpot, Pools } from '@/figure/drawings/pool';
+import { Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import { SoftShadow } from '@/figure/look/depth';
 import { FigureText } from '@/figure/look/figure-text';
-import { APPEAR, DRAW, FADE, at, drawable } from '@/figure/look/motion';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
+
+import { PathPoint, StrayLine, ThePath, Walls } from './box-and-path';
+import { type Layout, TALL, WIDE } from './give-the-agent-a-box-scene';
 
 const LABEL =
   'Give the agent a box, not a path. A path is the exact steps to take, drawn as three points joined by straight lines. Agent a7f2 walks it perfectly and lands on the third point, which gets a check. Agent 3c9e walks the same path, but is slightly off at the second point. It turns one way and then another, and does not know where to go. Then a box is drawn around the path, whose walls are the rules, and the path fades. 3c9e walks its own way inside the walls and ends at a new point, which gets a check.';
@@ -37,29 +34,7 @@ const LOST_STOPS = [ABSENT, LOST_STOP, LOST_STOP, ABSENT];
 
 const BOXED_STOPS = [ABSENT, ABSENT, ABSENT, 2];
 
-const WALL_BAND = 16;
-
-const POINT_RADIUS = 13;
-
 const CHECK_SHIFT = { x: 32, y: -30 };
-
-type Box = { x: number; y: number; width: number; height: number; corner: number };
-
-type Three = [Point, Point, Point];
-
-type Layout = {
-  width: number;
-  height: number;
-  points: Three;
-  stray: Three;
-  search: Point[];
-  box: Box;
-  pathLabel: Point;
-  boxLabel: Point;
-  doubt: Point;
-  lostNote: Point;
-  pools: PoolSpot[];
-};
 
 const midpoint = (from: Point, to: Point): Point => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 });
 
@@ -72,109 +47,6 @@ const straightRoute = (points: [Point, ...Point[]], tag: TagSide = 'left'): Rout
     legs: points.map((to, index) => ({ to, via: midpoint(points[index - 1] ?? from, to), tag })),
   };
 };
-
-const lineThrough = (points: Three): string =>
-  `M ${points[0].x} ${points[0].y} L ${points[1].x} ${points[1].y} L ${points[2].x} ${points[2].y}`;
-
-interface WallsProps {
-  box: Box;
-}
-
-const Walls = ({ box }: WallsProps) => {
-  const shadowId = useId();
-  const floorId = useId();
-  const frame = { x: box.x, y: box.y, width: box.width, height: box.height, rx: box.corner };
-
-  return (
-    <Part steps={[3]}>
-      <defs>
-        <SoftShadow id={shadowId} lift={18} blur={22} />
-        <linearGradient id={floorId} x1='0' y1='0' x2='1' y2='1'>
-          <stop offset='0' stopColor='var(--color-surface)' stopOpacity='0.85' />
-          <stop offset='1' stopColor='var(--color-surface)' stopOpacity='0.4' />
-        </linearGradient>
-      </defs>
-      <rect {...frame} fill={`url(#${floorId})`} filter={`url(#${shadowId})`} className={FADE} style={at(100)} />
-      <rect
-        {...frame}
-        fill='none'
-        strokeWidth={WALL_BAND}
-        className={cn('stroke-ink/8 dark:stroke-ink/12', FADE)}
-        style={at(200)}
-      />
-      <rect
-        {...frame}
-        {...drawable}
-        fill='none'
-        strokeWidth='3'
-        className={cn('stroke-ink/55 duration-[1800ms]', DRAW)}
-        style={at(200)}
-      />
-    </Part>
-  );
-};
-
-interface PathPointProps {
-  at: Point;
-  delay: number;
-}
-
-const PathPoint = ({ at: point, delay }: PathPointProps) => {
-  const shadowId = useId();
-
-  return (
-    <g className={APPEAR} style={at(delay)}>
-      <defs>
-        <SoftShadow id={shadowId} lift={6} blur={7} />
-      </defs>
-      <circle
-        cx={point.x}
-        cy={point.y}
-        r={POINT_RADIUS}
-        strokeWidth='3'
-        filter={`url(#${shadowId})`}
-        className='fill-surface stroke-ink/55'
-      />
-    </g>
-  );
-};
-
-interface ThePathProps {
-  points: Three;
-}
-
-const ThePath = ({ points }: ThePathProps) => (
-  <Part steps={[1]}>
-    <path
-      d={lineThrough(points)}
-      {...drawable}
-      fill='none'
-      strokeWidth='3'
-      strokeLinejoin='round'
-      className={cn('stroke-ink/40', DRAW)}
-      style={at(100)}
-    />
-    {points.map((point, index) => (
-      <PathPoint key={index} at={point} delay={200 + index * 200} />
-    ))}
-  </Part>
-);
-
-interface StrayLineProps {
-  from: Point;
-  to: Point;
-}
-
-const StrayLine = ({ from, to }: StrayLineProps) => (
-  <path
-    d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
-    fill='none'
-    strokeWidth='2.5'
-    strokeDasharray='2 7'
-    strokeLinecap='round'
-    className={cn('stroke-coral/60', FADE)}
-  />
-);
 
 interface LabelProps {
   at: Point;
@@ -208,66 +80,6 @@ const Doubt = ({ at: place }: DoubtProps) => (
     </text>
   </g>
 );
-
-const WIDE: Layout = {
-  width: 940,
-  height: 420,
-  points: [
-    { x: 190, y: 290 },
-    { x: 450, y: 130 },
-    { x: 730, y: 230 },
-  ],
-  stray: [
-    { x: 190, y: 290 },
-    { x: 478, y: 162 },
-    { x: 650, y: 334 },
-  ],
-  search: [
-    { x: 548, y: 206 },
-    { x: 428, y: 218 },
-    { x: 526, y: 238 },
-    { x: 452, y: 186 },
-  ],
-  box: { x: 40, y: 30, width: 860, height: 360, corner: 36 },
-  pathLabel: { x: 190, y: 160 },
-  boxLabel: { x: 72, y: 74 },
-  doubt: { x: 496, y: 118 },
-  lostNote: { x: 478, y: 276 },
-  pools: [
-    { at: { x: 470, y: 210 }, r: 300, colour: 'mint', strength: 1 },
-    { at: { x: 190, y: 300 }, r: 220, colour: 'cyan', strength: 0.45 },
-  ],
-};
-
-const TALL: Layout = {
-  width: 360,
-  height: 540,
-  points: [
-    { x: 80, y: 410 },
-    { x: 170, y: 190 },
-    { x: 270, y: 320 },
-  ],
-  stray: [
-    { x: 80, y: 410 },
-    { x: 174, y: 234 },
-    { x: 200, y: 466 },
-  ],
-  search: [
-    { x: 216, y: 296 },
-    { x: 148, y: 300 },
-    { x: 200, y: 322 },
-    { x: 160, y: 268 },
-  ],
-  box: { x: 16, y: 24, width: 328, height: 496, corner: 32 },
-  pathLabel: { x: 44, y: 134 },
-  boxLabel: { x: 44, y: 66 },
-  doubt: { x: 208, y: 180 },
-  lostNote: { x: 180, y: 374 },
-  pools: [
-    { at: { x: 180, y: 280 }, r: 280, colour: 'mint', strength: 1 },
-    { at: { x: 90, y: 420 }, r: 170, colour: 'cyan', strength: 0.45 },
-  ],
-};
 
 const drawingOf = (layout: Layout) => {
   const goal = layout.points[2];
