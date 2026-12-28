@@ -6,9 +6,7 @@ import { FigureText } from '@/figure/look/figure-text';
 import { DRAW, at, drawable } from '@/figure/look/motion';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { type Row, routeThrough } from '@/visual/pages/ideas/orchestration/parts';
-
-export const WRITER = 'd07b';
+import { ASSISTANT, type Row, routeThrough } from '@/visual/pages/ideas/orchestration/parts';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const PROJECTS = ['shop/', 'move-abroad/'];
@@ -156,7 +154,7 @@ export const DayGrid = ({ layout, entries, checks, asleep, stepStops }: DayGridP
       );
     })}
     <Actor
-      id={WRITER}
+      id={ASSISTANT}
       route={routeThrough(
         layout.enters,
         DAYS.map((_, day) => layout.agentAt(day)),

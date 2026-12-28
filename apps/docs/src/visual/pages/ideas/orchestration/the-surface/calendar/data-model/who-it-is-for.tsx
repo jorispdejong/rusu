@@ -7,9 +7,8 @@ import type { Owner } from '@/figure/look/owner';
 import type { Box } from '@/figure/look/point';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
 import { AgentCard } from '@/visual/pages/ideas/orchestration/the-surface/calendar/agent-card';
-import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
-
-import { Card } from './card';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
 
 const LABEL =
   'Who it is for. An entry is for an agent, unless only you can do it. Check the orders is for an agent, and an agent does it. Cancel the gym is for an agent too. It cannot, because the gym wants a signature, so it puts that in Actions. Renew the passport is for you, so no agent tries it first. It goes straight to Actions.';

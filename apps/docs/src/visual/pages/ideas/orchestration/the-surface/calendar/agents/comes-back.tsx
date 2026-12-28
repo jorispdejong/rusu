@@ -6,19 +6,19 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
+import { routeThrough } from '@/visual/pages/ideas/orchestration/parts';
 import { Dot, DotLabel, Lane, OpenDot } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane';
 import {
   type LanePlace,
-  TALL_WIDTH,
-  WIDE_WIDTH,
   spotOn,
   tallLane,
   wideLane,
 } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 import { NowLine } from '@/visual/pages/ideas/orchestration/the-surface/calendar/now-line';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
 
-import { onCard, walkThrough } from './talk';
+import { onCard } from './talk';
 
 const LABEL =
   'An agent comes back later. In the project move-abroad an agent asked the landlord something and has no answer yet. It plans a reminder for Friday. On Friday there is no answer, so the agent plans the next reminder, on Monday. On Monday there is an answer. The agent writes it in the project and plans nothing more. Each time it can be another agent, because the project says what it is about.';
@@ -49,7 +49,7 @@ const drawingOf = ({ width, project, lane, pools }: Layout) => {
   const { track } = lane;
   const [friday, monday] = [FRIDAY, MONDAY].map(share => spotOn(track, share));
   const [atProject, atLane] = [onCard(project), onCard(lane.card)];
-  const row = { x: project.x + 18, y: project.y + ROW_DROP };
+  const row = { x: project.x + CARD_INSET, y: project.y + ROW_DROP };
   if (!friday || !monday) return null;
 
   return (
@@ -101,7 +101,7 @@ const drawingOf = ({ width, project, lane, pools }: Layout) => {
       />
       <Actor
         id={AGENT}
-        route={walkThrough({ x: width + 50, y: atProject.y }, [atProject, atLane, atLane, atProject])}
+        route={routeThrough({ x: width + 50, y: atProject.y }, [atProject, atLane, atLane, atProject])}
         stepStops={[0, 1, 2, 3]}
         names={[AGENT]}
         delay={0}

@@ -13,7 +13,7 @@ import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 
-import { ASSISTANT, type Row, USER_LABEL, childRow, routeThrough, rowIn, straight, workSpot } from './parts';
+import { ASSISTANT, FIRST_ROW, type Row, USER_LABEL, childRow, routeThrough, rowIn, straight, workSpot } from './parts';
 import { PressButton } from './press-button';
 
 const LABEL =
@@ -35,7 +35,6 @@ const SET_UP_STEP = 3;
 const MOVE_STEP = 4;
 const LISTED_STEP = 5;
 
-const FIRST_ROW = 54;
 const IDEA_FILE = 'booking-app.md';
 const BUTTON_WIDTH = 164;
 

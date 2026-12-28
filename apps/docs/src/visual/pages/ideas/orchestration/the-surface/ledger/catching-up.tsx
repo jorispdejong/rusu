@@ -1,7 +1,8 @@
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
+import { ASSISTANT } from '@/visual/pages/ideas/orchestration/parts';
 
-import { type Check, type DayEntry, DayGrid, type GridLayout, TALL_GRID, WIDE_GRID, WRITER } from './day-grid';
+import { type Check, type DayEntry, DayGrid, type GridLayout, TALL_GRID, WIDE_GRID } from './day-grid';
 
 const LABEL =
   'Catching up. The ledger was checked until the end of Monday. Then the machine sleeps from Tuesday to Thursday, and nothing is checked. On Friday it wakes. The agent does not write one entry for all of those days. It starts where the ledger was checked until and takes one day at a time: something in the shop on Tuesday, nothing on Wednesday, something in the shop on Thursday. Then Friday follows as always.';
@@ -9,12 +10,12 @@ const LABEL =
 const SUMMARY = 'after a sleep, the ledger goes on from where it was checked, one day at a time';
 
 const STEPS: FigureStep[] = [
-  { text: 'the ledger is checked until the end of Monday', agent: WRITER },
+  { text: 'the ledger is checked until the end of Monday', agent: ASSISTANT },
   { text: 'the machine sleeps for three days' },
-  { text: 'starts at Tuesday once the machine is awake', agent: WRITER },
-  { text: 'finds nothing on Wednesday, and leaves a gap', agent: WRITER },
-  { text: 'takes Thursday on its own too', agent: WRITER },
-  { text: 'is up to date again', agent: WRITER },
+  { text: 'starts at Tuesday once the machine is awake', agent: ASSISTANT },
+  { text: 'finds nothing on Wednesday, and leaves a gap', agent: ASSISTANT },
+  { text: 'takes Thursday on its own too', agent: ASSISTANT },
+  { text: 'is up to date again', agent: ASSISTANT },
 ];
 
 const ENTRIES: DayEntry[] = [

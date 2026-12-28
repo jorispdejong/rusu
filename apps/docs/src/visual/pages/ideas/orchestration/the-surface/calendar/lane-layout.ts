@@ -1,4 +1,5 @@
 import type { Box, Point } from '@/figure/look/point';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
 
 export type Track = { x: number; y: number; width: number };
 
@@ -9,9 +10,7 @@ export type Span = { from: number; to: number };
 const LANE_GAP = 10;
 const EDGE = 16;
 
-export const WIDE_WIDTH = 940;
-export const TALL_WIDTH = 360;
-export const WIDE_LANE = 68;
+const WIDE_LANE = 68;
 export const TALL_LANE = 120;
 
 export const wideLane = (index: number, height = WIDE_LANE, top = EDGE): LanePlace => {

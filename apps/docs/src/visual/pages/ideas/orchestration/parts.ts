@@ -7,6 +7,7 @@ export type Row = { x: number; y: number; width: number };
 export const USER_LABEL = 'user';
 export const ASSISTANT = 'd07b';
 
+export const FIRST_ROW = 54;
 export const ROW_STEP = 46;
 
 const ROW_INSET = 16;

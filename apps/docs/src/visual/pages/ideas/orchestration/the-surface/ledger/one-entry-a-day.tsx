@@ -1,8 +1,9 @@
 import { ABSENT } from '@/figure/agent/route';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
+import { ASSISTANT } from '@/visual/pages/ideas/orchestration/parts';
 
-import { type Check, type DayEntry, DayGrid, type GridLayout, TALL_GRID, WIDE_GRID, WRITER } from './day-grid';
+import { type Check, type DayEntry, DayGrid, type GridLayout, TALL_GRID, WIDE_GRID } from './day-grid';
 
 const LABEL =
   'One entry for each day. Two projects, shop and move-abroad, stand against the days from Monday to Friday. An agent goes over one day after the other. On Monday and Tuesday something happened in both, so both get an entry. On Wednesday and Thursday nothing happened in move-abroad, so it gets no entry and shows a gap. On Friday both have an entry again. After each day a line marks until when the ledger was checked.';
@@ -11,11 +12,11 @@ const SUMMARY = 'one entry for each day on which something happened, and a gap f
 
 const STEPS: FigureStep[] = [
   { text: 'two projects, and the days that pass' },
-  { text: 'writes down what happened on Monday', agent: WRITER },
-  { text: 'goes on to Tuesday', agent: WRITER },
-  { text: 'finds nothing in move-abroad on Wednesday, and leaves a gap', agent: WRITER },
-  { text: 'finds nothing there on Thursday either', agent: WRITER },
-  { text: 'finds something in both on Friday', agent: WRITER },
+  { text: 'writes down what happened on Monday', agent: ASSISTANT },
+  { text: 'goes on to Tuesday', agent: ASSISTANT },
+  { text: 'finds nothing in move-abroad on Wednesday, and leaves a gap', agent: ASSISTANT },
+  { text: 'finds nothing there on Thursday either', agent: ASSISTANT },
+  { text: 'finds something in both on Friday', agent: ASSISTANT },
 ];
 
 const ENTRIES: DayEntry[] = [

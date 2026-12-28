@@ -1,7 +1,6 @@
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
-
-import { CARD_INSET } from './card';
+import { CARD_INSET } from '@/visual/pages/ideas/orchestration/the-surface/card';
 
 export type Field = { name: string; value: string; isEmpty?: boolean };
 

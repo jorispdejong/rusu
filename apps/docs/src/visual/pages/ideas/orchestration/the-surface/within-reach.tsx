@@ -11,6 +11,7 @@ import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import {
   ASSISTANT,
+  FIRST_ROW,
   childRow,
   routeThrough,
   rowIn,
@@ -38,7 +39,6 @@ const NETWORK_STEP = 3;
 const OPEN_STEP = 4;
 const OUTSIDE_STEP = 5;
 
-const FIRST_ROW = 54;
 const WALL_REACH = 62;
 
 type Layout = {

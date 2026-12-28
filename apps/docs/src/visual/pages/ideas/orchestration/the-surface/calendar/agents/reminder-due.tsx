@@ -1,4 +1,5 @@
 import { Actor } from '@/figure/agent/actor';
+import { ABSENT } from '@/figure/agent/route';
 import { Ping, PopCheck } from '@/figure/drawings/effects';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
@@ -6,19 +7,20 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
+import { routeThrough, stopsFrom } from '@/visual/pages/ideas/orchestration/parts';
+import { Bubble, bubbleSize } from '@/visual/pages/ideas/orchestration/the-surface/bubble';
 import { Dot, DotLabel, Dots, Lane, OpenDot } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane';
 import {
   type LanePlace,
-  TALL_WIDTH,
-  WIDE_WIDTH,
   spotOn,
   tallLane,
   wideLane,
 } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 import { NowLine } from '@/visual/pages/ideas/orchestration/the-surface/calendar/now-line';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
 
-import { Bubble, bubbleSize, onCard, walkThrough } from './talk';
+import { onCard } from './talk';
 
 const LABEL =
   'A reminder is due. A backup is planned for every night. On Monday it is due, so an agent makes it and then marks Monday as done. On Tuesday the agent stops halfway, so Tuesday is never marked and is still due. Another agent tries it and finds that the disk is full. It puts that in Questions, so Tuesday is no longer due.';
@@ -81,17 +83,17 @@ const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
       </Lane>
       <Card box={work} name='Your photos' note='what the agent works on' steps={[WORK_STEP]}>
         <Part steps={[WORK_STEP, DONE_STEP]} until={STOP_STEP}>
-          <FigureText x={work.x + 18} y={work.y + 86} delay={500}>
+          <FigureText x={work.x + CARD_INSET} y={work.y + 86} delay={500}>
             Copied, and checked
           </FigureText>
         </Part>
         <Part steps={[STOP_STEP]} until={ASK_STEP}>
-          <FigureText x={work.x + 18} y={work.y + 86} delay={300}>
+          <FigureText x={work.x + CARD_INSET} y={work.y + 86} delay={300}>
             Copied half of them
           </FigureText>
         </Part>
         <Part steps={[ASK_STEP]}>
-          <FigureText x={work.x + 18} y={work.y + 86} delay={300}>
+          <FigureText x={work.x + CARD_INSET} y={work.y + 86} delay={300}>
             The disk is full
           </FigureText>
         </Part>
@@ -109,7 +111,7 @@ const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
       </Part>
       <Card box={surface} name='Questions' steps={[ASK_STEP]}>
         <Bubble
-          box={{ x: surface.x + 18, y: surface.y + 44, ...bubbleSize(QUESTION) }}
+          box={{ x: surface.x + CARD_INSET, y: surface.y + 44, ...bubbleSize(QUESTION) }}
           by='agent'
           lines={QUESTION}
           delay={500}
@@ -124,15 +126,15 @@ const drawingOf = ({ width, lane, work, surface, pools }: Layout) => {
       />
       <Actor
         id={AGENT}
-        route={walkThrough({ x: width + 50, y: atWork.y }, [atWork, atLane, atWork])}
-        stepStops={[-1, 0, 1, 2, -1]}
+        route={routeThrough({ x: width + 50, y: atWork.y }, [atWork, atLane, atWork])}
+        stepStops={[ABSENT, 0, 1, 2, ABSENT]}
         names={[AGENT]}
         delay={0}
       />
       <Actor
         id={SECOND_AGENT}
-        route={walkThrough({ x: width + 50, y: atSurface.y }, [atSurface])}
-        stepStops={[-1, -1, -1, -1, 0]}
+        route={routeThrough({ x: width + 50, y: atSurface.y }, [atSurface])}
+        stepStops={stopsFrom(STEPS.length, ASK_STEP)}
         names={[SECOND_AGENT]}
         delay={0}
       />

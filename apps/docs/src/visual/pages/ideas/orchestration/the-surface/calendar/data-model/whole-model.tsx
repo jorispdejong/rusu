@@ -1,7 +1,6 @@
 import type { FigureStep } from '@/figure/frame/step-rail';
-
-import type { Field } from './fields';
-import { StoredModel } from './stored-model';
+import type { Field } from '@/visual/pages/ideas/orchestration/the-surface/fields';
+import { StoredModel } from '@/visual/pages/ideas/orchestration/the-surface/stored-model';
 
 const LABEL =
   'The whole model. Two tables. An entry says what it is, whether it is for an agent or only for you, when it starts and ends, whether it takes the whole day, in which time zone, how it repeats and what it is about. One time of an entry is written down when something happened with it: which entry, which time, the new start and end when it is moved, and whether it is cancelled or done. From those two the calendar answers four questions: what is due and for whom, when you are busy, what is coming up, and what happened.';

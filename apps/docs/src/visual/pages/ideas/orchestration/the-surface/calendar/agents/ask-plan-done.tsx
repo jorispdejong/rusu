@@ -2,13 +2,9 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box } from '@/figure/look/point';
-import { Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
-import {
-  type Field,
-  Fields,
-  fieldsHigh,
-} from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/fields';
-import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
+import { type Field, Fields, fieldsHigh } from '@/visual/pages/ideas/orchestration/the-surface/fields';
 
 const LABEL =
   'Ask, plan, done. An agent can ask, plan and say that work is done, and nothing else. Ask reads what is due, what stands between two dates, or everything of one project. Plan puts in a reminder or an event, moves or cancels one time, changes an entry from a day on, or ends it, and answers with the next three dates. Done marks what an agent did by itself. What it passes on to you needs no mark.';

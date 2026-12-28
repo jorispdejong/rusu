@@ -12,7 +12,16 @@ import { FigureText } from '@/figure/look/figure-text';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
-import { type Row, USER_LABEL, routeInto, rowIn, stopsFrom, straight } from '@/visual/pages/ideas/orchestration/parts';
+import {
+  ASSISTANT,
+  FIRST_ROW,
+  type Row,
+  USER_LABEL,
+  routeInto,
+  rowIn,
+  stopsFrom,
+  straight,
+} from '@/visual/pages/ideas/orchestration/parts';
 
 const LABEL =
   'From every project. Agents work in shop, in move-abroad and on the one-offs. Each has a question for the user, and all of them come together in one list called questions. The shop asks: keep the old orders? That one brings answers. Move-abroad asks for the budget, and the user writes it. The one-offs ask whether the holiday plan is good, and bring the plan. The user answers yes to the shop. The question leaves the list, and an agent brings the answer into the shop, where the old orders are kept. The other two still wait.';
@@ -33,7 +42,6 @@ const KIND_STEP = 3;
 const ANSWER_STEP = 4;
 const SETTLED_STEP = 5;
 
-const FIRST_ROW = 54;
 const ITEM_STEP = 84;
 const KIND_DROP = 60;
 const CHOICE_DROP = 45;
@@ -44,7 +52,7 @@ type Source = { name: string; agent: string; item: string; kind: string; outcome
 const SOURCES: Source[] = [
   { name: 'shop/', agent: 'a7f2', item: 'keep the old orders?', kind: 'yes or no', outcome: 'old orders kept' },
   { name: 'move-abroad/', agent: '3c9e', item: 'what is your budget?', kind: 'you write' },
-  { name: 'one-offs/', agent: 'd07b', item: 'holiday plan good?', kind: 'a plan to look at' },
+  { name: 'one-offs/', agent: ASSISTANT, item: 'holiday plan good?', kind: 'a plan to look at' },
 ];
 
 type Layout = {

@@ -5,26 +5,25 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { Part } from '@/figure/player/part';
+import { ASSISTANT, routeThrough } from '@/visual/pages/ideas/orchestration/parts';
 import { Arc, Dot, DotLabel, Lane } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane';
 import { spotOn } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 import { NowLine } from '@/visual/pages/ideas/orchestration/the-surface/calendar/now-line';
 
-import { Conversation, type Saying, type Talk, besideSaying, onCard, talksOf, walkThrough } from './talk';
+import { Conversation, type Saying, type Talk, besideSaying, onCard, talksOf } from './talk';
 
 const LABEL =
   'You say something. The user had a haircut today and wants one every 6 weeks. The agent plans one reminder, 6 weeks from now, and the calendar answers that this is 12 April. The agent reads it back. The user hears that it is too soon and says every 8 weeks. The agent moves the reminder to 26 April and reads that back too. The next reminder comes after the user pressed Done.';
 
 const SUMMARY = 'the agent plans it, and reads back the date that comes out';
 
-const AGENT = 'd07b';
-
 const STEPS: FigureStep[] = [
   { text: 'the user wants a haircut every 6 weeks' },
-  { text: 'plans a reminder, 6 weeks from now', agent: AGENT },
-  { text: 'reads back the date that comes out', agent: AGENT },
+  { text: 'plans a reminder, 6 weeks from now', agent: ASSISTANT },
+  { text: 'reads back the date that comes out', agent: ASSISTANT },
   { text: 'the user meant every 8 weeks' },
-  { text: 'moves the reminder, and the date follows', agent: AGENT },
-  { text: 'reads it back again', agent: AGENT },
+  { text: 'moves the reminder, and the date follows', agent: ASSISTANT },
+  { text: 'reads it back again', agent: ASSISTANT },
 ];
 
 const RULE_STEP = 2;
@@ -79,10 +78,10 @@ const drawingOf = (talk: Talk, pools: PoolSpot[]) => {
         reached={[{ track, shares: [DONE, LATER] }]}
       />
       <Actor
-        id={AGENT}
-        route={walkThrough({ x: talk.width + 50, y: start.y }, [start, onLane, first, onLane, last])}
+        id={ASSISTANT}
+        route={routeThrough({ x: talk.width + 50, y: start.y }, [start, onLane, first, onLane, last])}
         stepStops={[0, 1, 2, 2, 3, 4]}
-        names={[AGENT]}
+        names={[ASSISTANT]}
         delay={0}
       />
     </>

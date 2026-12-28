@@ -13,6 +13,7 @@ import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import {
+  FIRST_ROW,
   type Row,
   USER_LABEL,
   routeThrough,
@@ -38,7 +39,6 @@ const QUEUE_STEP = 2;
 const WORK_STEP = 3;
 const BACK_STEP = 4;
 
-const FIRST_ROW = 54;
 const QUEUE_ROW = 104;
 const NOTE_DROP = 60;
 const NOTE_INSET = 30;

@@ -16,8 +16,8 @@ import {
   straight,
 } from '@/visual/pages/ideas/orchestration/parts';
 import { PressButton } from '@/visual/pages/ideas/orchestration/press-button';
-import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
-import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
 import { PRESS_HIGH, Presses } from '@/visual/pages/ideas/orchestration/the-surface/item-cards';
 
 const LABEL =

@@ -1,5 +1,6 @@
 import { Travel } from '@/figure/acts/travel';
 import { Actor } from '@/figure/agent/actor';
+import { ABSENT } from '@/figure/agent/route';
 import { Choice } from '@/figure/drawings/choice';
 import { type Bend, Flow } from '@/figure/drawings/flow';
 import { FolderRow } from '@/figure/drawings/folder-row';
@@ -15,6 +16,7 @@ import { StepGate } from '@/figure/player/step-gate';
 
 import {
   ASSISTANT,
+  FIRST_ROW,
   type Row,
   USER_LABEL,
   agentSpot,
@@ -49,7 +51,6 @@ const QUESTION_STEP = 3;
 const ANSWER_STEP = 4;
 const SETTLED_STEP = 5;
 
-const FIRST_ROW = 54;
 const QUESTION = 'keep the old orders?';
 const ANSWER = 'old orders kept';
 
@@ -168,7 +169,7 @@ const drawingOf = (layout: Layout) => {
       <Actor
         id={WORKER}
         route={routeThrough(agentSpot(orchestration), [agentSpot(shop), workSpot(outcome)])}
-        stepStops={[-1, 0, 0, 0, 1]}
+        stepStops={[ABSENT, 0, 0, 0, 1]}
         rest='stay'
         restStop={1}
         names={[WORKER]}

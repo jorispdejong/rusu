@@ -1,6 +1,6 @@
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Field } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/fields';
-import { StoredModel } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/stored-model';
+import type { Field } from '@/visual/pages/ideas/orchestration/the-surface/fields';
+import { StoredModel } from '@/visual/pages/ideas/orchestration/the-surface/stored-model';
 
 const LABEL =
   'One conversation, three lists. Two tables. The first holds one conversation: what it is about, which project it belongs to, which entry of the calendar it came from if there is one, its deadline if it has one, and when it ended. The second holds one turn of it: which conversation, whether an agent or you spoke, when, whether it asks you to do something or to answer something, what was said, which answers there are to choose from, its background, which is empty until you ask for it, the files it points to, which is usually one plan, what is attached, and which agent picked it up. The last turn says in which list it stands. When an agent asks you to do something, it stands in Actions. When an agent asks you something, it stands in Questions. When you spoke last, it stands in Queue.';

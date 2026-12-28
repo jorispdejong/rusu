@@ -1,4 +1,4 @@
-export type EntryKind = 'user' | 'agent' | 'everyone' | 'none';
+type EntryKind = 'user' | 'agent' | 'everyone' | 'none';
 
 export type Entry = { kind: EntryKind; name: string; note: string };
 

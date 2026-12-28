@@ -15,6 +15,7 @@ import { StepGate } from '@/figure/player/step-gate';
 
 import {
   ASSISTANT,
+  FIRST_ROW,
   type Row,
   USER_LABEL,
   childRow,
@@ -25,7 +26,7 @@ import {
   stopsFrom,
   workSpot,
 } from './parts';
-import { FIRST_ROW, type Layout, type Spot, TALL, WIDE } from './what-needs-you-layout';
+import { type Layout, type Spot, TALL, WIDE } from './what-needs-you-layout';
 
 const LABEL =
   'Only what needs you reaches you. Two projects, shop and move-abroad, stand beside the one-offs of orchestration. Each has to-dos. An agent can fix the export in shop, compare areas in move-abroad and look for a holiday in the one-offs. Only the user can sign the contract in shop, book an advisor in move-abroad and renew the passport. The surface appears on top. The three to-dos that only the user can do rise to it, and those of the agents stay where they are. The user books the advisor and says when the appointment is: Tuesday 10:00. That goes into move-abroad, where the to-do is done, and the to-do leaves the surface.';

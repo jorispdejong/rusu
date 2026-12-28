@@ -12,6 +12,7 @@ import { Part } from '@/figure/player/part';
 
 import {
   ASSISTANT,
+  FIRST_ROW,
   ROW_STEP,
   type Row,
   USER_LABEL,
@@ -42,8 +43,6 @@ const ASSISTANT_STEP = 2;
 const AGENTS_STEP = 3;
 const ASK_STEP = 4;
 const REMIND_STEP = 5;
-
-const FIRST_ROW = 54;
 
 type Thing = { name: string; parts: string[]; agent?: string; isNew?: boolean };
 

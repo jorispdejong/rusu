@@ -6,13 +6,12 @@ import { Dot, DotLabel, Lane, OpenDot } from '@/visual/pages/ideas/orchestration
 import {
   type LanePlace,
   TALL_LANE,
-  TALL_WIDTH,
-  WIDE_WIDTH,
   lanesHeight,
   spotOn,
   tallLane,
   wideLane,
 } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
 
 const LABEL =
   'A change from a day on. The rent is paid every month on the 1st. From June it is due on the 5th. The entry on the 1st ends in May, so March, April and May stay as they were. A new entry starts on 5 June, and gives June, July and August.';

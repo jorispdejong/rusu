@@ -9,7 +9,7 @@ import { type Track, along, atRestOnly } from './lane-layout';
 const ROUND_MS = 9000;
 const LABEL_RISE = 10;
 
-export type Reached = { track: Track; shares: number[] };
+type Reached = { track: Track; shares: number[] };
 
 interface NowLineProps {
   track: Track;

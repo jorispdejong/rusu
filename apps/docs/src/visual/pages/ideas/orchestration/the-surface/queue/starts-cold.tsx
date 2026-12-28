@@ -9,6 +9,7 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import {
+  FIRST_ROW,
   agentSpot,
   childRow,
   routeThrough,
@@ -17,7 +18,7 @@ import {
   straight,
   workSpot,
 } from '@/visual/pages/ideas/orchestration/parts';
-import { Bubble, bubbleSize } from '@/visual/pages/ideas/orchestration/the-surface/calendar/agents/talk';
+import { Bubble, bubbleSize } from '@/visual/pages/ideas/orchestration/the-surface/bubble';
 
 const LABEL =
   'An agent starts cold. In the queue stands: move in on 1 June? With it stand the whole conversation, a file and an attachment. The agent asked: move in on 1 June? You said: yes, but after 14:00. The file is the plan find-a-home.md in move-abroad, and the attachment is a screenshot of the email from the landlord. A new agent picks it up and knows nothing. It reads what was said and opens the plan and the email. Then it goes to move-abroad and reads its Rusu first, as any agent there does. It goes on where the other agent stopped, and writes into the plan: move in on 1 June, 14:00.';
@@ -38,7 +39,6 @@ const ITEM_STEP = 1;
 const PROJECT_STEP = 4;
 const SETTLED_STEP = 5;
 
-const FIRST_ROW = 54;
 const ASKED_DROP = 108;
 const ANSWERED_DROP = 156;
 const CARRIED_DROP = 212;

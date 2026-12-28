@@ -7,10 +7,10 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
-import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
-
-import { Bubble, type Speaker, bubbleSize } from './talk';
+import { straight } from '@/visual/pages/ideas/orchestration/parts';
+import { Bubble, type Speaker, bubbleSize } from '@/visual/pages/ideas/orchestration/the-surface/bubble';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
 
 const LABEL =
   'Whose idea was it. What you say is done right away and read back. An idea of an agent about your time becomes a question for you. An agent plans its own work by itself.';
@@ -66,14 +66,7 @@ const CaseRow = ({ entry, places, step }: CaseRowProps) => {
       <Card box={box} name={entry.name} steps={[step]}>
         <Bubble box={{ ...bubble, ...bubbleSize(lines) }} by={entry.by} lines={lines} delay={300} />
       </Card>
-      <Flow
-        from={from}
-        to={to}
-        via={{ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }}
-        owner={entry.by}
-        delay={700}
-        steps={[step]}
-      />
+      <Flow {...straight(from, to)} owner={entry.by} delay={700} steps={[step]} />
       <Part steps={[step]}>
         {entry.isAsked ? <Choice {...choice} delay={1300} /> : <PopCheck {...mark} delay={1300} />}
         <FigureText {...outcome} delay={1400}>

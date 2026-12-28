@@ -1,5 +1,5 @@
-import { Breakdown } from './breakdown';
-import { type Example, forAgent, forYou } from './example';
+import { Breakdown } from '@/visual/pages/ideas/orchestration/the-surface/breakdown';
+import { type Example, forAgent, forYou } from '@/visual/pages/ideas/orchestration/the-surface/example';
 
 const EXAMPLES: Example[] = [
   {

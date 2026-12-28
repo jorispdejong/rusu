@@ -8,15 +8,13 @@ import { Part } from '@/figure/player/part';
 import { Dot, DotLabel, Lane, OpenDot } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane';
 import {
   type LanePlace,
-  TALL_WIDTH,
-  WIDE_WIDTH,
   spotOn,
   tallLane,
   wideLane,
 } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 import { DAYS, type Day, shareOf } from '@/visual/pages/ideas/orchestration/the-surface/calendar/week';
-
-import { Card } from './card';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
 
 const LABEL =
   'One time of it. The orders are checked every day at 8:00, and that is one entry. Monday and Tuesday are done. Wednesday is moved to 12:00, and Thursday is cancelled. Only those four days are written down. Friday, Saturday and Sunday follow from the entry, so nothing is written for them.';

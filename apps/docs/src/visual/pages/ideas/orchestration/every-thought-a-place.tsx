@@ -10,7 +10,18 @@ import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 
-import { ASSISTANT, type Row, USER_LABEL, agentSpot, childRow, routeThrough, rowBelow, rowIn, workSpot } from './parts';
+import {
+  ASSISTANT,
+  FIRST_ROW,
+  type Row,
+  USER_LABEL,
+  agentSpot,
+  childRow,
+  routeThrough,
+  rowBelow,
+  rowIn,
+  workSpot,
+} from './parts';
 
 const LABEL =
   'Every thought finds its place. Shop and move-abroad stand beside orchestration, which holds one-offs. The user throws in three thoughts: switch databases, renew my passport, and an idea for a booking app. Orchestration takes them one by one. The question about databases belongs to shop and becomes a plan there. The passport belongs to no project and becomes a one-off that is decided. The booking app is only an idea, so it becomes a one-off that is undecided.';
@@ -30,8 +41,6 @@ const THOUGHTS_STEP = 2;
 const FIRST_SORTED_STEP = 3;
 
 const THOUGHTS = ['switch databases?', 'renew my passport', 'an idea for a booking app'];
-
-const FIRST_ROW = 54;
 
 type Layout = {
   width: number;

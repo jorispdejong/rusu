@@ -2,9 +2,7 @@ import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 
-import { type Row, rowBelow, rowIn, straight } from './parts';
-
-export const FIRST_ROW = 54;
+import { FIRST_ROW, type Row, rowBelow, rowIn, straight } from './parts';
 
 export type Spot = { box: Box; onSurface: Row; outcome: Row; rises: Bend };
 

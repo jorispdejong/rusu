@@ -1,17 +1,15 @@
-import { AgentBody } from '@/figure/agent/agent-body';
 import { type Bend, Flow } from '@/figure/drawings/flow';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
-import { FADE, at } from '@/figure/look/motion';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
-import { Bubble, bubbleSize } from '@/visual/pages/ideas/orchestration/the-surface/calendar/agents/talk';
-import { Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
-import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
-
-import { type Entry, type Example, labelOf } from './example';
+import { AgentIcon } from '@/visual/pages/ideas/orchestration/the-surface/agent-icon';
+import { Bubble, bubbleSize } from '@/visual/pages/ideas/orchestration/the-surface/bubble';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
+import { type Entry, type Example, labelOf } from '@/visual/pages/ideas/orchestration/the-surface/example';
 
 const EDGE = 16;
 const HIGH = 76;
@@ -94,15 +92,7 @@ const EntryCard = ({ entry: { kind, name, note }, box, step, delay }: EntryCardP
     <>
       <Card box={box} name={name} note={note} steps={[step]} delay={delay} isDerived={kind === 'none'} />
       {kind === 'user' && <User {...icon} steps={[step]} delay={delay + 100} />}
-      {kind === 'agent' && (
-        <Part steps={[step]}>
-          <g className={FADE} style={at(delay + 100)}>
-            <g transform={`translate(${icon.x} ${icon.y})`}>
-              <AgentBody size='agent' />
-            </g>
-          </g>
-        </Part>
-      )}
+      {kind === 'agent' && <AgentIcon {...icon} steps={[step]} delay={delay + 100} />}
     </>
   );
 };

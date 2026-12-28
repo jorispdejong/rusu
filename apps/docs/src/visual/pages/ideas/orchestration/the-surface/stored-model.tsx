@@ -5,10 +5,9 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
-import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
-
-import { CARD_INSET, Card } from './card';
-import { type Field, Fields, fieldsHigh } from './fields';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
+import { type Field, Fields, fieldsHigh } from '@/visual/pages/ideas/orchestration/the-surface/fields';
 
 type Table = { name: string; fields: Field[] };
 

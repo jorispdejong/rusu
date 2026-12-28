@@ -1,15 +1,12 @@
-import { AgentBody } from '@/figure/agent/agent-body';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import { FADE, at } from '@/figure/look/motion';
 import type { Box, Point } from '@/figure/look/point';
-import { Part } from '@/figure/player/part';
-import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
-
-import { Card } from './card';
-import { type Field, Fields, fieldsHigh } from './fields';
+import { AgentIcon } from '@/visual/pages/ideas/orchestration/the-surface/agent-icon';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
+import { Card } from '@/visual/pages/ideas/orchestration/the-surface/card';
+import { type Field, Fields, fieldsHigh } from '@/visual/pages/ideas/orchestration/the-surface/fields';
 
 const LABEL =
   "Four kinds of entry. A reminder is a moment. Check the orders is a reminder for an agent, every day at 8:00, and an agent does it if it can. Book the dentist is a reminder that only you can do, so it goes straight to Actions. An event has an end too. Sam's birthday is an event to know about, and it blocks nothing. The dentist is an event for you, on Thursday from 14:00 to 15:00, and it blocks that time. All four have the same fields.";
@@ -71,15 +68,7 @@ const ICON_INSET = 34;
 const Whose = ({ whose, spot, step }: { whose: Kind['whose']; spot: Point; step: number }) => {
   if (whose === 'user') return <User {...spot} steps={[step]} delay={200} />;
   if (whose === 'everyone') return null;
-  return (
-    <Part steps={[step]}>
-      <g className={FADE} style={at(200)}>
-        <g transform={`translate(${spot.x} ${spot.y})`}>
-          <AgentBody size='agent' />
-        </g>
-      </g>
-    </Part>
-  );
+  return <AgentIcon {...spot} steps={[step]} delay={200} />;
 };
 
 const drawingOf = (boxAt: (index: number) => Box, pools: PoolSpot[]) => (

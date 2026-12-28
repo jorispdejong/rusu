@@ -1,10 +1,5 @@
-import { Breakdown } from '@/visual/pages/ideas/orchestration/the-surface/calendar/examples/breakdown';
-import {
-  type Example,
-  forAgent,
-  forYou,
-  notThere,
-} from '@/visual/pages/ideas/orchestration/the-surface/calendar/examples/example';
+import { Breakdown } from '@/visual/pages/ideas/orchestration/the-surface/breakdown';
+import { type Example, forAgent, forYou, notThere } from '@/visual/pages/ideas/orchestration/the-surface/example';
 
 const ITEM = 'Book the movers';
 

@@ -5,13 +5,12 @@ import { Dot, DotLabel, Lane } from '@/visual/pages/ideas/orchestration/the-surf
 import {
   type LanePlace,
   TALL_LANE,
-  TALL_WIDTH,
-  WIDE_WIDTH,
   lanesHeight,
   spotOn,
   tallLane,
   wideLane,
 } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/canvas-width';
 
 const LABEL =
   'How it repeats. Four examples, each with its next three dates. Put the bins out every 2 weeks on Tuesday gives 2, 16 and 30 March. Write the report every month on the last Friday gives 26 March, 30 April and 28 May. Pay the rent every month on the last day gives 31 March, 30 April and 31 May. Take antibiotics every day until 8 March ends on that day.';

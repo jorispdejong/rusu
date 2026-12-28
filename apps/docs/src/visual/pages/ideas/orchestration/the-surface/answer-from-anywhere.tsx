@@ -13,6 +13,7 @@ import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import {
+  FIRST_ROW,
   type Row,
   USER_LABEL,
   childRow,
@@ -45,7 +46,6 @@ const PHONE_STEP = 3;
 const ANSWER_STEP = 4;
 const SETTLED_STEP = 5;
 
-const FIRST_ROW = 54;
 const STATUS = 'visa is in';
 const QUESTION = 'move in on 1 June?';
 const ANSWER = 'move in on 1 June';
