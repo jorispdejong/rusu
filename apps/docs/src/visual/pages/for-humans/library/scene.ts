@@ -15,17 +15,15 @@ export const TEMPLATES = [
   'python-fastapi',
 ] as const;
 
-export type Template = (typeof TEMPLATES)[number];
+type Template = (typeof TEMPLATES)[number];
 
 export const PROMPTS = ['cleanup', 'present-to-me'] as const;
 
-export type Prompt = (typeof PROMPTS)[number];
+type Prompt = (typeof PROMPTS)[number];
 
 export const TAKEN: Template = 'typescript-react';
 
-export const TAKEN_WITH: Template[] = ['typescript-unit-tests', 'typescript-best-practices'];
-
-export const TAKEN_STACK: Template[] = [TAKEN, ...TAKEN_WITH];
+export const TAKEN_STACK: Template[] = [TAKEN, 'typescript-unit-tests', 'typescript-best-practices'];
 
 export type LibraryScene = {
   width: number;

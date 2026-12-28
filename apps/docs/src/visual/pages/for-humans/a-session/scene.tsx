@@ -4,20 +4,25 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { Ping } from '@/figure/drawings/effects';
-import { PlanTree } from '@/figure/drawings/plan-tree';
 import { Pool } from '@/figure/drawings/pool';
 import type { Box } from '@/figure/look/point';
 import { standBy } from '@/visual/pages/for-humans/parts';
 import {
   type Columns,
+  TreeCapsules,
   TreeEdges,
   type TreeRow,
-  capsuleOfRow,
 } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture';
 
 export const STORY = 'session';
 
 export const REQUEST = 'a history of refunds';
+
+export const CAPSULE_CORNER = 15;
+
+export const CARD_CORNER = 13;
+
+export const SHEET_CORNER = 20;
 
 export type Canvas = { width: number; height: number };
 
@@ -40,17 +45,15 @@ interface BranchProps {
 export const Branch = ({ rows, all, columns, delay = 0 }: BranchProps) => (
   <>
     <TreeEdges rows={rows} all={all} columns={columns} delay={delay} />
-    <PlanTree
-      plans={rows.map(row => {
-        const box = capsuleOfRow(columns, row);
-        return { id: row.id, label: row.label, x: box.x + box.width / 2, y: box.y, state: 'open' as const };
-      })}
-      delay={delay}
-    />
+    <TreeCapsules rows={rows} columns={columns} delay={delay} />
   </>
 );
 
-export const EmptyPlace = ({ box }: { box: Box }) => (
+interface EmptyPlaceProps {
+  box: Box;
+}
+
+export const EmptyPlace = ({ box }: EmptyPlaceProps) => (
   <rect {...box} rx={box.height / 2} fill='none' strokeWidth='1.5' strokeDasharray='5 5' className='stroke-ink/40' />
 );
 
@@ -58,7 +61,7 @@ export const pingOn = (box: Box) => <Ping x={box.x + box.width / 2} y={box.y + b
 
 export const besideLeg = (box: Box): Leg => ({ to: standBy(box), tag: 'above' });
 
-export const routeThrough = (canvas: Canvas, legs: Leg[]): Route => {
+const routeThrough = (canvas: Canvas, legs: Leg[]): Route => {
   const ends = { x: canvas.width + OUTSIDE };
   return { from: { ...ends, y: canvas.height * 0.2 }, legs, exit: { ...ends, y: canvas.height * 0.8 } };
 };

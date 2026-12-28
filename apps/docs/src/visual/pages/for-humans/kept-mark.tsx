@@ -8,6 +8,8 @@ import type { Box, Point } from '@/figure/look/point';
 import { ArrivalsContext, PlayContext } from '@/figure/player/player-context';
 
 const BEHIND_DASH = '4 5';
+const BEHIND_GAP = 4;
+const KEPT_GAP = 6;
 
 interface KeptMarkProps {
   actor: string;
@@ -38,11 +40,11 @@ export const KeptMark = ({ actor, stop, behindAt, isLapStart = false, box, corne
         style={{ animation: 'figure-pop 600ms var(--ease-spring) both' }}
       >
         <rect
-          x={box.x - 4}
-          y={box.y - 4}
-          width={box.width + 8}
-          height={box.height + 8}
-          rx={corner + 4}
+          x={box.x - BEHIND_GAP}
+          y={box.y - BEHIND_GAP}
+          width={box.width + BEHIND_GAP * 2}
+          height={box.height + BEHIND_GAP * 2}
+          rx={corner + BEHIND_GAP}
           fill='none'
           strokeWidth='1.6'
           strokeDasharray={BEHIND_DASH}
@@ -57,11 +59,11 @@ export const KeptMark = ({ actor, stop, behindAt, isLapStart = false, box, corne
   return (
     <g key={`kept-${kept}`}>
       <rect
-        x={box.x - 6}
-        y={box.y - 6}
-        width={box.width + 12}
-        height={box.height + 12}
-        rx={corner + 6}
+        x={box.x - KEPT_GAP}
+        y={box.y - KEPT_GAP}
+        width={box.width + KEPT_GAP * 2}
+        height={box.height + KEPT_GAP * 2}
+        rx={corner + KEPT_GAP}
         strokeWidth='2'
         data-act=''
         className='fill-mint/30 stroke-mint'

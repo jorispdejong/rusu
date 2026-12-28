@@ -5,7 +5,7 @@ import { unified } from 'unified';
 
 export type InDepthEntry = { route: string; title: string; line: string };
 
-export type LiftedEntries = { entries: InDepthEntry[]; body: string };
+type LiftedEntries = { entries: InDepthEntry[]; body: string };
 
 const IN_DEPTH_TITLE = 'In depth';
 const LINE_SEPARATOR = ': ';

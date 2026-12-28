@@ -13,7 +13,18 @@ import { StepDim } from '@/figure/player/step-dim';
 import { StoryStop } from '@/figure/together/figure-story';
 import { cardBox, markOf } from '@/visual/pages/for-humans/parts';
 
-import { AGENT, type Canvas, NextAgents, REQUEST, STORY, SessionAgent, Stage, besideLeg } from './scene';
+import {
+  AGENT,
+  CARD_CORNER,
+  type Canvas,
+  NextAgents,
+  REQUEST,
+  SHEET_CORNER,
+  STORY,
+  SessionAgent,
+  Stage,
+  besideLeg,
+} from './scene';
 
 const NAME = 'Drift first';
 
@@ -38,7 +49,6 @@ const PLAN_STOP = 2;
 const REQUEST_STOP = 3;
 
 const LABEL_RISE = 16;
-const CORNER = 20;
 
 const DRIFT_LINES: SheetLine[] = [
   { text: 'sign-in.md', kind: 'mono' },
@@ -77,11 +87,15 @@ const sheetBox = (at: Point, width: number, lines: SheetLine[]): Box => ({
   height: sheetHeight({ ...at, width }, lines),
 });
 
-const NoDrift = ({ box }: { box: Box }) => {
+interface NoDriftProps {
+  box: Box;
+}
+
+const NoDrift = ({ box }: NoDriftProps) => {
   const y = box.y + box.height / 2;
   return (
     <g>
-      <rect {...box} rx={CORNER} fill='none' strokeWidth='1.5' strokeDasharray='5 5' className='stroke-ink/25' />
+      <rect {...box} rx={SHEET_CORNER} fill='none' strokeWidth='1.5' strokeDasharray='5 5' className='stroke-ink/25' />
       <PopCheck x={box.x + box.width / 2 - 42} y={y} />
       <FigureText x={box.x + box.width / 2 - 18} y={y + 5} kind='name'>
         no drift
@@ -120,24 +134,24 @@ const drawingOf = ({ canvas, cardWidth, ...at }: Layout) => {
         <FileCard {...at.request} name={REQUEST} owner='outside' delay={400} />
       </StepDim>
       <OnArrival actor={AGENT} stop={DRIFT_STOP}>
-        <ReadSweep {...drift} corner={CORNER} />
+        <ReadSweep {...drift} corner={SHEET_CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={CODE_STOP}>
-        <ReadSweep {...code} corner={CORNER} />
+        <ReadSweep {...code} corner={SHEET_CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={PLAN_STOP} still={<Mark {...markOf(plan)} kind='holds' />}>
         <PopCheck {...markOf(plan)} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={REQUEST_STOP}>
-        <ReadSweep {...request} corner={13} />
+        <ReadSweep {...request} corner={CARD_CORNER} />
       </OnArrival>
       <SessionAgent canvas={canvas} legs={[drift, code, plan, request].map(besideLeg)} />
       <NextAgents
         canvas={canvas}
         stepCount={STEPS.length}
         stops={[
-          { leg: besideLeg(drift), act: <ReadSweep {...drift} corner={CORNER} /> },
-          { leg: besideLeg(request), act: <ReadSweep {...request} corner={13} /> },
+          { leg: besideLeg(drift), act: <ReadSweep {...drift} corner={SHEET_CORNER} /> },
+          { leg: besideLeg(request), act: <ReadSweep {...request} corner={CARD_CORNER} /> },
         ]}
       />
     </>

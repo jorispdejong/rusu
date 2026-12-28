@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react';
 
+import { cn } from '@rusu/ui/class-names';
+
 import { AgentBody } from '@/figure/agent/agent-body';
 import { OWNER_COLOUR, type Owner } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
-
-export type Area = { x: number; y: number; width: number; height: number };
+import type { Box, Point } from '@/figure/look/point';
 
 const CORNER = 8;
 const GROUP_CORNER = 9;
 const GROUP_DASH = '3 3';
-const OUTSIDE_DASH = '4 4';
+export const OUTSIDE_DASH = '4 4';
 const NAME_BASELINE = 4.5;
 const GROUP_NAME_BASELINE = 17;
 const MAP_AGENT_SCALE = 0.72;
@@ -18,11 +18,11 @@ const NAME_FONTS = { file: 'font-code', thing: 'font-text' } as const;
 
 export type NameKind = keyof typeof NAME_FONTS;
 
-interface MapProps {
+interface MapFrameProps {
   children: ReactNode;
 }
 
-export const Map = ({ children }: MapProps) => (
+export const MapFrame = ({ children }: MapFrameProps) => (
   <svg viewBox='0 0 300 184' width='300' height='184' fill='none' aria-hidden='true' className='h-auto max-w-full'>
     {children}
   </svg>
@@ -34,47 +34,47 @@ interface NameProps extends Point {
 }
 
 export const Name = ({ x, y, kind, children }: NameProps) => (
-  <text x={x} y={y} textAnchor='middle' className={`fill-ink text-[12px] font-semibold ${NAME_FONTS[kind]}`}>
+  <text x={x} y={y} textAnchor='middle' className={cn('fill-ink text-[12px] font-semibold', NAME_FONTS[kind])}>
     {children}
   </text>
 );
 
 export const PlaceName = ({ x, y, kind, children }: NameProps) => (
-  <text x={x} y={y} className={`fill-ink/75 text-[12px] font-semibold ${NAME_FONTS[kind]}`}>
+  <text x={x} y={y} className={cn('fill-ink/75 text-[12px] font-semibold', NAME_FONTS[kind])}>
     {children}
   </text>
 );
 
-interface PanelProps extends Area {
+interface PanelProps extends Box {
   corner: number;
 }
 
-export const ProjectPanel = ({ corner, ...area }: PanelProps) => (
-  <rect {...area} rx={corner} className='fill-surface/78' />
+export const ProjectPanel = ({ corner, ...box }: PanelProps) => (
+  <rect {...box} rx={corner} className='fill-surface/78' />
 );
 
-export const FolderPanel = ({ corner, ...area }: PanelProps) => (
-  <rect {...area} rx={corner} strokeWidth='1.5' className='fill-surface stroke-ink/8' />
+export const FolderPanel = ({ corner, ...box }: PanelProps) => (
+  <rect {...box} rx={corner} strokeWidth='1.5' className='fill-surface stroke-ink/8' />
 );
 
-interface FaintPartProps extends Area {
+interface FaintPartProps extends Box {
   corner?: number;
 }
 
-export const FaintPart = ({ corner = CORNER, ...area }: FaintPartProps) => (
-  <rect {...area} rx={corner} className='fill-ink/6' />
+export const FaintPart = ({ corner = CORNER, ...box }: FaintPartProps) => (
+  <rect {...box} rx={corner} className='fill-ink/6' />
 );
 
-interface LitPartProps extends Area {
+interface LitPartProps extends Box {
   owner: Owner;
   corner?: number;
 }
 
-export const LitPart = ({ owner, corner = CORNER, ...area }: LitPartProps) => (
+export const LitPart = ({ owner, corner = CORNER, ...box }: LitPartProps) => (
   <g>
-    <rect {...area} rx={corner} className='fill-surface' />
+    <rect {...box} rx={corner} className='fill-surface' />
     <rect
-      {...area}
+      {...box}
       rx={corner}
       fill={OWNER_COLOUR[owner]}
       fillOpacity='0.2'
@@ -84,34 +84,34 @@ export const LitPart = ({ owner, corner = CORNER, ...area }: LitPartProps) => (
   </g>
 );
 
-interface NamedPartProps extends Area {
+interface NamedPartProps extends Box {
   owner: Owner;
   name: string;
   nameKind: NameKind;
 }
 
-export const NamedPart = ({ owner, name, nameKind, ...area }: NamedPartProps) => (
+export const NamedPart = ({ owner, name, nameKind, ...box }: NamedPartProps) => (
   <g>
-    <LitPart {...area} owner={owner} />
-    <Name x={area.x + area.width / 2} y={area.y + area.height / 2 + NAME_BASELINE} kind={nameKind}>
+    <LitPart {...box} owner={owner} />
+    <Name x={box.x + box.width / 2} y={box.y + box.height / 2 + NAME_BASELINE} kind={nameKind}>
       {name}
     </Name>
   </g>
 );
 
-export const FaintGroup = (area: Area) => (
-  <rect {...area} rx={GROUP_CORNER} strokeWidth='1.5' strokeDasharray={GROUP_DASH} className='stroke-ink/16' />
+export const FaintGroup = (box: Box) => (
+  <rect {...box} rx={GROUP_CORNER} strokeWidth='1.5' strokeDasharray={GROUP_DASH} className='stroke-ink/16' />
 );
 
-interface LitGroupProps extends Area {
+interface LitGroupProps extends Box {
   owner: Owner;
   name: string;
 }
 
-export const LitGroup = ({ owner, name, ...area }: LitGroupProps) => (
+export const LitGroup = ({ owner, name, ...box }: LitGroupProps) => (
   <g>
     <rect
-      {...area}
+      {...box}
       rx={GROUP_CORNER}
       fill={OWNER_COLOUR[owner]}
       fillOpacity='0.1'
@@ -119,25 +119,25 @@ export const LitGroup = ({ owner, name, ...area }: LitGroupProps) => (
       strokeWidth='1.5'
       strokeDasharray={GROUP_DASH}
     />
-    <Name x={area.x + area.width / 2} y={area.y + GROUP_NAME_BASELINE} kind='thing'>
+    <Name x={box.x + box.width / 2} y={box.y + GROUP_NAME_BASELINE} kind='thing'>
       {name}
     </Name>
   </g>
 );
 
-export const FaintOutside = (area: Area) => (
-  <rect {...area} rx={CORNER} strokeWidth='1.5' strokeDasharray={OUTSIDE_DASH} className='stroke-ink/16' />
+export const FaintOutside = (box: Box) => (
+  <rect {...box} rx={CORNER} strokeWidth='1.5' strokeDasharray={OUTSIDE_DASH} className='stroke-ink/16' />
 );
 
-interface LitOutsideProps extends Area {
+interface LitOutsideProps extends Box {
   owner: Owner;
   name: string;
 }
 
-export const LitOutside = ({ owner, name, ...area }: LitOutsideProps) => (
+export const LitOutside = ({ owner, name, ...box }: LitOutsideProps) => (
   <g>
     <rect
-      {...area}
+      {...box}
       rx={CORNER}
       fill={OWNER_COLOUR[owner]}
       fillOpacity='0.16'
@@ -145,7 +145,7 @@ export const LitOutside = ({ owner, name, ...area }: LitOutsideProps) => (
       strokeWidth='1.5'
       strokeDasharray={OUTSIDE_DASH}
     />
-    <Name x={area.x + area.width / 2} y={area.y + area.height / 2 + NAME_BASELINE} kind='thing'>
+    <Name x={box.x + box.width / 2} y={box.y + box.height / 2 + NAME_BASELINE} kind='thing'>
       {name}
     </Name>
   </g>
@@ -179,6 +179,7 @@ export const Pointer = ({ path, owner }: PointerProps) => (
 );
 
 const LINE_WIDTHS = [1, 1, 0.6];
+const LINE_GAP = 13;
 
 interface LinesProps {
   x: number;
@@ -190,7 +191,7 @@ interface LinesProps {
 export const Lines = ({ x, y, width, className }: LinesProps) => (
   <g className={className}>
     {LINE_WIDTHS.map((share, index) => (
-      <rect key={index} x={x} y={y + index * 13} width={width * share} height='5' rx='2.5' />
+      <rect key={index} x={x} y={y + index * LINE_GAP} width={width * share} height='5' rx='2.5' />
     ))}
   </g>
 );

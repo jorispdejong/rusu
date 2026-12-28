@@ -17,7 +17,7 @@ import {
 } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture';
 import { WorkChip } from '@/visual/pages/for-humans/work-group';
 
-import { AGENT, Branch, type Canvas, NextAgents, STORY, SessionAgent, Stage, besideLeg } from './scene';
+import { AGENT, Branch, CAPSULE_CORNER, type Canvas, NextAgents, STORY, SessionAgent, Stage, besideLeg } from './scene';
 
 const NAME = 'The work, and the tree reshaped';
 
@@ -33,11 +33,13 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'so the plan becomes a folder, with a plan for each part' },
 ];
 
+const CODE_STEP = 1;
 const PLAN_STEP = 2;
 const GROWN_STEP = 3;
 const SPLIT_STEP = 4;
 
-const CAPSULE_CORNER = 15;
+const CODE_STOP = 0;
+
 const CHIP_CORNER = 9;
 const GROUP_PAD = 14;
 
@@ -79,6 +81,8 @@ const drawingOf = (layout: Layout) => {
   const ledger = chipOfRow(columns, rows.single, 'ledger');
   const store = chipOfRow(columns, rows.store, 'store', codeInset);
   const view = chipOfRow(columns, rows.view, 'view', codeInset);
+  const storePlan = capsuleOfRow(columns, rows.store);
+  const viewPlan = capsuleOfRow(columns, rows.view);
   const group = {
     x: columns.chipX,
     y: ledger.y - GROUP_PAD,
@@ -96,8 +100,8 @@ const drawingOf = (layout: Layout) => {
       <FigureText x={columns.chipX + 4} y={captionY} kind='caps'>
         code
       </FigureText>
-      <Part steps={[1]} until={GROWN_STEP}>
-        <Added step={1} box={ledger} corner={CHIP_CORNER}>
+      <Part steps={[CODE_STEP]} until={GROWN_STEP}>
+        <Added step={CODE_STEP} box={ledger} corner={CHIP_CORNER}>
           <WorkChip x={ledger.x} y={ledger.y} name='ledger' />
         </Added>
       </Part>
@@ -125,7 +129,7 @@ const drawingOf = (layout: Layout) => {
         <Link columns={columns} row={rows.store} inset={codeInset} delay={900} />
         <Link columns={columns} row={rows.view} inset={codeInset} delay={1100} />
       </Part>
-      <OnArrival actor={AGENT} stop={0}>
+      <OnArrival actor={AGENT} stop={CODE_STOP}>
         {flashOn(ledger, CHIP_CORNER)}
       </OnArrival>
       <SessionAgent canvas={canvas} legs={[ledger, plan, store, folder].map(besideLeg)} />
@@ -134,14 +138,8 @@ const drawingOf = (layout: Layout) => {
         stepCount={STEPS.length}
         stops={[
           { leg: besideLeg(store), act: flashOn(store, CHIP_CORNER) },
-          {
-            leg: besideLeg(capsuleOfRow(columns, rows.store)),
-            act: flashOn(capsuleOfRow(columns, rows.store), CAPSULE_CORNER),
-          },
-          {
-            leg: besideLeg(capsuleOfRow(columns, rows.view)),
-            act: flashOn(capsuleOfRow(columns, rows.view), CAPSULE_CORNER),
-          },
+          { leg: besideLeg(storePlan), act: flashOn(storePlan, CAPSULE_CORNER) },
+          { leg: besideLeg(viewPlan), act: flashOn(viewPlan, CAPSULE_CORNER) },
           { leg: besideLeg(view), act: flashOn(view, CHIP_CORNER) },
         ]}
       />

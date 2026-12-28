@@ -1,19 +1,12 @@
 import { ReadSweep } from '@/figure/drawings/effects';
+import { Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { RestRepeat } from '@/figure/player/rest-loop';
 
-import {
-  IndexCard,
-  LibraryPlace,
-  LibraryPools,
-  OUTLINE_CORNER,
-  ProjectSide,
-  Prompts,
-  Templates,
-} from './library-picture';
+import { IndexCard, LibraryPlace, OUTLINE_CORNER, ProjectSide, Prompts, Templates } from './library-picture';
 import { LIBRARY_SCENES, type LibraryScene } from './scene';
 
 const LABEL =
@@ -41,7 +34,7 @@ const REST_SWEEP_MS = 5200;
 
 const drawingOf = (scene: LibraryScene) => (
   <>
-    <LibraryPools scene={scene} />
+    <Pools pools={scene.pools} />
     <ProjectSide scene={scene} steps={[PROJECT_STEP]} />
     <LibraryPlace scene={scene} steps={[LIBRARY_STEP]} />
     <Templates scene={scene} steps={[TEMPLATES_STEP]} addedAt={TEMPLATES_STEP} />

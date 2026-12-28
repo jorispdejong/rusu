@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 
 import { OWNER_COLOUR } from '@/figure/look/owner';
 
-import { FaintOutside, FaintPart, FolderPanel, LitPart, Map, PlaceName, ProjectPanel } from './shapes';
+import { FaintOutside, FaintPart, FolderPanel, LitPart, MapFrame, PlaceName, ProjectPanel } from './shapes';
 
 const WORK = { x: 90, y: 32, width: 106, height: 44 };
 const FOLDER = { x: 90, y: 86, width: 106, height: 78 };
+export const SOURCE_SPOT = { x: 227, y: 108, width: 72, height: 44 };
 const PLAN_SPOTS = [
   { x: 110, y: 110 },
   { x: 100, y: 127 },
@@ -47,18 +48,21 @@ const RusuContents = ({ isLit }: RusuContentsProps) => (
 
 type WorkLook = 'faint' | 'lit' | 'empty';
 
-const Work = ({ look }: { look: WorkLook }) => {
+interface WorkProps {
+  look: WorkLook;
+}
+
+const Work = ({ look }: WorkProps) => {
   if (look === 'lit') return <LitPart {...WORK} owner='project' />;
   if (look === 'empty') return <FaintOutside {...WORK} />;
   return <FaintPart {...WORK} />;
 };
 
-interface AroundProjectProps {
+interface ProjectProps {
   work?: WorkLook;
-  children?: ReactNode;
 }
 
-const Project = ({ work = 'faint' }: AroundProjectProps) => (
+const Project = ({ work = 'faint' }: ProjectProps) => (
   <g>
     <ProjectPanel x={78} y={0} width={130} height={184} corner={14} />
     <PlaceName x={90} y={22} kind='thing'>
@@ -74,32 +78,40 @@ const FolderName = () => (
   </PlaceName>
 );
 
+interface AroundProjectProps extends ProjectProps {
+  children?: ReactNode;
+}
+
 export const AroundLitRusu = ({ work, children }: AroundProjectProps) => (
-  <Map>
+  <MapFrame>
     <Project work={work} />
     <FolderPanel {...FOLDER} corner={10} />
     <rect {...FOLDER} rx='10' strokeWidth='1.5' className='stroke-cyan' />
     <FolderName />
     <RusuContents isLit />
     {children}
-  </Map>
+  </MapFrame>
 );
 
 export const AroundFaintRusu = ({ work, children }: AroundProjectProps) => (
-  <Map>
+  <MapFrame>
     <Project work={work} />
     <FolderPanel {...FOLDER} corner={10} />
     <FolderName />
     <RusuContents isLit={false} />
     {children}
-  </Map>
+  </MapFrame>
 );
 
-export const AroundOpenRusu = ({ children }: AroundProjectProps) => (
-  <Map>
+interface AroundOpenRusuProps {
+  children: ReactNode;
+}
+
+export const AroundOpenRusu = ({ children }: AroundOpenRusuProps) => (
+  <MapFrame>
     <Project />
     <FolderPanel {...FOLDER} corner={10} />
     <FolderName />
     {children}
-  </Map>
+  </MapFrame>
 );

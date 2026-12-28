@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import type { Owner } from '@/figure/look/owner';
 
 import { FaintPlanTree, LitPlanTree, type MapPlan } from './plan-tree';
-import { FaintPart, FolderPanel, Map, type NameKind, NamedPart, PlaceName, ProjectPanel } from './shapes';
+import { FaintPart, FolderPanel, MapFrame, type NameKind, NamedPart, PlaceName, ProjectPanel } from './shapes';
 
-export type RusuPart = 'door' | 'plans' | 'user' | 'convention' | 'project' | 'engine';
+type RusuPart = 'door' | 'plans' | 'user' | 'convention' | 'project' | 'engine';
 
 type StackBlock = { part: RusuPart; name: string; nameKind: NameKind; owner: Owner; y: number; height: number };
 
@@ -40,7 +40,7 @@ interface InsideRusuProps {
 }
 
 export const InsideRusu = ({ lit, markedPlans = [], stack = STACK, children }: InsideRusuProps) => (
-  <Map>
+  <MapFrame>
     <ProjectPanel x={0} y={0} width={300} height={184} corner={14} />
     <PlaceName x={14} y={27} kind='thing'>
       project
@@ -65,5 +65,5 @@ export const InsideRusu = ({ lit, markedPlans = [], stack = STACK, children }: I
       ),
     )}
     {children}
-  </Map>
+  </MapFrame>
 );

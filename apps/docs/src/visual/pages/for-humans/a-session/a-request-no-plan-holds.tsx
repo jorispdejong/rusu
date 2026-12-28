@@ -20,10 +20,13 @@ import {
 import {
   AGENT,
   Branch,
+  CAPSULE_CORNER,
+  CARD_CORNER,
   type Canvas,
   EmptyPlace,
   NextAgents,
   REQUEST,
+  SHEET_CORNER,
   STORY,
   SessionAgent,
   Stage,
@@ -46,8 +49,8 @@ const STEPS: FigureStep[] = [
 
 const PLACED_STEP = 2;
 const FRAMED_STEP = 3;
-const CAPSULE_CORNER = 15;
-const SHEET_CORNER = 20;
+
+const REQUEST_STOP = 0;
 
 const LINES: SheetLine[] = [
   { text: 'What & why', kind: 'name' },
@@ -127,8 +130,8 @@ const drawingOf = (layout: Layout) => {
           <Sheet {...sheet} owner='project' name='ledger.md' note='plan' lines={LINES} />
         </Added>
       </Part>
-      <OnArrival actor={AGENT} stop={0}>
-        <ReadSweep {...request} corner={13} />
+      <OnArrival actor={AGENT} stop={REQUEST_STOP}>
+        <ReadSweep {...request} corner={CARD_CORNER} />
       </OnArrival>
       <SessionAgent canvas={canvas} legs={[request, ledger, sheet].map(besideLeg)} />
       <NextAgents

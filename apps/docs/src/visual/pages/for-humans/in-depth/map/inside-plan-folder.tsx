@@ -1,14 +1,18 @@
 import type { ReactNode } from 'react';
 
-import { FaintPart, Lines, LitPart, Map, Name, NamedPart, PlaceName } from './shapes';
+import { FaintPart, Lines, LitPart, MapFrame, Name, NamedPart, PlaceName } from './shapes';
 
 const PLAN = { x: 12, y: 38, width: 88, height: 134 };
 const MEMORY = { x: 108, y: 38, width: 80, height: 60 };
 const COVERAGE = { x: 108, y: 112, width: 80, height: 60 };
 const CODE = { x: 216, y: 38, width: 83, height: 134 };
 
-const FolderFrame = ({ children }: { children: ReactNode }) => (
-  <Map>
+interface FolderProps {
+  children: ReactNode;
+}
+
+const FolderFrame = ({ children }: FolderProps) => (
+  <MapFrame>
     <rect width='196' height='184' rx='14' className='fill-surface' />
     <PlaceName x={14} y={24} kind='file'>
       payments/
@@ -16,7 +20,7 @@ const FolderFrame = ({ children }: { children: ReactNode }) => (
     <FaintPart {...COVERAGE} />
     <rect {...CODE} rx='12' className='fill-surface/78' />
     {children}
-  </Map>
+  </MapFrame>
 );
 
 const LitPlan = () => (
@@ -31,7 +35,7 @@ const LitPlan = () => (
 
 const FaintCodeLines = () => <Lines x={228} y={88} width={60} className='fill-ink/8' />;
 
-export const PlanInFolder = ({ children }: { children: ReactNode }) => (
+export const PlanInFolder = ({ children }: FolderProps) => (
   <FolderFrame>
     <LitPlan />
     <FaintPart {...MEMORY} />
@@ -49,7 +53,7 @@ export const MemoryInFolder = () => (
   </FolderFrame>
 );
 
-export const PlanAndCode = ({ children }: { children: ReactNode }) => (
+export const PlanAndCode = ({ children }: FolderProps) => (
   <FolderFrame>
     <LitPlan />
     <FaintPart {...MEMORY} />

@@ -20,6 +20,8 @@ import {
 import {
   AGENT,
   Branch,
+  CAPSULE_CORNER,
+  CARD_CORNER,
   type Canvas,
   EmptyPlace,
   NextAgents,
@@ -46,11 +48,16 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'so the place of the request is under payments/' },
 ];
 
-const READ_STEP = 2;
+const ROOT_STEP = 2;
+const GROUP_STEP = 3;
+const REFUNDS_STEP = 4;
 const PLACE_STEP = 5;
+
+const SEARCH_STOP = 0;
+const FIRST_READ_STOP = 1;
+
 const NOTE_SIZE = 14;
 const TEXT_DROP = 20;
-const CAPSULE_CORNER = 15;
 
 type Layout = {
   canvas: Canvas;
@@ -143,24 +150,24 @@ const drawingOf = (layout: Layout) => {
       </g>
       <Branch rows={[rows.root, rows.payments, rows.refunds]} all={all} columns={columns} delay={200} />
       <FileCard {...layout.request} name={REQUEST} owner='outside' delay={100} />
-      <Part steps={[1]} until={READ_STEP}>
+      <Part steps={[1]} until={ROOT_STEP}>
         <Flow {...layout.search(request, refunds)} owner='agent' delay={900} />
       </Part>
-      <HoldsNote x={noteX} box={root} step={READ_STEP} text='the whole project' />
-      <HoldsNote x={noteX} box={payments} step={3} text='all payments' />
-      <HoldsNote x={noteX} box={refunds} step={4} text='pays back, no history' />
+      <HoldsNote x={noteX} box={root} step={ROOT_STEP} text='the whole project' />
+      <HoldsNote x={noteX} box={payments} step={GROUP_STEP} text='all payments' />
+      <HoldsNote x={noteX} box={refunds} step={REFUNDS_STEP} text='pays back, no history' />
       <Part steps={[PLACE_STEP]}>
         <Added step={PLACE_STEP} box={place} corner={CAPSULE_CORNER}>
           <EmptyPlace box={place} />
         </Added>
       </Part>
       <HoldsNote x={noteX} box={place} step={PLACE_STEP} text='so its place is here' />
-      <OnArrival actor={AGENT} stop={0}>
-        <ReadSweep {...request} corner={13} />
+      <OnArrival actor={AGENT} stop={SEARCH_STOP}>
+        <ReadSweep {...request} corner={CARD_CORNER} />
         {pingOn(refunds)}
       </OnArrival>
       {read.map((box, index) => (
-        <OnArrival key={box.y} actor={AGENT} stop={index + 1}>
+        <OnArrival key={box.y} actor={AGENT} stop={FIRST_READ_STOP + index}>
           <ReadSweep {...box} corner={CAPSULE_CORNER} />
         </OnArrival>
       ))}

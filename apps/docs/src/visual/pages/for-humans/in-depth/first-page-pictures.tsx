@@ -2,17 +2,16 @@ import type { ReactNode } from 'react';
 
 import { Mark } from '@/figure/acts/flip';
 
-import { AroundFaintRusu, AroundLitRusu } from './map/around-project';
+import { AroundFaintRusu, AroundLitRusu, SOURCE_SPOT } from './map/around-project';
 import { FaintOutside, LitOutside, MapAgent, Pointer, Tail } from './map/shapes';
 import { ADD_TO_PROJECT, HOLDS, INSTALLATION, MAINTAINING, ROOT, USING } from './routes';
 
 const LIBRARY = { x: 227, y: 18, width: 72, height: 44 };
-const SOURCE = { x: 227, y: 108, width: 72, height: 44 };
 
 const Outside = () => (
   <>
     <FaintOutside {...LIBRARY} />
-    <FaintOutside {...SOURCE} />
+    <FaintOutside {...SOURCE_SPOT} />
   </>
 );
 
@@ -64,20 +63,20 @@ export const FIRST_PAGE_PICTURES: Record<string, ReactNode> = {
   [`${ROOT}/library`]: (
     <AroundFaintRusu>
       <LitOutside {...LIBRARY} owner='outside' name='library' />
-      <FaintOutside {...SOURCE} />
+      <FaintOutside {...SOURCE_SPOT} />
       <Pointer path='M224 46 C211 60 212 90 199 104 m1 -7 l-1 7 l7 -1' owner='outside' />
     </AroundFaintRusu>
   ),
   [INSTALLATION]: (
     <AroundFaintRusu>
       <FaintOutside {...LIBRARY} />
-      <LitOutside {...SOURCE} owner='engine' name='Rusu' />
+      <LitOutside {...SOURCE_SPOT} owner='engine' name='Rusu' />
     </AroundFaintRusu>
   ),
   [ADD_TO_PROJECT]: (
     <AroundLitRusu>
       <FaintOutside {...LIBRARY} />
-      <LitOutside {...SOURCE} owner='engine' name='Rusu' />
+      <LitOutside {...SOURCE_SPOT} owner='engine' name='Rusu' />
       <Pointer path='M224 130 H200 m5 -4.5 l-5 4.5 l5 4.5' owner='engine' />
     </AroundLitRusu>
   ),

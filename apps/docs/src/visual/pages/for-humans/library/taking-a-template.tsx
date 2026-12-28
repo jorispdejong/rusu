@@ -5,21 +5,21 @@ import type { Route } from '@/figure/agent/route';
 import { Choice } from '@/figure/drawings/choice';
 import { CommandChip } from '@/figure/drawings/command-chip';
 import { ReadSweep, WriteMark } from '@/figure/drawings/effects';
-import { fileWidth } from '@/figure/drawings/file-card';
+import { Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { Part } from '@/figure/player/part';
 import { RestRepeat } from '@/figure/player/rest-loop';
 import { OnStep } from '@/figure/player/step-gate';
+import { stepsFrom } from '@/figure/player/step-sequence';
 import { Block } from '@/visual/pages/for-humans/block';
-import { blockBox, chipBox } from '@/visual/pages/for-humans/parts';
+import { blockBox, cardBox, chipBox } from '@/visual/pages/for-humans/parts';
 
 import {
   INDEX_NAME,
   IndexCard,
   LibraryPlace,
-  LibraryPools,
   OUTLINE_CORNER,
   ProjectSide,
   Prompts,
@@ -43,7 +43,7 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'gives each a line in PROJECT.md, and the text is the project’s own' },
 ];
 
-const ALL_STEPS = [1, 2, 3, 4, 5, 6];
+const ALL_STEPS = stepsFrom(1, STEPS.length);
 const LIST_STEP = 2;
 const FIT_STEP = 3;
 const ASK_STEP = 4;
@@ -61,9 +61,9 @@ const AGENT_STOPS = [AT_WORK, AT_LIST, AT_LIST, AT_ASK, AT_SHOW, AT_OWN];
 const BLOCK_CORNER = 10;
 const CARD_CORNER = 13;
 const CHIP_CORNER = 9;
-const CARD_HEIGHT = 44;
 const TRAVEL_GAP_MS = 450;
 const FIT_READ_MS = 500;
+const FIT_GAP_MS = 400;
 const CHECK_INSET = 18;
 const REST_READ_MS = 5200;
 
@@ -75,10 +75,11 @@ const routeOf = (scene: LibraryScene): Route => ({
 const drawingOf = (scene: LibraryScene) => {
   const { conventions, templates, manual } = scene;
   const manualBox = blockBox(manual);
+  const indexBox = cardBox(scene.index, INDEX_NAME);
 
   return (
     <>
-      <LibraryPools scene={scene} />
+      <Pools pools={scene.pools} />
       <ProjectSide scene={scene} steps={ALL_STEPS} />
       <LibraryPlace scene={scene} steps={ALL_STEPS} />
       <Templates scene={scene} steps={ALL_STEPS} />
@@ -91,20 +92,20 @@ const drawingOf = (scene: LibraryScene) => {
         <CommandChip {...scene.command} command='rusu library show' />
       </Part>
       <OnArrival actor={AGENT} stop={AT_WORK}>
-        <ReadSweep {...blockBox(manual)} corner={BLOCK_CORNER} />
+        <ReadSweep {...manualBox} corner={BLOCK_CORNER} />
         <ReadSweep {...conventions.outline} corner={OUTLINE_CORNER} delay={300} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_LIST}>
-        <ReadSweep {...scene.index} width={fileWidth(INDEX_NAME)} height={CARD_HEIGHT} corner={CARD_CORNER} />
+        <ReadSweep {...indexBox} corner={CARD_CORNER} />
       </OnArrival>
       <OnStep at={[FIT_STEP]}>
-        <ReadSweep {...scene.index} width={fileWidth(INDEX_NAME)} height={CARD_HEIGHT} corner={CARD_CORNER} />
+        <ReadSweep {...indexBox} corner={CARD_CORNER} />
         {TAKEN_STACK.map((template, index) => (
           <ReadSweep
             key={template}
             {...chipBox(templates.chips[template], template)}
             corner={CHIP_CORNER}
-            delay={FIT_READ_MS + index * 400}
+            delay={FIT_READ_MS + index * FIT_GAP_MS}
           />
         ))}
       </OnStep>
@@ -131,7 +132,7 @@ const drawingOf = (scene: LibraryScene) => {
           <ReadSweep {...conventions.outline} corner={OUTLINE_CORNER} delay={1800} />
         </RestRepeat>
       </Part>
-      <Actor id={AGENT} route={routeOf(scene)} stepStops={AGENT_STOPS} restStop={AT_OWN} rest='stay' names={['a7f2']} />
+      <Actor id={AGENT} route={routeOf(scene)} stepStops={AGENT_STOPS} restStop={AT_OWN} rest='stay' names={[AGENT]} />
     </>
   );
 };

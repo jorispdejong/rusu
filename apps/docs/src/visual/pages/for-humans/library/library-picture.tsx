@@ -1,7 +1,6 @@
 import { FileCard } from '@/figure/drawings/file-card';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { Place } from '@/figure/drawings/place';
-import { Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
@@ -18,16 +17,6 @@ export const OUTLINE_CORNER = 14;
 const NEVER = -1;
 
 export const templateFile = (template: string): string => `${template}.md`;
-
-interface ScenePools {
-  scene: LibraryScene;
-}
-
-export const LibraryPools = ({ scene }: ScenePools) => (
-  <>
-    <Pools pools={scene.pools} />
-  </>
-);
 
 interface ProjectSideProps {
   scene: LibraryScene;

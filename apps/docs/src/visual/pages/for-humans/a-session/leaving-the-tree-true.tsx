@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import { OnArrival } from '@/figure/agent/arrivals';
 import type { Leg } from '@/figure/agent/route';
 import { Ping, PopCheck } from '@/figure/drawings/effects';
@@ -11,6 +9,7 @@ import { FigureText } from '@/figure/look/figure-text';
 import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StoryStop } from '@/figure/together/figure-story';
+import { openPlan } from '@/visual/pages/for-humans/parts';
 
 import { AGENT, type Canvas, NextAgents, STORY, SessionAgent, Stage } from './scene';
 
@@ -33,12 +32,12 @@ const STOPS = [
   { name: 'commit', note: 'holds the plans' },
   { name: 'stamp', note: 'records the commit' },
   { name: 'check', note: 'finds no drift' },
-];
+] as const;
 
-const MARKERS = 0;
 const GHOST = 17;
 const CAPSULE_HALF = 15;
 const MARKERS_HALF = 44;
+const PING_RADIUS = 34;
 const LANDING_MS = 700;
 
 type Layout = {
@@ -68,8 +67,51 @@ const TALL: Layout = {
   agentAt: stop => ({ x: stop.x - 72, y: stop.y }),
 };
 
-const MarkersDone = ({ at }: { at: Point }) => {
-  const plan = { id: 'ledger', label: 'ledger/', x: at.x, y: at.y - CAPSULE_HALF };
+type StopName = (typeof STOPS)[number]['name'];
+
+interface StopPartProps {
+  name: StopName;
+  at: Point;
+}
+
+const StopGround = ({ name, at }: StopPartProps) =>
+  name === 'markers' ? (
+    <rect
+      x={at.x - MARKERS_HALF}
+      y={at.y - CAPSULE_HALF}
+      width={MARKERS_HALF * 2}
+      height={CAPSULE_HALF * 2}
+      rx={CAPSULE_HALF}
+      className='fill-surface'
+    />
+  ) : (
+    <circle cx={at.x} cy={at.y} r={GHOST} className='fill-surface' />
+  );
+
+interface EmptyStopProps {
+  at: Point;
+  until: number;
+}
+
+const EmptyStop = ({ at, until }: EmptyStopProps) => (
+  <Part steps={[1]} until={until}>
+    <circle
+      cx={at.x}
+      cy={at.y}
+      r={GHOST}
+      strokeWidth='1.5'
+      strokeDasharray='4 4'
+      className='fill-surface stroke-ink/35'
+    />
+  </Part>
+);
+
+interface MarkersDoneProps {
+  at: Point;
+}
+
+const MarkersDone = ({ at }: MarkersDoneProps) => {
+  const plan = openPlan('ledger', 'ledger/', { x: at.x, y: at.y - CAPSULE_HALF });
   return (
     <>
       <PlanTree plans={[{ ...plan, state: 'started' }]} />
@@ -80,12 +122,12 @@ const MarkersDone = ({ at }: { at: Point }) => {
   );
 };
 
-const drawn = (at: Point): ReactNode[] => [
-  <MarkersDone key='markers' at={at} />,
-  <Commit key='commit' {...at} delay={LANDING_MS} />,
-  <Commit key='stamp' {...at} kind='stamp' delay={LANDING_MS} />,
-  <PopCheck key='check' {...at} delay={LANDING_MS} />,
-];
+const ReachedStop = ({ name, at }: StopPartProps) => {
+  if (name === 'markers') return <MarkersDone at={at} />;
+  if (name === 'commit') return <Commit {...at} delay={LANDING_MS} />;
+  if (name === 'stamp') return <Commit {...at} kind='stamp' delay={LANDING_MS} />;
+  return <PopCheck {...at} delay={LANDING_MS} />;
+};
 
 const drawingOf = ({ canvas, rail, stops, textAt, anchor, agentAt }: Layout) => {
   const legs: Leg[] = stops.map(stop => ({ to: agentAt(stop), tag: 'above' }));
@@ -101,31 +143,11 @@ const drawingOf = ({ canvas, rail, stops, textAt, anchor, agentAt }: Layout) => 
         const text = textAt(stop);
         return (
           <g key={name}>
-            {index === MARKERS ? (
-              <rect
-                x={stop.x - MARKERS_HALF}
-                y={stop.y - CAPSULE_HALF}
-                width={MARKERS_HALF * 2}
-                height={CAPSULE_HALF * 2}
-                rx={CAPSULE_HALF}
-                className='fill-surface'
-              />
-            ) : (
-              <circle cx={stop.x} cy={stop.y} r={GHOST} className='fill-surface' />
-            )}
-            {index !== MARKERS && (
-              <Part steps={[1]} until={step}>
-                <circle
-                  cx={stop.x}
-                  cy={stop.y}
-                  r={GHOST}
-                  strokeWidth='1.5'
-                  strokeDasharray='4 4'
-                  className='fill-surface stroke-ink/35'
-                />
-              </Part>
-            )}
-            <Part steps={[step]}>{drawn(stop)[index]}</Part>
+            <StopGround name={name} at={stop} />
+            {name !== 'markers' && <EmptyStop at={stop} until={step} />}
+            <Part steps={[step]}>
+              <ReachedStop name={name} at={stop} />
+            </Part>
             <FigureText x={text.x} y={text.y} kind='name' anchor={anchor}>
               {name}
             </FigureText>
@@ -135,7 +157,7 @@ const drawingOf = ({ canvas, rail, stops, textAt, anchor, agentAt }: Layout) => 
               </FigureText>
             </Part>
             <OnArrival actor={AGENT} stop={index}>
-              <Ping {...stop} r={34} />
+              <Ping {...stop} r={PING_RADIUS} />
             </OnArrival>
           </g>
         );
@@ -144,7 +166,10 @@ const drawingOf = ({ canvas, rail, stops, textAt, anchor, agentAt }: Layout) => 
       <NextAgents
         canvas={canvas}
         stepCount={STEPS.length}
-        stops={legs.map((leg, index) => ({ leg, act: <Ping {...(stops[index] ?? leg.to)} r={34} colour='holds' /> }))}
+        stops={legs.map((leg, index) => ({
+          leg,
+          act: <Ping {...(stops[index] ?? leg.to)} r={PING_RADIUS} colour='holds' />,
+        }))}
       />
     </>
   );
