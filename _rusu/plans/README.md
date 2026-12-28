@@ -25,7 +25,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 - [x] [install/](install/README.md) -> the way a project receives Rusu and keeps it current. The upgrade is not mature, on purpose
 - [x] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
 - [x] [website/](website/README.md) -> a public face for Rusu
-- [~] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet
+- [x] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet
 - [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
 - [x] [workspace/](workspace/README.md) -> the one Bun workspace the sites and their shared packages live in
 - [x] [license.md](license.md) -> the license of Rusu and the permission for the files it places in a project
@@ -33,7 +33,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-Next is the review by the user in [docs/](docs/README.md).
+Nothing is next.
 
 # Open threads
 

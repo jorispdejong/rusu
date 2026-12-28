@@ -27,13 +27,13 @@ The `README.md` at the root of the repository leads to the docs. It gives the pr
 # Plans
 
 - [x] [for-agents/](for-agents/README.md) -> the pages an agent reads and acts on, as Markdown, and how a page hands its Markdown out
-- [~] [for-humans/](for-humans/README.md) -> the pages that explain the whole of Rusu through figures, one level at a time, and where the user designs it
+- [x] [for-humans/](for-humans/README.md) -> the pages that explain the whole of Rusu through figures, one level at a time, and where the user designs it
 - [x] [ideas/](ideas/README.md) -> the part in which the user designs a system that is in progress or only an idea
 - [x] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
 
 # Cursor
 
-Next is the review by the user in [for-humans/](for-humans/README.md).
+Nothing is next.
 
 # Open threads
 

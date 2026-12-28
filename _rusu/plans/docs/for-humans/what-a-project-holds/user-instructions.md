@@ -62,7 +62,7 @@ At rest the agent stands by the command. In the wide composition user B, the pro
 - [x] Build the figure A tool only one user has.
 - [x] The user reviews the figure Set up once.
 - [x] The user reviews the figure Three kinds of instructions.
-- [~] The user reviews the figure A tool only one user has.
+- [x] The user reviews the figure A tool only one user has.
 
 ## Open threads
 
