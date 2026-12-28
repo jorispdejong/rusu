@@ -149,6 +149,25 @@
       "apps/docs/src/visual/pages/for-humans/using-it/where-to-work/one-path-down.tsx"
     ]
   },
+  "docs/for-humans/what-a-project-holds": {
+    "verdict": "cleaned",
+    "at": "10a16e0afa919ac6df3868c66799647e2f8e757f83a7c5f8b9a44bc0baf32968",
+    "date": "2026-12-28",
+    "files": [
+      "_rusu/plans/docs/for-humans/what-a-project-holds/MEMORY.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/README.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/coverage.json",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/user-instructions.md",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/figures.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/kinds-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/kinds-story.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/scope-note.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/set-up-once.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/set-up-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/set-up-story.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/user-instructions/three-kinds.tsx"
+    ]
+  },
   "docs/for-humans/what-a-project-holds/engine": {
     "verdict": "cleaned",
     "at": "425e61777c3d6edaa88072e5a69172f9d3ed83f3ef0f27c9a6de9c3441ffe144",
