@@ -2,8 +2,6 @@ import type { Leg } from '@/figure/agent/route';
 import type { Box, Point } from '@/figure/look/point';
 import type { Row } from '@/visual/pages/for-humans/parts';
 
-export type Bend = { from: Point; to: Point };
-
 export type Line = { at: Point; text: string };
 
 export type Scene = {
@@ -15,7 +13,14 @@ export type Scene = {
   plans: Row;
   hook: { outline: Box; row: Row; note: Line[] };
   program: { place: Box; carried: Row; install: Point; installNote: Line[]; drift: Point };
-  commit: { x: number; y: number; width: number; caption: Point; moments: number[]; toHook: Bend };
+  commit: {
+    x: number;
+    y: number;
+    width: number;
+    caption: Point;
+    moments: number[];
+    toHook: { from: Point; to: Point };
+  };
   committer: { from: Point; commit: Leg; onward: Leg; exit: Point };
 };
 
