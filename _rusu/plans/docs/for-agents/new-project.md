@@ -17,7 +17,7 @@ The page stands at `/for-agents/new-project`. It starts at the choice of the fol
 ## Steps
 
 - [x] Design and write the page.
-- [ ] Try a new project against the real addresses.
+- [x] Try a new project against the real addresses.
 
 ## Open threads
 

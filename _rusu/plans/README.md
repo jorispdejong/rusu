@@ -33,7 +33,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-Inside [docs/](docs/README.md), the pages for agents are next to try against the real addresses, some figures miss a part that can be drawn now, and the others wait for the review of the user. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [library/](library/README.md), the rules that belong to one project can leave the templates now, and the rest waits for answers of the user. Inside [install/](install/README.md), the first upgrade of this repository waits for a newer release.
+Inside [docs/](docs/README.md), some figures miss a part that can be drawn now, and the others wait for the review of the user. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Inside [library/](library/README.md), the rules that belong to one project can leave the templates now, and the rest waits for answers of the user. Inside [install/](install/README.md), the first upgrade of this repository waits for a newer release.
 
 # Open threads
 

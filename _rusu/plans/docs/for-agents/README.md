@@ -18,14 +18,14 @@ The part has a top page that tells an agent which state its project is in. Each 
 
 - [x] [overview.md](overview.md) -> the top page, which tells an agent the state of its project and where to go on
 - [x] [install.md](install.md) -> the page that gets the `rusu` command on a machine
-- [~] [new-project.md](new-project.md) -> the page from choosing the folder to the moment `rusu init` takes over
+- [x] [new-project.md](new-project.md) -> the page from choosing the folder to the moment `rusu init` takes over
 - [x] [existing-project.md](existing-project.md) -> the page on which the agent explains and the user decides, for a project that holds code
 - [x] [markdown.md](markdown.md) -> the Markdown of a page, at its own address and at the plain one for an agent
 - [x] [copy-page.md](copy-page.md) -> the control beside the title that hands a person the Markdown of a page
 
 # Cursor
 
-Next is to try a new project against the real addresses, in [new-project.md](new-project.md).
+No step of the pages for agents is open. The question that waits for the user is in the Open threads of [markdown.md](markdown.md).
 
 # Open threads
 
