@@ -1,8 +1,10 @@
 {
+  "copy-page.md": {
+    "apps/docs/src/page/copy-page.tsx": "ed4fb8ef36ed62626e02e7fb8782d38252d12066f4aec33524c286394e889cea"
+  },
   "markdown.md": {
     "apps/docs/src/app/raw/[[...path]]/route.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
     "apps/docs/src/content-tree/markdown-address.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda",
-    "apps/docs/src/page/copy-page.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/tests/content-tree/markdown-address.test.ts": "85dda4605eae4982c17bf3dc0bd98a66b1ec647a34ac32d166032449209efeda"
   }
 }

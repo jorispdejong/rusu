@@ -62,5 +62,29 @@
     "createdAt": "2026-12-28T01:23:59Z",
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-dbc8": {
+    "path": "_rusu/plans/docs/for-agents/markdown.md",
+    "header": "A setting for caches that does nothing",
+    "problem": "The address of a docs page gives a person the rendered page and gives an agent the plain text. The site tells caches, the places that keep copies of a page, that the answer depends on who asks. It does so with a setting named Vary. That setting never reaches the live site: https://docs.rusu.app/for-agents answers without it, because the framework replaces it on pages that are built ahead of time. Nothing goes wrong today, because every answer also tells caches to check with the site before each use. So the setting is in the code and has no effect on these pages.",
+    "question": "What should happen to this setting?",
+    "options": [
+      {
+        "label": "Remove it",
+        "description": "The code no longer promises what the site does not do. Checking with the site before each use stays as the protection."
+      },
+      {
+        "label": "Make it work",
+        "description": "Look for a way to get the setting onto the live answers, as a second protection. It is not known yet whether the hosting allows it."
+      },
+      {
+        "label": "Leave it",
+        "description": "The setting stays without effect, and the plan keeps saying so."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:27:26Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   }
 }

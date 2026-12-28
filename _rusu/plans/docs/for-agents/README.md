@@ -6,22 +6,26 @@ A person who starts with Rusu works solely through agents. They want to hand the
 
 ## Approach
 
-The person says "Read docs.rusu.app/for-agents and add Rusu to my project", and the agent does everything else, from the installation to the setup of the project. The hero and the install page of the [website](../../website/README.md) lead with that prompt, as [MEMORY.md](../../website/MEMORY.md) of the website holds. The agent lands on the top page of this part. An agent that is sent to `docs.rusu.app` alone gets there through the [first page](../site/first-page.md).
+The person gives their agent one prompt, and the agent does everything else, from the installation to the setup of the project. The text of the prompt is held by [utils.md](../../workspace/utils.md). Where the website shows it is held by the [MEMORY.md](../../website/MEMORY.md) of the website. The prompt sends the agent to the top page of this part. An agent that is sent to `docs.rusu.app` alone gets there through the [first page](../site/first-page.md).
 
-The part covers what an agent needs before a project holds `_rusu/`, and stops where `rusu init` takes over. From there the command prints each next step, and the manuals in the project say how to work in it. So a fact that the command prints or a manual holds is never repeated on a page, because the copy goes stale. The explanation of how Rusu works is the prose of [for-humans/](../for-humans/README.md), and this part links to it.
+The part covers what an agent needs before a project holds `_rusu/`, and stops where `rusu init` takes over. From there the command prints each next step, and the manuals in the project say how to work in it. A page never repeats what the command prints or a manual holds, because the copy goes stale. The explanation of how Rusu works is the prose of [for-humans/](../for-humans/README.md), and this part links to it.
 
-A page for agents is a Markdown file and nothing else, under `apps/docs/content/01-for-agents/`. It is text an agent can act on. A person may read it too. For them the site puts a shell around the Markdown, with the list of pages, the outline of the page, and the control at the top right that copies the Markdown. The header names the part "For agents".
+A page for agents is a Markdown file and nothing else, under `apps/docs/content/01-for-agents/`. It is text an agent can act on. A person may read it too, on a rendered page. The look of that page and the shell around it are held by [site/](../site/README.md), because the other parts share them.
 
-The look of a page and the shell around it are held by [site/](../site/README.md), because the other parts share them.
+The part has a top page that tells an agent which state its project is in. Each thing the agent then does has its own page. A page is complete for the agent that opens it, and is written by [HOW_TO_WRITE_INSTRUCTIONS.md](../../../docs/HOW_TO_WRITE_INSTRUCTIONS.md). Links between the pages lead to their Markdown addresses, so any tool that follows one gets Markdown. What such a link does on a rendered page is held by [page.md](../site/page.md).
 
 # Plans
 
-- [~] [pages.md](pages.md) -> what the pages for agents say, page by page
-- [x] [markdown.md](markdown.md) -> the Markdown of a page, at its own address and through the control beside its title
+- [x] [overview.md](overview.md) -> the top page, which tells an agent the state of its project and where to go on
+- [x] [install.md](install.md) -> the page that gets the `rusu` command on a machine
+- [~] [new-project.md](new-project.md) -> the page from choosing the folder to the moment `rusu init` takes over
+- [x] [existing-project.md](existing-project.md) -> the page on which the agent explains and the user decides, for a project that holds code
+- [x] [markdown.md](markdown.md) -> the Markdown of a page, at its own address and at the plain one for an agent
+- [x] [copy-page.md](copy-page.md) -> the control beside the title that hands a person the Markdown of a page
 
 # Cursor
 
-The pages are written. What is left in [pages.md](pages.md) is to try them against the real addresses, which waits for a release and for the docs to go online.
+Next is to try a new project against the real addresses, in [new-project.md](new-project.md).
 
 # Open threads
 
