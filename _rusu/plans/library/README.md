@@ -17,11 +17,11 @@ An index at the top of the library says when a project takes each template. A pr
 - [~] [templates.md](templates.md) -> the templates in `library/conventions/` and what a template holds
 - [x] [reach.md](reach.md) -> the index of the library and the command a project reads it through
 - [x] [prompts.md](prompts.md) -> the reusable prompts a user sends by naming their file
-- [ ] [design-step.md](design-step.md) -> the rule that a screen is researched and drawn before it is built
+- [!] [design-step.md](design-step.md) -> the rule that a screen is researched and drawn before it is built, awaiting answers to q-eb08 and q-2adf
 
 # Cursor
 
-[templates.md](templates.md) is next, with the rewrite of the templates. [design-step.md](design-step.md) is framed and not designed.
+[templates.md](templates.md) is next. The rules of one project and of another part of the stack can leave the templates now, and the weighing of an idea can move to the intake manual. Its other steps wait for q-2adf, q-b681 and q-de75. [design-step.md](design-step.md) waits for q-eb08 first.
 
 # Open threads
 

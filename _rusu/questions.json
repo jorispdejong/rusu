@@ -43,6 +43,30 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
+  "q-2adf": {
+    "path": "_rusu/plans/library/templates.md",
+    "header": "Matters of choice in a template",
+    "problem": "The library of Rusu holds templates, which are ready-made rules an agent copies into a project when the project takes up a language or a tool. The plan says a template holds only what is true of any project on that part of the stack. The templates also hold rules that are a matter of choice. One is the ban on useMemo, a function of React that remembers the result of a calculation. React itself calls it valuable in a few cases, such as a slow calculation: https://react.dev/reference/react/useMemo. Others are that an event handler is named handleClose and that a file stays under about 200 lines. Taken literally, the plan removes all of these. But two of your projects write React with rules that come from the template, and both kept these three. What they replaced was tied to one project or one tool, such as the names of components and the test runner. That kind leaves the templates whatever you answer.",
+    "question": "What should a template do with a rule that is a matter of choice?",
+    "options": [
+      {
+        "label": "Leave it out",
+        "description": "A template holds only facts about the tool and rules that hold in every project. It gets much shorter, and each project makes its own choices. Where your own choices are then kept, so you do not repeat them per project, becomes the next question."
+      },
+      {
+        "label": "Mark it as a choice",
+        "description": "The choices stay, apart from the rest, each with its reason and when it does not fit. The agent that takes the template weighs each one for the project."
+      },
+      {
+        "label": "Keep it as a rule",
+        "description": "The library carries one opinionated way of working, and a project that disagrees changes its own copy. The sentence in the plan is rewritten to say so."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T05:15:46Z",
+    "provider": "claude-code",
+    "session": "d36a45b7-ce01-4163-adec-1153d129ae70"
+  },
   "q-3481": {
     "path": "_rusu/plans/docs/site/figure-kit/player.md",
     "header": "Step chosen before a story starts",
@@ -211,6 +235,38 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
+  "q-b681": {
+    "path": "_rusu/plans/library/templates.md",
+    "header": "Outside tools with a template",
+    "problem": "Some rules of a project are about a tool outside the repository, such as where designs are drawn or where work is tracked. The library of Rusu has templates for issue trackers in general, for Linear, for LangSmith and for Supabase. The plan names a design tool as an example of what is missing, and no list says what else is. An agent can work in each of the tools below. Three of your projects have rules for Paper, so that template can start from them. For the other tools the rules have to be researched first. Whether the general rule of designing before building gets a template of its own is a separate question.",
+    "question": "Which outside tools should the library still get a template for?",
+    "options": [
+      {
+        "label": "Paper",
+        "description": "How an agent organizes and draws designs in Paper, from the rules your projects share. Its connection for agents is described at https://paper.design/docs/mcp."
+      },
+      {
+        "label": "Figma",
+        "description": "The same for Figma, where agents can draw since it opened its files to them: https://developers.figma.com/docs/figma-mcp-server/write-to-canvas."
+      },
+      {
+        "label": "GitHub Issues",
+        "description": "A second issue tracker beside Linear, on top of the same general template."
+      },
+      {
+        "label": "GitHub as the remote",
+        "description": "How branches, pull requests and releases are handled on GitHub. Today each project writes this in its own project manual."
+      },
+      {
+        "label": "None",
+        "description": "The library covers no further outside tool for now, and this step leaves the plan."
+      }
+    ],
+    "multiSelect": true,
+    "createdAt": "2026-12-28T05:15:32Z",
+    "provider": "claude-code",
+    "session": "d36a45b7-ce01-4163-adec-1153d129ae70"
+  },
   "q-bb00": {
     "path": "_rusu/plans/docs/for-humans/add-to-project/overview.md",
     "header": "A file count that went stale",
@@ -299,6 +355,26 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
+  "q-de75": {
+    "path": "_rusu/plans/library/templates.md",
+    "header": "A second yes before building",
+    "problem": "The library of Rusu has a template on working with an issue tracker, the list where ideas and tasks are kept. In it you accept an idea, and an agent then designs a plan for it. When another agent is to build that plan, the first one sets the issue to Ready. Nobody asks you again before the building starts. The plan leaves open whether you should give a second yes at that point.",
+    "question": "Should an issue wait for your yes between its design and its building?",
+    "options": [
+      {
+        "label": "No, one status",
+        "description": "Ready means designed, and any agent may build it. Your one decision is accepting the idea. The template stays as it is."
+      },
+      {
+        "label": "Yes, two statuses",
+        "description": "An agent sets the issue to designed, and only you move it to ready to build. Nothing is built from the tracker before that. The Linear template gets the extra status too."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T05:15:32Z",
+    "provider": "claude-code",
+    "session": "d36a45b7-ce01-4163-adec-1153d129ae70"
+  },
   "q-e209": {
     "path": "_rusu/plans/docs",
     "header": "Changes to page texts go unnoticed",
@@ -338,6 +414,30 @@
     "createdAt": "2026-12-28T01:45:07Z",
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-eb08": {
+    "path": "_rusu/plans/library/design-step.md",
+    "header": "The form of the design rule",
+    "problem": "The library of Rusu is to offer the rule that a screen is researched and drawn before it is built. Three of your projects hold the rule that a screen is drawn first, in much the same words and around the design tool Paper: https://paper.design. Two of these also hold a separate text on the research, which says how a few respected products are studied before a familiar part, such as a search, is designed. A fourth project holds the research text and no rule on drawing. For issue trackers the library has one general template, and one per product that adds to it.",
+    "question": "In which form should the library offer the rule?",
+    "options": [
+      {
+        "label": "Research and drawing apart",
+        "description": "One general template for the research, one general template for drawing before building, and one per design tool. A project without a design tool can take the research alone."
+      },
+      {
+        "label": "One general template",
+        "description": "Research and drawing stand together in one template, and one per design tool adds to it. A project takes the whole way of working at once."
+      },
+      {
+        "label": "Only per design tool",
+        "description": "The rule is part of the template of a tool, such as Paper. This is closest to how your projects hold it now. A second design tool repeats the rule, and a project without one gets nothing."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T05:15:46Z",
+    "provider": "claude-code",
+    "session": "d36a45b7-ce01-4163-adec-1153d129ae70"
   },
   "q-f19d": {
     "path": "_rusu/plans/docs/ideas",

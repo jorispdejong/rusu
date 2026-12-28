@@ -26,14 +26,44 @@ A template holds only what is true of any project that uses its language, framew
 - A review is a reading of the best practices template, so the library holds no separate review template.
 - A kind of tool that many products offer has one template for what holds whatever the product is, and one template per product that adds to it. The issue tracker is such a kind. `issues` holds the line between a tracker and the plan folders, and `linear` holds how that is done in Linear.
 
+### The kinds of rule
+
+A template holds rules of these kinds, and the kind decides what happens to a rule.
+
+- **A fact of the part** is true wherever the part is used, such as a limit of an API. It stays. A fact that holds for some versions only is checked against the documentation or by trying it, and leaves once it no longer holds.
+- **A rule of Rusu** follows from Rusu itself, such as code without comments. It stays.
+- **A rule of one project** names something only that project has, such as a user id on every log call or a component library. It leaves. When a general rule stands behind it, that rule stays without the name.
+- **A rule of another part of the stack** holds only for a project that also uses that part, such as a rule of Next.js in a template on React. It moves to the template of that part, which is made when the library has none. So React, Next.js and Zustand each have a template, and the `needs` of a template in the index names only what every project that takes it uses.
+- **A matter of choice** fits any project on the part, and a good project may do otherwise. The ban on `useMemo` is one. What a template does with it waits for q-2adf.
+
+The test runs in order. Picture a project that uses the part, and nothing else but what the `needs` names. A rule that is false there or points at nothing belongs to one project or to another part. Of a rule that makes sense there, ask whether a good project on the part could do the opposite. When it could, the rule is a matter of choice.
+
+The answer to q-2adf decides the following.
+
+- **Left out.** The rewrite removes the choices. Where a developer keeps the choices they always make then has no home, so it is raised as a question.
+- **Marked as a choice.** Each choice stands apart from the rest of its template, with its reason and when it does not fit.
+- **Kept as a rule.** The choices stay as they are. The sentence above on what a template holds is rewritten to say that the library carries one way of working.
+
+Under the last two answers, the choices a developer always makes live in the templates.
+
+### Tools outside the repository
+
+Such a tool has rules an agent cannot read from the code, such as where a design is drawn. The library covers the issue tracker in general, Linear, LangSmith and Supabase. Which further tools get a template waits for q-b681. The general rule that a screen is designed before it is built belongs to [design-step.md](design-step.md), and a template for a design tool adds to whatever form that rule gets.
+
+An issue names its plan, and a plan names no issue, because an issue changes without a commit and nothing flags a plan that names it.
+
 ## Steps
 
-- [~] Templates for the conventions that reach outside a repository, such as a design tool and an issue tracker
-- [ ] Refine and rewrite the templates, so each holds only what is true of any project that uses its part of the stack
+- [ ] The rules of one project and of another part of the stack leave the templates or move to the template of their part. The index follows, and so do the docs figures that draw the name of a template that changes.
+- [ ] How an idea is weighed moves from `issues` to the intake manual of the engine, which [entering-and-leaving.md](../engine/recursive-planning/entering-and-leaving.md) holds. It is true of a request from any source, and everyone who picks up an issue reads that manual first. `issues` keeps what happens to the issue.
+- [!] The matters of choice in the templates, awaiting answer to q-2adf
+- [!] Templates for further tools outside the repository, awaiting answer to q-b681
+- [!] Whether the status Ready of `issues` and `linear` splits in two, awaiting answer to q-de75
 
 ## Open threads
 
-- Whether a developer keeps a set of templates they always take.
-- Whether an issue names its plan or a plan names its issue. `issues` holds the first.
-- Whether Ready is one status, or a status an agent sets and a second one the user sets as the word to build.
-- How an idea is taken in is stated in `issues`. It holds for a request from any source, so its home may be the intake manual of the engine.
+No open threads yet.
+
+## Supporting docs
+
+- Before rewriting a template, read [rules-in-the-templates.md](_docs/rules-in-the-templates.md), which names the rules of each kind per template.
