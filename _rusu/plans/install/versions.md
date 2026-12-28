@@ -29,4 +29,4 @@ A command finds the record by walking up from the current folder. A folder with 
 
 `--source <address>` checks another source than the recorded one.
 
-When the binary is older than the version the project records, the check adds a line that says so and names `rusu self update`.
+When the binary is older than the version the project records, the check adds a line that says so and names `rusu self update`. A command that would place a version newer than the binary is refused with the same advice, as [first-install.md](first-install.md) and [upgrade.md](upgrade.md) hold.

@@ -37,7 +37,7 @@ The one exception is the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md`. It belongs
 
 A change in `engine/` or `cli/` reaches the agents of this repository only through a release and an upgrade. This repository upgrades only when the user asks for it. Each step of an upgrade needs the one before it, so they run in this order, once the release is published: `rusu self update`, then `rusu upgrade`, then `rusu hooks install`.
 
-The `rusu` command on the path is a release. A build of the source reports the version `0.0.0`, and `rusu upgrade` refuses to run from it. So a build made while working on `cli/` is run by its path under `cli/target/` and never installed over the release.
+The `rusu` command on the path is a release. A build of the source reports the version `0.0.0`, and a command refuses to place an engine newer than itself, both in a new install with `rusu init` and in `rusu upgrade`. So a build made while working on `cli/` is run by its path under `cli/target/` and never installed over the release.
 
 ## Git
 

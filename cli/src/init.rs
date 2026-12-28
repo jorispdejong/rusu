@@ -1,6 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
+use crate::check;
 use crate::engine::{self, PROMPTS, ROOT, SETUP, STARTERS};
 use crate::error::Error;
 use crate::files;
@@ -31,14 +32,14 @@ struct Conflict {
 
 pub fn run(project: &Path, args: &[String]) -> Result<String, Error> {
     match args {
-        [] => execute(project, crate::HOME),
+        [] => execute(project, crate::HOME, Version::parse(crate::binary_version())),
         [flag] if flag == "--finish" => finish(project),
-        [flag, address] if flag == "--source" => execute(project, address),
+        [flag, address] if flag == "--source" => execute(project, address, Version::parse(crate::binary_version())),
         _ => Err(Error::Usage(USAGE.to_string())),
     }
 }
 
-pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
+pub fn execute(project: &Path, address: &str, binary: Option<Version>) -> Result<String, Error> {
     let has_repository = project.join(".git").exists();
     if !has_repository {
         if let Some(repository) = source::enclosing_repository(project)? {
@@ -68,6 +69,7 @@ pub fn execute(project: &Path, address: &str) -> Result<String, Error> {
     }
     files::remove_tree(&workspace);
     let version = source::newest(address)?;
+    check::refuse_older(binary, version)?;
     let target = Record { source: address.to_string(), version };
     let clone = std::env::temp_dir().join(format!("rusu-init-{}-{}", std::process::id(), RUNS.fetch_add(1, Ordering::SeqCst)));
     let result = source::clone(address, version, &clone).and_then(|()| {

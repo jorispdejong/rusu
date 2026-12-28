@@ -36,7 +36,7 @@ fn world() -> World {
     let project = Folder::new("project");
     git(&project.0, &["init", "--quiet"]);
     put(&project.0, ".gitignore", ".venv/\n");
-    rusu::init::execute(&project.0, &source.0.display().to_string()).unwrap();
+    rusu::init::execute(&project.0, &source.0.display().to_string(), None).unwrap();
     commit(&project.0, "install rusu");
 
     put(&source.0, "engine/docs/MANUAL.md", "one\ntwo\nthree\nfour\n");

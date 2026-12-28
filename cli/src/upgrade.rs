@@ -53,11 +53,7 @@ pub fn open(start: &Path, binary: Option<Version>) -> Result<String, Error> {
     if newest <= record.version {
         return Ok(format!("up to date: {}", record.version));
     }
-    if let Some(binary) = binary {
-        if binary < newest {
-            return Err(Error::OldBinary(binary.to_string(), newest.to_string()));
-        }
-    }
+    check::refuse_older(binary, newest)?;
     let stage = std::env::temp_dir().join(format!("rusu-upgrade-{}-{}", std::process::id(), RUNS.fetch_add(1, Ordering::SeqCst)));
     let result = prepare(&project, &record_path, &record, newest, &stage);
     files::remove_tree(&stage);

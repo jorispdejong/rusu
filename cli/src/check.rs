@@ -31,6 +31,13 @@ pub fn behind(binary: Option<Version>, recorded: Version) -> String {
     }
 }
 
+pub fn refuse_older(binary: Option<Version>, placed: Version) -> Result<(), Error> {
+    match binary {
+        Some(binary) if binary < placed => Err(Error::OldBinary(binary.to_string(), placed.to_string())),
+        _ => Ok(()),
+    }
+}
+
 fn parse_args(args: &[String]) -> Result<Option<String>, Error> {
     match args {
         [] => Ok(None),

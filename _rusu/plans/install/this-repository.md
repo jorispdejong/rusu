@@ -22,7 +22,7 @@ The root settings file holds settings of this repository beside the one of the e
 
 ### The command
 
-The `rusu` command on the path is a release. A build of the source reports the version `0.0.0`, and `rusu upgrade` refuses to run from it. So a build made while working on `cli/` is run by its path under `cli/target/` and never installed over the release.
+The `rusu` command on the path is a release. A build of the source reports the version `0.0.0`, so `rusu upgrade` and a new install with `rusu init` refuse to run from it. So a build made while working on `cli/` is run by its path under `cli/target/` and never installed over the release.
 
 A release comes in this order, because each step needs the one before it.
 

@@ -3,6 +3,7 @@ mod support;
 use std::path::Path;
 
 use rusu::error::Error;
+use rusu::version::Version;
 use support::{git, put, refusal, text, Folder};
 
 fn commit(folder: &Path, tag: &str) {
@@ -40,7 +41,7 @@ fn places_the_newest_version_and_records_it() {
     let source = source();
     let project = project();
     let address = source.0.display().to_string();
-    assert_eq!(rusu::init::execute(&project.0, &address), Ok(format!("installed: Rusu 0.2.0 from {address}")));
+    assert_eq!(rusu::init::execute(&project.0, &address, None), Ok(format!("installed: Rusu 0.2.0 from {address}")));
     assert_eq!(text(&project.0, "_rusu/docs/recursive-planning/INSTRUCTIONS.md"), "new manual\n");
     assert_eq!(text(&project.0, "_rusu/prompts/base.md"), "prompt\n");
     assert!(!project.0.join("_rusu/conventions").exists());
@@ -59,7 +60,7 @@ fn replaces_an_engine_folder_whole_when_no_record_exists() {
     let project = project();
     put(&project.0, "_rusu/docs/stale.md", "stale\n");
     put(&project.0, "_rusu/PROJECT.md", "the project manual\n");
-    rusu::init::execute(&project.0, &source.0.display().to_string()).unwrap();
+    rusu::init::execute(&project.0, &source.0.display().to_string(), None).unwrap();
     assert!(!project.0.join("_rusu/docs/stale.md").exists());
     assert_eq!(text(&project.0, "_rusu/PROJECT.md"), "the project manual\n");
 }
@@ -69,9 +70,9 @@ fn refuses_a_project_that_holds_a_record() {
     let source = source();
     let project = project();
     let address = source.0.display().to_string();
-    rusu::init::execute(&project.0, &address).unwrap();
+    rusu::init::execute(&project.0, &address, None).unwrap();
     put(&project.0, "_rusu/docs/recursive-planning/INSTRUCTIONS.md", "edited\n");
-    assert_eq!(rusu::init::execute(&project.0, &address), Err(Error::Installed("0.2.0".to_string())));
+    assert_eq!(rusu::init::execute(&project.0, &address, None), Err(Error::Installed("0.2.0".to_string())));
     assert_eq!(text(&project.0, "_rusu/docs/recursive-planning/INSTRUCTIONS.md"), "edited\n");
 }
 
@@ -87,12 +88,26 @@ fn creates_the_repository_of_a_folder_that_has_none() {
 }
 
 #[test]
+fn a_command_older_than_the_newest_version_is_refused_before_anything_is_written() {
+    let source = source();
+    let address = source.0.display().to_string();
+    let folder = Folder::new("plain");
+    assert_eq!(
+        rusu::init::execute(&folder.0, &address, Version::parse("0.1.0")),
+        Err(Error::OldBinary("0.1.0".to_string(), "0.2.0".to_string()))
+    );
+    assert_eq!(std::fs::read_dir(&folder.0).unwrap().count(), 0);
+    rusu::init::execute(&folder.0, &address, Version::parse("0.2.0")).unwrap();
+    assert_eq!(rusu::init::execute(&folder.0, &address, Version::parse("0.1.0")), Err(Error::Installed("0.2.0".to_string())));
+}
+
+#[test]
 fn refuses_a_folder_inside_another_repository() {
     let source = source();
     let outer = project();
     let inner = outer.0.join("inner");
     std::fs::create_dir_all(&inner).unwrap();
-    assert!(matches!(rusu::init::execute(&inner, &source.0.display().to_string()), Err(Error::InsideRepository(_, _))));
+    assert!(matches!(rusu::init::execute(&inner, &source.0.display().to_string(), None), Err(Error::InsideRepository(_, _))));
     assert_eq!(std::fs::read_dir(&inner).unwrap().count(), 0);
 }
 
@@ -102,8 +117,8 @@ fn creates_no_repository_when_the_source_cannot_be_placed() {
     let empty = project();
     put(&empty.0, "file.txt", "content\n");
     commit(&empty.0, "v0.1.0");
-    assert!(rusu::init::execute(&folder.0, "/no/such/source").is_err());
-    assert!(rusu::init::execute(&folder.0, &empty.0.display().to_string()).is_err());
+    assert!(rusu::init::execute(&folder.0, "/no/such/source", None).is_err());
+    assert!(rusu::init::execute(&folder.0, &empty.0.display().to_string(), None).is_err());
     assert_eq!(std::fs::read_dir(&folder.0).unwrap().count(), 0);
 }
 
@@ -115,7 +130,10 @@ fn refuses_a_source_without_an_engine() {
     commit(&folder.0, "v0.1.0");
     let project = project();
     let address = folder.0.display().to_string();
-    assert_eq!(rusu::init::execute(&project.0, &address), Err(Error::NoEngine(address, "0.1.0".to_string(), "engine/docs".to_string())));
+    assert_eq!(
+        rusu::init::execute(&project.0, &address, None),
+        Err(Error::NoEngine(address, "0.1.0".to_string(), "engine/docs".to_string()))
+    );
     assert!(!project.0.join("_rusu").exists());
 }
 
@@ -126,7 +144,7 @@ fn leaves_a_prompt_the_project_holds_and_names_it() {
     put(&project.0, "_rusu/prompts/base.md", "the project's own prompt\n");
     let address = source.0.display().to_string();
     assert_eq!(
-        rusu::init::execute(&project.0, &address),
+        rusu::init::execute(&project.0, &address, None),
         Ok(format!("installed: Rusu 0.2.0 from {address}\nleft as the project holds them:\n  _rusu/prompts/base.md"))
     );
     assert_eq!(text(&project.0, "_rusu/prompts/base.md"), "the project's own prompt\n");
@@ -139,7 +157,7 @@ fn places_a_version_that_holds_no_scripts_folder() {
     commit(&source.0, "v0.3.0");
     let project = project();
     let address = source.0.display().to_string();
-    assert_eq!(rusu::init::execute(&project.0, &address), Ok(format!("installed: Rusu 0.3.0 from {address}")));
+    assert_eq!(rusu::init::execute(&project.0, &address, None), Ok(format!("installed: Rusu 0.3.0 from {address}")));
     assert_eq!(text(&project.0, "_rusu/docs/recursive-planning/INSTRUCTIONS.md"), "unreleased manual\n");
     assert!(!project.0.join("_rusu/_scripts").exists());
 }
@@ -158,7 +176,7 @@ fn source_with_an_import() -> Folder {
 fn install(project: &Folder) -> String {
     let source = source_with_an_import();
     let address = source.0.display().to_string();
-    rusu::init::execute(&project.0, &address).unwrap().replace(&address, "<source>")
+    rusu::init::execute(&project.0, &address, None).unwrap().replace(&address, "<source>")
 }
 
 #[test]
@@ -182,7 +200,7 @@ fn open(files: &[(&str, &str)]) -> (Folder, String) {
 }
 
 fn go_on(project: &Folder) -> String {
-    rusu::init::execute(&project.0, "an address nobody reads").unwrap()
+    rusu::init::execute(&project.0, "an address nobody reads", None).unwrap()
 }
 
 fn settle(project: &Folder, name: &str) {
@@ -342,7 +360,7 @@ fn open_setup(files: &[(&str, &str)]) -> (Folder, String) {
     for (path, content) in files {
         put(&project.0, path, content);
     }
-    let out = rusu::init::execute(&project.0, &source.0.display().to_string()).unwrap();
+    let out = rusu::init::execute(&project.0, &source.0.display().to_string(), None).unwrap();
     (project, out)
 }
 
@@ -400,7 +418,7 @@ fn the_setup_ends_only_when_every_part_has_its_answer() {
     assert_eq!(rusu::init::finish(&project.0), Ok("the setup is done".to_string()));
     assert_eq!(text(&project.0, "AGENTS.md"), ENTRY);
     assert!(!has_workspace(&project));
-    assert_eq!(rusu::init::execute(&project.0, "an address nobody reads"), Err(Error::Installed("0.4.0".to_string())));
+    assert_eq!(rusu::init::execute(&project.0, "an address nobody reads", None), Err(Error::Installed("0.4.0".to_string())));
 }
 
 #[test]

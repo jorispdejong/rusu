@@ -24,7 +24,7 @@ fn worktree(repo: &Repo) -> PathBuf {
 }
 
 fn init(project: &Path) -> Result<String, Error> {
-    rusu::init::execute(project, "an address nobody reads")
+    rusu::init::execute(project, "an address nobody reads", None)
 }
 
 #[test]

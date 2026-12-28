@@ -69,6 +69,8 @@ A project with a record already holds Rusu. The command refuses it. While its se
 
 A source whose version lacks the manuals is refused before anything is written.
 
+The binary knows where each part of a version lands, as [source.md](source.md) holds. So a binary older than the version it would place refuses the install before anything is written, and names `rusu self update`. An install or a setup that is already open goes on with any binary, because the version is then placed.
+
 ### The git repository
 
 Rusu needs git. The folder of a new project often has no repository. So the command creates the repository of a folder that holds no `.git`. It runs `git init` once the source is cloned and holds the manuals, and before any file is placed. A source that cannot be placed therefore leaves the folder without a repository. When the command creates the repository, what it prints opens with the line `created a git repository in <folder>`.
