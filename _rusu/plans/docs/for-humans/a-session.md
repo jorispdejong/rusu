@@ -20,7 +20,7 @@ The five figures are the five steps of one session, in the order of the manual, 
 
 The user asked to "put the focus on what needs to be conveyed", because "adding too many different things only confuses people". So each figure has one point and draws only the parts that point needs. No figure draws the whole project, and a part that a point does not need is left out, even when a session has it. The cursor has no place in any figure: its orange ring around `account.md` "adds nothing and is just distracting". The prose names what the figures leave out.
 
-The trees are drawn with the parts of the picture of the page Plan folders, as [overview.md](what-a-project-holds/plan-folders/overview.md) holds, and their plans show no marker. The request is a dashed card, because it comes from outside the project. A part keeps its place for as long as its figure runs. The canvases are small, so their parts stand large on the page.
+The figures take the tree, the lines and the group of code from the picture of the project, which [project-picture.md](what-a-project-holds/plan-folders/project-picture.md) holds. The plans of their trees show no marker. The request is a dashed card, because it comes from outside the project. A part keeps its place for as long as its figure runs. The canvases are small, so their parts stand large on the page.
 
 `a7f2` walks each figure through its steps. At rest the next agent walks the stops that hold the lesson, again and again. The figures hide their narrated line and have no step rail, because the timeline takes its place. They leave out what the page Sharing the project shows, such as a second agent, a branch or a merge.
 

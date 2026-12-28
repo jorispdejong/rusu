@@ -2,35 +2,44 @@
 
 ## What & why
 
-An agent arrives knowing nothing, and has to learn where to begin. The pages of What a project holds name the instructions and the plan folders, each on its own. A reader does not yet see how an agent moves through them. This plan holds the page at `/for-humans/using-it/where-to-start`, from `content/80-for-humans/02-using-it/01-where-to-start.md`. The manual it explains is `engine/root/AGENTS.md`. The kinds of instructions are held by [user-instructions.md](../what-a-project-holds/user-instructions.md), and what every page of the section holds to by the [README](../README.md).
+An agent arrives knowing nothing and has to learn where to begin. The pages of [What a project holds](../what-a-project-holds/README.md) show the instructions and the plan folders, each on its own. A reader does not yet see how an agent moves through them. This plan holds the page at `/for-humans/using-it/where-to-start`, from `content/80-for-humans/02-using-it/01-where-to-start.md`. The manual it explains is `engine/root/AGENTS.md`. The kinds of instructions are held by [user-instructions.md](../what-a-project-holds/user-instructions.md). What holds for every page of the section is in its [README](../README.md).
 
 ## Approach
 
-The user named the parts of the instructions, and what they are together.
+The page has one message. The user put it as "Everything an agent reads in the project goes through those instructions." The instructions have these parts.
 
 - **The front door** is `AGENTS.md`.
 - **The Rusu engine** is recursive planning and self-maintenance.
 - **The project-specific part** is `PROJECT.md` and the conventions.
-- **The user-specific part** is the user instructions, held by `USER.md`. Their design is held by [user-instructions/](../../../engine/user-instructions/README.md).
-
-The user said "Everything an agent reads in the project goes through those instructions." That sentence is the message of the page.
+- **The user-specific part** is `USER.md`.
 
 The page has one figure, under the heading Everything goes through the instructions. Its figures live in `src/visual/pages/for-humans/using-it/where-to-start/`.
 
 ### Everything goes through the instructions
 
-The figure shows how the instructions flow, in the user's words.
+The figure shows the way an agent takes through the instructions to the code.
 
-- **The project and `_rusu/` are split.** The user said "I want a split between the project and _rusu inside the project. AGENTS.md is outside _rusu, but the instructions are inside." So `_rusu/` is drawn as a folder inside the project. The front door and the project's own code stand in the project outside the folder. The instructions and the plan folders stand inside it.
-- **The agent starts at the front door.** It "starts at the front door and reads AGENTS.md".
-- **The door leads to three things.** "Then, the agent reads recursive planning and PROJECT.md." The user later gave the intuition "that agents.md should point to the recursive planning instructions the project.md file and an additional user.md file", and asked to "add the user instructions to the instructions page". A line runs from the door to each of the three. `USER.md` stands in an outline of its own, above the project's, and no line runs on from it.
-- **The code is reached through the plan folders.** "From recursive planning it goes to the plan folders and from the plan folders it goes to the project code." A line runs from recursive planning to the plan folders, and one from the plan folders to the code.
-- **`PROJECT.md` leads to the project, and optionally on.** "From PROJECT.md it learns about the high-level project and it goes optionally through conventions." The way from `PROJECT.md` to the conventions is dotted, because it is taken only when a convention applies.
-- **The engine holds self-maintenance too.** It stands as a block with recursive planning, and no line of this figure runs to it.
+- **The project and `_rusu/` are split.** `_rusu/` is drawn as a folder inside the project. The front door and the project's own code stand in the project, outside the folder. The other instructions and the plan folders stand inside it. The user asked for this split with "AGENTS.md is outside _rusu, but the instructions are inside."
+- **The agent starts at the front door.** It reads `AGENTS.md` before anything else.
+- **The door leads to three things.** A line runs from the door to recursive planning, one to `PROJECT.md` and one to `USER.md`. `USER.md` stands in an outline of its own, above the outline of the project instructions. No line runs on from it.
+- **The code is reached through the plan folders only.** A line runs from recursive planning to the plan folders, and one from the plan folders to the code. The [MEMORY.md](../MEMORY.md) of the section holds why no other line reaches the code.
+- **`PROJECT.md` tells what the project is, and can lead on to a convention.** The way to the conventions is dotted, because an agent takes it only when a convention applies.
+- **The engine holds self-maintenance too.** It stands as a block with recursive planning, and no line runs to it.
 
-The story builds in this order: the project with its code and `_rusu/` holding the plan folders, the front door with the arriving agent, the Rusu engine with the line to recursive planning, `PROJECT.md` with its line, the conventions with their dotted way, `USER.md` with its line, the line to the plan folders, and the line to the code. At rest agent after agent takes the same way in.
+The story builds in these steps.
 
-In the wide composition the door stands left of `_rusu/`, the code runs as a band above the folder, and inside the folder the instructions stand left of the plan folders. In the tall composition the door stands above the folder and the code below it, and inside the folder the instructions stand above the plan folders.
+1. The project appears with its code, and with `_rusu/` holding the plan folders.
+2. The front door appears, and the agent arrives at it.
+3. The Rusu engine appears, with the line to recursive planning.
+4. `PROJECT.md` appears with its line.
+5. The conventions appear with their dotted way.
+6. `USER.md` appears with its line.
+7. The line to the plan folders appears.
+8. The line to the code appears.
+
+The agent walks to each thing as its line appears, and reads it. It stays at `PROJECT.md` while the conventions appear, and enters none of them. When it reaches the code, refunds flashes. At rest agent after agent takes the same way in.
+
+In the wide composition the door stands left of `_rusu/`, and the code runs as a band above the folder. Inside the folder the instructions stand left of the plan folders. In the tall composition the door stands above the folder and the code below it. Inside the folder the instructions stand above the plan folders.
 
 ## Steps
 
@@ -40,4 +49,4 @@ In the wide composition the door stands left of `_rusu/`, the code runs as a ban
 
 ## Open threads
 
-No open threads yet.
+- q-07a1 asks whether the figure also shows the communication manual. `AGENTS.md` sends every agent there too.
