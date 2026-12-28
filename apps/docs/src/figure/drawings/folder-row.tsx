@@ -7,6 +7,8 @@ import { OWNER_COLOUR, type Owner } from '@/figure/look/owner';
 import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 
+import { HoldsCheck } from './holds-check';
+
 export const ROW_HEIGHT = 40;
 export const NAME_SIZE = 14.5;
 export const NAME_INSET = 30;
@@ -23,25 +25,6 @@ const NAME_LOOK: Record<RowName, string> = {
   thing: 'font-text text-[15px] font-semibold',
   heading: 'font-display text-[15.5px] font-semibold tracking-[-0.01em]',
 };
-
-interface HoldsCheckProps {
-  x: number;
-  y: number;
-}
-
-export const HoldsCheck = ({ x, y }: HoldsCheckProps) => (
-  <g transform={`translate(${x} ${y})`}>
-    <circle r='9' className='fill-mint stroke-[color-mix(in_oklab,var(--color-mint)_70%,var(--color-cyan))]' />
-    <path
-      d='M -4 0.2 L -1.2 3 L 4.2 -2.8'
-      fill='none'
-      strokeWidth='1.8'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      className='stroke-ink'
-    />
-  </g>
-);
 
 interface FolderRowProps {
   x: number;

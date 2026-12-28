@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 import { TypedLine, typingMs } from '@/figure/acts/typed-line';
-import { HoldsCheck } from '@/figure/drawings/folder-row';
+import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Place } from '@/figure/drawings/place';
 import { User } from '@/figure/drawings/user';
 import { FigureText } from '@/figure/look/figure-text';

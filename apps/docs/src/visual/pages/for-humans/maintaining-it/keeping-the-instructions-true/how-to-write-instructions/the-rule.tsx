@@ -7,7 +7,7 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { Ping, ReadSweep } from '@/figure/drawings/effects';
-import { HoldsCheck } from '@/figure/drawings/folder-row';
+import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
 import { Figure } from '@/figure/frame/figure';

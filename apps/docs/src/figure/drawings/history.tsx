@@ -9,7 +9,7 @@ import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
 import { Comet } from './flow';
-import { HoldsCheck } from './folder-row';
+import { HoldsCheck } from './holds-check';
 
 export const BEAD = 17;
 

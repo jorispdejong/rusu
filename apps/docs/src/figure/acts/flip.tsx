@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { HoldsCheck } from '@/figure/drawings/folder-row';
+import { HoldsCheck } from '@/figure/drawings/holds-check';
 
 const OUT_MS = 260;
 const IN_MS = 420;

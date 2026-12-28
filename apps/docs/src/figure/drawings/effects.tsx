@@ -2,7 +2,7 @@ import { type CSSProperties, type ReactNode, useId } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
-import { HoldsCheck } from './folder-row';
+import { HoldsCheck } from './holds-check';
 
 const SWEEP_BAND = 40;
 const CHECK_AFTER_FLASH = 500;

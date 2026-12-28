@@ -7,7 +7,7 @@ import { Call } from '@/figure/drawings/call';
 import { Flash, PopCheck, ReadSweep, Toast } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
-import { HoldsCheck } from '@/figure/drawings/folder-row';
+import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Wall } from '@/figure/drawings/wall';

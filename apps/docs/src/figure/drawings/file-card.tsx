@@ -8,7 +8,8 @@ import { OUTSIDE_DASH, OWNER_COLOUR, type Owner, isOutside } from '@/figure/look
 import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 
-import { HoldsCheck, type RowState } from './folder-row';
+import { type RowState } from './folder-row';
+import { HoldsCheck } from './holds-check';
 
 const HEIGHT = 44;
 const NAME_SIZE = 14.5;

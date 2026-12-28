@@ -5,7 +5,7 @@ import type { Leg, Route } from '@/figure/agent/route';
 import { CommandChip, chipWidth } from '@/figure/drawings/command-chip';
 import { Flash, Ping, PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
-import { HoldsCheck } from '@/figure/drawings/folder-row';
+import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
 import { type LineBox, SHEET_HEAD, type SheetSpot } from '@/figure/drawings/sheet-layout';
