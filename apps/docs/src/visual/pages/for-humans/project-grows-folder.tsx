@@ -70,7 +70,7 @@ export const GrowingFolder = ({ layout }: GrowingFolderProps) => {
       <Added step={DESIGN_STEP} box={blockBox(user.design)} corner={BLOCK_CORNER}>
         <Block {...user.design} name='design.md' owner='user' delay={300} steps={[DESIGN_STEP]} />
       </Added>
-      <OwnerOutline {...layout.plans.outline} owner='plans' label='plan folders' delay={200} steps={[PLANS_STEP]} />
+      <OwnerOutline {...layout.plans.outline} owner='project' label='plan folders' delay={200} steps={[PLANS_STEP]} />
       {growthOf(layout.tree).map(({ step, plans, added }) => {
         const tree = <PlanTree key={step} plans={plans} delay={300} steps={[step]} />;
         if (!added) return tree;

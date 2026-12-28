@@ -89,7 +89,7 @@ export const DiffLines = ({ x, y, width, lines, delay = 0, stagger = 240 }: Diff
               strokeDasharray={1}
               strokeWidth='1.4'
               data-act=''
-              className='stroke-[color-mix(in_oklab,var(--color-coral)_70%,var(--color-ink))]'
+              className='stroke-ink/70'
               style={{ animation: `figure-draw 420ms var(--ease-settle) ${lineDelay + STRIKE_AFTER}ms both` }}
             />
           )}

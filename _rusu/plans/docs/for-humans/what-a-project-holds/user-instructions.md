@@ -6,7 +6,7 @@ More than one person works on a project, and some of what an agent must know hol
 
 ## Approach
 
-`USER.md` holds the user instructions, apart from what every user shares. The page has two figures, each under a heading of its own: Three kinds of instructions, and Set up once. What every user needs on a fresh clone is in the runbook. The page The project instructions explains the runbook, as [overview.md](project-instructions/overview.md) holds, and this page links there.
+`USER.md` holds the user instructions, apart from what every user shares. The page has these figures, each under a heading of its own: Three kinds of instructions, A tool only one user has, and Set up once. What every user needs on a fresh clone is in the runbook. The page The project instructions explains the runbook, as [overview.md](project-instructions/overview.md) holds, and this page links there.
 
 ### Three kinds of instructions
 
@@ -22,6 +22,22 @@ The story builds in this order: the engine, the project instructions, the two us
 In the outline of user A, the place of the block about design is empty. In both compositions the two users stand side by side above the bands. In the wide composition each note stands above the right end of its outline. In the tall composition the blocks of a user are stacked, and each note stands inside the bottom of its outline. In both, the line from the block of user B to the block of the project runs straight down, clear of the lines of the need.
 
 The two users are called user A and user B, as the user asked: "Just say user A and user B."
+
+### A tool only one user has
+
+The figure goes a step deeper into a need and its answer. The need is a tool that stands on the machine of one user, as [user-md.md](../../../engine/user-instructions/user-md.md) holds. The tool is Paper, which the first page draws outside the project.
+
+- **The project states both ways.** An outline named "a convention" holds the blocks "with Paper: design there first" and "without it: design in code". Its note reads "committed, for every user". So the convention stays true for every user.
+- **Each user says whether they have the tool.** User A and user B each have an outline with `USER.md` and the note "ignored by git". The block of user A reads "has Paper", and that of user B reads "has no Paper".
+- **The tool stands beside the project.** A dashed place named outside holds `paper.design`, and a line runs to it from the block of user A only.
+- **The answer picks the rule.** A line runs from the block of each user to the rule that holds for them.
+- **Two agents read the same convention.** Agent `a7f2` reads the convention and the outline of user A. A check pops on the first rule, and the agent goes on to `paper.design`. Agent `e41b` reads the convention and the outline of user B, and a check pops on the second rule.
+
+The story builds in the order of this list, the tool with the block of user A before the block of user B. At rest `a7f2` stands by the tool and `e41b` by user B.
+
+In the wide composition the outside stands left of the project. In the project the users stand side by side above the convention. In the tall composition the outside stands above the project, and the two rules stand one under the other, shifted sideways. So the line of user B reaches its rule without crossing the other.
+
+The prose adds what happens when `USER.md` does not say whether the user has the tool. The agent asks at that moment, and the answer is saved.
 
 ### Set up once
 
@@ -43,9 +59,11 @@ At rest the agent stands by the command. In the wide composition user B, the pro
 - [x] Write the page.
 - [x] Build the figure of the three kinds of instructions.
 - [x] Build the figure Set up once.
+- [x] Build the figure A tool only one user has.
 - [x] The user reviews the figure Set up once.
 - [x] The user reviews the figure Three kinds of instructions.
+- [~] The user reviews the figure A tool only one user has.
 
 ## Open threads
 
-- The [README](../README.md) of the section says that this page tells about a tool that only one user has. Whether the page does so, and how, waits for the answer to q-5839.
+No open threads yet.

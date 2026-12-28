@@ -16,7 +16,7 @@ The names, the nesting and the labels of the example come from one module, so th
 - **A group of the work** is a box in a light tint of the project's colour, with its name and a slash at the left.
 - **A piece of the work** is a small chip with a bar in the colour of its owner. A chip of something outside the project is dashed and stands without the bar.
 - **An instruction** is a flat block in a tint of its owner's colour, with its name in the middle. The name of a file is set in the code typeface, and any other name in the text typeface.
-- **The outline of a group** is a dotted line with a label on its top edge. The line and the label share the colour of their owner, which is the engine, the project, the user, the plan folders or the agent.
+- **The outline of a group** is a dotted line with a label on its top edge. The line and the label share the colour of their owner, which is the engine, the project, the user or the agent. The plan folders belong to the project, so their outline has its colour.
 
 ### What happens to a part
 

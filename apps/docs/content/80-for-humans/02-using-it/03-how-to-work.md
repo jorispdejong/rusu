@@ -4,7 +4,7 @@ An agent that has found its part of the project still has to learn how this proj
 
 ## The rules this work needs
 
-Agent `a7f2` has found refunds, and its work is to write a test for it. It reads `PROJECT.md`, as every session does. Each line of `PROJECT.md` names the moment to read one convention. The agent finds the one line its work fits, writing a test, and reads `testing.md`. It leaves `issues.md` and `release.md` unread.
+Agent `a7f2` has found refunds, and its work is to test its flow. It reads `PROJECT.md`, as every session does. Each line of `PROJECT.md` names the moment to read one convention. The agent finds the one line its work fits, testing a flow, and reads `testing.md`. It leaves `issues.md` and `release.md` unread.
 
 ## What holds for this user
 

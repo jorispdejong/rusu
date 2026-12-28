@@ -36,6 +36,7 @@ import {
   SEEDED,
   STEPS,
   SUMMARY,
+  TEMPLATE,
   TEMPLATE_STEP,
   TOOL,
   YES_STEP,
@@ -104,7 +105,7 @@ const drawingOf = (scene: OwnedScene) => {
       <Place {...scene.library} name='the library' isOutside delay={100} steps={[HOLDS_STEP, TEMPLATE_STEP]} />
       <Sheet
         {...scene.template}
-        name='testing.md'
+        name={TEMPLATE}
         owner='outside'
         lines={OPEN_RULE}
         delay={200}

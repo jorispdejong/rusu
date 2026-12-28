@@ -64,7 +64,7 @@ const drawingOf = (layout: CoverageScene) => {
     <>
       <Pools pools={layout.pools} />
       <Place {...layout.project} name='project' delay={100} steps={[GROUND_STEP]} />
-      <OwnerOutline {...layout.plansOutline} owner='plans' label='plan folders' delay={100} steps={[GROUND_STEP]} />
+      <OwnerOutline {...layout.plansOutline} owner='project' label='plan folders' delay={100} steps={[GROUND_STEP]} />
       <WorkChip {...layout.readme} name='README.md' delay={250} steps={[GROUND_STEP]} />
       {(['refunds', 'account'] as const).map((file, order) => (
         <FileCard

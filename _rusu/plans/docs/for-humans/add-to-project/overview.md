@@ -27,7 +27,7 @@ The prose describes each component in a line or two. It adds that the engine can
 
 The figure opens on an empty project. The files pop in by group, each in the place it has in the project. Each file is a row with a note of a few words.
 
-- **The files of the engine** stand in the folder card `_rusu/`. They are `docs/`, `prompts/`, the `.gitignore` of the folder and the record. `docs/` and `prompts/` are one row each, because their files are all copied the same way. The note of `docs/` says how many files are copied.
+- **The files of the engine** stand in the folder card `_rusu/`. They are `docs/`, `prompts/`, the `.gitignore` of the folder and the record. `docs/` and `prompts/` are one row each, because their files are all copied the same way. The note of each says only that it is copied, so the figure stays true when a manual is added or removed.
 - **The files that start blank** stand in the same card. They are the two files of the root plan, `PROJECT.md` and the runbook `docs/SET_UP_THIS_PROJECT.md`. The name of the runbook runs past the column of the notes, so its note, "runbook", stands right after the name. A phone has no room for that note, so it is left out there.
 - **`USER.md`** stands beside them with the note "per user, not in git", because each user gets their own.
 - **The files outside `_rusu/`** are the front door, `CLAUDE.md` with its one line, the settings of Claude Code and the git hook. On a phone their notes stand under their names.
@@ -45,4 +45,4 @@ The prose then takes the files outside `_rusu/` one by one, and says why each ne
 
 ## Open threads
 
-- Whether Every file keeps the number of files in `docs/`, which goes stale with the manuals, is asked in `q-bb00`.
+No open threads yet.

@@ -74,7 +74,7 @@ export const FrameGround = ({ frame, steps }: FrameGroundProps) => (
       }}
       steps={steps}
     />
-    <OwnerOutline {...frame.outline} owner='plans' label='plan folders' delay={150} steps={steps} />
+    <OwnerOutline {...frame.outline} owner='project' label='plan folders' delay={150} steps={steps} />
   </>
 );
 

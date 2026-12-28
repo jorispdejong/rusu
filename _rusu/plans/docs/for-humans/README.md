@@ -94,7 +94,7 @@ These hold for each page of the section.
 
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
 - [x] [example.md](example.md) -> the example project and the parts it is drawn with, shared by the figures of the section
-- [x] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions
+- [~] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions
 - [x] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work
 - [x] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, communication with the user, and sharing the project
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
@@ -105,10 +105,8 @@ These hold for each page of the section.
 
 # Cursor
 
-Nothing is next. The questions that wait for the user are in the Open threads here and in those of the page each one is about.
+Next is the review by the user in [what-a-project-holds/](what-a-project-holds/README.md).
 
 # Open threads
 
 - Whether the drawings and sizes that several pages use move to one place is asked in `q-3d91`.
-- Which colour strikes a line through is asked in `q-9039`. The rule for figures says ink, and some figures strike in coral.
-- Which colour the outline of the plan folders has is asked in `q-917d`. The rule for figures gives cyan to what the project owns, and the figures draw this outline in dark mint.

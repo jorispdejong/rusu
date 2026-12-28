@@ -10,7 +10,7 @@ The user maintains Rusu and designs its systems by seeing them drawn. A system t
 
 ## Approach
 
-The docs at `docs.rusu.app` are split into parts, one per purpose. A page stands in exactly one of them. The plans, the code and the content carry the names of the parts.
+The docs at `docs.rusu.app` are split into parts, one per purpose. A page stands in exactly one of them. The plans, the code and the content carry the names of the parts. The plans cover the code of the site and not the texts in `apps/docs/content/`, as [MEMORY.md](MEMORY.md) holds.
 
 - **For agents** tells an agent, as text, all it needs to bring Rusu to a person's project. It ends where the project itself takes over.
 - **For humans** explains the whole of Rusu through figures, to the public and to the user.
@@ -27,14 +27,14 @@ The `README.md` at the root of the repository leads to the docs. It gives the pr
 # Plans
 
 - [x] [for-agents/](for-agents/README.md) -> the pages an agent reads and acts on, as Markdown, and how a page hands its Markdown out
-- [x] [for-humans/](for-humans/README.md) -> the pages that explain the whole of Rusu through figures, one level at a time, and where the user designs it
+- [~] [for-humans/](for-humans/README.md) -> the pages that explain the whole of Rusu through figures, one level at a time, and where the user designs it
 - [x] [ideas/](ideas/README.md) -> the part in which the user designs a system that is in progress or only an idea
 - [x] [site/](site/README.md) -> the site that turns a folder of Markdown files into the pages of the docs
 
 # Cursor
 
-No step of the docs is open.
+Next is the review by the user in [for-humans/](for-humans/README.md).
 
 # Open threads
 
-- `q-e209` asks whether the plan of a page also covers its text in `apps/docs/content/`. While the texts are uncovered, a change to one flags no plan.
+No open threads yet.

@@ -74,7 +74,7 @@ const StruckOut = ({ x, y, text, look }: StruckOutProps) => (
       strokeDasharray={1}
       strokeWidth='1.6'
       data-act=''
-      className='stroke-coral'
+      className='stroke-ink/70'
       style={{ animation: `figure-draw ${STRIKE_MS}ms var(--ease-settle) ${ACT_DELAY}ms both` }}
     />
   </g>

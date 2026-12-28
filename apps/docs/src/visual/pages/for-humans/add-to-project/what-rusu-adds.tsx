@@ -80,7 +80,7 @@ const BANDS: Band[] = [
     id: 'plans',
     step: 5,
     label: 'plan folders',
-    outline: 'plans',
+    outline: 'project',
     note: 'one root plan, nothing under it yet',
     blocks: [],
   },

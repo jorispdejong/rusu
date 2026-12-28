@@ -22,7 +22,7 @@ export const SceneBase = ({ scene }: SceneBaseProps) => (
     <Place {...scene.project} name='project' delay={100} steps={[PROJECT_STEP]} />
     <CodeBox box={scene.code} steps={[PROJECT_STEP]} />
     <ExampleWork layout={scene.work} groupSteps={[PROJECT_STEP]} leafSteps={[PROJECT_STEP]} delay={250} />
-    <OwnerOutline {...scene.outline} owner='plans' label='plan folders' delay={150} steps={[PROJECT_STEP]} />
+    <OwnerOutline {...scene.outline} owner='project' label='plan folders' delay={150} steps={[PROJECT_STEP]} />
     <PlanTree plans={PLAN_IDS.map(id => planOf(scene, id))} delay={350} steps={[PROJECT_STEP]} />
     <Rail d={scene.main} comets={1} periodMs={7000} delay={300} steps={[PROJECT_STEP]} />
     <Part steps={[PROJECT_STEP]}>

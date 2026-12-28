@@ -21,10 +21,10 @@ import { blockBox, capsuleBox, cardBox, chipBox, standBy } from '@/visual/pages/
 import { SCENES, type Scene } from './scene';
 
 const LABEL =
-  'Everything goes through the instructions. A project holds its own code, website/ with sign-in and account and payments/ with refunds. Inside the project stands the folder _rusu/, which holds the instructions and the plan folders. AGENTS.md, the front door, stands in the project outside _rusu/. Agent a7f2 arrives knowing nothing and reads the front door. The door sends it into _rusu/, to recursive planning in the Rusu engine, to PROJECT.md and to USER.md. Recursive planning stands in the engine with self-maintenance. From PROJECT.md the agent learns what the project is, and may go on to a convention, by a dotted way. From recursive planning it goes to the plan folders, and from the plan folders to the code of the project. From USER.md it learns what holds for its own user only. No line runs from PROJECT.md or USER.md to the code. Agent after agent takes the same way in.';
+  'Everything goes through the instructions. A project holds its own code, website/ with sign-in and account and payments/ with refunds. Inside the project stands the folder _rusu/, which holds the instructions and the plan folders. AGENTS.md, the front door, stands in the project outside _rusu/. Agent a7f2 arrives knowing nothing and reads the front door. The door sends it into _rusu/, to recursive planning in the Rusu engine, to PROJECT.md, to USER.md and to the manual of communication. Recursive planning and communication stand in the engine with self-maintenance. From PROJECT.md the agent learns what the project is, and may go on to a convention, by a dotted way. From recursive planning it goes to the plan folders, and from the plan folders to the code of the project. From USER.md it learns what holds for its own user only. From communication it learns how to reach that user, who might not be there. No line runs from PROJECT.md or USER.md to the code. Agent after agent takes the same way in.';
 
 const SUMMARY =
-  'an agent enters by AGENTS.md, reads recursive planning, PROJECT.md and USER.md inside _rusu/, and reaches the code through the plan folders';
+  'an agent enters by AGENTS.md, reads recursive planning, PROJECT.md, USER.md and communication inside _rusu/, and reaches the code through the plan folders';
 
 const STEPS: FigureStep[] = [
   { text: 'a project with its code, and _rusu/ inside it, holding the plan folders' },
@@ -33,6 +33,7 @@ const STEPS: FigureStep[] = [
   { agent: 'a7f2', text: 'and to PROJECT.md, where it learns what the project is' },
   { text: 'from PROJECT.md a way leads on to the conventions, taken only when one applies' },
   { agent: 'a7f2', text: 'and to USER.md, where it learns what holds for its own user only' },
+  { agent: 'a7f2', text: 'and to communication, where it learns how to reach its user, who might not be there' },
   { agent: 'a7f2', text: 'goes from recursive planning to the plan folders' },
   { agent: 'a7f2', text: 'goes from the plan folders to the code of the project' },
 ];
@@ -43,8 +44,9 @@ const ENGINE_STEP = 3;
 const OURS_STEP = 4;
 const CONVENTIONS_STEP = 5;
 const USER_STEP = 6;
-const PLANS_STEP = 7;
-const WORK_STEP = 8;
+const COMMUNICATION_STEP = 7;
+const PLANS_STEP = 8;
+const WORK_STEP = 9;
 
 const READER = 'reader';
 const READER_NAMES = ['a7f2', '3c9e', 'e41b', '9b05', '5d10'];
@@ -53,10 +55,11 @@ const AT_DOOR = 0;
 const AT_PLANNING = 1;
 const AT_OURS = 2;
 const AT_USER = 3;
-const AT_PLANS = 4;
-const AT_WORK = 5;
+const AT_COMMUNICATION = 4;
+const AT_PLANS = 5;
+const AT_WORK = 6;
 
-const READER_STOPS = [ABSENT, AT_DOOR, AT_PLANNING, AT_OURS, AT_OURS, AT_USER, AT_PLANS, AT_WORK];
+const READER_STOPS = [ABSENT, AT_DOOR, AT_PLANNING, AT_OURS, AT_OURS, AT_USER, AT_COMMUNICATION, AT_PLANS, AT_WORK];
 
 const DOOR_NAME = 'AGENTS.md';
 const TREE: ExamplePlanId[] = ['root', 'website', 'payments', 'signIn', 'account', 'refunds'];
@@ -74,6 +77,7 @@ const readerRoute = (scene: Scene): Route => ({
     scene.reader.planning,
     scene.reader.ours,
     scene.reader.user,
+    scene.reader.communication,
     { to: standBy(capsuleBox(examplePlan('root', scene.plans.tree))), tag: 'right' },
     { to: standBy(chipBox(scene.work.chips.refunds, 'refunds')), tag: 'right' },
   ],
@@ -101,10 +105,18 @@ const drawingOf = (scene: Scene) => {
       </Part>
       <ExampleWork layout={work} groupSteps={[PROJECT_STEP]} leafSteps={[PROJECT_STEP]} delay={200} />
       <FolderCard {...scene.folder} name='_rusu/' delay={200} steps={[PROJECT_STEP]}>
-        <OwnerOutline {...plans.outline} owner='plans' label='plan folders' delay={300} steps={[PROJECT_STEP]} />
+        <OwnerOutline {...plans.outline} owner='project' label='plan folders' delay={300} steps={[PROJECT_STEP]} />
         <PlanTree plans={TREE.map(id => examplePlan(id, plans.tree))} delay={500} steps={[PROJECT_STEP]} />
         <Added step={ENGINE_STEP} box={engine.outline} corner={OUTLINE_CORNER}>
           <OwnerOutline {...engine.outline} owner='engine' label='Rusu engine' steps={[ENGINE_STEP]} />
+          <Block
+            {...engine.communication}
+            name='communication'
+            nameKind='thing'
+            owner='engine'
+            delay={225}
+            steps={[ENGINE_STEP, COMMUNICATION_STEP]}
+          />
           <Block
             {...engine.planning}
             name='recursive planning'
@@ -148,6 +160,7 @@ const drawingOf = (scene: Scene) => {
       <Flow {...flows.doorToPlanning} owner='engine' delay={500} steps={[ENGINE_STEP]} />
       <Flow {...flows.doorToOurs} owner='project' delay={500} steps={[OURS_STEP]} />
       <Flow {...flows.doorToUser} owner='user' delay={500} steps={[USER_STEP]} />
+      <Flow {...flows.doorToCommunication} owner='engine' delay={500} steps={[COMMUNICATION_STEP]} />
       <Flow {...flows.planningToPlans} owner='engine' delay={200} steps={[PLANS_STEP]} />
       <Flow {...flows.plansToWork} owner='project' delay={200} steps={[WORK_STEP]} />
       <OnArrival actor={READER} stop={AT_DOOR}>
@@ -161,6 +174,9 @@ const drawingOf = (scene: Scene) => {
       </OnArrival>
       <OnArrival actor={READER} stop={AT_USER}>
         <ReadSweep {...blockBox(yours.user)} corner={BLOCK_CORNER} />
+      </OnArrival>
+      <OnArrival actor={READER} stop={AT_COMMUNICATION}>
+        <ReadSweep {...blockBox(engine.communication)} corner={BLOCK_CORNER} />
       </OnArrival>
       <OnArrival actor={READER} stop={AT_PLANS}>
         <ReadSweep {...plans.outline} corner={OUTLINE_CORNER} />

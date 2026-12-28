@@ -111,7 +111,7 @@ const drawingOf = (scene: ProjectMdScene) => {
         named by the engine
       </HeadingNote>
       <Added step={OPENING_STEP} box={plans.outline} corner={OUTLINE_CORNER}>
-        <OwnerOutline {...plans.outline} owner='plans' label='plan folders' delay={200} steps={[OPENING_STEP]} />
+        <OwnerOutline {...plans.outline} owner='project' label='plan folders' delay={200} steps={[OPENING_STEP]} />
         <PlanTree plans={[rootPlan]} delay={350} steps={[OPENING_STEP]} />
       </Added>
       <Flow {...plans.link} owner='project' delay={700} steps={[OPENING_STEP]} />

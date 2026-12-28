@@ -42,7 +42,7 @@ interface PlanFoldersTreeProps {
 
 export const PlanFoldersTree = ({ layout, steps }: PlanFoldersTreeProps) => (
   <>
-    <OwnerOutline {...layout.outline} owner='plans' label='plan folders' delay={100} steps={steps} />
+    <OwnerOutline {...layout.outline} owner='project' label='plan folders' delay={100} steps={steps} />
     <PlanTree
       plans={TREE_ORDER.map(id => ({ ...examplePlan(id, layout.tree), state: STATES[id] }))}
       delay={250}

@@ -22,7 +22,7 @@ export const Ground = ({ layout, steps }: GroundProps) => (
     <WorkGroup {...layout.work.payments} name='payments' delay={250} steps={steps} />
     <WorkChip {...layout.code.refunds} name={CODE_NAMES.refunds} delay={400} steps={steps} />
     <WorkChip {...layout.code.rules} name={CODE_NAMES.rules} delay={450} steps={steps} />
-    <OwnerOutline {...layout.outline} owner='plans' label='plan folders' delay={150} steps={steps} />
+    <OwnerOutline {...layout.outline} owner='project' label='plan folders' delay={150} steps={steps} />
     <WorkChip {...layout.planChips.root} name={PLAN_NAMES.root} delay={350} steps={steps} />
     <WorkGroup {...layout.plans.website} name='website' delay={250} steps={steps} />
     <WorkChip {...layout.planChips.signIn} name={PLAN_NAMES.signIn} delay={400} steps={steps} />

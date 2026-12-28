@@ -156,7 +156,7 @@ const drawingOf = (scene: Scene) => {
           delay={400}
           steps={[PROJECT_STEP]}
         />
-        <OwnerOutline {...plans.outline} owner='plans' label='plan folders' delay={500} steps={[PROJECT_STEP]} />
+        <OwnerOutline {...plans.outline} owner='project' label='plan folders' delay={500} steps={[PROJECT_STEP]} />
         <FolderRow {...plans.plan} name={PLAN} owner='project' delay={600} steps={[PROJECT_STEP]} />
       </FolderCard>
       <OwnerOutline {...hooks.outline} owner='engine' label='git hook' delay={500} steps={[PROJECT_STEP]} />

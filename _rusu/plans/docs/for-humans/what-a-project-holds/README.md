@@ -15,11 +15,11 @@ Each page below shows its component as a still picture, as the [README](../READM
 - [x] [engine/](engine/README.md) -> the part of Rusu that is the same in every project, with the manuals, the git hook and the commands below it
 - [x] [plan-folders/](plan-folders/README.md) -> why the plan folders exist and what they are, with one plan close up below it
 - [x] [project-instructions/](project-instructions/README.md) -> how this project wants its work done, with the conventions below it
-- [x] [user-instructions.md](user-instructions.md) -> what holds for one user only, the three kinds of instructions, and how each user is set up once
+- [~] [user-instructions.md](user-instructions.md) -> what holds for one user only, the three kinds of instructions, a tool only one user has, and how each user is set up once
 
 # Cursor
 
-Nothing is next.
+Next is the review by the user in [user-instructions.md](user-instructions.md).
 
 # Open threads
 

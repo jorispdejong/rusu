@@ -19,11 +19,11 @@ export type NoneUntilScene = {
   online: Box & { docs: Point & { name: string; width: number } };
   outline: Box;
   testing: Row;
-  issues: Row;
+  release: Row;
   fromTemplate: Bend;
   fromDocs: Bend;
   tester: Route;
-  tracker: Route;
+  releaser: Route;
   pools: PoolSpot[];
 };
 
@@ -51,14 +51,14 @@ const WIDE: NoneUntilScene = {
   online: { x: 700, y: 16, width: 220, height: 150, docs: { x: 722, y: 80, name: DOCS, width: fileWidth(DOCS) } },
   outline: { x: 400, y: 316, width: 520, height: 78 },
   testing: { x: 420, y: 337, width: 170 },
-  issues: { x: 730, y: 337, width: 170 },
+  release: { x: 730, y: 337, width: 170 },
   fromTemplate: { from: { x: 515, y: 246 }, to: { x: 505, y: 337 }, via: { x: 510, y: 292 } },
   fromDocs: { from: { x: 810, y: 166 }, to: { x: 815, y: 337 }, via: { x: 812, y: 250 } },
   tester: {
     from: { x: -40, y: 49 },
     legs: [WIDE_STAND.moment, WIDE_STAND.library, WIDE_STAND.user, { to: { x: 380, y: 355 }, tag: 'left' }],
   },
-  tracker: {
+  releaser: {
     from: { x: -40, y: 49 },
     legs: [
       WIDE_STAND.moment,
@@ -99,14 +99,14 @@ const TALL: NoneUntilScene = {
   online: { x: 212, y: 404, width: 136, height: 96, docs: { x: 220, y: 448, name: TOOL, width: 122 } },
   outline: { x: 12, y: 514, width: 336, height: 76 },
   testing: { x: 28, y: 534, width: 148 },
-  issues: { x: 184, y: 534, width: 148 },
+  release: { x: 184, y: 534, width: 148 },
   fromTemplate: { from: { x: 106, y: 490 }, to: { x: 102, y: 534 }, via: { x: 104, y: 512 } },
   fromDocs: { from: { x: 281, y: 500 }, to: { x: 258, y: 534 }, via: { x: 270, y: 517 } },
   tester: {
     from: { x: -40, y: 45 },
     legs: [TALL_STAND.moment, TALL_STAND.library, TALL_STAND.user, { to: { x: 102, y: 624 }, tag: 'right' }],
   },
-  tracker: {
+  releaser: {
     from: { x: -40, y: 45 },
     legs: [
       TALL_STAND.moment,

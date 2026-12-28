@@ -14,14 +14,14 @@ Neither figure draws a line from an instruction to the code. The [MEMORY.md](../
 
 ### The rules this work needs
 
-The work is `payments/` with refunds, and carries the note "writes a test". The project is a dotted outline, with `PROJECT.md` in it as a sheet. The lines of the sheet are the moments "writing a test", "filing issues" and "releasing". A dotted way leads from each line to its convention, a block in the same row.
+The work is `payments/` with refunds, and carries the note "tests a flow". The project is a dotted outline, with `PROJECT.md` in it as a sheet. The lines of the sheet are the moments "testing a flow", "tracking work" and "releasing". The pages of [project-instructions/](../what-a-project-holds/project-instructions/README.md) word these moments the same way, so a reader never takes them for different rules. A dotted way leads from each line to its convention, a block in the same row.
 
 The story builds in these steps.
 
 1. Agent `a7f2` stands beside refunds.
 2. `PROJECT.md` appears with its lines, and the agent reads it.
 3. The conventions appear with their dotted ways.
-4. The agent finds the line that fits its work, "writing a test", and the other lines fade.
+4. The agent finds the line that fits its work, "testing a flow", and the other lines fade.
 5. Light flows along the way to `testing.md`, and the agent reads it. The other conventions fade with their ways.
 
 At rest agent after agent takes the same way, and the unread conventions stay faded.
@@ -52,4 +52,4 @@ In both compositions the band of user A stands above the band of the project, an
 
 ## Open threads
 
-- q-cb35 asks whether the moments in `PROJECT.md` are worded the same on every page. This page and the pages of [project-instructions/](../what-a-project-holds/project-instructions/README.md) word them differently.
+No open threads yet.

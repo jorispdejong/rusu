@@ -28,13 +28,13 @@ import {
   FIRST_TEST_STEP,
   FIRST_YES_STEP,
   FITTING,
-  ISSUES_STEP,
   LABEL,
   LAST_STEP,
   MANUAL_LINES,
   MOMENT_LINES,
   NONE_NOTE,
   NO_TEMPLATE_STEP,
+  RELEASE_STEP,
   RESEARCH_STEP,
   SECOND_YES_STEP,
   STEPS,
@@ -45,13 +45,13 @@ import {
 } from './none-until-story';
 
 const TESTER = 'tester';
-const TRACKER = 'tracker';
+const RELEASER = 'releaser';
 const AT_MOMENT = 0;
 const AT_LIBRARY = 1;
 const AT_USER = 2;
 const AT_ONLINE = 3;
 const TESTER_WRITES = 3;
-const TRACKER_WRITES = 4;
+const RELEASER_WRITES = 4;
 const TESTER_STOPS = [
   ABSENT,
   AT_MOMENT,
@@ -64,7 +64,7 @@ const TESTER_STOPS = [
   TESTER_WRITES,
   TESTER_WRITES,
 ];
-const TRACKER_STOPS = [
+const RELEASER_STOPS = [
   ABSENT,
   ABSENT,
   ABSENT,
@@ -74,7 +74,7 @@ const TRACKER_STOPS = [
   AT_LIBRARY,
   AT_USER,
   AT_ONLINE,
-  TRACKER_WRITES,
+  RELEASER_WRITES,
 ];
 
 const OUTLINE_CORNER = 14;
@@ -155,9 +155,9 @@ const drawingOf = (scene: NoneUntilScene) => {
       <Added step={TESTING_STEP} box={blockBox(scene.testing)} corner={BLOCK_CORNER}>
         <Block {...scene.testing} name='testing.md' owner='project' delay={500} steps={[TESTING_STEP]} />
       </Added>
-      <Flow {...scene.fromDocs} owner='outside' delay={200} steps={[ISSUES_STEP]} />
-      <Added step={ISSUES_STEP} box={blockBox(scene.issues)} corner={BLOCK_CORNER}>
-        <Block {...scene.issues} name='issues.md' owner='project' delay={500} steps={[ISSUES_STEP]} />
+      <Flow {...scene.fromDocs} owner='outside' delay={200} steps={[RELEASE_STEP]} />
+      <Added step={RELEASE_STEP} box={blockBox(scene.release)} corner={BLOCK_CORNER}>
+        <Block {...scene.release} name='release.md' owner='project' delay={500} steps={[RELEASE_STEP]} />
       </Added>
       <OnArrival actor={TESTER} stop={AT_MOMENT}>
         <Flash {...lines} corner={OUTLINE_CORNER} />
@@ -168,17 +168,17 @@ const drawingOf = (scene: NoneUntilScene) => {
       <OnArrival actor={TESTER} stop={TESTER_WRITES}>
         <Flash {...blockBox(scene.testing)} corner={BLOCK_CORNER} />
       </OnArrival>
-      <OnArrival actor={TRACKER} stop={AT_MOMENT}>
+      <OnArrival actor={RELEASER} stop={AT_MOMENT}>
         <Flash {...lines} corner={OUTLINE_CORNER} />
       </OnArrival>
-      <OnArrival actor={TRACKER} stop={AT_LIBRARY}>
+      <OnArrival actor={RELEASER} stop={AT_LIBRARY}>
         <ReadSweep {...templates} corner={OUTLINE_CORNER} />
       </OnArrival>
-      <OnArrival actor={TRACKER} stop={AT_ONLINE}>
+      <OnArrival actor={RELEASER} stop={AT_ONLINE}>
         <ReadSweep {...docsBox(scene)} corner={OUTLINE_CORNER} />
       </OnArrival>
-      <OnArrival actor={TRACKER} stop={TRACKER_WRITES}>
-        <Flash {...blockBox(scene.issues)} corner={BLOCK_CORNER} />
+      <OnArrival actor={RELEASER} stop={RELEASER_WRITES}>
+        <Flash {...blockBox(scene.release)} corner={BLOCK_CORNER} />
       </OnArrival>
       <Actor
         id={TESTER}
@@ -189,11 +189,11 @@ const drawingOf = (scene: NoneUntilScene) => {
         names={['a7f2']}
       />
       <Actor
-        id={TRACKER}
-        route={scene.tracker}
-        stepStops={TRACKER_STOPS}
+        id={RELEASER}
+        route={scene.releaser}
+        stepStops={RELEASER_STOPS}
         rest='stay'
-        restStop={TRACKER_WRITES}
+        restStop={RELEASER_WRITES}
         names={['3c9e']}
       />
     </>

@@ -40,7 +40,7 @@ The figure shows the workspace alone, close up, between the run of `rusu upgrade
 
 The figure always draws a conflict, although an upgrade asks the question only when an edit does not merge easily. The step note of the merge says so.
 
-The prose adds that the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md` belongs to the project. So the workspace leaves it out and the upgrade leaves it as it is.
+The prose says that each diff comes with its commits, and that only the project's commits are split at the last upgrade. It adds that the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md` belongs to the project. So the workspace leaves it out and the upgrade leaves it as it is.
 
 ## Steps
 
@@ -50,4 +50,4 @@ The prose adds that the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md` belongs to t
 
 ## Open threads
 
-- Whether the prose says that only the project's commits are split at the last upgrade is asked in `q-ab38`.
+No open threads yet.

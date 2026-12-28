@@ -1,5 +1,9 @@
 # Memory
 
+## The texts of the pages stand outside coverage on purpose
+
+No plan covers a file in `apps/docs/content/`, so a change to a text flags no plan. **Why:** the user chose to leave the texts out, knowing that the plan of a page can then go stale without a sign. **Mistake it prevents:** adding the texts to coverage because they look forgotten, or trusting that drift reports a rewritten page. Whoever changes a text reads the plan of its page in the same session.
+
 ## The figures are part of the docs
 
 The figures of For humans and of Ideas stand in `apps/docs`, inside the layout every page of the docs has. **Why:** the user wants their brainstorming and designs in `apps/docs` "under a kind of secondary path, but still obviously part of the docs layout". **Mistake it prevents:** giving the figures a site or a layout of their own, because some of them are the user's own design work.

@@ -21,15 +21,15 @@ import { WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
 import { RULES_SCENES, type RulesScene } from './rules-scene';
 
 const LABEL =
-  'The rules this work needs. Agent a7f2 has found its part of the project, refunds in payments/, and is to write a test for it. It reads PROJECT.md, as every session does. Each line of PROJECT.md names the moment to read one convention: writing a test leads to testing.md, filing issues to issues.md, and releasing to release.md. The agent finds the one line its work fits, writing a test, and follows it to testing.md. issues.md and release.md fade, left unread.';
+  'The rules this work needs. Agent a7f2 has found its part of the project, refunds in payments/, and is to test its flow. It reads PROJECT.md, as every session does. Each line of PROJECT.md names the moment to read one convention: testing a flow leads to testing.md, tracking work to issues.md, and releasing to release.md. The agent finds the one line its work fits, testing a flow, and follows it to testing.md. issues.md and release.md fade, left unread.';
 
 const SUMMARY = 'an agent reads PROJECT.md, finds the one moment its work fits, and reads only that convention';
 
 const STEPS: FigureStep[] = [
-  { agent: 'a7f2', text: 'has found its part, refunds, and is to write a test for it' },
+  { agent: 'a7f2', text: 'has found its part, refunds, and is to test its flow' },
   { agent: 'a7f2', text: 'reads PROJECT.md, as every session does' },
   { text: 'each line of PROJECT.md names the moment to read one convention' },
-  { agent: 'a7f2', text: 'finds the one line its work fits: writing a test' },
+  { agent: 'a7f2', text: 'finds the one line its work fits: testing a flow' },
   { agent: 'a7f2', text: 'reads testing.md, and leaves the other conventions unread' },
 ];
 
@@ -49,8 +49,8 @@ const READER = 'reader';
 const READER_NAMES = ['a7f2', '3c9e', 'e41b'];
 
 const MOMENTS = [
-  { text: 'writing a test', file: 'testing.md' },
-  { text: 'filing issues', file: 'issues.md' },
+  { text: 'testing a flow', file: 'testing.md' },
+  { text: 'tracking work', file: 'issues.md' },
   { text: 'releasing', file: 'release.md' },
 ];
 
@@ -128,7 +128,7 @@ const drawingOf = (scene: RulesScene) => {
       <WorkChip {...work.chip} name={WORK_NAME} delay={250} steps={[WORK_STEP]} />
       <Part steps={[WORK_STEP]}>
         <FigureText {...work.task} kind='note' anchor='middle' delay={400}>
-          writes a test
+          tests a flow
         </FigureText>
       </Part>
       <Added step={MANUAL_STEP} box={outline} corner={OUTLINE_CORNER}>

@@ -91,8 +91,8 @@ const drawingOf = (layout: FlagScene) => {
           steps={[BIND_STEP]}
         />
       ))}
-      <OwnerOutline {...layout.boundary} owner='plans' label='boundary' delay={100} steps={[BOUNDARY_STEP]} />
-      <OwnerOutline {...layout.plans} owner='plans' label='plan folders' delay={200} steps={[GROUND_STEP]} />
+      <OwnerOutline {...layout.boundary} owner='project' label='boundary' delay={100} steps={[BOUNDARY_STEP]} />
+      <OwnerOutline {...layout.plans} owner='project' label='plan folders' delay={200} steps={[GROUND_STEP]} />
       {FILES.map((file, order) => (
         <WorkChip
           key={file}

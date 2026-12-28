@@ -48,7 +48,7 @@ export const Rewrite = ({ x, y, before, after, size = 14, look = 'mono', delay =
           strokeDasharray={1}
           strokeWidth='1.6'
           data-act=''
-          className='stroke-coral'
+          className='stroke-ink/70'
           style={{ animation: `figure-draw ${STRIKE_MS}ms var(--ease-settle) ${delay}ms both` }}
         />
       </g>

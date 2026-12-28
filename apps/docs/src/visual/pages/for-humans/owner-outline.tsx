@@ -3,13 +3,12 @@ import { cn } from '@rusu/ui/class-names';
 import { FADE, at } from '@/figure/look/motion';
 import { Part } from '@/figure/player/part';
 
-export type OutlineOwner = 'engine' | 'project' | 'user' | 'plans' | 'agent';
+export type OutlineOwner = 'engine' | 'project' | 'user' | 'agent';
 
 const STROKE: Record<OutlineOwner, string> = {
   engine: 'stroke-blue',
   project: 'stroke-cyan',
   user: 'stroke-ink/55',
-  plans: 'stroke-[color-mix(in_oklab,var(--color-mint)_75%,var(--color-ink))]',
   agent: 'stroke-coral',
 };
 
@@ -17,7 +16,6 @@ const INK: Record<OutlineOwner, string> = {
   engine: 'fill-blue',
   project: 'fill-[color-mix(in_oklab,var(--color-cyan)_55%,var(--color-ink))]',
   user: 'fill-ink/70',
-  plans: 'fill-[color-mix(in_oklab,var(--color-mint)_45%,var(--color-ink))]',
   agent: 'fill-[color-mix(in_oklab,var(--color-coral)_75%,var(--color-ink))]',
 };
 

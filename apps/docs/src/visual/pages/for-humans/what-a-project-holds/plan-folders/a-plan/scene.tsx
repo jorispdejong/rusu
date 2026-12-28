@@ -178,6 +178,6 @@ export const SceneBase = ({ scene, folder, hasWork = true, steps }: SceneBasePro
     <Place {...scene.project} name='project' delay={100} steps={steps} />
     <CodeBox box={scene.code} steps={steps} />
     {hasWork && <ExampleWork layout={scene.work} groupSteps={steps} leafSteps={steps} delay={200} />}
-    <OwnerOutline {...scene.outline} owner='plans' label='plan folders' delay={100} steps={steps} />
+    <OwnerOutline {...scene.outline} owner='project' label='plan folders' delay={100} steps={steps} />
   </>
 );

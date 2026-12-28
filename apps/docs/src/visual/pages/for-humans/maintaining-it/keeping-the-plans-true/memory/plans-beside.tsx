@@ -54,7 +54,7 @@ interface PlansBesideProps {
 
 export const PlansBeside = ({ outline, states = ALL_OPEN, steps }: PlansBesideProps) => (
   <>
-    <OwnerOutline {...outline} owner='plans' label='plan folders' delay={100} steps={steps} />
+    <OwnerOutline {...outline} owner='project' label='plan folders' delay={100} steps={steps} />
     <PlanTree plans={plansOf(outline, TREE_ORDER, states)} delay={300} steps={steps} />
   </>
 );

@@ -1,8 +1,7 @@
-import { Mark } from '@/figure/acts/flip';
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { PopCheck, ReadSweep } from '@/figure/drawings/effects';
+import { ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
@@ -10,8 +9,9 @@ import { Figure } from '@/figure/frame/figure';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
+import { blockBox } from '@/visual/pages/for-humans/parts';
 
+import { Follows } from './follows';
 import { KINDS_SCENES, type KindsScene, type UserScene } from './kinds-scene';
 import {
   ANSWER_STEP,
@@ -35,11 +35,8 @@ const STOPS_OF_B = [ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, AT_U
 
 const OUTLINE_CORNER = 14;
 const BLOCK_CORNER = 10;
-const FOLLOWS_AFTER_READ = 1800;
 
 const routeOf = (user: UserScene): Route => ({ from: user.agent.from, legs: [user.agent.stand] });
-
-const followed = (row: Row) => markOf(blockBox(row));
 
 interface UserLayerProps {
   user: UserScene;
@@ -62,17 +59,6 @@ const UserLayer = ({ user, name, answer }: UserLayerProps) => (
       <Block {...user.answer} name={answer} owner='user' steps={[ANSWER_STEP]} />
     </Added>
   </>
-);
-
-interface FollowsProps {
-  actor: string;
-  row: Row;
-}
-
-const Follows = ({ actor, row }: FollowsProps) => (
-  <OnArrival actor={actor} stop={AT_USER} still={<Mark {...followed(row)} kind='holds' />}>
-    <PopCheck {...followed(row)} delay={FOLLOWS_AFTER_READ} />
-  </OnArrival>
 );
 
 const drawingOf = (scene: KindsScene) => {
@@ -148,8 +134,8 @@ const drawingOf = (scene: KindsScene) => {
         <ReadSweep {...project.outline} corner={OUTLINE_CORNER} delay={300} />
         <ReadSweep {...userB.outline} corner={OUTLINE_CORNER} delay={600} />
       </OnArrival>
-      <Follows actor={AGENT_OF_A} row={project.design} />
-      <Follows actor={AGENT_OF_B} row={userB.design} />
+      <Follows actor={AGENT_OF_A} stop={AT_USER} row={project.design} />
+      <Follows actor={AGENT_OF_B} stop={AT_USER} row={userB.design} />
       <Actor
         id={AGENT_OF_A}
         route={routeOf(userA)}
