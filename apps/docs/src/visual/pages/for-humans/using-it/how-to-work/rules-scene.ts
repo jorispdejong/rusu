@@ -1,13 +1,14 @@
 import type { Leg } from '@/figure/agent/route';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
+import type { Row } from '@/visual/pages/for-humans/parts';
 
 export type RulesScene = {
   width: number;
   height: number;
   work: { group: Box; chip: Point; task: Point };
   outline: Box;
-  manual: { x: number; y: number; width: number };
+  manual: Row;
   conventions: { x: number; width: number };
   reader: { from: Point; work: Leg; manual: Leg; moment: Leg; convention: Leg; exit: Point };
   pools: PoolSpot[];

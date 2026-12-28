@@ -13,7 +13,7 @@ import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
+import { BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Row, blockBox, chipBox } from '@/visual/pages/for-humans/parts';
 import { WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
@@ -65,13 +65,13 @@ const SHEET_CORNER = 20;
 const LINE_CORNER = 11;
 const BLOCK_CORNER = 10;
 const CHIP_CORNER = 9;
-const BLOCK_HALF = 18;
+const CONVENTION_STAGGER_MS = 120;
 
 const lineCentre = (box: LineBox): number => box.y + box.height / 2;
 
 const conventionRow = (scene: RulesScene, box: LineBox): Row => ({
   x: scene.conventions.x,
-  y: lineCentre(box) - BLOCK_HALF,
+  y: lineCentre(box) - BLOCK_HEIGHT / 2,
   width: scene.conventions.width,
 });
 
@@ -105,11 +105,11 @@ const Convention = ({ scene, box, file, order }: ConventionProps) => {
         owner='project'
         comets={1}
         isDashed
-        delay={order * 120}
+        delay={order * CONVENTION_STAGGER_MS}
         steps={[CONVENTIONS_STEP]}
       />
       <Added step={CONVENTIONS_STEP} box={blockBox(row)} corner={BLOCK_CORNER}>
-        <Block {...row} name={file} owner='project' delay={order * 120} steps={[CONVENTIONS_STEP]} />
+        <Block {...row} name={file} owner='project' delay={order * CONVENTION_STAGGER_MS} steps={[CONVENTIONS_STEP]} />
       </Added>
     </>
   );

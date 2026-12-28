@@ -29,8 +29,8 @@ import {
   Link,
   TreeCapsules,
   TreeEdges,
-  rowCentre,
 } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture';
+import { CAPSULE_CORNER } from '@/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring';
 
 const LABEL =
   'One path down. The same project holds its code and, beside it, the plan folders. A request, a change to refunds, waits in its top row. Agent a7f2 comes with it and knows nothing. It reads the root README.md, and the whole of the code lights up with it. It reads payments/, and only payments/ lights up, while the plans off the path fade, left unread: website/, sign-in.md and account.md. It reads refunds.md, and only refunds lights up. Then it follows the line to the code of refunds. Each level is narrower and more precise.';
@@ -45,10 +45,11 @@ const STEPS: FigureStep[] = [
 ];
 
 const PATH: ExamplePlanId[] = ['root', 'payments', 'refunds'];
-const OFF_PATH: ExamplePlanId[] = ['website', 'signIn', 'account'];
 const FADED_FROM = 2;
 const REST_TURN_MS = 2400;
 const READER = 'reader';
+const READER_NAMES = ['a7f2'];
+const READER_STOPS = [0, 1, 2, 3];
 const REQUEST = 'a change to refunds';
 const REQUEST_INSET = 16;
 const REQUEST_DROP = 8;
@@ -74,7 +75,7 @@ const requestOf = (layout: ExampleLayout): Point => ({
 
 const drawingOf = (layout: ExampleLayout) => {
   const rows = PLAN_ORDER.map(id => layout.rows[id]);
-  const isOff = (id: string) => OFF_PATH.some(off => off === id);
+  const isOff = (id: string) => !PATH.some(on => on === id);
   const onPath = rows.filter(row => !isOff(row.id));
   const offPath = rows.filter(row => isOff(row.id));
   const levels = levelsOf(layout);
@@ -98,7 +99,7 @@ const drawingOf = (layout: ExampleLayout) => {
       </StepDim>
       {PATH.map((id, index) => (
         <OnArrival key={id} actor={READER} stop={index}>
-          <ReadSweep {...capsuleOf(layout, id)} corner={15} />
+          <ReadSweep {...capsuleOf(layout, id)} corner={CAPSULE_CORNER} />
         </OnArrival>
       ))}
       {levels.map(level => (
@@ -117,12 +118,11 @@ const drawingOf = (layout: ExampleLayout) => {
         route={{
           from: { x: request.x - CARD_SIDE, y: request.y + CARD_MIDDLE },
           legs,
-          exit: { x: layout.width + 30, y: rowCentre(layout.rows.refunds) },
         }}
-        stepStops={[0, 1, 2, 3]}
+        stepStops={READER_STOPS}
         rest='stay'
         restStop={ABSENT}
-        names={['a7f2']}
+        names={READER_NAMES}
       />
     </>
   );
