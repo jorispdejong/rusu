@@ -1,19 +1,37 @@
 {
   "a-plan.md": {
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/a-status-travels-up.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/a-status-travels-up.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/scene.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/the-life-of-a-plan.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/the-readme.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/what-a-plan-folder-holds.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/life-steps.ts": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/life-work.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/marker-legend.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/plan-sections.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/plans-entry.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/readme-sections.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/readme-steps.ts": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/scene.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/the-life-of-a-plan.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/the-readme.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/what-a-plan-folder-holds.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/example-picture.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-cold-agent-continues.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-place-to-plan.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/scene.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/split-and-code.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/what-plan-folders-are.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/why-plan-folders.tsx": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/kept-in-sync-with-the-code.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/need-sheet.ts": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/need.ts": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/open-plan.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/popped-note.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/several-agents-need-structure.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/split-and-code.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/what-plan-folders-are.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/why-plan-folders.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67"
+  },
+  "project-picture.md": {
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/elbow-path.ts": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/example-picture.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/project-picture.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/scope-ring.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67"
   }
 }
