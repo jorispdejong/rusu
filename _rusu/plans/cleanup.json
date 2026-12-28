@@ -11,6 +11,26 @@
       "_rusu/plans/brand/system.md"
     ]
   },
+  "docs/for-agents": {
+    "verdict": "cleaned",
+    "at": "15817aee771170e15804314785ee80b07735941f2dae71904626aaab8eb2dd83",
+    "date": "2026-12-28",
+    "files": [
+      "_rusu/plans/docs/for-agents/MEMORY.md",
+      "_rusu/plans/docs/for-agents/README.md",
+      "_rusu/plans/docs/for-agents/copy-page.md",
+      "_rusu/plans/docs/for-agents/coverage.json",
+      "_rusu/plans/docs/for-agents/existing-project.md",
+      "_rusu/plans/docs/for-agents/install.md",
+      "_rusu/plans/docs/for-agents/markdown.md",
+      "_rusu/plans/docs/for-agents/new-project.md",
+      "_rusu/plans/docs/for-agents/overview.md",
+      "apps/docs/src/app/raw/[[...path]]/route.ts",
+      "apps/docs/src/content-tree/markdown-address.ts",
+      "apps/docs/src/page/copy-page.tsx",
+      "apps/docs/tests/content-tree/markdown-address.test.ts"
+    ]
+  },
   "docs/site": {
     "verdict": "cleaned",
     "at": "decf84b27bf48314f2d33d92711918eb553d9a8b736104f065aa54e9150f165f",
