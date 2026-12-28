@@ -131,6 +131,46 @@
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
+  "q-ab38": {
+    "path": "_rusu/plans/docs/for-humans/add-to-project/upgrade.md",
+    "header": "An inexact sentence on upgrades",
+    "problem": "The page https://docs.rusu.app/for-humans/add-to-project/upgrade explains that an upgrade compares two sets of changes, those of Rusu and those of the project. It says that each comes with its commits, split at the point of the last upgrade. In the manual for upgrades only the commits of the project are split that way.",
+    "question": "Should the sentence say that only the project's commits are split?",
+    "options": [
+      {
+        "label": "Correct it",
+        "description": "The page then says the same as the manual."
+      },
+      {
+        "label": "Leave it",
+        "description": "The sentence stays simple, and a detail in it stays wrong."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:35:15Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-bb00": {
+    "path": "_rusu/plans/docs/for-humans/add-to-project/overview.md",
+    "header": "A file count that went stale",
+    "problem": "The figure Every file on https://docs.rusu.app/for-humans/add-to-project says that the manuals folder is copied into a project as 28 files. The engine now holds 29. The number goes wrong again with every manual that is added or removed.",
+    "question": "What should the figure say about the number of files?",
+    "options": [
+      {
+        "label": "Drop the number",
+        "description": "The figure says only that the folder is copied, so it stays true."
+      },
+      {
+        "label": "Update it to 29",
+        "description": "The number is right today, and someone has to change it when the manuals change."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:35:15Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
   "q-cb35": {
     "path": "_rusu/plans/docs/for-humans/using-it/how-to-work.md",
     "header": "One example worded in two ways",
