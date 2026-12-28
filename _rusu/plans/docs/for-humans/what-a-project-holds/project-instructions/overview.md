@@ -43,4 +43,4 @@ The figure draws only the homes that hold for every user. The home of a rule for
 - [x] Write the page.
 - [x] List the page below it.
 - [x] Build the figures What `PROJECT.md` holds and Every agent reads every line.
-- [!] The user reviews the figures. Awaiting the action "Review the figures on how an agent finds its instructions on the docs", `0a8e67f0-742f-42a5-a78a-7f343d099c21`.
+- [x] The user reviews the figures.

@@ -21,11 +21,11 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 # Plans
 
 - [x] [engine/](engine/README.md) -> the part of Rusu that is the same in every project
-- [!] [library/](library/README.md) -> the templates a project starts a convention from, awaiting answers of the user that its README names
-- [~] [install/](install/README.md) -> the way a project receives Rusu and keeps it current. The upgrade is not mature, on purpose
+- [x] [library/](library/README.md) -> the templates a project starts a convention from
+- [x] [install/](install/README.md) -> the way a project receives Rusu and keeps it current. The upgrade is not mature, on purpose
 - [x] [cli/](cli/README.md) -> the `rusu` binary, its release and the way it reaches a machine
-- [!] [website/](website/README.md) -> a public face for Rusu, awaiting the review of the user
-- [!] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet, awaiting the reviews and an answer of the user
+- [x] [website/](website/README.md) -> a public face for Rusu
+- [!] [docs/](docs/README.md) -> the documentation of Rusu at `docs.rusu.app`, in three parts: one for agents, one for humans, and one where the user designs what is not part of Rusu yet, awaiting an answer of the user
 - [x] [brand/](brand/README.md) -> the look and voice of Rusu, drawn from the idea behind it
 - [x] [workspace/](workspace/README.md) -> the one Bun workspace the sites and their shared packages live in
 - [x] [license.md](license.md) -> the license of Rusu and the permission for the files it places in a project
@@ -33,7 +33,7 @@ This repository holds the product, and Rusu manages it. The product sits at the 
 
 # Cursor
 
-Inside [docs/](docs/README.md), the built pages for humans wait for the review of the user, and the pages of ideas for an answer of the user. Inside [website/](website/README.md), the header, the footer and the pages are built and wait for the review of the user. Each review is asked by an action in the requests of the user, which the plan of its page names. Inside [library/](library/README.md), the templates and the design step wait for answers of the user. Inside [install/](install/README.md), the first upgrade of this repository waits for a newer release.
+Inside [docs/](docs/README.md), the pages of ideas wait for an answer of the user.
 
 # Open threads
 

@@ -46,8 +46,8 @@ An address the site does not have shows a page that says so. It is the page both
 
 - [x] Design the home page and the install page in Paper with the brand.
 - [x] Design the header and the footer apart from the home page and the install page.
-- [!] The user reviews the header, the footer and the theme switch. Awaiting the action "Review the website of Rusu", `b90ee30e-719d-41b3-9899-de4d269ba86e`.
-- [!] The user reviews the home page and the install page, the hero and the closing section. Awaiting the action "Review the website of Rusu", `b90ee30e-719d-41b3-9899-de4d269ba86e`.
+- [x] The user reviews the header, the footer and the theme switch.
+- [x] The user reviews the home page and the install page, the hero and the closing section.
 
 ## Open threads
 

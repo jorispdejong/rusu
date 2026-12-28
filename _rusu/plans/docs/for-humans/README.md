@@ -76,7 +76,7 @@ These hold for each page of the section.
 - **The reader knows nothing about Rusu.** A figure starts from what the reader already knows, a project, and adds one thing at a time.
 - **The figures of a page tell one story.** Each figure goes a step deeper than the one before it, and none stands alone. A figure draws only what its point needs.
 - **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it.
-- **The example is a real, nested project, and the same on every page.** [example.md](example.md) holds the project and the parts it is drawn with.
+- **The example is a real, nested project, and the same on every page.** [example.md](example.md) holds the project and the parts it is drawn with. The two pages of [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md) are the exception. Their figures follow made-up files of their own, such as `users.ts` and `UPLOADS.md`.
 - **The agents keep their names from page to page.** The working agent is `a7f2`, a second agent at the same time is `3c9e`, and a later agent is `e41b`.
 - **The plan folders stand inside the project,** in every figure that draws the project. They stand beside its code, as [project-picture.md](what-a-project-holds/plan-folders/project-picture.md) holds. A figure whose point needs only the plans leaves the project out.
 - **The history is a rail of commits under the project.** It first appears on Drift, and the pages after it start from it.
@@ -94,18 +94,18 @@ These hold for each page of the section.
 
 - [x] [overview.md](overview.md) -> the first page, which tells one story of a project growing from empty once Rusu is added, and lists the pages below it
 - [x] [example.md](example.md) -> the example project and the parts it is drawn with, shared by the figures of the section
-- [!] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions, awaiting the review of the user
-- [!] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work, awaiting the review of the user
-- [!] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, communication with the user, and sharing the project, awaiting the review of the user
+- [x] [what-a-project-holds/](what-a-project-holds/README.md) -> the components: the engine, the plan folders, the project instructions and the user instructions
+- [x] [using-it/](using-it/README.md) -> what an agent reads: where to start, where to work and how to work
+- [x] [maintaining-it/](maintaining-it/README.md) -> what an agent writes: keeping the plans and the instructions true, communication with the user, and sharing the project
 - [x] [a-session.md](a-session.md) -> one agent using and maintaining the project in one run, told as one story beside a timeline
-- [!] [library.md](library.md) -> the conventions a project can take, awaiting the review of the user
-- [!] [installation.md](installation.md) -> the `rusu` command, installed once on a machine, awaiting the review of the user
-- [!] [add-to-project/](add-to-project/README.md) -> what Rusu adds to a project, how it gets there, and how a newer version of the engine comes in, awaiting the review of the user
+- [x] [library.md](library.md) -> the conventions a project can take
+- [x] [installation.md](installation.md) -> the `rusu` command, installed once on a machine
+- [x] [add-to-project/](add-to-project/README.md) -> what Rusu adds to a project, how it gets there, and how a newer version of the engine comes in
 - [x] [in-depth.md](in-depth.md) -> the In depth section, which is all a person gets on a page that only leads to the pages below it
 
 # Cursor
 
-The built pages wait for the user's review. Each review is asked by an action in the requests of the user, which `headquarters requests --about rusu` lists, and the step in the plan of the page names its action. The user takes the setup of a new project first, in the action "Review the page New project on the docs". The review of [library.md](library.md) waits in "Review the figures of the pages Conventions and The library on the docs", and that of [installation.md](installation.md) in "Review the pages Installation, Add to project and Upgrade on the docs". The cursors of [what-a-project-holds/](what-a-project-holds/README.md), [using-it/](using-it/README.md), [maintaining-it/](maintaining-it/README.md) and [add-to-project/](add-to-project/README.md) lead to the others.
+Nothing is next. The questions that wait for the user are in the Open threads here and in those of the page each one is about.
 
 # Open threads
 

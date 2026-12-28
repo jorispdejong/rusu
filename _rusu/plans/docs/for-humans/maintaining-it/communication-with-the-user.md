@@ -83,7 +83,7 @@ The phone composition stacks the program, the store and the view, and has no flo
 
 - [x] Write the page with the two ways to reach the user, the shape of a question, what a question blocks and where a question is kept.
 - [x] Design and build the figures of the page.
-- [!] The user reviews the figures. Awaiting the action "Review the figures of the page Communication with the user on the docs", `dbbee90a-d594-4409-a4be-f497eefa9649`.
+- [x] The user reviews the figures.
 
 ## Open threads
 

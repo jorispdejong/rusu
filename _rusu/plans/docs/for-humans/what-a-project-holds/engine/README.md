@@ -12,14 +12,14 @@ The figures here stay out of recursive planning and self-maintenance, because ot
 
 # Plans
 
-- [!] [overview.md](overview.md) -> the page The engine: what the engine holds, the same engine in every project, and the pages below it, awaiting the review of the user
-- [!] [manuals.md](manuals.md) -> how the manuals lead from one to the next, each opened when it is needed, awaiting the review of the user
-- [!] [hooks.md](hooks.md) -> what runs after every commit, without an agent deciding to, awaiting the review of the user
-- [!] [commands.md](commands.md) -> the mechanical work a manual names, awaiting the review of the user
+- [x] [overview.md](overview.md) -> the page The engine: what the engine holds, the same engine in every project, and the pages below it
+- [x] [manuals.md](manuals.md) -> how the manuals lead from one to the next, each opened when it is needed
+- [x] [hooks.md](hooks.md) -> what runs after every commit, without an agent deciding to
+- [x] [commands.md](commands.md) -> the mechanical work a manual names
 
 # Cursor
 
-The reviews of all four pages wait for the user in the action "Review the four pages about the engine on the docs".
+Nothing is next.
 
 # Open threads
 

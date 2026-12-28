@@ -41,7 +41,7 @@ The prose then takes the files outside `_rusu/` one by one, and says why each ne
 ## Steps
 
 - [x] Build both figures and write the prose.
-- [!] The user reviews the page. Awaiting the action "Review the pages Installation, Add to project and Upgrade on the docs", `8448f2cb-90c1-49e9-9709-f7198e56ee30`.
+- [x] The user reviews the page.
 
 ## Open threads
 

@@ -36,7 +36,7 @@ The story builds in this order.
 
 - [x] Write the page.
 - [x] Build the figure.
-- [!] The user reviews the page. Awaiting the action "Review the four pages about the engine on the docs", `6d804473-b326-4a6b-b1da-acb467921437`.
+- [x] The user reviews the page.
 
 ## Open threads
 

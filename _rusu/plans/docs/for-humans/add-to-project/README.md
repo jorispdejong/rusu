@@ -12,16 +12,16 @@ The page Add to project gives the overview of what has to be added. The pages be
 
 # Plans
 
-- [!] [overview.md](overview.md) -> the page Add to project: the components a project needs, awaiting the review of the user
-- [!] [new-project.md](new-project.md) -> setting up a new project with Rusu, awaiting the review of the user
+- [x] [overview.md](overview.md) -> the page Add to project: the components a project needs
+- [x] [new-project.md](new-project.md) -> setting up a new project with Rusu
 - [x] [agent-chat.md](agent-chat.md) -> the chat between the user and their agent, shared by the figures of New project
 - [x] [existing-project.md](existing-project.md) -> why adding Rusu to code that is already there is skipped for now
-- [!] [upgrade.md](upgrade.md) -> how a newer version of the engine comes in, also when the project edited its copy, awaiting the review of the user
+- [x] [upgrade.md](upgrade.md) -> how a newer version of the engine comes in, also when the project edited its copy
 - [x] [source-and-project.md](source-and-project.md) -> the picture of the source of Rusu beside a project, shared by the figures of Upgrade
 
 # Cursor
 
-The review of [new-project.md](new-project.md) waits for the user in the action "Review the page New project on the docs". The reviews of [overview.md](overview.md) and [upgrade.md](upgrade.md) wait in the action "Review the pages Installation, Add to project and Upgrade on the docs".
+Nothing is next.
 
 # Open threads
 

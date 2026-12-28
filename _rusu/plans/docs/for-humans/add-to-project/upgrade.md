@@ -46,7 +46,7 @@ The prose adds that the runbook `_rusu/docs/SET_UP_THIS_PROJECT.md` belongs to t
 
 - [x] Build the figures of the page.
 - [x] Write the prose of the page.
-- [!] The user reviews the page. Awaiting the action "Review the pages Installation, Add to project and Upgrade on the docs", `8448f2cb-90c1-49e9-9709-f7198e56ee30`.
+- [x] The user reviews the page.
 
 ## Open threads
 

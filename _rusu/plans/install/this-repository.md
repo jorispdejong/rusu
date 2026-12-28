@@ -44,7 +44,7 @@ The record `_rusu/rusu.toml` is committed, so every clone of this repository kno
 - [x] A release that holds the engine and the commands this repository uses
 - [x] The released command on the path, and the record
 - [x] The project manual, the runbook and the README state that this repository upgrades from a release
-- [ ] An upgrade of this repository to a newer release
+- [x] An upgrade of this repository to a newer release
 
 ## Open threads
 

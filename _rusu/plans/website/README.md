@@ -14,7 +14,7 @@ The address of the site is `https://rusu.app`.
 
 # Plans
 
-- [!] [pages.md](pages.md) -> the header, the footer, the home page, the install page and the page not found, awaiting the review of the user
+- [x] [pages.md](pages.md) -> the header, the footer, the home page, the install page and the page not found
 - [x] [app.md](app.md) -> the app that serves the pages, with its setup, its routes and what a shared link reads
 - [x] [shell.md](shell.md) -> the header and the footer
 - [x] [prompt.md](prompt.md) -> the prompt a person gives their agent and the button that copies
@@ -26,7 +26,7 @@ The address of the site is `https://rusu.app`.
 
 # Cursor
 
-The reviews in [pages.md](pages.md) wait for the user, in the action "Review the website of Rusu".
+Nothing is next.
 
 # Open threads
 

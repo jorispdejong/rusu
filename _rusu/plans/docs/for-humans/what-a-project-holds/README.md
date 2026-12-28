@@ -12,14 +12,14 @@ Each page below shows its component as a still picture, as the [README](../READM
 
 # Plans
 
-- [!] [engine/](engine/README.md) -> the part of Rusu that is the same in every project, with the manuals, the git hook and the commands below it, awaiting the review of the user
+- [x] [engine/](engine/README.md) -> the part of Rusu that is the same in every project, with the manuals, the git hook and the commands below it
 - [x] [plan-folders/](plan-folders/README.md) -> why the plan folders exist and what they are, with one plan close up below it
-- [!] [project-instructions/](project-instructions/README.md) -> how this project wants its work done, with the conventions below it, awaiting the review of the user
+- [x] [project-instructions/](project-instructions/README.md) -> how this project wants its work done, with the conventions below it
 - [x] [user-instructions.md](user-instructions.md) -> what holds for one user only, the three kinds of instructions, and how each user is set up once
 
 # Cursor
 
-The reviews inside [engine/](engine/README.md) and [project-instructions/](project-instructions/README.md) wait for the user. The cursor of each folder names the action that asks for them.
+Nothing is next.
 
 # Open threads
 
