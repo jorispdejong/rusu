@@ -4,10 +4,10 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { CARD_INSET, Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 const LABEL =
   'A briefing tells, an action stays. On Friday 5 March the briefing says that you have the dentist in a week and that the birthday of Sam is on Tuesday. Actions holds two: book the movers before 12 March, and renew the passport before 1 May. On Thursday 11 March there is a new briefing. It says that the dentist is tomorrow, and that the movers have to be booked by tomorrow. You press Done on the movers. On Friday 12 March the briefing says that the dentist is today, and that the movers come in 10 days. Actions holds only the passport.';

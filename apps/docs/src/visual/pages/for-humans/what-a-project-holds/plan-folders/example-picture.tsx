@@ -1,8 +1,8 @@
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
 import { sheetHeight } from '@/figure/drawings/sheet-layout';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import type { ExampleGroup, ExampleLeaf, ExamplePlanId } from '@/visual/pages/for-humans/example';
-import { type Box, chipBox } from '@/visual/pages/for-humans/parts';
+import { chipBox } from '@/visual/pages/for-humans/parts';
 
 import { Chip, CodeGroup, type Columns, type Frame, type TreeRow, capsuleOfRow, groupOfRows } from './project-picture';
 import { ScopeRing, grow } from './scene';

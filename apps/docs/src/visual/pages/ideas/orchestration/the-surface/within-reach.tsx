@@ -7,10 +7,10 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Wall } from '@/figure/drawings/wall';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import {
   ASSISTANT,
-  type Box,
   childRow,
   routeThrough,
   rowIn,

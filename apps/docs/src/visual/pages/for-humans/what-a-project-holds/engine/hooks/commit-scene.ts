@@ -1,6 +1,6 @@
 import type { Leg } from '@/figure/agent/route';
-import type { Point } from '@/figure/look/point';
-import type { Box, Row } from '@/visual/pages/for-humans/parts';
+import type { Box, Point } from '@/figure/look/point';
+import type { Row } from '@/visual/pages/for-humans/parts';
 
 export type Bend = { from: Point; to: Point };
 

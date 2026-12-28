@@ -5,9 +5,9 @@ import { TRAVEL_MS, Travel } from '@/figure/acts/travel';
 import { CommandChip, chipWidth as commandWidth } from '@/figure/drawings/command-chip';
 import { BEAD } from '@/figure/drawings/history';
 import { PlanTree } from '@/figure/drawings/plan-tree';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { type ExampleLeaf, exampleLabel } from '@/visual/pages/for-humans/example';
-import { type Box, chipBox, markOf, openPlan } from '@/visual/pages/for-humans/parts';
+import { chipBox, markOf, openPlan } from '@/visual/pages/for-humans/parts';
 import { CHIP_HEIGHT, WorkChip } from '@/visual/pages/for-humans/work-group';
 
 import { type Scene, capsuleOf } from './scene';

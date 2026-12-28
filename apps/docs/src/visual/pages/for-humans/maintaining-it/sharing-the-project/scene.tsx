@@ -3,7 +3,7 @@ import { Place } from '@/figure/drawings/place';
 import { PlanTree } from '@/figure/drawings/plan-tree';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import {
   type ExamplePlanId,
@@ -13,7 +13,7 @@ import {
   examplePlan,
 } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, capsuleBox } from '@/visual/pages/for-humans/parts';
+import { capsuleBox } from '@/visual/pages/for-humans/parts';
 
 export const PROJECT_STEP = 1;
 

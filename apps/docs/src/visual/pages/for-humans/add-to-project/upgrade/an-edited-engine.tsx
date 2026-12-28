@@ -11,7 +11,7 @@ import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FADE, at } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
@@ -33,7 +33,7 @@ import {
   besideChip,
 } from '@/visual/pages/for-humans/add-to-project/source-and-project';
 import { Added } from '@/visual/pages/for-humans/added';
-import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
+import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 type Layout = {
   width: number;

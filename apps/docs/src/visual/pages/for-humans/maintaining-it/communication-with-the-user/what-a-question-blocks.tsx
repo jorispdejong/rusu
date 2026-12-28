@@ -11,7 +11,7 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { OUTSIDE_DASH } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 import {
@@ -20,7 +20,6 @@ import {
   type TreeStates,
   capsuleIn,
 } from '@/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/plans-beside';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'What a question blocks. The tree of plans is in progress, with sign-in done. Question q-7f3a, does a refund have a limit?, has the path _rusu/plans/payments/refunds.md, and points at the plan refunds. Agent a7f2 marks refunds blocked itself, and the marker travels up the tree to payments. The root stays in progress, because account is still open, and a7f2 goes on with account. Question q-2b91, should Rust get a convention?, has no path. It points at no plan and blocks none, and its problem says what each answer leads to: if yes, a convention is written for Rust, and if no, Rust follows no convention.';

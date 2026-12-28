@@ -4,9 +4,10 @@ import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Owner } from '@/figure/look/owner';
+import type { Box } from '@/figure/look/point';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
 import { AgentCard } from '@/visual/pages/ideas/orchestration/the-surface/calendar/agent-card';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 import { Card } from './card';
 

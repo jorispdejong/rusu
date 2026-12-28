@@ -10,12 +10,12 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText, type TextKind } from '@/figure/look/figure-text';
 import { OUTSIDE_DASH } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestRepeat } from '@/figure/player/rest-loop';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import type { Box, Row } from '@/visual/pages/for-humans/parts';
+import type { Row } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'A question. Agent a7f2 raises a question, and its parts stand one under the other. Its path is _rusu/plans/payments/refunds.md. Its header is Refund limit. Its problem reads: refunds go to store credit, and a large one may need a check. Its question is: does a refund have a limit? It has two options, each a label and a description: no limit, every refund goes through, and a limit per refund, large ones wait for a check. Neither is recommended. multiSelect is false. The answer is empty. The question gets its id, q-7f3a, when it is raised. What the user builds shows the question with its options, and adds Other, which is never stored. The user chooses a limit per refund, and the choice fills the answer.';

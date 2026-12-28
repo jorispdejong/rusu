@@ -5,14 +5,14 @@ import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Commit, Rail } from '@/figure/drawings/history';
 import { Place } from '@/figure/drawings/place';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
+import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 export type Version = 1 | 2 | 3;
 

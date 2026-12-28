@@ -4,11 +4,10 @@ import type { Route } from '@/figure/agent/route';
 import { User } from '@/figure/drawings/user';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import {
-  type Box,
   type LanePlace,
   TALL_WIDTH,
   WIDE_WIDTH,

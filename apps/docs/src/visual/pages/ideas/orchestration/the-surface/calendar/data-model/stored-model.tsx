@@ -3,8 +3,9 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
+import type { Box } from '@/figure/look/point';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 import { CARD_INSET, Card } from './card';
 import { type Field, Fields, fieldsHigh } from './fields';

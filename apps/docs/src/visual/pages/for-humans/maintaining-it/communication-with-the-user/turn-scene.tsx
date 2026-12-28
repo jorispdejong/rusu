@@ -5,12 +5,12 @@ import { Sheet } from '@/figure/drawings/sheet';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
 import { OUTSIDE_DASH } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, blockBox } from '@/visual/pages/for-humans/parts';
+import { blockBox } from '@/visual/pages/for-humans/parts';
 
 export const TURN_WIDTH = 400;
 export const TURN_HEIGHT = 440;

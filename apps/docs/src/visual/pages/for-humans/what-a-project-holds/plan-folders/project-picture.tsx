@@ -5,9 +5,10 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import { FADE, at } from '@/figure/look/motion';
 import { OWNER_COLOUR } from '@/figure/look/owner';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, capsuleBox, chipBox, openPlan } from '@/visual/pages/for-humans/parts';
+import { capsuleBox, chipBox, openPlan } from '@/visual/pages/for-humans/parts';
 import { CHIP_HEIGHT, WorkChip } from '@/visual/pages/for-humans/work-group';
 
 import { elbowPath } from './scene';

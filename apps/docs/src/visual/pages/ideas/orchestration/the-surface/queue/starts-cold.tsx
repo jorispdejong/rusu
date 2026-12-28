@@ -6,9 +6,9 @@ import { Place } from '@/figure/drawings/place';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import {
-  type Box,
   agentSpot,
   childRow,
   routeThrough,

@@ -6,13 +6,13 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Owner } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { type OutlineOwner, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, type Row, openPlan } from '@/visual/pages/for-humans/parts';
+import { type Row, openPlan } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'What Rusu adds. It starts with an empty project. The project gets four components, stacked from the bottom up. The engine is the same in every project, with the front door, the manuals, the git hook, the prompts and the record. The project instructions say how this project wants its work done, with PROJECT.md, the conventions and the runbook that sets up a fresh clone. The user instructions, USER.md, are for one user and kept out of git. The plan folders start as one root plan with nothing under it.';

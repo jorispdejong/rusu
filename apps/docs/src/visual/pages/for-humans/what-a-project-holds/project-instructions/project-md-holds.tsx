@@ -10,13 +10,13 @@ import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-la
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { exampleLabel } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, type Row, blockBox, capsuleBox, openPlan } from '@/visual/pages/for-humans/parts';
+import { type Row, blockBox, capsuleBox, openPlan } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'What PROJECT.md holds. Under it stands the Rusu engine, with recursive planning and self-maintenance, the same in every project. PROJECT.md is the project’s own. It is committed, so it holds for every user. PROJECT.md opens with one sentence that says what the project is, a shop with a website and payments, and a link to the root plan, plans/README.md, which stands in the plan folders. A link to the runbook, SET_UP_THIS_PROJECT.md, follows. The runbook is the project’s own, and it sets up the project on a fresh clone. Then come sections the project chooses for itself, such as Git, where work is committed on main. Two sections are named by the engine. Checks holds how the project checks its work. Conventions holds one line per convention, and each line names the moment to read one file in the folder of conventions: when testing a flow, read testing.md, and when tracking work, read issues.md. Agent a7f2 arrives and reads PROJECT.md from top to bottom, as every session does, and after it agent after agent does the same.';

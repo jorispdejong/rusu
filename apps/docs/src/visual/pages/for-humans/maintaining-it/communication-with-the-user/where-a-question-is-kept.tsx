@@ -12,11 +12,10 @@ import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'Where a question is kept. A project holds _rusu/, and in it two stores: questions.json, and user/questions.json, which git ignores. The rusu program stands outside the project. Agent a7f2 raises question q-7f3a, refund limit, through rusu questions raise, and the command stores it in questions.json. a7f2 then raises q-5e20, test account, marked as the user’s own, and the command stores it in user/questions.json. The agent never opens a store itself. Git brings the project to another user. questions.json comes along with q-7f3a, and user/questions.json stays behind.';

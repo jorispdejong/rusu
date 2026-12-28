@@ -4,9 +4,9 @@ import { Place } from '@/figure/drawings/place';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import { DRAW, at, drawable } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import { type Box, type Row, routeThrough } from '@/visual/pages/ideas/orchestration/parts';
+import { type Row, routeThrough } from '@/visual/pages/ideas/orchestration/parts';
 
 export const WRITER = 'd07b';
 

@@ -1,5 +1,6 @@
 import { APPEAR, at } from '@/figure/look/motion';
 import { OUTSIDE_DASH, OWNER_COLOUR, isOutside } from '@/figure/look/owner';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
 export const CHIP_HEIGHT = 30;
@@ -9,8 +10,6 @@ const SPINE_INSET = 8;
 const GROUP_NAME_INSET = 12;
 
 export const chipWidth = (name: string): number => Math.round(name.length * CHIP_TEXT_SIZE * 0.6 + CHIP_ROOM);
-
-type Box = { x: number; y: number; width: number; height: number };
 
 interface WorkChipProps {
   x: number;

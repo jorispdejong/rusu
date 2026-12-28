@@ -9,18 +9,10 @@ import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
-import {
-  type Box,
-  type Row,
-  USER_LABEL,
-  routeInto,
-  rowIn,
-  stopsFrom,
-  straight,
-} from '@/visual/pages/ideas/orchestration/parts';
+import { type Row, USER_LABEL, routeInto, rowIn, stopsFrom, straight } from '@/visual/pages/ideas/orchestration/parts';
 
 const LABEL =
   'From every project. Agents work in shop, in move-abroad and on the one-offs. Each has a question for the user, and all of them come together in one list called questions. The shop asks: keep the old orders? That one brings answers. Move-abroad asks for the budget, and the user writes it. The one-offs ask whether the holiday plan is good, and bring the plan. The user answers yes to the shop. The question leaves the list, and an agent brings the answer into the shop, where the old orders are kept. The other two still wait.';

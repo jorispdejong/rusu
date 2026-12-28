@@ -8,12 +8,12 @@ import { Place } from '@/figure/drawings/place';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, chipBox, markOf } from '@/visual/pages/for-humans/parts';
+import { chipBox, markOf } from '@/visual/pages/for-humans/parts';
 import { CHIP_HEIGHT, WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
 
 export type CodeFile = 'refunds' | 'rules' | 'fees';

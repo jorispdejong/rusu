@@ -3,13 +3,13 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { FADE, at } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
 import { Card } from './data-model/card';
 import { Database } from './database';
 import { Dot } from './lane';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from './lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from './lane-layout';
 import { YEAR, YEAR_MONTHS } from './month-grid';
 import { DAYS, type Day } from './week';
 import { Zoom } from './zoom';

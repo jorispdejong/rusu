@@ -3,10 +3,10 @@ import { Flash } from '@/figure/drawings/effects';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StoryStop } from '@/figure/together/figure-story';
 import { Added } from '@/visual/pages/for-humans/added';
-import type { Box } from '@/visual/pages/for-humans/parts';
 import {
   CodeGroup,
   type Columns,

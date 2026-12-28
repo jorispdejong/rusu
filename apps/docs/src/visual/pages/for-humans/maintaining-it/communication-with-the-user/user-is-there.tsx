@@ -8,12 +8,11 @@ import { Pool } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestRepeat } from '@/figure/player/rest-loop';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 import {
   ANSWER_LINE,

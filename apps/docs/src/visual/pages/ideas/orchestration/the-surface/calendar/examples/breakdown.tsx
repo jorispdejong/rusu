@@ -4,11 +4,12 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { FADE, at } from '@/figure/look/motion';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
 import { Bubble, bubbleSize } from '@/visual/pages/ideas/orchestration/the-surface/calendar/agents/talk';
 import { Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 import { type Entry, type Example, labelOf } from './example';
 

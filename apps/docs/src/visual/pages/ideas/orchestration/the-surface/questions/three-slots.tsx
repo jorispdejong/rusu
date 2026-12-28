@@ -5,10 +5,10 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import {
   ASSISTANT,
-  type Box,
   type Row,
   agentSpot,
   routeThrough,

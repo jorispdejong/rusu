@@ -7,7 +7,7 @@ import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { RestCycle } from '@/figure/player/rest-loop';
 import {
   BLOCK_CORNER,
@@ -27,7 +27,6 @@ import {
   recordBox,
 } from '@/visual/pages/for-humans/add-to-project/source-and-project';
 import { blockBox } from '@/visual/pages/for-humans/parts';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 type Layout = {
   width: number;

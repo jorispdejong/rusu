@@ -7,10 +7,10 @@ import { Flow } from '@/figure/drawings/flow';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
-import { type Box, blockBox } from '@/visual/pages/for-humans/parts';
+import { blockBox } from '@/visual/pages/for-humans/parts';
 
 import { PlanFoldersTree, type TreeLayout, treeIn } from './plan-folders-tree';
 import { type PlanLine, planSheetHeight } from './plan-line-layout';

@@ -1,8 +1,6 @@
 import { ABSENT, type Route } from '@/figure/agent/route';
 import type { Bend } from '@/figure/drawings/flow';
-import type { Point } from '@/figure/look/point';
-
-export type Box = { x: number; y: number; width: number; height: number };
+import type { Box, Point } from '@/figure/look/point';
 
 export type Row = { x: number; y: number; width: number };
 

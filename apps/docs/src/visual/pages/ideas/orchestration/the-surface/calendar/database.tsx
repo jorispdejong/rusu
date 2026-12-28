@@ -1,7 +1,6 @@
 import { FigureText } from '@/figure/look/figure-text';
 import { FADE, at } from '@/figure/look/motion';
-
-import type { Box } from './lane-layout';
+import type { Box } from '@/figure/look/point';
 
 const DISC = 16;
 

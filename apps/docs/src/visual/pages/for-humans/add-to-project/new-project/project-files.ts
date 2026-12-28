@@ -1,4 +1,5 @@
-import type { Box, Row } from '@/visual/pages/for-humans/parts';
+import type { Box } from '@/figure/look/point';
+import type { Row } from '@/visual/pages/for-humans/parts';
 
 export type FilesLayout = {
   project: Box;

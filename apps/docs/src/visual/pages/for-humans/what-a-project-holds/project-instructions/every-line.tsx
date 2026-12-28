@@ -10,9 +10,8 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { OWNER_COLOUR } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'Every agent reads every line. PROJECT.md is read by every agent, in every session. A convention, testing.md, is read only by an agent that tests a flow. The plan of a part, refunds.md, is read only by an agent that works on refunds. Agent a7f2 has three rules to write down. Any agent can break the rule that work is committed on main, so it goes into PROJECT.md. The rule that tests run on a fresh database matters only to testing, so it goes into testing.md. The fact that refunds go back to the card is about refunds only, so it goes into the plan of refunds. Then agent after agent arrives. Each reads PROJECT.md, and then only what its own work needs.';

@@ -1,8 +1,8 @@
 import type { Leg } from '@/figure/agent/route';
 import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
-import type { Point } from '@/figure/look/point';
-import type { Box, Row } from '@/visual/pages/for-humans/parts';
+import type { Box, Point } from '@/figure/look/point';
+import type { Row } from '@/visual/pages/for-humans/parts';
 
 export type Note = { at: Point; anchor: 'start' | 'middle' | 'end' };
 

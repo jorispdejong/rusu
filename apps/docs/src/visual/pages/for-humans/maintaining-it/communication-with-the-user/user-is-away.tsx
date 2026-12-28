@@ -10,12 +10,11 @@ import { User } from '@/figure/drawings/user';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { OUTSIDE_DASH } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 import {
   ANSWER_LINE,

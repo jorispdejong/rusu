@@ -7,13 +7,12 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Owner } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { monoWidth, textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 type PlacedFile = { name: string; owner: Owner; note: string; step: number };
 

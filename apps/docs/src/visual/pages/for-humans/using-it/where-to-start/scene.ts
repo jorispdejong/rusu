@@ -1,9 +1,9 @@
 import type { Leg } from '@/figure/agent/route';
 import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import type { ExamplePlanId, ExampleWorkLayout } from '@/visual/pages/for-humans/example';
-import type { Box, Row } from '@/visual/pages/for-humans/parts';
+import type { Row } from '@/visual/pages/for-humans/parts';
 
 export type Scene = {
   width: number;

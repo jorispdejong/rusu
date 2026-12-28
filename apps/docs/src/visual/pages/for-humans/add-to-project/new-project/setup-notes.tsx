@@ -1,11 +1,10 @@
 import { FigureText } from '@/figure/look/figure-text';
 import { OWNER_COLOUR } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { monoWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 import { BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 import { ASK_PLAN_STEP, DESCRIPTION, FIRST_PLAN, OFFER_STEP, STACK, WRITE_PLAN_STEP } from './setup-chat';
 

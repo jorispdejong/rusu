@@ -1,7 +1,7 @@
 import { Place } from '@/figure/drawings/place';
 import type { Plan, PlanState } from '@/figure/drawings/plan-tree';
 import { Pool } from '@/figure/drawings/pool';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import {
   type ExamplePlanId,
   ExampleWork,
@@ -10,7 +10,7 @@ import {
   examplePlan,
 } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, capsuleBox } from '@/visual/pages/for-humans/parts';
+import { capsuleBox } from '@/visual/pages/for-humans/parts';
 
 export type Composition = 'wide' | 'tall';
 

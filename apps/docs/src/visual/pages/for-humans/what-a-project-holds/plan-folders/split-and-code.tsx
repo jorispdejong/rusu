@@ -4,11 +4,12 @@ import { Flash } from '@/figure/drawings/effects';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { OnStep } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { type Box, chipBox, standBy } from '@/visual/pages/for-humans/parts';
+import { chipBox, standBy } from '@/visual/pages/for-humans/parts';
 
 import {
   Chip,

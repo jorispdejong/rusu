@@ -1,9 +1,9 @@
 import { type CSSProperties, type ReactNode, useId } from 'react';
 
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
 import './calendar.css';
-import type { Box } from './lane-layout';
 
 const LEAVING_SCALE = 1.7;
 

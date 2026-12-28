@@ -12,13 +12,13 @@ import { Sheet } from '@/figure/drawings/sheet';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { monoWidth, textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
 import { EXAMPLE_GROUPS, EXAMPLE_LEAVES, type ExamplePlanId } from '@/visual/pages/for-humans/example';
-import { type Box, chipBox } from '@/visual/pages/for-humans/parts';
+import { chipBox } from '@/visual/pages/for-humans/parts';
 import { CHIP_HEIGHT, CHIP_TEXT_SIZE, WorkChip, WorkGroup, chipWidth } from '@/visual/pages/for-humans/work-group';
 
 import { MARKED, type Scene, SceneBase, TREE_ORDER, capsuleOf, sceneOf, treeOf } from './scene';

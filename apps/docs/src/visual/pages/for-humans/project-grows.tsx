@@ -10,7 +10,7 @@ import { PlanTree } from '@/figure/drawings/plan-tree';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
 import { Added } from './added';
@@ -19,7 +19,7 @@ import { EmptyWork } from './empty-work';
 import { type ExamplePlanId, examplePlan } from './example';
 import { KeptMark } from './kept-mark';
 import { OwnerOutline } from './owner-outline';
-import { type Box, type Row, blockBox, capsuleBox, cardBox, chipBox, keeperRoute, markOf } from './parts';
+import { type Row, blockBox, capsuleBox, cardBox, chipBox, keeperRoute, markOf } from './parts';
 import { WorkChip, WorkGroup } from './work-group';
 
 const LABEL =

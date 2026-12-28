@@ -1,7 +1,6 @@
 import { OWNER_COLOUR } from '@/figure/look/owner';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-
-import type { Box } from './parts';
 
 interface EmptyWorkProps {
   box: Box;

@@ -1,7 +1,6 @@
 import type { Leg } from '@/figure/agent/route';
 import type { PoolSpot } from '@/figure/drawings/pool';
-import type { Point } from '@/figure/look/point';
-import type { Box } from '@/visual/pages/for-humans/parts';
+import type { Box, Point } from '@/figure/look/point';
 
 export type RulesScene = {
   width: number;

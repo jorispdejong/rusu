@@ -7,13 +7,13 @@ import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { BLOCK_CORNER, besideChip } from '@/visual/pages/for-humans/add-to-project/source-and-project';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
+import { type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
 import { AgentChat, type ChatLayout, besideEntry, chatEntryBox } from './agent-chat';
 import { CHECK_STEP, FIRST_MESSAGE, INIT_STEP, INSTALL_STEP, READ_STEP } from './first-message';

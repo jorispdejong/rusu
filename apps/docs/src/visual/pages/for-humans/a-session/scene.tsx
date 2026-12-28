@@ -6,7 +6,8 @@ import { ABSENT, type Leg, type Route } from '@/figure/agent/route';
 import { Ping } from '@/figure/drawings/effects';
 import { PlanTree } from '@/figure/drawings/plan-tree';
 import { Pool } from '@/figure/drawings/pool';
-import { type Box, standBy } from '@/visual/pages/for-humans/parts';
+import type { Box } from '@/figure/look/point';
+import { standBy } from '@/visual/pages/for-humans/parts';
 import {
   type Columns,
   TreeEdges,

@@ -1,7 +1,7 @@
 import { Place } from '@/figure/drawings/place';
 import type { Plan } from '@/figure/drawings/plan-tree';
 import { OWNER_COLOUR } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 import {
@@ -13,7 +13,7 @@ import {
   examplePlan,
 } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, capsuleBox, chipBox } from '@/visual/pages/for-humans/parts';
+import { capsuleBox, chipBox } from '@/visual/pages/for-humans/parts';
 import { WorkChip, WorkGroup } from '@/visual/pages/for-humans/work-group';
 
 export const FIRST_STEP = 1;

@@ -10,10 +10,11 @@ import { Sheet } from '@/figure/drawings/sheet';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
-import { type Box, capsuleBox } from '@/visual/pages/for-humans/parts';
+import { capsuleBox } from '@/visual/pages/for-humans/parts';
 
 import { MARKED, type Scene, SceneBase, TREE_ORDER, capsuleOf, middleOf, sceneOf, treeOf } from './scene';
 

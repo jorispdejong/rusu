@@ -14,13 +14,13 @@ import { noteHeight, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep } from '@/figure/player/step-gate';
 import { FigureTurns } from '@/figure/together/figure-turns';
 import { Added } from '@/visual/pages/for-humans/added';
 import { KeptMark } from '@/visual/pages/for-humans/kept-mark';
-import { type Box, capsuleBox, markOf, openPlan } from '@/visual/pages/for-humans/parts';
+import { capsuleBox, markOf, openPlan } from '@/visual/pages/for-humans/parts';
 
 const WIDTH = 400;
 const CAPSULE_CORNER = 15;

@@ -14,11 +14,10 @@ import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'The commands. The rusu program holds five commands: rusu questions raise, list, show, answer and resolve. Agent a7f2 runs raise, and _rusu/questions.json appears, holding q-7f3a, open. What the user builds runs list and show, and prints q-7f3a, open, with its header, Refund limit, its question, does a refund have a limit?, and its two options. The user runs answer, and chooses a limit per refund. q-7f3a turns from open to answered, in the store and in what the user builds. A later agent, e41b, runs list and finds the answered question. It acts on the answer and runs resolve. The question is removed, and with it the last line of the store, so the store is gone.';

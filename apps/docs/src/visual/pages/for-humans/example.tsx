@@ -1,8 +1,8 @@
 import type { Plan } from '@/figure/drawings/plan-tree';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 
 import { Added } from './added';
-import { type Box, chipBox, openPlan } from './parts';
+import { chipBox, openPlan } from './parts';
 import { WorkChip, WorkGroup } from './work-group';
 
 export type ExampleGroup = 'website' | 'payments';

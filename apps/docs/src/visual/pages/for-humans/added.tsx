@@ -2,12 +2,11 @@
 
 import { type ReactNode, useContext } from 'react';
 
+import type { Box } from '@/figure/look/point';
 import { PlayContext } from '@/figure/player/player-context';
 
 const HALO = 7;
 const POP_DELAY_MS = 250;
-
-type Box = { x: number; y: number; width: number; height: number };
 
 interface AddedProps {
   step: number;

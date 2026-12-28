@@ -3,11 +3,10 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Dot, DotLabel, Lane, OpenDot } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane';
 import {
-  type Box,
   type LanePlace,
   TALL_WIDTH,
   WIDE_WIDTH,

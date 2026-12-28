@@ -5,12 +5,12 @@ import { ReadSweep } from '@/figure/drawings/effects';
 import { FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { StepDim } from '@/figure/player/step-dim';
 import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
-import { type Box, standBy } from '@/visual/pages/for-humans/parts';
+import { standBy } from '@/visual/pages/for-humans/parts';
 import {
   ExampleCode,
   type ExampleLayout,

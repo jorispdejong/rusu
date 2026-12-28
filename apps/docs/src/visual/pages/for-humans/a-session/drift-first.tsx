@@ -7,11 +7,11 @@ import { sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 import { StoryStop } from '@/figure/together/figure-story';
-import { type Box, cardBox, markOf } from '@/visual/pages/for-humans/parts';
+import { cardBox, markOf } from '@/visual/pages/for-humans/parts';
 
 import { AGENT, type Canvas, NextAgents, REQUEST, STORY, SessionAgent, Stage, besideLeg } from './scene';
 

@@ -10,12 +10,11 @@ import { type SheetSpot, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { RestRepeat } from '@/figure/player/rest-loop';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 import { templateFile } from './library-picture';
 import { TAKEN } from './scene';

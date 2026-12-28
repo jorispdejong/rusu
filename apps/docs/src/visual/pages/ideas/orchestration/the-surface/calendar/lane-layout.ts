@@ -1,6 +1,4 @@
-import type { Point } from '@/figure/look/point';
-
-export type Box = { x: number; y: number; width: number; height: number };
+import type { Box, Point } from '@/figure/look/point';
 
 export type Track = { x: number; y: number; width: number };
 

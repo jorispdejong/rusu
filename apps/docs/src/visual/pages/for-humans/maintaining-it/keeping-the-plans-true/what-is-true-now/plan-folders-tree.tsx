@@ -1,8 +1,7 @@
 import { type PlanState, PlanTree } from '@/figure/drawings/plan-tree';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { type ExamplePlanId, examplePlan } from '@/visual/pages/for-humans/example';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 export type TreeLayout = { outline: Box; tree: Record<ExamplePlanId, Point> };
 

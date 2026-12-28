@@ -5,14 +5,14 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, FADE, at } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
 
 import { AgentCard } from './agent-card';
 import { CARD_INSET, Card } from './data-model/card';
 import { Dot, OpenDot } from './lane';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from './lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from './lane-layout';
 
 const LABEL =
   'From reminder to done. On Tuesday at 10:00 the reminder to book the dentist comes due. An agent puts it in Actions, and the item links to the reminder. So another agent that looks in the calendar finds nothing due. In Actions the item stays until you have booked. You press Done and write Thursday 14:00. An agent takes that and puts the appointment in the calendar, on Thursday from 14:00 to 15:00. The item is gone from Actions.';

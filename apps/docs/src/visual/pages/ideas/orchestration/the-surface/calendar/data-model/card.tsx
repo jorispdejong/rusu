@@ -6,8 +6,8 @@ import { SoftShadow } from '@/figure/look/depth';
 import { FigureText } from '@/figure/look/figure-text';
 import { FADE, at } from '@/figure/look/motion';
 import { OUTSIDE_DASH } from '@/figure/look/owner';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
-import type { Box } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 export const CARD_INSET = 18;
 const NAME_DROP = 30;

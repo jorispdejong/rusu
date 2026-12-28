@@ -11,11 +11,10 @@ import { type LineBox, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-la
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { APPEAR, at } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'One kind of work. Under the heading Conventions, PROJECT.md holds one line per convention, and each line names the moment to read it: when testing a flow, read testing.md, and when tracking work, read issues.md. The first line leads to testing.md, one file in the folder of conventions. It holds the rules of one kind of work, testing: a flow gets an end-to-end test, and tests run on a fresh database. The second line leads to issues.md, which holds how work is tracked: work is tracked in linear.app, and an issue links its plan. linear.app is a tool outside the project, and the convention needs it. Agent a7f2 is about to test the sign-in flow, so the moment of the first line has come, and it reads testing.md. issues.md stays closed. After it, agent after agent with the same work does the same.';

@@ -2,6 +2,7 @@ import { type Bend, Flow } from '@/figure/drawings/flow';
 import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
+import type { Box } from '@/figure/look/point';
 import { straight } from '@/visual/pages/ideas/orchestration/parts';
 import { Card } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/card';
 import {
@@ -9,7 +10,7 @@ import {
   Fields,
   fieldsHigh,
 } from '@/visual/pages/ideas/orchestration/the-surface/calendar/data-model/fields';
-import { type Box, TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
+import { TALL_WIDTH, WIDE_WIDTH } from '@/visual/pages/ideas/orchestration/the-surface/calendar/lane-layout';
 
 const LABEL =
   'What is stored. One database holds the calendar, the briefings and your actions and questions. A line of a briefing holds when it was written, what it says and what it is about, which is an entry in the calendar, an action or a question. An action or a question holds its name, its project, the entry it came from if there is one, its deadline if it has one, and when it ended. Both link to one time of an entry in the calendar.';

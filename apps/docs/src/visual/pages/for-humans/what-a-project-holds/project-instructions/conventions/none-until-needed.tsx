@@ -15,14 +15,14 @@ import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
 import { Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, type Row, blockBox } from '@/visual/pages/for-humans/parts';
+import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 const LABEL =
   'A project has no convention until it needs one. A new project has none: the Conventions section of PROJECT.md says none yet, and the folder of conventions is empty. Agent a7f2 is about to write the first test, and no line of PROJECT.md names testing. It looks in the library of Rusu, outside the project, and a template for testing fits. It asks the user whether to take it, and the user says yes. It writes testing.md into the project, with the line when testing a flow, read testing.md. Later agent 3c9e is about to track work in linear.app, and no line names it. It looks in the library, and no template fits. It asks the user whether to research one, and the user says yes. It reads up on linear.app online, and writes issues.md into the project, with the line when tracking work, read issues.md. On a no, nothing is written.';

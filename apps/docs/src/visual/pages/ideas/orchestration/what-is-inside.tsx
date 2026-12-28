@@ -10,10 +10,10 @@ import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Owner } from '@/figure/look/owner';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
-import { ASSISTANT, type Box, type Row, USER_LABEL, childRow, routeThrough, rowIn, straight, workSpot } from './parts';
+import { ASSISTANT, type Row, USER_LABEL, childRow, routeThrough, rowIn, straight, workSpot } from './parts';
 
 const LABEL =
   'What is inside. The folder Development holds shop and move-abroad, each with its own Rusu, and the folder orchestration beside them. An agent walks through orchestration. In _rusu stands how orchestration itself works. In projects stands one small file for each project, shop.md and move-abroad.md, and each leads to the project it is about. Orchestration only reads those projects. In one-offs stand small plans without a project of their own: renew-passport.md, plan-holiday and booking-app.md. In surface stands the app through which the user sees and answers everything.';

@@ -4,10 +4,8 @@ import { useContext } from 'react';
 
 import { FlipMark, Mark } from '@/figure/acts/flip';
 import { arrivalKey } from '@/figure/agent/arrival-count';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { ArrivalsContext, PlayContext } from '@/figure/player/player-context';
-
-type Box = { x: number; y: number; width: number; height: number };
 
 const BEHIND_DASH = '4 5';
 

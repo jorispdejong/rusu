@@ -11,12 +11,12 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { APPEAR, FADE, at, drawable } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
 import { KeptMark } from '@/visual/pages/for-humans/kept-mark';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Box, chipBox, markOf } from '@/visual/pages/for-humans/parts';
+import { chipBox, markOf } from '@/visual/pages/for-humans/parts';
 import { WorkChip } from '@/visual/pages/for-humans/work-group';
 
 import { StaleRing } from './scene';

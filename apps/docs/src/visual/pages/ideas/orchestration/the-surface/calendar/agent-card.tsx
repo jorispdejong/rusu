@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 
 import { AgentBody } from '@/figure/agent/agent-body';
 import { FADE, at } from '@/figure/look/motion';
+import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
 import { Card } from './data-model/card';
-import type { Box } from './lane-layout';
 
 const BODY_INSET = 28;
 const BODY_DROP = 23;

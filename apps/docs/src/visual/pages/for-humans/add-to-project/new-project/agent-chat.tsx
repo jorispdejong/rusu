@@ -6,12 +6,11 @@ import { Place } from '@/figure/drawings/place';
 import { User } from '@/figure/drawings/user';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, FADE, at } from '@/figure/look/motion';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { monoWidth, textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
-import type { Box } from '@/visual/pages/for-humans/parts';
 
 import { Scrolled } from './scrolled';
 

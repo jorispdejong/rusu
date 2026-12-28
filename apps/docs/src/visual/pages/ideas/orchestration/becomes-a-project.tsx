@@ -9,11 +9,11 @@ import { type PoolSpot, Pools } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
-import type { Point } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 
-import { ASSISTANT, type Box, type Row, USER_LABEL, childRow, routeThrough, rowIn, straight, workSpot } from './parts';
+import { ASSISTANT, type Row, USER_LABEL, childRow, routeThrough, rowIn, straight, workSpot } from './parts';
 import { PressButton } from './press-button';
 
 const LABEL =
