@@ -32,7 +32,7 @@
     "apps/docs/src/figure/drawings/file-card.tsx": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
     "apps/docs/src/figure/drawings/flow.tsx": "bf4aa77d629007fb3c029dc982b30d00a9b9f8933527169ab37d4981839b690b",
     "apps/docs/src/figure/drawings/folder-card.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
-    "apps/docs/src/figure/drawings/folder-row.tsx": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
+    "apps/docs/src/figure/drawings/folder-row.tsx": "b6a9a9684b1c821ec9ebd1ffec450566be797ab8a7b41ee7c8de2a39f85c90d6",
     "apps/docs/src/figure/drawings/history.tsx": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
     "apps/docs/src/figure/drawings/holds-check.tsx": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
     "apps/docs/src/figure/drawings/layer.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
@@ -70,7 +70,7 @@
     "apps/docs/src/figure/look/text-width.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "player.md": {
-    "apps/docs/src/figure/player/figure-player.tsx": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
+    "apps/docs/src/figure/player/figure-player.tsx": "b6a9a9684b1c821ec9ebd1ffec450566be797ab8a7b41ee7c8de2a39f85c90d6",
     "apps/docs/src/figure/player/hydration.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/part.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/player-context.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
@@ -86,7 +86,7 @@
     "apps/docs/tests/figure/player/view-share.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "story.md": {
-    "apps/docs/src/figure/together/figure-story.tsx": "d47eaaaff0dc095f86862fc568c4b49d3d6b2b847674e9c9f71d5dd0722dbe45",
+    "apps/docs/src/figure/together/figure-story.tsx": "b6a9a9684b1c821ec9ebd1ffec450566be797ab8a7b41ee7c8de2a39f85c90d6",
     "apps/docs/src/figure/together/story-store.ts": "d47eaaaff0dc095f86862fc568c4b49d3d6b2b847674e9c9f71d5dd0722dbe45"
   },
   "turns.md": {
