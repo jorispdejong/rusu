@@ -55,9 +55,10 @@ A board uses a token through `var(--…)` and not a raw value. A raw value that 
 
 ## SVG on a board
 
-Paper reads SVG with gaps of its own. Each gap leaves a write that succeeds and a board that looks wrong, so the screenshot is where it shows.
+Paper reads SVG with gaps of its own. A write can succeed and still leave a board that looks wrong, so the screenshot is where a gap shows.
 
-- **An SVG is written whole, in one call.** SVG elements inserted as children into an existing SVG node are parsed as HTML frames and text. So an SVG is changed by writing the whole SVG again.
+- **A shape is added to an SVG by writing the whole SVG again, in one call.** `write_jsx` does not add an SVG element to an existing SVG node. It refuses a `<circle>` with "Nothing was written, as none of the elements would show on the canvas".
+- **A shape already in an SVG is restyled in place.** `update_styles` changes its `fill`, `stroke` and `strokeWidth`.
 - **`fill-opacity` and `stroke-opacity` are ignored.** The shape renders solid.
 - **`color-mix()` of a `var(--…)` token renders black in an SVG.** It does so mixed with `transparent` or with a second token, with or without a colour space, and as an attribute or through `style`. A tint in an SVG is the token as the fill, with the element attribute `opacity`, which renders correctly. On an HTML frame, `color-mix()` of a token with `transparent` renders correctly.
 
