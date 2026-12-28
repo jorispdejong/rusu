@@ -1,4 +1,24 @@
 {
+  "q-07a1": {
+    "path": "_rusu/plans/docs/for-humans/using-it/where-to-start.md",
+    "header": "A fourth thing an agent reads first",
+    "problem": "The figure on https://docs.rusu.app/for-humans/using-it/where-to-start shows AGENTS.md, the first file an agent reads, leading to three things: the manual on planning, PROJECT.md and USER.md. That follows your own words. The real AGENTS.md also sends every agent to a fourth, the manual on how to communicate with the user. The figures on the engine pages already have a step to draw that manual, and this page has none.",
+    "question": "Should the figure on this page show the communication manual too?",
+    "options": [
+      {
+        "label": "Show it",
+        "description": "The figure gets a fourth part, so it matches the real file and the engine pages."
+      },
+      {
+        "label": "Keep three",
+        "description": "The figure keeps to the three you named, and the plan says that it leaves out the fourth on purpose."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:29:47Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
   "q-1dfe": {
     "path": "_rusu/plans/docs/ideas",
     "header": "The Ideas pages and the design they draw",
@@ -84,6 +104,26 @@
     ],
     "multiSelect": false,
     "createdAt": "2026-12-28T01:23:59Z",
+    "provider": "claude-code",
+    "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
+  },
+  "q-cb35": {
+    "path": "_rusu/plans/docs/for-humans/using-it/how-to-work.md",
+    "header": "One example worded in two ways",
+    "problem": "Several figures show the same example project, whose PROJECT.md names a convention for each kind of work. The page How to work words the moments as writing a test and filing issues. The pages on Project instructions word the same two as when testing a flow and when tracking work. A reader who sees both pages may take them for different rules.",
+    "question": "Should every page word these two moments the same way?",
+    "options": [
+      {
+        "label": "Same words everywhere",
+        "description": "One wording is chosen, and the figures on the other pages follow it."
+      },
+      {
+        "label": "Leave as they are",
+        "description": "Each figure keeps its own words."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-28T01:29:47Z",
     "provider": "claude-code",
     "session": "38cb5cfc-5c78-456e-a93d-796e07a60ba7"
   },
