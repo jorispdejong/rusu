@@ -31,6 +31,33 @@
       "apps/docs/tests/content-tree/markdown-address.test.ts"
     ]
   },
+  "docs/for-humans/what-a-project-holds/engine": {
+    "verdict": "cleaned",
+    "at": "425e61777c3d6edaa88072e5a69172f9d3ed83f3ef0f27c9a6de9c3441ffe144",
+    "date": "2026-12-28",
+    "files": [
+      "_rusu/plans/docs/for-humans/what-a-project-holds/engine/MEMORY.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/engine/README.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/engine/commands.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/engine/coverage.json",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/engine/hooks.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/engine/manuals.md",
+      "_rusu/plans/docs/for-humans/what-a-project-holds/engine/overview.md",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/figures.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/one-program.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/the-command-does-the-work.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/figures.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-hook.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/figures.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/figures.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/manual-tree-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/opened-when-needed.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/same-engine-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/the-same-in-every-project.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds.tsx"
+    ]
+  },
   "docs/site": {
     "verdict": "cleaned",
     "at": "decf84b27bf48314f2d33d92711918eb553d9a8b736104f065aa54e9150f165f",
