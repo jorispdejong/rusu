@@ -3,14 +3,14 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { PopCheck, ReadSweep } from '@/figure/drawings/effects';
-import { Flow } from '@/figure/drawings/flow';
+import { type Bend, Flow } from '@/figure/drawings/flow';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box, Point } from '@/figure/look/point';
 import { Added } from '@/visual/pages/for-humans/added';
-import { Block } from '@/visual/pages/for-humans/block';
-import { blockBox } from '@/visual/pages/for-humans/parts';
+import { BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
+import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 import { PlanFoldersTree, type TreeLayout, treeIn } from './plan-folders-tree';
 import { type PlanLine, planSheetHeight } from './plan-line-layout';
@@ -71,25 +71,26 @@ const STEP_STOPS = STEPS.map((_, index) => (index + 1 === READ_STEP ? READ_STOP 
 const CHECK_INSET = 26;
 const CHECK_DROP = 25;
 
-type Spot = { x: number; y: number; width: number };
-
 type Layout = {
   width: number;
   height: number;
   tree: TreeLayout;
-  sheet: Spot;
-  idea: Spot;
-  rules: Spot[];
-  ties: Array<{ from: Point; to: Point; via?: Point }>;
-  link: { from: Point; to: Point; via?: Point };
+  sheet: Row;
+  idea: Row;
+  rules: Row[];
+  ties: Bend[];
+  link: Bend;
   reason: Point;
   route: Route;
   pools: { mint: Point; cyan: Point };
 };
 
 const RULE_GAP = 46;
+const TIE_DROP = BLOCK_HEIGHT / 2;
+const WIDE_STEM_X = 762;
+const TALL_STEM_X = 176;
 
-const wideRule = (index: number): Spot => ({ x: 772, y: 78 + index * RULE_GAP, width: 154 });
+const wideRule = (index: number): Row => ({ x: 772, y: 78 + index * RULE_GAP, width: 154 });
 
 const WIDE_RULES = RULES.map((_, index) => wideRule(index));
 
@@ -101,9 +102,9 @@ const WIDE: Layout = {
   idea: { x: 752, y: 18, width: 174 },
   rules: WIDE_RULES,
   ties: WIDE_RULES.map(rule => ({
-    from: { x: 762, y: 54 },
-    via: { x: 762, y: rule.y + 18 },
-    to: { x: rule.x, y: rule.y + 18 },
+    from: { x: WIDE_STEM_X, y: 54 },
+    via: { x: WIDE_STEM_X, y: rule.y + TIE_DROP },
+    to: { x: rule.x, y: rule.y + TIE_DROP },
   })),
   link: { from: { x: 310, y: 192 }, to: { x: 360, y: 170 }, via: { x: 340, y: 190 } },
   reason: { x: 542, y: 392 },
@@ -133,9 +134,13 @@ const TALL: Layout = {
   idea: { x: 89, y: 238, width: 174 },
   rules: TALL_RULES,
   ties: TALL_RULES.map(rule => {
-    const isLeft = rule.x < 176;
+    const isLeft = rule.x < TALL_STEM_X;
     const side = isLeft ? rule.x + rule.width : rule.x;
-    return { from: { x: 176, y: 274 }, via: { x: 176, y: rule.y + 18 }, to: { x: side, y: rule.y + 18 } };
+    return {
+      from: { x: TALL_STEM_X, y: 274 },
+      via: { x: TALL_STEM_X, y: rule.y + TIE_DROP },
+      to: { x: side, y: rule.y + TIE_DROP },
+    };
   }),
   link: { from: { x: 310, y: 214 }, to: { x: 330, y: 444 }, via: { x: 366, y: 330 } },
   reason: { x: 180, y: 818 },

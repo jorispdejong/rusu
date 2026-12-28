@@ -4,24 +4,29 @@ import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash, PopCheck } from '@/figure/drawings/effects';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
+import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { KeptMark } from '@/visual/pages/for-humans/kept-mark';
 import { markOf } from '@/visual/pages/for-humans/parts';
 
+import { Carry } from './carry';
+import { History } from './commits';
+import { Ground } from './ground';
+import { Lines } from './lines';
+import { NewChip } from './new-chip';
 import {
+  ADDED,
+  CHANGED,
   CODE_NAMES,
   COMMITS,
-  Carry,
-  Entries,
-  Ground,
-  History,
+  COVERED,
+  EDITED,
+  FIRST,
   type Layout,
-  Lines,
-  NewChip,
   PLAN_NAMES,
-  StaleRing,
-  StampLine,
+  RESTAMPED,
+  STAMPED,
   TALL_BASE,
   TO_CREDIT_CODE,
   TO_CREDIT_PLAN,
@@ -33,6 +38,8 @@ import {
   planBox,
   under,
 } from './scene';
+import { StaleRing } from './stale-ring';
+import { Entries, StampLine } from './stamps';
 
 const LABEL =
   'A file no plan covers. Every plan holds, and the code of payments, refunds.ts and rules.ts, is covered and stamped. Agent 3c9e adds a new file, fees.ts, to the code of payments, and commits it. No plan covers it, so DRIFT.md flags it too. It cannot be left alone. The agent gives it a plan, fees.md, in the plan folder payments. Then it covers fees.ts in coverage.json and stamps it at the newest commit, b3a7. DRIFT.md is gone, and every file of the code has its plan. Agent after agent does the same as the code grows.';
@@ -65,14 +72,9 @@ const STAMP_STOP = 3;
 
 const KEEPER_STOPS = [ABSENT, ADD_STOP, COMMIT_STOP, COMMIT_STOP, PLAN_STOP, STAMP_STOP, STAMP_STOP];
 
-const STAMPED = 1;
-const RESTAMPED = 4;
-const ADDED = 5;
-const COVERED = 6;
+type UncoveredScene = Layout & { keeper: Route };
 
-type Figure5 = Layout & { keeper: Route };
-
-const keeperOf = (layout: Layout, from: { x: number; y: number }, exit: { x: number; y: number }): Route => ({
+const keeperOf = (layout: Layout, from: Point, exit: Point): Route => ({
   from,
   legs: [
     { to: beside(codeBox(layout, 'fees')), tag: 'right' },
@@ -83,11 +85,11 @@ const keeperOf = (layout: Layout, from: { x: number; y: number }, exit: { x: num
   exit,
 });
 
-const WIDE: Figure5 = { ...WIDE_BASE, keeper: keeperOf(WIDE_BASE, { x: -40, y: 300 }, { x: 980, y: 390 }) };
+const WIDE: UncoveredScene = { ...WIDE_BASE, keeper: keeperOf(WIDE_BASE, { x: -40, y: 300 }, { x: 980, y: 390 }) };
 
-const TALL: Figure5 = { ...TALL_BASE, keeper: keeperOf(TALL_BASE, { x: 400, y: 213 }, { x: 400, y: 700 }) };
+const TALL: UncoveredScene = { ...TALL_BASE, keeper: keeperOf(TALL_BASE, { x: 400, y: 213 }, { x: 400, y: 700 }) };
 
-const drawingOf = (layout: Figure5) => {
+const drawingOf = (layout: UncoveredScene) => {
   const fees = codeBox(layout, 'fees');
   const feesPlan = planBox(layout, 'fees');
 
@@ -98,10 +100,10 @@ const drawingOf = (layout: Figure5) => {
         layout={layout}
         steps={[GROUND_STEP]}
         commits={[
-          { index: 0, kinds: [{ from: GROUND_STEP, kind: 'work' }] },
+          { index: FIRST, kinds: [{ from: GROUND_STEP, kind: 'work' }] },
           { index: STAMPED, kinds: [{ from: GROUND_STEP, kind: 'stamp' }] },
-          { index: 2, kinds: [{ from: GROUND_STEP, kind: 'work' }] },
-          { index: 3, kinds: [{ from: GROUND_STEP, kind: 'work' }] },
+          { index: CHANGED, kinds: [{ from: GROUND_STEP, kind: 'work' }] },
+          { index: EDITED, kinds: [{ from: GROUND_STEP, kind: 'work' }] },
           { index: RESTAMPED, kinds: [{ from: GROUND_STEP, kind: 'stamp' }] },
           {
             index: ADDED,

@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, useContext, useSyncExternalStore } from 'react';
+import { type CSSProperties, useContext } from 'react';
 
 import { cn } from '@rusu/ui/class-names';
 
@@ -9,6 +9,7 @@ import { TypedLine, type TypedLook } from '@/figure/acts/typed-line';
 import { Sheet } from '@/figure/drawings/sheet';
 import { FADE, at } from '@/figure/look/motion';
 import { monoWidth } from '@/figure/look/text-width';
+import { useIsHydrated } from '@/figure/player/hydration';
 import { PlayContext, isBeforeStory } from '@/figure/player/player-context';
 import type { CurrentStep } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
@@ -43,15 +44,9 @@ const LOOKS: Record<NonNullable<PlanLine['look']>, string> = {
 
 const TEXT_STYLE: CSSProperties = { fontSize: LINE_SIZE, whiteSpace: 'pre' };
 
-const watchNothing = () => () => {};
-
 const useShownStep = (): { step: CurrentStep; story: number } => {
   const play = useContext(PlayContext);
-  const isHydrated = useSyncExternalStore(
-    watchNothing,
-    () => true,
-    () => false,
-  );
+  const isHydrated = useIsHydrated();
   return { step: isHydrated && isBeforeStory(play) ? 0 : play.step, story: play.story };
 };
 
