@@ -1,6 +1,6 @@
 {
   "design-step.md": {
-    "library/conventions/paper.md": "c2528a03aeee9c464714423a9ad53de95464180a9d9b5d2958ffa40e3b2ff2ea"
+    "library/conventions/paper.md": "a4e63eaf01b63fd2f9d083d233fb1107bc703ba9cd7d17ead431ec72d36e6e07"
   },
   "prompts.md": {
     "library/prompts/clarify.md": "05819b8cc0ea98bdb09ddecb95da37edbd007c11eca49fbf84ebd915d3d6913a",
@@ -17,7 +17,7 @@
     "library/conventions/issues.md": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
     "library/conventions/langsmith.md": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
     "library/conventions/linear.md": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
-    "library/conventions/paper.md": "c2528a03aeee9c464714423a9ad53de95464180a9d9b5d2958ffa40e3b2ff2ea",
+    "library/conventions/paper.md": "a4e63eaf01b63fd2f9d083d233fb1107bc703ba9cd7d17ead431ec72d36e6e07",
     "library/conventions/playwright.md": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
     "library/conventions/python-best-practices.md": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
     "library/conventions/python-fastapi.md": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
