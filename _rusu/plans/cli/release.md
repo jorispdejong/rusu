@@ -35,3 +35,4 @@ A `checksums.txt` lists the SHA-256 of every archive. The release is published o
 ## Open threads
 
 - The macOS binaries are not signed.
+- Whether the work on `main` goes out in a new release is the decision of the user, in q-7512.

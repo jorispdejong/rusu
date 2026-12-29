@@ -1,0 +1,26 @@
+{
+  "q-7512": {
+    "path": "_rusu/plans/cli/release.md",
+    "header": "Publish a new release of Rusu",
+    "problem": "The newest release is v0.1.7. Work on the command, the engine and the library has landed on main since then, and it reaches users only through a new release. The websites are already up to date, because they follow main.\n\nA release would bring this:\n- The command: `rusu init` refuses to install a version of Rusu that is newer than the command itself, and names `rusu self update`. In v0.1.7 it installs that version without a word, and its manuals can then call commands the older command lacks. A machine is protected only once it has the new command. Someone who still has v0.1.7 or older gets no refusal, also after the release.\n- The library: seven new templates, for Paper, Next.js, Zustand, React Testing Library, jest, Supabase from TypeScript, and Python services. Several come from splitting larger templates, so a project takes only the rules of the tools it uses. Most of the other templates were cleaned of rules that belonged to one project or to another tool.\n- The engine: the manual on placing a request says how an agent handles a mere idea. It writes the idea down as a question, and you decide whether it is pursued.\n\nA new project gets all of this with the new command. An existing project gets the engine and the new templates when it runs `rusu upgrade`. Conventions it already took stay as they are.\n\nWithout a release, users keep v0.1.7 with the old templates, and nothing breaks that works today. The work stays on main and goes out with whichever release comes next.\n\nPublishing means pushing a version tag, which would be v0.1.8, on a commit whose checks on GitHub passed. It cannot be undone: a published version stays, and its number is never used again. This repository itself runs on version 0.1.6 of Rusu, and it upgrades only when you ask for it.",
+    "question": "Should a new release of Rusu, v0.1.8, be published now?",
+    "options": [
+      {
+        "label": "Publish",
+        "description": "An agent pushes the tag v0.1.8 and checks that the release is complete. This repository stays on 0.1.6."
+      },
+      {
+        "label": "Publish and upgrade this repository",
+        "description": "The same release. After it, the agent updates the `rusu` command on this machine and upgrades this repository from 0.1.6 to 0.1.8, so its own agents work with the new manuals too."
+      },
+      {
+        "label": "Not now",
+        "description": "Nothing is published. Users stay on v0.1.7, and the work waits on main for a later release."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-29T04:15:17Z",
+    "provider": "claude-code",
+    "session": "762fc0a7-829a-4692-abdc-edfea39f7d0b"
+  }
+}
