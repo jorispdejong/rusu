@@ -55,6 +55,14 @@ The request becomes a new child in the Framed stage.
 
 **Frame the problem and stop.** Intake states what is missing or broken and why. It proposes no approach unless the user asks for one. Raising a design fork states a crossroad and its directions, and picks none.
 
+## An idea
+
+Some requests only ask whether a thing is worth doing. "Exports could carry page numbers" is such an idea, and "add page numbers to exports" is a request to build. An idea that is written down as work to do reads as a decision nobody made.
+
+- **An idea is placed and framed like any request, to be weighed.** Its plan states the idea as a question, such as "Whether exports carry page numbers, because long exports are hard to cite". The research lives in that plan.
+- **Whether an idea is pursued is the user's decision.** It is a question about that plan, and nothing is built until it is answered.
+- **An idea the user turns down leaves the plan folders.** Its plan and its line in the parent are removed. A reason the next agent would otherwise trip over is one entry in the `MEMORY.md` of the parent.
+
 ## When to confirm
 
 - **An obvious place.** Place it, frame it, and tell the user where it landed and how it was split.
