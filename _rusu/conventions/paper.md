@@ -53,6 +53,13 @@ The tokens of the file mirror `packages/brand/tokens/tokens.json`, and the code 
 
 A board uses a token through `var(--…)` and not a raw value. A raw value that equals a token is bound to the token when its board is next changed.
 
+## A screenshot that is black all over
+
+A board can be right in the file and still come back from `get_screenshot` fully black. This was seen in the desktop app of Paper for every board of `rusu` while its tab stood behind the tab of another file. `export` gave an empty image, and the boards of the file in front rendered. Such an image says nothing about the design, so no board is redrawn because of it.
+
+- **The tab of `rusu` is brought to the front with `open -g "paper://file/<fileId>"`.** `open_file` leaves a tab that is already open where it stands.
+- **Once is enough.** The boards keep rendering after another file is put in front again. The command also brings the Paper app in front of what the user is doing, even with `-g`, so it is run only when the screenshots are black.
+
 ## SVG on a board
 
 Paper reads SVG with gaps of its own. A write can succeed and still leave a board that looks wrong, so the screenshot is where a gap shows.
