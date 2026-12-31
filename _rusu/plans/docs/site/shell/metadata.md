@@ -8,13 +8,13 @@ A browser tab, a preview of a shared link and a search engine show a page withou
 
 ### What a page says about itself
 
-The tab shows the mark of `@rusu/brand`. A reader that takes no vector file gets `/favicon.ico`, and the home screen of a phone gets the apple icon. The browser colours its bar in the ground colour of the theme the system prefers.
+The tab shows the mark of `@rusu/brand`. A browser that takes no vector file gets `/favicon.ico`. The home screen of a phone gets the apple icon. The browser colours its bar in the ground colour of the theme the system prefers.
 
 The title of a page is its own name, the label of its part and "Rusu Docs", joined by pipes, such as "New project | For agents | Rusu Docs". Pages of two parts can share a name, and the part tells their tabs apart. The top page of a part is titled with the label of the part and "Rusu Docs", and the first page with "Rusu Docs" alone.
 
 The description of a page is the start of its first paragraph, in whole sentences up to 200 characters. A first sentence longer than that stands whole. A colon followed by a space ends a sentence too, and a colon at the end of the description becomes a full stop. A page without a paragraph takes the description of the site, and so does the first page.
 
-A shared link presents the docs as a website named "Rusu Docs", with the title and the description of its page. Every page shares one picture, which a preview is asked to show large. The picture is the name "rusu" very large above the words "Docs for agents and humans", beside the mark of Rusu. The file is a JPEG in sRGB of 2400 by 1260 pixels, in the look of the [pictures of the website](../../../website/app.md). The first page also states the name of the site as structured data, which a search engine shows above a result.
+A shared link presents the docs as a website named "Rusu Docs", with the title and the description of its page. Every page shares one picture and asks a preview to show it large. The picture is the name "rusu" very large above the words "Docs for agents and humans", beside the mark of Rusu. The file is a JPEG in sRGB of 2400 by 1260 pixels, in the look of the [pictures of the website](../../../website/app.md). The first page also states the name of the site as structured data, which a search engine shows above a result.
 
 Every page names its own address under `https://docs.rusu.app`, both as canonical and as the address of a shared link. Its head also names its Markdown address as its alternate form.
 

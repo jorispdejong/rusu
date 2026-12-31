@@ -8,9 +8,9 @@
 
 ## The sources
 
-Each was looked at 390 pixels wide.
+Each was viewed at a width of 390 pixels.
 
-- **learn.chatgpt.com/docs, the reference.** The user named it as the inspiration. The header holds only the logo, search, settings and the menu button. Nothing stands below it, also on deep pages. The menu opens under a header that stays. Chips for the top sections switch the list in place. A dropdown picks the sub-section. The pages are grouped rows of about 43 pixels, with a pill on the open page. A foot is pinned at the bottom.
+- **learn.chatgpt.com/docs, the reference.** The user named it as the inspiration. The header holds only the logo, search, settings and the menu button. Nothing stands between it and the page, also on deep pages. The menu opens under a header that stays. Chips for the top sections switch the list in place. A dropdown picks the sub-section. The pages are grouped rows of about 43 pixels, with a pill on the open page. A foot is pinned at the bottom.
 - **tailwindcss.com/docs.** A second bar below the header holds a menu button and a breadcrumb.
 - **nextjs.org/docs.** A second bar reads "Menu", apart from the menu of the site in the header.
 - **docs.stripe.com.** One menu button stands in the header with the title of the page. A breadcrumb stands above the title. A button opens the outline of the page.

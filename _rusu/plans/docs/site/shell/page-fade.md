@@ -6,7 +6,7 @@ A page that swaps for another in one frame flashes, and everything around it see
 
 ## Approach
 
-A move from one page to another fades the old page out and the new page in. The user asked for a fade between all pages, "very quickly but smooth". The fade out takes 90 milliseconds. The fade in starts when the fade out ends and takes 180 milliseconds. Both ease out.
+A move from one page to another fades the old page out and the new page in. The fade out takes 90 milliseconds. The fade in starts when the fade out ends and takes 180 milliseconds. Both ease out.
 
 The fade is a view transition of React. One transition wraps the first page. Another wraps the tabs and the row of every other page together. Inside that row each page has a transition of its own, keyed by its address. So a move between the first page and a part fades the tabs, the tree of pages and the page. A move between two pages of the parts fades only the page. The tree of pages and the tabs then keep their place, and what changes in them blends from old to new. The blend takes the 250 milliseconds a browser uses by default.
 

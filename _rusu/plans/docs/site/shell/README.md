@@ -6,7 +6,7 @@ A reader who lands on one page of the docs has to see what else the docs hold an
 
 ## Approach
 
-Every page is rendered inside the same app, below one header. From the width `lg` up the sections of the header lead from part to part, and the tabs and the tree of pages lead through the open part. Below `lg` one menu takes the place of all three. They all read the outlines of the parts from [content-tree.md](../content-tree.md), so a new page appears in each of them by itself.
+Every page is rendered inside the same app, below one header. On a wide screen the sections of the header lead from part to part, and the tabs and the tree of pages lead through the open part. On a narrow screen one menu takes the place of all three. All of them read the outlines of the parts from [content-tree.md](../content-tree.md), so a new page needs no change in any of them.
 
 # Plans
 
