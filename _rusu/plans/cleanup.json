@@ -177,8 +177,8 @@
   },
   "docs/for-humans/maintaining-it": {
     "verdict": "cleaned",
-    "at": "52ee90988892a8da6e0056fd1042824fe3d3f2075879dfa45ff42007fc846e5b",
-    "date": "2026-12-28",
+    "at": "617af551053368b4f50cb18d1ee0d15b927427ed5331aa0f07192e05be930b92",
+    "date": "2026-12-31",
     "files": [
       "_rusu/plans/docs/for-humans/maintaining-it/MEMORY.md",
       "_rusu/plans/docs/for-humans/maintaining-it/README.md",
@@ -220,7 +220,6 @@
       "apps/docs/src/visual/pages/for-humans/maintaining-it/communication-with-the-user/where-a-question-is-kept.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/account-scene.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/carry-work.tsx",
-      "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/conflict-ring.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/edit-dots.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/figures.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/lane-drawing.tsx",
@@ -232,7 +231,6 @@
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/plan-conflict-scene.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/plan-conflict-story.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/plan-conflict.tsx",
-      "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/pop-in.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/replaced-branch.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/scene-base.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/sharing-the-project/scene.ts",
