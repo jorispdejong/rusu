@@ -2,7 +2,7 @@ import { FolderCard } from '@/figure/drawings/folder-card';
 import { CAPSULE_CORNER, type Plan, PlanTree, capsuleBox } from '@/figure/drawings/plan-tree';
 
 import { Added } from './added';
-import { Block } from './block';
+import { BLOCK_CORNER, Block } from './block';
 import { type ExamplePlanId, examplePlan } from './example';
 import { OwnerOutline } from './owner-outline';
 import { blockBox } from './parts';
@@ -18,8 +18,6 @@ import {
   SIGN_IN_STEP,
   USER_STEP,
 } from './project-grows-story';
-
-const BLOCK_CORNER = 12;
 
 type Growth = { step: number; plans: Plan[]; added?: Plan };
 

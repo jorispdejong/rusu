@@ -12,7 +12,7 @@ import { monoWidth, textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
 import { Added } from '@/visual/pages/for-humans/added';
-import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 
 type PlacedFile = { name: string; owner: Owner; note: string; step: number };
 
@@ -152,7 +152,7 @@ const drawingOf = (layout: Layout) => (
       <FileRows files={INSIDE} rows={layout.inside} />
     </FolderCard>
     <FileRows files={OUTSIDE} rows={layout.outside} />
-    <Added step={CARE_STEP} box={layout.care}>
+    <Added step={CARE_STEP} box={layout.care} corner={OUTLINE_CORNER}>
       <OwnerOutline {...layout.care} owner='agent' label='needs care' delay={150} steps={[CARE_STEP]} />
     </Added>
     <RestCycle

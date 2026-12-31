@@ -10,12 +10,12 @@ const SWEEP_BAND = 40;
 const CHECK_AFTER_FLASH = 500;
 
 interface ReadSweepProps extends Box {
-  corner?: number;
+  corner: number;
   periodMs?: number;
   delay?: number;
 }
 
-export const ReadSweep = ({ x, y, width, height, corner = 14, periodMs, delay = 0 }: ReadSweepProps) => {
+export const ReadSweep = ({ x, y, width, height, corner, periodMs, delay = 0 }: ReadSweepProps) => {
   const clipId = useId();
   const bandId = useId();
   const isLooping = periodMs !== undefined;
@@ -49,10 +49,10 @@ export const ReadSweep = ({ x, y, width, height, corner = 14, periodMs, delay = 
 };
 
 interface FlashProps extends Box {
-  corner?: number;
+  corner: number;
 }
 
-export const Flash = ({ x, y, width, height, corner = 14 }: FlashProps) => (
+export const Flash = ({ x, y, width, height, corner }: FlashProps) => (
   <rect
     aria-hidden='true'
     x={x - 3}
@@ -107,12 +107,13 @@ export const PopCheck = ({ x, y, delay = 0 }: PopCheckProps) => (
 );
 
 interface WriteMarkProps extends Box {
+  corner: number;
   check: { x: number; y: number };
 }
 
-export const WriteMark = ({ x, y, width, height, check }: WriteMarkProps) => (
+export const WriteMark = ({ x, y, width, height, corner, check }: WriteMarkProps) => (
   <g aria-hidden='true'>
-    <Flash x={x} y={y} width={width} height={height} />
+    <Flash x={x} y={y} width={width} height={height} corner={corner} />
     <PopCheck x={check.x} y={check.y} delay={CHECK_AFTER_FLASH} />
   </g>
 );

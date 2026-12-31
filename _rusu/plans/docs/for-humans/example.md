@@ -20,9 +20,13 @@ The names, the nesting, the order and the labels of the example come from one mo
 - **The project's own work** stands in a box in the lightest tint of the project's colour. The box carries the name code, or no name.
 - **The outline of a group** is a dotted line with a label on its top edge. The line and the label share the colour of their owner, which is the engine, the project, the user or the agent. The plan folders belong to the project, so their outline has its colour.
 - **A note** stands beside a part and says one thing about it. A note may pop at its step and leave after it.
-- **The plan tree of a group of pages** stands in the outline of the plan folders. The state of one of its plans may change at a step.
+- **The outline of a user** is the outline of a group in the colour of the user, named after that user. The user stands with it, and it holds the block `USER.md`. A note says that git ignores it, or who it is for. The figure sets where each stands and adds what the user has written down.
+- **The chat bubble** is the message of one side in a chat. A bubble of the user is solid ink with light text. A bubble of the agent is a coral tint in a coral line.
+- **A choice in the chat** is a bubble of the agent with a title, an optional question and one row per option. Each option stands behind an open circle. Once the user has picked, the picked options get a check and the others fade.
 
-Each part gives the size of its corner. A flash or a sweep over a part takes the corner from the part, so it always fits.
+Each part gives the size of its corner. A flash or a sweep over a part takes exactly the corner of the part, so it always fits.
+
+The parts also give the place where an agent stands beside a command chip.
 
 ### What happens to a part
 

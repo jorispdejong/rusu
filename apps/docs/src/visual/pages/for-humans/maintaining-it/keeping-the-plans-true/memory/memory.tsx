@@ -16,7 +16,7 @@ import { OUTSIDE_DASH } from '@/figure/look/owner';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
-import { PlansBeside } from '@/visual/pages/for-humans/plans-beside';
+import { PlansBeside } from '@/visual/pages/for-humans/maintaining-it/plans-beside';
 
 import { Entry } from './entry';
 import { type MemoryScene, TALL, WIDE, entryBox } from './memory-scene';

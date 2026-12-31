@@ -17,11 +17,11 @@ interface KeptMarkProps {
   behindAt: number;
   isLapStart?: boolean;
   box: Box;
-  corner?: number;
+  corner: number;
   mark: Point;
 }
 
-export const KeptMark = ({ actor, stop, behindAt, isLapStart = false, box, corner = 12, mark }: KeptMarkProps) => {
+export const KeptMark = ({ actor, stop, behindAt, isLapStart = false, box, corner, mark }: KeptMarkProps) => {
   const arrivals = useContext(ArrivalsContext);
   const { isStill } = useContext(PlayContext);
   const countAt = (at: number) => arrivals.get(arrivalKey({ actor, stop: at })) ?? 0;

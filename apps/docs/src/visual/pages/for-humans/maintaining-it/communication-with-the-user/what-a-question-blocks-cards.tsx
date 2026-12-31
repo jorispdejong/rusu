@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { Sheet } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
@@ -51,7 +52,7 @@ export const Blocking = ({ card, valueInset }: CardProps) => (
 );
 
 export const Alone = ({ card, valueInset }: CardProps) => (
-  <Added step={ALONE_STEP} box={card} corner={20}>
+  <Added step={ALONE_STEP} box={card} corner={SHEET_CORNER}>
     <Sheet {...card} name='q-2b91' owner='agent'>
       <FigureText x={card.x + KEY_INSET} y={card.y + ROWS.question}>
         Should Rust get a convention?

@@ -42,7 +42,7 @@ The story builds in this order.
 1. The first project appears with its engine band.
 2. The second project appears with the same engine band.
 3. Each project adds its own band.
-4. The second project edits its copy of the manuals. That block changes as [source-and-project.md](../../add-to-project/source-and-project.md) holds.
+4. The second project edits its copy of the manuals. That block changes as [source-and-project.md](../../add-to-project/upgrade/source-and-project.md) holds.
 5. A new version of the engine comes out as a block of its own. In the wide composition it stands below the two projects, midway. In the tall one it stands between them.
 6. A line runs from the new version into each project. The note on each engine band turns from version 1 to version 2. The project bands stay as they are. The edited manuals flash and stay edited.
 

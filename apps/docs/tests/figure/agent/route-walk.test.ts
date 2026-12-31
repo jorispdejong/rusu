@@ -9,6 +9,7 @@ import {
   restMovesAfter,
   standingArrivals,
   travelMs,
+  wayIndexOn,
 } from '@/figure/agent/route-walk';
 
 const forward = (leg: number): Move => ({ kind: 'leg', leg, isReverse: false });
@@ -103,6 +104,16 @@ describe('walking at rest', () => {
   test('leaves after the last stop, through the exit when there is one', () => {
     expect(restMovesAfter(3, 3, true)).toEqual([{ kind: 'exit' }, { kind: 'vanish' }]);
     expect(restMovesAfter(3, 3, false)).toEqual([{ kind: 'vanish' }]);
+  });
+});
+
+describe('the way of a lap', () => {
+  test('starts on the way of the story, takes another way each lap, and comes round again', () => {
+    expect([0, 1, 2, 3].map(lap => wayIndexOn(lap, 3))).toEqual([0, 1, 2, 0]);
+  });
+
+  test('stays the same for an actor with one way', () => {
+    expect([0, 1, 5].map(lap => wayIndexOn(lap, 1))).toEqual([0, 0, 0]);
   });
 });
 

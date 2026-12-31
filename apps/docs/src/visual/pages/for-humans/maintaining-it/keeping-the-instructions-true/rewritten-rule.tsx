@@ -86,7 +86,7 @@ export const RewrittenRule = ({ sheet }: RewrittenRuleProps) => {
         <Flash {...band} corner={LINE_CORNER} />
       </OnStep>
       <OnArrival actor='helper' stop={RULE_STOP}>
-        <WriteMark {...band} check={check} />
+        <WriteMark {...band} corner={LINE_CORNER} check={check} />
       </OnArrival>
     </>
   );

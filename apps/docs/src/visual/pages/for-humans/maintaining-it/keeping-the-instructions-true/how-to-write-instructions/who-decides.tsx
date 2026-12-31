@@ -3,7 +3,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Call } from '@/figure/drawings/call';
 import { Flash, PopCheck, ReadSweep, Toast } from '@/figure/drawings/effects';
-import { FileCard, cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Pools } from '@/figure/drawings/pool';
@@ -121,10 +121,10 @@ const drawingOf = (layout: Layout) => {
         </OnArrival>
       ))}
       <OnArrival actor='worker' stop={3}>
-        <Flash {...question} />
+        <Flash {...question} corner={CARD_CORNER} />
       </OnArrival>
       <OnArrival actor='later' stop={0}>
-        <ReadSweep {...question} />
+        <ReadSweep {...question} corner={CARD_CORNER} />
       </OnArrival>
       <OnArrival actor='later' stop={2}>
         <Toast x={layout.choice.toast.x} y={layout.choice.toast.y} anchor='middle'>

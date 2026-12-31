@@ -1,12 +1,8 @@
 import { FlipMark, Mark } from '@/figure/acts/flip';
 import { Rewrite } from '@/figure/acts/rewrite';
-import type { LineBox } from '@/figure/drawings/sheet-layout';
+import { type LineBox, lineMarkAt, lineTextAt } from '@/figure/drawings/sheet-layout';
+import { RULE_LOOK } from '@/figure/drawings/sheet-line';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
-import {
-  RULE_LOOK,
-  markOf,
-  textAt,
-} from '@/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/manual-row';
 
 const OLD = 'files are checked for size';
 
@@ -17,8 +13,8 @@ interface DriftingSentenceProps {
 }
 
 export const DriftingSentence = ({ line }: DriftingSentenceProps) => {
-  const text = textAt(line);
-  const mark = markOf(line);
+  const text = lineTextAt(line);
+  const mark = lineMarkAt(line);
 
   return (
     <g>

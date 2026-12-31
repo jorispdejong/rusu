@@ -11,6 +11,7 @@ import { INIT } from './project-files';
 
 const NEEDED = { name: 'rusu/CLAUDE.md', owner: 'engine' } as const;
 const BACKUP = { name: 'project/CLAUDE.md', owner: 'project' } as const;
+const CORNER = 16;
 
 interface ConflictProps {
   outline: Box;
@@ -22,10 +23,10 @@ export const Conflict = ({ outline, rows }: ConflictProps) => {
 
   return (
     <Part steps={[CONFLICT_STEP]} until={FINISH_STEP}>
-      <Added step={CONFLICT_STEP} box={outline}>
+      <Added step={CONFLICT_STEP} box={outline} corner={CORNER}>
         <rect
           {...outline}
-          rx='16'
+          rx={CORNER}
           strokeWidth='1.8'
           strokeLinecap='round'
           strokeDasharray='2 5'

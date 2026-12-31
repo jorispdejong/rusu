@@ -15,7 +15,7 @@ import { PathPoint, StrayLine, ThePath, Walls } from './box-and-path';
 import { type Layout, TALL, WIDE } from './give-the-agent-a-box-scene';
 
 const LABEL =
-  'Give the agent a box, not a path. A path is the exact steps to take, drawn as three points joined by straight lines. Agent a7f2 walks it perfectly and lands on the third point, which gets a check. Agent 3c9e walks the same path, but is slightly off at the second point. It turns one way and then another, and does not know where to go. Then a box is drawn around the path, whose walls are the rules, and the path fades. 3c9e walks its own way inside the walls and ends at a new point, which gets a check.';
+  'Give the agent a box, not a path. A path is the exact steps to take, drawn as three points joined by straight lines. Agent a7f2 walks it perfectly and lands on the third point, which gets a check. Agent 3c9e walks the same path, but is slightly off at the second point. It turns one way and then another, and does not know where to go. Then a box is drawn around the path, whose walls are the rules, and the path fades. 3c9e walks its own way inside the walls and ends at a new point, which gets a check. Agent after agent then walks another way of its own to that point.';
 
 const SUMMARY = 'a path works only when it is followed exactly; a box leaves the way free';
 
@@ -33,6 +33,8 @@ const LOST_STOP = 6;
 const LOST_STOPS = [ABSENT, LOST_STOP, LOST_STOP, ABSENT];
 
 const BOXED_STOPS = [ABSENT, ABSENT, ABSENT, 2];
+
+const BOXED_NAMES = ['3c9e', 'e41b', '9b05', 'c2d7'];
 
 const CHECK_SHIFT = { x: 32, y: -30 };
 
@@ -141,10 +143,10 @@ const drawingOf = (layout: Layout) => {
       <Actor
         id='boxed'
         route={straightRoute(layout.stray)}
+        otherWays={layout.otherWays.map(middle => straightRoute([start, middle, landing]))}
         stepStops={BOXED_STOPS}
         restStop={2}
-        rest='stay'
-        names={['3c9e']}
+        names={BOXED_NAMES}
       />
     </>
   );

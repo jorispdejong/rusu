@@ -1,4 +1,4 @@
-export type ChatOption = { name: string; isPicked: boolean };
+import type { ChatOption } from '@/visual/pages/for-humans/chat-bubble';
 
 export type ChatEntry =
   | { kind: 'user'; lines: string[]; step: number }

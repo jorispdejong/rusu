@@ -2,7 +2,7 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash } from '@/figure/drawings/effects';
-import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow, ROW_CORNER, ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { Pool } from '@/figure/drawings/pool';
 import { User } from '@/figure/drawings/user';
 import type { Point } from '@/figure/look/point';
@@ -42,8 +42,6 @@ const LATER_ROUTE: Route = {
   exitVia: { x: 260, y: 150 },
 };
 
-const ACCOUNT_CORNER = 12;
-
 export const AwayDrawing = () => (
   <>
     <Pool cx={TURN_WIDTH / 2} cy={150} r={220} colour='mint' />
@@ -76,7 +74,7 @@ export const AwayDrawing = () => (
       <ManualRead presence='away' />
     </OnArrival>
     <OnArrival actor={ASKER} stop={4}>
-      <Flash {...ACCOUNT} height={ROW_HEIGHT} corner={ACCOUNT_CORNER} />
+      <Flash {...ACCOUNT} height={ROW_HEIGHT} corner={ROW_CORNER} />
     </OnArrival>
     <Actor id={ASKER} route={ASKER_ROUTE} stepStops={ASKER_STOPS} rest='stay' names={['a7f2']} />
     <Actor id={LATER} route={LATER_ROUTE} stepStops={LATER_STOPS} names={['e41b', '9b05', 'c2d7']} />

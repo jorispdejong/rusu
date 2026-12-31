@@ -4,13 +4,10 @@ import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 import type { Row } from '@/visual/pages/for-humans/parts';
 import type { Note } from '@/visual/pages/for-humans/scope-note';
+import type { UserLayout } from '@/visual/pages/for-humans/user-outline';
 
-export type UserScene = {
-  outline: Box;
-  face: Point;
-  file: Row;
+export type UserScene = UserLayout & {
   answer: Row;
-  note: Note;
   asked: Bend;
   agent: { from: Point; stand: Leg };
 };

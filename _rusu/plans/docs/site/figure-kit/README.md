@@ -16,7 +16,7 @@ The kit holds only parts that belong to no single page and to no example. A part
 - [x] [player.md](player.md) -> the clock of a figure, its phases, and how a drawing builds up step by step
 - [x] [agent.md](agent.md) -> the agent, the route it travels and what its arrival sets off
 - [x] [look.md](look.md) -> what every drawing shares, which is its text, its owner colour, its depth and the way it moves into place
-- [x] [drawings.md](drawings.md) -> the one drawing of each thing that recurs, such as a file, a folder or a plan tree
+- [x] [drawings/](drawings/README.md) -> the one drawing of each thing that recurs, such as a file, a folder or a plan tree
 - [x] [acts.md](acts.md) -> the drawings that let the content act, such as a line that is typed or a file that travels
 - [x] [turns.md](turns.md) -> several figures under one heading that play one after another
 - [x] [story.md](story.md) -> the figures of a page that tell one story, along a timeline an agent walks

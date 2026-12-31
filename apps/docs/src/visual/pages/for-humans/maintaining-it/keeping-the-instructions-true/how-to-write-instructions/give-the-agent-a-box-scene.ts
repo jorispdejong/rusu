@@ -11,6 +11,7 @@ export type Layout = {
   points: Three;
   stray: Three;
   search: Point[];
+  otherWays: Point[];
   box: Walled;
   pathLabel: Point;
   boxLabel: Point;
@@ -37,6 +38,11 @@ export const WIDE: Layout = {
     { x: 428, y: 218 },
     { x: 526, y: 238 },
     { x: 452, y: 186 },
+  ],
+  otherWays: [
+    { x: 400, y: 346 },
+    { x: 640, y: 150 },
+    { x: 330, y: 190 },
   ],
   box: { x: 40, y: 30, width: 860, height: 360, corner: 36 },
   pathLabel: { x: 190, y: 160 },
@@ -67,6 +73,11 @@ export const TALL: Layout = {
     { x: 148, y: 300 },
     { x: 200, y: 322 },
     { x: 160, y: 268 },
+  ],
+  otherWays: [
+    { x: 280, y: 390 },
+    { x: 110, y: 300 },
+    { x: 262, y: 236 },
   ],
   box: { x: 16, y: 24, width: 328, height: 496, corner: 32 },
   pathLabel: { x: 44, y: 134 },

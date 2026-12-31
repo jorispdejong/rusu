@@ -8,8 +8,10 @@ import type { FigurePlay } from '@/figure/player/player-context';
 import { prefersReducedMotion, watchReducedMotion } from '@/figure/player/reduced-motion';
 import { STORY_LEAD_MS, STORY_SHARE, VIEW_THRESHOLDS, isInViewEnough, viewOf } from '@/figure/player/view-share';
 
+export type TurnStart = 'asked' | 'next';
+
 export type TurnSlot = {
-  join: (start: () => void) => () => void;
+  join: (start: (how: TurnStart) => void) => () => void;
   onRest: () => void;
   onPlay?: (play: FigurePlay) => void;
 };
@@ -24,15 +26,15 @@ interface FigureTurnsProps {
 
 export const FigureTurns = ({ turns }: FigureTurnsProps) => {
   const root = useRef<HTMLDivElement>(null);
-  const starters = useRef(new Map<number, () => void>());
+  const starters = useRef(new Map<number, (how: TurnStart) => void>());
   const focusRef = useRef<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
   const isStill = useSyncExternalStore(watchReducedMotion, prefersReducedMotion, () => false);
 
-  const startAt = (index: number) => {
+  const startAt = (index: number, how: TurnStart) => {
     focusRef.current = index;
     setFocus(index);
-    starters.current.get(index)?.();
+    starters.current.get(index)?.(how);
   };
 
   const [slots] = useState<TurnSlot[]>(() =>
@@ -46,7 +48,7 @@ export const FigureTurns = ({ turns }: FigureTurnsProps) => {
       onRest: () => {
         if (focusRef.current !== index) return;
         if (index + 1 < turns.length) {
-          startAt(index + 1);
+          startAt(index + 1, 'next');
           return;
         }
         focusRef.current = null;
@@ -67,7 +69,7 @@ export const FigureTurns = ({ turns }: FigureTurnsProps) => {
         const view = viewOf(entry);
         if (!isInViewEnough(view, STORY_SHARE)) return;
         observer.disconnect();
-        startTimer = window.setTimeout(() => startAt(0), STORY_LEAD_MS);
+        startTimer = window.setTimeout(() => startAt(0, 'next'), STORY_LEAD_MS);
       },
       { threshold: VIEW_THRESHOLDS },
     );
@@ -98,7 +100,7 @@ export const FigureTurns = ({ turns }: FigureTurnsProps) => {
               <button
                 type='button'
                 aria-label={`Play ${turn.name} from the start`}
-                onClick={() => startAt(index)}
+                onClick={() => startAt(index, 'asked')}
                 className='absolute inset-0 cursor-pointer rounded-[26px] outline-none focus-visible:ring-2 focus-visible:ring-blue xl:rounded-[40px]'
               />
             )}

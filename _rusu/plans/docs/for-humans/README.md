@@ -91,6 +91,4 @@ Nothing is next.
 
 # Open threads
 
-- Which corner a flash takes over the part it covers is asked in `q-4688`.
-- Whether things that several pages draw on their own become one shared drawing is asked in `q-f612`.
-- Whether two shared pieces of code move to the group of pages that uses them is asked in `q-96ed`.
+No open threads yet.

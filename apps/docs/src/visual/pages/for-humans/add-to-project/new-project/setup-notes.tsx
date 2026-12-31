@@ -20,6 +20,7 @@ const NOTES: Note[] = [
   { file: PLAN_FILE, change: 'added', text: FIRST_PLAN, step: WRITE_PLAN_STEP },
 ];
 
+export const NOTE_CORNER = 16;
 const NOTE_HEIGHT = 68;
 const BULLET_INSET = 14;
 const FILE_INSET = 32;
@@ -92,7 +93,7 @@ export const WrittenNotes = ({ layout }: NotesProps) =>
 
     return (
       <Part key={note.text} steps={[note.step]}>
-        <Added step={note.step} box={box}>
+        <Added step={note.step} box={box} corner={NOTE_CORNER}>
           <NoteText box={box} note={note} />
         </Added>
       </Part>

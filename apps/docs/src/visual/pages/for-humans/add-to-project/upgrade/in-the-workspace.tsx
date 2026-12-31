@@ -13,16 +13,16 @@ import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
 import { Part } from '@/figure/player/part';
 import { RestCycle } from '@/figure/player/rest-loop';
-import { ChangingNote } from '@/visual/pages/for-humans/add-to-project/source-and-project/changing-note';
-import { Note } from '@/visual/pages/for-humans/add-to-project/source-and-project/note';
-import { versionName } from '@/visual/pages/for-humans/add-to-project/source-and-project/version';
-import { WORKSPACE_NAME, WORKSPACE_ROWS } from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
 import { Added } from '@/visual/pages/for-humans/added';
 import { rowBox } from '@/visual/pages/for-humans/parts';
 import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { type DiffBend, TALL, WIDE, type WorkspaceScene, agentRoute, noteAt } from './in-the-workspace-scene';
 import { ASK_STEP, DIFFS_STEP, LABEL, MERGE_STEP, OPEN_STEP, QUESTION, STEPS, SUMMARY } from './in-the-workspace-story';
+import { ChangingNote } from './source-and-project/changing-note';
+import { Note } from './source-and-project/note';
+import { versionName } from './source-and-project/version';
+import { WORKSPACE_NAME, WORKSPACE_ROWS } from './source-and-project/workspace';
 
 const AGENT = 'agent';
 const AT_DIFFS = 0;

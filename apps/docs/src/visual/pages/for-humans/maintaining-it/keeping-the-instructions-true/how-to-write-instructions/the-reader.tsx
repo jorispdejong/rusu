@@ -2,11 +2,11 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import type { Route } from '@/figure/agent/route';
 import { ReadSweep } from '@/figure/drawings/effects';
-import { FileCard, cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
-import { lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { SHEET_CORNER, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -111,11 +111,11 @@ const drawingOf = (layout: Layout) => {
         </StepGate>
       </Part>
       <OnArrival actor='reader' stop={1}>
-        <ReadSweep x={sheet.x} y={sheet.y} width={sheet.width} height={height} />
+        <ReadSweep x={sheet.x} y={sheet.y} width={sheet.width} height={height} corner={SHEET_CORNER} />
       </OnArrival>
       <Flow {...ends} owner='project' delay={1100} steps={[4, 5]} />
       <OnArrival actor='reader' stop={4}>
-        <ReadSweep {...cardBox(layout.trash, TRASH)} />
+        <ReadSweep {...cardBox(layout.trash, TRASH)} corner={CARD_CORNER} />
       </OnArrival>
       <Actor id='reader' route={route} stepStops={STEP_STOPS} names={['a7f2']} />
     </>

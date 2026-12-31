@@ -11,11 +11,11 @@ const POP_DELAY_MS = 250;
 interface AddedProps {
   step: number;
   box: Box;
-  corner?: number;
+  corner: number;
   children: ReactNode;
 }
 
-export const Added = ({ step, box, corner = 16, children }: AddedProps) => {
+export const Added = ({ step, box, corner, children }: AddedProps) => {
   const { step: shown, story } = useContext(PlayContext);
   const isNew = shown === step;
 

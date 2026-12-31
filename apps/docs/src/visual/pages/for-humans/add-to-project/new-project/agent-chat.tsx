@@ -5,10 +5,9 @@ import { FADE, at } from '@/figure/look/motion';
 import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
-import { AgentBubble, UserBubble } from './bubbles';
+import { AgentBubble, OfferedChoice, UserBubble } from './bubbles';
 import type { ChatEntry } from './chat-entry';
 import { type ChatLayout, chatEntryBox, chatShifts, earlierLayout } from './chat-layout';
-import { OptionsBubble } from './options-bubble';
 import { Scrolled } from './scrolled';
 import { CommandLine, WorkLine } from './work-lines';
 
@@ -27,7 +26,7 @@ const Entry = ({ entry, box, isEarlier = false }: EntryProps) => {
   if (entry.kind === 'user') return <UserBubble box={box} lines={entry.lines} isSent={isEarlier} />;
   if (entry.kind === 'agent') return <AgentBubble box={box} lines={entry.lines} />;
   if (entry.kind === 'options') {
-    return <OptionsBubble box={box} entry={entry} pickStep={isEarlier ? 0 : entry.pickStep} />;
+    return <OfferedChoice box={box} entry={entry} pickStep={isEarlier ? 0 : entry.pickStep} />;
   }
   if (entry.kind === 'work') return <WorkLine box={box} text={entry.text} step={step} />;
   return <CommandLine box={box} verb={entry.verb} name={entry.name} step={step} />;

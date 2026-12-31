@@ -17,7 +17,7 @@ import type { FigurePhase, FigurePlay } from '@/figure/player/player-context';
 import { prefersReducedMotion, watchReducedMotion } from '@/figure/player/reduced-motion';
 import { type CurrentStep, stepForKey } from '@/figure/player/step-sequence';
 
-import { TurnContext, type TurnSlot } from './figure-turns';
+import { TurnContext, type TurnSlot, type TurnStart } from './figure-turns';
 import { EMPTY_STORY, storyOf } from './story-store';
 
 const FOCUS_LEAD_MS = 600;
@@ -73,7 +73,7 @@ interface StoryStopProps {
 
 export const StoryStop = ({ story, index, name, steps, children }: StoryStopProps) => {
   const root = useRef<HTMLDivElement>(null);
-  const starter = useRef<(() => void) | null>(null);
+  const starter = useRef<((how: TurnStart) => void) | null>(null);
   const play = useRef<FigurePlay | null>(null);
   const hasStarted = useRef(false);
   const [store] = useState(() => storyOf(story));
@@ -108,7 +108,7 @@ export const StoryStop = ({ story, index, name, steps, children }: StoryStopProp
   const start = () => {
     hasStarted.current = true;
     store.lead(index);
-    starter.current?.();
+    starter.current?.('asked');
   };
 
   const startOnFocus = useEffectEvent(() => {

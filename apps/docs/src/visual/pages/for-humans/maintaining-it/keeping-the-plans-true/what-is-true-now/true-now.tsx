@@ -11,10 +11,11 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box, Point } from '@/figure/look/point';
 import { Added } from '@/visual/pages/for-humans/added';
 import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_HEIGHT, PlansBeside } from '@/visual/pages/for-humans/maintaining-it/plans-beside';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
-import { PlanFoldersTree, type TreeLayout, treeIn } from './plan-folders-tree';
+import { EXAMPLE_STATES } from './example-states';
 import { type PlanLine, lineSpot, lineWidth, planSheetHeight } from './plan-line-layout';
 import { PlanSheet } from './plan-lines';
 
@@ -26,7 +27,7 @@ const SUMMARY = 'a plan states what is true now, so an agent that arrives later 
 const STEPS: FigureStep[] = [
   { text: 'refunds.md tells what happened to refunds last week' },
   { text: 'a plan states what is true now, so the sentence is rewritten as a state' },
-  { agent: '3c9e', text: 'arrived knowing nothing, read refunds.md, and can trust it' },
+  { agent: 'e41b', text: 'arrived knowing nothing, read refunds.md, and can trust it' },
 ];
 
 const OPEN_STEP = 1;
@@ -34,7 +35,7 @@ const IDEA_STEP = 2;
 const READ_STEP = 3;
 
 const READER = 'reader';
-const NAMES = ['3c9e', 'e41b', '9b05', 'a7f2'];
+const NAMES = ['e41b', '9b05', 'c2d7', '51fa'];
 const READ_STOP = 0;
 const STEP_STOPS = STEPS.map((_, index) => (index + 1 === READ_STEP ? READ_STOP : ABSENT));
 
@@ -55,7 +56,7 @@ const CHECK_LIFT = 5;
 type Layout = {
   width: number;
   height: number;
-  tree: TreeLayout;
+  outline: Box;
   sheet: Box;
   idea: Row;
   link: Bend;
@@ -72,10 +73,10 @@ const WIDE_SHEET = sheetAt(384, 22, 340);
 const WIDE: Layout = {
   width: 940,
   height: 268,
-  tree: treeIn({ x: 14, y: 36, width: 316, height: 196 }),
+  outline: { x: 14, y: 36, width: 316, height: OUTLINE_HEIGHT },
   sheet: WIDE_SHEET,
   idea: { x: 758, y: 58, width: 168 },
-  link: { from: { x: 310, y: 202 }, to: { x: 384, y: 178 }, via: { x: 350, y: 200 } },
+  link: { from: { x: 311, y: 198 }, to: { x: 384, y: 178 }, via: { x: 350, y: 200 } },
   rule: { from: { x: 842, y: 94 }, to: { x: 724, y: 127 }, via: { x: 842, y: 127 } },
   misread: { x: 554, y: 238 },
   route: {
@@ -92,10 +93,10 @@ const TALL_SHEET = sheetAt(6, 304, 348);
 const TALL: Layout = {
   width: 360,
   height: 548,
-  tree: treeIn({ x: 6, y: 18, width: 348, height: 196 }),
+  outline: { x: 6, y: 18, width: 348, height: OUTLINE_HEIGHT },
   sheet: TALL_SHEET,
   idea: { x: 14, y: 236, width: 168 },
-  link: { from: { x: 286, y: 214 }, to: { x: 286, y: 304 }, via: { x: 300, y: 260 } },
+  link: { from: { x: 286, y: 204 }, to: { x: 286, y: 304 }, via: { x: 300, y: 260 } },
   rule: { from: { x: 182, y: 254 }, to: { x: 214, y: 304 }, via: { x: 214, y: 256 } },
   misread: { x: 180, y: 520 },
   route: {
@@ -120,7 +121,7 @@ const drawingOf = (layout: Layout) => {
     <>
       <Pool cx={layout.pools.cyan.x} cy={layout.pools.cyan.y} r={200} colour='cyan' />
       <Pool cx={layout.pools.mint.x} cy={layout.pools.mint.y} r={240} colour='mint' />
-      <PlanFoldersTree layout={layout.tree} steps={[OPEN_STEP]} />
+      <PlansBeside outline={layout.outline} states={EXAMPLE_STATES} steps={[OPEN_STEP]} />
       <Flow {...layout.link} owner='project' width={1.5} delay={500} steps={[OPEN_STEP]} />
       <PlanSheet {...sheet} name='refunds.md' lines={LINES} delay={300} steps={[OPEN_STEP]} />
       <PoppedNote at={layout.misread} step={OPEN_STEP} until={OPEN_STEP + 1} lines={[MISREAD]} />

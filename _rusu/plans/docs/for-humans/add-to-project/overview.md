@@ -2,7 +2,7 @@
 
 ## What & why
 
-A reader who wants Rusu in a project does not know how much that takes. `rusu init` looks like the whole of it, but it only places the engine. The project still lacks its own instructions and plans. This plan holds the page at `/for-humans/add-to-project`, from `content/80-for-humans/07-add-to-project/index.md`. How the components are added is held by [new-project.md](new-project.md) and [existing-project.md](existing-project.md), and how a newer engine comes in by [upgrade.md](upgrade.md). The `rusu` command on the machine is held by [installation.md](../installation.md).
+A reader who wants Rusu in a project does not know how much that takes. `rusu init` looks like the whole of it, but it only places the engine. The project still lacks its own instructions and plans. This plan holds the page at `/for-humans/add-to-project`, from `content/80-for-humans/07-add-to-project/index.md`. How the components are added is held by [new-project.md](new-project.md) and [existing-project.md](existing-project.md), and how a newer engine comes in by [upgrade/](upgrade/README.md). The `rusu` command on the machine is held by [installation.md](../installation.md).
 
 ## Approach
 

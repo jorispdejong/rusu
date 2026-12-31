@@ -7,20 +7,23 @@ import { Flash, Ping, PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Pools } from '@/figure/drawings/pool';
-import { Sheet } from '@/figure/drawings/sheet';
-import { LINE_CORNER, SHEET_HEAD, type SheetSpot } from '@/figure/drawings/sheet-layout';
+import { Sheet, type SheetLine } from '@/figure/drawings/sheet';
+import {
+  LINE_CORNER,
+  type LineBox,
+  SHEET_CORNER,
+  lineBoxes,
+  lineMarkAt,
+  sheetBox,
+  sheetHeight,
+} from '@/figure/drawings/sheet-layout';
+import { type LineLook, SheetLineView } from '@/figure/drawings/sheet-line';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Box } from '@/figure/look/point';
+import { OWNER_COLOUR } from '@/figure/look/owner';
 import { Part } from '@/figure/player/part';
 import { OnStep, StepGate } from '@/figure/player/step-gate';
-import {
-  RowBand,
-  RowText,
-  markOf,
-  rowHeight,
-} from '@/visual/pages/for-humans/maintaining-it/keeping-the-instructions-true/manual-row';
 
 import { type Layout, SEARCH, TALL, WIDE, middleOf } from './home-of-a-fact-scene';
 
@@ -52,50 +55,44 @@ const READERS = 'the file its readers open first';
 
 const NOTE_DROP = 22;
 
-const FIRST_GAP = 10;
+const UPLOADS_LINES: SheetLine[] = [
+  { text: SIZE_RULE },
+  { text: LINK, kind: 'link', change: { step: 4, before: { text: COPY, kind: 'rule' } } },
+];
 
-const ROW_GAP = 8;
+const TRASH_LINES: SheetLine[] = [{ text: HOME }, { text: SEARCH_RULE }];
 
-const FOOT = 14;
+interface StatementProps {
+  box: LineBox;
+  line: LineLook;
+}
 
-const stackRows = (spot: SheetSpot, texts: string[][]): Box[] => {
-  const width = spot.width - 32;
-  return texts.reduce<Box[]>((boxes, alternatives) => {
-    const previous = boxes.at(-1);
-    const y = previous ? previous.y + previous.height + ROW_GAP : spot.y + SHEET_HEAD + FIRST_GAP;
-    return [...boxes, { x: spot.x + 16, y, width, height: rowHeight(alternatives, width) }];
-  }, []);
-};
-
-const heightOf = (spot: SheetSpot, boxes: Box[]): number => {
-  const last = boxes.at(-1);
-  return last ? last.y + last.height + FOOT - spot.y : SHEET_HEAD + FOOT;
-};
+const Statement = ({ box, line }: StatementProps) => (
+  <SheetLineView line={line} box={box} colour={OWNER_COLOUR.project} />
+);
 
 interface CopyRowProps {
-  box: Box;
+  box: LineBox;
 }
 
 const CopyRow = ({ box }: CopyRowProps) => {
-  const mark = markOf(box);
+  const mark = lineMarkAt(box);
 
   return (
     <g>
       <StepGate from={0} until={4}>
-        <StepGate from={0} until={3} otherwise={<RowText box={box} text={COPY} isStruck />}>
-          <RowBand box={box} />
-          <RowText box={box} text={COPY} />
+        <StepGate from={0} until={3} otherwise={<Statement box={box} line={{ text: COPY, state: 'struck' }} />}>
+          <Statement box={box} line={{ text: COPY }} />
         </StepGate>
       </StepGate>
       <OnStep at={[2]}>
         <FlipMark {...mark} from='open' to='stale' delay={400} />
       </OnStep>
       <OnStep at={[3]}>
-        <Flash {...box} corner={12} />
+        <Flash {...box} corner={LINE_CORNER} />
       </OnStep>
       <StepGate from={4}>
-        <RowBand box={box} />
-        <RowText box={box} text={LINK} kind='link' />
+        <Statement box={box} line={{ text: LINK, kind: 'link' }} />
       </StepGate>
       <OnStep at={[4]}>
         <PopCheck {...mark} delay={500} />
@@ -108,16 +105,15 @@ const CopyRow = ({ box }: CopyRowProps) => {
 };
 
 interface HomeRowProps {
-  box: Box;
+  box: LineBox;
 }
 
 const HomeRow = ({ box }: HomeRowProps) => {
-  const mark = markOf(box);
+  const mark = lineMarkAt(box);
 
   return (
     <g>
-      <RowBand box={box} />
-      <RowText box={box} text={HOME} />
+      <Statement box={box} line={{ text: HOME }} />
       <OnStep at={[4]}>
         <PopCheck {...mark} delay={1500} />
       </OnStep>
@@ -130,8 +126,8 @@ const HomeRow = ({ box }: HomeRowProps) => {
 
 const drawingOf = (layout: Layout) => {
   const { uploads, trash } = layout;
-  const [sizeBox, copy] = stackRows(uploads, [[SIZE_RULE], [COPY, LINK]]);
-  const [home, searchBox] = stackRows(trash, [[HOME], [SEARCH_RULE]]);
+  const [sizeBox, copy] = lineBoxes(uploads, UPLOADS_LINES);
+  const [home, searchBox] = lineBoxes(trash, TRASH_LINES);
   if (!sizeBox || !copy || !home || !searchBox) return null;
   const route: Route = {
     from: layout.from,
@@ -144,15 +140,13 @@ const drawingOf = (layout: Layout) => {
     <>
       <Pools pools={layout.pools} />
       <CommandChip {...layout.search} command={SEARCH} delay={100} steps={[1, 2]} />
-      <Sheet {...uploads} height={heightOf(uploads, [sizeBox, copy])} name='UPLOADS.md' owner='project' delay={150}>
-        <RowBand box={sizeBox} />
-        <RowText box={sizeBox} text={SIZE_RULE} />
+      <Sheet {...uploads} height={sheetHeight(uploads, UPLOADS_LINES)} name='UPLOADS.md' owner='project' delay={150}>
+        <Statement box={sizeBox} line={{ text: SIZE_RULE }} />
         <CopyRow box={copy} />
       </Sheet>
-      <Sheet {...trash} height={heightOf(trash, [home, searchBox])} name='TRASH.md' owner='project' delay={350}>
+      <Sheet {...trash} height={sheetHeight(trash, TRASH_LINES)} name='TRASH.md' owner='project' delay={350}>
         <HomeRow box={home} />
-        <RowBand box={searchBox} />
-        <RowText box={searchBox} text={SEARCH_RULE} />
+        <Statement box={searchBox} line={{ text: SEARCH_RULE }} />
       </Sheet>
       <Part steps={[4]}>
         <FigureText
@@ -177,8 +171,8 @@ const drawingOf = (layout: Layout) => {
         <Flow {...layout.flow(copy, home)} owner='project' delay={900} />
       </Part>
       <OnArrival actor='keeper' stop={0}>
-        <ReadSweep x={uploads.x} y={uploads.y} width={uploads.width} height={heightOf(uploads, [sizeBox, copy])} />
-        <ReadSweep x={trash.x} y={trash.y} width={trash.width} height={heightOf(trash, [home, searchBox])} />
+        <ReadSweep {...sheetBox(uploads, UPLOADS_LINES)} corner={SHEET_CORNER} />
+        <ReadSweep {...sheetBox(trash, TRASH_LINES)} corner={SHEET_CORNER} />
       </OnArrival>
       <OnArrival actor='keeper' stop={1}>
         <Ping {...middleOf(home)} r={20} colour='holds' />

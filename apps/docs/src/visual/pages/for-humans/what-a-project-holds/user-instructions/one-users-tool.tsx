@@ -6,13 +6,13 @@ import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { Pools } from '@/figure/drawings/pool';
-import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { Added } from '@/visual/pages/for-humans/added';
 import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox } from '@/visual/pages/for-humans/parts';
 import { ScopeNote } from '@/visual/pages/for-humans/scope-note';
+import { UserOutline } from '@/visual/pages/for-humans/user-outline';
 
 import { Follows } from './follows';
 import { TOOL_SCENES, type ToolScene, type ToolUser, routeOfA, routeOfB } from './tool-scene';
@@ -45,14 +45,7 @@ interface ToolUserViewProps {
 
 const ToolUserView = ({ user, name, answer, answerStep }: ToolUserViewProps) => (
   <>
-    <Added step={USERS_STEP} box={user.outline} corner={OUTLINE_CORNER}>
-      <OwnerOutline {...user.outline} owner='user' label={`user ${name}`} steps={[USERS_STEP]} />
-      <Block {...user.file} name='USER.md' owner='user' delay={150} steps={[USERS_STEP]} />
-    </Added>
-    <User {...user.face} steps={[USERS_STEP]} />
-    <ScopeNote note={user.note} steps={[USERS_STEP]}>
-      ignored by git
-    </ScopeNote>
+    <UserOutline user={user} name={`user ${name}`} note='ignored by git' step={USERS_STEP} />
     <Added step={answerStep} box={blockBox(user.answer)} corner={BLOCK_CORNER}>
       <Block {...user.answer} name={answer} nameKind='thing' owner='user' steps={[answerStep]} />
     </Added>

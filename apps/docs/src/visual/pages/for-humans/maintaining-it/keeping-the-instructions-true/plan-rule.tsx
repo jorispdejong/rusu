@@ -1,10 +1,10 @@
 import { Rewrite } from '@/figure/acts/rewrite';
 import { PopCheck } from '@/figure/drawings/effects';
-import type { LineBox } from '@/figure/drawings/sheet-layout';
+import { type LineBox, lineMarkAt, lineTextAt } from '@/figure/drawings/sheet-layout';
+import { LINK_LOOK, LineBand, LinkArrow, SheetLineView } from '@/figure/drawings/sheet-line';
+import { OWNER_COLOUR } from '@/figure/look/owner';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
-
-import { LinkArrow, RowBand, RowText, markOf, textAt } from './manual-row';
 
 export const ONE_RULE_FROM = 5;
 
@@ -19,16 +19,26 @@ interface PlanRuleProps {
 }
 
 export const PlanRule = ({ box }: PlanRuleProps) => {
-  const text = textAt(box);
+  const text = lineTextAt(box);
 
   return (
     <g>
-      <RowBand box={box} />
-      <StepGate from={ONE_RULE_FROM} otherwise={<RowText box={box} text={OTHER_RULE} />}>
-        <LinkArrow box={box} />
+      <StepGate
+        from={ONE_RULE_FROM}
+        otherwise={<SheetLineView line={{ text: OTHER_RULE }} box={box} colour={OWNER_COLOUR.project} />}
+      >
+        <LineBand box={box} />
+        <LinkArrow box={box} colour={OWNER_COLOUR.project} />
         <Part steps={[ONE_RULE_FROM]}>
-          <Rewrite {...text} before={OTHER_RULE} after={POINTER} look='text' className='fill-ink/85' />
-          <PopCheck {...markOf(box)} delay={POINTER_WRITTEN_MS} />
+          <Rewrite
+            {...text}
+            before={OTHER_RULE}
+            after={POINTER}
+            look='text'
+            className='fill-ink/85'
+            afterClassName={LINK_LOOK}
+          />
+          <PopCheck {...lineMarkAt(box)} delay={POINTER_WRITTEN_MS} />
         </Part>
       </StepGate>
     </g>

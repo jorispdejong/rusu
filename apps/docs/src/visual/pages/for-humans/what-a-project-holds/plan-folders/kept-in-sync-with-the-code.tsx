@@ -3,7 +3,7 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Flash } from '@/figure/drawings/effects';
-import { FileCard, fileWidth } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, fileWidth } from '@/figure/drawings/file-card';
 import { Track } from '@/figure/drawings/flow';
 import { CAPSULE_CORNER, PlanTree, capsuleBox } from '@/figure/drawings/plan-tree';
 import { Pool } from '@/figure/drawings/pool';
@@ -75,7 +75,7 @@ const SyncDrawing = () => {
         />
       </Part>
       <OnArrival actor='keeper' stop={0}>
-        <Flash {...SYNC.code.account} width={codeWidth} height={44} corner={14} />
+        <Flash {...SYNC.code.account} width={codeWidth} height={44} corner={CARD_CORNER} />
       </OnArrival>
       <Part steps={[2]}>
         <KeptMark actor='keeper' stop={1} behindAt={0} box={account} corner={CAPSULE_CORNER} mark={markOf(account)} />

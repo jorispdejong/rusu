@@ -115,6 +115,7 @@ const drawingOf = (scene: LibraryScene) => {
       <OnArrival actor={AGENT} stop={AT_OWN}>
         <WriteMark
           {...manualBox}
+          corner={BLOCK_CORNER}
           check={{ x: manualBox.x + manualBox.width - CHECK_INSET, y: manualBox.y + manualBox.height / 2 }}
         />
       </OnArrival>

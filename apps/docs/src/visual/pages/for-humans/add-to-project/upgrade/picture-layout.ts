@@ -1,6 +1,7 @@
 import type { Point } from '@/figure/look/point';
-import type { EngineLayout } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine';
-import type { SourceLayout } from '@/visual/pages/for-humans/add-to-project/source-and-project/source';
+
+import type { EngineLayout } from './source-and-project/engine';
+import type { SourceLayout } from './source-and-project/source';
 
 export type PictureLayout = { source: SourceLayout; chip: Point; engine: EngineLayout };
 

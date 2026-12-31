@@ -1,14 +1,13 @@
 import type { TagSide } from '@/figure/agent/name-tag';
 import type { Route } from '@/figure/agent/route';
 import type { Box, Point } from '@/figure/look/point';
-import { besideChip } from '@/visual/pages/for-humans/add-to-project/source-and-project/command';
-import type { RecordLayout } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine-record';
-import type { Bead, HistoryLayout } from '@/visual/pages/for-humans/add-to-project/source-and-project/history';
-import type { WorkspaceRow } from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
-import type { Row } from '@/visual/pages/for-humans/parts';
+import { type Row, besideChip } from '@/visual/pages/for-humans/parts';
 
 import { EDIT_STEP, FINISH, FINISH_STEP, UPGRADE } from './an-edited-story';
 import { type PictureLayout, TALL_PICTURE, WIDE_PICTURE } from './picture-layout';
+import type { RecordLayout } from './source-and-project/engine-record';
+import type { Bead, HistoryLayout } from './source-and-project/history';
+import type { WorkspaceRow } from './source-and-project/workspace';
 
 export type EditedScene = PictureLayout & {
   width: number;

@@ -27,7 +27,3 @@ The figure leaves out the source, the version and the history, which the first t
 ## Set up project takes the place of the project and starts empty
 
 The files of the project fade out during The setup, and the panel holds only what the chat has brought out. **Why:** the user asked that the agent "takes the small box set-up-project.md and moves it to the top, replaces it with a label called "Set up project" and then it fades out the rest of my-project", and to "keep the whole block of "Set up project" empty". **Mistake it prevents:** keeping the files in view, or listing the parts of the setup in the panel before they are answered.
-
-## In the workspace leaves the project out
-
-The figure shows the workspace alone, while the figure before it shows the workspace inside the project. **Why:** with the project around it, the figure grows past the usual height on a phone. **Mistake it prevents:** drawing the project around the workspace to match the figure before it.

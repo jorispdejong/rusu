@@ -12,7 +12,7 @@ import {
 } from 'react';
 
 import { NO_ARRIVALS, countArrivals } from '@/figure/agent/arrival-count';
-import { TurnContext } from '@/figure/together/figure-turns';
+import { TurnContext, type TurnStart } from '@/figure/together/figure-turns';
 
 import {
   ArrivalsContext,
@@ -44,6 +44,8 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
   const stopStory = useRef<() => void>(() => {});
   const storyStep = useRef(1);
   const stories = useRef(0);
+  const isSeen = useRef(false);
+  const isAwaitingView = useRef(false);
   const [target, setTarget] = useState<CurrentStep>(null);
   const [step, setStep] = useState<CurrentStep>(null);
   const [phase, setPhase] = useState<FigurePhase>('waiting');
@@ -66,6 +68,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
   };
 
   const tellStory = (first: number) => {
+    isAwaitingView.current = false;
     stopStory.current();
     stopStory.current = playSteps(
       stepCount,
@@ -85,19 +88,35 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
     );
   };
 
+  const tellOnceSeen = () => {
+    setPhase('story');
+    beginStory();
+    if (isSeen.current) {
+      tellStory(1);
+      return;
+    }
+    stopStory.current();
+    storyStep.current = 1;
+    setTarget(null);
+    setStep(null);
+    isAwaitingView.current = true;
+  };
+
   const begin = useEffectEvent(() => {
     if (phase !== 'waiting') return;
     if (stepCount === 0) {
       setPhase('rest');
       return;
     }
-    setPhase('story');
-    beginStory();
-    tellStory(1);
+    tellOnceSeen();
+  });
+
+  const tellAwaited = useEffectEvent(() => {
+    if (isAwaitingView.current) tellStory(1);
   });
 
   const pauseOrResume = useEffectEvent((isVisible: boolean) => {
-    if (phase !== 'story') return;
+    if (phase !== 'story' || isAwaitingView.current) return;
     if (isVisible) tellStory(storyStep.current);
     else stopStory.current();
   });
@@ -115,8 +134,10 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
         if (!entry) return;
         setIsInView(entry.isIntersecting);
         const view = viewOf(entry);
+        isSeen.current = isInViewEnough(view, STORY_SHARE);
         if (isInViewEnough(view, SHOWN_SHARE)) setIsShown(true);
-        if (!hasBegun && isInViewEnough(view, STORY_SHARE)) {
+        if (isSeen.current) tellAwaited();
+        if (!hasBegun && isSeen.current) {
           hasBegun = true;
           setIsShown(true);
           if (!isInTurns) startTimer = window.setTimeout(begin, STORY_LEAD_MS);
@@ -139,6 +160,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
   }, [isInView, isStill]);
 
   const choose = (chosen: CurrentStep) => {
+    isAwaitingView.current = false;
     stopStory.current();
     if (chosen === null) {
       setPhase('rest');
@@ -163,9 +185,12 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
     tellStory(1);
   };
 
-  const startTurn = useEffectEvent(() => replay());
+  const startTurn = useEffectEvent((start: TurnStart) => {
+    if (start === 'next' && !isStill) tellOnceSeen();
+    else replay();
+  });
 
-  useEffect(() => joinTurns?.(() => startTurn()), [joinTurns]);
+  useEffect(() => joinTurns?.(start => startTurn(start)), [joinTurns]);
 
   const finishTurn = useEffectEvent(() => turn?.onRest());
 

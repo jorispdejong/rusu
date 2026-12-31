@@ -15,7 +15,7 @@ An actor is an agent that travels. Each actor has an id that is unique within it
 - **It walks a route.** A route starts at a point and runs through stops along soft curves. It may end in an exit.
 - **Each step names a stop.** The actor stands at that stop during the step. A step may instead name the actor absent. An actor with stops for the steps enters at the first step and is absent before it.
 - **Between two steps it walks the legs that join their stops.** A coral tail fades behind it, and a ripple shows where it lands. When the next stop is the one just before, it walks the last leg back. When the next stop lies earlier than that, it leaves and enters again from the start.
-- **At rest it walks its route in laps, or stays at its rest stop.** An actor in laps leaves by the exit when the route has one. It comes back under the next name of its list. An actor without stops for the steps does the same from the start of the story.
+- **At rest it walks its route in laps, or stays at its rest stop.** An actor in laps leaves by the exit when the route has one. It comes back under the next name of its list. An actor may also have several ways, and then each lap takes the next one. All its ways have the same stops in the same order, and the story always takes the first way. An actor without stops for the steps walks its laps from the start of the story.
 - **At a stop it stays in motion.** At a stop with an orbit it circles the centre of that orbit. At any other stop it bobs.
 - **It may carry a thread** to the point that spawned it.
 

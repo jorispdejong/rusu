@@ -1,5 +1,6 @@
 import { Travel } from '@/figure/acts/travel';
 import { Sheet } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { FigureText } from '@/figure/look/figure-text';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
@@ -48,7 +49,7 @@ const Parked = () => (
 export const ParkedQuestion = () => (
   <>
     <Part steps={[PARK_STEP, ON_STEP, ANSWER_STEP]} until={PICKED_STEP}>
-      <Added step={PARK_STEP} box={CARD} corner={20}>
+      <Added step={PARK_STEP} box={CARD} corner={SHEET_CORNER}>
         <StepGate at={[PARK_STEP]} otherwise={<Parked />}>
           <Travel from={CROSSROAD_BOX} to={CARD} delay={200}>
             <Parked />

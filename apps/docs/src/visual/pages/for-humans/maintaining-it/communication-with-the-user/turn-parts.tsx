@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Travel } from '@/figure/acts/travel';
 import { ReadSweep } from '@/figure/drawings/effects';
 import { Sheet } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
 import { OUTSIDE_DASH } from '@/figure/look/owner';
@@ -68,7 +69,7 @@ export const Manuals = ({ presence }: ManualsProps) => {
   );
 };
 
-export const PromptRead = () => <ReadSweep {...PROMPT} corner={20} />;
+export const PromptRead = () => <ReadSweep {...PROMPT} corner={SHEET_CORNER} />;
 
 interface ManualReadProps {
   presence: Presence;

@@ -17,7 +17,7 @@ import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
 import { AgentChat } from './agent-chat';
-import { besideEntry, chatEntryBox } from './chat-layout';
+import { ENTRY_CORNER, besideEntry, chatEntryBox } from './chat-layout';
 import { Conflict } from './conflict';
 import { type PlacedScene, TALL, WIDE } from './everything-is-placed-scene';
 import { FIRST_MESSAGE } from './first-message';
@@ -142,22 +142,22 @@ const drawingOf = (layout: PlacedScene) => {
       <Conflict outline={layout.files.templates.outline} rows={layout.conflict} />
       <Templates layout={layout} />
       <OnArrival actor={AGENT} stop={AT_INIT}>
-        <Flash {...entryBox(layout, INIT_ENTRY)} corner={14} />
+        <Flash {...entryBox(layout, INIT_ENTRY)} corner={ENTRY_CORNER} />
       </OnArrival>
       <Part steps={[CONFLICT_STEP]} until={FINISH_STEP}>
         <OnArrival actor={AGENT} stop={AT_INSTALL}>
-          <Flash {...existing} corner={BLOCK_CORNER + 3} />
+          <Flash {...existing} corner={BLOCK_CORNER} />
           {layout.conflict.map((row, index) => (
             <ReadSweep key={row.y} {...row} height={ROW_HEIGHT} corner={ROW_CORNER} delay={index * 350} />
           ))}
         </OnArrival>
       </Part>
       <OnArrival actor={AGENT} stop={AT_EXISTING}>
-        <Flash {...existing} corner={BLOCK_CORNER + 3} />
+        <Flash {...existing} corner={BLOCK_CORNER} />
         <PopCheck {...markOf(existing)} delay={500} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_FINISH}>
-        <Flash {...entryBox(layout, FINISH_ENTRY)} corner={14} />
+        <Flash {...entryBox(layout, FINISH_ENTRY)} corner={ENTRY_CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={AT_TEMPLATES}>
         {layout.files.templates.rows.map((row, index) => (

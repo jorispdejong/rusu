@@ -4,7 +4,6 @@ import type { Route } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { Pools } from '@/figure/drawings/pool';
-import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { Added } from '@/visual/pages/for-humans/added';
@@ -12,6 +11,7 @@ import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox } from '@/visual/pages/for-humans/parts';
 import { ScopeNote } from '@/visual/pages/for-humans/scope-note';
+import { UserOutline } from '@/visual/pages/for-humans/user-outline';
 
 import { USER_SCENES, type UserScene } from './user-scene';
 
@@ -66,14 +66,7 @@ const drawingOf = (scene: UserScene) => {
       <Added step={NEED_STEP} box={blockBox(project.need)} corner={BLOCK_CORNER}>
         <Block {...project.need} name='needs a test user' nameKind='thing' owner='project' steps={[NEED_STEP]} />
       </Added>
-      <Added step={USER_STEP} box={user.outline} corner={OUTLINE_CORNER}>
-        <OwnerOutline {...user.outline} owner='user' label='user A' steps={[USER_STEP]} />
-        <Block {...user.file} name='USER.md' owner='user' delay={150} steps={[USER_STEP]} />
-      </Added>
-      <User {...user.face} steps={[USER_STEP]} />
-      <ScopeNote note={user.note} steps={[USER_STEP]}>
-        for user A only
-      </ScopeNote>
+      <UserOutline user={user} name='user A' note='for user A only' step={USER_STEP} />
       <Flow {...scene.asked} owner='user' delay={200} steps={[ASKED_STEP]} />
       <Added step={ANSWER_STEP} box={blockBox(user.answer)} corner={BLOCK_CORNER}>
         <Block {...user.answer} name='test user: a' owner='user' steps={[ANSWER_STEP]} />

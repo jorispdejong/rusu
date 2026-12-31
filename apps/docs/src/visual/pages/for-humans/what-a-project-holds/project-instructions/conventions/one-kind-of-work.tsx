@@ -2,12 +2,19 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard, cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { Place } from '@/figure/drawings/place';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { type LineBox, SHEET_CORNER, lineBoxes, sheetBox, sheetHeight } from '@/figure/drawings/sheet-layout';
+import {
+  LINE_CORNER,
+  type LineBox,
+  SHEET_CORNER,
+  lineBoxes,
+  sheetBox,
+  sheetHeight,
+} from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import { APPEAR, at } from '@/figure/look/motion';
 import { Part } from '@/figure/player/part';
@@ -38,7 +45,6 @@ const AT_MOMENT = 0;
 const AT_CONVENTION = 1;
 const READER_STOPS = [ABSENT, ABSENT, ABSENT, AT_MOMENT, AT_CONVENTION];
 
-const TOOL_CORNER = 14;
 const RING = 4;
 const RING_CORNER = 13;
 
@@ -101,7 +107,7 @@ const drawingOf = (scene: OneKindScene) => {
         steps={[ISSUES_STEP]}
       />
       <Place {...scene.outside} name='outside' isOutside delay={600} steps={[ISSUES_STEP]} />
-      <Added step={ISSUES_STEP} box={cardBox(scene.tool, TOOL)} corner={TOOL_CORNER}>
+      <Added step={ISSUES_STEP} box={cardBox(scene.tool, TOOL)} corner={CARD_CORNER}>
         <FileCard {...scene.tool} name={TOOL} owner='outside' delay={800} steps={[ISSUES_STEP]} />
       </Added>
       <Flow {...scene.toTool} owner='project' delay={1000} steps={[ISSUES_STEP]} />
@@ -114,7 +120,7 @@ const drawingOf = (scene: OneKindScene) => {
         steps={[MOMENT_STEP, READ_STEP]}
       />
       <OnArrival actor={READER} stop={AT_MOMENT}>
-        <Flash {...testingLine} corner={RING_CORNER} />
+        <Flash {...testingLine} corner={LINE_CORNER} />
       </OnArrival>
       <OnArrival actor={READER} stop={AT_CONVENTION}>
         <ReadSweep {...testingBox} corner={SHEET_CORNER} />

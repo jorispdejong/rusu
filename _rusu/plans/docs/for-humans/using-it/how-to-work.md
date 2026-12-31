@@ -30,7 +30,7 @@ The conventions stand right of the sheet in both compositions, and the agent sta
 
 ### What holds for this user
 
-The figure takes the drawing of [user-instructions.md](../what-a-project-holds/user-instructions.md). It shows one user, because an agent works for one user and a `USER.md` stays on the machine of its user. The project is a band with the note "for every user". It holds `testing.md` and the need, a block that reads "needs a test user". User A has a band of their own above the project, with the note "for user A only". It holds `USER.md` and the answer, a block that reads "test user: a", and the user is drawn with it. A line runs from `testing.md` to the need, and another from the need up to the answer.
+The figure draws the user as the figures of [user-instructions.md](../what-a-project-holds/user-instructions.md) do, with the outline that [example.md](../example.md) holds. It shows one user, because an agent works for one user and a `USER.md` stays on the machine of its user. The project is a band with the note "for every user". It holds `testing.md` and the need, a block that reads "needs a test user". User A has a band of their own above the project, with the note "for user A only". It holds `USER.md` and the answer, a block that reads "test user: a", and the user is drawn with it. A line runs from `testing.md` to the need, and another from the need up to the answer.
 
 The story builds in these steps.
 

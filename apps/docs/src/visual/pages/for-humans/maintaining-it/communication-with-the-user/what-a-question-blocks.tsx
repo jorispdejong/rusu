@@ -7,7 +7,12 @@ import { CAPSULE_CORNER } from '@/figure/drawings/plan-tree';
 import { Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import { Part } from '@/figure/player/part';
-import { PlansBeside, TreeChange, type TreeStates, capsuleIn } from '@/visual/pages/for-humans/plans-beside';
+import {
+  PlansBeside,
+  TreeChange,
+  type TreeStates,
+  capsuleIn,
+} from '@/visual/pages/for-humans/maintaining-it/plans-beside';
 
 import { Alone, Blocking } from './what-a-question-blocks-cards';
 import { type BlocksScene, TALL, WIDE } from './what-a-question-blocks-scene';

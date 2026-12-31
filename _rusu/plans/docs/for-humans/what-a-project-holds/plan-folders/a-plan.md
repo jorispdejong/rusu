@@ -49,7 +49,7 @@ At rest an agent reads `README.md`, then `refunds.md`, and refunds pings in the 
 4. **Cursor** names `refunds.md` in coral, and the cursor ring of the kit marks refunds in the tree.
 5. **Open threads** is noted "the unknowns".
 
-The markers stand two to a row. Each is a capsule of the kit with its marker as its name and its meaning as a note beside it. The capsule is drawn in the state that its marker stands for. How each state looks is held by [drawings.md](../../../site/figure-kit/drawings.md).
+The markers stand two to a row. Each is a capsule of the kit with its marker as its name and its meaning as a note beside it. The capsule is drawn in the state that its marker stands for. How each state looks is held by [plan-tree.md](../../../site/figure-kit/drawings/plan-tree.md).
 
 - `[ ]` is noted "not started".
 - `[~]` is noted "in progress".

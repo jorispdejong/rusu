@@ -1,4 +1,4 @@
-import type { Box } from '@/figure/look/point';
+import type { Box, Point } from '@/figure/look/point';
 
 export const SHEET_CORNER = 20;
 
@@ -28,7 +28,19 @@ const CHAR_WIDTH = 6.4;
 
 export const isBoxed = (kind: SheetLineKind): boolean => kind === 'rule' || kind === 'link';
 
+const BOXED_BASELINE = 21;
+const PLAIN_BASELINE = 16;
+const MARK_DROP = 16;
+const MARK_INSET = 17;
+
 export const textInset = (kind: SheetLineKind): number => (isBoxed(kind) ? BOXED_TEXT_INSET : PLAIN_TEXT_INSET);
+
+export const lineTextAt = (box: Box, kind: SheetLineKind = 'rule'): Point => ({
+  x: box.x + textInset(kind),
+  y: box.y + (isBoxed(kind) ? BOXED_BASELINE : PLAIN_BASELINE),
+});
+
+export const lineMarkAt = (box: Box): Point => ({ x: box.x + box.width - MARK_INSET, y: box.y + MARK_DROP });
 
 export const kindOf = (sheet: SheetSpot, kind: SheetLineKind | undefined): SheetLineKind =>
   kind ?? (sheet.isNote ? 'note' : 'rule');

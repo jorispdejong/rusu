@@ -32,7 +32,7 @@ const UserRun = ({ box }: RunProps) => (
     y={box.y - 3}
     width={box.width + 6}
     height={box.height + 6}
-    rx={COMMAND_CORNER + 3}
+    rx={COMMAND_CORNER}
     strokeWidth='2'
     className='fill-ink/6 stroke-ink/60'
     style={{ animation: 'figure-flash 1600ms ease-out both' }}

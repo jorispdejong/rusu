@@ -2,10 +2,10 @@ import type { TagSide } from '@/figure/agent/name-tag';
 import type { Route } from '@/figure/agent/route';
 import { sheetHeight } from '@/figure/drawings/sheet-layout';
 import type { Box, Point } from '@/figure/look/point';
-import type { WorkspaceRow } from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
 import type { Row } from '@/visual/pages/for-humans/parts';
 
 import { QUESTION } from './in-the-workspace-story';
+import type { WorkspaceRow } from './source-and-project/workspace';
 
 export type DiffBend = { from: Point; to: Point; via?: Point; label: Point; anchor: 'start' | 'middle' | 'end' };
 

@@ -3,6 +3,7 @@ import { Travel } from '@/figure/acts/travel';
 import { PopCheck } from '@/figure/drawings/effects';
 import { Flow } from '@/figure/drawings/flow';
 import { Sheet } from '@/figure/drawings/sheet';
+import { SHEET_CORNER } from '@/figure/drawings/sheet-layout';
 import type { Point } from '@/figure/look/point';
 
 import { type Layout, type ProjectFile, SHEET_HEIGHT, copiesOf } from './mess-compounds-scene';
@@ -70,7 +71,7 @@ export const GhostCopies = ({ layout, generation }: GhostCopiesProps) => (
               y={at.y}
               width={layout.sheetWidth}
               height={SHEET_HEIGHT}
-              rx='20'
+              rx={SHEET_CORNER}
               strokeWidth='2'
               className='fill-mint/12 stroke-mint'
             />

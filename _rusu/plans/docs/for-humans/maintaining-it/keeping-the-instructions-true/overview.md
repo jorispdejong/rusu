@@ -28,7 +28,7 @@ The wide composition labels the files as the precedent, the copies and the copie
 
 In good instructions the system flows, what it says is true, and it never contradicts itself. A sheet names these properties from the start. Each takes a check at the step that shows it.
 
-`a7f2` enters through `AGENTS.md`, which sends it on to `PROJECT.md`. That file leads it to `conventions/testing.md` the moment its work touches the tests. `a7f2` believes every line it reads, and each file it has read takes a check. Then it reads `plans/api.md`, to which a flow from `AGENTS.md` leads. The rule in that file states another way to run the tests. `a7f2` cannot ask which rule is meant. Both rules flash, with a coral call between them. The rule in `plans/api.md` is then rewritten as a link to `testing.md`, with a flow between the two files. So one question has one rule. That link has the arrow of a link in [manual-row.md](manual-row.md), without its underline.
+`a7f2` enters through `AGENTS.md`, which sends it on to `PROJECT.md`. That file leads it to `conventions/testing.md` the moment its work touches the tests. `a7f2` believes every line it reads, and each file it has read takes a check. Then it reads `plans/api.md`, to which a flow from `AGENTS.md` leads. The rule in that file states another way to run the tests. `a7f2` cannot ask which rule is meant. Both rules flash, with a coral call between them. The rule in `plans/api.md` is then rewritten as a link to `testing.md`, with a flow between the two files. So one question has one rule. That link has the arrow and the underline of every link in a sheet, as [sheet.md](../../../site/figure-kit/drawings/sheet.md) holds.
 
 ### Self-maintenance at work
 
@@ -71,4 +71,4 @@ In both compositions the sheet "or when" stands under the quote. `_rusu/` holds 
 
 ## Open threads
 
-- Whether the link written into `plans/api.md` gets the underline of the other links is asked in `q-8e46`.
+No open threads yet.

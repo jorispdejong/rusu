@@ -2,7 +2,7 @@
 
 ## What & why
 
-A project holds a copy of the engine, and the copy stays as it is while newer versions come out. A project may also edit its copy. A reader does not know what a newer version does to those edits. This plan holds the page at `/for-humans/add-to-project/upgrade`, from `content/80-for-humans/07-add-to-project/03-upgrade.md`. It explains the manual `engine/docs/UPGRADE.md`, and the upgrade as [upgrade.md](../../../install/upgrade.md) of the install plans holds it. How Rusu first comes into a project is held by [new-project.md](new-project.md).
+A project holds a copy of the engine, and the copy stays as it is while newer versions come out. A project may also edit its copy. A reader does not know what a newer version does to those edits. This plan holds the page at `/for-humans/add-to-project/upgrade`, from `content/80-for-humans/07-add-to-project/03-upgrade.md`. It explains the manual `engine/docs/UPGRADE.md`, and the upgrade as [upgrade.md](../../../../install/upgrade.md) of the install plans holds it. How Rusu first comes into a project is held by [new-project.md](../new-project.md).
 
 ## Approach
 
@@ -14,7 +14,7 @@ The prose opens on the problem. Under each heading it then gives a short account
 
 The first two figures draw the picture of the project beside the source of Rusu, which [source-and-project.md](source-and-project.md) holds. In both, an agent walks from the command chip to what the command touches, and is gone at rest.
 
-The last two figures use step notes. A step note says for one step what the drawing alone cannot, such as why a command acts as it does. How such a note pops and leaves is held by [example.md](../example.md).
+The last two figures use step notes. A step note says for one step what the drawing alone cannot, such as why a command acts as it does. How such a note pops and leaves is held by [example.md](../../example.md).
 
 The figures leave out the rarer parts of an upgrade, because their story does not need them. These are the split of the project's commits at the last upgrade, the scripts folder of older versions, `rusu upgrade --abort`, and `rusu hooks install` after the finish. The figures also leave out the root files, which are part of an upgrade only when the source changed them.
 

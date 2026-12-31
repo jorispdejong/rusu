@@ -1,9 +1,8 @@
 import { CAPSULE_CORNER, type PlanState, PlanTree } from '@/figure/drawings/plan-tree';
 import type { Box, Point } from '@/figure/look/point';
-
-import { Added } from './added';
-import { EXAMPLE_ORDER, type ExamplePlanId, exampleCapsule, examplePlan } from './example';
-import { OwnerOutline } from './owner-outline';
+import { Added } from '@/visual/pages/for-humans/added';
+import { EXAMPLE_ORDER, type ExamplePlanId, exampleCapsule, examplePlan } from '@/visual/pages/for-humans/example';
+import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 
 export const OUTLINE_HEIGHT = 186;
 

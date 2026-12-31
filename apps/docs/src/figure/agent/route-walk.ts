@@ -20,6 +20,8 @@ export const movesBetween = (from: number, to: number): Move[] => {
 export const freshMovesTo = (to: number): Move[] =>
   to === ABSENT ? [{ kind: 'vanish' }] : [{ kind: 'vanish' }, ...movesBetween(ABSENT, to)];
 
+export const wayIndexOn = (lap: number, wayCount: number): number => lap % wayCount;
+
 export const restMovesAfter = (stop: number, lastStop: number, hasExit: boolean): Move[] => {
   if (stop === ABSENT) return movesBetween(ABSENT, 0);
   if (stop < lastStop) return movesBetween(stop, stop + 1);

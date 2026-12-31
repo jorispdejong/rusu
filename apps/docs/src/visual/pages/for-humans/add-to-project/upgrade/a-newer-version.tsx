@@ -9,16 +9,16 @@ import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { RestCycle } from '@/figure/player/rest-loop';
-import { Command, besideChip } from '@/visual/pages/for-humans/add-to-project/source-and-project/command';
-import { Engine } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine';
-import { COPY_LANDS_MS, EngineCopy } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine-copy';
-import { EngineRecord, recordBox } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine-record';
-import { type Bead, History } from '@/visual/pages/for-humans/add-to-project/source-and-project/history';
-import { Source } from '@/visual/pages/for-humans/add-to-project/source-and-project/source';
 import { BLOCK_CORNER } from '@/visual/pages/for-humans/block';
-import { blockBox } from '@/visual/pages/for-humans/parts';
+import { besideChip, blockBox } from '@/visual/pages/for-humans/parts';
 
 import { type NewerScene, TALL, WIDE } from './a-newer-scene';
+import { Command } from './source-and-project/command';
+import { Engine } from './source-and-project/engine';
+import { COPY_LANDS_MS, EngineCopy } from './source-and-project/engine-copy';
+import { EngineRecord, recordBox } from './source-and-project/engine-record';
+import { type Bead, History } from './source-and-project/history';
+import { Source } from './source-and-project/source';
 
 const LABEL =
   'A newer version. The project holds the Rusu engine at version 1, and its record, _rusu/rusu.toml, names version 1. Its history holds the install and the work after it. The source of Rusu gains version 2. Agent a7f2 runs rusu upgrade --check, which compares the version in the record with the newest version of the source. A newer version exists. a7f2 runs rusu upgrade. The project never edited its copy of the engine, so version 2 replaces it whole. The record takes version 2, and a7f2 commits the engine and the record together. That commit is the point of the last upgrade.';

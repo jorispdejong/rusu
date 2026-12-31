@@ -75,6 +75,7 @@ const drawingOf = (scene: OwnedScene) => {
           y={fitted.y}
           width={fitted.width}
           height={fitted.height}
+          corner={LINE_CORNER}
           check={{ x: fitted.x + fitted.width - CHECK_INSET, y: fitted.y + CHECK_DROP }}
         />
       </OnArrival>

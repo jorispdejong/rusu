@@ -11,15 +11,16 @@ import type { FigureStep } from '@/figure/frame/step-rail';
 import type { Box, Point } from '@/figure/look/point';
 import { Added } from '@/visual/pages/for-humans/added';
 import { BLOCK_CORNER, BLOCK_HEIGHT, Block } from '@/visual/pages/for-humans/block';
+import { OUTLINE_HEIGHT, PlansBeside } from '@/visual/pages/for-humans/maintaining-it/plans-beside';
 import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
-import { PlanFoldersTree, type TreeLayout, treeIn } from './plan-folders-tree';
+import { EXAMPLE_STATES } from './example-states';
 import { type PlanLine, planSheetHeight } from './plan-line-layout';
 import { PlanSheet } from './plan-lines';
 
 const LABEL =
-  'What follows from it. Beside the plan folders, refunds.md stands open, written over many sessions, and above the rules stands the one idea: a plan states what is true now. The rules of writing follow from it, one at a time, each striking a sentence of refunds.md. No history of the work: verified in the last session goes, because the next agent never saw that session. No dates: credit lasts a year, since 3 March, loses its date, because a date is stale the moment the next change lands. The marker is the only status: store credit is done and tested goes, and the marker [x] speaks. Only what is there: there is no refund limit yet goes, because it says nothing about what the plan is. No list of files: this plan covers refund.ts goes, because a reader sees the files already. What is deleted leaves no trace: the done step to remove refunds to the card goes, and with it every mention of the card. An agent arrives and reads refunds.md, and every sentence it reads is true now.';
+  'What follows from it. Beside the plan folders, refunds.md stands open, written over many sessions, and above the rules stands the one idea: a plan states what is true now. The rules of writing follow from it, one at a time, each striking a sentence of refunds.md. No history of the work: verified in the last session goes, because the next agent never saw that session. No dates: credit lasts a year, since 3 March, loses its date, because a date is stale the moment the next change lands. The marker is the only status: store credit is done and tested goes, and the marker [x] speaks. Only what is there: there is no refund limit yet goes, because it says nothing about what the plan is. No list of files: this plan covers refunds.ts goes, because a reader sees the files already. What is deleted leaves no trace: the done step to remove refunds to the card goes, and with it every mention of the card. An agent arrives and reads refunds.md, and every sentence it reads is true now.';
 
 const SUMMARY = 'the rules of writing a plan follow from one idea: a plan states what is true now';
 
@@ -31,7 +32,7 @@ const STEPS: FigureStep[] = [
   { text: 'only what is there: a sentence about what is not says nothing' },
   { text: 'no list of files: a reader sees the files already' },
   { text: 'what is deleted leaves no trace, and every mention of it goes too' },
-  { agent: '3c9e', text: 'arrived knowing nothing, and every sentence it read is true now' },
+  { agent: 'e41b', text: 'arrived knowing nothing, and every sentence it read is true now' },
 ];
 
 const OPEN_STEP = 1;
@@ -59,14 +60,14 @@ const LINES: PlanLine[] = [
   { text: 'credit lasts a year, since 3 March', change: { at: DATES_STEP, to: 'credit lasts a year' } },
   { text: 'store credit is done and tested', change: { at: STATUS_STEP } },
   { text: 'there is no refund limit yet', change: { at: ABSENCE_STEP } },
-  { text: 'this plan covers refund.ts', change: { at: FILES_STEP } },
+  { text: 'this plan covers refunds.ts', change: { at: FILES_STEP } },
   { text: 'Steps', look: 'heading' },
   { text: '[x] Refunds to store credit', look: 'mono', markerAt: STATUS_STEP },
   { text: '[x] Remove refunds to the card', look: 'mono', change: { at: TRACE_STEP } },
 ];
 
 const READER = 'reader';
-const NAMES = ['3c9e', 'e41b', '9b05', 'a7f2'];
+const NAMES = ['e41b', '9b05', 'c2d7', '51fa'];
 const READ_STOP = 0;
 const STEP_STOPS = STEPS.map((_, index) => (index + 1 === READ_STEP ? READ_STOP : ABSENT));
 const CHECK_INSET = 26;
@@ -75,7 +76,7 @@ const CHECK_DROP = 25;
 type Layout = {
   width: number;
   height: number;
-  tree: TreeLayout;
+  outline: Box;
   sheet: Row;
   idea: Row;
   rules: Row[];
@@ -98,7 +99,7 @@ const WIDE_RULES = RULES.map((_, index) => wideRule(index));
 const WIDE: Layout = {
   width: 940,
   height: 410,
-  tree: treeIn({ x: 14, y: 30, width: 316, height: 196 }),
+  outline: { x: 14, y: 30, width: 316, height: OUTLINE_HEIGHT },
   sheet: { x: 360, y: 14, width: 364 },
   idea: { x: 752, y: 18, width: 174 },
   rules: WIDE_RULES,
@@ -107,7 +108,7 @@ const WIDE: Layout = {
     via: { x: WIDE_STEM_X, y: rule.y + TIE_DROP },
     to: { x: rule.x, y: rule.y + TIE_DROP },
   })),
-  link: { from: { x: 310, y: 192 }, to: { x: 360, y: 170 }, via: { x: 340, y: 190 } },
+  link: { from: { x: 311, y: 188 }, to: { x: 360, y: 170 }, via: { x: 340, y: 190 } },
   reason: { x: 542, y: 392 },
   route: {
     from: { x: 640, y: 450 },
@@ -130,7 +131,7 @@ const TALL_RULES = RULES.map((_, index) => ({
 const TALL: Layout = {
   width: 360,
   height: 836,
-  tree: treeIn({ x: 6, y: 18, width: 348, height: 196 }),
+  outline: { x: 6, y: 18, width: 348, height: OUTLINE_HEIGHT },
   sheet: { x: 6, y: 444, width: 348 },
   idea: { x: 89, y: 238, width: 174 },
   rules: TALL_RULES,
@@ -143,7 +144,7 @@ const TALL: Layout = {
       to: { x: side, y: rule.y + TIE_DROP },
     };
   }),
-  link: { from: { x: 310, y: 214 }, to: { x: 330, y: 444 }, via: { x: 366, y: 330 } },
+  link: { from: { x: 310, y: 204 }, to: { x: 330, y: 444 }, via: { x: 366, y: 330 } },
   reason: { x: 180, y: 818 },
   route: {
     from: { x: 250, y: 880 },
@@ -163,7 +164,7 @@ const drawingOf = (layout: Layout) => {
     <>
       <Pool cx={layout.pools.cyan.x} cy={layout.pools.cyan.y} r={200} colour='cyan' />
       <Pool cx={layout.pools.mint.x} cy={layout.pools.mint.y} r={260} colour='mint' />
-      <PlanFoldersTree layout={layout.tree} steps={[OPEN_STEP]} />
+      <PlansBeside outline={layout.outline} states={EXAMPLE_STATES} steps={[OPEN_STEP]} />
       <Flow {...layout.link} owner='project' width={1.5} delay={500} steps={[OPEN_STEP]} />
       <PlanSheet {...sheet} name='refunds.md' lines={LINES} delay={300} steps={[OPEN_STEP]} />
       <Block {...layout.idea} name='timeless present' owner='engine' nameKind='thing' delay={400} steps={[OPEN_STEP]} />

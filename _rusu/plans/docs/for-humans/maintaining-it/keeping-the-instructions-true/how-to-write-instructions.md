@@ -20,6 +20,8 @@ A path is three points at different heights, joined by straight lines. `a7f2` wa
 
 Then a box is drawn around the path, and the path fades. The box has walls with a shadow and a floor with light on it. `3c9e` walks its own way from the start, drawn as a dashed line. It ends at a new point, which gets a check.
 
+At rest agent after agent, each under the next name, walks from the same start to that same point. Each walks another way inside the walls, and the check pops each time one arrives.
+
 Small texts name the path as the exact steps to take and the box as rules that are walls. A note says that `3c9e` is slightly off, and lost.
 
 ### Designing the box
@@ -52,7 +54,7 @@ The least willing reader slips through each gap with its excuse, and the part th
 
 A sentence of `UPLOADS.md` is tied to `src/upload.ts` by a record of the commit at which the two last agreed. The commits stand on a rail under the sentence and the code. The code moves on at a new commit, and the record flags the sentence as stale. An agent rewrites the sentence and records the new commit, so the manual holds again.
 
-The sentence takes the positions of the row that [manual-row.md](manual-row.md) holds. The sheet it stands in draws its band and its dot.
+The sentence is a line of the sheet it stands in, as [sheet.md](../../../site/figure-kit/drawings/sheet.md) holds. Its text and its check move on their own, at the places the sheet gives them.
 
 ## Steps
 
@@ -62,4 +64,4 @@ The sentence takes the positions of the row that [manual-row.md](manual-row.md) 
 
 ## Open threads
 
-- What Give the agent a box, not a path does after its story is asked in `q-4def`.
+No open threads yet.

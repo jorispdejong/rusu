@@ -1,6 +1,14 @@
 import type { Box, Point } from '@/figure/look/point';
 import { monoWidth, textWidth } from '@/figure/look/text-width';
 import { stepsFrom } from '@/figure/player/step-sequence';
+import {
+  BUBBLE_LEADING,
+  BUBBLE_PAD_X,
+  BUBBLE_PAD_Y,
+  BUBBLE_TEXT_SIZE,
+  OPTION_INSET,
+  optionsHeight,
+} from '@/visual/pages/for-humans/chat-bubble-layout';
 
 import type { ChatEntry } from './chat-entry';
 
@@ -9,10 +17,6 @@ export type ChatLayout = { box: Box; gap: number; earlierRoom?: number };
 const HEAD = 54;
 const FOOT = 12;
 const INSET = 18;
-export const TEXT_SIZE = 14.5;
-export const LEADING = 21;
-export const BUBBLE_PAD_X = 14;
-const BUBBLE_PAD_Y = 9;
 const BUBBLE_SLACK = 8;
 const WORK_HEIGHT = 26;
 export const WORK_TEXT_INSET = 30;
@@ -22,21 +26,19 @@ export const COMMAND_PAD = 10;
 export const COMMAND_INSET = WORK_TEXT_INSET + 66;
 export const USER_ROOM = 48;
 const STAND_GAP = 20;
-export const OPTIONS_HEAD = 56;
-export const OPTION_HEIGHT = 27;
-export const OPTION_INSET = 26;
+export const ENTRY_CORNER = 14;
 
 const entryHeight = (entry: ChatEntry): number => {
   if (entry.kind === 'work') return WORK_HEIGHT;
   if (entry.kind === 'command') return COMMAND_HEIGHT;
-  if (entry.kind === 'options') return OPTIONS_HEAD + entry.options.length * OPTION_HEIGHT + BUBBLE_PAD_Y;
-  return entry.lines.length * LEADING + BUBBLE_PAD_Y * 2;
+  if (entry.kind === 'options') return optionsHeight(entry.options.length, true);
+  return entry.lines.length * BUBBLE_LEADING + BUBBLE_PAD_Y * 2;
 };
 
 export const commandWidth = (name: string): number => Math.round(monoWidth(name, COMMAND_SIZE) + COMMAND_PAD * 2);
 
 const bubbleWidth = (lines: string[]): number =>
-  Math.round(Math.max(...lines.map(line => textWidth(line, TEXT_SIZE))) + BUBBLE_PAD_X * 2 + BUBBLE_SLACK);
+  Math.round(Math.max(...lines.map(line => textWidth(line, BUBBLE_TEXT_SIZE))) + BUBBLE_PAD_X * 2 + BUBBLE_SLACK);
 
 const heightOf = (entries: ChatEntry[], gap: number): number =>
   entries.reduce((height, entry) => height + entryHeight(entry) + gap, 0);

@@ -10,7 +10,7 @@ The page shows that the writing rules all follow from one idea, so a reader has 
 
 Its reader knows the terms of the pages before it. They are a plan, the tree, a plan folder, a plan file, the root `README.md`, an agent that reads down the tree and leaves its plan true, the sections of a README, the markers, the cursor, a status that travels up, and a plan framed, in progress or finished.
 
-The page has the figures below. Each stands under a heading of its own and goes one step deeper than the one before it. Every figure shows `refunds.md` open beside the tree of plans of the example, as the page A plan leaves it. The tree stands in the dotted outline of the plan folders. Sign-in, payments and refunds are done, and the root, the website and account are in progress. A thin cyan flow runs from the plan refunds to its open file. `refunds.md` holds an Approach and Steps. Its headings are set in Sora, its prose in Manrope and its steps in JetBrains Mono. The timeless present is a flat blue block, because it is a rule of the engine. The wide composition sets the tree, the file and the block side by side. The phone composition stacks them, with the file last.
+The page has the figures below. Each stands under a heading of its own and goes one step deeper than the one before it. Every figure shows `refunds.md` open beside the tree of plans that [plan-tree.md](../plan-tree.md) holds, as the page A plan leaves it. Sign-in, payments and refunds are done, and the root, the website and account are in progress. A thin cyan flow runs from the plan refunds to its open file. `refunds.md` holds an Approach and Steps. Its headings are set in Sora, its prose in Manrope and its steps in JetBrains Mono. The timeless present is a flat blue block, because it is a rule of the engine. The wide composition sets the tree, the file and the block side by side. The phone composition stacks them, with the file last.
 
 A reason stands as a short note under the file, centred on it, for as long as its step lasts. What a note is stands in [example.md](../../example.md).
 
@@ -22,7 +22,7 @@ The figures name nothing a page after this one brings in, such as memory entries
 
 ### A plan states what is true now
 
-`refunds.md` reads "refunds moved to store credit last week". The note "a later agent reads it as true now" shows why that sentence misleads. The timeless present pops in, with a flow to that sentence. The sentence is struck and rewritten as a state, "refunds go to store credit". An agent that arrives later reads `refunds.md`, and a check pops beside the sentence because it can trust it.
+`refunds.md` reads "refunds moved to store credit last week". The note "a later agent reads it as true now" shows why that sentence misleads. The timeless present pops in, with a flow to that sentence. The sentence is struck and rewritten as a state, "refunds go to store credit". The later agent `e41b` reads `refunds.md`, and a check pops beside the sentence because it can trust it.
 
 **New:** the timeless present.
 
@@ -34,10 +34,10 @@ The figures name nothing a page after this one brings in, such as memory entries
 - **No dates,** labelled "no dates". The sentence "credit lasts a year, since 3 March" is rewritten as "credit lasts a year", with the note "a date is stale at the next change".
 - **The marker is the only status,** labelled "the marker speaks". The sentence "store credit is done and tested" goes, with the note "the marker already says it is done". The marker `[x]` of the step `[x] Refunds to store credit` pops.
 - **Only what is there,** labelled "only what is there". The sentence "there is no refund limit yet" goes, with the note "what is not there tells nothing".
-- **No list of files,** labelled "no file list". The sentence "this plan covers refund.ts" goes, with the note "a reader sees the files already".
+- **No list of files,** labelled "no file list". The sentence "this plan covers refunds.ts" goes, with the note "a reader sees the files already".
 - **What is deleted leaves no trace,** labelled "no trace". The done step `[x] Remove refunds to the card` goes, with the note "every mention of it goes too". The sentence "refunds go to store credit, not the card" is rewritten as "refunds go to store credit".
 
-An agent then arrives and reads the file, and a check pops on it.
+Then `e41b` arrives and reads the file, and a check pops on it.
 
 **New:** the writing rules, as consequences of the timeless present.
 
@@ -47,4 +47,4 @@ An agent then arrives and reads the file, and a check pops on it.
 
 ## Open threads
 
-- Whether the page takes the names `refunds.ts` and `e41b` that the rest of the section uses is asked in `q-0096`.
+No open threads yet.

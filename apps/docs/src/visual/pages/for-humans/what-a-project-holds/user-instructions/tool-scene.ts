@@ -4,8 +4,9 @@ import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 import type { Row } from '@/visual/pages/for-humans/parts';
 import type { Note } from '@/visual/pages/for-humans/scope-note';
+import type { UserLayout } from '@/visual/pages/for-humans/user-outline';
 
-export type ToolUser = { outline: Box; face: Point; file: Row; answer: Row; note: Note; holds: Bend };
+export type ToolUser = UserLayout & { answer: Row; holds: Bend };
 
 export type ToolScene = {
   width: number;

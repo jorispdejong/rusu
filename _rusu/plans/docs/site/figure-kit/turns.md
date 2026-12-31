@@ -13,7 +13,7 @@ Several figures may stand under one heading as one idea told in parts. Each is a
 - **A figure in turns has no step rail.** Its steps are few, and its turn takes the place of the rail.
 - **With reduced motion no figure is in focus.** Each stands at rest at full strength, and none is a button.
 
-The story of a figure pauses while the figure is out of view, as [player.md](player.md) holds. So on a phone a turn waits for the reader to scroll to it.
+A turn that comes while its figure is out of view waits for the reader, as [player.md](player.md) holds. So on a phone the next figure begins only once the reader has scrolled to it.
 
 ## Steps
 
@@ -21,4 +21,4 @@ The story of a figure pauses while the figure is out of view, as [player.md](pla
 
 ## Open threads
 
-- On a phone a turn does not wait for the reader yet, because of the open thread in [player.md](player.md).
+- A figure the reader has scrolled past keeps its turn, so the figures after it wait. Whether the turn then goes on is asked in `q-7ffa`.

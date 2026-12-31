@@ -25,9 +25,20 @@ interface RewriteProps {
   look?: TypedLook;
   delay?: number;
   className?: string;
+  afterClassName?: string;
 }
 
-export const Rewrite = ({ x, y, before, after, size = 14, look = 'mono', delay = 0, className }: RewriteProps) => {
+export const Rewrite = ({
+  x,
+  y,
+  before,
+  after,
+  size = 14,
+  look = 'mono',
+  delay = 0,
+  className,
+  afterClassName,
+}: RewriteProps) => {
   const strikeWidth = look === 'mono' ? monoWidth(before, size) : textWidth(before, size);
 
   return (
@@ -52,7 +63,15 @@ export const Rewrite = ({ x, y, before, after, size = 14, look = 'mono', delay =
           style={{ animation: `figure-draw ${STRIKE_MS}ms var(--ease-settle) ${delay}ms both` }}
         />
       </g>
-      <TypedLine x={x} y={y} text={after} size={size} look={look} delay={delay + TYPE_AFTER} className={className} />
+      <TypedLine
+        x={x}
+        y={y}
+        text={after}
+        size={size}
+        look={look}
+        delay={delay + TYPE_AFTER}
+        className={cn(className, afterClassName)}
+      />
     </g>
   );
 };

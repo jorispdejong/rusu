@@ -1,6 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
-import { kindOf, lineBoxes, lineRows, noteHeight, sheetHeight, wrapText } from '@/figure/drawings/sheet-layout';
+import {
+  kindOf,
+  lineBoxes,
+  lineMarkAt,
+  lineRows,
+  lineTextAt,
+  noteHeight,
+  sheetHeight,
+  wrapText,
+} from '@/figure/drawings/sheet-layout';
 
 const FILE = { x: 100, y: 40, width: 300 };
 const NOTE = { ...FILE, isNote: true };
@@ -65,5 +74,21 @@ describe('the lines of a sheet', () => {
   test('a note of one line is as tall as its head, one row of 22 and its foot', () => {
     expect(noteHeight(1)).toBe(30 + 22 + 14);
     expect(sheetHeight(NOTE, [{ text: 'nothing is written' }])).toBe(noteHeight(1));
+  });
+});
+
+describe('the places inside a line', () => {
+  test('the text and the mark stand inside the box of the line, the mark at its end', () => {
+    const [box] = lineBoxes(FILE, [{ text: 'one' }]);
+    if (!box) throw new Error('no line');
+    const text = lineTextAt(box);
+    const mark = lineMarkAt(box);
+    expect(text.x).toBeGreaterThan(box.x);
+    expect(mark.x).toBeGreaterThan(text.x);
+    expect(mark.x).toBeLessThan(box.x + box.width);
+    [text, mark].forEach(({ y }) => {
+      expect(y).toBeGreaterThan(box.y);
+      expect(y).toBeLessThan(box.y + box.height);
+    });
   });
 });

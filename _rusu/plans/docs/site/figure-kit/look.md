@@ -2,7 +2,7 @@
 
 ## What & why
 
-Drawings made separately differ in their type, their colours and their shadows. A reader takes such a difference for a meaning. This plan holds what every drawing of the kit shares. The drawings are held by [drawings.md](drawings.md).
+Drawings made separately differ in their type, their colours and their shadows. A reader takes such a difference for a meaning. This plan holds what every drawing of the kit shares. The drawings are held by [drawings/](drawings/README.md).
 
 ## Approach
 

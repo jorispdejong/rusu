@@ -1,8 +1,8 @@
 import type { Box, Point } from '@/figure/look/point';
-import type { RecordLayout } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine-record';
-import type { HistoryLayout } from '@/visual/pages/for-humans/add-to-project/source-and-project/history';
 
 import { type PictureLayout, TALL_PICTURE, WIDE_PICTURE } from './picture-layout';
+import type { RecordLayout } from './source-and-project/engine-record';
+import type { HistoryLayout } from './source-and-project/history';
 
 export type NewerScene = PictureLayout & {
   width: number;

@@ -2,7 +2,7 @@ import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
 import { Flash, PopCheck, ReadSweep } from '@/figure/drawings/effects';
-import { Place, PlaceName } from '@/figure/drawings/place';
+import { PLACE_CORNER, Place, PlaceName } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
@@ -12,14 +12,14 @@ import { type Row, blockBox } from '@/visual/pages/for-humans/parts';
 
 import { AgentChat } from './agent-chat';
 import type { ChatEntry } from './chat-entry';
-import { besideEntry, chatEntryBox } from './chat-layout';
+import { ENTRY_CORNER, besideEntry, chatEntryBox } from './chat-layout';
 import { FIRST_MESSAGE } from './first-message';
 import { PlacedFiles } from './placed-files';
 import { PLACING_CHAT } from './placing-chat';
 import { INIT, SETUP, USER_FILE } from './project-files';
 import { type ReadyScene, TALL, WIDE } from './ready-to-work-scene';
 import { SETUP_CHAT } from './setup-chat';
-import { type NotesLayout, PLAN_FILE, StandingNotes, noteBoxes } from './setup-notes';
+import { NOTE_CORNER, type NotesLayout, PLAN_FILE, StandingNotes, noteBoxes } from './setup-notes';
 
 const LABEL =
   'Ready to work. The chat with agent a7f2 goes on from the end of the setup, scrolled down. On the right, Set up project lists what was written: PROJECT.md says what the project is and what its stack is, and plans/product-page.md holds the first plan. a7f2 checks the whole setup, and every point gets a check. It runs rusu init --finish. The project my-project is back with all its files, and the new plan and the USER.md of the user stand among them. The folder _rusu/.init/ is deleted. a7f2 commits the project, and it is ready to work in.';
@@ -61,7 +61,6 @@ const STEP_STOPS = [ABSENT, AT_NOTES, AT_FINISH, AT_INIT, AT_NAME, AT_NAME];
 const YOURS = 'yours';
 const CHECK_STAGGER_MS = 600;
 const CHECK_INSET = 26;
-const PLACE_CORNER = 25;
 
 const agentRoute = ({ chat, agent }: ReadyScene): Route => ({
   from: besideEntry({ ...chatEntryBox(chat, CHAT, 0), width: 200 }),
@@ -82,7 +81,7 @@ const CheckedNotes = ({ layout }: CheckedNotesProps) => (
     <StandingNotes layout={layout} />
     <OnArrival actor={AGENT} stop={AT_NOTES}>
       {noteBoxes(layout).map((box, index) => (
-        <ReadSweep key={box.y} {...box} delay={index * CHECK_STAGGER_MS} />
+        <ReadSweep key={box.y} {...box} corner={NOTE_CORNER} delay={index * CHECK_STAGGER_MS} />
       ))}
     </OnArrival>
     <Part steps={[CHECK_STEP]}>
@@ -140,10 +139,10 @@ const drawingOf = (layout: ReadyScene) => (
       <DeletedFolder {...layout.files.init} />
     </Part>
     <OnArrival actor={AGENT} stop={AT_FINISH}>
-      <Flash {...chatEntryBox(layout.chat, CHAT, FINISH_ENTRY)} />
+      <Flash {...chatEntryBox(layout.chat, CHAT, FINISH_ENTRY)} corner={ENTRY_CORNER} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_INIT}>
-      <Flash {...blockBox(layout.files.init)} corner={BLOCK_CORNER + 3} />
+      <Flash {...blockBox(layout.files.init)} corner={BLOCK_CORNER} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_NAME}>
       <Flash {...layout.files.project} corner={PLACE_CORNER} />

@@ -6,7 +6,7 @@ More than one person works on a project, and some of what an agent must know hol
 
 ## Approach
 
-`USER.md` holds the user instructions, apart from what every user shares. The page has the figures Three kinds of instructions, A tool only one user has, and Set up once. Each stands under a heading of its own. What every user needs on a fresh clone is in the runbook. The page The project instructions explains the runbook, as [overview.md](project-instructions/overview.md) holds, and this page links there.
+The figures draw a user as the outline that [example.md](../example.md) holds. `USER.md` holds the user instructions, apart from what every user shares. The page has the figures Three kinds of instructions, A tool only one user has, and Set up once. Each stands under a heading of its own. What every user needs on a fresh clone is in the runbook. The page The project instructions explains the runbook, as [overview.md](project-instructions/overview.md) holds, and this page links there.
 
 ### Three kinds of instructions
 

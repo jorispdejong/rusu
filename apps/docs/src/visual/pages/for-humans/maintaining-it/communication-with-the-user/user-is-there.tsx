@@ -22,7 +22,7 @@ const ROUTE: Route = {
     { to: STAND.manuals, via: { x: 196, y: 170 }, tag: 'right' },
     { to: STAND.crossroad, via: { x: 240, y: 240 }, tag: 'right' },
     { to: STAND.right, tag: 'below' },
-    { to: STAND.crossroad, tag: 'right' },
+    { to: STAND.crossroad, tag: 'below' },
   ],
 };
 

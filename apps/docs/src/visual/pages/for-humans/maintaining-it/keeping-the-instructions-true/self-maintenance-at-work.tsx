@@ -3,7 +3,7 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { orbitPath } from '@/figure/agent/route';
 import { Call } from '@/figure/drawings/call';
 import { ReadSweep, Toast, WriteMark } from '@/figure/drawings/effects';
-import { FileCard, cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow, Track } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
 import { FolderRow, ROW_CORNER, ROW_HEIGHT } from '@/figure/drawings/folder-row';
@@ -18,6 +18,7 @@ import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { rowBox } from '@/visual/pages/for-humans/parts';
 import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { RewrittenRule } from './rewritten-rule';
@@ -129,7 +130,7 @@ const drawingOf = (layout: Layout) => {
         steps={[MANUAL_AT]}
       />
       <OnArrival actor='helper' stop={MANUAL_STOP}>
-        <ReadSweep {...cardBox(layout.manual, MANUAL)} />
+        <ReadSweep {...cardBox(layout.manual, MANUAL)} corner={CARD_CORNER} />
       </OnArrival>
       <FolderCard {...folder} name='_rusu/' delay={200} steps={ALL}>
         <FolderRow x={pointing.x} y={pointing.y} width={pointing.width} name='PROJECT.md' owner='project' delay={300} />
@@ -154,7 +155,7 @@ const drawingOf = (layout: Layout) => {
         <HoldsCheck x={runbookCheck.x} y={runbookCheck.y} />
       </StepGate>
       <OnArrival actor='helper' stop={RUNBOOK_STOP}>
-        <WriteMark x={runbook.x} y={runbook.y} width={runbook.width} height={ROW_HEIGHT} check={runbookCheck} />
+        <WriteMark {...rowBox(runbook)} corner={ROW_CORNER} check={runbookCheck} />
         {layout.toast && (
           <Toast x={layout.toast.x} y={layout.toast.y}>
             2 lines changed

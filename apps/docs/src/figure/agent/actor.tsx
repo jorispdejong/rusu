@@ -17,11 +17,12 @@ import {
 } from '@/figure/player/player-context';
 
 import { TETHER_OPACITY, TRAIL_LENGTH, paintActor } from './actor-paint';
-import { advance, startState, targetOf } from './actor-walk';
+import { type ActorPaths, advance, startState, targetOf } from './actor-walk';
 import { AGENT_SIZES, AgentBody, type AgentSize } from './agent-body';
 import { type TagSide, tagPlace } from './name-tag';
-import { ABSENT, type Route, exitPath, legPaths, orbitPath, stopPoint } from './route';
-import { standingArrivals } from './route-walk';
+import { ABSENT, type Route, stopPoint } from './route';
+import { standingArrivals, wayIndexOn } from './route-walk';
+import { WayPaths } from './way-paths';
 
 const ENTRANCE_MS = 1000;
 const VISIBILITY_CHECK_MS = 400;
@@ -29,6 +30,7 @@ const VISIBILITY_CHECK_MS = 400;
 interface ActorProps {
   id: string;
   route: Route;
+  otherWays?: Route[];
   stepStops?: number[];
   restStop?: number;
   rest?: 'walk' | 'stay';
@@ -42,6 +44,7 @@ interface ActorProps {
 export const Actor = ({
   id,
   route,
+  otherWays = [],
   stepStops,
   restStop,
   rest = 'walk',
@@ -60,8 +63,7 @@ export const Actor = ({
   const { tag: tagOffset } = AGENT_SIZES[size];
   const lastStop = route.legs.length - 1;
   const standing = restStop ?? lastStop;
-  const legs = legPaths(route);
-  const exit = exitPath(route);
+  const ways = [route, ...otherWays];
   const home = stopPoint(route, standing);
   const isStepped = stepStops !== undefined;
   const walker = { stepStops, standing, lastStop, rest };
@@ -70,9 +72,7 @@ export const Actor = ({
   const playRef = useRef(play);
   const arriveRef = useRef(arrive);
   const settlingRef = useRef(settling);
-  const legRefs = useRef<Array<SVGPathElement | null>>([]);
-  const orbitRefs = useRef<Array<SVGPathElement | null>>([]);
-  const exitRef = useRef<SVGPathElement>(null);
+  const wayRefs = useRef<ActorPaths[]>([]);
   const bodyRef = useRef<SVGGElement>(null);
   const tagRef = useRef<SVGTextElement>(null);
   const tagGroupRef = useRef<SVGGElement>(null);
@@ -110,8 +110,17 @@ export const Actor = ({
     );
 
   const walkOn = (now: number, delta: number) => {
-    const paths = { legs: legRefs.current, orbits: orbitRefs.current, exit: exitRef.current };
-    const current = { id, route, walker, play: playRef.current, paths, arrive: arriveRef.current };
+    const way = wayIndexOn(sim.current.lap, ways.length);
+    const paths = wayRefs.current[way];
+    if (!paths) return;
+    const current = {
+      id,
+      route: ways[way] ?? route,
+      walker,
+      play: playRef.current,
+      paths,
+      arrive: arriveRef.current,
+    };
     advance(sim.current, current, now, delta);
   };
 
@@ -172,27 +181,15 @@ export const Actor = ({
     <InCanvas>
       <g aria-hidden='true' className={cn('pointer-events-none', FADE)} style={at(delay)}>
         <g visibility='hidden'>
-          {legs.map((leg, index) => (
-            <path
+          {ways.map((way, index) => (
+            <WayPaths
               key={index}
-              ref={element => {
-                legRefs.current[index] = element;
+              way={way}
+              ref={paths => {
+                if (paths) wayRefs.current[index] = paths;
               }}
-              d={leg}
             />
           ))}
-          {route.legs.map((leg, index) =>
-            leg.orbit ? (
-              <path
-                key={`orbit-${index}`}
-                ref={element => {
-                  orbitRefs.current[index] = element;
-                }}
-                d={orbitPath(leg.to, leg.orbit)}
-              />
-            ) : null,
-          )}
-          {exit && <path ref={exitRef} d={exit} />}
         </g>
         {tether && (
           <line

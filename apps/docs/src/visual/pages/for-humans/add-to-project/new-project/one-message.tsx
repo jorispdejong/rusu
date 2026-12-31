@@ -1,18 +1,17 @@
 import { Actor } from '@/figure/agent/actor';
 import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT, type Route } from '@/figure/agent/route';
-import { CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
+import { COMMAND_CORNER, CommandChip, commandChipBox } from '@/figure/drawings/command-chip';
 import { Flash, PopCheck, ReadSweep } from '@/figure/drawings/effects';
 import { PLACE_CORNER, Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { Part } from '@/figure/player/part';
-import { besideChip } from '@/visual/pages/for-humans/add-to-project/source-and-project/command';
 import { Added } from '@/visual/pages/for-humans/added';
 import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { blockBox, markOf } from '@/visual/pages/for-humans/parts';
+import { besideChip, blockBox, markOf } from '@/visual/pages/for-humans/parts';
 
 import { AgentChat } from './agent-chat';
 import { besideEntry, chatEntryBox } from './chat-layout';
@@ -112,7 +111,7 @@ const Machine = ({ layout }: MachineProps) => (
       />
     ))}
     <OnArrival actor={AGENT} stop={AT_RUSU}>
-      <Flash {...blockBox(layout.rusu)} corner={BLOCK_CORNER + 3} />
+      <Flash {...blockBox(layout.rusu)} corner={BLOCK_CORNER} />
     </OnArrival>
     <OnArrival actor={AGENT} stop={AT_TOOLS}>
       {layout.toolRows.map((tool, index) => (
@@ -135,7 +134,7 @@ const Project = ({ layout }: ProjectProps) => (
       </Added>
     </Part>
     <OnArrival actor={AGENT} stop={AT_CHIP}>
-      <Flash {...commandChipBox(layout.chip, INIT_COMMAND)} corner={23} />
+      <Flash {...commandChipBox(layout.chip, INIT_COMMAND)} corner={COMMAND_CORNER} />
     </OnArrival>
   </>
 );

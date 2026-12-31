@@ -4,13 +4,13 @@ import { OnArrival } from '@/figure/agent/arrivals';
 import { ABSENT } from '@/figure/agent/route';
 import { Choice } from '@/figure/drawings/choice';
 import { Flash, ReadSweep } from '@/figure/drawings/effects';
-import { FileCard, cardBox } from '@/figure/drawings/file-card';
+import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
-import { FolderRow, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow, ROW_CORNER, ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
+import { LINE_CORNER, lineBoxes, sheetHeight } from '@/figure/drawings/sheet-layout';
 import { User } from '@/figure/drawings/user';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
@@ -20,7 +20,7 @@ import { StepGate } from '@/figure/player/step-gate';
 import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
 import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
-import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
+import { OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
 import { blockBox } from '@/visual/pages/for-humans/parts';
 
 import { NONE_UNTIL_SCENES, type NoneUntilScene } from './none-until-scene';
@@ -157,22 +157,22 @@ const drawingOf = (scene: NoneUntilScene) => {
         <Block {...scene.release} name='release.md' owner='project' delay={500} steps={[RELEASE_STEP]} />
       </Added>
       <OnArrival actor={TESTER} stop={AT_MOMENT}>
-        <Flash {...lines} corner={OUTLINE_CORNER} />
+        <Flash {...lines} corner={LINE_CORNER} />
       </OnArrival>
       <OnArrival actor={TESTER} stop={AT_LIBRARY}>
-        <ReadSweep {...templates} corner={OUTLINE_CORNER} />
+        <ReadSweep {...templates} corner={ROW_CORNER} />
       </OnArrival>
       <OnArrival actor={TESTER} stop={TESTER_WRITES}>
         <Flash {...blockBox(scene.testing)} corner={BLOCK_CORNER} />
       </OnArrival>
       <OnArrival actor={RELEASER} stop={AT_MOMENT}>
-        <Flash {...lines} corner={OUTLINE_CORNER} />
+        <Flash {...lines} corner={LINE_CORNER} />
       </OnArrival>
       <OnArrival actor={RELEASER} stop={AT_LIBRARY}>
-        <ReadSweep {...templates} corner={OUTLINE_CORNER} />
+        <ReadSweep {...templates} corner={ROW_CORNER} />
       </OnArrival>
       <OnArrival actor={RELEASER} stop={AT_ONLINE}>
-        <ReadSweep {...docsBox(scene)} corner={OUTLINE_CORNER} />
+        <ReadSweep {...docsBox(scene)} corner={CARD_CORNER} />
       </OnArrival>
       <OnArrival actor={RELEASER} stop={RELEASER_WRITES}>
         <Flash {...blockBox(scene.release)} corner={BLOCK_CORNER} />

@@ -2,7 +2,7 @@
 
 ## What & why
 
-More than one figure of [upgrade.md](upgrade.md) shows the engine coming into a project from outside it. When each figure draws this in its own way, a reader no longer sees that it is the same move. This plan holds the one picture they share. What each figure does with the picture is held by the plan of its page.
+More than one figure of the page in [overview.md](overview.md) shows the engine coming into a project from outside it. When each figure draws this in its own way, a reader no longer sees that it is the same move. This plan holds the one picture they share. What each figure does with the picture is held by the plan of its page.
 
 ## Approach
 
@@ -14,9 +14,9 @@ Inside the project the engine is the same band as on the page The engine. It hol
 
 When the project edits its copy of the manuals, their block turns to the colour of the project, with the note "edited". When a version changes, its note is struck and the new one is typed. A copy of the engine travels from its block in the source to the band.
 
-A note that lies on the line of an outline has a patch in the surface colour behind it, so the line does not run through the text. The patch is as wide as the widest text the note shows. [look.md](../../site/figure-kit/look.md) holds how the width of a text is worked out.
+A note that lies on the line of an outline has a patch in the surface colour behind it, so the line does not run through the text. The patch is as wide as the widest text the note shows. [look.md](../../../site/figure-kit/look.md) holds how the width of a text is worked out.
 
-The picture also sets the names in the workspace of an upgrade, which [upgrade.md](upgrade.md) draws. They are the folder `_rusu/.upgrade/` and its rows `old/`, `new/`, `local/` and `merged/`. The figures of [new-project.md](new-project.md) take only one thing from the picture, which is the place where an agent stands beside a command chip.
+The picture also sets the names in the workspace of an upgrade, which [overview.md](overview.md) draws. They are the folder `_rusu/.upgrade/` and its rows `old/`, `new/`, `local/` and `merged/`.
 
 ## Steps
 
