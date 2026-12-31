@@ -3,10 +3,11 @@
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/one-program-scene.ts": "0c1ca7f625efef758fb4b2302fb1d04b5b1dc7f3efef62ecaf8095a69072b185",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/one-program.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/the-command-does-the-work.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/the-command-does-the-work-scene.ts": "28d544380093eafaf1c08e8e286b0356b1eb4bbccded2ba8ca29f6e2b08ea0f9",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/the-command-does-the-work.tsx": "769f72623f78405a90d5655e895bd2d953b61fc23751aaece0090729176fc845"
   },
   "hooks.md": {
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-hook.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-hook.tsx": "769f72623f78405a90d5655e895bd2d953b61fc23751aaece0090729176fc845",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-scene.ts": "70e15101662a026bce4c7ddcbb888424d55656ebe638dfdaa370476ff104858b",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/figures.ts": "c243752c1fed6a70df55ea396701c65b2819ceb9d79049a7ae64f4de128ecbcc"
   },
@@ -14,13 +15,13 @@
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/figures.ts": "0c1ca7f625efef758fb4b2302fb1d04b5b1dc7f3efef62ecaf8095a69072b185",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/manual-tree-scene.ts": "0c1ca7f625efef758fb4b2302fb1d04b5b1dc7f3efef62ecaf8095a69072b185",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/opened-when-needed-story.ts": "0c1ca7f625efef758fb4b2302fb1d04b5b1dc7f3efef62ecaf8095a69072b185",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/opened-when-needed.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/opened-when-needed.tsx": "769f72623f78405a90d5655e895bd2d953b61fc23751aaece0090729176fc845"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/same-engine-scene.ts": "70e15101662a026bce4c7ddcbb888424d55656ebe638dfdaa370476ff104858b",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/the-same-in-every-project.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds-scene.ts": "0c1ca7f625efef758fb4b2302fb1d04b5b1dc7f3efef62ecaf8095a69072b185",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds.tsx": "769f72623f78405a90d5655e895bd2d953b61fc23751aaece0090729176fc845"
   }
 }
