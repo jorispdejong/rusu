@@ -6,9 +6,9 @@ An agent is also the maintainer of `_rusu/`. The next agent gets the folder as t
 
 ## Approach
 
-The page is at `/for-humans/maintaining-it`, from `content/80-for-humans/03-maintaining-it/index.md`. It only leads to the pages below it. The [README](../README.md) of the section holds how such a page is built. Its prose says in one or two sentences that an agent is also the maintainer of `_rusu/`. Its contents list, under In depth, names each page below with a short line.
+The page is at `/for-humans/maintaining-it`, from `content/80-for-humans/03-maintaining-it/index.md`. It only leads to the pages below it. The [README](../README.md) of the section holds how such a page is built. Its prose says in one or two sentences that an agent is also the maintainer of `_rusu/`.
 
-The plan folders and the instructions are kept true in two different ways, so each has a page of its own. The pages stand in the order of the plans below.
+The plan folders and the instructions are kept true in two different ways, so each has a page of its own. The contents list of the page follows the order of the plans below.
 
 # Plans
 
