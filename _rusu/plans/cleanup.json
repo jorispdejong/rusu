@@ -338,8 +338,8 @@
   },
   "docs/for-humans/using-it": {
     "verdict": "cleaned",
-    "at": "49c67c34046cbb351deecd8cc09cc26be84e3ebc169946a829f7f4fde9cb09db",
-    "date": "2026-12-28",
+    "at": "7db9eb6707bd7947f4871a38d85bf4591550377ead474aea7a87f41273cb9584",
+    "date": "2026-12-31",
     "files": [
       "_rusu/plans/docs/for-humans/using-it/MEMORY.md",
       "_rusu/plans/docs/for-humans/using-it/README.md",
@@ -356,7 +356,8 @@
       "apps/docs/src/visual/pages/for-humans/using-it/where-to-start/figures.ts",
       "apps/docs/src/visual/pages/for-humans/using-it/where-to-start/scene.ts",
       "apps/docs/src/visual/pages/for-humans/using-it/where-to-work/figures.ts",
-      "apps/docs/src/visual/pages/for-humans/using-it/where-to-work/one-path-down.tsx"
+      "apps/docs/src/visual/pages/for-humans/using-it/where-to-work/one-path-down.tsx",
+      "apps/docs/src/visual/pages/for-humans/using-it/where-to-work/path-scene.ts"
     ]
   },
   "docs/for-humans/what-a-project-holds": {
@@ -449,16 +450,14 @@
   },
   "docs/for-humans/what-a-project-holds/project-instructions": {
     "verdict": "cleaned",
-    "at": "6b785e6ec32812b9394fff24c6c063ae8b48db2e8f94533ff79edb2a3b09425e",
-    "date": "2026-12-28",
+    "at": "7db9eb6707bd7947f4871a38d85bf4591550377ead474aea7a87f41273cb9584",
+    "date": "2026-12-31",
     "files": [
       "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/MEMORY.md",
       "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/README.md",
       "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/conventions.md",
       "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/coverage.json",
       "_rusu/plans/docs/for-humans/what-a-project-holds/project-instructions/overview.md",
-      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/boxes.ts",
-      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/convention-lines.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/figures.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-needed.tsx",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/none-until-scene.ts",
