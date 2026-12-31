@@ -20,7 +20,7 @@ The map has one view per level of the tree. An entry uses the closest view that 
     - Add to project, which lights `_rusu/` with an arrow from the source into it.
     - New project, which lights `_rusu/` beside empty work.
     - Existing project, which lights the project's own work.
-    - Upgrade, which lights a newer version above the source, with an arrow into the project.
+    - Upgrade, which lights a newer version above the source, with an arrow into `_rusu/`.
 - **Inside `_rusu/`.** It shows the plan folders beside the stack of instructions, with `AGENTS.md` outside the folder. What a project holds, Using it, The plan folders, The project instructions and Keeping the instructions true use it. So do the first two entries of Maintaining it.
 - **Inside the engine.** It shows the git hook, the manuals and the commands. The engine uses it.
 - **Inside one plan folder.** It shows `payments/` with its files, beside the code. Keeping the plans true uses it.
@@ -33,7 +33,7 @@ An entry about an agent at work carries the coral agent, with its tail where the
 
 The list stays a Markdown list, so the `.md` address of a page serves the same text. The page shows the entries in its place, right under the heading. The line of each entry starts with a capital. The section spans the main area as a figure does, on every page that has it. A sentence that follows the list stays prose.
 
-The code lives in `src/visual/pages/for-humans/in-depth/`, and the parts and views of the map in its folder `map/`. A picture is named by the address of the page it leads to. These fail the build, with the address in the message.
+A picture is named by the address of the page it leads to. These fail the build, with the address in the message.
 
 - an entry whose page has no picture
 - a picture for a page the docs lack
@@ -47,4 +47,4 @@ The code lives in `src/visual/pages/for-humans/in-depth/`, and the parts and vie
 
 ## Open threads
 
-- Whether the pictures move, such as the agent walking in one entry at a time, is open.
+- Whether the pictures move, for example with the agent walking in one entry at a time.

@@ -2,15 +2,13 @@
 
 ## What & why
 
-A project needs conventions for the kinds of work it does, and writing each from nothing is slow. The library lives outside all the other pages, because it belongs to no one project. This plan holds the page at `/for-humans/library`, from `content/80-for-humans/05-library.md`. The manuals it explains are `engine/docs/CREATE_NEW_CONVENTIONS.md` and `engine/docs/HOW_TO_WRITE_PROJECT_MD.md`, with the plans of [library/](../../library/README.md). [conventions.md](what-a-project-holds/project-instructions/conventions.md) holds what a convention is, and how `PROJECT.md` sends an agent to one. [new-project.md](add-to-project/new-project.md) holds how an install places the prompts.
+A project needs conventions for the kinds of work it does, and writing each from nothing is slow. A reader who has seen only the inside of a project does not know that ready ones exist outside it. This plan holds the page at `/for-humans/library`, from `content/80-for-humans/05-library.md`. The manuals it explains are `engine/docs/CREATE_NEW_CONVENTIONS.md` and `engine/docs/HOW_TO_WRITE_PROJECT_MD.md`, with the plans of [library/](../../library/README.md). [conventions.md](what-a-project-holds/project-instructions/conventions.md) holds what a convention is, and how `PROJECT.md` sends an agent to one. [new-project.md](add-to-project/new-project.md) holds how an install places the prompts.
 
 ## Approach
 
 The page tells one story, and each figure goes a step deeper into the library. The first shows what the library is. The second shows how a project takes a template from it. The third shows what the project holds once it took one.
 
-The page Conventions also shows an agent that takes a template, and also has a figure named Owned by the project. Both pages keep theirs.
-
-The first two figures share one layout, so a part keeps its place from one figure to the next.
+The first two figures share one layout, so a part keeps its place between them.
 
 - **The project** holds the example's `website/` and `payments/` on top and `_rusu/` below them.
 - **The library** is a dashed place outside the project. Its templates are dashed chips inside a dotted outline labelled templates. Its prompts are dashed chips under them, inside a dotted outline labelled prompts.
@@ -27,7 +25,7 @@ The figure shows one project, and builds the picture in this order.
 4. `index.toml`, with the note "when each is taken and what each adds to".
 5. The prompts, with the note "an install copies them into _rusu/prompts/".
 
-The templates are a choice from `library/conventions/`: the best practices of TypeScript and of Python, with typescript-react, typescript-nextjs, python-fastapi, supabase, playwright and langsmith. The prompts are a choice from `library/prompts/`: cleanup and present-to-me. At rest a band of light keeps sweeping over the templates.
+The templates are a choice from `library/conventions/`. They are the best practices of TypeScript and of Python, typescript-react, typescript-nextjs, python-fastapi, supabase, playwright and langsmith. The prompts are a choice from `library/prompts/`. They are cleanup and present-to-me. At rest a band of light keeps sweeping over the templates.
 
 ### Taking a template
 
@@ -37,7 +35,7 @@ The command chips read `rusu library list` and `rusu library show`, without the 
 
 ### Owned by the project
 
-The figure has a layout of its own. `typescript-react.md`, one of the three that were taken, stands as a sheet in `_rusu/conventions/` of the project and as a dashed sheet in the library, with the same three rules. Agent `e41b` fits one rule of the project's copy to this project, and the rule is rewritten with a write mark. Then a newer version of Rusu changes one rule of the template in the library. The note of the template turns from "the version taken" to "a newer version". The project's copy stays as it is, and the note "keeps no record of the template" appears beside the name of the project. At rest the agent stays by the copy, and light keeps sweeping over the rule it fitted. The rules illustrate the kind a template holds and do not quote it.
+The figure has a layout of its own. It follows `typescript-react.md`, one of the three templates that were taken. The project's copy stands as a sheet in `_rusu/conventions/`, and the template as a dashed sheet in the library. Both hold the same three rules. Agent `e41b` rewrites one rule of the copy to fit this project, shown with a write mark. Then a newer version of Rusu changes one rule of the template in the library. The note of the template turns from "the version taken" to "a newer version". The project's copy stays as it is, and the note "keeps no record of the template" appears beside the name of the project. At rest the agent stays by the copy, and light keeps sweeping over the rule it fitted. The rules illustrate the kind a template holds and do not quote it.
 
 ### The prose
 
@@ -46,8 +44,7 @@ The prose under each heading says in a few sentences what the figure shows, for 
 ## Steps
 
 - [x] Build the three figures and their prose.
-- [x] The user reviews the structure and the figures of the page.
 
 ## Open threads
 
-- The tall composition of the first two figures is 956 units tall, more than the usual 550 to 770. The project, the row of the agent and the user, the eight templates and the prompts leave no room to go lower in this layout.
+No open threads yet.

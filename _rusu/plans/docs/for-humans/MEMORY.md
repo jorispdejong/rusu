@@ -2,11 +2,15 @@
 
 ## A page leads deeper by a contents list, and its own figures go deeper into its own subject
 
-A page of For humans points to the pages below it with a contents list. It holds as many figures as its own subject needs, each one step deeper into that subject. No figure goes into the subject of a page below it. **Why:** the user said "instead of the zoom in figures, I think I want it differently", and asked for "a list or bullet item list or something like that like a table of contents where we merely point to the in-depth pages". The user also said "progressive disclosure does not limit to one figure. It just means that the abstraction is progressively getting more detailed", and that a page with one figure goes "both too fast into detail, but also you don't provide enough details because there's only one figure to do it in". **Mistake it prevents:** holding a page to one figure and stuffing its detail into it, or adding a figure that takes a part out and explains what a page below holds.
+A page of For humans points to the pages below it with a contents list. It holds as many figures as its own subject needs, each one step deeper into that subject. No figure goes into the subject of a page below it. **Why:** the user asked for "a list or bullet item list or something like that like a table of contents where we merely point to the in-depth pages". The user also said "progressive disclosure does not limit to one figure. It just means that the abstraction is progressively getting more detailed", and that a page with one figure goes "both too fast into detail, but also you don't provide enough details because there's only one figure to do it in". **Mistake it prevents:** holding a page to one figure and stuffing its detail into it, or adding a figure that takes a part out and explains what a page below holds.
 
 ## An agent reaches the project code through the plan folders only
 
 In a figure, the way to the project code runs from recursive planning to the plan folders and from the plan folders to the code. `PROJECT.md`, the conventions and `USER.md` have no line to the code. **Why:** the user said "From recursive planning it goes to the plan folders and from the plan folders it goes to the project code. It does NOT go from the project instructions to the project code". **Mistake it prevents:** drawing a line from `PROJECT.md`, a convention or `USER.md` to the project's own work because they say how the work is done.
+
+## The plan folders stand inside the project, beside its code
+
+A figure that draws both sets them side by side in one project. **Why:** the user said "the plan folders live inside the project", and asked to "put the plan folders next to those parts of the project, all inside a project". **Mistake it prevents:** drawing the plan folders as a place of their own outside the project, because they describe it.
 
 ## A figure of For humans never goes through Paper
 
@@ -32,6 +36,10 @@ The pages first name the parts, then show an agent using them, then show an agen
 
 These pages stand at the root, and Installation covers the `rusu` command alone. **Why:** the user asked for each of them there. The user said that the library "lives outside of all the other pages", and that "installation remains to be installing Rusu". **Mistake it prevents:** moving The library under the project instructions beside Conventions, or joining Installation and Add to project.
 
+## The library and Conventions overlap on purpose
+
+Both pages show an agent that takes a template, and both have a figure named Owned by the project. **Why:** the user kept the figures on both pages. **Mistake it prevents:** removing or merging one of them because it looks like a duplicate.
+
 ## A page that only leads deeper has no figure
 
 What a project holds, Using it, Maintaining it and Keeping the plans true hold prose and a contents list. **Why:** asked whether these pages get a figure of their own, the user said "No". **Mistake it prevents:** drawing one because the figures of the section carry its pages.
@@ -50,7 +58,7 @@ A block is drawn without a shadow or a bottom edge, while other forms in the doc
 
 ## The first figure is finalized
 
-The first page holds this one figure. **Why:** the user called it "refined and finalized". **Mistake it prevents:** redesigning it, or adding a second figure to the page, without the user asking for it.
+The first page holds one figure, and its design is settled. **Why:** the user called it "refined and finalized". **Mistake it prevents:** redesigning it, or adding a second figure to the page, without the user asking for it.
 
 ## The box of the project's own work has no label
 
@@ -66,4 +74,8 @@ In the first figure a subagent repairs one block after another, and no notes exp
 
 ## The plan in A session is named the ledger
 
-The request asks for a history of refunds, and its plan is `ledger.md`. **Why:** the history already names the commits of a project in this section. **Mistake it prevents:** renaming the plan to match the words of the request.
+The request asks for a history of refunds, and its plan is `ledger.md`. **Why:** in this section the word history already names the commits of a project. **Mistake it prevents:** renaming the plan to match the words of the request.
+
+## The users in the figures are called user A and user B
+
+The agents in the figures have names of their own, and the users have only a letter. **Why:** the user said "Just say user A and user B." **Mistake it prevents:** giving the users names of people, because the example is meant to look like a real project.

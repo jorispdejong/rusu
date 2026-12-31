@@ -167,6 +167,26 @@
     "provider": "claude-code",
     "session": "b5421622-b02b-417d-8e84-73e9339c6812"
   },
+  "q-d424": {
+    "path": "_rusu/plans/docs/site/figure-kit/player.md",
+    "header": "Figures that play while nobody sees them",
+    "problem": "On a phone, figures that play one after another do not wait for the reader. The plan says a story pauses while its figure is out of view, so each turn waits until the reader scrolls to it. The code only pauses a story when its figure leaves the view, so a story that starts out of view plays to its end unseen. To see it, open https://docs.rusu.app/for-humans/what-a-project-holds/plan-folders in a window of 390 by 844 pixels, scroll to the first figure and wait. The third and fourth figures have finished before you reach them. The same can happen to any figure that leaves the view in the 1.5 seconds before its story starts. The cleanup that found this changes no behaviour, so it was left as it is.",
+    "question": "Should a story wait until its figure is in view?",
+    "options": [
+      {
+        "label": "Fix the code",
+        "description": "A story that would start out of view waits at its first step until the reader reaches it, as the plan says."
+      },
+      {
+        "label": "Leave it",
+        "description": "Later figures may already be finished on a phone, with Replay to see them again, and the plans say so."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-31T01:11:59Z",
+    "provider": "claude-code",
+    "session": "b5421622-b02b-417d-8e84-73e9339c6812"
+  },
   "q-e453": {
     "path": "_rusu/plans/docs/site/figure-kit/drawings.md",
     "header": "Split the plan of the drawings",

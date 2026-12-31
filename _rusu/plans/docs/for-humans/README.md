@@ -2,7 +2,7 @@
 
 ## What & why
 
-A person who opens the docs to learn how Rusu works may never have thought about how an agent works in a repository. A page that explains one part of the system stands on its own. A reader who knows nothing finds no place to start.
+A person who opens the docs to learn how Rusu works may never have thought about how an agent works in a repository. A page that explains one part of the system stands on its own, so a reader who knows nothing finds no place to start.
 
 The user maintains Rusu and designs its systems by seeing them drawn. The drawing that settles a system for the user is also the one that explains it to a person.
 
@@ -12,7 +12,7 @@ This plan holds For humans, the part of the docs that serves both. A system outs
 
 For humans is at `/for-humans`, from `apps/docs/content/80-for-humans/`. [navigation.md](../site/shell/navigation.md) holds how a reader moves between its pages, and [content-tree.md](../site/content-tree.md) holds their order.
 
-A page of For humans is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit/](../site/figure-kit/README.md). They meet the bar of the website, as [MEMORY.md](../MEMORY.md) of the docs holds. The figures of a page live in `src/visual/pages/for-humans/`, in a folder that follows the address of the page below `/for-humans`, such as `using-it/where-to-start/`. A part that only the pages of one group draw stands in the folder of that group. A part that pages of more than one group draw stands at the top of `src/visual/pages/for-humans/`, or in the kit when it belongs to no example. So a page never takes a part from the folder of another page. A figure is designed directly in its code in `apps/docs`, and never in Paper, not even as a first board.
+A page of For humans is a visual page, as [visual-page.md](../site/visual-page.md) holds. Its figures are built from [figure-kit/](../site/figure-kit/README.md). They meet the bar of the website, as [MEMORY.md](../MEMORY.md) of the docs holds. The figures of a page live in its folder under `src/visual/pages/for-humans/`, as [visual-page.md](../site/visual-page.md) holds. A part that only the pages of one group draw stands in the folder of that group. A part that pages of more than one group draw stands at the top of `src/visual/pages/for-humans/`, or in the kit when it belongs to no example. So a page never takes a part from the folder of another page. A figure is designed directly in its code in `apps/docs` from the first sketch, and never in Paper.
 
 A page is both the design of a system of Rusu and its explanation. The design the user settles on is the page a person reads. The designs are usually ahead, and the engine follows closely. Where a page and the engine differ, either one may be brought in line, or both may stay as they are.
 
@@ -41,31 +41,11 @@ Memory stands under Keeping the plans true, because it warns the agents that com
 
 A tool outside a project is explained on the page of the instruction that needs it. Conventions explains a tool that a convention requires, and The user instructions explains a tool that one user has.
 
-The tree has these pages, each under `/for-humans`. A folder of `content/80-for-humans/` carries the last part of the address of its page behind a number, such as `01-what-a-project-holds/`.
-
-- `/`, the first page, held by [overview.md](overview.md).
-- `/what-a-project-holds`, held by [what-a-project-holds/](what-a-project-holds/README.md).
-  - `/engine`, with `/manuals`, `/hooks` and `/commands` below it, held by [engine/](what-a-project-holds/engine/README.md).
-  - `/plan-folders`, with `/a-plan` below it, held by [plan-folders/](what-a-project-holds/plan-folders/README.md).
-  - `/project-instructions`, with `/conventions` below it, held by [project-instructions/](what-a-project-holds/project-instructions/README.md).
-  - `/user-instructions`, held by [user-instructions.md](what-a-project-holds/user-instructions.md).
-- `/using-it`, held by [using-it/](using-it/README.md).
-  - `/where-to-start`, held by [where-to-start.md](using-it/where-to-start.md).
-  - `/where-to-work`, held by [where-to-work.md](using-it/where-to-work.md).
-  - `/how-to-work`, held by [how-to-work.md](using-it/how-to-work.md).
-- `/maintaining-it`, held by [maintaining-it/](maintaining-it/README.md).
-  - `/keeping-the-plans-true`, with `/what-is-true-now`, `/memory` and `/drift` below it, held by [keeping-the-plans-true/](maintaining-it/keeping-the-plans-true/README.md).
-  - `/keeping-the-instructions-true`, with `/how-to-write-instructions` below it, held by [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md).
-  - `/communication-with-the-user`, held by [communication-with-the-user.md](maintaining-it/communication-with-the-user.md).
-  - `/sharing-the-project`, held by [sharing-the-project.md](maintaining-it/sharing-the-project.md).
-- `/a-session`, held by [a-session.md](a-session.md).
-- `/library`, held by [library.md](library.md).
-- `/installation`, held by [installation.md](installation.md).
-- `/add-to-project`, with `/new-project`, `/existing-project` and `/upgrade` below it, held by [add-to-project/](add-to-project/README.md).
+Below the first page, the pages at the root stand in this order: What a project holds, Using it, Maintaining it, A session, The library, Installation and Add to project. The plan of each page holds its address and its file.
 
 A page that only leads to the pages below it, such as What a project holds, is held by the README of its plan folder. A page with figures of its own that also has pages below it is held by the `overview.md` of its plan folder.
 
-Every page held by a plan file has its own list of figures in the folder of its address. The list is empty while the page has no figure. Each list is entered in `src/visual/registry.ts`, so such a page gains a figure without a change outside its own folder. A page held by a README has no list, because a README covers no code.
+Every page held by a plan file has its own list of figures in the folder of its address. The list is empty while the page has no figure. Each list is entered in the registry, which [visual-page.md](../site/visual-page.md) holds, so such a page gains a figure without a change outside its own folder. A page held by a README has no list, because a README covers no code.
 
 A page whose figures are not built yet is a skeleton page. It holds only its title and one or two sentences that say what it covers. It stands in the tree and in the contents list of its parent, so the tree can be built on.
 
@@ -76,9 +56,10 @@ These hold for each page of the section.
 - **The reader knows nothing about Rusu.** A figure starts from what the reader already knows, a project, and adds one thing at a time.
 - **The figures of a page tell one story.** Each figure goes a step deeper than the one before it, and none stands alone. A figure draws only what its point needs.
 - **Parts appear one at a time, or one group at a time.** A new idea enters through a concrete example that needs it.
-- **The example is a real, nested project, and the same on every page.** [example.md](example.md) holds the project and the parts it is drawn with. The two pages of [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md) are the exception. Their figures follow made-up files of their own, such as `users.ts` and `UPLOADS.md`.
-- **The agents keep their names from page to page.** The working agent is `a7f2`, a second agent at the same time is `3c9e`, and a later agent is `e41b`.
-- **The plan folders stand inside the project,** in every figure that draws the project. They stand beside its code, as [project-picture.md](project-picture.md) holds. A figure whose point needs only the plans leaves the project out.
+- **The example is a real, nested project, and the same on every page.** [example.md](example.md) holds the project and the parts it is drawn with. The two pages of [keeping-the-instructions-true/](maintaining-it/keeping-the-instructions-true/README.md) are the exception. Their figures follow made-up files of their own.
+- **The agents keep their names from page to page.** The working agent is `a7f2`. A second agent at the same time is `3c9e`, and a later agent is `e41b`.
+- **The users have only a letter.** They are called user A and user B, in every figure that draws a user by name.
+- **The plan folders stand inside the project,** in every figure that draws both. They stand beside its code, as [project-picture.md](project-picture.md) holds. A figure whose point needs only the plans leaves the project out.
 - **The history is a rail of commits under the project.** It first appears on Drift, and the pages after it start from it.
 - **The figures carry everything a page has to say.** A page is judged with its prose covered, and a point that only the prose makes is drawn into a figure.
 - **No narrated sentence stands in or under a figure.** The prose of a page is short and adds to the figures. It is what an agent reads.
@@ -87,7 +68,7 @@ These hold for each page of the section.
 - **What is empty is drawn empty,** never left out.
 - **A thing that is added or changed pops,** so the reader sees what is new.
 - **A figure is compact.** It never takes nearly the whole height of a large screen, and empty space is used before height is.
-- **The names are fixed.** The words are "project", never "repository", and "plan folders". A label that sounds strange is dropped, because a box may stand without one.
+- **The names are fixed.** A figure says "plan folders", and it says "project", never "repository". A label that sounds strange is dropped, because a box may stand without one.
 - **Where the design of Rusu itself is not settled, the figure keeps it simple** and leaves its workings out.
 
 # Plans
@@ -110,4 +91,6 @@ Nothing is next.
 
 # Open threads
 
-No open threads yet.
+- Which corner a flash takes over the part it covers is asked in `q-4688`.
+- Whether things that several pages draw on their own become one shared drawing is asked in `q-f612`.
+- Whether two shared pieces of code move to the group of pages that uses them is asked in `q-96ed`.

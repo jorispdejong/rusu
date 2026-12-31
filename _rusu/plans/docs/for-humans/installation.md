@@ -13,7 +13,6 @@ The section Install the command names what the command needs, which is `git`, `c
 ## Steps
 
 - [x] Write the prose of the page.
-- [x] The user reviews the page.
 
 ## Open threads
 

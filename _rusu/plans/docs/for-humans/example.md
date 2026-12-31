@@ -6,10 +6,11 @@ The figures of the section follow one project from page to page. A reader recogn
 
 ## Approach
 
-The names, the nesting, the order and the labels of the example come from one module, so they stay the same on every page. The names of the agents and the lines that name a convention come from one place too. A figure adds only the positions.
+The names, the nesting, the order and the labels of the example come from one module, so they stay the same on every page. It also holds the names of the agents that walk the route of a figure one after another. The lines that name a convention come from one place too. A figure adds the positions. A figure that follows one agent also names that agent itself, by the rule of the [README](README.md).
 
 - **The project's own work** holds the group `website/` with sign-in and account, and the group `payments/` with refunds.
 - **The plan tree** nests the same way. `README` stands at the root, with a plan per group under it and a plan per part under the plan of its group.
+- **The line of a convention** names the moment to read it. The lines are "when testing a flow, read testing.md", "when tracking work, read issues.md" and "when releasing, read release.md".
 
 ### The parts
 
@@ -18,7 +19,6 @@ The names, the nesting, the order and the labels of the example come from one mo
 - **An instruction** is a flat block in a tint of its owner's colour, with its name in the middle. The name of a file is set in the code typeface, and any other name in the text typeface.
 - **The project's own work** stands in a box in the lightest tint of the project's colour. The box carries the name code, or no name.
 - **The outline of a group** is a dotted line with a label on its top edge. The line and the label share the colour of their owner, which is the engine, the project, the user or the agent. The plan folders belong to the project, so their outline has its colour.
-
 - **A note** stands beside a part and says one thing about it. A note may pop at its step and leave after it.
 - **The plan tree of a group of pages** stands in the outline of the plan folders. The state of one of its plans may change at a step.
 

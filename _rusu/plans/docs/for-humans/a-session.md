@@ -31,7 +31,7 @@ Each figure is one step of the session, under a heading of its own. One request 
 
 Each figure has one point and draws only the parts that point needs. A part it does not need is left out, even when a session has it. So no figure draws the whole project or the cursor. The prose names what the figures leave out.
 
-The figures take the tree, the lines and the group of code from the picture of the project, which [project-picture.md](project-picture.md) holds. The plans in their trees stand without a marker. The request is a dashed card, because it comes from outside the project. A part keeps its place for as long as its figure runs. The canvases are small, so their parts stand large on the page.
+The figures take the tree, the lines and the group of code from the picture of the project, which [project-picture.md](project-picture.md) holds. Each figure sets its own rows. The plans in their trees stand without a marker. The request is a dashed card, because it comes from outside the project. A part keeps its place for as long as its figure runs. The canvases are small, so their parts stand large on the page.
 
 `a7f2` walks each figure through its steps. At rest the next agent keeps walking the stops that hold the lesson. The figures leave out what the page Sharing the project shows, such as a second agent, a branch or a merge.
 
@@ -43,7 +43,7 @@ The figures take the tree, the lines and the group of code from the picture of t
 
 ### Finding the plans
 
-**The point:** the agent reads down the tree to the place of the request. A request never names its plan, so `a7f2` searches for it, drawn as a line from the request to `refunds.md`. It then reads the root `README.md`, `payments/` and `refunds.md`. As each is read, it shows what it holds, which is "the whole project", "all payments" and "pays back, no history". The branch of `website/` stays faded. So the place of the request is under `payments/`, an empty dashed row with the note "so its place is here". The prose covers the two ways of searching, by coverage and by words, and the `MEMORY.md` of a folder.
+**The point:** the agent reads down the tree to the place of the request. A request never names its plan, so `a7f2` searches for it, drawn as a line from the request to `refunds.md`. It then reads the root `README.md`, `payments/` and `refunds.md`. As each is read, it shows what it holds. The root holds "the whole project", `payments/` holds "all payments", and `refunds.md` holds "pays back, no history". The branch of `website/` stays faded. So the place of the request is under `payments/`, an empty dashed row with the note "so its place is here". The prose covers the two ways of searching, by coverage and by words, and the `MEMORY.md` of a folder.
 
 **New:** finding a plan, and the place of a request.
 
@@ -61,7 +61,7 @@ The figures take the tree, the lines and the group of code from the picture of t
 
 ### Leaving the tree true
 
-**The point:** the order is fixed, because each step needs the one before it. The stops markers, commit, stamp and check stand on one line. The first starts as `ledger/` in progress. Each of the others is an empty dashed circle until the agent reaches it, so the whole order shows from the start. The marker of `ledger/` turns to done, "the plans say done". The commit "holds the plans". The stamp "records the commit". The check "finds no drift". The prose covers how a marker is carried up the tree. It also covers the runbook of the project, which the agent updates when the work changed what a fresh clone needs.
+**The point:** the order is fixed, because each step needs the one before it. The stops markers, commit, stamp and check stand on one line. The first starts as `ledger/` in progress, and its marker turns to done. Each of the others is an empty dashed circle until the agent reaches it, so the whole order shows from the start. Each stop has a note. The notes read "the plans say done", "holds the plans", "records the commit" and "finds no drift", in the order of the stops. The prose covers how a marker is carried up the tree. It also covers the runbook of the project, which the agent updates when the work changed what a fresh clone needs.
 
 **New:** the end of a session, the stamp last.
 
