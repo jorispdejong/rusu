@@ -16,7 +16,7 @@ Everything the agent does shows in the chat, as an entry that comes up at its st
 - **A command the agent runs, or a prompt it reads,** is a line of work too. Its name stands in a coral pill, after a verb such as "Running" or "Reading".
 - **A choice the agent offers** is a coral bubble with a title, a question and an open circle per option. When the user picks, the user stands beside the bubble. The picked options get a check and the rest fade.
 
-The chat scrolls as entries come, so the newest stays in view. The entries of the earlier figures stand above the new ones, already sent and checked. The chat fades out at its top edge.
+The chat scrolls as entries come, so the newest stays in view. In a figure that continues the conversation, the entries of the earlier figures stand above the new ones, already sent and checked. Such a figure opens on the last of those earlier entries. The chat fades out at its top edge.
 
 The agent of a figure can stand beside any entry, so it walks from the chat to what it touches and back.
 

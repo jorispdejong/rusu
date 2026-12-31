@@ -6,7 +6,7 @@ Rusu requires modular code, and the intention behind that code. A codebase that 
 
 ## Approach
 
-The page is prose alone. It says that adding Rusu to an existing project is a highly manual process today, and why. This is one of the hardest parts of the whole Rusu ecosystem, so the page says it is skipped for now. It then leads the reader to New project, held by [new-project.md](new-project.md).
+The page is prose alone. It says that adding Rusu to an existing project is a highly manual process today, and why. It also says that this is skipped for now, because it is one of the hardest parts of the whole Rusu ecosystem. The page then leads the reader to New project, held by [new-project.md](new-project.md).
 
 ## Steps
 
