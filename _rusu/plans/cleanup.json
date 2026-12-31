@@ -488,8 +488,8 @@
   },
   "docs/site": {
     "verdict": "cleaned",
-    "at": "6b785e6ec32812b9394fff24c6c063ae8b48db2e8f94533ff79edb2a3b09425e",
-    "date": "2026-12-28",
+    "at": "92bc3f656aa9e2ca90b0aef3715f324745023148db37c39c8c0f797fbd0755ca",
+    "date": "2026-12-31",
     "files": [
       "_rusu/plans/docs/site/MEMORY.md",
       "_rusu/plans/docs/site/README.md",
