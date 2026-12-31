@@ -17,8 +17,11 @@ The site shares the brand, the logo, the theme switch and the toolchain with the
 # Plans
 
 - [x] [first-page.md](first-page.md) -> the page at `/` that sends an agent and a human each to their part
+- [x] [opening-mark.md](opening-mark.md) -> the mark on the first page that agents take apart
 - [x] [content-tree.md](content-tree.md) -> the tree of pages built from the Markdown files, with their order, addresses, parents and neighbours
-- [x] [page.md](page.md) -> one page, from its Markdown to the article, its outline and its neighbours
+- [x] [page.md](page.md) -> one page, with its header, its neighbours and the routes that serve it
+- [x] [body.md](body.md) -> the Markdown of a page as the body of its article, with the ids of its headings, its links, its code and its tables
+- [x] [outline.md](outline.md) -> the list of the headings beside the article, which marks the section being read
 - [x] [shell/](shell/README.md) -> what surrounds every page, with the app, the header, the ways through the pages, the fade between them, and what a crawler reads
 - [x] [visual-page.md](visual-page.md) -> the page that renders a Markdown file with its figures, each bound to a heading
 - [x] [figure-kit/](figure-kit/README.md) -> the stage and player of a figure, the step rail, and the shared drawings of an agent that travels, a file, the `_rusu/` folder, a plan tree and the other things every figure shows
@@ -31,4 +34,3 @@ No step of the site is open.
 
 - How a reader searches the pages is undecided. The search is researched and designed before it is built.
 - The look of the pages for agents is undecided beyond the brand, as [docs-ui.md](../../../conventions/docs-ui.md) holds.
-- Whether [page.md](page.md) and [first-page.md](first-page.md) are split into smaller plans awaits the answer to q-7d0f.

@@ -15,21 +15,7 @@ A small line under the question says "Or are you dancer?". The question and the 
 
 The page leads to these two parts alone, because Ideas stays in the background, as [ideas/](../ideas/README.md) holds. What stands around the page is held by [app.md](shell/app.md).
 
-Each panel shows what its part is made of. The panel for an agent shows the opening of the page "Install the command" as plain Markdown. The text fades out towards the bottom. It is a copy, so a change to the opening of the page is made in the panel too. The panel for a human shows a mark that agents take apart, on a soft gradient of the brand. The panels stand side by side from the width `md` and are stacked below it. The question and the panels rise into place as the page loads. A panel lifts under the pointer.
-
-### The mark in the panel for a human
-
-The hero of the website shows agents that build a mark up. The docs show how Rusu works inside, so here the agents take a mark apart. This mark shares only its coral agents and its drawing with the hero. The shared drawing is held by [moving-mark.md](../../workspace/moving-mark.md).
-
-A round starts with a whole, filled mark. One agent flies to each lobe and pulls it out. As a lobe comes out, it opens from a solid shape into fine contour lines. Faint rings show the place it came from. When every lobe is out, the parts rearrange into the next form. Agents then push the lobes back one by one, and each lobe turns solid again. The next round starts with the mark this one ends on. A round takes about sixteen seconds.
-
-The forms have three, four, five and six slim lobes in turn, and after six comes three again. Their tones run from deep teal to mint, while those of the hero run through blue. The mark turns slowly counterclockwise and has no shadow. The agents pass behind the text of the panel. A reader who asked for reduced motion sees the mark with three lobes, taken apart and still.
-
-The timing of a round is worked out apart from its drawing, so it is tested without a canvas. These properties hold.
-
-- One round runs into the next without a jump.
-- Each agent moves with its lobe.
-- The parts rearrange only while every lobe is out.
+Each panel shows what its part is made of. The panel for an agent shows the opening of the page "Install the command" as plain Markdown. The text fades out towards the bottom. It is a copy, so a change to the opening of the page is made in the panel too. The panel for a human shows a mark that agents take apart, on a soft gradient of the brand. The mark is held by [opening-mark.md](opening-mark.md). The panels stand side by side from the width `md` and are stacked below it. The question and the panels rise into place as the page loads. A panel lifts under the pointer.
 
 ### What an agent reads
 

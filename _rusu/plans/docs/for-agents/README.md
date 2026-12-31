@@ -12,7 +12,7 @@ The part covers what an agent needs before a project holds `_rusu/`. It stops wh
 
 A page for agents is a Markdown file and nothing else, under `apps/docs/content/01-for-agents/`. It is text an agent can act on. A person may read it too, on a rendered page. The look of that page and the shell around it are held by [site/](../site/README.md), because the other parts share them.
 
-The part has a top page that tells an agent which state its project is in. Each thing the agent then does has its own page. A page is complete for the agent that opens it. It is written by [HOW_TO_WRITE_INSTRUCTIONS.md](../../../docs/HOW_TO_WRITE_INSTRUCTIONS.md). Links between the pages lead to their Markdown addresses, so any tool that follows one gets Markdown. What such a link does on a rendered page is held by [page.md](../site/page.md).
+The part has a top page that tells an agent which state its project is in. Each thing the agent then does has its own page. A page is complete for the agent that opens it. It is written by [HOW_TO_WRITE_INSTRUCTIONS.md](../../../docs/HOW_TO_WRITE_INSTRUCTIONS.md). Links between the pages lead to their Markdown addresses, so any tool that follows one gets Markdown. What such a link does on a rendered page is held by [body.md](../site/body.md).
 
 An agent that asks for any page of the docs gets its Markdown, as [markdown.md](markdown.md) holds. A person can take the Markdown of a page for agents from the page itself, as [copy-page.md](copy-page.md) holds.
 
@@ -31,4 +31,4 @@ Nothing is next.
 
 # Open threads
 
-- Whether [not-found.md](../../workspace/not-found.md) or the code is right about the caching of the answer to a missing page is asked in `q-9d46`.
+No open threads yet.
