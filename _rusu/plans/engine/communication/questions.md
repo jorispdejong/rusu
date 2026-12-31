@@ -27,7 +27,7 @@ A question has these parts.
 
 No part of a question or its answer holds a control character other than a line feed. The `header` holds no line break at all. A line break is a line feed, a carriage return, a vertical tab, a form feed, a next line, a line separator or a paragraph separator. So a problem or a description can run over several lines, and a list shows each header on one line.
 
-A question has no status and no date. It is open while it has no answer, and it is gone once it is resolved.
+A question has no status. It is open while it has no answer, and it is gone once it is resolved.
 
 ### The stores
 
