@@ -1,4 +1,13 @@
 {
+  "body.md": {
+    "apps/docs/src/page/headings.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/page/link-kind.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/page/markdown.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/page/parse-markdown.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/page/prose.css": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/tests/page/headings.test.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/tests/page/link-kind.test.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70"
+  },
   "content-tree.md": {
     "apps/docs/src/content-tree/build-tree.ts": "be53a094e10ebf74c227836bb80111039becf6f5b3cad1d0799afe7f78fcbad7",
     "apps/docs/src/content-tree/parts.ts": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
@@ -12,29 +21,29 @@
     "apps/docs/src/app/page.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
     "apps/docs/src/first-page/answer.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
     "apps/docs/src/first-page/first-page.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/first-page/markdown-excerpt.css": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/first-page/opening-forms.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/first-page/opening-mark.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/first-page/opening-scene.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/first-page/opening-timeline.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/tests/first-page/opening-timeline.test.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad"
+    "apps/docs/src/first-page/markdown-excerpt.css": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad"
+  },
+  "opening-mark.md": {
+    "apps/docs/src/first-page/opening-forms.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/first-page/opening-mark.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/first-page/opening-scene.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/first-page/opening-timeline.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/tests/first-page/opening-timeline.test.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70"
+  },
+  "outline.md": {
+    "apps/docs/src/page/active-heading.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/page/headings.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/page/parse-markdown.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/page/table-of-contents.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/page/use-active-heading.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/tests/page/active-heading.test.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/tests/page/headings.test.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70"
   },
   "page.md": {
     "apps/docs/src/app/(parts)/[...path]/page.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/active-heading.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
     "apps/docs/src/page/article-header.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
     "apps/docs/src/page/doc-page.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/headings.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/link-kind.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/markdown.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/page-neighbours.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/parse-markdown.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/prose.css": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/table-of-contents.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/page/use-active-heading.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/tests/page/active-heading.test.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/tests/page/headings.test.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/tests/page/link-kind.test.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad"
+    "apps/docs/src/page/page-neighbours.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad"
   },
   "visual-page.md": {
     "apps/docs/src/visual/bind-figures.ts": "985b871fbe4807fe7ee3173346457b3fc5383b3a97282b8c5d09043338c8bd26",

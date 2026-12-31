@@ -1,10 +1,9 @@
 {
   "agent-chat.md": {
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/agent-chat.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/bubbles.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/chat-entry.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/chat-layout.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/options-bubble.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/agent-chat.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/bubbles.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/chat-entry.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/chat-layout.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/scrolled.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/work-lines.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed"
   },
@@ -13,51 +12,26 @@
   },
   "new-project.md": {
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/carried.tsx": "7aafb4334fd5389d53d9ed98d55a043dc46da7c54b75ef30ed6a5bb4b0d52f18",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/conflict.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/conflict.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/everything-is-placed-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/everything-is-placed.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/everything-is-placed.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/figures.ts": "3301f416082911bc0fd65d6e4afef1ce6f1a9c34a0e5e0c63284e68ecdeafb5a",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/first-message.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/one-message-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/one-message.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/one-message.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/placed-files.tsx": "3301f416082911bc0fd65d6e4afef1ce6f1a9c34a0e5e0c63284e68ecdeafb5a",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/placing-chat.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/project-files.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/ready-to-work-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/ready-to-work.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/ready-to-work.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/setup-chat.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/setup-notes.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/setup-notes.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/the-setup.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
   },
   "overview.md": {
-    "apps/docs/src/visual/pages/for-humans/add-to-project/every-file.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/every-file.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/add-to-project/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
     "apps/docs/src/visual/pages/for-humans/add-to-project/what-rusu-adds-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/what-rusu-adds.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
-  },
-  "source-and-project.md": {
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/changing-note.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/command.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/engine-copy.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/engine-record.tsx": "752166f0645971393068c839eec3ceb047ab3e87d76ffeea5885be3ae7f6772b",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/engine.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/history.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/note.tsx": "0c1ca7f625efef758fb4b2302fb1d04b5b1dc7f3efef62ecaf8095a69072b185",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/source.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/version-note.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/version.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/workspace.ts": "752166f0645971393068c839eec3ceb047ab3e87d76ffeea5885be3ae7f6772b"
-  },
-  "upgrade.md": {
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/a-newer-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/a-newer-version.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/an-edited-engine.tsx": "752166f0645971393068c839eec3ceb047ab3e87d76ffeea5885be3ae7f6772b",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/an-edited-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/an-edited-story.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/in-the-workspace-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/in-the-workspace-story.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/in-the-workspace.tsx": "752166f0645971393068c839eec3ceb047ab3e87d76ffeea5885be3ae7f6772b",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/picture-layout.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed"
   }
 }

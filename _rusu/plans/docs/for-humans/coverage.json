@@ -9,19 +9,22 @@
     "apps/docs/src/visual/pages/for-humans/a-session/the-work.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
   },
   "example.md": {
-    "apps/docs/src/visual/pages/for-humans/added.tsx": "31623c908dbb0fd34c600a8aa29acb1ebe6f2cfdbbf3448f2ac4325ac293f08f",
+    "apps/docs/src/visual/pages/for-humans/added.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/block.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/chat-bubble-layout.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/visual/pages/for-humans/chat-bubble.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/convention-lines.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/example.tsx": "a911dbe9b66edd397b09a1f2cbf58d052b6de51689aaa44fd1a145af01021cd5",
-    "apps/docs/src/visual/pages/for-humans/kept-mark.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/kept-mark.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/owner-outline.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/parts.ts": "a911dbe9b66edd397b09a1f2cbf58d052b6de51689aaa44fd1a145af01021cd5",
-    "apps/docs/src/visual/pages/for-humans/plans-beside.tsx": "a911dbe9b66edd397b09a1f2cbf58d052b6de51689aaa44fd1a145af01021cd5",
+    "apps/docs/src/visual/pages/for-humans/parts.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/popped-note.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/scope-note.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/stale-ring.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/user-outline.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/work-box.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/work-group.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
+    "apps/docs/src/visual/pages/for-humans/work-group.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/tests/visual/pages/for-humans/chat-bubble-layout.test.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70"
   },
   "in-depth.md": {
     "apps/docs/src/visual/pages/for-humans/in-depth/add-to-project-pictures.tsx": "bee2d586054d210e1f2b36ff8b912a36249f66d49606e21a1475d6ca560a8ce0",
@@ -50,18 +53,18 @@
     "apps/docs/src/visual/pages/for-humans/library/figures.ts": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
     "apps/docs/src/visual/pages/for-humans/library/library-picture.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/library/outside-every-project.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/library/owned-by-the-project.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/library/owned-by-the-project.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/library/owned-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/library/owned-story.ts": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
     "apps/docs/src/visual/pages/for-humans/library/scene.ts": "d5b1cdff1d0a19818f532185e162c4f21a970dbde49493760a82fbc73cb5e7e7",
-    "apps/docs/src/visual/pages/for-humans/library/taking-a-template.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
+    "apps/docs/src/visual/pages/for-humans/library/taking-a-template.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70"
   },
   "overview.md": {
     "apps/docs/src/visual/pages/for-humans/empty-work.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/figures.ts": "cdcf7601d67593355c3b2279f20737d729bda99dab712d8f541a438d50224360",
-    "apps/docs/src/visual/pages/for-humans/project-grows-agents.tsx": "31623c908dbb0fd34c600a8aa29acb1ebe6f2cfdbbf3448f2ac4325ac293f08f",
-    "apps/docs/src/visual/pages/for-humans/project-grows-folder.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/project-grows-item.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/project-grows-agents.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/visual/pages/for-humans/project-grows-folder.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/visual/pages/for-humans/project-grows-item.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/visual/pages/for-humans/project-grows-outside.tsx": "a911dbe9b66edd397b09a1f2cbf58d052b6de51689aaa44fd1a145af01021cd5",
     "apps/docs/src/visual/pages/for-humans/project-grows-scene.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/project-grows-story.ts": "31623c908dbb0fd34c600a8aa29acb1ebe6f2cfdbbf3448f2ac4325ac293f08f",

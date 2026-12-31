@@ -4,50 +4,26 @@
     "apps/docs/src/figure/acts/diff-lines.tsx": "8b67a145b77c54c18ebedfb3e572db8fdcaf55679b24fa2f9b78b96ff9de6231",
     "apps/docs/src/figure/acts/flip.tsx": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
     "apps/docs/src/figure/acts/pop-in.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/figure/acts/rewrite.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/figure/acts/rewrite.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/figure/acts/travel.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/figure/acts/typed-line.tsx": "8b67a145b77c54c18ebedfb3e572db8fdcaf55679b24fa2f9b78b96ff9de6231"
   },
   "agent.md": {
     "apps/docs/src/figure/agent/actor-paint.ts": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
     "apps/docs/src/figure/agent/actor-walk.ts": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
-    "apps/docs/src/figure/agent/actor.tsx": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
+    "apps/docs/src/figure/agent/actor.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/figure/agent/agent-body.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/agent/arrival-count.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/agent/arrivals.tsx": "8b67a145b77c54c18ebedfb3e572db8fdcaf55679b24fa2f9b78b96ff9de6231",
     "apps/docs/src/figure/agent/name-tag.ts": "8b67a145b77c54c18ebedfb3e572db8fdcaf55679b24fa2f9b78b96ff9de6231",
-    "apps/docs/src/figure/agent/route-walk.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/figure/agent/route-walk.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/figure/agent/route.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/agent/still.css": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
+    "apps/docs/src/figure/agent/way-paths.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/tests/figure/agent/arrival-count.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/tests/figure/agent/name-tag.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
-    "apps/docs/tests/figure/agent/route-walk.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/tests/figure/agent/route-walk.test.ts": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/tests/figure/agent/route.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
-  },
-  "drawings.md": {
-    "apps/docs/src/figure/drawings/call.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/choice.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/command-chip.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/drawings.css": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/effects.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/file-card.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/flow.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/folder-card.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/folder-row.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/history.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/holds-check.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/layer.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/place.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/plan-tree.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/pool.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/sheet-layout.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/sheet-line.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/sheet.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/span.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/timeline.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/user.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/src/figure/drawings/wall.tsx": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad",
-    "apps/docs/tests/figure/drawings/sheet-layout.test.ts": "bcb9ebca0fb5ebb789df8d5adbb88b9bf11d1389fabea231e0f65d67a1b754ad"
   },
   "frame.md": {
     "apps/docs/src/figure/frame/canvas-bounds.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
@@ -71,7 +47,7 @@
     "apps/docs/src/figure/look/text-width.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "player.md": {
-    "apps/docs/src/figure/player/figure-player.tsx": "b6a9a9684b1c821ec9ebd1ffec450566be797ab8a7b41ee7c8de2a39f85c90d6",
+    "apps/docs/src/figure/player/figure-player.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/figure/player/hydration.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/part.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/player-context.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
@@ -87,10 +63,10 @@
     "apps/docs/tests/figure/player/view-share.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "story.md": {
-    "apps/docs/src/figure/together/figure-story.tsx": "b6a9a9684b1c821ec9ebd1ffec450566be797ab8a7b41ee7c8de2a39f85c90d6",
+    "apps/docs/src/figure/together/figure-story.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
     "apps/docs/src/figure/together/story-store.ts": "d47eaaaff0dc095f86862fc568c4b49d3d6b2b847674e9c9f71d5dd0722dbe45"
   },
   "turns.md": {
-    "apps/docs/src/figure/together/figure-turns.tsx": "d47eaaaff0dc095f86862fc568c4b49d3d6b2b847674e9c9f71d5dd0722dbe45"
+    "apps/docs/src/figure/together/figure-turns.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70"
   }
 }
