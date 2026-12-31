@@ -2,17 +2,19 @@
 
 ## What & why
 
-A person who starts with Rusu works solely through agents. They want to hand their agent one address and have it do the rest. The agent has no `_rusu/` folder yet, so it has nothing to read. This plan holds the part of the docs that speaks to that agent. What explains Rusu to a person is held by [for-humans/](../for-humans/README.md).
+A person who starts with Rusu works solely through agents. They want to hand their agent one address and have it do the rest. The agent has no `_rusu/` folder yet, so it has nothing to read. A page rendered for a person is also costly for it to read. This plan holds the part of the docs that speaks to that agent. What explains Rusu to a person is held by [for-humans/](../for-humans/README.md).
 
 ## Approach
 
-The person gives their agent one prompt, and the agent does everything else, from the installation to the setup of the project. The text of the prompt is held by [utils.md](../../workspace/utils.md). Where the website shows it is held by the [MEMORY.md](../../website/MEMORY.md) of the website. The prompt sends the agent to the top page of this part. An agent that is sent to `docs.rusu.app` alone gets there through the [first page](../site/first-page.md).
+The person gives their agent one prompt. The agent does everything else, from the installation to the setup of the project. The text of the prompt is held by [utils.md](../../workspace/utils.md). Where the website shows it is held by [prompt.md](../../website/prompt.md). The prompt sends the agent to the top page of this part. An agent that is sent to `docs.rusu.app` alone gets there through the [first page](../site/first-page.md).
 
-The part covers what an agent needs before a project holds `_rusu/`, and stops where `rusu init` takes over. From there the command prints each next step, and the manuals in the project say how to work in it. A page never repeats what the command prints or a manual holds, because the copy goes stale. The explanation of how Rusu works is the prose of [for-humans/](../for-humans/README.md), and this part links to it.
+The part covers what an agent needs before a project holds `_rusu/`. It stops where `rusu init` takes over. From there the command prints each next step, and the manuals in the project say how to work in it. A page never repeats what the command prints or a manual holds, because the copy goes stale. The explanation of how Rusu works is the prose of [for-humans/](../for-humans/README.md), and this part links to it.
 
 A page for agents is a Markdown file and nothing else, under `apps/docs/content/01-for-agents/`. It is text an agent can act on. A person may read it too, on a rendered page. The look of that page and the shell around it are held by [site/](../site/README.md), because the other parts share them.
 
-The part has a top page that tells an agent which state its project is in. Each thing the agent then does has its own page. A page is complete for the agent that opens it, and is written by [HOW_TO_WRITE_INSTRUCTIONS.md](../../../docs/HOW_TO_WRITE_INSTRUCTIONS.md). Links between the pages lead to their Markdown addresses, so any tool that follows one gets Markdown. What such a link does on a rendered page is held by [page.md](../site/page.md).
+The part has a top page that tells an agent which state its project is in. Each thing the agent then does has its own page. A page is complete for the agent that opens it. It is written by [HOW_TO_WRITE_INSTRUCTIONS.md](../../../docs/HOW_TO_WRITE_INSTRUCTIONS.md). Links between the pages lead to their Markdown addresses, so any tool that follows one gets Markdown. What such a link does on a rendered page is held by [page.md](../site/page.md).
+
+An agent that asks for any page of the docs gets its Markdown, as [markdown.md](markdown.md) holds. A person can take the Markdown of a page for agents from the page itself, as [copy-page.md](copy-page.md) holds.
 
 # Plans
 
@@ -25,8 +27,8 @@ The part has a top page that tells an agent which state its project is in. Each 
 
 # Cursor
 
-No step of the pages for agents is open.
+Nothing is next.
 
 # Open threads
 
-No open threads yet.
+- Whether [not-found.md](../../workspace/not-found.md) or the code is right about the caching of the answer to a missing page is asked in `q-9d46`.

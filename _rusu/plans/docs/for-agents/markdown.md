@@ -13,9 +13,9 @@ An agent rarely knows that the `.md` address exists. So the plain address of a p
 - The request says it accepts `text/markdown`. Only a tool that prefers Markdown asks for it, and a browser does not.
 - The request comes from `curl` or `wget`. An agent runs these in a shell, and they do not say which form they want.
 
-Every other request gets the rendered page. A search engine and a preview of a shared link therefore read the page a person sees. An address with a file extension, such as `/sitemap.xml`, gives every request the same answer. The rewrites that lead to the route are held by [app.md](../site/shell/app.md).
+Every other request gets the rendered page. A search engine and a preview of a shared link therefore read the page a person sees. The rewrites that lead to the route, and the addresses they leave out, are held by [app.md](../site/shell/app.md).
 
-One plain address thus has two answers, and a cache must not hand the Markdown to a person. Every answer asks a cache to check with the site before each use, as [utils.md](../../workspace/utils.md) holds.
+One plain address thus has two answers, so a cache could hand the Markdown to a person. Both answers therefore ask a cache to check with the site before each use, as [utils.md](../../workspace/utils.md) holds.
 
 The control on a page that offers this Markdown to a person is held by [copy-page.md](copy-page.md).
 
