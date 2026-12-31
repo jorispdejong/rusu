@@ -6,20 +6,22 @@ The page The project instructions shows that `PROJECT.md` says when to read each
 
 ## Approach
 
-The page has three figures, each under a heading of its own. The figures live in `src/visual/pages/for-humans/what-a-project-holds/project-instructions/conventions/`.
-
-The figures show what the engine's plan of conventions and `CREATE_NEW_CONVENTIONS.md` state. They use the example of the first page, with the conventions `testing.md` and `issues.md` and the tool linear.app. A template they draw is one that [library/](../../../../library/README.md) holds.
+The figures show what the engine's plan of conventions and `CREATE_NEW_CONVENTIONS.md` state. They use the example of the first page, with the conventions `testing.md` and `issues.md` and the tool linear.app. Every template they draw is held by [library/](../../../../library/README.md).
 
 ### One kind of work
 
 The figure shows what a convention is, what it holds and who it is for.
 
-- **The lines.** `PROJECT.md` stands as a sheet with its section Conventions. The section holds two link lines, "when testing a flow, read testing.md" and "when tracking work, read issues.md".
+- **The lines.** `PROJECT.md` stands as a sheet with its section Conventions. The section holds two link lines, the lines of `testing.md` and `issues.md` that [example.md](../../example.md) holds.
 - **One file per kind of work.** An outline named conventions pops in with `testing.md`, a sheet with the rules "a flow gets an end-to-end test" and "tests run on a fresh database". A flow runs to it from its line.
-- **A tool outside the project.** `issues.md` follows with "work is tracked in linear.app" and "an issue links its plan". A dashed place named outside holds fly.io as a dashed file. A flow runs to it from the first rule.
+- **A tool outside the project.** `issues.md` follows with "work is tracked in linear.app" and "an issue links its plan". A dashed place named outside holds linear.app as a dashed file. A flow runs to it from the first rule.
 - **Its reader.** Agent `a7f2` stands by a coral note of the work it is about to do, "test the sign-in flow". The line of `testing.md` is ringed in coral, because its moment has come. The agent reads `testing.md`, and `issues.md` stays closed.
 
-At rest agent after agent arrives with the same note and reads `testing.md`. In the wide composition `PROJECT.md` and the note stand left. The outline stands right of them, with the two sheets one above the other. The outside stands right of `issues.md`. In the tall composition the note, `PROJECT.md`, the outline and the outside stack in that order. One short flow joins `PROJECT.md` to the outline, and another joins `issues.md` to linear.app.
+At rest agent after agent arrives with the same note and reads `testing.md`.
+
+In the wide composition `PROJECT.md` and the note stand left. The outline stands right of them, with the two sheets one above the other. The outside stands right of `issues.md`.
+
+In the tall composition the note, `PROJECT.md`, the outline and the outside stack in that order. One short flow joins `PROJECT.md` to the outline, and another joins `issues.md` to linear.app.
 
 ### None until it is needed
 
@@ -27,26 +29,32 @@ The figure shows how a project comes to have a convention, as the engine's plan 
 
 - **A new project.** `PROJECT.md` stands with its section Conventions reading "none yet", and the outline of conventions is empty.
 - **A template fits.** Agent `a7f2` is about to write the first test. The section flashes, because no line names testing. The agent looks in the library, a dashed place outside the project with the templates playwright, supabase and typescript-react, each a dashed row. The template playwright gets a check. The agent asks the user, who answers yes on the pill of the kit. The agent writes `testing.md` into the outline, along a dashed flow from the library. The words "none yet" turn into the line of `testing.md`.
-- **No template fits.** Agent `3c9e` is about to release to fly.io, a tool the library does not cover. The note turns to that work, and the section flashes again. The agent looks in the library, where a note reads "none for fly.io". It asks the user whether to research one, and the user answers yes. The agent reads the docs of fly.io in a dashed place named online. It writes `release.md` and its line, along a dashed flow from the docs.
+- **No template fits.** Agent `3c9e` is about to release to fly.io, a tool the library does not cover. The note turns to that work, and the section flashes again. The agent looks in the library, where a note reads "none for fly.io". It asks the user whether to research one, and the user answers yes. The agent reads the docs of fly.io in a dashed place named online. It writes `release.md` and its line along a dashed flow from the docs.
 
 The prose of the page says that a convention can add a step to the runbook of the project, as the engine's plan of conventions holds. It links to the runbook on the page of [overview.md](overview.md). The figure draws only how a convention enters. It leaves the runbook out, because only some conventions add a step to it.
 
-At rest both agents stay by what they wrote. How an agent searches the library with its commands is drawn by [library.md](../../library.md). A no, and the removal of a convention, are drawn by Owned by the project. The project names its file `testing.md` after the kind of work, and not after the template.
+At rest both agents stay by what they wrote. How an agent searches the library with its commands is drawn by [library.md](../../library.md). The figure Owned by the project draws a no and the removal of a convention. The project names its file `testing.md` after the kind of work, and not after the template.
 
-In the wide composition the note and `PROJECT.md` stand left. The library and the online place stand along the top, with the user between them. The outline runs along the bottom under both. So each flow runs straight down. In the tall composition the note and `PROJECT.md` stand on top. The library stands at the left, and the user and the online place at the right. The outline stands below them. There the library shows two of its templates, and the online place holds fly.io as a dashed file. So every name stays at a readable text size on a phone.
+In the wide composition the note and `PROJECT.md` stand left. The library and the online place stand along the top, with the user between them. The outline runs along the bottom under both. So each flow runs straight down.
+
+In the tall composition the note and `PROJECT.md` stand on top. The library stands at the left, and the user and the online place at the right. The outline stands below them. There the library shows two of its templates, and the online place holds fly.io as a dashed file. So every name stays at a readable text size on a phone.
 
 ### Owned by the project
 
 The figure shows that a convention a project took is the project's own text, and how one leaves the project.
 
-- **Where it came from.** The project holds `testing.md` and `issues.md`, each with its line in `PROJECT.md`. A dashed flow runs to `testing.md` from the template `playwright.md`, a dashed sheet in the library, which is a dashed place outside the project.
+- **Where it came from.** The project holds `testing.md` and `issues.md`, each with its line in `PROJECT.md`. The library is a dashed place outside the project, with the template `playwright.md` as a dashed sheet. A dashed flow runs from the template to `testing.md`.
 - **The project owns the text.** Agent `e41b` rewrites a rule of the project's `testing.md`, from "tests run on a fresh database" to "tests run on a seeded database". The template keeps its text. The rules illustrate the kind a template holds and do not quote it.
 - **A later template reaches no project.** The template changes to "tests run in a fresh container", and the project's `testing.md` stays as it is.
 - **The work leaves.** The project stops tracking work in linear.app. In the outside, linear.app is struck.
 - **A no.** `e41b` asks the user whether to remove `issues.md`. The pill of the kit shows no, and nothing changes.
-- **A yes.** In a later session agent `9b05` asks again, and the pill shows yes. `issues.md` and its line in `PROJECT.md` are struck and faded.
+- **A yes.** In a later session agent `9b05` asks again, and the pill shows yes. The line of `issues.md` in `PROJECT.md` and the rule in `issues.md` are struck. The whole sheet of `issues.md` fades with its flows.
 
-At rest both agents stay by the user, and the pill shows yes. In the wide composition `PROJECT.md` stands top left, with the library under it. The outline of conventions stands in the middle, with `testing.md` above `issues.md`. The outside stands right of `issues.md`, and the user stands under it. A flow runs to each convention from its line. In the tall composition `PROJECT.md`, the library, the outline, the outside and the user stack in that order. There no flow runs from `PROJECT.md`, because the library stands between it and the outline.
+At rest both agents stay by the user, and the pill shows yes.
+
+In the wide composition `PROJECT.md` stands top left, with the library under it. The outline of conventions stands in the middle, with `testing.md` above `issues.md`. The outside stands right of `issues.md`, and the user stands under it. A flow runs to each convention from its line.
+
+In the tall composition `PROJECT.md`, the library, the outline, the outside and the user stack in that order. There no flow runs from `PROJECT.md`, because the library stands between it and the outline.
 
 ## Steps
 
