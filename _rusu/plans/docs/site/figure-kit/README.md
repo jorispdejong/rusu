@@ -6,9 +6,9 @@ The figures of the docs show the same things again and again, such as an agent, 
 
 ## Approach
 
-The kit lives in `src/figure/` in `apps/docs`, and every figure is built from it. Each child plan has a folder of its own there, except that [turns.md](turns.md) and [story.md](story.md) share `together/`. Each drawing is inline SVG with live text. It is coloured only with the brand tokens, so it follows the theme switch.
+The kit lives in `src/figure/` in `apps/docs`, and every figure is built from it. Each child plan has a folder of its own there, except that [turns.md](turns.md) and [story.md](story.md) share `together/`. Each drawing is inline SVG with live text, rendered on the server. It is coloured only with the brand tokens, so it follows the theme switch.
 
-A part that a single page draws stays in the folder of that page. A part that two pages need is added to the kit as a new part. A change to an existing part redraws every figure that uses it. So a part is changed only when the change is meant for all of them.
+The kit holds only parts that belong to no single page and to no example. A part that a single page draws stays in the folder of that page. [for-humans/](../../for-humans/README.md) holds where its pages keep the parts they share. A change to an existing part redraws every figure that uses it. So a part is changed only when the change is meant for all of them.
 
 # Plans
 

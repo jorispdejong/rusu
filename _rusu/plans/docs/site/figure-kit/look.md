@@ -17,7 +17,7 @@ Text in a figure is of one of these kinds.
 - **A label or a line of code** is in JetBrains Mono at its regular weight. Its kind is `mono`.
 - **A label of a band** is in small, widely spaced capitals.
 
-The name of a file, a folder or a command is set as it is typed and keeps its own case. Text is set at 13.5 units or more. So it stays at 12 pixels or more on a screen at least 390 pixels wide. The one exception is the name tag of an actor, at 12 units.
+The name of a file, a folder or a command is set as it is typed and keeps its own case. Text is set at 13.5 units or more. So it keeps the smallest size that [docs-ui.md](../../../../conventions/docs-ui.md) sets for a phone. The one exception is the name tag of an actor, which [agent.md](agent.md) holds.
 
 The width of a text is worked out from its characters and its size. In JetBrains Mono every character has the same width. In Manrope each character has a width of its own, measured at the medium weight. A character without a measured width counts as an average one.
 
@@ -31,7 +31,7 @@ A form has depth. It casts a soft shadow in `night`. Its surfaces carry the grad
 
 ### Moving into place
 
-A drawing takes a delay in milliseconds and then moves into place. It moves in one of these ways, each with the easing `settle`.
+A drawing waits for a delay given in milliseconds, and then moves into place. It moves in one of these ways, each with the easing `settle`.
 
 - **Draw.** A line draws itself along its length over a second.
 - **Appear.** A part rises 8 pixels into place as it fades in.

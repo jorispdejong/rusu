@@ -6,15 +6,15 @@ The figures show the same things again and again, such as the user, a file or a 
 
 ## Approach
 
-A drawing that a flash or a read covers gives the size of its corner. A drawing that others measure gives its box too. A figure takes both from the drawing, so a flash or a read fits the thing it covers.
+A drawing that a flash or a read covers states the radius of its corners. A drawing that others measure also states its box. A figure takes both from the drawing, so a flash or a read fits the thing it covers.
 
 - **A read** is a band of cyan light sweeping down over a thing, once or in a loop.
-- **A write** is a coral flash around a thing, after which a mint check pops in. The flash and the check are also parts of their own, and so is a ping.
+- **A write** is a coral flash around a thing, after which a mint check pops in. The flash, the check and a ping can each be drawn alone too.
 - **A toast** is a mint check with a line in JetBrains Mono. It rises and fades.
 - **The user** is a still disc shaded from blue to ink. It stands in a faint ring of ink, with its label under it.
 - **A choice** is a pill of yes and no, for the answer the user gives. It shows yes unless the figure sets it to no.
 - **A command** is a chip in `night` with a cyan prompt, a command in JetBrains Mono and a blinking coral caret.
-- **A call** is a coral ring with a coral dot that pings, for whatever calls for an agent.
+- **A call** is a coral ring with a coral dot that pings. It marks whatever calls for an agent.
 - **A file** is a card in the surface colour with a soft shadow. It has a spine in a gradient of its owner colour, and its name in JetBrains Mono. A file that holds true carries a mint disc with a check at its right end. A struck file is faded and without shadow, and its name is crossed out in ink. A file outside the project has a dashed border and no spine. A note may stand under it.
 - **A sheet** is a card for a file or a note that shows its lines. It grows to hold them.
     - The head of a file holds its name, over a horizontal line. The head of a note holds only an optional line of capitals. Either head may carry a remark in capitals at its right.
@@ -29,7 +29,7 @@ A drawing that a flash or a read covers gives the size of its corner. A drawing 
     - The state of a plan shows in its capsule. An open plan is in the surface colour. A started plan is half filled with a gradient from mint to cyan, and a done plan is filled with it. A blocked plan has a dashed border and a coral dot.
     - The cursor is a coral ring around its plan, and the ring pings.
     - The capsules appear one after another, and the curves draw after them. Light then travels down the curves.
-- **A flow** is a curve whose owner colour grows stronger toward its end, so its direction shows. It draws itself, and a dot marks its end. A spark of light travels along it again and again. A flow from outside the project is dashed and stands from the start. The kit also holds the shape of a bend, which is the start of a flow, its end and the point it bends toward. A figure sets these points itself.
+- **A flow** is a curve whose owner colour grows stronger toward its end, so its direction shows. It draws itself, and a dot marks its end. A spark of light travels along it again and again. A flow from outside the project is dashed and stands from the start. The kit also holds the shape of a bend. A bend is the start of a flow, its end and the point it bends toward, and a figure sets these points itself.
 - **A track** is a lasting path along which sparks of light travel in laps. A track that only shows a way is dotted. The route of an actor is not drawn as a track, as [docs-ui.md](../../../../conventions/docs-ui.md) holds.
 - **A history** is a rail of commits, along which sparks travel.
     - A commit is a bead with a label and a note. It stands for work, a stamp, a merge or a changed file. A mint ring marks a commit that holds true.
@@ -46,4 +46,4 @@ A drawing that a flash or a read covers gives the size of its corner. A drawing 
 
 ## Open threads
 
-No open threads yet.
+- Whether this plan is split into smaller plans is asked in `q-e453`.

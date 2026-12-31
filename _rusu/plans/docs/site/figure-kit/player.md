@@ -8,7 +8,7 @@ A figure tells a story in steps, and a reader may stop it, step through it or ne
 
 A figure is in one of these phases.
 
-- **Waiting** lasts until the story begins, 1.5 seconds after two fifths of the figure are in view, or until the reader chooses a step or Replay before that. For a tall figure it is enough that the part in view is as high as three fifths of the screen.
+- **Waiting** lasts until the story begins, 1.5 seconds after two fifths of the figure are in view. For a tall figure it is enough that the part in view is as high as three fifths of the screen. Waiting ends sooner when the reader chooses a step or Replay.
 - **Story** plays every step once, and then moves to rest.
 - **Chosen** holds the step the reader chose.
 - **Rest** has no step chosen. The finished state stands and stays in motion.
@@ -20,9 +20,9 @@ The player keeps the step asked for apart from the step on show.
 
 During the story the next step is asked for 2800 milliseconds after a step is shown.
 
-Each story is counted. Replay begins a new story. Choosing a step does so too, when the figure is at rest or its story has not begun. What a new story does to the agents and their arrivals is held by [agent.md](agent.md).
+Each story is counted. Replay begins a new story. So does choosing a step while the figure is at rest or its story has not begun. What a new story does to the agents and their arrivals is held by [agent.md](agent.md).
 
-A figure without steps goes from waiting straight to rest. While a figure is out of view, its story and every animation inside it pause. Back in view, the story resumes at the step it left. With reduced motion a figure has no story and stands at rest. A story that stopped because reduced motion was turned on resumes at the step it left once it is turned off.
+A figure without steps goes from waiting straight to rest. While a figure is out of view, its story and every animation inside it pause. Back in view, the story resumes at the step it left. With reduced motion a figure has no story and stands at rest. Turning reduced motion on stops a story that is playing. Turning it off resumes that story at the step it left.
 
 ### Moving between steps
 
@@ -33,18 +33,18 @@ A figure without steps goes from waiting straight to rest. While a figure is out
 
 ### The entrance
 
-The player marks itself as a reveal, in the way the `Reveal` of [ui.md](../../../workspace/ui.md) does. It marks itself shown once a fifth of it is in view. Until then the variant `waiting` holds each drawing where it starts, and the drawings that act wait. Without a script, with a script that failed to load or with reduced motion, every drawing stands in its finished state from the start. The ways a drawing moves into place are held by [look.md](look.md).
+The player marks itself as a reveal, in the way the `Reveal` of [ui.md](../../../workspace/ui.md) does. It marks itself shown once a fifth of it is in view. For a tall figure it is enough that the part in view is as high as three tenths of the screen. Until then the variant `waiting` holds each drawing where it starts, and the drawings that act wait. Without a script, with a script that failed to load or with reduced motion, every drawing stands in its finished state from the start. The ways a drawing moves into place are held by [look.md](look.md).
 
 ### Building up
 
 A figure builds up from nothing. These means tie a drawing to the steps.
 
 - **A part** wraps a drawing and names the steps the drawing belongs to. Before its first step the part is absent. On its steps it stands in full, and after them it stays, faded a little. A part may name a step from which it is gone, for outcomes that exclude each other. At rest every part stands, except one that names such a step. When a part appears, the drawings inside it play from their start. Without a script every part stands.
-- **A gate** shows a drawing from a step, until a step or at given steps. At the other steps another drawing may stand in its place. At rest and without a script, only a gate that opens at a step and stays open is open.
-- **A dim** fades a drawing and turns it grey from a step, until a step or at given steps. So the rest of the figure stands out. At rest a dim follows the rule of a gate.
+- **A gate** shows a drawing from a step, until a step or at given steps. At the other steps another drawing may stand in its place. Before the story a gate is closed, unless it opens from step zero. At rest and without a script a gate is closed, unless it opens at a step and stays open from there.
+- **A dim** fades a drawing and turns it grey from a step, until a step or at given steps. So the rest of the figure stands out. Before the story nothing is dimmed. At rest a dim follows the rule of a gate.
 - **A drawing hung on steps** plays afresh at each of them. It is absent at every other step and at rest.
 
-At rest a figure repeats its lesson while it is in view. A drawing may play again at a fixed interval, or alternatives may show one at a time in turn. Such alternatives are absent while the figure shows a step.
+At rest a figure repeats its lesson while it is in view. A drawing may play again at a fixed interval, or alternatives may show one at a time in turn. The alternatives are given as a list, with one item for each. They are absent while the figure shows a step.
 
 ## Steps
 
@@ -53,4 +53,4 @@ At rest a figure repeats its lesson while it is in view. A drawing may play agai
 
 ## Open threads
 
-No open threads yet.
+- The code pauses a story only when its figure leaves the view. A story that begins while its figure is already out of view plays on unseen. This happens to the later figures [in turns](turns.md) on a phone, and to a figure that leaves the view in the 1.5 seconds before its story. Whether the story then waits at its first step until the figure is in view is asked in `q-d424`.

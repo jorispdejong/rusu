@@ -15,20 +15,18 @@ A figure consists of these things.
 
 ### The compositions
 
-A composition is a drawing on a canvas. It sets the width and the height of that canvas, and it scales to the width it is given. One function draws both compositions of a figure and takes the layout, so both show the same things.
+A composition is a drawing on a canvas. It sets the width and the height of that canvas, and it scales to the width it is given. One function draws both compositions of a figure and takes the layout, so both show the same things. Each composition gets a drawing element of its own from that function, also when the two canvases are equal.
 
 - **The wide composition** is shown from the width `xl` up. Its canvas is 940 units wide and as tall as its content needs, up to about 540 units.
 - **The tall composition** is shown below `xl`, centred and at most 440 pixels wide. Its canvas is 360 units wide and as tall as its content needs. It is a drawing of its own, as [docs-ui.md](../../../../conventions/docs-ui.md) holds.
 
-A figure in turns has half the width of the main area. So its two compositions share the size of one canvas, 400 units wide.
-
-Below `xl` the stage is capped at the height of the screen below the header. The drawing shrinks to leave room for the narrated line and the rail. It has a floor, which is the size at which text of 13.5 units is 12 pixels. A drawing held at that floor makes the stage taller than the screen, because on a phone readable text wins over fitting the figure in the screen. On a screen narrower than about 390 pixels, the width alone already brings the text under 12 pixels. There the floor follows the width, so it adds no empty space.
+Below `xl` the stage is capped at the height of the screen below the header. The drawing shrinks to leave room for the narrated line and the rail. It has a floor, which is the size at which text of 13.5 units is 12 pixels. A drawing held at that floor makes the stage taller than the screen, as [docs-ui.md](../../../../conventions/docs-ui.md) allows on a phone. On a screen narrower than about 390 pixels, the width alone already brings the text under 12 pixels. There the floor follows the width, so it adds no empty space.
 
 ### The stage
 
-A figure stands on a stage. The stage is a rounded panel tinted by a gradient from mint through cyan to blue, with pools of light breathing inside it. It looks like the card of "What the project holds" on the home page of the website. It shares the left edge of the prose and runs to the right edge of the main area. The drawing, the narrated line and the step rail stand inside it, in that order. A drawing may reach past its canvas, and the stage clips it at its own rounded edge.
+A figure stands on a stage. The stage is a rounded panel tinted by a gradient from mint through cyan to blue, with pools of light breathing inside it. What it resembles is held by [docs-ui.md](../../../../conventions/docs-ui.md), and its place on the page by [visual-page.md](../visual-page.md). The drawing, the narrated line and the step rail stand inside it, in that order. A drawing may reach past its canvas, and the stage clips it at its own rounded edge.
 
-A moving thing, such as an actor, a track or a spark, fades to nothing over the outer 22 units of the canvas on every side. So it is gone before the edge of the stage could cut it. Other paths are drawn inside the canvas.
+An actor, a track and the spark of a flow fade to nothing over the outer 22 units of the canvas on every side. So they are gone before the edge of the stage could cut them. Every other path is drawn inside the canvas, and so is the spark on it.
 
 ### The narrated line
 

@@ -6,9 +6,9 @@ What a figure is about changes. A line is written, a file moves, a fact goes sta
 
 ## Approach
 
-- **A typed line** is typed in key by key. In JetBrains Mono a coral caret leads the text. After the last key the caret blinks a few times and disappears. In Manrope the caret shows only when the figure asks for one.
+- **A typed line** appears key by key. In JetBrains Mono a coral caret leads the text. After the last key the caret blinks a few times and disappears. In Manrope the caret shows only when the figure asks for one.
 - **Diff lines** are rows marked added, removed or unchanged. They slide in one after another. An added row stands on a mint band. A removed row stands on a coral band, and its text is struck once it is in.
-- **A rewrite** strikes the old text, lets it leave upward and types the new text in its place. The strike is as long as the old text. How the width of a text is worked out is held by [look.md](look.md).
+- **A rewrite** strikes the old text, lets it leave upward and types the new text in its place. The strike is as long as the old text. [look.md](look.md) holds how the width of a text is worked out.
 - **A flip** turns one drawing over into another.
 - **A mark** shows a state. A check means it holds true, an exclamation mark means it is stale, and an empty ring means it is open. A mark may flip from one state to another.
 - **A travel** carries a thing from elsewhere along an arc and lands it with a small bounce.

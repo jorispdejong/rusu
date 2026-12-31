@@ -6,11 +6,11 @@ Some ideas take several figures under one heading. When they all play at once th
 
 ## Approach
 
-Several figures may stand under one heading as one idea told in parts. Each is a whole figure with its own stage and story. They stand in a grid, two to a row from `xl` up and one under the other below it. A short name in capitals over each figure names its part of the idea.
+Several figures may stand under one heading as one idea told in parts. Each is a whole figure with its own stage and story. They stand in a grid, two to a row from `xl` up and one under the other below it. A short name in capitals over each figure names its part of the idea. A figure in turns has half the width of the main area from `xl` up. So its two compositions share the size of one canvas, 400 units wide.
 
-- **One figure is in focus at a time.** The figures wait until the grid is in view as far as [player.md](player.md) asks of one figure. The first plays its story 1.5 seconds later. When a figure reaches rest, the next plays its story. The figures out of focus are faded. When the last figure reaches rest, every figure stands at full strength.
+- **One figure is in focus at a time.** The grid waits as a single figure waits before its story, as [player.md](player.md) holds. The first figure then plays its story. When a figure reaches rest, the next plays its story. The figures out of focus are faded. When the last figure reaches rest, every figure stands at full strength.
 - **A click on a figure brings it into focus and plays its story from the start.** The turns then go on from it. Each figure is a button for this, named after its part. Tab reaches it, and Enter or Space plays it again.
-- **A figure in turns has no step rail.** Its steps are few, and its turn takes the place of the rail. Its narrated line is hidden, as [frame.md](frame.md) allows.
+- **A figure in turns has no step rail.** Its steps are few, and its turn takes the place of the rail.
 - **With reduced motion no figure is in focus.** Each stands at rest at full strength, and none is a button.
 
 The story of a figure pauses while the figure is out of view, as [player.md](player.md) holds. So on a phone a turn waits for the reader to scroll to it.
@@ -21,4 +21,4 @@ The story of a figure pauses while the figure is out of view, as [player.md](pla
 
 ## Open threads
 
-No open threads yet.
+- On a phone a turn does not wait for the reader yet, because of the open thread in [player.md](player.md).
