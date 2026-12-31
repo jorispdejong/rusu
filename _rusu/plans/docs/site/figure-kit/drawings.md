@@ -6,7 +6,7 @@ The figures show the same things again and again, such as the user, a file or a 
 
 ## Approach
 
-Each drawing with a border gives the size of its corner. A drawing that others measure gives its box too. A figure takes both from the drawing, so a flash or a read fits the thing it covers.
+A drawing that a flash or a read covers gives the size of its corner. A drawing that others measure gives its box too. A figure takes both from the drawing, so a flash or a read fits the thing it covers.
 
 - **A read** is a band of cyan light sweeping down over a thing, once or in a loop.
 - **A write** is a coral flash around a thing, after which a mint check pops in. The flash and the check are also parts of their own, and so is a ping.
