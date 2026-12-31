@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
+import { USING } from '@/visual/pages/for-humans/routes';
+
 import { InsideRusu } from './map/inside-rusu';
 import { MapAgent, Pointer, Tail } from './map/shapes';
-import { USING } from './routes';
 
 export const USING_PICTURES: Record<string, ReactNode> = {
   [`${USING}/where-to-start`]: (

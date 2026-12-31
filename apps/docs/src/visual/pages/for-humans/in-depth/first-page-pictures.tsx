@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 
 import { Mark } from '@/figure/acts/flip';
+import { ADD_TO_PROJECT, HOLDS, INSTALLATION, MAINTAINING, ROOT, USING } from '@/visual/pages/for-humans/routes';
 
 import { AroundFaintRusu, AroundLitRusu, SOURCE_SPOT } from './map/around-project';
 import { FaintOutside, LitOutside, MapAgent, Pointer, Tail } from './map/shapes';
-import { ADD_TO_PROJECT, HOLDS, INSTALLATION, MAINTAINING, ROOT, USING } from './routes';
 
 const LIBRARY = { x: 227, y: 18, width: 72, height: 44 };
 

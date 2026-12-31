@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
+import { ADD_TO_PROJECT } from '@/visual/pages/for-humans/routes';
+
 import { AroundFaintRusu, AroundLitRusu, SOURCE_SPOT } from './map/around-project';
 import { FaintOutside, LitOutside, Pointer } from './map/shapes';
-import { ADD_TO_PROJECT } from './routes';
 
 const NEWER = { x: 227, y: 56, width: 72, height: 44 };
 

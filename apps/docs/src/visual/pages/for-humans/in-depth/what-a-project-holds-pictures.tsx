@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
+import { HOLDS } from '@/visual/pages/for-humans/routes';
+
 import { InsideEngine } from './map/inside-engine';
 import { InsideRusu, STACK_WITH_CONVENTION } from './map/inside-rusu';
-import { HOLDS } from './routes';
 
 export const HOLDS_PICTURES: Record<string, ReactNode> = {
   [`${HOLDS}/engine`]: <InsideRusu lit={['door', 'engine']} />,

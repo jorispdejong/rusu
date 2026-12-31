@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
 import { Mark } from '@/figure/acts/flip';
+import { MAINTAINING } from '@/visual/pages/for-humans/routes';
 
 import { AroundLitRusu, AroundOpenRusu } from './map/around-project';
 import { MemoryInFolder, PlanAndCode, PlanInFolder } from './map/inside-plan-folder';
 import { InsideRusu, STACK_UNDER_OPEN_FILE } from './map/inside-rusu';
 import { Lines, LitPart, MapAgent, Name, Pointer, Tail } from './map/shapes';
-import { MAINTAINING } from './routes';
 
 const OPEN_FILE = { x: 192, y: 62, width: 88, height: 76 };
 const COMMITS = [100, 124, 148, 172];
