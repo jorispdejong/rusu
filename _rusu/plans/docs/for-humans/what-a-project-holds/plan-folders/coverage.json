@@ -1,16 +1,16 @@
 {
   "a-plan.md": {
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/a-status-travels-up.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/a-status-travels-up.tsx": "ca0a75cf988dab52f21b8ea2e9316462e5ac26f63fa957d888ebd7a8d830f52f",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/figures.ts": "79560d755207b8813e5c57d28322a8143c8b594a89340a401b587bb6744da6a4",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/life-steps.ts": "79560d755207b8813e5c57d28322a8143c8b594a89340a401b587bb6744da6a4",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/life-work.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/marker-legend.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/plan-sections.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/plans-entry.tsx": "79560d755207b8813e5c57d28322a8143c8b594a89340a401b587bb6744da6a4",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/readme-sections.tsx": "79560d755207b8813e5c57d28322a8143c8b594a89340a401b587bb6744da6a4",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/plan-sections.tsx": "ca0a75cf988dab52f21b8ea2e9316462e5ac26f63fa957d888ebd7a8d830f52f",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/plans-entry.tsx": "ca0a75cf988dab52f21b8ea2e9316462e5ac26f63fa957d888ebd7a8d830f52f",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/readme-sections.tsx": "ca0a75cf988dab52f21b8ea2e9316462e5ac26f63fa957d888ebd7a8d830f52f",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/readme-steps.ts": "79560d755207b8813e5c57d28322a8143c8b594a89340a401b587bb6744da6a4",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/scene.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/the-life-of-a-plan.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/scene.tsx": "ca0a75cf988dab52f21b8ea2e9316462e5ac26f63fa957d888ebd7a8d830f52f",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/the-life-of-a-plan.tsx": "ca0a75cf988dab52f21b8ea2e9316462e5ac26f63fa957d888ebd7a8d830f52f",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/the-readme.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/a-plan/what-a-plan-folder-holds.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
   },
@@ -23,7 +23,8 @@
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/need.ts": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/open-plan.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/several-agents-need-structure.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/split-and-code.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/split-and-code-scene.ts": "1e8ef46abac9f301bc17d9bdb6fae6e94476dd140590b81ab13158ebc0c3080b",
+    "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/split-and-code.tsx": "ca0a75cf988dab52f21b8ea2e9316462e5ac26f63fa957d888ebd7a8d830f52f",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/what-plan-folders-are.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/what-a-project-holds/plan-folders/why-plan-folders.tsx": "fd5972d99f4905177bcac7888c5e61f7eb0433eebb9b60c728ba0a19e10d5f67"
   }
