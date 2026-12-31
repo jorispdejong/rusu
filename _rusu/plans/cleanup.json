@@ -110,8 +110,8 @@
   },
   "docs/for-humans/add-to-project": {
     "verdict": "cleaned",
-    "at": "e6ad311ea70ba759b7823c621d30decc0a03e56029169565c11537e3efece79a",
-    "date": "2026-12-28",
+    "at": "fdce5348159aea0d8abfff7acce6bf62b212fcefb2d89129185a985d33166c83",
+    "date": "2026-12-31",
     "files": [
       "_rusu/plans/docs/for-humans/add-to-project/MEMORY.md",
       "_rusu/plans/docs/for-humans/add-to-project/README.md",
@@ -148,7 +148,6 @@
       "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/setup-notes.tsx",
       "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/the-setup.tsx",
       "apps/docs/src/visual/pages/for-humans/add-to-project/new-project/work-lines.tsx",
-      "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/block-corner.ts",
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/changing-note.tsx",
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/command.tsx",
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/engine-copy.tsx",
@@ -157,7 +156,6 @@
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/history.tsx",
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/note.tsx",
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/source.tsx",
-      "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/step-note.tsx",
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/version-note.tsx",
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/version.ts",
       "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/workspace.ts",
