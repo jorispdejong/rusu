@@ -6,7 +6,7 @@ export const LINE_CORNER = 11;
 
 export const SHEET_HEAD = 50;
 
-export const NOTE_HEAD = 30;
+const NOTE_HEAD = 30;
 
 export type SheetLineKind = 'rule' | 'link' | 'name' | 'note' | 'quote' | 'mono';
 
@@ -42,8 +42,10 @@ export const wrapText = (text: string, maxChars: number): string[] =>
 
 type LaidLine = { text: string; kind?: SheetLineKind; change?: { before?: { text: string; kind?: SheetLineKind } } };
 
+export const rowHeight = (kind: SheetLineKind): number => (isBoxed(kind) ? ROW : PLAIN_ROW);
+
 export const boxHeight = (kind: SheetLineKind, rows: number): number =>
-  isBoxed(kind) ? rows * ROW + BOX_PAD * 2 : rows * PLAIN_ROW;
+  rows * rowHeight(kind) + (isBoxed(kind) ? BOX_PAD * 2 : 0);
 
 export const lineRows = (kind: SheetLineKind, text: string, boxWidth: number): string[] =>
   isBoxed(kind) ? wrapText(text, Math.floor((boxWidth - BOXED_TEXT_INSET - CHECK_ROOM) / CHAR_WIDTH)) : [text];

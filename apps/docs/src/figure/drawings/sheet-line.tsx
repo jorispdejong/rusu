@@ -5,7 +5,16 @@ import { Part } from '@/figure/player/part';
 
 import type { RowState } from './folder-row';
 import { HoldsCheck } from './holds-check';
-import { LINE_CORNER, type LineBox, type SheetLineKind, boxHeight, isBoxed, lineRows, textInset } from './sheet-layout';
+import {
+  LINE_CORNER,
+  type LineBox,
+  type SheetLineKind,
+  boxHeight,
+  isBoxed,
+  lineRows,
+  rowHeight,
+  textInset,
+} from './sheet-layout';
 
 const BOXED_BASELINE = 21;
 const PLAIN_BASELINE = 16;
@@ -36,7 +45,6 @@ export const SheetLineView = ({ line, defaultKind, box, colour, delay }: SheetLi
   const markY = box.y + MARK_DROP;
   const textX = box.x + textInset(kind);
   const baseline = box.y + (isBoxed(kind) ? BOXED_BASELINE : PLAIN_BASELINE);
-  const rowHeight = isBoxed(kind) ? 21 : 22;
   const rows = lineRows(kind, line.text, box.width);
 
   return (
@@ -75,7 +83,7 @@ export const SheetLineView = ({ line, defaultKind, box, colour, delay }: SheetLi
             )}
           >
             {rows.map((row, index) => (
-              <tspan key={`${index}-${row}`} x={textX} dy={index === 0 ? 0 : rowHeight}>
+              <tspan key={`${index}-${row}`} x={textX} dy={index === 0 ? 0 : rowHeight(kind)}>
                 {row}
               </tspan>
             ))}

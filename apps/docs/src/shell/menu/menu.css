@@ -17,7 +17,7 @@
 }
 
 .docs-menu-content {
-  animation: docs-menu-content-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: docs-menu-content-in 0.35s var(--ease-settle);
 }
 
 @keyframes docs-menu-content-in {

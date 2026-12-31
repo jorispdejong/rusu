@@ -1,6 +1,4 @@
-export const OWNERS = ['agent', 'engine', 'project', 'user', 'outside'] as const;
-
-export type Owner = (typeof OWNERS)[number];
+export type Owner = 'agent' | 'engine' | 'project' | 'user' | 'outside';
 
 export const OWNER_COLOUR: Record<Owner, string> = {
   agent: 'var(--color-coral)',

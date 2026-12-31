@@ -7,6 +7,7 @@ import {
   type ExampleLeaf,
   type ExamplePlanId,
   exampleLabel,
+  exampleParent,
 } from './example';
 import { chipBox } from './parts';
 import { Chip, CodeGroup, type Frame, type TreeRow, capsuleOfRow, groupOfRows } from './project-picture';
@@ -24,14 +25,6 @@ const ROW_OFFSETS: Record<ExamplePlanId, number> = {
 };
 
 const LEVELS: Record<ExamplePlanId, number> = { root: 0, website: 1, payments: 1, signIn: 2, account: 2, refunds: 2 };
-
-const PARENTS: Partial<Record<ExamplePlanId, ExamplePlanId>> = {
-  website: 'root',
-  payments: 'root',
-  signIn: 'website',
-  account: 'website',
-  refunds: 'payments',
-};
 
 const FILE_NAMES: Record<ExamplePlanId, string> = {
   root: 'README.md',
@@ -57,7 +50,7 @@ const rowsAt = (top: number): Record<ExamplePlanId, TreeRow> => {
     label: FILE_NAMES[id],
     level: LEVELS[id],
     y: top + ROW_OFFSETS[id],
-    parent: PARENTS[id],
+    parent: exampleParent(id),
   });
   return {
     root: rowOf('root'),

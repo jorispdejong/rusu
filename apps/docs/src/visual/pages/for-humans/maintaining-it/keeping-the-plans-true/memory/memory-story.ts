@@ -18,7 +18,7 @@ export const STEPS: FigureStep[] = [
 
 export const FOLDER_STEP = 1;
 export const LEFT_STEP = 2;
-export const BAR_STEP = 3;
+const BAR_STEP = 3;
 export const ENTRY_STEP = 4;
 export const FIX_STEP = 5;
 export const READ_STEP = 6;

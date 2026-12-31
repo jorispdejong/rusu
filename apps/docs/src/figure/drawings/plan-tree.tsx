@@ -39,7 +39,7 @@ export const capsuleBox = (plan: Pick<Plan, 'x' | 'y' | 'label'>): Box => {
   return { x: plan.x - width / 2, y: plan.y, width, height: HEIGHT };
 };
 
-export const edgeOf = (parent: Plan, child: Plan): string => {
+const edgeOf = (parent: Plan, child: Plan): string => {
   const top = parent.y + HEIGHT;
   const middle = (top + child.y) / 2;
   return `M ${parent.x} ${top} C ${parent.x} ${middle}, ${child.x} ${middle}, ${child.x} ${child.y}`;

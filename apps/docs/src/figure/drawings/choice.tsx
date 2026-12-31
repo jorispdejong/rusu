@@ -4,7 +4,7 @@ import { SoftShadow } from '@/figure/look/depth';
 import { APPEAR, at } from '@/figure/look/motion';
 import { Part } from '@/figure/player/part';
 
-export const CHOICE_WIDTH = 92;
+const CHOICE_WIDTH = 92;
 const HEIGHT = 32;
 const HALF = CHOICE_WIDTH / 2;
 const CHOSEN = 'fill-surface font-text text-[13.5px] font-bold';

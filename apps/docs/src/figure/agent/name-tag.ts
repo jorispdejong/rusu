@@ -2,7 +2,7 @@ import type { Canvas } from '@/figure/frame/canvas-edge';
 import type { Point } from '@/figure/look/point';
 import { monoWidth } from '@/figure/look/text-width';
 
-export const TAG_SIZE = 12;
+const TAG_SIZE = 12;
 
 const EDGE_ROOM = 6;
 const CAP_HEIGHT = 9;

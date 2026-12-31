@@ -20,7 +20,7 @@ const TREE_AT: Record<ExamplePlanId, Point> = {
 
 export type TreeStates = Record<ExamplePlanId, PlanState>;
 
-export const ALL_OPEN: TreeStates = {
+const ALL_OPEN: TreeStates = {
   root: 'open',
   website: 'open',
   payments: 'open',
@@ -29,7 +29,7 @@ export const ALL_OPEN: TreeStates = {
   refunds: 'open',
 };
 
-export const treePoints = (outline: Box): Record<ExamplePlanId, Point> => {
+const treePoints = (outline: Box): Record<ExamplePlanId, Point> => {
   const shift = (outline.width - TREE_WIDTH) / 2;
   return Object.fromEntries(
     EXAMPLE_ORDER.map(id => [id, { x: outline.x + shift + TREE_AT[id].x, y: outline.y + TREE_AT[id].y }]),

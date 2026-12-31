@@ -16,7 +16,7 @@ export const STEPS: FigureStep[] = [
   { agent: '3c9e', text: 'rewrote the runbook too, because a fresh clone installs with bun' },
 ];
 
-export const SAID_AT = 1;
+const SAID_AT = 1;
 
 export const HAND_OFF_AT = 2;
 

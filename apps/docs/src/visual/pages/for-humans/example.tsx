@@ -45,6 +45,8 @@ export const examplePlan = (id: ExamplePlanId, at: Record<ExamplePlanId, Point>)
 
 export const exampleLabel = (id: ExamplePlanId): string => LABELS[id];
 
+export const exampleParent = (id: ExamplePlanId): ExamplePlanId | undefined => PARENTS[id];
+
 export const EXAMPLE_ORDER: ExamplePlanId[] = ['root', 'website', 'payments', 'signIn', 'account', 'refunds'];
 
 export const exampleCapsule = (id: ExamplePlanId, tree: Record<ExamplePlanId, Point>): Box =>

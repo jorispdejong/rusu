@@ -4,7 +4,7 @@ import { cn } from '@rusu/ui/class-names';
 
 import { monoWidth } from '@/figure/look/text-width';
 
-export const DIFF_ROW = 26;
+const DIFF_ROW = 26;
 const TEXT_SIZE = 13.5;
 const SIGN_INSET = 10;
 const TEXT_INSET = 26;

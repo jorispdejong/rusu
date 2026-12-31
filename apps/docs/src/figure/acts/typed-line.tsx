@@ -4,7 +4,7 @@ import { cn } from '@rusu/ui/class-names';
 
 import { monoWidth } from '@/figure/look/text-width';
 
-export const KEY_MS = 34;
+const KEY_MS = 34;
 const CARET_BLINKS = 3;
 const BLINK_MS = 1000;
 
