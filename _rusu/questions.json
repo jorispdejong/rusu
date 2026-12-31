@@ -99,6 +99,26 @@
     "provider": "claude-code",
     "session": "b5421622-b02b-417d-8e84-73e9339c6812"
   },
+  "q-8e46": {
+    "path": "_rusu/plans/docs/for-humans/maintaining-it/keeping-the-instructions-true/overview.md",
+    "header": "A link without an underline",
+    "problem": "In the figures of Keeping the instructions true, a line that links to another file is underlined. One link is not. To see it, open https://docs.rusu.app/for-humans/maintaining-it/keeping-the-instructions-true and step the figure What good looks like to the point where the rule in plans/api.md is rewritten into a link to testing.md: the new line has no underline.",
+    "question": "Should that link be underlined like the others?",
+    "options": [
+      {
+        "label": "Underline it",
+        "description": "The line looks like every other link."
+      },
+      {
+        "label": "Leave it",
+        "description": "The figure stays as it is, and its plan keeps naming the exception."
+      }
+    ],
+    "multiSelect": false,
+    "createdAt": "2026-12-31T01:10:27Z",
+    "provider": "claude-code",
+    "session": "b5421622-b02b-417d-8e84-73e9339c6812"
+  },
   "q-96ed": {
     "path": "_rusu/plans/docs/for-humans",
     "header": "Move shared code to the pages that use it",

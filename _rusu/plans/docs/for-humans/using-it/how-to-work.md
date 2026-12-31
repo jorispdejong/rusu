@@ -2,19 +2,19 @@
 
 ## What & why
 
-An agent that has found its part of the project still has to learn how this project wants the work done. The instructions are many, and most do not apply to the work in front of it. This plan holds the page at `/for-humans/using-it/how-to-work`, from `content/80-for-humans/02-using-it/03-how-to-work.md`. It explains `engine/docs/HOW_TO_WRITE_PROJECT_MD.md` on the moment to read each convention, and `engine/docs/SELF_MAINTENANCE.md` on the project and the user. The project instructions are held by [project-instructions/](../what-a-project-holds/project-instructions/README.md). The user instructions, and how one holds over a project instruction, are held by [user-instructions.md](../what-a-project-holds/user-instructions.md). How the agent found its part is held by [where-to-work.md](where-to-work.md).
+An agent that has found its part of the project still has to learn how this project wants the work done. The instructions are many, and most do not apply to its work. This plan holds the page at `/for-humans/using-it/how-to-work`, from `content/80-for-humans/02-using-it/03-how-to-work.md`. The page explains what `engine/docs/HOW_TO_WRITE_PROJECT_MD.md` says about the moment to read each convention. It also explains what `engine/docs/SELF_MAINTENANCE.md` says about the project and the user. [project-instructions/](../what-a-project-holds/project-instructions/README.md) holds the project instructions. [user-instructions.md](../what-a-project-holds/user-instructions.md) holds the user instructions, and how one holds over a project instruction. [where-to-work.md](where-to-work.md) holds how the agent found its part.
 
 ## Approach
 
-The page shows an agent that knows its part and its work, and learns how to do that work. The agent reads only the rules its work needs. What the project leaves to each user, it takes from its own user. The reader of the page already knows `PROJECT.md`, the conventions and `USER.md` as components, and the front door that leads to them.
+The page shows an agent that knows its part and its work, and learns how to do that work. The agent reads only the rules its work needs. It takes from its own user what the project leaves to each user. The reader of the page already knows `PROJECT.md`, the conventions and `USER.md` as components, and the front door that leads to them.
 
-The page has two figures that tell one story. In the first, the agent finds the one convention its work needs. The second goes one step deeper into that convention. Their figures live in `src/visual/pages/for-humans/using-it/how-to-work/`. Agent `a7f2` works on refunds in both. The instructions take their names from the first page of the section. The project has `testing.md` and `issues.md`, and the user has a test user, as [user-instructions.md](../what-a-project-holds/user-instructions.md) holds. `release.md` is added as a third convention, so that most of the conventions stay unread.
+The figures of the page tell one story. In the first, agent `a7f2` works on refunds and finds the one convention its work needs. In the second, the same agent goes one step deeper into that convention. The conventions `testing.md` and `issues.md` are those of the first page, as [overview.md](../overview.md) holds. `release.md` is a third convention, so that most of the conventions stay unread.
 
 Neither figure draws a line from an instruction to the code. The [MEMORY.md](../MEMORY.md) of the section holds why.
 
 ### The rules this work needs
 
-The work is `payments/` with refunds, and carries the note "tests a flow". The project is a dotted outline, with `PROJECT.md` in it as a sheet. The lines of the sheet are the moments "testing a flow", "tracking work" and "releasing". The pages of [project-instructions/](../what-a-project-holds/project-instructions/README.md) word these moments the same way, so a reader never takes them for different rules. A dotted way leads from each line to its convention, a block in the same row.
+The work is `payments/` with refunds. It carries the note "tests a flow". The project is a dotted outline, with `PROJECT.md` in it as a sheet. The lines of the sheet are the moments "testing a flow", "tracking work" and "releasing". Their words come from the one place that [example.md](../example.md) holds. A dotted way leads from each line to its convention, a block in the same row.
 
 The story builds in these steps.
 
@@ -24,13 +24,13 @@ The story builds in these steps.
 4. The agent finds the line that fits its work, "testing a flow", and the other lines fade.
 5. Light flows along the way to `testing.md`, and the agent reads it. The other conventions fade with their ways.
 
-At rest agent after agent takes the same way, and the unread conventions stay faded.
+At rest agent after agent takes the same way, and the unread conventions stay faded with their lines and ways.
 
 The conventions stand right of the sheet in both compositions, and the agent stands left of the sheet while it reads it. In the wide composition the work stands left of the project, and the agent reads `testing.md` from its right. In the tall composition the work stands above the project, the conventions are narrow blocks, and the agent reads `testing.md` from above.
 
 ### What holds for this user
 
-The figure takes the drawing of [user-instructions.md](../what-a-project-holds/user-instructions.md) and shows one user of it. The project is a band with the note "for every user". It holds `testing.md` and the need, a block that reads "needs a test user". User A has a band of their own above it, with the note "for user A only". It holds `USER.md` and the answer, a block that reads "test user: a", and the user is drawn with it. A line runs from `testing.md` to the need, and another from the need up to the answer. The other user is left out, because an agent works for one user and a `USER.md` stays on its own machine.
+The figure takes the drawing of [user-instructions.md](../what-a-project-holds/user-instructions.md). It shows one user, because an agent works for one user and a `USER.md` stays on the machine of its user. The project is a band with the note "for every user". It holds `testing.md` and the need, a block that reads "needs a test user". User A has a band of their own above the project, with the note "for user A only". It holds `USER.md` and the answer, a block that reads "test user: a", and the user is drawn with it. A line runs from `testing.md` to the need, and another from the need up to the answer.
 
 The story builds in these steps.
 

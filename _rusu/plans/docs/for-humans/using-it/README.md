@@ -6,7 +6,7 @@ An agent is the user of `_rusu/`. It starts a session knowing nothing. It has to
 
 ## Approach
 
-The page is at `/for-humans/using-it`, from `content/80-for-humans/02-using-it/index.md`. It only leads to the pages below it, so this README holds it. Its prose says in one or two sentences that an agent is the user of `_rusu/` and reads what it needs. Its contents list, under In depth, names each page below with a short line.
+The page is at `/for-humans/using-it`, from `content/80-for-humans/02-using-it/index.md`. It only leads to the pages below it. Its prose says in one or two sentences that an agent is the user of `_rusu/` and reads what it needs. Its contents list, under In depth, names each page below with a short line.
 
 Each page below is a flow across components the reader already knows, as the [README](../README.md) of the section holds.
 

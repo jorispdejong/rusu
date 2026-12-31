@@ -2,13 +2,13 @@
 
 ## What & why
 
-An agent is asked about one part of a project that holds far more. Reading all of it would fill its head before it starts. This plan holds the page at `/for-humans/using-it/where-to-work`, from `content/80-for-humans/02-using-it/02-where-to-work.md`. The manual it explains is `engine/docs/recursive-planning/INSTRUCTIONS.md`, under Navigation. What the plan folders are is held by [overview.md](../what-a-project-holds/plan-folders/overview.md). How a session starts, finds the plans of its request and ends is held by [a-session.md](../a-session.md).
+An agent is asked about one part of a project that holds far more. Reading the whole project fills the head of the agent before its work starts. This plan holds the page at `/for-humans/using-it/where-to-work`, from `content/80-for-humans/02-using-it/02-where-to-work.md`. The manual it explains is `engine/docs/recursive-planning/INSTRUCTIONS.md`, under Navigation. [overview.md](../what-a-project-holds/plan-folders/overview.md) holds what the plan folders are. [a-session.md](../a-session.md) holds how a session starts, finds the plans of its request and ends.
 
 ## Approach
 
 The page shows that the plan folders give an agent one path down to the part its work is about. Its reader already knows the plan folders as a tree inside the project. The reader also knows that each plan stands beside the part it holds, and that a plan file is linked to its code.
 
-The page has one figure, under the heading One path down. Its figures live in `src/visual/pages/for-humans/using-it/where-to-work/`. The figure draws the whole picture of the project that [project-picture.md](../project-picture.md) holds. It leaves out the open plan that the page Plan folders draws with that picture, because the open plan has no role on the path. So the project is narrower here in the wide composition.
+The page has one figure, under the heading One path down. The figure draws the whole picture of the project that [project-picture.md](../project-picture.md) holds. It leaves out the open plan that the page Plan folders draws with that picture, because the open plan has no role on the path. So the project is narrower than on that page in the wide composition, and shorter in the tall one.
 
 ### One path down
 
