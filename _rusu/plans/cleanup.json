@@ -381,8 +381,8 @@
   },
   "docs/for-humans/what-a-project-holds/engine": {
     "verdict": "cleaned",
-    "at": "425e61777c3d6edaa88072e5a69172f9d3ed83f3ef0f27c9a6de9c3441ffe144",
-    "date": "2026-12-28",
+    "at": "063e9eccd9cb8e8950b6d67f8ea8570b48144b9196d44b3e7d4ce9cecaabd86d",
+    "date": "2026-12-31",
     "files": [
       "_rusu/plans/docs/for-humans/what-a-project-holds/engine/MEMORY.md",
       "_rusu/plans/docs/for-humans/what-a-project-holds/engine/README.md",
@@ -392,7 +392,9 @@
       "_rusu/plans/docs/for-humans/what-a-project-holds/engine/manuals.md",
       "_rusu/plans/docs/for-humans/what-a-project-holds/engine/overview.md",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/figures.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/one-program-scene.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/one-program.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/the-command-does-the-work-scene.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/commands/the-command-does-the-work.tsx",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/figures.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/commit-hook.tsx",
@@ -400,9 +402,11 @@
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/hooks/figures.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/figures.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/manual-tree-scene.ts",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/opened-when-needed-story.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/manuals/opened-when-needed.tsx",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/same-engine-scene.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/the-same-in-every-project.tsx",
+      "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds-scene.ts",
       "apps/docs/src/visual/pages/for-humans/what-a-project-holds/engine/what-the-engine-holds.tsx"
     ]
   },
