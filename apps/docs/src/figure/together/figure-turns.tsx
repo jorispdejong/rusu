@@ -11,6 +11,7 @@ import { STORY_LEAD_MS, STORY_SHARE, VIEW_THRESHOLDS, isInViewEnough, viewOf } f
 export type TurnStart = 'asked' | 'next';
 
 export type TurnSlot = {
+  goesOnWhenPassed: boolean;
   join: (start: (how: TurnStart) => void) => () => void;
   onRest: () => void;
   onPlay?: (play: FigurePlay) => void;
@@ -39,6 +40,7 @@ export const FigureTurns = ({ turns }: FigureTurnsProps) => {
 
   const [slots] = useState<TurnSlot[]>(() =>
     turns.map((_, index) => ({
+      goesOnWhenPassed: true,
       join: start => {
         starters.current.set(index, start);
         return () => {

@@ -15,10 +15,17 @@ Several figures may stand under one heading as one idea told in parts. Each is a
 
 A turn that comes while its figure is out of view waits for the reader, as [player.md](player.md) holds. So on a phone the next figure begins only once the reader has scrolled to it.
 
+The turn goes on when the reader has scrolled past its figure. That figure then stands finished at once, and the next takes the turn. When the next is also above the screen, the turn goes on again, until it reaches a figure the reader has not passed. A reader who scrolls fast misses a story, and a click on its figure plays it.
+
+- **A figure whose story has begun** is passed once all of it is above the screen or behind the header of the site. As long as a part of it shows, its story plays on.
+- **A figure that still waits to begin** is passed once its top is above the screen and too little of it is in view to begin. A strip left at the top of the screen would otherwise hold up the figures in full view.
+- **A figure below the screen** is not passed. It keeps its turn, and its story waits or pauses until the reader is back.
+
 ## Steps
 
 - [x] Build the figures in turns.
+- [x] Let the turn go on when the reader has scrolled past its figure.
 
 ## Open threads
 
-- A figure the reader has scrolled past keeps its turn, so the figures after it wait. Whether the turn then goes on is asked in `q-7ffa`.
+No open threads yet.

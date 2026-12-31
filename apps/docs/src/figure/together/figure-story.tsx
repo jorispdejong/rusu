@@ -82,6 +82,7 @@ export const StoryStop = ({ story, index, name, steps, children }: StoryStopProp
   const isStill = useSyncExternalStore(watchReducedMotion, prefersReducedMotion, () => false);
 
   const [slot] = useState<TurnSlot>(() => ({
+    goesOnWhenPassed: false,
     join: start => {
       starter.current = start;
       return () => {

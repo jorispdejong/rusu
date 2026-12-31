@@ -22,7 +22,7 @@ During the story the next step is asked for 2800 milliseconds after a step is sh
 
 Each story is counted. Replay begins a new story. So does choosing a step while the figure is at rest or its story has not begun. What a new story does to the agents and their arrivals is held by [agent.md](agent.md).
 
-A figure without steps goes from waiting straight to rest. A story that would begin while its figure is out of view waits at its first step. It begins once two fifths of the figure are in view, by the same measure as the wait before a story. A click on a figure plays its story at once, because the reader asked for it. While a figure is out of view, its story and every animation inside it pause. Back in view, the story resumes at the step it left. With reduced motion a figure has no story and stands at rest. Turning reduced motion on stops a story that is playing. Turning it off resumes that story at the step it left.
+A figure without steps goes from waiting straight to rest. A story that would begin while its figure is out of view waits at its first step. It begins once two fifths of the figure are in view, by the same measure as the wait before a story. A click on a figure plays its story at once, because the reader asked for it. While a figure is out of view, its story and every animation inside it pause. Back in view, the story resumes at the step it left. A figure in turns that the reader has scrolled past stands finished instead, as [turns.md](turns.md) holds. With reduced motion a figure has no story and stands at rest. Turning reduced motion on stops a story that is playing. Turning it off resumes that story at the step it left.
 
 ### Moving between steps
 

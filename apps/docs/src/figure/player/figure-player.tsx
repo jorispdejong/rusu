@@ -25,7 +25,15 @@ import {
 import { prefersReducedMotion, watchReducedMotion } from './reduced-motion';
 import { type CurrentStep, type Schedule, playSteps } from './step-sequence';
 import { useSettling } from './use-settling';
-import { STORY_LEAD_MS, STORY_SHARE, VIEW_THRESHOLDS, isInViewEnough, viewOf } from './view-share';
+import {
+  STORY_LEAD_MS,
+  STORY_SHARE,
+  VIEW_THRESHOLDS,
+  headerHeight,
+  isInViewEnough,
+  isScrolledPast,
+  viewOf,
+} from './view-share';
 
 const SHOWN_SHARE = 0.2;
 
@@ -57,6 +65,7 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
   const turn = useContext(TurnContext);
   const isInTurns = turn !== null;
   const joinTurns = turn?.join;
+  const goesOnWhenPassed = turn?.goesOnWhenPassed ?? false;
   const lastPhase = useRef<FigurePhase>('waiting');
 
   const { settling, request, settle } = useSettling(isStill);
@@ -173,6 +182,22 @@ export const FigurePlayer = ({ stepCount, children }: FigurePlayerProps) => {
     setTarget(chosen);
     stopStory.current = settle(chosen, () => setStep(chosen));
   };
+
+  const finishIfPassed = useEffectEvent(() => {
+    if (!root.current) return;
+    const { top, bottom } = root.current.getBoundingClientRect();
+    if (!isScrolledPast(top, bottom, window.innerHeight, headerHeight(), !isAwaitingView.current)) return;
+    setIsShown(true);
+    choose(null);
+  });
+
+  useEffect(() => {
+    if (!goesOnWhenPassed || isStill || phase !== 'story') return;
+    const handleScroll = () => finishIfPassed();
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [goesOnWhenPassed, isStill, phase]);
 
   const replay = () => {
     if (isStill) {
