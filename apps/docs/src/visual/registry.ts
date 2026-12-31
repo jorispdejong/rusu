@@ -16,6 +16,7 @@ import { DRIFT_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-th
 import { MEMORY_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/memory/figures';
 import { WHAT_IS_TRUE_NOW_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/figures';
 import { SHARING_THE_PROJECT_PAGE_FIGURES } from './pages/for-humans/maintaining-it/sharing-the-project/figures';
+import { ADD_TO_PROJECT, HOLDS, INSTALLATION, MAINTAINING, ROOT, USING } from './pages/for-humans/routes';
 import { HOW_TO_WORK_PAGE_FIGURES } from './pages/for-humans/using-it/how-to-work/figures';
 import { WHERE_TO_START_PAGE_FIGURES } from './pages/for-humans/using-it/where-to-start/figures';
 import { WHERE_TO_WORK_PAGE_FIGURES } from './pages/for-humans/using-it/where-to-work/figures';
@@ -31,13 +32,8 @@ import { USER_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/what-a-projec
 
 export type PageFigures = FigureBinding<ComponentType>[];
 
-const HOLDS = '/for-humans/what-a-project-holds';
-const USING = '/for-humans/using-it';
-const MAINTAINING = '/for-humans/maintaining-it';
-const ADD_TO_PROJECT = '/for-humans/add-to-project';
-
 const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
-  '/for-humans': FOR_HUMANS_FIGURES,
+  [ROOT]: FOR_HUMANS_FIGURES,
   [`${HOLDS}/engine`]: ENGINE_PAGE_FIGURES,
   [`${HOLDS}/engine/manuals`]: MANUALS_PAGE_FIGURES,
   [`${HOLDS}/engine/hooks`]: HOOKS_PAGE_FIGURES,
@@ -57,9 +53,9 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${MAINTAINING}/keeping-the-instructions-true/how-to-write-instructions`]: HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES,
   [`${MAINTAINING}/communication-with-the-user`]: COMMUNICATION_WITH_THE_USER_PAGE_FIGURES,
   [`${MAINTAINING}/sharing-the-project`]: SHARING_THE_PROJECT_PAGE_FIGURES,
-  '/for-humans/a-session': SESSION_PAGE_FIGURES,
-  '/for-humans/library': LIBRARY_PAGE_FIGURES,
-  '/for-humans/installation': INSTALLATION_PAGE_FIGURES,
+  [`${ROOT}/a-session`]: SESSION_PAGE_FIGURES,
+  [`${ROOT}/library`]: LIBRARY_PAGE_FIGURES,
+  [INSTALLATION]: INSTALLATION_PAGE_FIGURES,
   [ADD_TO_PROJECT]: ADD_TO_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/new-project`]: NEW_PROJECT_PAGE_FIGURES,
   [`${ADD_TO_PROJECT}/existing-project`]: EXISTING_PROJECT_PAGE_FIGURES,
