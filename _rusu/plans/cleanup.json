@@ -289,8 +289,8 @@
   },
   "docs/for-humans/maintaining-it/keeping-the-plans-true": {
     "verdict": "cleaned",
-    "at": "49c67c34046cbb351deecd8cc09cc26be84e3ebc169946a829f7f4fde9cb09db",
-    "date": "2026-12-28",
+    "at": "2a30316ce741f18c210283147f4d8ff514a7a8da965d22abf20d3009e198e16f",
+    "date": "2026-12-31",
     "files": [
       "_rusu/plans/docs/for-humans/maintaining-it/keeping-the-plans-true/MEMORY.md",
       "_rusu/plans/docs/for-humans/maintaining-it/keeping-the-plans-true/README.md",
@@ -304,7 +304,7 @@
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/a-change-story.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/a-file-no-plan-covers.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/band.tsx",
-      "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/carry.tsx",
+      "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/carried-chip.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/commits.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/coverage-scene.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/coverage-story.ts",
@@ -318,7 +318,6 @@
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/lines.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/new-chip.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/scene.ts",
-      "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/stale-ring.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/stamps.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/drift/verdict.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/entry.tsx",
@@ -326,12 +325,10 @@
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/memory-scene.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/memory-story.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/memory.tsx",
-      "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/memory/plans-beside.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/figures.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-folders-tree.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-line-layout.ts",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/plan-lines.tsx",
-      "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/reason-note.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/true-now.tsx",
       "apps/docs/src/visual/pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/what-follows.tsx"
     ]
