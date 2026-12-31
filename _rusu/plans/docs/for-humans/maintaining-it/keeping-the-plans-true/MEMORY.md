@@ -14,11 +14,11 @@ The page says "what would trip up the next agent" where the manuals of the engin
 
 ## Bound through coverage is a drawing of links
 
-The figure draws the links from plan files to code files, in a scene of its own. **Why:** the user said "we need the focus of the figure to be on the coverage", and of boxes joined by thin lines that "what's currently missing is the linkage". **Mistake it prevents:** redrawing the figure in the scene the later figures of Drift share, where coverage is one small box among many.
+The figure draws the links from plan files to code files, in a scene of its own. **Why:** the user said "we need the focus of the figure to be on the coverage". Boxes joined by thin lines do not show the link that coverage makes. **Mistake it prevents:** redrawing the figure in the scene the later figures of Drift share, where coverage is one small box among many.
 
 ## The history of Bound through coverage holds only the commits a stamp names
 
-The history stands empty until the stamps land, and then holds `a0ac` and `7b2e` alone. **Why:** the user wants a commit in this figure only once it is necessary, and said to "just keep the 2 that are referenced". **Mistake it prevents:** adding `3e8a` and the other commits because the later figures of the page show them.
+The history stands empty until the stamps land, and then holds `a0ac` and `7b2e` alone. **Why:** the user wants a commit in this figure only once it is necessary. The user said to "just keep the 2 that are referenced". **Mistake it prevents:** adding `3e8a` and the other commits because the later figures of the page show them.
 
 ## A change reaches the plan is one figure
 

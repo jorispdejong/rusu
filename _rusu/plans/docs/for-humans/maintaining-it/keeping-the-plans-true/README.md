@@ -6,7 +6,7 @@ An agent believes every sentence of a plan, and a wrong plan reads exactly like 
 
 ## Approach
 
-The page is at `/for-humans/maintaining-it/keeping-the-plans-true`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/index.md`. It only leads to the pages below it, and is built as the [README](../../README.md) of the section holds for such a page. Its prose says in one or two sentences that the agent that works a plan leaves it true for the agent after it. Its contents list under In depth names each page below with a short line, in the order of the plans below.
+The page is at `/for-humans/maintaining-it/keeping-the-plans-true`, from `content/80-for-humans/03-maintaining-it/01-keeping-the-plans-true/index.md`. It only leads to the pages below it. The [README](../../README.md) of the section holds how such a page is built. Its prose says in one or two sentences that the agent that works a plan leaves it true for the agent after it. Its contents list under In depth names each page below with a short line, in the order of the plans below.
 
 The plan folders are kept true by the agent that works them, as `engine/docs/recursive-planning/INSTRUCTIONS.md` holds. So every page here shows an agent keeping a plan true as part of its own work.
 
