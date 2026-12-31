@@ -2,7 +2,7 @@
 
 ## What & why
 
-The number of pages in the docs grows with Rusu. A site that needs code for each new page makes every page a piece of engineering. A reader who lands in the middle of the docs has no way to see what else they hold. Every part of the docs needs the same things around its pages. For humans and Ideas also draw figures in the same way. This plan holds the site the parts share. What each part is for is held by [the docs](../README.md).
+The number of pages in the docs grows with Rusu. A site that needs code for each new page makes every page a piece of engineering. A reader who lands in the middle of the docs has no way to see what else they hold. Every part of the docs needs the same things around its pages. The figures of For humans and of Ideas also repeat the same things, such as an agent, a file and a plan. This plan holds the site the parts share. What each part is for is held by [the docs](../README.md).
 
 ## Approach
 
@@ -10,7 +10,7 @@ The number of pages in the docs grows with Rusu. A site that needs code for each
 
 Every page is built ahead of time and served in two forms. A person gets the rendered page, and an agent gets its Markdown, as [markdown.md](../for-agents/markdown.md) holds.
 
-A page of [For humans](../for-humans/README.md) or of [Ideas](../ideas/README.md) shows figures. It is called a visual page. Its figures live in code, and each is bound to a heading of the page. Every figure is built from one kit.
+A page of [For humans](../for-humans/README.md) or of [Ideas](../ideas/README.md) shows figures. It is called a visual page. Its figures live in code. Each figure is bound to a heading of the page. Every figure is built from one kit.
 
 The site shares the brand, the logo, the theme switch and the toolchain with the website, through [workspace/](../../workspace/README.md). How a page of the docs looks and behaves is stated in the convention [docs-ui.md](../../../conventions/docs-ui.md).
 
@@ -31,3 +31,4 @@ No step of the site is open.
 
 - How a reader searches the pages is undecided. The search is researched and designed before it is built.
 - The look of the pages for agents is undecided beyond the brand, as [docs-ui.md](../../../conventions/docs-ui.md) holds.
+- Whether [page.md](page.md) and [first-page.md](first-page.md) are split into smaller plans awaits the answer to q-7d0f.

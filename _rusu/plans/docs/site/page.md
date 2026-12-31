@@ -10,7 +10,7 @@ A page of the docs is long prose. Its reader has to see where they are in it and
 
 A page renders as an article in one column of at most 720 pixels, with an outline beside it on a wide screen.
 
-The article opens with a header. When the parent of the page stands in the same part, the header names it above the title, as a link in small blue capitals. So the top page of a part names no parent. The title is the top-level heading. Beside the title of a page for agents stands the control of [copy-page.md](../for-agents/copy-page.md).
+The article opens with a header. When the parent of the page stands in the same part, the header names it above the title, as a link in small blue capitals. So the top page of a part names no parent. The title is the top-level heading. Only a page for agents has the control of [copy-page.md](../for-agents/copy-page.md), beside its title. Where the header is too narrow for both, the control stands below the title.
 
 The body is the Markdown of the page, with tables, strikethrough and task lists. Raw HTML in the Markdown is left out.
 
@@ -32,9 +32,9 @@ The body is the Markdown of the page, with tables, strikethrough and task lists.
 
 **Code and tables.** A block of code and a table each stand in a frame and scroll sideways inside it. Code inside a sentence breaks where the line ends. So a long path never makes the page scroll sideways.
 
-**Figures.** The body takes figures keyed by the id of a heading, and renders each right after its heading. A page for agents has none. How a page of For humans or of Ideas gets its figures is held by [visual-page.md](visual-page.md). The styles of the prose stop at a figure, so a figure is drawn by its own styles alone. Each element of the prose is at most 720 pixels wide, while a figure may be wider.
+**Figures.** The body takes figures keyed by the id of a heading, and renders each right after its heading. Which pages have figures, and how they get them, is held by [visual-page.md](visual-page.md). The styles of the prose stop at a figure, so a figure is drawn by its own styles alone. Each element of the prose is at most 720 pixels wide, while a figure may be wider.
 
-The article ends with the previous and the next page in reading order, below a rule. The first page of a part has no previous link, and its last page has no next link. Each link is a round disc with an arrow, and a text. The text is a small label, "Previous" or "Next", above the title of the page in the display face. The links stand directly on the ground of the page, without a frame or a card.
+The article ends with the previous and the next page in reading order, below a rule. The first page of a part has no previous link, and its last page has no next link. Each link holds a text and a round disc with an arrow. The text is a small label, "Previous" or "Next", above the title of the page in the display face. The links stand directly on the ground of the page, without a frame or a card.
 
 - The previous page stands at the left, with a pale ink disc and an arrow that points left.
 - The next page stands at the right, aligned right, with a solid `blue` disc and an arrow that points right. The stronger colour leads the reader to the next page.
@@ -43,9 +43,9 @@ The article ends with the previous and the next page in reading order, below a r
 
 ### The outline
 
-The outline lists the headings of the second to the fourth level, in order. Each entry shows the text a reader sees and links to the id of its heading. The shallowest level on the page stands at the left, and a deeper one is indented. A page without such headings has no outline.
+The outline lists the headings of the second to the fourth level, in order. Each entry shows the text a reader sees and links to the id of its heading. The shallowest level on the page stands at the left, and every deeper one is indented by the same step. A page without such headings has no outline.
 
-The headings are read once per page, with the same Markdown parser and extensions the body is rendered with. The body takes its ids from that list, by the line each heading stands on. So the outline and the article always agree on what a heading is and on its id.
+The headings are read once per page, with the same Markdown parser and extensions the body is rendered with. The body takes its ids from that list, by the line each heading stands on. So a page that takes something out of its body before rendering keeps every other line at its number. The outline and the article then always agree on what a heading is and on its id.
 
 The outline marks the section being read. That is the last heading that has passed a line 140 pixels below the top of the window. While no heading has passed the line, the first one is marked. At the end of a page that scrolls, the last heading is marked, because a short last section can never reach the line. The marked entry is announced as the current location.
 

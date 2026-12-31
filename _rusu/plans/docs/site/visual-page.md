@@ -12,7 +12,7 @@ The figures of one page live in a folder under `src/visual/pages/` in `apps/docs
 
 - **The registry names the figures of a page, by the address of the page.** The route of [page.md](page.md) asks the registry about each page it renders. A page the registry names is a visual page. So is every page of For humans and of Ideas, even one without a figure of its own. Every other page renders as [page.md](page.md) holds.
 - **A figure is a component bound to one heading, by the id of that heading.** How a heading gets its id, and where the body places the figure, is held by [page.md](page.md).
-- **A binding that does not match its page fails the build,** with the address of the page and the id in the message. A figure fails when it names a heading its page lacks. So a renamed heading never drops a figure unseen. Two figures bound to one heading fail too.
+- **A binding that does not match its page fails the build,** with the address of the page and the id in the message. The build fails when a figure names a heading its page lacks. So a renamed heading never drops a figure unseen. It also fails when two figures are bound to one heading.
 - **A registry entry for a page the docs lack fails the build,** with the address in the message. The check runs while the paths of the docs are listed. So a page that is renamed or removed never leaves its figures behind unseen.
 - **The contents list under the heading In depth renders as entries with pictures,** as [in-depth.md](../for-humans/in-depth.md) holds.
 - **A visual page keeps the header, the body and the neighbours of a page of the docs,** as [page.md](page.md) holds them.
