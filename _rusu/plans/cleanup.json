@@ -544,8 +544,8 @@
   },
   "docs/site/figure-kit": {
     "verdict": "cleaned",
-    "at": "6b785e6ec32812b9394fff24c6c063ae8b48db2e8f94533ff79edb2a3b09425e",
-    "date": "2026-12-28",
+    "at": "d0b3f2339a618caefc5d9cbfe7a57b1083d25b2373864e3bd241529dd541e218",
+    "date": "2026-12-31",
     "files": [
       "_rusu/plans/docs/site/figure-kit/MEMORY.md",
       "_rusu/plans/docs/site/figure-kit/README.md",
@@ -561,6 +561,7 @@
       "apps/docs/src/figure/acts/acts.css",
       "apps/docs/src/figure/acts/diff-lines.tsx",
       "apps/docs/src/figure/acts/flip.tsx",
+      "apps/docs/src/figure/acts/pop-in.tsx",
       "apps/docs/src/figure/acts/rewrite.tsx",
       "apps/docs/src/figure/acts/travel.tsx",
       "apps/docs/src/figure/acts/typed-line.tsx",
