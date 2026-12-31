@@ -7,8 +7,8 @@ import { useEffect, useRef } from 'react';
 import { cn } from '@rusu/ui/class-names';
 
 import type { OutlineEntry } from '@/content-tree/types';
-import { holdsPage } from '@/navigation/open-section';
-import { PageTree } from '@/navigation/page-tree';
+import { holdsPage } from '@/shell/navigation/open-section';
+import { PageTree } from '@/shell/navigation/page-tree';
 
 const ROW = 'flex min-h-12 items-center justify-between rounded-xl px-3 text-body transition-colors';
 

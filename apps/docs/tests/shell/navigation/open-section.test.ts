@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { PartOutlines } from '@/content-tree/types';
-import { listedEntries, openSectionOf } from '@/navigation/open-section';
+import { listedEntries, openSectionOf } from '@/shell/navigation/open-section';
 
 const OVERVIEW = { title: 'Overview', route: '/for-humans', children: [] };
 const START = { title: 'Where to start', route: '/for-humans/using-it/where-to-start', children: [] };

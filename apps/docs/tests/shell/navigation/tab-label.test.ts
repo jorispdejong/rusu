@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { getOutlines } from '@/content-tree/tree';
-import { tabLabelOf } from '@/navigation/tab-label';
+import { tabLabelOf } from '@/shell/navigation/tab-label';
 
 describe('tabLabelOf', () => {
   test('gives every section of For humans its short label', () => {

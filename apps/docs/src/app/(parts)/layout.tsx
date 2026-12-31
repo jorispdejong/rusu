@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
 import { getOutlines } from '@/content-tree/tree';
-import { Navigation } from '@/navigation/navigation';
-import { SectionTabs } from '@/navigation/section-tabs';
+import { Navigation } from '@/shell/navigation/navigation';
+import { SectionTabs } from '@/shell/navigation/section-tabs';
 import { PageFade } from '@/shell/page-fade';
 
 interface PartsLayoutProps {
