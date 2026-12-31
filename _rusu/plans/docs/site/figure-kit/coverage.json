@@ -47,7 +47,7 @@
     "apps/docs/src/figure/look/text-width.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
   },
   "player.md": {
-    "apps/docs/src/figure/player/figure-player.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/figure/player/figure-player.tsx": "c98e5f65a31f84acb5f0cf9a7f1d364626de3dde3601921f7ae8f043dafbab30",
     "apps/docs/src/figure/player/hydration.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/part.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/player-context.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
@@ -58,15 +58,15 @@
     "apps/docs/src/figure/player/step-gate.tsx": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
     "apps/docs/src/figure/player/step-sequence.ts": "bf4aa77d629007fb3c029dc982b30d00a9b9f8933527169ab37d4981839b690b",
     "apps/docs/src/figure/player/use-settling.ts": "098bea72cc9204fe8cf4ec82d9b368568cac17629af0c70563c9ac33a7df7825",
-    "apps/docs/src/figure/player/view-share.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a",
+    "apps/docs/src/figure/player/view-share.ts": "c98e5f65a31f84acb5f0cf9a7f1d364626de3dde3601921f7ae8f043dafbab30",
     "apps/docs/tests/figure/player/step-sequence.test.ts": "bf4aa77d629007fb3c029dc982b30d00a9b9f8933527169ab37d4981839b690b",
-    "apps/docs/tests/figure/player/view-share.test.ts": "8f33c7bf8d213a5e8dab4c2f3ef2ad009ec60b99b183ec0a9e90dafe6d9f541a"
+    "apps/docs/tests/figure/player/view-share.test.ts": "c98e5f65a31f84acb5f0cf9a7f1d364626de3dde3601921f7ae8f043dafbab30"
   },
   "story.md": {
-    "apps/docs/src/figure/together/figure-story.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70",
+    "apps/docs/src/figure/together/figure-story.tsx": "c98e5f65a31f84acb5f0cf9a7f1d364626de3dde3601921f7ae8f043dafbab30",
     "apps/docs/src/figure/together/story-store.ts": "d47eaaaff0dc095f86862fc568c4b49d3d6b2b847674e9c9f71d5dd0722dbe45"
   },
   "turns.md": {
-    "apps/docs/src/figure/together/figure-turns.tsx": "c8390d1d644839a14b02f436d1b433e7d31e2f652f5abedf8e45bbc343d8df70"
+    "apps/docs/src/figure/together/figure-turns.tsx": "c98e5f65a31f84acb5f0cf9a7f1d364626de3dde3601921f7ae8f043dafbab30"
   }
 }
