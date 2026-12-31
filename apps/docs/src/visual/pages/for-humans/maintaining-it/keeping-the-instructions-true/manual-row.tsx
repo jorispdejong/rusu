@@ -1,6 +1,6 @@
 import { cn } from '@rusu/ui/class-names';
 
-import { wrapText } from '@/figure/drawings/sheet-layout';
+import { LINE_CORNER, wrapText } from '@/figure/drawings/sheet-layout';
 import { OWNER_COLOUR } from '@/figure/look/owner';
 import type { Box, Point } from '@/figure/look/point';
 
@@ -37,7 +37,7 @@ export const RowBand = ({ box }: RowBandProps) => (
     y={box.y}
     width={box.width}
     height={box.height}
-    rx='11'
+    rx={LINE_CORNER}
     className='fill-ink/[0.035] dark:fill-ink/[0.06]'
   />
 );

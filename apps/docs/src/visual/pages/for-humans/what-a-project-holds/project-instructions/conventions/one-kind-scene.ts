@@ -2,8 +2,7 @@ import type { Route } from '@/figure/agent/route';
 import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import { SHEET_HEAD, type SheetSpot, lineBoxes, sheetBox, sheetHeight } from '@/figure/drawings/sheet-layout';
-import { middleY } from '@/figure/look/point';
-import type { Box, Point } from '@/figure/look/point';
+import { type Box, type Point, middleY } from '@/figure/look/point';
 
 import { ISSUES_LINE, ISSUES_RULES, MANUAL_LINES, TESTING_LINE, TESTING_RULES } from './one-kind-story';
 

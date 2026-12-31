@@ -11,6 +11,8 @@ import { textWidth } from '@/figure/look/text-width';
 import { Part } from '@/figure/player/part';
 import { StoryStop } from '@/figure/together/figure-story';
 import { Added } from '@/visual/pages/for-humans/added';
+import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
+import { exampleRow } from '@/visual/pages/for-humans/example-picture';
 import { type Columns, type TreeRow, capsuleOfRow } from '@/visual/pages/for-humans/project-picture';
 
 import {
@@ -90,21 +92,17 @@ const TALL: Layout = {
 };
 
 const rowsOf = ({ top, row }: Layout) => {
-  const rowAt = (order: number, id: string, label: string, level: number, parent?: string): TreeRow => ({
-    id,
-    label,
-    level,
-    parent,
-    y: top + order * row,
-  });
+  const yAt = (order: number): number => top + order * row;
+  const rowAt = (order: number, id: ExamplePlanId): TreeRow => exampleRow(id, yAt(order));
+  const place: TreeRow = { id: 'place', label: 'ledger.md', level: 2, y: yAt(6), parent: 'payments' };
   return {
-    root: rowAt(0, 'root', 'README.md', 0),
-    website: rowAt(1, 'website', 'website/', 1, 'root'),
-    signIn: rowAt(2, 'signIn', 'sign-in.md', 2, 'website'),
-    account: rowAt(3, 'account', 'account.md', 2, 'website'),
-    payments: rowAt(4, 'payments', 'payments/', 1, 'root'),
-    refunds: rowAt(5, 'refunds', 'refunds.md', 2, 'payments'),
-    place: rowAt(6, 'place', 'ledger.md', 2, 'payments'),
+    root: rowAt(0, 'root'),
+    website: rowAt(1, 'website'),
+    signIn: rowAt(2, 'signIn'),
+    account: rowAt(3, 'account'),
+    payments: rowAt(4, 'payments'),
+    refunds: rowAt(5, 'refunds'),
+    place,
   };
 };
 

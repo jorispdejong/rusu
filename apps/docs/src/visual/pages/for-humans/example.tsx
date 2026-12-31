@@ -16,10 +16,10 @@ export const EXAMPLE_GROUPS: Array<{ id: ExampleGroup; name: string }> = [
   { id: 'payments', name: 'payments' },
 ];
 
-export const EXAMPLE_LEAVES: Array<{ id: ExampleLeaf; name: string; group: ExampleGroup }> = [
-  { id: 'signIn', name: 'sign-in', group: 'website' },
-  { id: 'account', name: 'account', group: 'website' },
-  { id: 'refunds', name: 'refunds', group: 'payments' },
+export const EXAMPLE_LEAVES: Array<{ id: ExampleLeaf; name: string }> = [
+  { id: 'signIn', name: 'sign-in' },
+  { id: 'account', name: 'account' },
+  { id: 'refunds', name: 'refunds' },
 ];
 
 const LABELS: Record<ExamplePlanId, string> = {

@@ -14,15 +14,14 @@ import { FigureText } from '@/figure/look/figure-text';
 import type { Box, Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { Added } from '@/visual/pages/for-humans/added';
-import { AGENT_NAMES, EXAMPLE_ORDER } from '@/visual/pages/for-humans/example';
-import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
+import { AGENT_NAMES, EXAMPLE_ORDER, type ExamplePlanId } from '@/visual/pages/for-humans/example';
 import { chipBox } from '@/visual/pages/for-humans/parts';
 import { CHIP_CORNER, CHIP_HEIGHT, chipWidth } from '@/visual/pages/for-humans/work-group';
 
 import { FINISHED_STEP, FLIGHT_STEP, FROM_FINISHED, VANISHED_STEP, WRITTEN_STEP } from './life-steps';
 import { LifeWork } from './life-work';
 import { PlanSections, PlanStateTag } from './plan-sections';
-import { MARKED, type Scene, SceneBase, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
+import { MARKED, type Scene, SceneGround, capsuleOf, rowAt, sceneOf, treeOf } from './scene';
 
 const LABEL =
   'The life of a plan. It starts from the plan folders, a tree of plans inside the project, beside its code, with payments/ open beside it, holding README.md, MEMORY.md and refunds.md. refunds.md goes through three states. Framed, it holds What and why, the problem that customers want their money back, its Approach reads TBD, and it has no steps yet. In progress, the Approach and the steps grow together: pay back to the card, then send a receipt, and refunds turns in progress in the tree. Finished, every step is done, and refunds turns done. A finished plan is its own documentation: if the code of refunds vanished from the project, an agent could write it again from the plan. Agent after agent reads refunds.md and writes refunds from it.';
@@ -133,7 +132,7 @@ const drawingOf = (layout: Layout) => {
 
   return (
     <>
-      <SceneBase scene={scene} folder={layout.folder} hasWork={false} />
+      <SceneGround scene={scene} folder={layout.folder} />
       <LifeWork scene={scene} />
       <PlanTree plans={treeOf(scene, EXAMPLE_ORDER, FRAMED)} delay={300} />
       {growing.map(id => (
@@ -171,7 +170,7 @@ const drawingOf = (layout: Layout) => {
         <ReadSweep {...sheet} corner={SHEET_CORNER} />
       </OnArrival>
       <OnArrival actor={AGENT} stop={CODE_STOP}>
-        <Flash {...chipBox(scene.work.chips.refunds, 'refunds')} corner={CHIP_CORNER} />
+        <Flash {...chipBox(refunds, 'refunds')} corner={CHIP_CORNER} />
       </OnArrival>
       <Actor id={AGENT} route={layout.route} stepStops={STEP_STOPS} names={AGENT_NAMES} />
     </>

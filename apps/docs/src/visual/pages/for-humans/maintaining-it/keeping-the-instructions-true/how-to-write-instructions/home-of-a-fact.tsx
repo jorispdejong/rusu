@@ -8,7 +8,7 @@ import { Flow } from '@/figure/drawings/flow';
 import { HoldsCheck } from '@/figure/drawings/holds-check';
 import { Pools } from '@/figure/drawings/pool';
 import { Sheet } from '@/figure/drawings/sheet';
-import { SHEET_HEAD, type SheetSpot } from '@/figure/drawings/sheet-layout';
+import { LINE_CORNER, SHEET_HEAD, type SheetSpot } from '@/figure/drawings/sheet-layout';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
@@ -184,7 +184,7 @@ const drawingOf = (layout: Layout) => {
         <Ping {...middleOf(home)} r={20} colour='holds' />
       </OnArrival>
       <OnArrival actor='keeper' stop={2}>
-        <ReadSweep {...copy} corner={11} />
+        <ReadSweep {...copy} corner={LINE_CORNER} />
       </OnArrival>
       <Actor id='keeper' route={route} stepStops={STEP_STOPS} names={['a7f2']} />
     </>

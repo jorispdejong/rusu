@@ -38,6 +38,9 @@ export const COVERED = 6;
 const STAMP_WIDTH = 52;
 const STAMP_HEIGHT = 22;
 const STAMP_OFFSET = 90;
+const LINK_END_GAP = 4;
+
+export type LinkSide = 'across' | 'down';
 
 export type Layout = {
   width: number;
@@ -54,7 +57,6 @@ export type Layout = {
   planLine: Box;
   entries: Record<CodeFile, Point>;
   history: { label: Point; d: string; y: number; xs: number[] };
-  command: Point;
   oneWay: { from: Point; to: Point; via?: Point };
   pools: PoolSpot[];
 };
@@ -89,7 +91,6 @@ export const WIDE_BASE = {
   planLine: { x: 518, y: 230, width: 227, height: 30 },
   entries: { refunds: { x: 753, y: 232 }, rules: { x: 753, y: 258 }, fees: { x: 753, y: 284 } },
   history: { label: { x: 28, y: 372 }, d: 'M 28 396 H 912', y: 396, xs: [110, 230, 350, 470, 590, 710, 830] },
-  command: { x: 690, y: 76 },
   oneWay: { from: { x: 254, y: 254 }, to: { x: 514, y: 262 }, via: { x: 384, y: 332 } },
   pools: [
     { at: { x: 200, y: 200 }, r: 200, colour: 'cyan' },
@@ -128,7 +129,6 @@ export const TALL_BASE = {
   planLine: { x: 100, y: 488, width: 226, height: 30 },
   entries: { refunds: { x: 116, y: 564 }, rules: { x: 116, y: 590 }, fees: { x: 116, y: 616 } },
   history: { label: { x: 20, y: 682 }, d: 'M 20 718 H 340', y: 718, xs: [32, 82, 132, 182, 232, 282, 332] },
-  command: { x: 120, y: 336 },
   oneWay: { from: { x: 310, y: 286 }, to: { x: 310, y: 336 } },
   pools: [
     { at: { x: 180, y: 174 }, r: 190, colour: 'cyan' },
@@ -153,7 +153,17 @@ export const stampBox = (layout: Layout, file: CodeFile): Box => ({
   height: STAMP_HEIGHT,
 });
 
-export const midpoint = (from: Point, to: Point): Point => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 });
+export const linkBetween = (source: Box, target: Box, side: LinkSide): { from: Point; to: Point } => {
+  if (side === 'across')
+    return {
+      from: { x: source.x + source.width, y: source.y + source.height / 2 },
+      to: { x: target.x - LINK_END_GAP, y: target.y + target.height / 2 },
+    };
+  return {
+    from: { x: source.x + source.width / 2, y: source.y + source.height },
+    to: { x: target.x + target.width / 2, y: target.y - LINK_END_GAP },
+  };
+};
 
 export const beside = (box: Box, gap = 16): Point => ({ x: box.x + box.width + gap, y: box.y + box.height / 2 });
 

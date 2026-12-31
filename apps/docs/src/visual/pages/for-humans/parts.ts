@@ -1,4 +1,5 @@
 import type { Route } from '@/figure/agent/route';
+import { ROW_HEIGHT } from '@/figure/drawings/folder-row';
 import type { Plan } from '@/figure/drawings/plan-tree';
 import type { Box, Point } from '@/figure/look/point';
 
@@ -12,6 +13,8 @@ const KEEP_GAP = 14;
 export const chipBox = (at: Point, name: string): Box => ({ ...at, width: chipWidth(name), height: CHIP_HEIGHT });
 
 export const blockBox = (row: Row): Box => ({ ...row, height: BLOCK_HEIGHT });
+
+export const rowBox = (row: Row): Box => ({ ...row, height: ROW_HEIGHT });
 
 export const openPlan = (id: string, label: string, at: Point, parent?: string): Plan => ({
   id,

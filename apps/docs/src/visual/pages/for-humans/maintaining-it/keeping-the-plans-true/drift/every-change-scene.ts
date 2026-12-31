@@ -1,12 +1,11 @@
 import type { Route } from '@/figure/agent/route';
 import type { Bend } from '@/figure/drawings/flow';
 import type { PoolSpot } from '@/figure/drawings/pool';
-import type { Box, Point } from '@/figure/look/point';
+import { type Box, type Point, midpoint } from '@/figure/look/point';
 import { chipBox } from '@/visual/pages/for-humans/parts';
 
-import { beside, midpoint } from './scene';
+import { type LinkSide, beside, linkBetween } from './scene';
 
-const LINK_END_GAP = 4;
 const CODE_STAND_GAP = 14;
 const PLAN_STAND_GAP = 22;
 
@@ -19,12 +18,10 @@ export const PLAN_NAMES: Record<File, string> = { signIn: 'sign-in.md', account:
 
 export const CHANGED: File = 'refunds';
 
-type Side = 'across' | 'down';
-
 export type FlagScene = {
   width: number;
   height: number;
-  side: Side;
+  side: LinkSide;
   project: Box;
   boundary: Box;
   plans: Box;
@@ -148,15 +145,6 @@ export const codeBox = (layout: FlagScene, file: File): Box => chipBox(layout.co
 export const planBox = (layout: FlagScene, file: File): Box => chipBox(layout.plan[file], PLAN_NAMES[file]);
 
 export const linkEnds = (layout: FlagScene, file: File): Bend => {
-  const code = codeBox(layout, file);
-  const plan = planBox(layout, file);
-  const from =
-    layout.side === 'across'
-      ? { x: code.x + code.width, y: code.y + code.height / 2 }
-      : { x: code.x + code.width / 2, y: code.y + code.height };
-  const to =
-    layout.side === 'across'
-      ? { x: plan.x - LINK_END_GAP, y: plan.y + plan.height / 2 }
-      : { x: plan.x + plan.width / 2, y: plan.y - LINK_END_GAP };
+  const { from, to } = linkBetween(codeBox(layout, file), planBox(layout, file), layout.side);
   return { from, to, via: midpoint(from, to) };
 };

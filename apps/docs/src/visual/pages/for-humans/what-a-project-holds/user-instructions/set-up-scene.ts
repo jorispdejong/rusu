@@ -1,7 +1,7 @@
 import type { Leg, Route } from '@/figure/agent/route';
 import type { PoolSpot } from '@/figure/drawings/pool';
 import type { SheetLine } from '@/figure/drawings/sheet';
-import { sheetHeight } from '@/figure/drawings/sheet-layout';
+import { sheetBox, sheetHeight } from '@/figure/drawings/sheet-layout';
 import type { Box, Point } from '@/figure/look/point';
 import type { Row } from '@/visual/pages/for-humans/parts';
 import type { Note } from '@/visual/pages/for-humans/scope-note';
@@ -112,12 +112,7 @@ export const routeOf = ({ agent }: SetUpScene): Route => ({
   legs: [agent.chip, agent.guide, agent.project, agent.question, agent.user, agent.chip],
 });
 
-export const outputBox = (scene: SetUpScene, lines: SheetLine[]): Box => ({
-  ...scene.output,
-  height: sheetHeight({ ...scene.output, isNote: true }, lines),
-});
+export const outputBox = (scene: SetUpScene, lines: SheetLine[]): Box =>
+  sheetBox({ ...scene.output, isNote: true }, lines);
 
-export const questionBox = (scene: SetUpScene): Box => ({
-  ...scene.question,
-  height: sheetHeight({ ...scene.question, isNote: true }, QUESTION_LINES),
-});
+export const questionBox = (scene: SetUpScene): Box => sheetBox({ ...scene.question, isNote: true }, QUESTION_LINES);

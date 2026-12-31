@@ -7,7 +7,7 @@ import { Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Point } from '@/figure/look/point';
+import { type Point, midpoint } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepDim } from '@/figure/player/step-dim';
 
@@ -35,8 +35,6 @@ const LOST_STOPS = [ABSENT, LOST_STOP, LOST_STOP, ABSENT];
 const BOXED_STOPS = [ABSENT, ABSENT, ABSENT, 2];
 
 const CHECK_SHIFT = { x: 32, y: -30 };
-
-const midpoint = (from: Point, to: Point): Point => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 });
 
 const shifted = (point: Point, by: Point): Point => ({ x: point.x + by.x, y: point.y + by.y });
 

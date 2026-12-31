@@ -36,6 +36,10 @@ export const MARKED: Record<ExamplePlanId, PlanState> = {
   refunds: 'started',
 };
 
+export const SECTION_INSET = 26;
+
+export const LINE_INSET = 40;
+
 const PING_REACH = 6;
 
 const OUTLINE_WIDTH: Record<Composition, number> = { wide: 316, tall: 340 };
@@ -159,20 +163,25 @@ export const PlanPing = ({ capsule, delay }: PlanPingProps) => (
   />
 );
 
-interface SceneBaseProps {
+interface SceneGroundProps {
   scene: Scene;
   folder: Box;
-  hasWork?: boolean;
   steps?: number[];
 }
 
-export const SceneBase = ({ scene, folder, hasWork = true, steps }: SceneBaseProps) => (
+export const SceneGround = ({ scene, folder, steps }: SceneGroundProps) => (
   <>
     <Pool cx={scene.outline.x + scene.outline.width / 2} cy={scene.outline.y + 100} r={200} colour='cyan' />
     <Pool cx={folder.x + folder.width / 2} cy={folder.y + folder.height / 2} r={240} colour='mint' />
     <Place {...scene.project} name='project' delay={100} steps={steps} />
     <CodeBox box={scene.code} steps={steps} />
-    {hasWork && <ExampleWork layout={scene.work} groupSteps={steps} leafSteps={steps} delay={200} />}
     <OwnerOutline {...scene.outline} owner='project' label='plan folders' delay={100} steps={steps} />
+  </>
+);
+
+export const SceneBase = ({ scene, folder, steps }: SceneGroundProps) => (
+  <>
+    <SceneGround scene={scene} folder={folder} steps={steps} />
+    <ExampleWork layout={scene.work} groupSteps={steps} leafSteps={steps} delay={200} />
   </>
 );

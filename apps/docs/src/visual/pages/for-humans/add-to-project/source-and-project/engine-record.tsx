@@ -21,8 +21,6 @@ interface EngineRecordProps {
 export const EngineRecord = ({ layout, step, version }: EngineRecordProps) => (
   <Part steps={[step]}>
     <FileCard {...layout.card} name={RECORD_NAME} owner='engine' delay={RECORD_DELAY_MS} />
-    <g>
-      <VersionNote at={layout.versionAt} version={version} />
-    </g>
+    <VersionNote at={layout.versionAt} version={version} />
   </Part>
 );

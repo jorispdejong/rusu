@@ -15,8 +15,6 @@ import {
   ExampleCode,
   type ExampleLayout,
   LEAVES,
-  PATH_TALL,
-  PATH_WIDE,
   PLAN_ORDER,
   PairRing,
   capsuleOf,
@@ -26,6 +24,8 @@ import {
 } from '@/visual/pages/for-humans/example-picture';
 import { standBy } from '@/visual/pages/for-humans/parts';
 import { FrameGround, Link, TreeCapsules, TreeEdges } from '@/visual/pages/for-humans/project-picture';
+
+import { TALL, WIDE } from './path-scene';
 
 const LABEL =
   'One path down. The same project holds its code and, beside it, the plan folders. A request, a change to refunds, waits in its top row. Agent a7f2 comes with it and knows nothing. It reads the root README.md, and the whole of the code lights up with it. It reads payments/, and only payments/ lights up, while the plans off the path fade, left unread: website/, sign-in.md and account.md. It reads refunds.md, and only refunds lights up. Then it follows the line to the code of refunds. Each level is narrower and more precise.';
@@ -128,8 +128,8 @@ export const OnePathDown = () => (
     label={LABEL}
     summary={SUMMARY}
     steps={STEPS}
-    wide={{ width: PATH_WIDE.width, height: PATH_WIDE.height, drawing: drawingOf(PATH_WIDE) }}
-    tall={{ width: PATH_TALL.width, height: PATH_TALL.height, drawing: drawingOf(PATH_TALL) }}
+    wide={{ width: WIDE.width, height: WIDE.height, drawing: drawingOf(WIDE) }}
+    tall={{ width: TALL.width, height: TALL.height, drawing: drawingOf(TALL) }}
     isNarrated={false}
   />
 );

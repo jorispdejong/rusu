@@ -76,7 +76,7 @@ const drawingOf = (layout: ConflictScene) => {
       </Part>
       <Part steps={[CONFLICT_STEP]} until={REWRITE_STEP}>
         <PopCheck {...codeMark} delay={200} />
-        <StaleRing box={refunds} corner={CAPSULE_CORNER} mark={markOf(refunds)} gap={5} strokeWidth={1.8} />
+        <StaleRing box={refunds} corner={CAPSULE_CORNER} mark={refundsMark} gap={5} strokeWidth={1.8} />
       </Part>
       <Part steps={[REWRITE_STEP]}>
         <OnArrival actor={LIMIT_AGENT} stop={PLAN_STOP} still={<Mark {...refundsMark} kind='holds' />}>

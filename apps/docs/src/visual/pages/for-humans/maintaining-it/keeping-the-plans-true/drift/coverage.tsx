@@ -12,6 +12,7 @@ import { Pools } from '@/figure/drawings/pool';
 import { Figure } from '@/figure/frame/figure';
 import { FigureText } from '@/figure/look/figure-text';
 import { APPEAR, at } from '@/figure/look/motion';
+import { midpoint } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { OnStep } from '@/figure/player/step-gate';
 import { CodeBox } from '@/visual/pages/for-humans/code-box';
@@ -46,7 +47,6 @@ import {
   STEPS,
   SUMMARY,
 } from './coverage-story';
-import { midpoint } from './scene';
 import { StampChip } from './stamps';
 
 const WRITER = 'writer';

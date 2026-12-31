@@ -15,7 +15,7 @@ import { HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES } from './pages/for-humans/maint
 import { DRIFT_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/drift/figures';
 import { MEMORY_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/memory/figures';
 import { WHAT_IS_TRUE_NOW_PAGE_FIGURES } from './pages/for-humans/maintaining-it/keeping-the-plans-true/what-is-true-now/figures';
-import { GIT_PAGE_FIGURES } from './pages/for-humans/maintaining-it/sharing-the-project/figures';
+import { SHARING_THE_PROJECT_PAGE_FIGURES } from './pages/for-humans/maintaining-it/sharing-the-project/figures';
 import { HOW_TO_WORK_PAGE_FIGURES } from './pages/for-humans/using-it/how-to-work/figures';
 import { WHERE_TO_START_PAGE_FIGURES } from './pages/for-humans/using-it/where-to-start/figures';
 import { WHERE_TO_WORK_PAGE_FIGURES } from './pages/for-humans/using-it/where-to-work/figures';
@@ -56,7 +56,7 @@ const FIGURES_BY_ROUTE: Record<string, PageFigures> = {
   [`${MAINTAINING}/keeping-the-instructions-true`]: KEEPING_THE_INSTRUCTIONS_TRUE_PAGE_FIGURES,
   [`${MAINTAINING}/keeping-the-instructions-true/how-to-write-instructions`]: HOW_TO_WRITE_INSTRUCTIONS_PAGE_FIGURES,
   [`${MAINTAINING}/communication-with-the-user`]: COMMUNICATION_WITH_THE_USER_PAGE_FIGURES,
-  [`${MAINTAINING}/sharing-the-project`]: GIT_PAGE_FIGURES,
+  [`${MAINTAINING}/sharing-the-project`]: SHARING_THE_PROJECT_PAGE_FIGURES,
   '/for-humans/a-session': SESSION_PAGE_FIGURES,
   '/for-humans/library': LIBRARY_PAGE_FIGURES,
   '/for-humans/installation': INSTALLATION_PAGE_FIGURES,

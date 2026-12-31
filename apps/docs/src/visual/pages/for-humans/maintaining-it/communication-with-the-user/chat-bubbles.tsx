@@ -37,47 +37,40 @@ const OPTION_INSET = { ring: 18, text: 32 };
 const OPTION_ROWS = { first: 266, second: 290 };
 const RING = 5;
 
+interface OptionRingProps extends Point {
+  className: string;
+}
+
+const OptionRing = ({ x, y, className }: OptionRingProps) => (
+  <circle cx={x} cy={y} r={RING} fill='none' strokeWidth='1.4' className={className} />
+);
+
 interface OptionRowProps {
   y: number;
   text: string;
   isChosen: boolean;
 }
 
-const OptionRow = ({ y, text, isChosen }: OptionRowProps) => (
-  <>
-    <StepGate
-      from={ANSWER_STEP}
-      otherwise={
-        <circle
-          cx={ASKED.x + OPTION_INSET.ring}
-          cy={y - 5}
-          r={RING}
-          fill='none'
-          strokeWidth='1.4'
-          className='stroke-ink/40'
-        />
-      }
-    >
-      {isChosen ? (
-        <g transform={`translate(${ASKED.x + OPTION_INSET.ring} ${y - 5}) scale(0.7)`}>
-          <Mark x={0} y={0} kind='holds' />
-        </g>
-      ) : (
-        <circle
-          cx={ASKED.x + OPTION_INSET.ring}
-          cy={y - 5}
-          r={RING}
-          fill='none'
-          strokeWidth='1.4'
-          className='stroke-ink/25'
-        />
-      )}
-    </StepGate>
-    <FigureText x={ASKED.x + OPTION_INSET.text} y={y} kind='note'>
-      {text}
-    </FigureText>
-  </>
-);
+const OptionRow = ({ y, text, isChosen }: OptionRowProps) => {
+  const ring = { x: ASKED.x + OPTION_INSET.ring, y: y - RING };
+
+  return (
+    <>
+      <StepGate from={ANSWER_STEP} otherwise={<OptionRing {...ring} className='stroke-ink/40' />}>
+        {isChosen ? (
+          <g transform={`translate(${ring.x} ${ring.y}) scale(0.7)`}>
+            <Mark x={0} y={0} kind='holds' />
+          </g>
+        ) : (
+          <OptionRing {...ring} className='stroke-ink/25' />
+        )}
+      </StepGate>
+      <FigureText x={ASKED.x + OPTION_INSET.text} y={y} kind='note'>
+        {text}
+      </FigureText>
+    </>
+  );
+};
 
 export const AskedBubble = () => (
   <Added step={ASK_STEP} box={ASKED} corner={16}>

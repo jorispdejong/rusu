@@ -4,11 +4,9 @@ import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 
 import { APPROACH_STEP, CURSOR_STEP, PLANS_STEP, THREADS_STEP, WHAT_STEP } from './readme-steps';
+import { LINE_INSET, SECTION_INSET } from './scene';
 
 const ENTRY = '[~] refunds.md';
-
-const SECTION_INSET = 26;
-const ENTRY_INSET = 40;
 
 type Sections = {
   whatWhy: number;
@@ -75,7 +73,7 @@ export const ReadmeSections = ({ sheet }: ReadmeSectionsProps) => {
         <FigureText x={left} y={row('plans')}>
           Plans
         </FigureText>
-        <TypedLine x={sheet.x + ENTRY_INSET} y={row('entry')} text={ENTRY} delay={300} />
+        <TypedLine x={sheet.x + LINE_INSET} y={row('entry')} text={ENTRY} delay={300} />
       </Part>
       {rule('plansRule')}
       <Part steps={[CURSOR_STEP]}>

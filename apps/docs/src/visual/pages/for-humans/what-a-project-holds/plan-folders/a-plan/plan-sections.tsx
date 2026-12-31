@@ -8,14 +8,13 @@ import { Added } from '@/visual/pages/for-humans/added';
 import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { FINISHED_STEP, FLIGHT_STEP, FRAMED_STEP, FROM_FINISHED, FROM_FLIGHT } from './life-steps';
+import { LINE_INSET, SECTION_INSET } from './scene';
 
 const PROBLEM = 'customers want money back';
 const SOLUTION = 'pay back to the card';
 const FIRST_STEP = 'pay back';
 const SECOND_STEP = 'send a receipt';
 
-const SECTION_INSET = 26;
-const LINE_INSET = 40;
 const LINE_SIZE = 14;
 
 const SECTIONS = {

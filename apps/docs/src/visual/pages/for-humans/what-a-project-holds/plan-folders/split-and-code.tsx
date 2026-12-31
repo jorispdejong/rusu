@@ -15,18 +15,18 @@ import { chipBox, standBy } from '@/visual/pages/for-humans/parts';
 import {
   Chip,
   CodeGroup,
-  type Frame,
   FrameGround,
   Link,
   TreeCapsules,
   TreeEdges,
-  type TreeRow,
   capsuleOfRow,
   groupOfRows,
   rowCentre,
 } from '@/visual/pages/for-humans/project-picture';
 import { PairRings, grow } from '@/visual/pages/for-humans/scope-ring';
 import { CHIP_CORNER, GROUP_CORNER } from '@/visual/pages/for-humans/work-group';
+
+import { type RowId, type SplitLayout, TALL, WIDE, rowsOf } from './split-and-code-scene';
 
 const LABEL =
   'The code and the split shape each other. One project holds payments/ in its code and, beside it, the plan folders with payments/ and refunds.md, linked to the code of refunds. Agent a7f2 is asked to add disputes. Before it writes code, it decides where the plan goes, and disputes.md appears under payments/. The plan stands alone, so the code of disputes is written as a module of its own under payments/, and a line links the two. Then the code of refunds grows into two concerns, cards and bank, and outgrows its plan: the grown code and refunds.md are both ringed in coral, and the code reads two concerns, one plan. So refunds.md becomes the folder refunds/ with cards.md and bank.md, each linked to its piece. The plans and the code have one shape.';
@@ -48,48 +48,6 @@ const REST_TURN_MS = 2400;
 const INNER = 24;
 const CAPTION_ROOM = 240;
 
-type RowId = 'payments' | 'disputes' | 'refunds' | 'cards' | 'bank';
-
-type Layout = Frame & { top: number };
-
-const OFFSETS: Record<RowId, number> = { payments: 0, disputes: 44, refunds: 88, cards: 130, bank: 172 };
-
-const rowsOf = (layout: Layout): Record<RowId, TreeRow> => ({
-  payments: { id: 'payments', label: 'payments/', level: 0, y: layout.top + OFFSETS.payments },
-  disputes: { id: 'disputes', label: 'disputes.md', level: 1, y: layout.top + OFFSETS.disputes, parent: 'payments' },
-  refunds: { id: 'refunds', label: 'refunds.md', level: 1, y: layout.top + OFFSETS.refunds, parent: 'payments' },
-  cards: { id: 'cards', label: 'cards.md', level: 2, y: layout.top + OFFSETS.cards, parent: 'refunds' },
-  bank: { id: 'bank', label: 'bank.md', level: 2, y: layout.top + OFFSETS.bank, parent: 'refunds' },
-});
-
-const WIDE: Layout = {
-  width: 940,
-  height: 368,
-  project: { x: 110, y: 16, width: 720, height: 340 },
-  outline: { x: 130, y: 94, width: 340, height: 246 },
-  work: { x: 500, y: 108, width: 310, height: 236 },
-  columns: { treeX: 190, indent: 20, chipX: 538 },
-  top: 120,
-  pools: [
-    { at: { x: 300, y: 200 }, r: 240, colour: 'mint' },
-    { at: { x: 660, y: 200 }, r: 230, colour: 'cyan' },
-  ],
-};
-
-const TALL: Layout = {
-  width: 360,
-  height: 340,
-  project: { x: 4, y: 4, width: 352, height: 328 },
-  outline: { x: 10, y: 70, width: 182, height: 246 },
-  work: { x: 200, y: 84, width: 148, height: 232 },
-  columns: { treeX: 20, indent: 16, chipX: 228 },
-  top: 96,
-  pools: [
-    { at: { x: 100, y: 200 }, r: 200, colour: 'mint' },
-    { at: { x: 280, y: 200 }, r: 190, colour: 'cyan' },
-  ],
-};
-
 interface OutgrownProps {
   box: Box;
   corner: number;
@@ -107,7 +65,7 @@ const Outgrown = ({ box, corner, delay }: OutgrownProps) => (
   />
 );
 
-const drawingOf = (layout: Layout) => {
+const drawingOf = (layout: SplitLayout) => {
   const rows = rowsOf(layout);
   const all = Object.values(rows);
   const right = layout.work.x + layout.work.width - 12;
@@ -162,7 +120,7 @@ const drawingOf = (layout: Layout) => {
         <Flash {...refunds} corner={GROUP_CORNER} />
       </OnStep>
       <Part steps={[CODE_GROWS]} until={PLAN_FOLLOWS}>
-        <Outgrown box={grow(refunds, 4)} corner={16} delay={700} />
+        <Outgrown box={grow(refunds, 4)} corner={GROUP_CORNER + 4} delay={700} />
         <Outgrown box={grow(plan('refunds'), 5)} corner={CAPSULE_CORNER + 5} delay={1100} />
         {refunds.width >= CAPTION_ROOM && (
           <FigureText

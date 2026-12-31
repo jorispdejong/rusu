@@ -52,14 +52,12 @@ export const OnArrival = ({ actor, stop, still, children }: OnArrivalProps) => {
 interface ByArrivalsProps {
   actor: string;
   stop: number;
-  start?: number;
-  shift?: number;
   items: ReactNode[];
 }
 
-export const ByArrivals = ({ actor, stop, start = 0, shift = 0, items }: ByArrivalsProps) => {
+export const ByArrivals = ({ actor, stop, items }: ByArrivalsProps) => {
   const count = countOf(useContext(ArrivalsContext), actor, stop);
-  const shown = Math.min(Math.max(start, count + shift), items.length - 1);
+  const shown = Math.min(count, items.length - 1);
 
   return (
     <>

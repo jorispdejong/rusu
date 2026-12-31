@@ -4,15 +4,15 @@ import { FigureText } from '@/figure/look/figure-text';
 import type { Box } from '@/figure/look/point';
 import { StepGate } from '@/figure/player/step-gate';
 
+import { LINE_INSET, SECTION_INSET } from './scene';
+
 const PLANS_DROP = 80;
 const ENTRY_DROP = 106;
-const SECTION_INSET = 26;
-const ENTRY_INSET = 40;
 const MARKER_SIZE = 14;
 const MARKER_WIDTH = 26;
 
 export const entryBox = (sheet: Box): Box => ({
-  x: sheet.x + ENTRY_INSET - 6,
+  x: sheet.x + LINE_INSET - 6,
   y: sheet.y + ENTRY_DROP - 19,
   width: 130,
   height: 28,
@@ -41,7 +41,7 @@ interface PlansEntryProps {
 }
 
 export const PlansEntry = ({ sheet, actor, stop, step }: PlansEntryProps) => {
-  const at = { x: sheet.x + ENTRY_INSET, y: sheet.y + ENTRY_DROP };
+  const at = { x: sheet.x + LINE_INSET, y: sheet.y + ENTRY_DROP };
   const started = <Marker {...at} text='[~]' />;
   const done = <Marker {...at} text='[x]' />;
 

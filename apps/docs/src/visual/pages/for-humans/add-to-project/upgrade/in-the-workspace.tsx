@@ -16,12 +16,9 @@ import { RestCycle } from '@/figure/player/rest-loop';
 import { ChangingNote } from '@/visual/pages/for-humans/add-to-project/source-and-project/changing-note';
 import { Note } from '@/visual/pages/for-humans/add-to-project/source-and-project/note';
 import { versionName } from '@/visual/pages/for-humans/add-to-project/source-and-project/version';
-import {
-  WORKSPACE_NAME,
-  WORKSPACE_ROWS,
-  rowBox,
-} from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
+import { WORKSPACE_NAME, WORKSPACE_ROWS } from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
 import { Added } from '@/visual/pages/for-humans/added';
+import { rowBox } from '@/visual/pages/for-humans/parts';
 import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { type DiffBend, TALL, WIDE, type WorkspaceScene, agentRoute, noteAt } from './in-the-workspace-scene';

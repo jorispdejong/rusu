@@ -17,12 +17,9 @@ import { Engine, manualsBox } from '@/visual/pages/for-humans/add-to-project/sou
 import { EngineRecord } from '@/visual/pages/for-humans/add-to-project/source-and-project/engine-record';
 import { History } from '@/visual/pages/for-humans/add-to-project/source-and-project/history';
 import { Source } from '@/visual/pages/for-humans/add-to-project/source-and-project/source';
-import {
-  WORKSPACE_NAME,
-  WORKSPACE_ROWS,
-  rowBox,
-} from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
+import { WORKSPACE_NAME, WORKSPACE_ROWS } from '@/visual/pages/for-humans/add-to-project/source-and-project/workspace';
 import { Added } from '@/visual/pages/for-humans/added';
+import { rowBox } from '@/visual/pages/for-humans/parts';
 import { PoppedNote } from '@/visual/pages/for-humans/popped-note';
 
 import { type EditedScene, TALL, WIDE, agentRoute, beadsOf, nextAgentRoute } from './an-edited-scene';

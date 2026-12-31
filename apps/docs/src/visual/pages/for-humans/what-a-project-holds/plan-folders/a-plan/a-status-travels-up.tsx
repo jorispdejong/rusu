@@ -13,8 +13,7 @@ import type { Box } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { stepsFrom } from '@/figure/player/step-sequence';
 import { Added } from '@/visual/pages/for-humans/added';
-import { EXAMPLE_ORDER } from '@/visual/pages/for-humans/example';
-import type { ExamplePlanId } from '@/visual/pages/for-humans/example';
+import { EXAMPLE_ORDER, type ExamplePlanId } from '@/visual/pages/for-humans/example';
 
 import { PlansEntry, entryBox } from './plans-entry';
 import { MARKED, PlanPing, type Scene, SceneBase, capsuleOf, rowAt, sceneOf, treeOf } from './scene';

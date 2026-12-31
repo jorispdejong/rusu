@@ -8,21 +8,21 @@ import { Flash, Ping, ReadSweep } from '@/figure/drawings/effects';
 import { CARD_CORNER, FileCard, cardBox } from '@/figure/drawings/file-card';
 import { Flow } from '@/figure/drawings/flow';
 import { FolderCard } from '@/figure/drawings/folder-card';
-import { FolderRow, ROW_CORNER, ROW_HEIGHT } from '@/figure/drawings/folder-row';
+import { FolderRow, ROW_CORNER } from '@/figure/drawings/folder-row';
 import { Place } from '@/figure/drawings/place';
 import { Pool } from '@/figure/drawings/pool';
 import { type Moment, Timeline } from '@/figure/drawings/timeline';
 import { Figure } from '@/figure/frame/figure';
 import type { FigureStep } from '@/figure/frame/step-rail';
 import { FigureText } from '@/figure/look/figure-text';
-import type { Box, Point } from '@/figure/look/point';
+import type { Point } from '@/figure/look/point';
 import { Part } from '@/figure/player/part';
 import { StepGate } from '@/figure/player/step-gate';
 import { Added } from '@/visual/pages/for-humans/added';
 import { BLOCK_CORNER, Block } from '@/visual/pages/for-humans/block';
 import { AGENT_NAMES } from '@/visual/pages/for-humans/example';
 import { OUTLINE_CORNER, OwnerOutline } from '@/visual/pages/for-humans/owner-outline';
-import { type Row, blockBox, markOf } from '@/visual/pages/for-humans/parts';
+import { blockBox, markOf, rowBox } from '@/visual/pages/for-humans/parts';
 
 import { type Line, type Scene, TALL, WIDE } from './commit-scene';
 
@@ -72,8 +72,6 @@ const committerRoute = (scene: Scene): Route => ({
   legs: [scene.committer.commit, scene.committer.onward],
   exit: scene.committer.exit,
 });
-
-const rowBox = (row: Row): Box => ({ ...row, height: ROW_HEIGHT });
 
 interface AfterCommitProps {
   scene: Scene;

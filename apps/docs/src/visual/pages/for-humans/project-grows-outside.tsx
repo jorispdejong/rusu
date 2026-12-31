@@ -4,7 +4,7 @@ import { Part } from '@/figure/player/part';
 
 import { Added } from './added';
 import { Item, itemBox, itemCorner } from './project-grows-item';
-import { type Layout, type ToolSpot } from './project-grows-scene';
+import type { Layout, ToolSpot } from './project-grows-scene';
 import { DESIGN_STEP, REFUNDS_STEP } from './project-grows-story';
 
 interface OutsideToolProps {

@@ -4,12 +4,13 @@ import type { PoolSpot } from '@/figure/drawings/pool';
 import type { Box, Point } from '@/figure/look/point';
 
 import { ACCOUNT_STEP, REFUNDS_STEP } from './coverage-story';
+import { type LinkSide, linkBetween } from './scene';
 
 const PILL_WIDTH = 52;
 const PILL_HEIGHT = 22;
 
-export type PlanFile = 'refunds' | 'account';
-export type CodeFile = 'refunds' | 'rules' | 'account';
+type PlanFile = 'refunds' | 'account';
+type CodeFile = 'refunds' | 'rules' | 'account';
 
 export const PLAN_NAMES: Record<PlanFile, string> = { refunds: 'refunds.md', account: 'account.md' };
 export const CODE_NAMES: Record<CodeFile, string> = { refunds: 'refunds.ts', rules: 'rules.ts', account: 'account.ts' };
@@ -24,15 +25,12 @@ export const LINKS: Link[] = [
   { plan: 'account', code: 'account', commit: 1, step: ACCOUNT_STEP },
 ];
 
-type Ends = { from: Point; to: Point };
-
-type Side = 'across' | 'down';
 type PerLink = Record<CodeFile, number>;
 
 export type CoverageScene = {
   width: number;
   height: number;
-  side: Side;
+  side: LinkSide;
   plansOutline: Box;
   readme: Point;
   plans: Record<PlanFile, Point>;
@@ -100,19 +98,8 @@ const planCard = (layout: CoverageScene, file: PlanFile): Box => cardBox(layout.
 
 export const codeCard = (layout: CoverageScene, file: CodeFile): Box => cardBox(layout.code[file], CODE_NAMES[file]);
 
-export const linkEnds = (layout: CoverageScene, plan: PlanFile, code: CodeFile): Ends => {
-  const source = planCard(layout, plan);
-  const target = codeCard(layout, code);
-  if (layout.side === 'across')
-    return {
-      from: { x: source.x + source.width, y: source.y + source.height / 2 },
-      to: { x: target.x - 4, y: target.y + target.height / 2 },
-    };
-  return {
-    from: { x: source.x + source.width / 2, y: source.y + source.height },
-    to: { x: target.x + target.width / 2, y: target.y - 4 },
-  };
-};
+export const linkEnds = (layout: CoverageScene, plan: PlanFile, code: CodeFile) =>
+  linkBetween(planCard(layout, plan), codeCard(layout, code), layout.side);
 
 export const pillOf = (layout: CoverageScene, plan: PlanFile, code: CodeFile): Point => {
   const { from, to } = linkEnds(layout, plan, code);
