@@ -36,29 +36,28 @@
     "apps/docs/src/visual/pages/for-humans/add-to-project/what-rusu-adds.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152"
   },
   "source-and-project.md": {
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/block-corner.ts": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/changing-note.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/command.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/engine-copy.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/engine-record.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/engine-record.tsx": "752166f0645971393068c839eec3ceb047ab3e87d76ffeea5885be3ae7f6772b",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/engine.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/history.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/note.tsx": "0c1ca7f625efef758fb4b2302fb1d04b5b1dc7f3efef62ecaf8095a69072b185",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/source.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/version-note.tsx": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/version.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/workspace.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed"
+    "apps/docs/src/visual/pages/for-humans/add-to-project/source-and-project/workspace.ts": "752166f0645971393068c839eec3ceb047ab3e87d76ffeea5885be3ae7f6772b"
   },
   "upgrade.md": {
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/a-newer-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/a-newer-version.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/an-edited-engine.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/an-edited-engine.tsx": "752166f0645971393068c839eec3ceb047ab3e87d76ffeea5885be3ae7f6772b",
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/an-edited-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/an-edited-story.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/figures.ts": "01faf5f5c93978bfc424ff05d32397aab681fac4f8ec3173e07f42fb91992084",
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/in-the-workspace-scene.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/in-the-workspace-story.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed",
-    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/in-the-workspace.tsx": "799dcd6f359a55ba7706c7d279b55b7387ef43c0a36e0ef7e3fee78b031f4152",
+    "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/in-the-workspace.tsx": "752166f0645971393068c839eec3ceb047ab3e87d76ffeea5885be3ae7f6772b",
     "apps/docs/src/visual/pages/for-humans/add-to-project/upgrade/picture-layout.ts": "2d3ec2642459955efcfb131c8000dbdaf88583f625f941e77aec34cd7e63aaed"
   }
 }
